@@ -149,6 +149,7 @@ import YangMillsBlueprint.Certificates.YM197_Rung5CAnd5DAreaLawAndContinuumSyncC
 import YangMillsBlueprint.Certificates.YM198_UrsellTelescopingAndDim6ContractiveRGCert
 import YangMillsBlueprint.Certificates.YM199_CrossoverDLRDisorderAndMeshTransferCert
 import YangMillsBlueprint.Certificates.YM200_DobrushinShlosmanShellAndMarkovBoundaryCert
+import YangMillsBlueprint.Certificates.YM201_HaarIntervalEnclosureAndBalabanUVFlowCert
 
 /-!
 # Hardened Metaprogramming AST & Axiom Auditor (`VerifyNoTraps`)
@@ -1486,5 +1487,7 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.Certificates.ym199_rational_mesh_ursell_and_boundary_tail_area_law_bridge
 #print axioms YangMillsBlueprint.Certificates.ym200_dlr_convex_boundary_oscillation_envelope
 #print axioms YangMillsBlueprint.Certificates.ym200_dobrushin_shlosman_shell_contraction_and_cutoff
+#print axioms YangMillsBlueprint.Certificates.ym201_haar_partition_boltzmann_interval_enclosure
+#print axioms YangMillsBlueprint.Certificates.ym201_balaban_two_channel_uv_rg_extinction
 
 end YangMillsBlueprint.VerifyNoTraps
