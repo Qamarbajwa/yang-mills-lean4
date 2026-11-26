@@ -142,6 +142,8 @@ import YangMillsBlueprint.Certificates.YM190_GribovClearanceAndPolymerTreeBoundC
 import YangMillsBlueprint.Certificates.YM191_ContinuumOSAndSymanzikBridgeCert
 import YangMillsBlueprint.Certificates.YM192_BalabanMultiscaleMassFloorAndAreaLawCert
 import YangMillsBlueprint.Certificates.YM193_ContinuousHaarWightmanAndUDCUnificationCert
+import YangMillsBlueprint.Certificates.YM194_SixTileCrystalForceBalanceAndQuarticCumulantCert
+import YangMillsBlueprint.Certificates.YM195_SixAryParentChildTreeAndZ3TriangleCert
 
 /-!
 # Hardened Metaprogramming AST & Axiom Auditor (`VerifyNoTraps`)
@@ -721,6 +723,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.Certificates.ym193_creutz_uv_perimeter_divergence_cancellation_unconditional
   , ``YangMillsBlueprint.Certificates.ym193_dyadic_rg_length_area_scale_sync_unconditional
   , ``YangMillsBlueprint.Certificates.ym193_wightman_minkowski_unitary_and_mass_shell_unconditional
+  , ``YangMillsBlueprint.Certificates.ym194_six_tile_energy_dispersion_force_balance_iff
+  , ``YangMillsBlueprint.Certificates.ym194_six_tile_coupled_deltoid_variance_lock
+  , ``YangMillsBlueprint.Certificates.ym194_rigid_wall_quartic_ursell_cumulant_neg
+  , ``YangMillsBlueprint.Certificates.ym195_six_ary_scale_tree_variance_tower_and_form_invariance
+  , ``YangMillsBlueprint.Certificates.ym195_su3_deltoid_triangle_halfplane_and_z3_survival_all_generations
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -1451,5 +1458,10 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.Certificates.ym193_creutz_uv_perimeter_divergence_cancellation_unconditional
 #print axioms YangMillsBlueprint.Certificates.ym193_dyadic_rg_length_area_scale_sync_unconditional
 #print axioms YangMillsBlueprint.Certificates.ym193_wightman_minkowski_unitary_and_mass_shell_unconditional
+#print axioms YangMillsBlueprint.Certificates.ym194_six_tile_energy_dispersion_force_balance_iff
+#print axioms YangMillsBlueprint.Certificates.ym194_six_tile_coupled_deltoid_variance_lock
+#print axioms YangMillsBlueprint.Certificates.ym194_rigid_wall_quartic_ursell_cumulant_neg
+#print axioms YangMillsBlueprint.Certificates.ym195_six_ary_scale_tree_variance_tower_and_form_invariance
+#print axioms YangMillsBlueprint.Certificates.ym195_su3_deltoid_triangle_halfplane_and_z3_survival_all_generations
 
 end YangMillsBlueprint.VerifyNoTraps
