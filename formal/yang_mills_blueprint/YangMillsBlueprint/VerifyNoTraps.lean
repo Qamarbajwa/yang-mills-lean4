@@ -144,6 +144,8 @@ import YangMillsBlueprint.Certificates.YM192_BalabanMultiscaleMassFloorAndAreaLa
 import YangMillsBlueprint.Certificates.YM193_ContinuousHaarWightmanAndUDCUnificationCert
 import YangMillsBlueprint.Certificates.YM194_SixTileCrystalForceBalanceAndQuarticCumulantCert
 import YangMillsBlueprint.Certificates.YM195_SixAryParentChildTreeAndZ3TriangleCert
+import YangMillsBlueprint.Certificates.YM196_MultiplicativeLassoAndNonAbelianTwistBridgeCert
+import YangMillsBlueprint.Certificates.YM197_Rung5CAnd5DAreaLawAndContinuumSyncCert
 
 /-!
 # Hardened Metaprogramming AST & Axiom Auditor (`VerifyNoTraps`)
@@ -728,6 +730,10 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.Certificates.ym194_rigid_wall_quartic_ursell_cumulant_neg
   , ``YangMillsBlueprint.Certificates.ym195_six_ary_scale_tree_variance_tower_and_form_invariance
   , ``YangMillsBlueprint.Certificates.ym195_su3_deltoid_triangle_halfplane_and_z3_survival_all_generations
+  , ``YangMillsBlueprint.Certificates.ym196_nonabelian_2x2_lasso_plaquette_factorization
+  , ``YangMillsBlueprint.Certificates.ym196_unitary3_cyclic_parallelogram_twist_contraction
+  , ``YangMillsBlueprint.Certificates.ym196_su3_clock_shift_sharp_nine_benchmark
+  , ``YangMillsBlueprint.Certificates.ym196_protein_hinge_folding_chain_and_funnel_contraction
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -1463,5 +1469,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.Certificates.ym194_rigid_wall_quartic_ursell_cumulant_neg
 #print axioms YangMillsBlueprint.Certificates.ym195_six_ary_scale_tree_variance_tower_and_form_invariance
 #print axioms YangMillsBlueprint.Certificates.ym195_su3_deltoid_triangle_halfplane_and_z3_survival_all_generations
+#print axioms YangMillsBlueprint.Certificates.ym196_nonabelian_2x2_lasso_plaquette_factorization
+#print axioms YangMillsBlueprint.Certificates.ym196_unitary3_cyclic_parallelogram_twist_contraction
+#print axioms YangMillsBlueprint.Certificates.ym196_su3_clock_shift_sharp_nine_benchmark
+#print axioms YangMillsBlueprint.Certificates.ym196_protein_hinge_folding_chain_and_funnel_contraction
+#print axioms YangMillsBlueprint.Certificates.ym197_su3_clock_shift_schur_lemma_and_lasso_area_law
+#print axioms YangMillsBlueprint.Certificates.ym197_unitary3_plaquette_defect_rational_twist_floor
+#print axioms YangMillsBlueprint.Certificates.ym197_simultaneous_ir_anchor_and_continuum_sync_tendsto
 
 end YangMillsBlueprint.VerifyNoTraps
