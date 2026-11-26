@@ -1,4 +1,4 @@
-import YangMillsBlueprint.Certificates.YM205_IntraBlockTreeGaugeAndOpticalSchur4DRGCert
+import YangMillsBlueprint.Certificates.YM205_4DSpanningTreeGaugeAndMultiscaleBlockRGCert
 
 /-!
 # YM206: Unconditional Closed-Tube String Tension Positivity, Dyadic RG Ratio Preservation,

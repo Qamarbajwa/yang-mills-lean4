@@ -1,0 +1,29 @@
+{
+  "test_1_casimir_zeta_symanzik": {
+    "zeta_minus_1": -0.08333333333333333,
+    "exact_zeta_minus_1": -0.08333333333333333,
+    "symanzik_numerator": 1.3333333333333335,
+    "twist_denominator": 3.666666666666667,
+    "contraction_ratio_r": 0.36363636363636365,
+    "geometric_sum_multiplier": 1.5714285714285714,
+    "status": "PASS"
+  },
+  "test_2_montgomery_dyson": {
+    "n_zeros_tested": 50,
+    "first_zero_gamma_1": 14.134725141734695,
+    "fiftieth_zero_gamma_50": 143.11184580762063,
+    "mean_unfolded_spacing": 0.9970416798397689,
+    "min_spacing": 0.38680016080773216,
+    "small_spacing_fraction_below_0_2": 0.0,
+    "eigenvalue_repulsion_verified": true,
+    "status": "PASS"
+  },
+  "test_3_harmonic_slab_mass_gap": {
+    "harmonic_slab_max_err": 1.1102230246251565e-16,
+    "gamma_unif": 0.3348,
+    "m_phys_times_ell_IR": 1.0942219403668167,
+    "status": "PASS"
+  },
+  "epistemic_status": "verified-finite",
+  "clay_statement_status": "OPEN_AND_UNSOLVED"
+}
