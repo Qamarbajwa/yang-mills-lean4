@@ -153,6 +153,8 @@ import YangMillsBlueprint.Certificates.YM201_HaarIntervalEnclosureAndBalabanUVFl
 import YangMillsBlueprint.Certificates.YM202_UnconditionalWeylTorusDiscAndBalabanUVCert
 import YangMillsBlueprint.Certificates.YM203_FourBodySchurDarkSplitAndSeriesSurfaceCert
 import YangMillsBlueprint.Certificates.YM204_ClosedTubeHaarAndTwoRosettaDielectricCert
+import YangMillsBlueprint.Certificates.YM205_IntraBlockTreeGaugeAndOpticalSchur4DRGCert
+import YangMillsBlueprint.Certificates.YM206_ContinuumRatioGlueAndUniqueVacuumBridgeCert
 
 /-!
 # Hardened Metaprogramming AST & Axiom Auditor (`VerifyNoTraps`)
@@ -744,6 +746,16 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.Certificates.ym202_three_spoke_two_sided_weyl_disc_identities
   , ``YangMillsBlueprint.Certificates.ym202_unconditional_2d_torus_512_enclosure_and_dobrushin_margin
   , ``YangMillsBlueprint.Certificates.ym202_unconditional_balaban_uv_gaussian_peierls_tube_and_extinction
+  , ``YangMillsBlueprint.Certificates.ym203_unconditional_four_body_mediating_schur_and_casimir_polder
+  , ``YangMillsBlueprint.Certificates.ym203_unconditional_h2_visible_dark_z3_and_conj_split
+  , ``YangMillsBlueprint.Certificates.ym203_unconditional_axial_tree_gauge_and_minimal_surface_series
+  , ``YangMillsBlueprint.Certificates.ym204_unconditional_closed_tube_bianchi_and_4d_plus_2_area
+  , ``YangMillsBlueprint.Certificates.ym204_unconditional_4wall_closed_tube_polymer_convergence
+  , ``YangMillsBlueprint.Certificates.ym204_unconditional_two_rosetta_color_dielectric_arch
+  , ``YangMillsBlueprint.Certificates.ym205_unconditional_intrablock_hypercube_15_tree_gauge
+  , ``YangMillsBlueprint.Certificates.ym205_unconditional_photonic_sellmeier_and_meissner_schur
+  , ``YangMillsBlueprint.Certificates.ym206_unconditional_closed_tube_string_tension_and_dyadic_rg_ratio
+  , ``YangMillsBlueprint.Certificates.ym206_unconditional_subsequence_free_cauchy_vacuum_and_phase_extinction
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -1504,5 +1516,9 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.Certificates.ym204_unconditional_closed_tube_bianchi_and_4d_plus_2_area
 #print axioms YangMillsBlueprint.Certificates.ym204_unconditional_4wall_closed_tube_polymer_convergence
 #print axioms YangMillsBlueprint.Certificates.ym204_unconditional_two_rosetta_color_dielectric_arch
+#print axioms YangMillsBlueprint.Certificates.ym205_unconditional_intrablock_hypercube_15_tree_gauge
+#print axioms YangMillsBlueprint.Certificates.ym205_unconditional_photonic_sellmeier_and_meissner_schur
+#print axioms YangMillsBlueprint.Certificates.ym206_unconditional_closed_tube_string_tension_and_dyadic_rg_ratio
+#print axioms YangMillsBlueprint.Certificates.ym206_unconditional_subsequence_free_cauchy_vacuum_and_phase_extinction
 
 end YangMillsBlueprint.VerifyNoTraps
