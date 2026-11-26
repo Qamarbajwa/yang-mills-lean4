@@ -141,6 +141,7 @@ import YangMillsBlueprint.Certificates.YM189_S3GibbsCocycleLowerBoundCert
 import YangMillsBlueprint.Certificates.YM190_GribovClearanceAndPolymerTreeBoundCert
 import YangMillsBlueprint.Certificates.YM191_ContinuumOSAndSymanzikBridgeCert
 import YangMillsBlueprint.Certificates.YM192_BalabanMultiscaleMassFloorAndAreaLawCert
+import YangMillsBlueprint.Certificates.YM193_ContinuousHaarWightmanAndUDCUnificationCert
 
 /-!
 # Hardened Metaprogramming AST & Axiom Auditor (`VerifyNoTraps`)
@@ -717,6 +718,9 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.Certificates.no_eternal_uv_stagnation_by_contradiction
   , ``YangMillsBlueprint.Certificates.no_massless_phase_under_dobrushin_by_contradiction
   , ``YangMillsBlueprint.Certificates.abelian_zero_cocycle_consistent_with_massless_phase
+  , ``YangMillsBlueprint.Certificates.ym193_creutz_uv_perimeter_divergence_cancellation_unconditional
+  , ``YangMillsBlueprint.Certificates.ym193_dyadic_rg_length_area_scale_sync_unconditional
+  , ``YangMillsBlueprint.Certificates.ym193_wightman_minkowski_unitary_and_mass_shell_unconditional
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -1444,5 +1448,8 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.Certificates.covolume_fiber_tare_exactness
 #print axioms YangMillsBlueprint.Certificates.center_vortex_area_law_gap_rate
 #print axioms YangMillsBlueprint.Certificates.continuum_os_spectral_gap_lower_bound
+#print axioms YangMillsBlueprint.Certificates.ym193_creutz_uv_perimeter_divergence_cancellation_unconditional
+#print axioms YangMillsBlueprint.Certificates.ym193_dyadic_rg_length_area_scale_sync_unconditional
+#print axioms YangMillsBlueprint.Certificates.ym193_wightman_minkowski_unitary_and_mass_shell_unconditional
 
 end YangMillsBlueprint.VerifyNoTraps
