@@ -147,6 +147,7 @@ import YangMillsBlueprint.Certificates.YM195_SixAryParentChildTreeAndZ3TriangleC
 import YangMillsBlueprint.Certificates.YM196_MultiplicativeLassoAndNonAbelianTwistBridgeCert
 import YangMillsBlueprint.Certificates.YM197_Rung5CAnd5DAreaLawAndContinuumSyncCert
 import YangMillsBlueprint.Certificates.YM198_UrsellTelescopingAndDim6ContractiveRGCert
+import YangMillsBlueprint.Certificates.YM199_CrossoverDLRDisorderAndMeshTransferCert
 
 /-!
 # Hardened Metaprogramming AST & Axiom Auditor (`VerifyNoTraps`)
@@ -1480,5 +1481,7 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.Certificates.ym198_nonabelian_ursell_telescoping_and_perturbed_area_law
 #print axioms YangMillsBlueprint.Certificates.ym198_contractive_rg_remainder_tendsto_zero
 #print axioms YangMillsBlueprint.Certificates.ym198_dim6_quarter_contraction_harmonic_af_rate
+#print axioms YangMillsBlueprint.Certificates.ym199_single_plaquette_dlr_disorder_and_su3_subunit_schur
+#print axioms YangMillsBlueprint.Certificates.ym199_rational_mesh_ursell_and_boundary_tail_area_law_bridge
 
 end YangMillsBlueprint.VerifyNoTraps
