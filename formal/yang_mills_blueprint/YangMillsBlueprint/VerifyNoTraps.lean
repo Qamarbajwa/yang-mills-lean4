@@ -150,6 +150,7 @@ import YangMillsBlueprint.Certificates.YM198_UrsellTelescopingAndDim6Contractive
 import YangMillsBlueprint.Certificates.YM199_CrossoverDLRDisorderAndMeshTransferCert
 import YangMillsBlueprint.Certificates.YM200_DobrushinShlosmanShellAndMarkovBoundaryCert
 import YangMillsBlueprint.Certificates.YM201_HaarIntervalEnclosureAndBalabanUVFlowCert
+import YangMillsBlueprint.Certificates.YM202_UnconditionalWeylTorusDiscAndBalabanUVCert
 
 /-!
 # Hardened Metaprogramming AST & Axiom Auditor (`VerifyNoTraps`)
@@ -738,6 +739,9 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.Certificates.ym196_unitary3_cyclic_parallelogram_twist_contraction
   , ``YangMillsBlueprint.Certificates.ym196_su3_clock_shift_sharp_nine_benchmark
   , ``YangMillsBlueprint.Certificates.ym196_protein_hinge_folding_chain_and_funnel_contraction
+  , ``YangMillsBlueprint.Certificates.ym202_three_spoke_two_sided_weyl_disc_identities
+  , ``YangMillsBlueprint.Certificates.ym202_unconditional_2d_torus_512_enclosure_and_dobrushin_margin
+  , ``YangMillsBlueprint.Certificates.ym202_unconditional_balaban_uv_gaussian_peierls_tube_and_extinction
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -1489,5 +1493,8 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.Certificates.ym200_dobrushin_shlosman_shell_contraction_and_cutoff
 #print axioms YangMillsBlueprint.Certificates.ym201_haar_partition_boltzmann_interval_enclosure
 #print axioms YangMillsBlueprint.Certificates.ym201_balaban_two_channel_uv_rg_extinction
+#print axioms YangMillsBlueprint.Certificates.ym202_three_spoke_two_sided_weyl_disc_identities
+#print axioms YangMillsBlueprint.Certificates.ym202_unconditional_2d_torus_512_enclosure_and_dobrushin_margin
+#print axioms YangMillsBlueprint.Certificates.ym202_unconditional_balaban_uv_gaussian_peierls_tube_and_extinction
 
 end YangMillsBlueprint.VerifyNoTraps
