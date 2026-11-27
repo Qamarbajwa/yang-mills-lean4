@@ -155,6 +155,7 @@ import YangMillsBlueprint.Certificates.YM203_FourBodySchurDarkSplitAndSeriesSurf
 import YangMillsBlueprint.Certificates.YM204_ClosedTubeHaarAndTwoRosettaDielectricCert
 import YangMillsBlueprint.Certificates.YM205_4DSpanningTreeGaugeAndMultiscaleBlockRGCert
 import YangMillsBlueprint.Certificates.YM206_ContinuumRatioGlueAndUniqueVacuumBridgeCert
+import YangMillsBlueprint.Certificates.YM207_AlpogeChainedRGAndNullConeGaugeGravityCert
 
 /-!
 # Hardened Metaprogramming AST & Axiom Auditor (`VerifyNoTraps`)
@@ -756,6 +757,8 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.Certificates.ym205_unconditional_covalent_8channel_hyperface_rg_and_deltoid_wall
   , ``YangMillsBlueprint.Certificates.ym206_unconditional_closed_tube_string_tension_and_dyadic_rg_ratio
   , ``YangMillsBlueprint.Certificates.ym206_unconditional_subsequence_free_cauchy_vacuum_and_phase_extinction
+  , ``YangMillsBlueprint.Certificates.ym207_unconditional_alpoge_chained_running_coupling_telescoping
+  , ``YangMillsBlueprint.Certificates.ym207_unconditional_coupled_su3_null_cone_focusing_and_finite_gn_amplitude
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -1520,5 +1523,7 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.Certificates.ym205_unconditional_covalent_8channel_hyperface_rg_and_deltoid_wall
 #print axioms YangMillsBlueprint.Certificates.ym206_unconditional_closed_tube_string_tension_and_dyadic_rg_ratio
 #print axioms YangMillsBlueprint.Certificates.ym206_unconditional_subsequence_free_cauchy_vacuum_and_phase_extinction
+#print axioms YangMillsBlueprint.Certificates.ym207_unconditional_alpoge_chained_running_coupling_telescoping
+#print axioms YangMillsBlueprint.Certificates.ym207_unconditional_coupled_su3_null_cone_focusing_and_finite_gn_amplitude
 
 end YangMillsBlueprint.VerifyNoTraps
