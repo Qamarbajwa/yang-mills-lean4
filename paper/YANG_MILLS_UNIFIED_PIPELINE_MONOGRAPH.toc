@@ -6,10 +6,10 @@
 \contentsline {section}{\numberline {4}Operator algebra, relational time-slicing, and multiscale convergence}{5}{section.4}%
 \contentsline {section}{\numberline {5}Physical observables, quantum information, and silicon-thermal limits}{6}{section.5}%
 \contentsline {subsection}{\numberline {5.1}Gravity, quantum computing, semiconductors, chip architecture, and thermal bounds}{6}{subsection.5.1}%
-\contentsline {paragraph}{1. Gravity and horizon rotational/shear bounds (`YM214`, `YM215`).}{6}{section*.3}%
-\contentsline {paragraph}{2. Quantum computing: two-half-disc thermofield and Bell qubit entanglement (`YM215`).}{6}{section*.4}%
-\contentsline {paragraph}{3. Semiconductor physics: $p\text {-}n$ split-disc rectification and orthogonal toroidal IR harvesters (`YM212`, `YM215`).}{6}{section*.5}%
-\contentsline {paragraph}{4. Chip architecture and thermal limits (`YM215`).}{7}{section*.6}%
+\contentsline {paragraph}{1. Gravity and horizon rotational/shear bounds (\texttt {YM214}, \texttt {YM215}).}{6}{section*.3}%
+\contentsline {paragraph}{2. Quantum computing: two-half-disc thermofield and Bell qubit entanglement (\texttt {YM215}).}{6}{section*.4}%
+\contentsline {paragraph}{3. Semiconductor physics: $p\text {-}n$ split-disc rectification and orthogonal toroidal IR harvesters (\texttt {YM212}, \texttt {YM215}).}{6}{section*.5}%
+\contentsline {paragraph}{4. Chip architecture and thermal limits (\texttt {YM215}).}{7}{section*.6}%
 \contentsline {subsection}{\numberline {5.2}Unified six-pipeline cross-connection map}{7}{subsection.5.2}%
 \contentsline {section}{\numberline {A}Formal Lean 4 pipeline verification ledger and continuum boundary}{7}{appendix.A}%
 \contentsline {paragraph}{Mathematical scope boundary.}{8}{section*.8}%

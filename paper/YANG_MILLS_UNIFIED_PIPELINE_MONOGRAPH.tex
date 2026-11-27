@@ -33,7 +33,7 @@
 \maketitle
 
 \begin{abstract}
-Non-perturbative four-dimensional $SU(3)$ gauge theory, relational null-cone gravity, quantum information transport, and sub-wavelength semiconductor-chip architectures are conventionally treated in separate, theorem-fragmented formalisms, obscuring the single block-spectral operator pipeline that governs them all. Here we formulate the finite-volume and multiscale $SU(3)$ gauge dynamics as an unbroken six-stage operator pipeline---progressing from five-channel holding-disc phase space and diameter split-disc edge-mode gluing through block-Schur baseline subtraction, relational Strang--Trotter clock evolution, dyadic renormalization contraction, and physical hardware-thermodynamic realizations---and verify all core algebraic, matrix, and calculus links in Lean~4 (`YM201`--`YM215`, zero custom axioms). Across verified benchmarks, $U(1)$ baseline subtraction eliminates the $65.4505$ cavity glare to machine precision while isolating the non-abelian paramagnetic binding shift $-0.3743$ per transverse mode and $2\times 2$ plaquette non-commutativity $\delta_{2\times 2}=0.9860$; splitting the holding disc along an interior seam cancels opposite chiral half-disc charges $(-2,+2)$, enforces exact $SU(3)$ surface-symmetry frame matching ($\|P_L P_R - W_{\mathrm{whole}}\| < 10^{-14}$), generates maximal two-sided Bell entanglement (subsystem purity $1/2$, $1.0\text{ bit}$), produces a $0.828\text{ V}$ built-in silicon $p\text{-}n$ junction potential at $300\text{ K}$, achieves $88.2\%$ critical-coupling multi-pass torus infrared absorption against a $0.498\%$ single-pass planar wafer ceiling, and yields a $4\times$ dense matrix FLOP speedup with $50\%$ SRAM reduction and $\sqrt{M}$ perimeter cooling gain bounded below by Landauer's $2.87\times 10^{-21}\text{ J/bit}$ erasure floor. All finite-dimensional, lattice-regularized, and parameterized multiscale stages are machine-checked, whereas constructing the infinite-volume continuum quantum Yang--Mills measure on $\mathbb{R}^4$ as lattice spacing $a \to 0^+$ remains an open mathematical problem.
+Non-perturbative four-dimensional $SU(3)$ gauge theory, relational null-cone gravity, quantum information transport, and sub-wavelength semiconductor-chip architectures are conventionally treated in separate, theorem-fragmented formalisms, obscuring the single block-spectral operator pipeline that governs them all. Here we formulate the finite-volume and multiscale $SU(3)$ gauge dynamics as an unbroken six-stage operator pipeline---progressing from five-channel holding-disc phase space and diameter split-disc edge-mode gluing through block-Schur baseline subtraction, relational Strang--Trotter clock evolution, dyadic renormalization contraction, and physical hardware-thermodynamic realizations---and verify all core algebraic, matrix, and calculus links in Lean~4 (\texttt{YM201}--\texttt{YM215}, zero custom axioms). Across verified benchmarks, $U(1)$ baseline subtraction eliminates the $65.4505$ cavity glare to machine precision while isolating the non-abelian paramagnetic binding shift $-0.3743$ per transverse mode and $2\times 2$ plaquette non-commutativity $\delta_{2\times 2}=0.9860$; splitting the holding disc along an interior seam cancels opposite chiral half-disc charges $(-2,+2)$, enforces exact $SU(3)$ surface-symmetry frame matching ($\|P_L P_R - W_{\mathrm{whole}}\| < 10^{-14}$), generates maximal two-sided Bell entanglement (subsystem purity $1/2$, $1.0\text{ bit}$), produces a $0.828\text{ V}$ built-in silicon $p\text{-}n$ junction potential at $300\text{ K}$, achieves $88.2\%$ critical-coupling multi-pass torus infrared absorption against a $0.498\%$ single-pass planar wafer ceiling, and yields a $4\times$ dense matrix FLOP speedup with $50\%$ SRAM reduction and $\sqrt{M}$ perimeter cooling gain bounded below by Landauer's $2.87\times 10^{-21}\text{ J/bit}$ erasure floor. All finite-dimensional, lattice-regularized, and parameterized multiscale stages are machine-checked, whereas constructing the infinite-volume continuum quantum Yang--Mills measure on $\mathbb{R}^4$ as lattice spacing $a \to 0^+$ remains an open mathematical problem.
 \end{abstract}
 
 \vspace{0.3em}
@@ -206,7 +206,7 @@ P_L' P_R' = U_{\mathrm{top}} g_L^{-1} W_{\mathrm{cut}}^{-1} W_{\mathrm{cut}} g_R
 = U_{\mathrm{top}} \left(g_L^{-1} g_R\right) U_{\mathrm{bot}}^{-1} = W_{\mathrm{whole}}
 \quad\Longleftrightarrow\quad g_L = g_R.
 \end{equation}
-Equation~\eqref{eq:seam-frame-matching} is the exact non-abelian gauge prototype of the null-cone horizon edge-mode gluing constraint $Q_L(\Gamma) + Q_R(\Gamma) = 0$ in~\cite{Chandrasekaran2026NullCone}: on a single uncut disc, interior gauge transformations cancel invisibly, whereas splitting the disc promotes $g_L = g_R$ to a physical surface-symmetry matching condition across the seam (`YM215` Theorem~1; verified numerically on Haar-random $SU(3)$ matrices to $\|P_L P_R - W_{\mathrm{whole}}\|_{\mathrm F} < 10^{-14}$ while mismatched frames yield $\mathcal O(1)$ defect).
+Equation~\eqref{eq:seam-frame-matching} is the exact non-abelian gauge prototype of the null-cone horizon edge-mode gluing constraint $Q_L(\Gamma) + Q_R(\Gamma) = 0$ in~\cite{Chandrasekaran2026NullCone}: on a single uncut disc, interior gauge transformations cancel invisibly, whereas splitting the disc promotes $g_L = g_R$ to a physical surface-symmetry matching condition across the seam (\texttt{YM215} Theorem~1; verified numerically on Haar-random $SU(3)$ matrices to $\|P_L P_R - W_{\mathrm{whole}}\|_{\mathrm F} < 10^{-14}$ while mismatched frames yield $\mathcal O(1)$ defect).
 
 Third, \textbf{parity-blind whole-disc observables split into opposite chiral dipoles}. Any odd angular mode such as $\sin\theta$ integrates to zero over the full holding disc $[-\pi,\pi]$, hiding internal circulation from full-domain trace sensors. Splitting the domain at $\Gamma = \{0,\pi\}$ exposes two equal and opposite chiral half-disc charges:
 \begin{equation}
@@ -265,7 +265,7 @@ In four-dimensional lattice gauge theory, raw finite-cavity zero-point energy is
 &&\text{(two-dimensional plaquette cocycle non-commutativity vs.\ $\delta_{1\mathrm D}=0$)}. \label{eq:ym-cocycle}
 \end{align}
 \end{subequations}
-Because one-dimensional paths carry zero area cocycle ($\delta_{1\mathrm D} = 0$), a pure 1D chain cannot sustain non-abelian flux-tube confinement, whereas two-dimensional plaquettes on the holding disc lock in strictly positive adjoint commutator curvature (`YM196`, `YM204`, `YM205`).
+Because one-dimensional paths carry zero area cocycle ($\delta_{1\mathrm D} = 0$), a pure 1D chain cannot sustain non-abelian flux-tube confinement, whereas two-dimensional plaquettes on the holding disc lock in strictly positive adjoint commutator curvature (\texttt{YM196}, \texttt{YM204}, \texttt{YM205}).
 
 % ==============================================================================
 \section{Operator algebra, relational time-slicing, and multiscale convergence}
@@ -280,9 +280,9 @@ Promoting the reduced disc variables to quantum operators requires advancing sta
 \qquad
 S_{\mathrm{Strang}}(\tau) \coloneqq e^{-\frac{\tau}{2} A}\, e^{-\tau B}\, e^{-\frac{\tau}{2} A} = S_{\mathrm{Strang}}(\tau)^\dagger.
 \end{equation}
-The symmetric Strang--Trotter sandwich $S_{\mathrm{Strang}}(\tau)$ is identically Hermitian at every finite step size $\tau > 0$ (`YM213` Theorem~1), guaranteeing positive spectral weights $e^{-\tau E_n} > 0$ on the Osterwalder--Schrader physical Hilbert space.
+The symmetric Strang--Trotter sandwich $S_{\mathrm{Strang}}(\tau)$ is identically Hermitian at every finite step size $\tau > 0$ (\texttt{YM213} Theorem~1), guaranteeing positive spectral weights $e^{-\tau E_n} > 0$ on the Osterwalder--Schrader physical Hilbert space.
 
-Within a globally stationary total state $(H_{\mathrm{clock}} + H_{\mathrm{sys}})|\Psi\rangle = 0$, conditioning on a relational rim-phase pointer $|t\rangle$ induces standard unitary Schr\"odinger evolution on the holding disc, while Lorentzian boosts $\phi \neq 0$ dilate spinor proper time by $\cosh\phi > 1$ (`YM213` Theorem~2). Across dyadic scale doublings $L_k = 2^k a$, running-coupling telescoping (`YM206`--`YM209`) contracts block polymer remainders geometrically whenever the one-step Schur contraction ratio satisfies $\rho_{\mathrm{block}} < 1$.
+Within a globally stationary total state $(H_{\mathrm{clock}} + H_{\mathrm{sys}})|\Psi\rangle = 0$, conditioning on a relational rim-phase pointer $|t\rangle$ induces standard unitary Schr\"odinger evolution on the holding disc, while Lorentzian boosts $\phi \neq 0$ dilate spinor proper time by $\cosh\phi > 1$ (\texttt{YM213} Theorem~2). Across dyadic scale doublings $L_k = 2^k a$, running-coupling telescoping (\texttt{YM206}--\texttt{YM209}) contracts block polymer remainders geometrically whenever the one-step Schur contraction ratio satisfies $\rho_{\mathrm{block}} < 1$.
 
 % ==============================================================================
 \section{Physical observables, quantum information, and silicon-thermal limits}
@@ -294,7 +294,7 @@ We now collect the concrete physical outputs of the split-disc pipeline across s
 \subsection{Gravity, quantum computing, semiconductors, chip architecture, and thermal bounds}
 \label{subsec:six-tech-domains}
 
-\paragraph{1. Gravity and horizon rotational/shear bounds (`YM214`, `YM215`).}
+\paragraph{1. Gravity and horizon rotational/shear bounds (\texttt{YM214}, \texttt{YM215}).}
 On any static conservative potential $\Phi$, closed-loop work vanishes identically, $\sum_{k=0}^{N-1} m(\Phi(x_k)-\Phi(x_{k+1})) = 0$, ruling out static gravitational perpetual motion. Genuine gravitational work arises solely from open Virial contraction ($\Delta E_{\mathrm{rad}} = (U_0-U_1)/2 > 0$), Kerr frame-dragging bounded by the Christodoulou--Hawking irreducible mass law $M^2 = M_{\mathrm{irr}}^2 + J^2/(4 G_{\mathrm N}^2 M_{\mathrm{irr}}^2)$:
 \begin{equation}
 \label{eq:penrose-bound}
@@ -302,7 +302,7 @@ On any static conservative potential $\Phi$, closed-loop work vanishes identical
 \end{equation}
 pure-vacuum Weyl-shear optical magnification $I_0/(1-\gamma_1^2-\gamma_2^2) > I_0$, and impedance-matched quadrupole tidal transduction $P_{\mathrm{load}}(b_e) \le F^2/(8 b_m)$ attained at $b_e = b_m$.
 
-\paragraph{2. Quantum computing: two-half-disc thermofield and Bell qubit entanglement (`YM215`).}
+\paragraph{2. Quantum computing: two-half-disc thermofield and Bell qubit entanglement (\texttt{YM215}).}
 Splitting a pure two-mode state $|\Psi_{LR}\rangle = c|0_L 0_R\rangle + s|1_L 1_R\rangle$ ($c^2 + s^2 = 1$) across the diameter cut $\Gamma$ yields reduced single-half density matrix $\rho_L = \Tr_R |\Psi_{LR}\rangle\langle\Psi_{LR}| = \operatorname{diag}(c^2, s^2)$ whose purity obeys the exact algebraic identity
 \begin{equation}
 \label{eq:bell-purity}
@@ -312,15 +312,15 @@ Splitting a pure two-mode state $|\Psi_{LR}\rangle = c|0_L 0_R\rangle + s|1_L 1_
 \end{equation}
 Thus cutting the symmetric ground state ($c^2 = s^2 = 1/2$) converts one pure whole-disc state into an exact maximally entangled Bell pair ($S_{\mathrm{vN}}(\rho_L) = 1\text{ bit}$), matching the two-sided horizon thermofield construction of~\cite{Chandrasekaran2026NullCone} Eq.~(5.48).
 
-\paragraph{3. Semiconductor physics: $p\text{-}n$ split-disc rectification and orthogonal toroidal IR harvesters (`YM212`, `YM215`).}
+\paragraph{3. Semiconductor physics: $p\text{-}n$ split-disc rectification and orthogonal toroidal IR harvesters (\texttt{YM212}, \texttt{YM215}).}
 Chemically splitting an intrinsic semiconductor wafer ($n_i > 0$) across $\Gamma$ into acceptor-doped $p$-type ($N_A > n_i$) and donor-doped $n$-type ($N_D > n_i$) halves creates a strictly positive built-in electrostatic barrier across the depletion seam:
 \begin{equation}
 \label{eq:pn-voltage}
 V_{\mathrm{bi}} = V_T \ln\!\left(\frac{N_A N_D}{n_i^2}\right) > 0, \qquad V_T = \frac{k_{\mathrm B} T}{q_e}.
 \end{equation}
-For silicon at $T=300\text{ K}$ ($V_T = 25.85\text{ mV}$, $n_i = 10^{10}\text{ cm}^{-3}$, $N_A = N_D = 10^{17}\text{ cm}^{-3}$), Eq.~\eqref{eq:pn-voltage} yields $V_{\mathrm{bi}} = 0.828\text{ V}$, enabling diode rectification; analogously, cutting a conductive ring creates a capacitive split-ring THz/IR resonator ($\omega_0 = 1/\sqrt{LC}$). Furthermore, folding the split junction onto a multi-pass toroidal waveguide decouples photon absorption path $N_{\mathrm{lap}} L_d$ from carrier collection thickness $L_d$: at critical time-matching $\tau_{\mathrm{rad}} = \tau_{\mathrm{abs}}$ over $N_{\mathrm{lap}}=12$ laps ($\alpha L_d = 0.005$), infrared harvesting efficiency reaches $88.2\%$ compared to the $0.498\%$ single-pass planar wafer ceiling (`YM212`), while remainig strictly bounded by the First Law ($0 \le \eta < 1$) and Carnot's limit $\eta_{\mathrm{rect}} \le 1 - T_c/T_h$.
+For silicon at $T=300\text{ K}$ ($V_T = 25.85\text{ mV}$, $n_i = 10^{10}\text{ cm}^{-3}$, $N_A = N_D = 10^{17}\text{ cm}^{-3}$), Eq.~\eqref{eq:pn-voltage} yields $V_{\mathrm{bi}} = 0.828\text{ V}$, enabling diode rectification; analogously, cutting a conductive ring creates a capacitive split-ring THz/IR resonator ($\omega_0 = 1/\sqrt{LC}$). Furthermore, folding the split junction onto a multi-pass toroidal waveguide decouples photon absorption path $N_{\mathrm{lap}} L_d$ from carrier collection thickness $L_d$: at critical time-matching $\tau_{\mathrm{rad}} = \tau_{\mathrm{abs}}$ over $N_{\mathrm{lap}}=12$ laps ($\alpha L_d = 0.005$), infrared harvesting efficiency reaches $88.2\%$ compared to the $0.498\%$ single-pass planar wafer ceiling (\texttt{YM212}), while remainig strictly bounded by the First Law ($0 \le \eta < 1$) and Carnot's limit $\eta_{\mathrm{rect}} \le 1 - T_c/T_h$.
 
-\paragraph{4. Chip architecture and thermal limits (`YM215`).}
+\paragraph{4. Chip architecture and thermal limits (\texttt{YM215}).}
 Partitioning an $N\times N$ monolithic compute array along an orthogonal Schur seam ($B_{\mathrm{orth}} = 0$ after baseline decoupling) into two $(N/2)\times(N/2)$ chiplets reduces dense cubic matrix-multiply FLOPs and quadratic SRAM footprint simultaneously:
 \begin{subequations}
 \label{eq:chiplet-thermal}
@@ -352,11 +352,11 @@ Table~\ref{tab:six-pipelines} summarizes how the exact same five pipeline stages
 \midrule
 \textbf{4D Yang--Mills} & $SU(3)$ 3-spoke disc, Wilson plaquettes & $U(1)$ cavity tare $65.4505 \to 0$ & Seam holonomy $g_L=g_R$; $(-2,+2)$ & Strang--Trotter \& dyadic RG contraction & $\Delta F_{\mathrm{para}}/d=-0.3743$; $a\to 0^+$ on $\mathbb R^4$ open \\
 \addlinespace[2pt]
-\textbf{Riemann (`RH`)} & Prime-weighted wavepacket $\Omega$ & Anchor $|b\rangle\mathbf 1^{\mathsf T}$ subtraction ($94.70\%$) & $K_{\mathrm{half}}+K_{\mathrm{half}}^{\mathsf T}=4T_{\mathrm{ch}}$ & Exterior wedge \& dispersion certificate & Superdiag $1.22\times 10^{-55}$; global `RH` open \\
+\textbf{Riemann (\texttt{RH})} & Prime-weighted wavepacket $\Omega$ & Anchor $|b\rangle\mathbf 1^{\mathsf T}$ subtraction ($94.70\%$) & $K_{\mathrm{half}}+K_{\mathrm{half}}^{\mathsf T}=4T_{\mathrm{ch}}$ & Exterior wedge \& dispersion certificate & Superdiag $1.22\times 10^{-55}$; global \texttt{RH} open \\
 \addlinespace[2pt]
-\textbf{Hodge (`Hodge`)} & $\mathrm{Spin}(8)$ / $CY_4$ cohomological cone & $\mathrm{Sp}(8)$ bulk bowl subtraction & Chiral half-spinor $2Z_{\mathrm{CM}}=T_{\mathrm{ch}}$ & Koszul syzygy vector $[1,\dots,426]$ & $\operatorname{diag}(16,432,1152)$; general $X$ open \\
+\textbf{Hodge (\texttt{Hodge})} & $\mathrm{Spin}(8)$ / $CY_4$ cohomological cone & $\mathrm{Sp}(8)$ bulk bowl subtraction & Chiral half-spinor $2Z_{\mathrm{CM}}=T_{\mathrm{ch}}$ & Koszul syzygy vector $[1,\dots,426]$ & $\operatorname{diag}(16,432,1152)$; general $X$ open \\
 \addlinespace[2pt]
-\textbf{Birch--SD (`BSD`)} & Modular $E_4$ / elliptic lattice state & Cassels--Tate skew block reduction & $\det M = \operatorname{Pf}(M)^2$ half-rank & $2$-descent Selmer exact sequence & $\dim\mathrm{Sel}_p = r + \dim\mathrm{Sha}[p]$; finiteness open \\
+\textbf{Birch--SD (\texttt{BSD})} & Modular $E_4$ / elliptic lattice state & Cassels--Tate skew block reduction & $\det M = \operatorname{Pf}(M)^2$ half-rank & $2$-descent Selmer exact sequence & $\dim\mathrm{Sel}_p = r + \dim\mathrm{Sha}[p]$; finiteness open \\
 \addlinespace[2pt]
 \textbf{Navier--Stokes / Chip} & 3D vorticity tube / $N\times N$ die & Pressure-Poisson / Guyan $S=D-B^{\mathsf T}A^{-1}B$ & Helical half-mode / $p\text{-}n$ \& Bell cut & $N=512\dots 8192$ sparse cascade & $4\times$ chiplet FLOPs, $88.2\%$ IR torus; regularity open \\
 \bottomrule
@@ -369,11 +369,11 @@ Table~\ref{tab:six-pipelines} summarizes how the exact same five pipeline stages
 \label{app:lean-ledger}
 % ==============================================================================
 
-All algebraic, matrix, integral, and thermodynamic identities in Sections~\ref{sec:prologue}--\ref{sec:observables-and-hardware} are formally verified in the Lean~4 `YangMillsBlueprint` library with zero `sorry` declarations and strictly standard Lean core axioms (`propext`, `Classical.choice`, `Quot.sound`), audited automatically by `VerifyNoTraps.lean`:
+All algebraic, matrix, integral, and thermodynamic identities in Sections~\ref{sec:prologue}--\ref{sec:observables-and-hardware} are formally verified in the Lean~4 \texttt{YangMillsBlueprint} library with zero \texttt{sorry} declarations and strictly standard Lean core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), audited automatically by \texttt{VerifyNoTraps.lean}:
 \begin{itemize}
-\item \textbf{Subregion gauge-gravity focusing and dyadic lockstep (`YM207`--`YM209`):} Running-coupling telescoping, coupled $SU(3)$ null-cone focusing, temporal-null Polyakov $\mathbb Z_3$ averaging, three-spoke half-angle dispersion $=9$, and Cornell horizon crossover $r_h = \sqrt{\alpha_s/\sigma}$.
-\item \textbf{Condensate mixing, toroidal winding, and multi-wavelength harvesters (`YM210`--`YM212`):} Spontaneous symmetry-breaking radial curvature, Weinberg--Cayley $Z^0/\gamma$ orthogonal mixing, $(p,q)$ toroidal/poloidal winding, $50\%/50\%$ Virial star-birth partition, and multi-pass toroidal absorption beating the single-pass planar wafer ceiling within Carnot bounds.
-\item \textbf{Relational clocks, gravitational work bounds, and split-disc hardware synthesis (`YM213`--`YM215`):} Hermitian Strang--Trotter time-slicing, Page--Wootters rim beat clocks, Feshbach--Schur causal decay widths, conservative closed-loop zero-work theorem, Christodoulou--Penrose rotational ceiling $1-1/\sqrt{2}$, vacuum Sachs Weyl-shear amplification, non-abelian split-disc seam frame matching $g_L=g_R$, conformal shear trace inflation ($\det\gamma=1$, $\Tr\gamma\ge 2$), Bell subsystem purity $\ge 1/2$, $p\text{-}n$ built-in barrier $V_{\mathrm{bi}}>0$, $4\times$ chiplet FLOP reduction, $\sqrt{M}$ perimeter cooling gain, and Landauer's $B k_{\mathrm B} T \ln 2$ erasure bound.
+\item \textbf{Subregion gauge-gravity focusing and dyadic lockstep (\texttt{YM207}--\texttt{YM209}):} Running-coupling telescoping, coupled $SU(3)$ null-cone focusing, temporal-null Polyakov $\mathbb Z_3$ averaging, three-spoke half-angle dispersion $=9$, and Cornell horizon crossover $r_h = \sqrt{\alpha_s/\sigma}$.
+\item \textbf{Condensate mixing, toroidal winding, and multi-wavelength harvesters (\texttt{YM210}--\texttt{YM212}):} Spontaneous symmetry-breaking radial curvature, Weinberg--Cayley $Z^0/\gamma$ orthogonal mixing, $(p,q)$ toroidal/poloidal winding, $50\%/50\%$ Virial star-birth partition, and multi-pass toroidal absorption beating the single-pass planar wafer ceiling within Carnot bounds.
+\item \textbf{Relational clocks, gravitational work bounds, and split-disc hardware synthesis (\texttt{YM213}--\texttt{YM215}):} Hermitian Strang--Trotter time-slicing, Page--Wootters rim beat clocks, Feshbach--Schur causal decay widths, conservative closed-loop zero-work theorem, Christodoulou--Penrose rotational ceiling $1-1/\sqrt{2}$, vacuum Sachs Weyl-shear amplification, non-abelian split-disc seam frame matching $g_L=g_R$, conformal shear trace inflation ($\det\gamma=1$, $\Tr\gamma\ge 2$), Bell subsystem purity $\ge 1/2$, $p\text{-}n$ built-in barrier $V_{\mathrm{bi}}>0$, $4\times$ chiplet FLOP reduction, $\sqrt{M}$ perimeter cooling gain, and Landauer's $B k_{\mathrm B} T \ln 2$ erasure bound.
 \end{itemize}
 
 \paragraph{Mathematical scope boundary.}
