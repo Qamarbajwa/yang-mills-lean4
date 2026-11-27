@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.7.21)  21 NOV 2026 05:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.7.21)  27 NOV 2026 14:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -327,24 +327,24 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (YM_T08_Three_Split_Octant_Cube_Paper.aux)
 \openout1 = `YM_T08_Three_Split_Octant_Cube_Paper.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -413,25 +413,25 @@ File: color.cfg 2016/01/02 v1.6 sample color configuration
 Package color Info: Driver file: pdftex.def on input line 149.
 (C:\Users\arqam\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
 )
-Package hyperref Info: Link coloring ON on input line 31.
+Package hyperref Info: Link coloring ON on input line 29.
  (YM_T08_Three_Split_Octant_Cube_Paper.out)
 (YM_T08_Three_Split_Octant_Cube_Paper.out)
 \@outlinefile=\write3
 \openout3 = `YM_T08_Three_Split_Octant_Cube_Paper.out'.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 34.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 32.
 
 
 (C:\Users\arqam\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 34.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 32.
 
 
 (C:\Users\arqam\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Overfull \hbox (107.72939pt too wide) in paragraph at lines 45--46
+Overfull \hbox (107.72939pt too wide) in paragraph at lines 43--44
 \OT1/cmr/m/n/10 The en-tire al-ge-braic de-duc-tion is cer-ti-fied in Lean 4 wi
 th-out cus-tom ax-ioms (\OT1/cmtt/m/n/10 YM194[]ThreeSplitOctantCubeCert.lean
  []
@@ -444,7 +444,7 @@ th-out cus-tom ax-ioms (\OT1/cmtt/m/n/10 YM194[]ThreeSplitOctantCubeCert.lean
 \openout4 = `YM_T08_Three_Split_Octant_Cube_Paper.toc'.
 
  [2]
-Overfull \hbox (1.45454pt too wide) detected at line 89
+Overfull \hbox (1.45454pt too wide) detected at line 87
 \OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 s[]; s[]; s[]\OT1/cmr/m/n/10.95 ) \OMS/
 cmsy/m/n/10.95 2 f\OT1/cmr/m/n/10.95 (+\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95
  +\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 +)\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n
@@ -465,7 +465,7 @@ L/cmm/m/it/10.95 ; \OMS/cmsy/m/n/10.95 ^^@\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10
  []
 
 
-Overfull \hbox (141.35823pt too wide) in paragraph at lines 99--113
+Overfull \hbox (141.35823pt too wide) in paragraph at lines 97--111
  [][] 
  []
 
@@ -473,7 +473,7 @@ Overfull \hbox (141.35823pt too wide) in paragraph at lines 99--113
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [3]
-Overfull \hbox (83.22827pt too wide) in paragraph at lines 136--150
+Overfull \hbox (83.22827pt too wide) in paragraph at lines 134--148
  [][] 
  []
 
@@ -483,18 +483,18 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 [4]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 165.
+(hyperref)                removing `math shift' on input line 163.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\to' on input line 165.
+(hyperref)                removing `\to' on input line 163.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 165.
+(hyperref)                removing `math shift' on input line 163.
 
 
-Overfull \hbox (16.11594pt too wide) in paragraph at lines 167--168
+Overfull \hbox (16.11594pt too wide) in paragraph at lines 165--166
 \OT1/cmr/m/n/10.95 To ad-dress the re-main-ing Clay bound-ary, we tested the ph
 ys-i-cal trans-fer ma-trix $\OML/cmm/m/it/10.95 T\OT1/cmr/m/n/10.95 (\OML/cmm/m
 /it/10.95 a\OT1/cmr/m/n/10.95 ) = [](\OMS/cmsy/m/n/10.95 ^^@\OML/cmm/m/it/10.95
@@ -502,12 +502,12 @@ ys-i-cal trans-fer ma-trix $\OML/cmm/m/it/10.95 T\OT1/cmr/m/n/10.95 (\OML/cmm/m
  []
 
 
-Overfull \hbox (79.23804pt too wide) in paragraph at lines 175--186
+Overfull \hbox (79.23804pt too wide) in paragraph at lines 173--184
  [][] 
  []
 
 
-Overfull \hbox (189.9372pt too wide) in paragraph at lines 198--199
+Overfull \hbox (189.9372pt too wide) in paragraph at lines 196--197
 []\OT1/cmtt/m/n/10.95 YM194[]ThreeSplitOctantCubeCert.lean\OT1/cmr/m/n/10.95 : 
 Proves \OT1/cmtt/m/n/10.95 octant[]cube[]partition[]of[]unity\OT1/cmr/m/n/10.95
  , \OT1/cmtt/m/n/10.95 homochiral[]triad[]energy[]cancellation\OT1/cmr/m/n/10.9
@@ -515,21 +515,21 @@ Proves \OT1/cmtt/m/n/10.95 octant[]cube[]partition[]of[]unity\OT1/cmr/m/n/10.95
  []
 
 
-Overfull \hbox (36.48656pt too wide) in paragraph at lines 198--199
+Overfull \hbox (36.48656pt too wide) in paragraph at lines 196--197
 \OT1/cmtt/m/n/10.95 abelian[]vs[]nonabelian[]octant[]dichotomy\OT1/cmr/m/n/10.9
 5 , and \OT1/cmtt/m/n/10.95 three[]split[]spectral[]isolation[]synthesis\OT1/cm
 r/m/n/10.95 . 
  []
 
 
-Overfull \hbox (25.55508pt too wide) in paragraph at lines 199--200
+Overfull \hbox (25.55508pt too wide) in paragraph at lines 197--198
 []\OT1/cmtt/m/n/10.95 YM195[]QuaternionicFiberBundleQuotientCert.lean\OT1/cmr/m
 /n/10.95 : Proves \OT1/cmtt/m/n/10.95 gribov[]abelian[]confinement\OT1/cmr/m/n/
 10.95 ,
  []
 
 
-Overfull \hbox (211.44626pt too wide) in paragraph at lines 199--200
+Overfull \hbox (211.44626pt too wide) in paragraph at lines 197--198
 \OT1/cmtt/m/n/10.95 schur[]quotient[]gribov[]immunity\OT1/cmr/m/n/10.95 , \OT1/
 cmtt/m/n/10.95 reflection[]positivity[]on[]quotient\OT1/cmr/m/n/10.95 , and \OT
 1/cmtt/m/n/10.95 quaternionic[]fiber[]bundle[]continuum[]synthesis\OT1/cmr/m/n/
@@ -548,7 +548,7 @@ s not changed.
 Here is how much of TeX's memory you used:
  10459 strings out of 467871
  160971 string characters out of 5418376
- 585728 words of memory out of 5000000
+ 585642 words of memory out of 5000000
  39178 multiletter control sequences out of 15000+600000
  640602 words of font info for 90 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -571,7 +571,7 @@ blic/amsfonts/cm/cmsy10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts
 /type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/arqam/AppData/Local/Programs/MiKT
 eX/fonts/type1/public/amsfonts/cm/cmtt10.pfb><C:/Users/arqam/AppData/Local/Prog
 rams/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on YM_T08_Three_Split_Octant_Cube_Paper.pdf (6 pages, 225992 byt
+Output written on YM_T08_Three_Split_Octant_Cube_Paper.pdf (6 pages, 225520 byt
 es).
 PDF statistics:
  178 PDF objects out of 1000 (max. 8388607)

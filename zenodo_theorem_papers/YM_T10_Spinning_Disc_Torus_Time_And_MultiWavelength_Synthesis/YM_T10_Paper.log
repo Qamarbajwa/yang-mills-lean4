@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.7.21)  27 NOV 2026 13:34
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.7.21)  27 NOV 2026 14:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -339,24 +339,24 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (YM_T10_Paper.aux)
 \openout1 = `YM_T10_Paper.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -420,119 +420,119 @@ File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 
 LaTeX Font Warning: Font shape `OT1/cmtt/m/scsl' undefined
-(Font)              using `OT1/cmtt/m/sc' instead on input line 33.
+(Font)              using `OT1/cmtt/m/sc' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/b/n' undefined
-(Font)              using `OT1/cmtt/m/n' instead on input line 33.
+(Font)              using `OT1/cmtt/m/n' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/b/it' undefined
-(Font)              using `OT1/cmtt/b/n' instead on input line 33.
+(Font)              using `OT1/cmtt/b/n' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/b/sl' undefined
-(Font)              using `OT1/cmtt/b/it' instead on input line 33.
+(Font)              using `OT1/cmtt/b/it' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/b/scit' undefined
-(Font)              using `OT1/cmtt/b/sc' instead on input line 33.
+(Font)              using `OT1/cmtt/b/sc' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/b/sc' undefined
-(Font)              using `OT1/cmtt/b/n' instead on input line 33.
+(Font)              using `OT1/cmtt/b/n' instead on input line 31.
 
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 33.
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 31.
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/it' in size <10.95> not available
-(Font)              Font shape `OT1/cmtt/m/it' tried instead on input line 33.
+(Font)              Font shape `OT1/cmtt/m/it' tried instead on input line 31.
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/sl' in size <10.95> not available
-(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 33.
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 31.
 
 LaTeX Font Warning: Font shape `OT1/cmtt/bx/scsl' undefined
-(Font)              using `OT1/cmtt/bx/sc' instead on input line 33.
+(Font)              using `OT1/cmtt/bx/sc' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/bx/sc' undefined
-(Font)              using `OT1/cmtt/bx/n' instead on input line 33.
+(Font)              using `OT1/cmtt/bx/n' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/sbx/sc' undefined
-(Font)              using `OT1/cmtt/bx/sc' instead on input line 33.
+(Font)              using `OT1/cmtt/bx/sc' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/sbx/n' undefined
-(Font)              using `OT1/cmtt/bx/n' instead on input line 33.
+(Font)              using `OT1/cmtt/bx/n' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/sbx/it' undefined
-(Font)              using `OT1/cmtt/bx/it' instead on input line 33.
+(Font)              using `OT1/cmtt/bx/it' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/sbx/sl' undefined
-(Font)              using `OT1/cmtt/bx/sl' instead on input line 33.
+(Font)              using `OT1/cmtt/bx/sl' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/bx/scsl' undefined
-(Font)              using `OT1/cmtt/bx/sc' instead on input line 33.
+(Font)              using `OT1/cmtt/bx/sc' instead on input line 31.
 
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/sc' in size <10.95> not available
-(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 33.
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 31.
 
 LaTeX Font Warning: Font shape `OT1/cmtt/bc/sc' undefined
-(Font)              using `OT1/cmtt/c/sc' instead on input line 33.
+(Font)              using `OT1/cmtt/c/sc' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/c/n' undefined
-(Font)              using `OT1/cmtt/m/n' instead on input line 33.
+(Font)              using `OT1/cmtt/m/n' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/c/it' undefined
-(Font)              using `OT1/cmtt/c/n' instead on input line 33.
+(Font)              using `OT1/cmtt/c/n' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/c/sl' undefined
-(Font)              using `OT1/cmtt/c/it' instead on input line 33.
+(Font)              using `OT1/cmtt/c/it' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/c/scit' undefined
-(Font)              using `OT1/cmtt/c/sc' instead on input line 33.
+(Font)              using `OT1/cmtt/c/sc' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/c/sc' undefined
-(Font)              using `OT1/cmtt/c/n' instead on input line 33.
+(Font)              using `OT1/cmtt/c/n' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/lc/sc' undefined
-(Font)              using `OT1/cmtt/c/sc' instead on input line 33.
+(Font)              using `OT1/cmtt/c/sc' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/lc/n' undefined
-(Font)              using `OT1/cmtt/c/n' instead on input line 33.
+(Font)              using `OT1/cmtt/c/n' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/lc/it' undefined
-(Font)              using `OT1/cmtt/c/it' instead on input line 33.
+(Font)              using `OT1/cmtt/c/it' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/c/sl' undefined
-(Font)              using `OT1/cmtt/c/it' instead on input line 33.
+(Font)              using `OT1/cmtt/c/it' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/lc/it' undefined
-(Font)              using `OT1/cmtt/c/it' instead on input line 33.
+(Font)              using `OT1/cmtt/c/it' instead on input line 31.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/c/scit' undefined
-(Font)              using `OT1/cmtt/c/sc' instead on input line 33.
+(Font)              using `OT1/cmtt/c/sc' instead on input line 31.
 
 LaTeX Font Info:    Font shape `OT1/cmtt/m/ui' in size <10.95> not available
-(Font)              Font shape `OT1/cmtt/m/it' tried instead on input line 33.
+(Font)              Font shape `OT1/cmtt/m/it' tried instead on input line 31.
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/ui' in size <10.95> not available
-(Font)              Font shape `OT1/cmtt/m/it' tried instead on input line 33.
+(Font)              Font shape `OT1/cmtt/m/it' tried instead on input line 31.
 
 LaTeX Font Warning: Font shape `OT1/cmtt/m/In' undefined
-(Font)              using `OT1/cmtt/m/n' instead on input line 33.
+(Font)              using `OT1/cmtt/m/n' instead on input line 31.
 
 (C:\Users\arqam\AppData\Local\Programs\MiKTeX\tex/latex/graphics\color.sty
 Package: color 2025/01/14 v1.3e Standard LaTeX Color (DPC)
@@ -543,177 +543,160 @@ File: color.cfg 2016/01/02 v1.6 sample color configuration
 Package color Info: Driver file: pdftex.def on input line 149.
 (C:\Users\arqam\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
 )
-Package hyperref Info: Link coloring ON on input line 33.
+Package hyperref Info: Link coloring ON on input line 31.
  (YM_T10_Paper.out) (YM_T10_Paper.out)
 \@outlinefile=\write3
 \openout3 = `YM_T10_Paper.out'.
 
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <17.28> not available
-(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 36.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 36.
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 34.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 34.
 
 
 (C:\Users\arqam\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 36.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 34.
 
 
 (C:\Users\arqam\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Underfull \hbox (badness 2856) in paragraph at lines 40--41
-[]\OT1/cmr/m/n/10 First (\OT1/cmtt/m/n/10 YM208\OT1/cmr/m/n/10 --\OT1/cmtt/m/n/
-10 YM209\OT1/cmr/m/n/10 ), we for-mal-ize temporal-null gauge elec-tric tran-si
--tions, $\U/msb/m/n/10 Z[]$
- []
-
-
-Underfull \hbox (badness 2073) in paragraph at lines 40--41
-\OT1/cmr/m/n/10 Polyakov cen-ter av-er-ag-ing (zero one-point trace along-side 
-ex-act two-point cor-re-la-
- []
-
-
-Underfull \hbox (badness 2401) in paragraph at lines 40--41
-\OT1/cmr/m/n/10 tor preser-va-tion), dyadic wavelength-to-decay lock-step, half
--angle $\OML/cmm/m/it/10 SU\OT1/cmr/m/n/10 (3)$ dis-per-sion
- []
+LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10> not available
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 39.
 
 [1
 
-{C:/Users/arqam/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]
+{C:/Users/arqam/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}] [2]
 (YM_T10_Paper.toc)
 \tf@toc=\write4
 \openout4 = `YM_T10_Paper.toc'.
 
- [2]
+ [3]
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <14.4> not available
-(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 66.
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 70.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 66.
+(hyperref)                removing `math shift' on input line 70.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 66.
+(hyperref)                removing `subscript' on input line 70.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 66.
+(hyperref)                removing `math shift' on input line 70.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 75.
+(hyperref)                removing `math shift' on input line 79.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 75.
+(hyperref)                removing `subscript' on input line 79.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 75.
-
-[3]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 92.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 92.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 92.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 92.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 92.
+(hyperref)                removing `math shift' on input line 79.
 
 [4]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 110.
+(hyperref)                removing `math shift' on input line 96.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 110.
+(hyperref)                removing `math shift' on input line 96.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 110.
+(hyperref)                removing `math shift' on input line 96.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 124.
+(hyperref)                removing `superscript' on input line 96.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\times' on input line 124.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 124.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 124.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 124.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 126.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\times' on input line 126.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 126.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 137.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 137.
+(hyperref)                removing `math shift' on input line 96.
 
 [5]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 150.
+(hyperref)                removing `math shift' on input line 114.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 150.
+(hyperref)                removing `superscript' on input line 114.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 114.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 128.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\times' on input line 128.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 128.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 128.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 128.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 130.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\times' on input line 130.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 130.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 141.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 141.
 
 [6]
-Underfull \hbox (badness 1454) in paragraph at lines 180--181
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 154.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 154.
+
+[7]
+Underfull \hbox (badness 1454) in paragraph at lines 184--185
 []\OT1/cmr/bx/n/10.95 Dynamic Feshbach-Schur De-cay Width and Crit-i-cal Time-R
 ate Match-
  []
 
 
-Underfull \hbox (badness 1173) in paragraph at lines 180--181
+Underfull \hbox (badness 1173) in paragraph at lines 184--185
 \OT1/cmr/bx/n/10.95 ing: \OT1/cmr/m/n/10.95 Elim-i-nat-ing a con-tin-uum bath a
 t $\OML/cmm/m/it/10.95 E[]$ \OT1/cmr/m/n/10.95 with causal reg-u-la-tor $\OML/c
 mm/m/it/10.95 " > \OT1/cmr/m/n/10.95 0$ via
  []
 
-LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10> not available
-(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 205.
-[7] (YM_T10_Paper.aux)
+[8] (YM_T10_Paper.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -726,40 +709,41 @@ Package rerunfilecheck Info: File `YM_T10_Paper.out' has not changed.
 (rerunfilecheck)             Checksum: 10494DB7F3ED9331FD9307315EA2DAC2;6229.
  ) 
 Here is how much of TeX's memory you used:
- 10583 strings out of 467871
- 162621 string characters out of 5418376
- 590573 words of memory out of 5000000
- 39271 multiletter control sequences out of 15000+600000
- 641756 words of font info for 96 fonts, out of 8000000 for 9000
+ 10586 strings out of 467871
+ 162649 string characters out of 5418376
+ 590496 words of memory out of 5000000
+ 39272 multiletter control sequences out of 15000+600000
+ 642091 words of font info for 97 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,11n,79p,1867b,551s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,1485b,551s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\arqam\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm
-1095.pk><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfon
-ts/cm/cmbx10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/publ
-ic/amsfonts/cm/cmbx12.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/t
-ype1/public/amsfonts/cm/cmex10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTe
-X/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/arqam/AppData/Local/Progr
-ams/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/arqam/AppData/Lo
-cal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/arqam/Ap
-pData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/
-arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C
-:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr1
-0.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts
-/cm/cmr12.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/
-amsfonts/cm/cmr6.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/
-public/amsfonts/cm/cmr7.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts
-/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTe
-X/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/arqam/AppData/Local/Progr
-ams/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/arqam/AppData/Loc
-al/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/arqam/App
-Data/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/a
-rqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb><C
-:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt
-12.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfont
-s/symbols/msbm10.pfb>
-Output written on YM_T10_Paper.pdf (7 pages, 315235 bytes).
+1095.pk> <C:\Users\arqam\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
+0\tcrm1000.pk><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/
+amsfonts/cm/cmbx10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type
+1/public/amsfonts/cm/cmbx12.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/f
+onts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/arqam/AppData/Local/Programs
+/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/arqam/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/arqam/AppD
+ata/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/ar
+qam/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/
+Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.
+pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/c
+m/cmr10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/am
+sfonts/cm/cmr12.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/p
+ublic/amsfonts/cm/cmr6.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/
+type1/public/amsfonts/cm/cmr7.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX
+/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/arqam/AppData/Local/Programs
+/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/arqam/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/arqam/AppDa
+ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/arq
+am/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/U
+sers/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.
+pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/c
+m/cmtt12.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/a
+msfonts/symbols/msbm10.pfb>
+Output written on YM_T10_Paper.pdf (8 pages, 320761 bytes).
 PDF statistics:
- 266 PDF objects out of 1000 (max. 8388607)
- 50 named destinations out of 1000 (max. 500000)
+ 275 PDF objects out of 1000 (max. 8388607)
+ 51 named destinations out of 1000 (max. 500000)
  137 words of extra memory for PDF output out of 10000 (max. 10000000)
 

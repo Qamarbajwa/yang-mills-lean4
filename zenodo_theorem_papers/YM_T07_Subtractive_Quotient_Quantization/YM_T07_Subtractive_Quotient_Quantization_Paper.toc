@@ -1,0 +1,12 @@
+\contentsline {section}{\numberline {1}Introduction: The Fifty-Year Additive Trap}{3}{section.1}%
+\contentsline {section}{\numberline {2}The Quaternionic Geometry of $\mathbb {R}^4 = \mathbb {H}$}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Cartan Decomposition of the Gauge Field}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}The Commutator Exclusion Theorem}{4}{subsection.2.2}%
+\contentsline {section}{\numberline {3}The Subtractive Schur Complement on Euclidean Fock Space}{5}{section.3}%
+\contentsline {subsection}{\numberline {3.1}The Schur Complement Tare}{5}{subsection.3.1}%
+\contentsline {section}{\numberline {4}Numerical Verification Across $R \in [2.0, 50.0]$}{5}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Analysis of the Numerical Results}{6}{subsection.4.1}%
+\contentsline {section}{\numberline {5}Formal Lean 4 Certification (\texttt {YM193})}{6}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Certified Theorems}{6}{subsection.5.1}%
+\contentsline {section}{\numberline {6}Epistemic Candour: Exact Boundaries}{7}{section.6}%
+\contentsline {section}{\numberline {7}Conclusion}{7}{section.7}%

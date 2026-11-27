@@ -1,17 +1,17 @@
-\contentsline {section}{\numberline {1}Introduction and Scope of Formal Certification}{3}{section.1}%
-\contentsline {section}{\numberline {2}Temporal-Null Gauge, $\mathbb {Z}_3$ Polyakov Loops, and Dyadic Wavelength Lockstep (\texttt {YM208})}{3}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Temporal-Null Electric Transitions}{3}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}$\mathbb {Z}_3$ Center Null Average vs. Positive Two-Point Correlator}{4}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}Dyadic Wavelength Lockstep and Mobius Zero-Mode Exclusion}{4}{subsection.2.3}%
-\contentsline {section}{\numberline {3}Three-Spoke Dispersion, Horizon Crossover, and Micro-Cell Pitch (\texttt {YM209})}{4}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Half-Angle $SU(3)$ Dispersion and $g^2$-Cancelled Uncertainty}{4}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Coordinate Pole vs. Smooth Cornell Horizon Crossover}{5}{subsection.3.2}%
-\contentsline {section}{\numberline {4}Higgs Condensate, $Z^0$ Weinberg-Cayley Mixing, and Short Lifetimes (\texttt {YM210})}{5}{section.4}%
-\contentsline {section}{\numberline {5}Universal $3\times 3$ Cubic Bridge and $(p,q)$ Torus Winding (\texttt {YM211})}{5}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Universal $3\times 3$ Trace-Null Cubic Identity}{5}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Toroidal-Poloidal $(p,q)$ Donut Trajectory and Drift Cancellation}{6}{subsection.5.2}%
-\contentsline {section}{\numberline {6}Star-Birth Virial Split and Multi-Wavelength Torus Harvesting (\texttt {YM212})}{6}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Kelvin-Helmholtz $50\%/50\%$ Virial Split and Gamow Fusion Peak}{6}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Breaking the Collinear Planar Wafer Ceiling on an Orthogonal Torus}{6}{subsection.6.2}%
-\contentsline {section}{\numberline {7}Mathematics of Time: Strang-Trotter, Relational Clocks, and Critical Coupling (\texttt {YM213})}{7}{section.7}%
-\contentsline {section}{\numberline {8}Summary of Machine-Verified Artifacts}{7}{section.8}%
+\contentsline {section}{\numberline {1}Introduction and Scope of Formal Certification}{4}{section.1}%
+\contentsline {section}{\numberline {2}Temporal-Null Gauge, $\mathbb {Z}_3$ Polyakov Loops, and Dyadic Wavelength Lockstep (\texttt {YM208})}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Temporal-Null Electric Transitions}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}$\mathbb {Z}_3$ Center Null Average vs. Positive Two-Point Correlator}{5}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Dyadic Wavelength Lockstep and Mobius Zero-Mode Exclusion}{5}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Three-Spoke Dispersion, Horizon Crossover, and Micro-Cell Pitch (\texttt {YM209})}{5}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Half-Angle $SU(3)$ Dispersion and $g^2$-Cancelled Uncertainty}{5}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Coordinate Pole vs. Smooth Cornell Horizon Crossover}{6}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Higgs Condensate, $Z^0$ Weinberg-Cayley Mixing, and Short Lifetimes (\texttt {YM210})}{6}{section.4}%
+\contentsline {section}{\numberline {5}Universal $3\times 3$ Cubic Bridge and $(p,q)$ Torus Winding (\texttt {YM211})}{6}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Universal $3\times 3$ Trace-Null Cubic Identity}{6}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Toroidal-Poloidal $(p,q)$ Donut Trajectory and Drift Cancellation}{7}{subsection.5.2}%
+\contentsline {section}{\numberline {6}Star-Birth Virial Split and Multi-Wavelength Torus Harvesting (\texttt {YM212})}{7}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Kelvin-Helmholtz $50\%/50\%$ Virial Split and Gamow Fusion Peak}{7}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Breaking the Collinear Planar Wafer Ceiling on an Orthogonal Torus}{7}{subsection.6.2}%
+\contentsline {section}{\numberline {7}Mathematics of Time: Strang-Trotter, Relational Clocks, and Critical Coupling (\texttt {YM213})}{8}{section.7}%
+\contentsline {section}{\numberline {8}Summary of Machine-Verified Artifacts}{8}{section.8}%

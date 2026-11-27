@@ -1,12 +1,11 @@
 {
-  "title": "Spinning Three-Spoke Discs, Toroidal Mobius Winding, Relational Time-Slicing, and Multi-Wavelength Energy Harvesting: A Lean 4 Rosetta Synthesis (YM208-YM213)",
+  "title": "Spinning Three-Spoke Discs, Toroidal Mobius Winding, Relational Time-Slicing, and Multi-Wavelength Energy Harvesting: A Lean 4 Unified Spectral Synthesis (YM208-YM213)",
   "upload_type": "publication",
   "publication_type": "workingpaper",
   "description": "<p>Working paper presenting six machine-checked Lean 4 certificate modules (YM208 through YM213, zero sorry, zero custom axioms), numerical verification probes, and a thermodynamic multi-wavelength toroidal waveguide harvester spinoff.</p><p>Covers temporal-null gauge electric transitions, Z_3 Polyakov center averaging, dyadic wavelength-to-decay lockstep, SU(3) half-angle dispersion, g^2-cancelled electric-magnetic uncertainty floors, smooth Cornell horizon crossover r_h = sqrt(alpha_s / sigma), Mexican-hat Higgs condensates, Z^0-photon Weinberg-Cayley mixing, universal 3x3 trace-null cubic identities bridging SU(3) and 3D Navier-Stokes, non-stagnant (p, q) toroidal-poloidal Mobius trajectories, star-birth Virial/Gamow ignition, orthogonal toroidal IR/THz energy harvesting overcoming the planar mu*L_d ceiling under strict First-Law and Carnot compliance, symmetric Strang-Trotter Hermitian time-stepping, Page-Wootters relational rim clocks, Feshbach-Schur causal decay widths, and critical time-rate matching (tau_c = tau_a).</p><p><strong>Methodology:</strong> In this research investigation, ai is being used as a tool.</p><p><strong>Epistemic Status:</strong> Verified finite mathematics and parameterized operator bridges in Lean 4; all four Clay Millennium Problems remain strictly open mathematical horizons.</p>",
   "creators": [
     {
-      "name": "Munawer, Qamar",
-      "affiliation": "Brandenburg University of Technology Cottbus-Senftenberg"
+      "name": "Munawer, Qamar"
     }
   ],
   "keywords": [
@@ -16,8 +15,7 @@
     "Toroidal Waveguide Harvester",
     "Strang-Trotter Time Slicing",
     "Feshbach-Schur Projection",
-    "Lean 4",
-    "BTU Cottbus-Senftenberg"
+    "Lean 4"
   ],
   "license": "CC-BY-4.0",
   "access_right": "open"
