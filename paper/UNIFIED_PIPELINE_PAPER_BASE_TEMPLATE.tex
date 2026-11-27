@@ -1,0 +1,105 @@
+% ==============================================================================
+% CANONICAL UNIFIED PIPELINE PAPER BASE TEMPLATE (Modeled on arXiv:2611.34924v1)
+% ==============================================================================
+% Architectural Principles Extracted from arXiv:2611.34924v1:
+% 1. ONE UNIFIED PIPELINE PAPER PER PROBLEM/STAGE CHAIN (NEVER 1-theorem = 1-paper):
+%    Combine classical phase space, constraint/Schur reduction, operator algebra,
+%    gluing/transfer convergence, macroscopic observables, and cross-domain bridges
+%    into one continuous, equation-driven narrative with numbered subequations.
+% 2. CONTINUOUS DEDUCTIVE FLOW (0 isolated theorem-box fragmentation):
+%    Definitions, intermediate identities, and main bounds are woven directly into
+%    numbered equations (\numberwithin{equation}{section}) and subequations (2.1a-c)
+%    with inline TikZ geometric diagrams placed immediately beside physical steps,
+%    while heavy index/audit tables live in Technical Appendices.
+% 3. STRICT ATTRIBUTION & TERMINOLOGY LOCK:
+%    - Author line: ONLY \author{Qamar Munawer} + \date{...} (NEVER university, city, or email).
+%    - Zero "Rosetta" terminology anywhere; strictly contemporary scientific terms.
+%    - Three-part Data-First Abstract + transparent finite-vs-continuum scope.
+% ==============================================================================
+\documentclass[10pt]{article}
+\setlength{\emergencystretch}{2em}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,mathtools,amssymb,amsfonts,amsthm,mathrsfs,bm}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx,placeins,booktabs,longtable,tabularx,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,decorations.markings,positioning,calc}
+\usepackage[colorlinks=true,citecolor=Blue,linkcolor=Blue,urlcolor=Blue]{hyperref}
+\usepackage[labelfont={small,bf,sf},textfont={small,sf}]{caption}
+\usepackage[in]{fullpage}
+\usepackage[expansion=false]{microtype}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\setlength\parskip{2.8pt plus 2pt minus .9pt}
+\clubpenalty=2000
+\widowpenalty=2000
+\displaywidowpenalty=2000
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\widehat{1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+
+\title{\Large PIPELINE\_TITLE\_HERE}
+\author{Qamar Munawer}
+\date{\normalsize DATE\_HERE}
+
+\begin{document}
+\flushbottom
+\maketitle
+
+\begin{abstract}
+% PART 1: Plain Contemporary Problem Statement & Core Pipeline Strategy (2-3 sentences)
+% PART 2: End-to-End Pipeline Stages & Concrete Verified Quantitative Data
+% PART 3: Calm Scope Statement (Lean 4 verified finite/parameterized core vs. open continuum horizon)
+\end{abstract}
+
+\vspace{0.3em}
+\noindent{\small\textbf{Methodology Note:} In this research investigation, ai is being used as a tool.}
+
+\begingroup
+\setlength{\parskip}{0.6pt}
+\tableofcontents
+\endgroup
+
+% ==============================================================================
+% STAGE 1: Introduction & End-to-End Pipeline Architecture
+% ==============================================================================
+\section{Introduction}
+\label{sec:introduction}
+
+% ==============================================================================
+% STAGE 2: Toy / Low-Dimensional Prologue & Split-Disc Geometry
+% ==============================================================================
+\section{Geometric prologue: the holding disc and its two-half split}
+\label{sec:prologue}
+
+% ==============================================================================
+% STAGE 3: Symplectic / Block-LDU Schur Reduction & Edge-Mode Gluing
+% ==============================================================================
+\section{Reduced phase space, baseline subtraction, and boundary edge modes}
+\label{sec:reduced-phase-space}
+
+% ==============================================================================
+% STAGE 4: Operator Quantization, Time-Slicing & Multiscale Contraction
+% ==============================================================================
+\section{Operator algebra, relational time-slicing, and multiscale convergence}
+\label{sec:quantization-and-flow}
+
+% ==============================================================================
+% STAGE 5: Macroscopic Consequences & Cross-Pipeline Physical/Chip Realizations
+% (Gravity, Time, Quantum Computing, Semiconductors, Chip Architecture, Thermal Limits)
+% ==============================================================================
+\section{Physical observables, quantum information, and silicon-thermal limits}
+\label{sec:observables-and-hardware}
+
+% ==============================================================================
+% TECHNICAL APPENDICES: Formal Lean 4 Pipeline Ledger & Continuum Reductions
+% ==============================================================================
+\appendix
+\section{Formal Lean 4 pipeline verification ledger and continuum boundary}
+\label{app:lean-ledger}
+
+\end{document}

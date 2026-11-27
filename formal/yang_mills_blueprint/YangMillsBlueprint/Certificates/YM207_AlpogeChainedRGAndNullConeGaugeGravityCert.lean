@@ -8,7 +8,6 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 #        (`0` `sorry`, `0` Custom Axioms, Direct Extension of `arXiv:2611.34924`)
 
 Author: Qamar Munawer
-Institution: Brandenburg University of Technology Cottbus-Senftenberg
 Disclosure: ai is being used as a tool
 Epistemic Lock: status: verified-finite | open_horizon_lock: STRICTLY OPEN
 -/
