@@ -56,7 +56,7 @@ def check_one(code: str, tex_path: Path) -> list[str]:
     txt = tex_path.read_text(encoding="utf-8", errors="ignore")
     lg = tex_path.with_suffix(".log").read_text(encoding="utf-8", errors="ignore")
 
-    m_pg = re.search(r"Output written on .*?\((\d+)\s*p\s*a\s*g\s*e", lg, re.DOTALL)
+    m_pg = re.search(r"Output written on .*?\(\s*(\d+)\s*p\s*a\s*g\s*e", lg, re.DOTALL)
     pages = int(m_pg.group(1)) if m_pg else 0
     subsecs = len(re.findall(r"\\subsection\{", txt))
     subeq = len(re.findall(r"\\begin\{subequations\}", txt))

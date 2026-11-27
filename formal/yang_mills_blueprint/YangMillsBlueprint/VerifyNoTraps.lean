@@ -164,6 +164,7 @@ import YangMillsBlueprint.Certificates.YM212_StarVirialGamowAndMultiWavelengthTo
 import YangMillsBlueprint.Certificates.YM213_RelationalClockStrangTrotterAndFeshbachTimeDecayCert
 import YangMillsBlueprint.Certificates.YM214_GravitationalEnergyHarnessingAndWeylShearCert
 import YangMillsBlueprint.Certificates.YM215_SplitDiscEdgeModeEntanglementChipAndThermalCert
+import YangMillsBlueprint.Certificates.YM216_PlebanskiTransformationOpticsAndHalfTimeReflectionCert
 
 /-!
 # Hardened Metaprogramming AST & Axiom Auditor (`VerifyNoTraps`)
@@ -792,6 +793,8 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.Certificates.ym215_split_disc_edge_mode_gluing_euler_seam_and_chiral_dipole
   , ``YangMillsBlueprint.Certificates.ym215_holding_disc_conformal_shear_area_and_clock_focusing
   , ``YangMillsBlueprint.Certificates.ym215_split_disc_bell_qubit_pn_chiplet_flops_and_landauer_thermal
+  , ``YangMillsBlueprint.Certificates.ym216_plebanski_transformation_optics_and_sachs_interferometer
+  , ``YangMillsBlueprint.Certificates.ym216_half_time_reflection_factorizes_full_horizon_and_modular_identity
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -1583,5 +1586,7 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.Certificates.ym215_split_disc_edge_mode_gluing_euler_seam_and_chiral_dipole
 #print axioms YangMillsBlueprint.Certificates.ym215_holding_disc_conformal_shear_area_and_clock_focusing
 #print axioms YangMillsBlueprint.Certificates.ym215_split_disc_bell_qubit_pn_chiplet_flops_and_landauer_thermal
+#print axioms YangMillsBlueprint.Certificates.ym216_plebanski_transformation_optics_and_sachs_interferometer
+#print axioms YangMillsBlueprint.Certificates.ym216_half_time_reflection_factorizes_full_horizon_and_modular_identity
 
 end YangMillsBlueprint.VerifyNoTraps

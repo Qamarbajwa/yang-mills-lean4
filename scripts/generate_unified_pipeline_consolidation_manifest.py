@@ -46,7 +46,17 @@ def collect_zenodo_published_folders(ws_root: Path) -> tuple[list[str], list[str
 
     for tex in sorted(ws_root.rglob("*.tex")):
         s = str(tex)
-        if any(skip in s for skip in ("unpublished_archive", "UNIFIED_PIPELINE_PAPER_BASE_TEMPLATE", "UNIFIED_PIPELINE_MONOGRAPH")):
+        if any(skip in s for skip in (
+            "unpublished_archive",
+            "UNIFIED_PIPELINE_PAPER_BASE_TEMPLATE",
+            "UNIFIED_PIPELINE_MONOGRAPH",
+            "YANG_MILLS_UNIFIED_PIPELINE_MONOGRAPH",
+            "HODGE_UNIFIED_CHIRAL_SPIN8_SYZYGY_AND_MODULI_PIPELINE",
+            "RIEMANN_UNIFIED_EXTERIOR_WEDGE_DISPERSION_AND_WEIL_PIPELINE",
+            "NAVIER_STOKES_PFAFFIAN_AND_SILICON_SCHUR_UNIFIED_PIPELINE",
+            "BSD_UNIFIED_MODULAR_SELMER_AND_CASSELS_TATE_PIPELINE",
+            "UDC_UNIFIED_RELATIONAL_CLOCK_RIGIDITY_AND_CHIP_PIPELINE",
+        )):
             continue
         parent_name = tex.parent.name
         zjson = tex.parent / ".zenodo.json"
