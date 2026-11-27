@@ -70,6 +70,25 @@ theorem curvedVarianceBound_le_of_margin {m κ δ : F} (hδ : 0 < δ)
   unfold curvedVarianceBound
   exact one_div_le_one_div_of_le hδ hm
 
+/-- Positive Bakry-Émery Ricci-Hessian precision `m + K_Ric` strictly tightens flat `1 / m` variance. -/
+def bakryEmeryVarianceBound (m K_Ric : F) : F :=
+  1 / (m + K_Ric)
+
+/-- Strict Bakry-Émery Brascamp-Lieb sharpening `1 / (m + K_Ric) < 1 / m` for `0 < m` and `0 < K_Ric`. -/
+theorem bakryEmeryVarianceBound_lt_flat {m K_Ric : F} (hm : 0 < m) (hK : 0 < K_Ric) :
+    bakryEmeryVarianceBound m K_Ric < 1 / m := by
+  unfold bakryEmeryVarianceBound
+  exact one_div_lt_one_div_of_lt hm (by linarith)
+
+/-- Integrated Bochner-Bakry-Émery `Γ₂ ≥ K Γ` eigenmode spectral gap lower bound `K ≤ λ`. -/
+theorem gamma2_eigenmode_spectral_floor {K lam var : F}
+    (hlam : 0 < lam) (hvar : 0 < var) (hgamma2 : K * (lam * var) ≤ lam ^ 2 * var) :
+    K ≤ lam := by
+  have hlv : 0 < lam * var := mul_pos hlam hvar
+  have hrew : lam ^ 2 * var = lam * (lam * var) := by ring
+  rw [hrew] at hgamma2
+  exact le_of_mul_le_mul_right hgamma2 hlv
+
 end OrderedField
 
 end CurvedBrascampLiebDefect

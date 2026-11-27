@@ -1,0 +1,57 @@
+{
+  "probe": "probe_ym228_to_ym229_whole_donut_continuity_and_muon_g2",
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_sec": 52.0055,
+  "all_pass": true,
+  "ym228_whole_donut_su3_holonomy": {
+    "batch_loops": 65536,
+    "loop_length": 8,
+    "max_open_tree_link_err": 5.55775715105407e-15,
+    "closing_link_conjugation_err": 1.2223487435489176e-15,
+    "polyakov_trace_invariance_err": 2.808666774861361e-15,
+    "mean_closing_link_frob_dist_from_identity": 2.432677
+  },
+  "ym229_muon_g2_three_window_bridge": {
+    "grid_points": 1048576,
+    "max_partition_of_unity_err": 2.220446049250313e-16,
+    "max_derivative_seam_err": 4.440892098500626e-16,
+    "min_intermediate_window_weight": 0.0,
+    "window_fractions_sd_int_ld": [
+      0.013,
+      0.1078,
+      0.8792
+    ],
+    "hvp_integral_additivity_err": 2.2737367544323206e-13,
+    "fermilab_2025_final_10e11": 116592070.5,
+    "wp25_lattice_sm_10e11": 116592033.0,
+    "exp_minus_sm_tension_sigma": 0.5887,
+    "bmt_gamma_magic": 29.303434,
+    "bmt_electric_tare_residual": 0.0,
+    "muon_over_electron_mass_sq": 42753.12
+  },
+  "ym229_luscher_torus_mass_convergence": {
+    "mL_grid": [
+      2.0,
+      4.0,
+      6.0,
+      8.0,
+      12.0
+    ],
+    "around_donut_shifts": [
+      0.1326909,
+      0.01173792,
+      0.00138446,
+      0.0001837,
+      3.83e-06
+    ],
+    "closed_donut_masses": [
+      0.8673091,
+      0.98826208,
+      0.99861554,
+      0.9998163,
+      0.99999617
+    ]
+  }
+}

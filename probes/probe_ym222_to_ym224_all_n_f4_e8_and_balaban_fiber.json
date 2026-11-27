@@ -1,0 +1,102 @@
+{
+  "probe": "probe_ym222_to_ym224_all_n_f4_e8_and_balaban_fiber",
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_sec": 0.2204,
+  "all_pass": true,
+  "ym222_all_integer_sun": {
+    "n_range": [
+      2,
+      128
+    ],
+    "min_n_times_lambda_min": 8.0,
+    "max_polymer_total": 0.98647216,
+    "safety_margin_floor": 0.01352784,
+    "sample_ranks": {
+      "2": {
+        "k_step": 2,
+        "lambda_min": 4.0,
+        "n_times_lambda_min": 8.0,
+        "polymer_total": 0.98647216
+      },
+      "3": {
+        "k_step": 2,
+        "lambda_min": 6.0,
+        "n_times_lambda_min": 18.0,
+        "polymer_total": 0.98596403
+      },
+      "5": {
+        "k_step": 3,
+        "lambda_min": 5.0,
+        "n_times_lambda_min": 25.0,
+        "polymer_total": 0.98585021
+      },
+      "26": {
+        "k_step": 6,
+        "lambda_min": 1.09295846,
+        "n_times_lambda_min": 28.41691984,
+        "polymer_total": 0.98581502
+      },
+      "29": {
+        "k_step": 6,
+        "lambda_min": 1.10994201,
+        "n_times_lambda_min": 32.18831821,
+        "polymer_total": 0.98578485
+      },
+      "31": {
+        "k_step": 6,
+        "lambda_min": 0.9830121,
+        "n_times_lambda_min": 30.473375,
+        "polymer_total": 0.98579764
+      },
+      "37": {
+        "k_step": 7,
+        "lambda_min": 0.79289566,
+        "n_times_lambda_min": 29.33713951,
+        "polymer_total": 0.98580694
+      },
+      "64": {
+        "k_step": 9,
+        "lambda_min": 0.46360964,
+        "n_times_lambda_min": 29.67101696,
+        "polymer_total": 0.98580414
+      },
+      "97": {
+        "k_step": 10,
+        "lambda_min": 0.40930873,
+        "n_times_lambda_min": 39.70294646,
+        "polymer_total": 0.98574182
+      },
+      "127": {
+        "k_step": 12,
+        "lambda_min": 0.34467948,
+        "n_times_lambda_min": 43.77429384,
+        "polymer_total": 0.98572468
+      }
+    }
+  },
+  "ym223_centerless_f4_e8": {
+    "f4_dim": 52,
+    "f4_zero_modes": 0,
+    "f4_comm_err": 2.3742810619095757e-15,
+    "f4_min_gap": 3.0,
+    "f4_max_gap": 9.0,
+    "e8_dim": 248,
+    "e8_zero_modes": 0,
+    "e8_comm_err": 1.1014516276170775e-15,
+    "e8_min_gap": 1.3819660113,
+    "e8_exact_pentagonal_gap": 1.3819660113,
+    "e8_rational_floor_199_144": 1.3819444444
+  },
+  "ym224_balaban_fiber_and_tree": {
+    "su2_haar_samples": 262144,
+    "fiber_weight_W1": 1.02502565,
+    "fiber_weight_W2": 1.02502565,
+    "lipschitz_diff": 0.0,
+    "lipschitz_upper_bound": 0.21,
+    "grounded_2to4_sites": 16,
+    "grounded_2to4_bonds": 64,
+    "independent_cycle_holonomies": 48
+  }
+}

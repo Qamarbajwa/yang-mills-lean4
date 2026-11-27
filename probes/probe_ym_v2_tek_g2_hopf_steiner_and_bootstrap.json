@@ -1,0 +1,147 @@
+{
+  "probe": "probe_ym_v2_tek_g2_hopf_steiner_and_bootstrap_gpu",
+  "author": "Qamar Munawer",
+  "date": "2026-11-27",
+  "disclosure": "ai is being used as a tool",
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "all_pass": true,
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_sec": 0.9116,
+  "sections": {
+    "tek_large_n_neg_ym_104a": {
+      "status": "PASS",
+      "tek_violations": 0,
+      "pfaffian_max_err": 6.821210263296962e-13,
+      "n36_1plane_gap": 0.030384493975583876,
+      "n36_4plane_tek_gap": 0.9999999999999998,
+      "n144_N_times_tek_gap": 38.58468371008166,
+      "table": [
+        {
+          "L_hat": 2,
+          "N": 4,
+          "gap_1plane": 2.0000000000000004,
+          "gap_4plane_TEK": 4.0,
+          "N_times_gap_TEK": 16.0,
+          "total_polymer_weight_TEK": 0.9928746021212249,
+          "residual_margin_TEK": 0.007125397878775086
+        },
+        {
+          "L_hat": 3,
+          "N": 9,
+          "gap_1plane": 0.46791111376204386,
+          "gap_4plane_TEK": 2.9999999999999996,
+          "N_times_gap_TEK": 26.999999999999996,
+          "total_polymer_weight_TEK": 0.9898935723109268,
+          "residual_margin_TEK": 0.010106427689073216
+        },
+        {
+          "L_hat": 4,
+          "N": 16,
+          "gap_1plane": 0.15224093497742647,
+          "gap_4plane_TEK": 2.0000000000000004,
+          "N_times_gap_TEK": 32.00000000000001,
+          "total_polymer_weight_TEK": 0.9892160655358591,
+          "residual_margin_TEK": 0.010783934464140943
+        },
+        {
+          "L_hat": 5,
+          "N": 25,
+          "gap_1plane": 0.06283367774273778,
+          "gap_4plane_TEK": 1.381966011250105,
+          "N_times_gap_TEK": 34.54915028125263,
+          "total_polymer_weight_TEK": 0.9889461266375175,
+          "residual_margin_TEK": 0.011053873362482536
+        },
+        {
+          "L_hat": 6,
+          "N": 36,
+          "gap_1plane": 0.030384493975583876,
+          "gap_4plane_TEK": 0.9999999999999998,
+          "N_times_gap_TEK": 35.99999999999999,
+          "total_polymer_weight_TEK": 0.9888095614708184,
+          "residual_margin_TEK": 0.011190438529181557
+        },
+        {
+          "L_hat": 7,
+          "N": 49,
+          "gap_1plane": 0.016419972353507777,
+          "gap_4plane_TEK": 0.7530203962825329,
+          "N_times_gap_TEK": 36.89799941784411,
+          "total_polymer_weight_TEK": 0.9887304156267039,
+          "residual_margin_TEK": 0.01126958437329606
+        },
+        {
+          "L_hat": 8,
+          "N": 64,
+          "gap_1plane": 0.009630546655606228,
+          "gap_4plane_TEK": 0.585786437626905,
+          "N_times_gap_TEK": 37.49033200812192,
+          "total_polymer_weight_TEK": 0.9886802852575418,
+          "residual_margin_TEK": 0.011319714742458187
+        },
+        {
+          "L_hat": 10,
+          "N": 100,
+          "gap_1plane": 0.003946543143456876,
+          "gap_4plane_TEK": 0.3819660112501051,
+          "N_times_gap_TEK": 38.19660112501051,
+          "total_polymer_weight_TEK": 0.9886225443519565,
+          "residual_margin_TEK": 0.011377455648043489
+        },
+        {
+          "L_hat": 12,
+          "N": 144,
+          "gap_1plane": 0.0019035568362844749,
+          "gap_4plane_TEK": 0.26794919243112264,
+          "N_times_gap_TEK": 38.58468371008166,
+          "total_polymer_weight_TEK": 0.9885917165989232,
+          "residual_margin_TEK": 0.011408283401076802
+        }
+      ]
+    },
+    "g2_fano_neg_ym_104b": {
+      "status": "PASS",
+      "dim_g2": 14,
+      "fano_automorphism_max_err": 0.0,
+      "eigenvalues": [
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        12.0,
+        12.0
+      ],
+      "spectrum_integer_max_err": 2.1316282072803006e-14,
+      "zero_modes_remaining": 0,
+      "min_gap": 3.99999999999999
+    },
+    "hopf_vortex_removal_neg_ym_103": {
+      "status": "PASS",
+      "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+      "samples": 1048576,
+      "p_v": 0.24,
+      "sigma_vortex_theory": 0.4462871026284195,
+      "sigma_vortex_measured": 0.44629942765306385,
+      "sigma_vortex_rel_err": 2.7616806696381757e-05,
+      "sigma_after_vortex_removal_creutz": -2.20913578684763e-06
+    },
+    "steiner_surfaceology_gue": {
+      "status": "PASS",
+      "steiner_120deg_cos_max_err": 3.3306690738754696e-16,
+      "steiner_ratio_err": 0.0,
+      "surfaceology_5pt_hidden_zero_max_err": 4.440892098500626e-16,
+      "u1_photon_cyclic_sum_max_err": 8.881784197001252e-16,
+      "bcj_relation_max_err": 1.7763568394002505e-15,
+      "gue_sine_kernel_at_1e_7": 3.3084646133829665e-14
+    }
+  }
+}

@@ -87,6 +87,18 @@ theorem dobrushin_holley_stroock_pos {ρ₀ osc θ : ℝ}
     0 < dobrushinGlobalGap ρ₀ (holleyStroockFactor osc) θ :=
   dobrushinGlobalGap_pos hρ (holleyStroockFactor_pos osc) hθ
 
+/-- Multi-step discrete Ollivier-Ricci Wasserstein contraction `(1 - K)^n * d ≤ exp(-K * n) * d`. -/
+theorem ollivier_ricci_exponential_contraction {K W_1 d : ℝ} (n : ℕ)
+    (hK0 : 0 < K) (hK1 : K ≤ 1) (hd : 0 < d) (hOR : K ≤ 1 - W_1 / d) :
+    W_1 ≤ (1 - K) * d ∧ (1 - K) ^ n * d ≤ Real.exp (-K * (n : ℝ)) * d := by
+  have hW1 : W_1 ≤ (1 - K) * d := (div_le_iff₀ hd).mp (by linarith)
+  have hexp1 : 1 - K ≤ Real.exp (-K) := by linarith [Real.add_one_le_exp (-K)]
+  have hpow : (1 - K) ^ n ≤ Real.exp (-K) ^ n := pow_le_pow_left₀ (by linarith) hexp1 n
+  have hexpn : Real.exp (-K) ^ n = Real.exp (-K * (n : ℝ)) := by
+    rw [← Real.exp_nat_mul]; congr 1; ring
+  rw [hexpn] at hpow
+  exact ⟨hW1, mul_le_mul_of_nonneg_right hpow hd.le⟩
+
 end RealHolleyStroock
 
 end CurvedGroupLogSobolev

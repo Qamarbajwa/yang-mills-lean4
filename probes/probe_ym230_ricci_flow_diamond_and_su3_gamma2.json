@@ -1,0 +1,41 @@
+{
+  "probe": "probe_ym230_ricci_flow_diamond_and_su3_gamma2",
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_sec": 0.1281,
+  "all_pass": true,
+  "chern_gauss_bonnet_4d": {
+    "s4_residual": 0.0,
+    "s2xs2_unit_residual": 0.0,
+    "aniso_einstein_sq": 1.0,
+    "aniso_weyl_sq": 12.0,
+    "aniso_rm_sq": 20.0
+  },
+  "causal_diamond_curvature_recovery": {
+    "minkowski": {
+      "target_K": 0.0,
+      "recovered_K_transport": 2e-06,
+      "recovered_R00_volume": 1.4e-05,
+      "abs_err_transport": 2.3200777299337e-06
+    },
+    "de_sitter": {
+      "target_K": 1.8,
+      "recovered_K_transport": 1.799327,
+      "recovered_R00_volume": 1.800014,
+      "abs_err_transport": 0.0006726799223633062
+    },
+    "anti_de_sitter": {
+      "target_K": -1.8,
+      "recovered_K_transport": -1.800673,
+      "recovered_R00_volume": -1.799986,
+      "abs_err_transport": 0.0006726799224987534
+    }
+  },
+  "ricci_flow_neck_scale_persistence": 0.88,
+  "bakry_emery_variance_comparison": {
+    "flat_var_1_over_m": 0.25,
+    "curved_var_1_over_m_plus_K_BE": 0.190476,
+    "strictly_tightened": true
+  }
+}

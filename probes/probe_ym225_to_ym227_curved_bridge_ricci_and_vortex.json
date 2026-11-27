@@ -1,0 +1,52 @@
+{
+  "probe": "probe_ym225_to_ym227_curved_bridge_ricci_and_vortex",
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_sec": 0.3483,
+  "all_pass": true,
+  "track_a_gravity_and_vortex_light": {
+    "friedmann_closure_sum": 1.0,
+    "tolman_light_active_ratio": 2.0,
+    "einstein_coupling_m_per_J": 2.0766474428449717e-43,
+    "caustic_without_sachs_twist": true,
+    "caustic_with_sachs_twist": false,
+    "final_area_with_sachs_twist": 1.956003,
+    "vortex_axis_dark_core_residual": 3.981849482556085e-17
+  },
+  "track_b_ollivier_ricci_and_cocycle": {
+    "diamond_samples": 524288,
+    "ricci_recovered_minkowski": 0.0,
+    "ricci_recovered_dS_target_1_2": 1.1997,
+    "ricci_recovered_AdS_target_neg_1_2": -1.2003,
+    "lorentz_cocycle_err": 2.0770370905276122e-16,
+    "lorentz_metric_preservation_err": 2.047282883554385e-16
+  },
+  "track_b_4d_einstein_hypersymplectic_penrose_tcd": {
+    "einstein_gap_S4_CP2_S2xS2": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "einstein_gap_unequal_S2xS2": 1.0,
+    "donaldson_hyperkahler_cholesky_err": 4.967234016081051e-16,
+    "reissner_nordstrom_horizons": [
+      1.0,
+      9.0
+    ],
+    "charged_penrose_interior_margin": 1.6,
+    "charged_penrose_outer_saturation_err": 0.0,
+    "shockwave_c2_blowup_sequence": [
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+    ],
+    "tcd_c0_positive_slack_sequence": [
+      0.07,
+      0.052,
+      0.0502,
+      0.05002
+    ]
+  }
+}

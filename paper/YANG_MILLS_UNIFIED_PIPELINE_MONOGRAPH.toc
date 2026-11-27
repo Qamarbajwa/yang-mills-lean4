@@ -1,29 +1,32 @@
-\contentsline {section}{\numberline {1}Operator Architecture and Physical Foundations}{3}{section.1}%
-\contentsline {subsection}{\numberline {1.1}The Five Universal Block-Operator Laws Across Four Dimensions}{3}{subsection.1.1}%
-\contentsline {subsection}{\numberline {1.2}End-to-End Architecture and Epistemic Scope Separation}{4}{subsection.1.2}%
-\contentsline {section}{\numberline {2}Ultraviolet Gradient Flow, Running Coupling, and Polydisk Margin}{4}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Lattice Gradient Flow and Short-Time Operator Expansion}{5}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Asymptotic Freedom Contraction and Dyadic Telescoping}{5}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}All-Orders Polydisk Majorant and Cubic Weyl Collar Bound}{6}{subsection.2.3}%
-\contentsline {section}{\numberline {3}Infrared Crossover Obstructions, Chiral Splitting, and Schur Taring}{6}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Orthogonal Self-Dual Curvature Decomposition and RTX~A2000 Benchmarks}{7}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Abelian-Subtracted Schur Dominance and $U(1)$ Acid Test}{7}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Multiscale Covolume Taring, Balaban Contraction, and GPU Verification}{8}{subsection.3.3}%
-\contentsline {section}{\numberline {4}Twisted Zero-Mode Rigidity, Cartan Closure, and Dobrushin Mass Gap}{9}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Non-Abelian Triad Stiffness, L\"uscher Variational Gap, and Holographic Lattice Twist}{9}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Twisted Eguchi--Kawai Clock--Shift Matrices and Coprime Spirals}{9}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Complete Killing--Cartan Closure ($A_n, B_n, C_n, D_n, G_2, F_4, E_6, E_7, E_8$)}{10}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Bessel $S^3$ Cocycle Floor and Dobrushin Spectral Mass Gap}{10}{subsection.4.4}%
-\contentsline {section}{\numberline {5}Temporal-Null Transition, Horizon Crossover, and Multi-Channel Scaling}{11}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Temporal-Null Gauge, $\mathbb {Z}_3$ Polyakov Spin-Averaging, and Uncertainty Bounds}{11}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Torus Winding, Geometric Harvesting, and All-Channel Scaling}{12}{subsection.5.2}%
-\contentsline {section}{\numberline {6}Split-Disc Physical Synthesis: Gravity, Quantum Information, Semiconductors, and Chiplet Limits}{12}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Bell Entanglement Purity, Silicon p--n Voltage, Chiplet Architecture, and Landauer Limit}{12}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Gravitational Shear, Kerr Rotational Bounds, and Pleba\'nski Half-Time Factorization}{13}{subsection.6.2}%
-\contentsline {section}{\numberline {A}Formal Lean~4 Concordance Ledger: UV Flow, Collar Bounds, and Twisted Cartan Closure}{14}{appendix.A}%
-\contentsline {section}{\numberline {B}Formal Lean~4 Concordance Ledger: Crossover Stiffness, Dobrushin Mixing, and Schur Hierarchy}{16}{appendix.B}%
-\contentsline {section}{\numberline {C}Detailed Derivation of Schur Dominance, Polydisk Bounds, and Half-Time Gluing}{18}{appendix.C}%
-\contentsline {subsection}{\numberline {C.1}Exact Schur Complement Extraction of the Spin-$1$ Paramagnetic Pull}{18}{subsection.C.1}%
-\contentsline {subsection}{\numberline {C.2}Exact Proof of the Two-Sided Weyl Collar Inequality}{19}{subsection.C.2}%
-\contentsline {subsection}{\numberline {C.3}Proof of Half-Time Horizon Factorization and Matched Split-Disc Bounds}{19}{subsection.C.3}%
-\contentsline {section}{\numberline {D}Open Continuum Frontier and Cross-Workspace Coupling Architecture}{19}{appendix.D}%
+\contentsline {section}{\numberline {1}Operator Architecture and Physical Foundations}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}The Five Universal Block-Operator Laws Across Four Dimensions}{4}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}End-to-End Architecture and Epistemic Scope Separation}{5}{subsection.1.2}%
+\contentsline {section}{\numberline {2}Ultraviolet Gradient Flow, Running Coupling, and Polydisk Margin}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Lattice Gradient Flow and Short-Time Operator Expansion}{6}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Asymptotic Freedom Contraction and Dyadic Telescoping}{6}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}All-Orders Polydisk Majorant and Cubic Weyl Collar Bound}{7}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Infrared Crossover Obstructions, Chiral Splitting, and Schur Condensation}{7}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Orthogonal Self-Dual Curvature Decomposition and RTX~A2000 Benchmarks}{8}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Abelian-Subtracted Schur Dominance and $U(1)$ Acid Test}{8}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Multiscale Covolume Subtraction, Balaban Contraction, and GPU Verification}{9}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Twisted Zero-Mode Rigidity, Cartan Closure, and Dobrushin Mass Gap}{10}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Non-Abelian Triad Stiffness, L\"uscher Variational Gap, and Holographic Lattice Twist}{10}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Twisted Eguchi--Kawai Clock--Shift Matrices and Coprime Spirals}{10}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Complete Killing--Cartan Closure ($A_n, B_n, C_n, D_n, G_2, F_4, E_6, E_7, E_8$)}{11}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Bessel $S^3$ Cocycle Floor and Dobrushin Spectral Mass Gap}{11}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Temporal-Null Transition, Horizon Crossover, and Multi-Channel Scaling}{12}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Temporal-Null Gauge, $\mathbb {Z}_3$ Polyakov Spin-Averaging, and Uncertainty Bounds}{12}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Torus Winding, Geometric Harvesting, and All-Channel Scaling}{13}{subsection.5.2}%
+\contentsline {section}{\numberline {6}Split-Disc Physical Synthesis: Gravity, Quantum Information, Semiconductors, and Chiplet Limits}{13}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Bell Entanglement Purity, Silicon p--n Voltage, Chiplet Architecture, and Landauer Limit}{13}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Gravitational Shear, Kerr Rotational Bounds, and Pleba\'nski Half-Time Factorization}{14}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Universal Large-$N$ Diophantine Twists, Non-Toral $G_2, F_4, E_8$ Spectra, Hopf-Linked Center Vortices, Steiner Y-Junctions, and Surfaceology--Ba\l aban Synthesis}{15}{subsection.6.3}%
+\contentsline {section}{\numberline {A}Formal Lean~4 Concordance Ledger: UV Flow, Collar Bounds, and Twisted Cartan Closure}{15}{appendix.A}%
+\contentsline {section}{\numberline {B}Formal Lean~4 Concordance Ledger: Crossover Stiffness, Dobrushin Mixing, and Schur Hierarchy}{18}{appendix.B}%
+\contentsline {section}{\numberline {C}Detailed Derivation of Schur Dominance, Polydisk Bounds, and Half-Time Gluing}{21}{appendix.C}%
+\contentsline {subsection}{\numberline {C.1}Exact Schur Complement Extraction of the Spin-$1$ Paramagnetic Pull}{21}{subsection.C.1}%
+\contentsline {subsection}{\numberline {C.2}Exact Proof of the Two-Sided Weyl Collar Inequality}{22}{subsection.C.2}%
+\contentsline {subsection}{\numberline {C.3}Proof of Half-Time Horizon Factorization and Matched Split-Disc Bounds}{22}{subsection.C.3}%
+\contentsline {section}{\numberline {D}Curved Geometric Bridge: Causal-Diamond Ricci Transport, 4D Chern--Gauss--Bonnet Splitting, and Closed-Torus Holonomy}{22}{appendix.D}%
+\contentsline {subsection}{\numberline {D.1}4D Chern--Gauss--Bonnet Curvature Orthogonalization and Bakry--\'Emery Orbit Tightening}{22}{subsection.D.1}%
+\contentsline {section}{\numberline {E}Open Continuum Frontier and Cross-Workspace Coupling Architecture}{23}{appendix.E}%
