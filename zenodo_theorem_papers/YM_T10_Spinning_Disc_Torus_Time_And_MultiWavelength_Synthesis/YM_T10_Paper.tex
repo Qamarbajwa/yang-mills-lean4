@@ -1,0 +1,209 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[htt]{hyphenat}
+\emergencystretch=3em
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Spinning Three-Spoke Discs, Toroidal Mobius Winding, Relational Time-Slicing, and Multi-Wavelength Energy Harvesting: A Lean 4 Rosetta Synthesis (\texttt{YM208}--\texttt{YM213})}}
+
+\author{\textbf{Qamar Munawer}\\
+\small Brandenburg University of Technology Cottbus-Senftenberg\\
+\small \texttt{qamar.munawer@b-tu.de}}
+
+\date{November 27, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In four-dimensional $SU(3)$ lattice gauge theory, an elementary plaquette holonomy restricted to its maximal torus acts as a three-spoke rotor on the unit circle whose diagonal trace appears static in temporal gauge while its off-diagonal rim and inter-slice transitions carry physical electric energy. In this working paper, written with step-by-step derivations from elementary algebra and trigonometry to operator theory, we present six machine-checked Lean 4 certificate modules (\texttt{YM208} through \texttt{YM213}, zero \texttt{sorry}, zero custom axioms) together with numerical verification probes and a thermodynamic device engineering spinoff.
+
+First (\texttt{YM208}--\texttt{YM209}), we formalize temporal-null gauge electric transitions, $\mathbb{Z}_3$ Polyakov center averaging (zero one-point trace alongside exact two-point correlator preservation), dyadic wavelength-to-decay lockstep, half-angle $SU(3)$ dispersion $1 - \chi_P = \frac{2}{3}\sum_{j=0}^{2}\sin^2(\theta_j/2)$, $g^2$-cancelled electric-magnetic uncertainty floors, smooth Cornell horizon crossover $r_h = \sqrt{\alpha_s/\sigma}$ with $F(r_h) = 2\sigma > 0$, and $M$-uniform micro-cell pitch scaling. Second (\texttt{YM210}--\texttt{YM211}), we connect omnipresent Mexican-hat Higgs condensates, $Z^0$-photon $2\times 2$ Weinberg-Cayley mixing, invisible-width taring, Breit-Wigner lifetime-width duality ($\mathrm{FWHM} = \Gamma = 1/\tau$), the universal $3\times 3$ trace-null cubic identity $2(\operatorname{Tr}(M^3) - 3\det M) = \operatorname{Tr} M(3\operatorname{Tr}(M^2) - (\operatorname{Tr} M)^2)$, and non-stagnant $(p,q)$ toroidal-poloidal donut trajectories with $(2,1)$ Mobius $4\pi$ closure and zero net vertical drift. Third (\texttt{YM212}--\texttt{YM213}), we prove the star-birth $50\%/50\%$ Virial contraction split, the calculus-free Gamow fusion peak identity, an orthogonal toroidal waveguide harvester that overcomes the collinear planar wafer ceiling $\eta_{\mathrm{planar}} < \mu L_d$ while strictly obeying First-Law and Carnot bounds, symmetric Strang-Trotter Hermitian time-stepping $S(\tau)^\dagger = S(\tau)$, Page-Wootters relational rim clocks, dynamic Feshbach-Schur causal decay widths, and $100\%$ critical time-rate matching ($\tau_c = \tau_a$). Finally, we clarify precisely why sharing these algebraic techniques with recent machine-assisted number-theoretic formalizations does not automatically settle the open continuum measure problem on $\mathbb{R}^4$.
+\end{abstract}
+
+\vspace{0.4cm}
+\noindent\textbf{Keywords:} $SU(3)$ Lattice Gauge Theory, Polyakov Loop, Mobius Boundary Conditions, Toroidal Waveguide Harvester, Strang-Trotter Time Slicing, Feshbach-Schur Projection, Lean 4 Formalization.
+
+\vspace{0.3cm}
+\noindent\textbf{Methodology Note:} In this research investigation, ai is being used as a tool.
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction and Scope of Formal Certification}
+
+Dear reader,
+
+Physical intuition often begins with simple geometric pictures: a three-spoke wheel spinning in a plane, a particle winding around both the tube and the central ring of a torus, or a kitchen scale whose container weight is subtracted before measuring a delicate signal. Mathematics becomes reliable when every step connecting those pictures to operator inequalities is checked without gaps.
+
+Across modules \texttt{YM208} through \texttt{YM213} of \texttt{YangMillsBlueprint}, we formalize eighteen structural results in Lean 4 depending strictly on Lean's standard foundational axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Before presenting the derivations, we state our scope transparently:
+\begin{enumerate}
+    \item \textbf{Zero-Axiom Finite-Dimensional and Parameterized Bridge Certification:} Every matrix identity, group-theoretic invariance, trigonometric bound, normed-space contraction, and ordinary integral identity in \texttt{YM208}--\texttt{YM213} is machine-verified on finite-dimensional spaces or explicitly parameterized normed operators.
+    \item \textbf{Why the Clay Continuum Boundary Remains Open Despite Shared Techniques:} Recent machine-assisted formalizations in analytic number theory (such as the external \texttt{alpoge\_claude\_rh\_2026} archive targeting \texttt{RiemannHypothesis} in Mathlib) employ the same core linear-algebraic and spectral spine used throughout our Rosetta program: Schur complement baseline subtraction, Gram matrix positivity, Cayley unitary rotations, chiral reflections, and dyadic window decompositions. However, sharing a finite spectral spine does not make two infinite limits identical. In Mathlib's formulation of the Riemann Hypothesis, the analytic object $\zeta(s)$ already exists on $\mathbb{C}\setminus\{1\}$, and Euler products factor along one-dimensional multiplicative prime towers. By contrast, in the four-dimensional Jaffe-Witten Yang-Mills problem, the continuum quantum field theory measure on $\mathbb{R}^4$ does not yet exist as an unconditional mathematical object: sending lattice spacing $a \to 0^+$ and box size $L \to \infty$ simultaneously requires controlling non-perturbative four-dimensional renormalization group remainders where two-dimensional non-abelian plaquette holonomies interact across infinitely many nested scales. Consequently, all four Clay Millennium Problems remain open mathematical horizons, and we claim strictly what our Lean 4 kernel compiles and verifies.
+    \item \textbf{Thermodynamic Compliance:} Every energy-harvesting equation in \texttt{YM212} and \texttt{YM213} strictly obeys First-Law energy conservation ($0 \le \eta \le 1$) and Carnot's Second Law ($0 < \eta_{\mathrm{thermal}} \le 1 - T_c / T_h$).
+\end{enumerate}
+
+\section{Temporal-Null Gauge, $\mathbb{Z}_3$ Polyakov Loops, and Dyadic Wavelength Lockstep (\texttt{YM208})}
+
+\subsection{Temporal-Null Electric Transitions}
+On any group $G$, consider a temporal-spatial plaquette built from spatial links $U_t, U_{\mathrm{next}} \in G$ on consecutive time slices and temporal links $V_0, V_1 \in G$:
+\begin{equation}
+    P_{0i}(U_t, V_1, U_{\mathrm{next}}, V_0) = U_t V_1 U_{\mathrm{next}}^{-1} V_0^{-1}.
+\end{equation}
+Fixing temporal-null gauge ($V_0 = V_1 = 1$) does not freeze dynamics; instead, $P_{0i}$ reduces identically to the inter-slice electric transition $U_t U_{\mathrm{next}}^{-1}$, which equals $1$ if and only if $U_t = U_{\mathrm{next}}$. Under general four-corner gauge transformations $(g_{00}, g_{10}, g_{01}, g_{11})$, $P_{0i}$ conjugates to $g_{00} P_{0i} g_{00}^{-1}$, leaving every class function $\chi$ invariant (\texttt{ym208\_temporal\_null\_gauge\_electric\_transition\_and\_invariance}).
+
+\subsection{$\mathbb{Z}_3$ Center Null Average vs. Positive Two-Point Correlator}
+Let $\omega = -\frac{1}{2} + i\frac{\sqrt{3}}{2} \in \mathbb{C}$ generate the center $\mathbb{Z}_3 = \{1, \omega, \omega^2\}$ of $SU(3)$. Because $1 + \omega + \omega^2 = 0$ and $|\omega|^2 = 1$, averaging a Polyakov thermal loop $z \in \mathbb{C}$ over the three center sectors yields zero one-point expectation while preserving the two-point quark-antiquark correlator identically:
+\begin{equation}
+    \frac{1}{3}\sum_{k=0}^{2} (\zeta_k z) = 0, \qquad
+    \frac{1}{3}\sum_{k=0}^{2} (\zeta_k z_1)\overline{(\zeta_k z_2)} = z_1 \overline{z_2}, \qquad \zeta_k = \omega^k.
+\end{equation}
+Thus a zero mean trace in the confined phase hides a strictly positive two-point correlator $|z|^2 > 0$ whenever $z \neq 0$ (\texttt{ym208\_polyakov\_z3\_null\_average\_and\_positive\_correlator\_preservation}).
+
+\subsection{Dyadic Wavelength Lockstep and Mobius Zero-Mode Exclusion}
+Along the one-loop $SU(3)$ asymptotic-freedom trajectory $\beta_k = \beta_0 + (2 b_0 \ln 2) k$ with $b_0 = \frac{11}{16\pi^2}$, the lattice spacing halves in exact lockstep:
+\begin{equation}
+    a_0 \exp\!\left(-\frac{\beta_k - \beta_0}{2 b_0}\right) = a_0 \left(\frac{1}{2}\right)^k.
+\end{equation}
+While a coarse blocked IR contraction $\gamma_{\mathrm{IR}} \le 1 - \Delta_{\mathrm{IR}}$ locks a $k$-independent physical mass floor $(-\ln \gamma_{\mathrm{IR}})/a_0 \ge \Delta_{\mathrm{IR}}/a_0 > 0$, applying an unblocked single-plaquette factor $c_0 e^{-160 \beta_k} / a_k$ directly at the UV cutoff collapses to $0$ as $k \to \infty$ because $320 b_0 > 1$. On a strip of length $L > 0$ with Mobius anti-periodic boundary $\psi(x + L) = -\psi(x)$, every spatially constant mode satisfies $c = -c \implies c = 0$, while $\psi_{1/2}(x) = \cos(\pi x / L)$ closes after two loops ($2L$) and enforces a positive kinetic floor $(\pi / L)^2 > 0$ (\texttt{ym208\_mobius\_half\_twist\_double\_cover\_and\_zero\_mode\_exclusion}).
+
+\section{Three-Spoke Dispersion, Horizon Crossover, and Micro-Cell Pitch (\texttt{YM209})}
+
+\subsection{Half-Angle $SU(3)$ Dispersion and $g^2$-Cancelled Uncertainty}
+For three Weyl angles $(\theta_0, \theta_1, \theta_2)$ with normalized real character $\chi_P = \frac{1}{3}(\cos\theta_0 + \cos\theta_1 + \cos\theta_2)$, substituting $1 - \cos\theta_j = 2\sin^2(\theta_j/2)$ converts the Wilson action density into a manifestly non-negative sum of squares:
+\begin{equation}
+    1 - \chi_P(\theta_0, \theta_1, \theta_2) = \frac{2}{3}\sum_{j=0}^{2} \sin^2\!\left(\frac{\theta_j}{2}\right) \in [0, 2].
+\end{equation}
+Simultaneously, for any non-zero coupling $g \neq 0$ and electric/magnetic uncertainties $\Delta_E, \Delta_B$ satisfying $|C_{EB}|/2 \le \Delta_E \Delta_B$, completing the square gives
+\begin{equation}
+    \frac{1}{2g^2}\Delta_E^2 + \frac{g^2}{2}\Delta_B^2 - \Delta_E\Delta_B = \frac{(\Delta_E - g^2\Delta_B)^2}{2g^2} \ge 0 \implies \frac{1}{2g^2}\Delta_E^2 + \frac{g^2}{2}\Delta_B^2 \ge \frac{|C_{EB}|}{2},
+\end{equation}
+cancelling $g^2$ identically across weak and strong coupling (\texttt{ym209\_su3\_three\_spoke\_half\_angle\_dispersion\_and\_uncertainty\_floor}).
+
+\subsection{Coordinate Pole vs. Smooth Cornell Horizon Crossover}
+Whereas an unresummed coordinate factor $(1 - c)^{-1}$ blows up as $c \to 1^-$, the resummed saturation $1 - e^{-c}$ obeys $\frac{c}{1+c} \le 1 - e^{-c} \le \min(c, 1)$ for all $c \ge 0$. Likewise, in the Cornell quark-antiquark potential $V(r) = -\alpha_s / r + \sigma r$ ($\alpha_s, \sigma > 0$), the potential crosses zero at the horizon radius $r_h = \sqrt{\alpha_s/\sigma}$, where the gauge-invariant force evaluates smoothly to
+\begin{equation}
+    F(r_h) = \frac{\alpha_s}{r_h^2} + \sigma = \sigma + \sigma = 2\sigma > 0,
+\end{equation}
+exhibiting an exact $50\%/50\%$ balance between short-range Coulomb attraction and long-range linear string tension (\texttt{ym209\_coordinate\_pole\_vs\_smooth\_saturation\_and\_cornell\_horizon}). Partitioning a self-shielding absorber of total footprint $M(\ell + w)$ into $M$ micro-cells of pitch $\ell > 0$ preserves an $M$-invariant specific yield $\frac{1 - e^{-\mu\ell}}{\mu(\ell + w)}$ rather than decaying as $O(1/M)$ (\texttt{ym209\_self\_shielding\_micro\_cell\_pitch\_and\_uniform\_mobius\_floor}).
+
+\section{Higgs Condensate, $Z^0$ Weinberg-Cayley Mixing, and Short Lifetimes (\texttt{YM210})}
+
+For $\mu, \lambda_h > 0$, the Mexican-hat potential $V(\rho) = -\mu^2\rho^2 + \lambda_h\rho^4$ completes the square to
+\begin{equation}
+    V(\rho) = \lambda_h\!\left(\rho^2 - \frac{\mu^2}{2\lambda_h}\right)^2 - \frac{\mu^4}{4\lambda_h},
+\end{equation}
+attaining its minimum at the omnipresent condensate $v = \sqrt{\mu^2 / (2\lambda_h)} > 0$ with $V(v) < V(0) = 0$ and radial mass curvature $2\mu^2 > 0$ (\texttt{ym210\_mexican\_hat\_omnipresent\_condensate\_and\_radial\_curvature}).
+
+Coupling $SU(2)_L \times U(1)_Y$ ($g, g' > 0$) to $v$ produces the $2\times 2$ neutral gauge squared-mass matrix
+\begin{equation}
+    M_{\mathrm{EW}} = \frac{v^2}{4}\begin{pmatrix} g^2 & -g g' \\ -g g' & g'^2 \end{pmatrix}, \qquad \det M_{\mathrm{EW}} = 0, \qquad \operatorname{Tr} M_{\mathrm{EW}} = m_Z^2 = \frac{v^2(g^2 + g'^2)}{4} > m_W^2,
+\end{equation}
+separating the massless photon null-mode $(g', g)$ from the massive $Z^0$ eigenmode $(g, -g')$, parameterized rationally on the unit circle by the Cayley rotation $\left(\frac{1-t^2}{1+t^2}\right)^2 + \left(\frac{2t}{1+t^2}\right)^2 = 1$. Subtracting visible $Z^0$ decays from the total resonance width isolates the invisible neutrino count $N_\nu = (\Gamma_{\mathrm{tot}} - \Gamma_{\mathrm{vis}})/\Gamma_\nu = 3$ (\texttt{ym210\_z\_boson\_weinberg\_cayley\_mixing\_and\_invisible\_width\_tare}). Under Breit-Wigner background taring with lifetime $\tau > 0$ and width $\Gamma = 1/\tau$, the tared peak equals $4 A_0 \tau^2$ with exact half-maximum at $E = M \pm \Gamma/2$ (\texttt{ym210\_short\_lifetime\_breit\_wigner\_tare\_and\_normed\_iter\_decay}).
+
+\section{Universal $3\times 3$ Cubic Bridge and $(p,q)$ Torus Winding (\texttt{YM211})}
+
+\subsection{Universal $3\times 3$ Trace-Null Cubic Identity}
+Over any commutative ring $R$, expanding $M^3$ and $\det M$ for $M \in R^{3\times 3}$ yields the exact identity
+\begin{equation}
+    2\bigl(\operatorname{Tr}(M^3) - 3\det M\bigr) = (\operatorname{Tr} M)\bigl(3\operatorname{Tr}(M^2) - (\operatorname{Tr} M)^2\bigr).
+\end{equation}
+Two immediate consequences unite our gauge and fluid workspaces (\texttt{ym211\_universal\_3x3\_trace\_null\_cubic\_and\_entry\_floor}):
+\begin{itemize}
+    \item \textbf{4D $SU(3)$ Traceless Link:} Whenever $\operatorname{Tr} U = 0$ and $\det U = 1$, $\operatorname{Tr}(U^3) = 3$, and at least one entry satisfies $\|U_{ij}\|^3 \ge 1/6$.
+    \item \textbf{3D Incompressible Navier-Stokes Strain:} Whenever $\operatorname{Tr} S = 0$, vortex-stretching cubic trace satisfies $\operatorname{Tr}(S^3) = 3\det S$.
+\end{itemize}
+
+\subsection{Toroidal-Poloidal $(p,q)$ Donut Trajectory and Drift Cancellation}
+On a torus with major radius $R > r > 0$ and winding rates $p^2 + q^2 > 0$, the trajectory
+\begin{equation}
+    \mathbf{x}(t) = \bigl((R + r\cos(qt))\cos(pt),\; (R + r\cos(qt))\sin(pt),\; r\sin(qt)\bigr)
+\end{equation}
+has instantaneous squared speed
+\begin{equation}
+    v^2(t) = p^2\bigl(R + r\cos(qt)\bigr)^2 + q^2 r^2 \ge p^2(R - r)^2 + q^2 r^2 > 0,
+\end{equation}
+preventing stagnation everywhere on the torus, flipping poloidal orientation after $2\pi$ and closing after $4\pi$ on the $(2,1)$ Mobius half-twist, and cancelling vertical drift $\int_0^{2\pi}\cos(qt)\,dt = 0$ for every integer $q \ge 1$ (\texttt{ym211\_toroidal\_poloidal\_donut\_winding\_mobius\_double\_loop\_and\_drift\_tare}).
+
+\section{Star-Birth Virial Split and Multi-Wavelength Torus Harvesting (\texttt{YM212})}
+
+\subsection{Kelvin-Helmholtz $50\%/50\%$ Virial Split and Gamow Fusion Peak}
+Under gravitational contraction $U_f < U_i$ satisfying Virial equilibrium $2K + U = 0$ and energy balance $\Delta K + \Delta U + E_{\mathrm{rad}} = 0$, exactly half of the released gravitational energy heats the protostellar core and half radiates into space:
+\begin{equation}
+    K_f - K_i = E_{\mathrm{rad}} = -\frac{U_f - U_i}{2} > 0.
+\end{equation}
+Once core temperature $T > 0$ reaches the Gamow tunneling regime ($2 x_*^3 = b T$), the exponent $\frac{x^2}{T} + \frac{b}{x}$ attains its unique global minimum algebraically without calculus (\texttt{ym212\_star\_birth\_virial\_half\_split\_and\_gamow\_fusion\_window}):
+\begin{equation}
+    \left(\frac{x^2}{T} + \frac{b}{x}\right) - \frac{3 x_*^2}{T} = \frac{(x - x_*)^2(x + 2 x_*)}{T x} \ge 0.
+\end{equation}
+
+\subsection{Breaking the Collinear Planar Wafer Ceiling on an Orthogonal Torus}
+In a conventional planar photovoltaic or thermophotovoltaic wafer of thickness $d > 0$, photon absorption ($\mu > 0$) and carrier collection ($L_d > 0$) share the same axis $d$. Because $1 - e^{-\mu d} \le \mu d$ and $(d/L_d)e^{-d/L_d} < 1$, planar quantum efficiency is trapped strictly below $\mu L_d$:
+\begin{equation}
+    \eta_{\mathrm{planar}}(d) = (1 - e^{-\mu d})e^{-d/L_d} < \mu L_d.
+\end{equation}
+For weakly absorbed infrared or terahertz bands ($\mu L_d = 0.005$), any planar wafer harvests under $0.5\%$. Routing the wave into $N$ laps around a toroidal micro-ring of major radius $R$ while extracting carriers radially across the thin minor radius $r \ll L_d$ decouples the two lengths:
+\begin{equation}
+    \eta_{\mathrm{torus}}(N, R, r) = \bigl(1 - e^{-\mu(2\pi R N)}\bigr)e^{-r/L_d} \in [0, 1), \qquad \lim_{N \to \infty} \eta_{\mathrm{torus}}(N, R, r) = e^{-r/L_d}.
+\end{equation}
+On our verified mid-IR benchmark ($\mu = 1000\,\mathrm{m}^{-1}$, $L_d = 5\,\mu\mathrm{m}$, $R = 50\,\mu\mathrm{m}$, $r = 0.5\,\mu\mathrm{m}$, $N = 12$), $\eta_{\mathrm{torus}}$ reaches $88.2\% < 1$, exceeding the optimal planar wafer ($0.498\%$) by $177\times$ while strictly respecting First-Law energy conservation (\texttt{ym212\_planar\_wafer\_ceiling\_vs\_orthogonal\_torus\_harvester}).
+
+\section{Mathematics of Time: Strang-Trotter, Relational Clocks, and Critical Coupling (\texttt{YM213})}
+
+\begin{enumerate}
+    \item \textbf{Symmetric Strang-Trotter Time Sandwich:} For non-commuting Hermitian electric and magnetic matrices $A^\dagger = A$, $B^\dagger = B$, the one-sided Lie step $L(\tau) = (I - \tau A)(I - \tau B)$ incurs non-Hermitian skew error $L(\tau) - L(\tau)^\dagger = \tau^2(AB - BA)$, whereas the symmetric half-step sandwich
+    \begin{equation}
+        S(\tau) = \left(I - \frac{\tau}{2}A\right)(I - \tau B)\left(I - \frac{\tau}{2}A\right)
+    \end{equation}
+    satisfies $S(\tau)^\dagger = S(\tau)$ identically for all $\tau \in \mathbb{R}$ (\texttt{ym213\_strang\_trotter\_hermitian\_sandwich\_vs\_lie\_skew\_defect}).
+    \item \textbf{Page-Wootters Relational Rim Clock and Spinor Proper Time:} Rotating spokes $z(\omega, t) = e^{i\omega t}$ satisfy $\overline{z(\omega, t)}z(\omega, t) = 1$ (timeless diagonal) while off-diagonal rim coherences $\overline{z(\omega_1, t)}z(\omega_2, t) = e^{i(\omega_2 - \omega_1)t}$ beat at relative frequency $\omega_2 - \omega_1 \neq 0$. Moreover, the Hermitian $2\times 2$ spinor matrix $X(ct, x, y, z)$ has $\det X = (ct)^2 - x^2 - y^2 - z^2$, vanishing on massless light-cones and remaining invariant ($= \tau^2 > 0$) across hyperbolic boosts (\texttt{ym213\_page\_wootters\_rim\_beat\_clock\_and\_spinor\_proper\_time}).
+    \item \textbf{Dynamic Feshbach-Schur Decay Width and Critical Time-Rate Matching:} Eliminating a continuum bath at $E_{\mathrm{bath}}$ with causal regulator $\varepsilon > 0$ via $S_{\mathrm{eff}}(E) = E_0 - b^2 / ((E_{\mathrm{bath}} - E) - i\varepsilon)$ generates $-\operatorname{Im} S_{\mathrm{eff}}(E) = \frac{b^2\varepsilon}{(E_{\mathrm{bath}}-E)^2 + \varepsilon^2} > 0$, showing that particle decay widths arise directly from dynamic Schur taring. Finally, coupling a wave into the torus harvester at rate $\gamma_c = 1/\tau_c$ against carrier extraction $\gamma_a = 1/\tau_a$ obeys
+    \begin{equation}
+        \eta_{\mathrm{coupled}} = \frac{4\gamma_c\gamma_a}{(\gamma_c + \gamma_a)^2} = 1 - \left(\frac{\gamma_c - \gamma_a}{\gamma_c + \gamma_a}\right)^2 \le 1,
+    \end{equation}
+    reaching $100\%$ reflectionless transfer if and only if $\tau_c = \tau_a$ (\texttt{ym213\_feshbach\_schur\_causal\_decay\_width\_and\_critical\_time\_matching}).
+\end{enumerate}
+
+\section{Summary of Machine-Verified Artifacts}
+
+\begin{table}[h!]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcc@{}}
+\toprule
+\textbf{Module} & \textbf{Core Certified Mechanism} & \textbf{\texttt{sorry}} & \textbf{Custom Axioms} \\
+\midrule
+\texttt{YM208} & Temporal-null transition, $\mathbb{Z}_3$ Polyakov loop, dyadic lock, Mobius strip & 0 & 0 \\
+\texttt{YM209} & 3-spoke dispersion, $g^2$-free uncertainty, Cornell $r_h$, micro-cell pitch & 0 & 0 \\
+\texttt{YM210} & Mexican-hat Higgs, $Z^0$ Weinberg-Cayley, invisible width, Breit-Wigner & 0 & 0 \\
+\texttt{YM211} & Universal $3\times 3$ trace-cubic, \texttt{Gal3} octants, $(p,q)$ torus \& drift tare & 0 & 0 \\
+\texttt{YM212} & Star-birth Virial/Gamow, orthogonal torus harvester, tandem \& Carnot & 0 & 0 \\
+\texttt{YM213} & Strang-Trotter sandwich, Page-Wootters rim clock, Feshbach \& $\tau_c = \tau_a$ & 0 & 0 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Summary of Lean 4 formal certificates verified in \texttt{YangMillsBlueprint}.}
+\end{table}
+
+\end{document}

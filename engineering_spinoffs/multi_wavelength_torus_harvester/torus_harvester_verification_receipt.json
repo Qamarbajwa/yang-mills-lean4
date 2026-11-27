@@ -1,0 +1,51 @@
+{
+  "module": "multi_wavelength_torus_harvester",
+  "author": "Qamar Munawer",
+  "affiliation": "Brandenburg University of Technology Cottbus-Senftenberg",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "status": "PASS",
+  "torus_matched": {
+    "planar_optimal_thickness_m": 4.987541511038968e-06,
+    "eta_planar_max": 0.001834812082150738,
+    "planar_ceiling_mu_Ld": 0.005,
+    "torus_optical_path_m": 0.0037699111843077517,
+    "eta_torus_internal": 0.883977195977955,
+    "eta_temporal_coupled": 1.0,
+    "eta_torus_total": 0.883977195977955,
+    "gain_over_planar_max": 481.7807799378402,
+    "beats_planar_ceiling": 1.0
+  },
+  "torus_mismatched": {
+    "planar_optimal_thickness_m": 4.987541511038968e-06,
+    "eta_planar_max": 0.001834812082150738,
+    "planar_ceiling_mu_Ld": 0.005,
+    "torus_optical_path_m": 0.0037699111843077517,
+    "eta_torus_internal": 0.883977195977955,
+    "eta_temporal_coupled": 0.33057851239669417,
+    "eta_torus_total": 0.29222386643899334,
+    "gain_over_planar_max": 159.26637353317028,
+    "beats_planar_ceiling": 1.0
+  },
+  "strang_vs_lie_trotter": {
+    "tau": 0.35,
+    "commutator_frobenius_norm": 3.3443983016381287,
+    "lie_skew_identity_err": 7.850462293418876e-17,
+    "lie_nonhermitian_norm": 0.4096887919506707,
+    "strang_nonhermitian_norm": 1.0943612456086326e-17,
+    "lie_max_imag_eig": 1.9150789823744883e-16,
+    "strang_max_imag_eig": 5.665994353292157e-17
+  },
+  "tandem_and_rectenna": {
+    "p_incident_ev_s": 3.43e+18,
+    "p_single_junction_ev_s": 9.8e+17,
+    "p_tandem_window_ev_s": 2.95e+18,
+    "tandem_gain_ev_s": 1.97e+18,
+    "eta_single_spectrum": 0.2857142857142857,
+    "eta_tandem_spectrum": 0.8600583090379009,
+    "carnot_thermal_ceiling": 0.75,
+    "rectenna_omega_tau_rc": 0.4,
+    "rectenna_rc_transfer": 0.8620689655172413
+  }
+}

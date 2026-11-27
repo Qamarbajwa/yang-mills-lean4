@@ -1,0 +1,29 @@
+{
+  "probe": "probe_ym209_to_ym213_unified_rosetta_time_and_harvester",
+  "author": "Qamar Munawer",
+  "affiliation": "Brandenburg University of Technology Cottbus-Senftenberg",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "status": "PASS",
+  "metrics": {
+    "ym209_three_spoke_disp_err": 2.220446049250313e-16,
+    "ym209_uncertainty_min_excess": 0.3432556359199592,
+    "ym209_cornell_rh": 1.2472191289246473,
+    "ym209_cornell_force_at_rh": 0.36,
+    "ym209_tiled_cell_spread": 1.1102230246251565e-16,
+    "ym210_higgs_vev": 174.03733004175288,
+    "ym210_cayley_unit_norm": 0.9999999999999998,
+    "ym210_lep_invisible_neutrinos": 3.0,
+    "ym211_max_3x3_trace_cubic_err": 3.1776437161565096e-14,
+    "ym211_torus_speed_floor": 35.36000000000001,
+    "ym211_tokamak_drift_mean": 7.105427357601002e-18,
+    "ym212_planar_max_eff": 0.0018347474309869489,
+    "ym212_planar_ceiling_mu_Ld": 0.005,
+    "ym212_torus_12lap_eff": 0.883977195977955,
+    "ym213_lie_skew_identity_err": 8.092071311423672e-17,
+    "ym213_strang_hermitian_err": 1.1826692784169333e-16,
+    "ym213_feshbach_schur_im": -0.29589041095890417,
+    "ym213_critical_coupling_eff": 1.0
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "probe": "YM208_Temporal_Null_Polyakov_Z3_Mobius_And_Wavelength_Decay_Lock",
+  "author": "Qamar Munawer",
+  "affiliation": "Brandenburg University of Technology Cottbus-Senftenberg",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "verified": true,
+  "status": "PASS",
+  "results": {
+    "part1_temporal_null_gauge": {
+      "trials": 100,
+      "max_trace_gauge_invariance_error": 1.9389211565826713e-15,
+      "max_temporal_gauge_reduction_error": 4.890812806608884e-16,
+      "max_static_slice_identity_error": 1.3246933884719131e-15,
+      "status": "PASS"
+    },
+    "part2_polyakov_z3_correlator": {
+      "trials": 100,
+      "max_z3_one_point_average_abs": 1.0467283057891834e-16,
+      "max_z3_two_point_correlator_error": 4.965068306494546e-16,
+      "min_nontrivial_self_correlator": 0.014514028290978963,
+      "status": "PASS"
+    },
+    "part3_wavelength_decay_lockstep": {
+      "b0_su3": 0.06965831375410722,
+      "delta_beta_per_octave": 0.09656692756243895,
+      "kappa_naive_uv_collapse_rate": 14.757561229430287,
+      "max_dyadic_lockstep_error": 1.4432899320127035e-15,
+      "blocked_ir_physical_mass": 0.2876820724517809,
+      "octave_sweep": [
+        {
+          "k": 0,
+          "beta_k": 6.0,
+          "a_k": 1.0,
+          "m_phys_blocked_ir": 0.28768207,
+          "mu_naive_single_disc": 0.0
+        },
+        {
+          "k": 4,
+          "beta_k": 6.386268,
+          "a_k": 0.0625,
+          "m_phys_blocked_ir": 0.28768207,
+          "mu_naive_single_disc": 0.0
+        },
+        {
+          "k": 8,
+          "beta_k": 6.772535,
+          "a_k": 0.00390625,
+          "m_phys_blocked_ir": 0.28768207,
+          "mu_naive_single_disc": 0.0
+        },
+        {
+          "k": 12,
+          "beta_k": 7.158803,
+          "a_k": 0.000244140625,
+          "m_phys_blocked_ir": 0.28768207,
+          "mu_naive_single_disc": 0.0
+        },
+        {
+          "k": 15,
+          "beta_k": 7.448504,
+          "a_k": 3.0517578125e-05,
+          "m_phys_blocked_ir": 0.28768207,
+          "mu_naive_single_disc": 0.0
+        }
+      ],
+      "status": "PASS"
+    },
+    "part4_mobius_half_twist_plane": {
+      "strip_length_L": 4.0,
+      "periodic_min_eigenvalue_zero_mode": -2.602085213983857e-14,
+      "mobius_min_eigenvalue_shifted_floor": 0.6168193101727657,
+      "continuum_half_mode_floor_pi_over_L_sq": 0.6168502750680849,
+      "max_one_loop_sign_flip_error": 5.551115123125783e-16,
+      "max_two_loop_restoration_error": 1.0824674490095276e-15,
+      "status": "PASS"
+    }
+  }
+}
