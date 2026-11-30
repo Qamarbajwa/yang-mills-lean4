@@ -1,0 +1,25 @@
+{
+  "probe_id": "probe_ym270",
+  "stage": "YM520",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-projective-limit (Tier 1B)",
+  "open_horizon_lock": "STRICTLY OPEN (Tier 2: Hypothesis 4.1 Frechet Haar path-integral equivalence)",
+  "pdf_write_deferred_per_user_directive": true,
+  "metrics": {
+    "docosa_decalogue_certificate_count": 220,
+    "tier1a_verified_finite_certificates": 338,
+    "tier1b_verified_projective_limit_certificates": 90,
+    "total_workspace_certificates": 428,
+    "target_lake_build_jobs": 4233,
+    "milestone_probe_count": 270,
+    "sorry_count": 0,
+    "free_defect_hypothesis_binders_in_tier1b": 0,
+    "three_tier_epistemic_boundary": {
+      "Tier_1A_Verified_Finite": "YM101-YM430 (338 certs)",
+      "Tier_1B_Verified_Projective_Limit": "YM431-YM520 (90 certs, K->infty, a_K->0, N->infty)",
+      "Tier_2_Hypothesis_4_1": "STRICTLY OPEN (Frechet Haar path-integral equivalence)"
+    }
+  },
+  "all_assertions_passed": true
+}
