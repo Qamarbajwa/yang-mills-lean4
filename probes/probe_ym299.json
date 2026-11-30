@@ -1,0 +1,14 @@
+{
+  "probe_id": "probe_ym299",
+  "stage": "YM547",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-projective-limit (Tier 1B)",
+  "open_horizon_lock": "STRICTLY OPEN (Tier 2: Hypothesis 4.1)",
+  "metrics": {
+    "per_subvortex_neighbor_large_field_tail": "4/16227",
+    "aligned_to_misaligned_critical_wall_ratio": "29241/29177",
+    "critical_line_misaligned_radial_drift": "0"
+  },
+  "all_assertions_passed": true
+}

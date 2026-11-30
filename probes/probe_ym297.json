@@ -1,0 +1,15 @@
+{
+  "probe_id": "probe_ym297",
+  "stage": "YM545",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-projective-limit (Tier 1B)",
+  "open_horizon_lock": "STRICTLY OPEN (Tier 2: Hypothesis 4.1)",
+  "metrics": {
+    "eight_generator_peierls_weight": "1/6561",
+    "neighbor_tensorized_large_field_tail": "4/5409",
+    "fully_neighbor_tensorized_2nd_order_peierls": "115855776004/4624890162129",
+    "misaligned_neighbor_horizontal_lsi": "13241556/450287831"
+  },
+  "all_assertions_passed": true
+}

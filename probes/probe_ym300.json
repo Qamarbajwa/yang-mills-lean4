@@ -1,0 +1,15 @@
+{
+  "probe_id": "probe_ym300",
+  "stage": "YM548",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-projective-limit (Tier 1B)",
+  "open_horizon_lock": "STRICTLY OPEN (Tier 2: Hypothesis 4.1)",
+  "metrics": {
+    "grand_probe_milestone": 300,
+    "master_prime_power_spine": "29241^2 = 3^8 * 19^4 = 6561 * 130321 = 729 * 1172889",
+    "neighbor_large_field_tail": "4/5409",
+    "horizontal_misaligned_quadruple_brst_below_3_over_13": true
+  },
+  "all_assertions_passed": true
+}

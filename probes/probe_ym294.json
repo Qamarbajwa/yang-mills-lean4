@@ -1,0 +1,15 @@
+{
+  "probe_id": "probe_ym294",
+  "stage": "YM542",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-projective-limit (Tier 1B)",
+  "open_horizon_lock": "STRICTLY OPEN (Tier 2: Hypothesis 4.1)",
+  "metrics": {
+    "three_pow_8_peierls_denominator": 6561,
+    "nineteen_pow_4_shifted_mode_factor": 130321,
+    "product_855036081_verified": true,
+    "second_order_bch_to_peierls_ratio": "4352/130321"
+  },
+  "all_assertions_passed": true
+}
