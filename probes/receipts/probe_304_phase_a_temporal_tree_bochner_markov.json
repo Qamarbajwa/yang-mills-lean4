@@ -1,0 +1,27 @@
+{
+  "probe_id": 304,
+  "receipt_index": 319,
+  "certificates": [
+    "YM551",
+    "YM552",
+    "YM553",
+    "YM554"
+  ],
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "gpu_device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "phase_a_temporal_tree_fubini_discharged": true,
+  "phase_a_bochner_markov_peierls_discharged": true,
+  "phase_b_uniform_L_transfer_matrix_crossover_gap_proved": false,
+  "phase_c_continuum_R4_wightman_reconstruction_proved": false,
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "frozen_slice_magnetic_willmore": "58354/29241",
+  "interslice_electric_willmore": "58354/29241",
+  "unified_neighbor_denominator": "704906289",
+  "all_order_neighbor_bch_peierls_total": "3534340804/4624866622161",
+  "subvortex_cell_avg_all_order_tail": "3534340804/41623799599449",
+  "neighbor_lsi_variance_margin": "114199743389251/989401972412109375",
+  "cuda_empirical_mag_willmore_above_floor": true,
+  "cuda_empirical_elec_willmore_above_floor": true,
+  "status": "PASS"
+}

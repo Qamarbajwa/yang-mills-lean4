@@ -1,0 +1,32 @@
+{
+  "probe_id": 308,
+  "receipt_index": 323,
+  "milestone": "YM570_Grand26DecalogueMilestone570And308ProbeMasterCert",
+  "certificates": [
+    "YM567",
+    "YM568",
+    "YM569",
+    "YM570"
+  ],
+  "decalogue_26_range": "YM551-YM570",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "gpu_device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "total_certificates": 478,
+  "tier1a_certificates": 338,
+  "tier1b_certificates": 140,
+  "total_nonempty_structures": 117,
+  "total_probes": 308,
+  "total_json_receipts": 323,
+  "net_subvortex_infinite_slice_lsi_reserve": "46404106784173380005185369/1524118424782122998047119140625",
+  "per_glueball_channel_net_electric_willmore": "38509982326693802/135132377239160037",
+  "per_glueball_channel_net_six_staple_willmore": "539243100233162992/945926640674120259",
+  "infinite_slice_all_order_bch_peierls_sum": "3534340804/4621332281357",
+  "cuda_seven_channel_projector_max_error": 2.6645352591003757e-15,
+  "phase_a_temporal_tree_and_bochner_markov_discharged": true,
+  "phase_b_algebraic_and_infinite_slice_transfer_discharged": true,
+  "phase_b_analytic_uniform_L_crossover_gap_proved": false,
+  "phase_c_continuum_R4_wightman_reconstruction_proved": false,
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS"
+}

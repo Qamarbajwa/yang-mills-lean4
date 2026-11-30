@@ -1,0 +1,26 @@
+{
+  "probe_id": 306,
+  "receipt_index": 321,
+  "certificates": [
+    "YM559",
+    "YM560",
+    "YM561",
+    "YM562"
+  ],
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "gpu_device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "polyakov_z3_real_phase_sum": "0",
+  "per_electric_axis_neighbor_peierls": "4/16227",
+  "per_electric_axis_all_order_bch_peierls": "3534340804/13874599866483",
+  "three_slice_neighbor_peierls_decay": "64/158252632929",
+  "three_slice_all_order_bch_peierls_ceiling": "1/2237810112",
+  "half_slice_bochner_minlos_all_order_modulus": "187771302578589494/17325467220941540955",
+  "full_cell_bochner_minlos_all_order_modulus": "375542605157178988/17325467220941540955",
+  "cuda_polyakov_z3_center_average_zero": true,
+  "cuda_three_slice_schwinger_norm_contracted": true,
+  "phase_b_closing_holonomy_and_multislice_discharged": true,
+  "phase_b_analytic_uniform_L_crossover_contraction_proved": false,
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS"
+}
