@@ -1,0 +1,15 @@
+{
+  "probe_id": "probe_ym272",
+  "stage": "YM521",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-projective-limit (Tier 1B)",
+  "open_horizon_lock": "STRICTLY OPEN (Tier 2: Hypothesis 4.1)",
+  "metrics": {
+    "su3_positive_root_pair_count": 3,
+    "single_root_pair_log_hessian_floor": "1/2",
+    "weyl_alcove_total_root_curvature_floor": "3/2",
+    "matches_milnor_ricci_curvature_floor": true
+  },
+  "all_assertions_passed": true
+}

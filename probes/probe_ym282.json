@@ -1,0 +1,115 @@
+{
+  "probe_id": "probe_ym282",
+  "stage": "YM521-YM530-NON-ABELIAN-3X3-SU3-GPU-TEST",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-projective-limit (Tier 1B)",
+  "open_horizon_lock": "STRICTLY OPEN (Tier 2: Hypothesis 4.1)",
+  "ym521_to_ym530_rational_backbone": {
+    "weyl_alcove_3_root_barrier": "3/2",
+    "single_cell_alcove_6_staple_hessian_at_six": "11/2",
+    "bch_1st_order_seam": "16/29241",
+    "bch_2nd_order_defect": "4352/855036081",
+    "bch_4th_order_defect": "18939904/731086699811838561",
+    "bch_combined_1_2_4_envelope": "403754896676752/731086699811838561",
+    "bch_combined_1_2_4_float": 0.0005522668,
+    "single_cell_2nd_order_var_bound": "17139578/855036081",
+    "single_cell_4th_order_var_bound": "14654957622053722/731086699811838561",
+    "neighbor_tensorized_2nd_order_var_bound": "17139578/704906289",
+    "neighbor_tensorized_4th_order_var_bound": "14654957622053722/602720310818813409",
+    "quantum_variance_headroom": "64868321/2197265625",
+    "helical_per_motion_horizontal_lsi": "19862334/1353017477",
+    "weyl_ricci_to_casimir_wall_ratio": "9/8"
+  },
+  "rtx_a2000_non_abelian_3x3_su3_matrix_test": {
+    "device_type": "cuda",
+    "device_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+    "n_non_abelian_cells_per_beta": 32768,
+    "total_3x3_su3_matrices_exponentiated": 1835008,
+    "elapsed_seconds": 20.4726,
+    "su3_fundamental_casimir_verified": "4/3",
+    "min_open_weyl_alcove_3_root_hessian": 2.00009556,
+    "sub_question_a_non_abelian_hessian_floor_preserved": true,
+    "sub_question_b_all_order_matrix_bch_at_beta_6": 4.1969e-06,
+    "ym523_rational_1_2_4_bch_bound_at_beta_6": 0.0005522668,
+    "sub_question_b_all_order_bch_majorized_by_4th_order_envelope": true,
+    "empirical_neighbor_tensorized_all_order_var_at_6": 0.00061097,
+    "ym523_neighbor_tensorized_4th_order_bound_at_6": 0.02431469,
+    "ym377_quantum_variance_headroom": 0.02952229,
+    "beta_0_to_6_non_abelian_matrix_sweep": [
+      {
+        "beta": 0.0,
+        "mean_15pair_commutator_frobenius_norm": 0.03889135,
+        "mean_6staple_alignment_re_tr_over_3": 0.98361663,
+        "effective_weyl_ plus_6staple_hessian_floor": 1.5,
+        "all_order_15pair_matrix_bch_defect": 0.0045139846,
+        "empirical_single_cell_all_order_variance": 0.02089735,
+        "empirical_neighbor_tensorized_all_order_variance": 0.02534804
+      },
+      {
+        "beta": 0.2,
+        "mean_15pair_commutator_frobenius_norm": 0.01888626,
+        "mean_6staple_alignment_re_tr_over_3": 0.99205552,
+        "effective_weyl_ plus_6staple_hessian_floor": 1.63227407,
+        "all_order_15pair_matrix_bch_defect": 0.001064644,
+        "empirical_single_cell_all_order_variance": 0.00900913,
+        "empirical_neighbor_tensorized_all_order_variance": 0.01092788
+      },
+      {
+        "beta": 1.0,
+        "mean_15pair_commutator_frobenius_norm": 0.00615833,
+        "mean_6staple_alignment_re_tr_over_3": 0.99740231,
+        "effective_weyl_ plus_6staple_hessian_floor": 2.16493487,
+        "all_order_15pair_matrix_bch_defect": 0.0001133525,
+        "empirical_single_cell_all_order_variance": 0.00271104,
+        "empirical_neighbor_tensorized_all_order_variance": 0.00328844
+      },
+      {
+        "beta": 2.0,
+        "mean_15pair_commutator_frobenius_norm": 0.00335697,
+        "mean_6staple_alignment_re_tr_over_3": 0.99858929,
+        "effective_weyl_ plus_6staple_hessian_floor": 2.83145239,
+        "all_order_15pair_matrix_bch_defect": 3.36999e-05,
+        "empirical_single_cell_all_order_variance": 0.00144441,
+        "empirical_neighbor_tensorized_all_order_variance": 0.00175204
+      },
+      {
+        "beta": 3.0,
+        "mean_15pair_commutator_frobenius_norm": 0.00230013,
+        "mean_6staple_alignment_re_tr_over_3": 0.99903175,
+        "effective_weyl_ plus_6staple_hessian_floor": 3.4980635,
+        "all_order_15pair_matrix_bch_defect": 1.5816e-05,
+        "empirical_single_cell_all_order_variance": 0.00098406,
+        "empirical_neighbor_tensorized_all_order_variance": 0.00119365
+      },
+      {
+        "beta": 4.0,
+        "mean_15pair_commutator_frobenius_norm": 0.00175573,
+        "mean_6staple_alignment_re_tr_over_3": 0.99926339,
+        "effective_weyl_ plus_6staple_hessian_floor": 4.16470237,
+        "all_order_15pair_matrix_bch_defect": 9.2118e-06,
+        "empirical_single_cell_all_order_variance": 0.00074582,
+        "empirical_neighbor_tensorized_all_order_variance": 0.00090467
+      },
+      {
+        "beta": 5.0,
+        "mean_15pair_commutator_frobenius_norm": 0.00141361,
+        "mean_6staple_alignment_re_tr_over_3": 0.99940362,
+        "effective_weyl_ plus_6staple_hessian_floor": 4.83134541,
+        "all_order_15pair_matrix_bch_defect": 5.9788e-06,
+        "empirical_single_cell_all_order_variance": 0.00060236,
+        "empirical_neighbor_tensorized_all_order_variance": 0.00073065
+      },
+      {
+        "beta": 6.0,
+        "mean_15pair_commutator_frobenius_norm": 0.00118504,
+        "mean_6staple_alignment_re_tr_over_3": 0.9995005,
+        "effective_weyl_ plus_6staple_hessian_floor": 5.49800201,
+        "all_order_15pair_matrix_bch_defect": 4.1969e-06,
+        "empirical_single_cell_all_order_variance": 0.00050369,
+        "empirical_neighbor_tensorized_all_order_variance": 0.00061097
+      }
+    ]
+  },
+  "all_assertions_passed": true
+}

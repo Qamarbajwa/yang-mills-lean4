@@ -1,0 +1,14 @@
+{
+  "probe_id": "probe_ym273",
+  "stage": "YM522",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-projective-limit (Tier 1B)",
+  "open_horizon_lock": "STRICTLY OPEN (Tier 2: Hypothesis 4.1)",
+  "metrics": {
+    "single_cell_alcove_6_staple_hessian_at_six": "11/2",
+    "horizontal_gauge_orbit_curvature_at_six": "321611/58482",
+    "all_beta_brascamp_lieb_cap": "2/3"
+  },
+  "all_assertions_passed": true
+}

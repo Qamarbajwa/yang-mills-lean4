@@ -1,0 +1,17 @@
+{
+  "probe_id": "probe_ym280",
+  "stage": "YM529",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-projective-limit (Tier 1B)",
+  "open_horizon_lock": "STRICTLY OPEN (Tier 2: Hypothesis 4.1)",
+  "metrics": {
+    "weyl_alcove_three_root_barrier_discharged": "3/2",
+    "single_cell_alcove_6_staple_hessian_discharged": "11/2",
+    "fourth_order_haar_bch_defect_discharged": "18939904/731086699811838561",
+    "helical_per_motion_horizontal_lsi_discharged": "19862334/1353017477",
+    "single_cell_unconditional_weyl_alcove_haar_majorization_holds": false,
+    "hypothesis_4_1_open_horizon_lock": "STRICTLY OPEN"
+  },
+  "all_assertions_passed": true
+}

@@ -22,11 +22,11 @@
     "six_staple_weyl_toron_resolvent": "81/65"
   },
   "rtx_a2000_gpu_benchmark": {
-    "device_type": "cpu",
-    "device_name": "CPU-fallback",
+    "device_type": "cuda",
+    "device_name": "NVIDIA RTX A2000 8GB Laptop GPU",
     "n_weyl_torus_samples": 1500000,
     "n_su3_tangent_samples": 500000,
-    "elapsed_seconds": 0.1414,
+    "elapsed_seconds": 0.4205,
     "weyl_identity_pole_density_j_0_0_0": 0.0,
     "weyl_z3_clifford_neck_peak_density": 27.0,
     "hollow_eye_near_pole_weight_fraction": 3e-08,
@@ -39,64 +39,64 @@
         "beta": 0.0,
         "per_staple_willmore_contribution": 0.0,
         "total_6_staple_conditional_stiffness": 1.5,
-        "gpu_single_cell_small_field_variance": 0.10319884,
-        "gpu_neighbor_tensorized_global_variance": 0.12517795,
+        "gpu_single_cell_small_field_variance": 0.10318243,
+        "gpu_neighbor_tensorized_global_variance": 0.12515806,
         "strictly_below_strong_disorder_cap_2_over_9": true
       },
       {
         "beta": 0.2,
         "per_staple_willmore_contribution": 0.022222,
         "total_6_staple_conditional_stiffness": 1.633333,
-        "gpu_single_cell_small_field_variance": 0.11058593,
-        "gpu_neighbor_tensorized_global_variance": 0.13413834,
+        "gpu_single_cell_small_field_variance": 0.11057799,
+        "gpu_neighbor_tensorized_global_variance": 0.13412871,
         "strictly_below_strong_disorder_cap_2_over_9": true
       },
       {
         "beta": 1.0,
         "per_staple_willmore_contribution": 0.111111,
         "total_6_staple_conditional_stiffness": 2.166667,
-        "gpu_single_cell_small_field_variance": 0.03645799,
-        "gpu_neighbor_tensorized_global_variance": 0.04422275,
+        "gpu_single_cell_small_field_variance": 0.0364554,
+        "gpu_neighbor_tensorized_global_variance": 0.04421961,
         "strictly_below_strong_disorder_cap_2_over_9": true
       },
       {
         "beta": 2.0,
         "per_staple_willmore_contribution": 0.222222,
         "total_6_staple_conditional_stiffness": 2.833333,
-        "gpu_single_cell_small_field_variance": 0.02004394,
-        "gpu_neighbor_tensorized_global_variance": 0.02431287,
+        "gpu_single_cell_small_field_variance": 0.02004254,
+        "gpu_neighbor_tensorized_global_variance": 0.02431117,
         "strictly_below_strong_disorder_cap_2_over_9": true
       },
       {
         "beta": 3.0,
         "per_staple_willmore_contribution": 0.333333,
         "total_6_staple_conditional_stiffness": 3.5,
-        "gpu_single_cell_small_field_variance": 0.01392891,
-        "gpu_neighbor_tensorized_global_variance": 0.01689546,
+        "gpu_single_cell_small_field_variance": 0.01392794,
+        "gpu_neighbor_tensorized_global_variance": 0.01689429,
         "strictly_below_strong_disorder_cap_2_over_9": true
       },
       {
         "beta": 4.0,
         "per_staple_willmore_contribution": 0.444444,
         "total_6_staple_conditional_stiffness": 4.166667,
-        "gpu_single_cell_small_field_variance": 0.01073449,
-        "gpu_neighbor_tensorized_global_variance": 0.0130207,
+        "gpu_single_cell_small_field_variance": 0.01073375,
+        "gpu_neighbor_tensorized_global_variance": 0.01301981,
         "strictly_below_strong_disorder_cap_2_over_9": true
       },
       {
         "beta": 5.0,
         "per_staple_willmore_contribution": 0.555556,
         "total_6_staple_conditional_stiffness": 4.833333,
-        "gpu_single_cell_small_field_variance": 0.00877165,
-        "gpu_neighbor_tensorized_global_variance": 0.01063982,
+        "gpu_single_cell_small_field_variance": 0.00877106,
+        "gpu_neighbor_tensorized_global_variance": 0.0106391,
         "strictly_below_strong_disorder_cap_2_over_9": true
       },
       {
         "beta": 6.0,
         "per_staple_willmore_contribution": 0.666667,
         "total_6_staple_conditional_stiffness": 5.5,
-        "gpu_single_cell_small_field_variance": 0.00744326,
-        "gpu_neighbor_tensorized_global_variance": 0.00902852,
+        "gpu_single_cell_small_field_variance": 0.00744277,
+        "gpu_neighbor_tensorized_global_variance": 0.00902792,
         "strictly_below_strong_disorder_cap_2_over_9": true
       }
     ]
