@@ -1,0 +1,14 @@
+{
+  "probe_id": "probe_ym221",
+  "stage": "YM471",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-projective-limit (Tier 1B)",
+  "open_horizon_lock": "STRICTLY OPEN (Tier 2: Hypothesis 4.1 Frechet Haar path-integral equivalence)",
+  "pdf_write_deferred_per_user_directive": true,
+  "metrics": {
+    "horizontal_orbit_polchinski_lsi_coupling": "54492/2251277",
+    "gauge_orbit_brascamp_lieb_at_one_fifth": "292410/477403"
+  },
+  "all_assertions_passed": true
+}
