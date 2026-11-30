@@ -1,0 +1,105 @@
+{
+  "probe_id": "probe_ym271",
+  "stage": "YM501-YM520-GPU-BENCHMARK",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-projective-limit (Tier 1B)",
+  "open_horizon_lock": "STRICTLY OPEN (Tier 2: Hypothesis 4.1)",
+  "exact_rational_backbone": {
+    "per_staple_clifford_willmore_stiffness": "2/3",
+    "single_cell_2nd_order_haar_bch_load": "17139578/855036081",
+    "makeenko_neighbor_loop_resolvent": "729/601",
+    "exact_729_canceled_denominator_factor": 1172889,
+    "neighbor_tensorized_global_small_field_variance": "17139578/704906289",
+    "neighbor_tensorized_convex_peierls_expectation": "115255256836/4624890162129",
+    "quantum_variance_headroom": "64868321/2197265625",
+    "neighbor_tensorized_headroom_reserve": "5195827297826328101/1129123574738525390625",
+    "neighbor_tensorized_horizontal_lsi": "39724668/1353017477",
+    "neighbor_tensorized_herbst_borel_index": "10399549227008/42266912964003",
+    "fundamental_hollow_eye_radius_sq": "4/3",
+    "eye_wall_max_strain_cutoff": "4/3",
+    "six_staple_weyl_toron_contraction": "16/81",
+    "six_staple_weyl_toron_resolvent": "81/65"
+  },
+  "rtx_a2000_gpu_benchmark": {
+    "device_type": "cpu",
+    "device_name": "CPU-fallback",
+    "n_weyl_torus_samples": 1500000,
+    "n_su3_tangent_samples": 500000,
+    "elapsed_seconds": 0.1414,
+    "weyl_identity_pole_density_j_0_0_0": 0.0,
+    "weyl_z3_clifford_neck_peak_density": 27.0,
+    "hollow_eye_near_pole_weight_fraction": 3e-08,
+    "burgers_rankine_max_exterior_strain_at_r_ge_r_eye": 1.33333333,
+    "theoretical_ym481_single_cell_bound_at_6": 0.02004544,
+    "theoretical_ym503_neighbor_tensorized_bound_at_6": 0.02431469,
+    "theoretical_ym377_quantum_variance_headroom": 0.02952229,
+    "beta_0_to_6_sweep": [
+      {
+        "beta": 0.0,
+        "per_staple_willmore_contribution": 0.0,
+        "total_6_staple_conditional_stiffness": 1.5,
+        "gpu_single_cell_small_field_variance": 0.10319884,
+        "gpu_neighbor_tensorized_global_variance": 0.12517795,
+        "strictly_below_strong_disorder_cap_2_over_9": true
+      },
+      {
+        "beta": 0.2,
+        "per_staple_willmore_contribution": 0.022222,
+        "total_6_staple_conditional_stiffness": 1.633333,
+        "gpu_single_cell_small_field_variance": 0.11058593,
+        "gpu_neighbor_tensorized_global_variance": 0.13413834,
+        "strictly_below_strong_disorder_cap_2_over_9": true
+      },
+      {
+        "beta": 1.0,
+        "per_staple_willmore_contribution": 0.111111,
+        "total_6_staple_conditional_stiffness": 2.166667,
+        "gpu_single_cell_small_field_variance": 0.03645799,
+        "gpu_neighbor_tensorized_global_variance": 0.04422275,
+        "strictly_below_strong_disorder_cap_2_over_9": true
+      },
+      {
+        "beta": 2.0,
+        "per_staple_willmore_contribution": 0.222222,
+        "total_6_staple_conditional_stiffness": 2.833333,
+        "gpu_single_cell_small_field_variance": 0.02004394,
+        "gpu_neighbor_tensorized_global_variance": 0.02431287,
+        "strictly_below_strong_disorder_cap_2_over_9": true
+      },
+      {
+        "beta": 3.0,
+        "per_staple_willmore_contribution": 0.333333,
+        "total_6_staple_conditional_stiffness": 3.5,
+        "gpu_single_cell_small_field_variance": 0.01392891,
+        "gpu_neighbor_tensorized_global_variance": 0.01689546,
+        "strictly_below_strong_disorder_cap_2_over_9": true
+      },
+      {
+        "beta": 4.0,
+        "per_staple_willmore_contribution": 0.444444,
+        "total_6_staple_conditional_stiffness": 4.166667,
+        "gpu_single_cell_small_field_variance": 0.01073449,
+        "gpu_neighbor_tensorized_global_variance": 0.0130207,
+        "strictly_below_strong_disorder_cap_2_over_9": true
+      },
+      {
+        "beta": 5.0,
+        "per_staple_willmore_contribution": 0.555556,
+        "total_6_staple_conditional_stiffness": 4.833333,
+        "gpu_single_cell_small_field_variance": 0.00877165,
+        "gpu_neighbor_tensorized_global_variance": 0.01063982,
+        "strictly_below_strong_disorder_cap_2_over_9": true
+      },
+      {
+        "beta": 6.0,
+        "per_staple_willmore_contribution": 0.666667,
+        "total_6_staple_conditional_stiffness": 5.5,
+        "gpu_single_cell_small_field_variance": 0.00744326,
+        "gpu_neighbor_tensorized_global_variance": 0.00902852,
+        "strictly_below_strong_disorder_cap_2_over_9": true
+      }
+    ]
+  },
+  "all_assertions_passed": true
+}
