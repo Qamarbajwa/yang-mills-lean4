@@ -1,0 +1,112 @@
+{
+  "probe_id": "probe_ym303",
+  "stage": "YM531-YM550-PEIERLS-6561-AND-ALL-ORDER-BCH-GPU-BENCHMARK",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-projective-limit (Tier 1B)",
+  "open_horizon_lock": "STRICTLY OPEN (Tier 2: Hypothesis 4.1)",
+  "ym531_to_ym550_rational_backbone": {
+    "misaligned_horizontal_curvature": "107033/19494",
+    "misaligned_513_canceled_horizontal_lsi": "18164/749231",
+    "misaligned_neighbor_horizontal_lsi": "13241556/450287831",
+    "misaligned_neighbor_bochner_minlos": "47081088/2251439155",
+    "all_order_infinite_geometric_bch_tail": "4352/855031729",
+    "all_order_total_bch_commutator_envelope": "13807764496/25001982787689",
+    "eight_generator_peierls_large_field_weight": "1/6561",
+    "prime_power_855036081_factorization": "3^8 * 19^4 = 6561 * 130321",
+    "bch_2nd_order_to_peierls_weight_ratio": "4352/130321",
+    "neighbor_tensorized_large_field_tail": "4/5409",
+    "per_subvortex_neighbor_large_field_tail": "4/16227",
+    "fully_neighbor_tensorized_2nd_order_peierls": "115855776004/4624890162129",
+    "fully_neighbor_tensorized_all_order_peierls": "3387721507321316/135235724898609801",
+    "fully_neighbor_tensorized_headroom_reserve": "147643377586711060939069/33016534399074658447265625",
+    "horizontal_misaligned_quadruple_brst_covering": "267867355469992112/1183179009614600817",
+    "helical_misaligned_quadruple_brst_covering": "250470559426178666/1183179009614600817",
+    "misaligned_hollow_eye_radius_sq": "38988/29177",
+    "misaligned_eye_wall_max_strain": "116708/87723"
+  },
+  "rtx_a2000_peierls_6561_and_all_order_bch_gpu_benchmark": {
+    "device_type": "cuda",
+    "device_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+    "n_peierls_8gen_mc_samples": 1000000,
+    "n_non_abelian_cells_per_beta": 32768,
+    "total_3x3_su3_matrices_exponentiated": 1835008,
+    "elapsed_seconds": 17.8835,
+    "unscaled_per_generator_excursion_prob": 0.333319,
+    "unscaled_joint_8_generator_excursion_prob": 0.000152,
+    "misaligned_hessian_scaled_8_generator_excursion_prob": 0.0,
+    "theoretical_ym541_peierls_weight_1_over_6561": 0.0001524158,
+    "ym533_closed_form_all_order_bch_envelope_at_6": 0.0005522668,
+    "empirical_all_order_15pair_matrix_bch_at_6": 4.1948e-06,
+    "ym543_full_two_sector_neighbor_peierls_bound_at_6": 0.02505049,
+    "empirical_full_two_sector_neighbor_peierls_at_6": 0.0013479,
+    "ym377_quantum_variance_headroom": 0.02952229,
+    "beta_0_to_6_peierls_and_all_order_bch_sweep": [
+      {
+        "beta": 0.0,
+        "empirical_6staple_alignment_cosine": 0.98365251,
+        "empirical_misaligned_hollow_eye_radius_sq": 1.35549223,
+        "empirical_all_order_15pair_matrix_bch": 0.0044953271,
+        "empirical_neighbor_tensorized_sf_variance": 0.02528188,
+        "empirical_full_two_sector_neighbor_peierls": 0.02601754
+      },
+      {
+        "beta": 0.2,
+        "empirical_6staple_alignment_cosine": 0.99209907,
+        "empirical_misaligned_hollow_eye_radius_sq": 1.34395181,
+        "empirical_all_order_15pair_matrix_bch": 0.0010599034,
+        "empirical_neighbor_tensorized_sf_variance": 0.0108693,
+        "empirical_full_two_sector_neighbor_peierls": 0.01160715
+      },
+      {
+        "beta": 1.0,
+        "empirical_6staple_alignment_cosine": 0.99740779,
+        "empirical_misaligned_hollow_eye_radius_sq": 1.33679859,
+        "empirical_all_order_15pair_matrix_bch": 0.0001136271,
+        "empirical_neighbor_tensorized_sf_variance": 0.00328212,
+        "empirical_full_two_sector_neighbor_peierls": 0.00402112
+      },
+      {
+        "beta": 2.0,
+        "empirical_6staple_alignment_cosine": 0.99859301,
+        "empirical_misaligned_hollow_eye_radius_sq": 1.33521197,
+        "empirical_all_order_15pair_matrix_bch": 3.35368e-05,
+        "empirical_neighbor_tensorized_sf_variance": 0.00174733,
+        "empirical_full_two_sector_neighbor_peierls": 0.00248658
+      },
+      {
+        "beta": 3.0,
+        "empirical_6staple_alignment_cosine": 0.99903297,
+        "empirical_misaligned_hollow_eye_radius_sq": 1.33462395,
+        "empirical_all_order_15pair_matrix_bch": 1.57643e-05,
+        "empirical_neighbor_tensorized_sf_variance": 0.00119211,
+        "empirical_full_two_sector_neighbor_peierls": 0.00193143
+      },
+      {
+        "beta": 4.0,
+        "empirical_6staple_alignment_cosine": 0.99926313,
+        "empirical_misaligned_hollow_eye_radius_sq": 1.33431655,
+        "empirical_all_order_15pair_matrix_bch": 9.17e-06,
+        "empirical_neighbor_tensorized_sf_variance": 0.00090493,
+        "empirical_full_two_sector_neighbor_peierls": 0.0016443
+      },
+      {
+        "beta": 5.0,
+        "empirical_6staple_alignment_cosine": 0.99940667,
+        "empirical_misaligned_hollow_eye_radius_sq": 1.3341249,
+        "empirical_all_order_15pair_matrix_bch": 5.9536e-06,
+        "empirical_neighbor_tensorized_sf_variance": 0.00072691,
+        "empirical_full_two_sector_neighbor_peierls": 0.00146631
+      },
+      {
+        "beta": 6.0,
+        "empirical_6staple_alignment_cosine": 0.99950255,
+        "empirical_misaligned_hollow_eye_radius_sq": 1.33399693,
+        "empirical_all_order_15pair_matrix_bch": 4.1948e-06,
+        "empirical_neighbor_tensorized_sf_variance": 0.00060848,
+        "empirical_full_two_sector_neighbor_peierls": 0.0013479
+      }
+    ]
+  },
+  "all_assertions_passed": true
+}
