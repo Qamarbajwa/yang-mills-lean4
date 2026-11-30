@@ -1,0 +1,60 @@
+{
+  "certificate": "YM296_WeylCartanLogConcavityFloorTreeGaugeCycleSumAndBianchiCrossoverAuditCert",
+  "probe": "Probe 47",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (47-plaquette 4D Bianchi coset cross-Hessian K_bianchi across 5 crossover shells)"
+  },
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "suite4_pass": true,
+  "all_checks_pass": true,
+  "max_finite_diff_weyl_hessian_err": 2.34201024795766e-07,
+  "unrestricted_cube_weyl_floor": 1.5,
+  "min_sampled_su3_cartan_torus_weyl_curvature": 2.0004281848,
+  "z3_vortex_peak_weyl_curvature": 2.0,
+  "N_ind_tree_gauge_cycles_L2_4d": 49,
+  "N_bianchi_dependent_plaquettes_L2_4d": 47,
+  "theoretical_tree_cycle_weyl_floor_73p5": 73.5,
+  "z3_tree_cycle_weyl_floor_98p0": 98.0,
+  "sampled_tree_cycle_weyl_sum": 135.355366,
+  "bianchi_subcritical_rho_eff": 0.16,
+  "bianchi_supercritical_rho_eff": -0.05,
+  "abelian_u1_loop_mass": 0.0,
+  "abelian_u1_schur_lapse_sq": 1.0,
+  "nonabelian_su3_loop_mass": 0.16,
+  "nonabelian_su3_schur_lapse_sq": 0.8,
+  "max_abelian_cube_flux_err": 0.0,
+  "max_su3_cube_closure_err": 3.009032760049397e-15,
+  "min_su3_coset_frame_twist": 0.21498385,
+  "weyl_stabilized_crossover_sweep": [
+    {
+      "gamma_wilson_bare": 0.0,
+      "rho_eff_with_weyl_floor_1p5": 0.155,
+      "rho_eff_at_z3_vortex_curv_2p0": 0.16625,
+      "target_floor_delta_rhoIR": 0.15
+    },
+    {
+      "gamma_wilson_bare": 0.05,
+      "rho_eff_with_weyl_floor_1p5": 0.1564516129,
+      "rho_eff_at_z3_vortex_curv_2p0": 0.1670731707,
+      "target_floor_delta_rhoIR": 0.15
+    },
+    {
+      "gamma_wilson_bare": 0.2,
+      "rho_eff_with_weyl_floor_1p5": 0.1602941176,
+      "rho_eff_at_z3_vortex_curv_2p0": 0.1693181818,
+      "target_floor_delta_rhoIR": 0.15
+    },
+    {
+      "gamma_wilson_bare": 1.0,
+      "rho_eff_with_weyl_floor_1p5": 0.173,
+      "rho_eff_at_z3_vortex_curv_2p0": 0.1775,
+      "target_floor_delta_rhoIR": 0.15
+    }
+  ]
+}

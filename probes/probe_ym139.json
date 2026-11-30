@@ -1,0 +1,17 @@
+{
+  "probe_id": "probe_ym139",
+  "stage": "YM389",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+  "critical_line_sigma": "1/2",
+  "clifford_radii_sq_at_critical_line": [
+    "1/2",
+    "1/2"
+  ],
+  "willmore_asymmetry_at_critical_line": "0",
+  "minimal_surface_tension_at_critical_line": "4",
+  "sample_off_critical_sigma_1_3_tension": "9/2",
+  "all_assertions_passed": true
+}

@@ -1,0 +1,110 @@
+{
+  "probe": "Probe 33 - YM278 Certified Directional SU(3) Halving, Tree-Gauge Poincare & OS0 Analyticity",
+  "author": "Qamar Munawer",
+  "date": "2026-11-28",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_lock": "status: verified-finite | open_horizon_lock: STRICTLY OPEN",
+  "device": "CPU",
+  "elapsed_seconds": 2.3619,
+  "suite1_certified_directional_halving": {
+    "steps": [
+      {
+        "beta_in": 6.0,
+        "cartan_grid_M": 4096,
+        "total_boxes": 16777216,
+        "u3_interval": [
+          0.4089453,
+          0.4361691
+        ],
+        "ratio_half_width": 0.01361188,
+        "u3_pair_hi": 0.1902434,
+        "u3_2x2_hi": 0.0361926,
+        "certified_beta_pair_ceiling": 4.5,
+        "ceil_u3_lo": 0.2791119,
+        "certified_strict_contraction": true
+      },
+      {
+        "beta_in": 3.8,
+        "cartan_grid_M": 2048,
+        "total_boxes": 4194304,
+        "u3_interval": [
+          0.2494693,
+          0.2793604
+        ],
+        "ratio_half_width": 0.01494555,
+        "u3_pair_hi": 0.0780422,
+        "u3_2x2_hi": 0.0060906,
+        "certified_beta_pair_ceiling": 2.85,
+        "ceil_u3_lo": 0.1710029,
+        "certified_strict_contraction": true
+      },
+      {
+        "beta_in": 2.0,
+        "cartan_grid_M": 1024,
+        "total_boxes": 1048576,
+        "u3_interval": [
+          0.1154404,
+          0.142049
+        ],
+        "ratio_half_width": 0.0133043,
+        "u3_pair_hi": 0.0201779,
+        "u3_2x2_hi": 0.0004071,
+        "certified_beta_pair_ceiling": 1.5,
+        "ceil_u3_lo": 0.084114,
+        "certified_strict_contraction": true
+      },
+      {
+        "beta_in": 0.8,
+        "cartan_grid_M": 1024,
+        "total_boxes": 1048576,
+        "u3_interval": [
+          0.0428073,
+          0.0520491
+        ],
+        "ratio_half_width": 0.00462093,
+        "u3_pair_hi": 0.0027091,
+        "u3_2x2_hi": 7.3e-06,
+        "certified_beta_pair_ceiling": 0.6,
+        "ceil_u3_lo": 0.0316415,
+        "certified_strict_contraction": true
+      },
+      {
+        "beta_in": 0.2,
+        "cartan_grid_M": 1024,
+        "total_boxes": 1048576,
+        "u3_interval": [
+          0.0102312,
+          0.0123829
+        ],
+        "ratio_half_width": 0.00107582,
+        "u3_pair_hi": 0.0001533,
+        "u3_2x2_hi": 0.0,
+        "certified_beta_pair_ceiling": 0.15,
+        "ceil_u3_lo": 0.0076435,
+        "certified_strict_contraction": true
+      }
+    ],
+    "strong_coupling_target_00625_u3_lo": 0.0031629,
+    "enters_strong_coupling_without_mc": true
+  },
+  "suite2_nonabelian_tree_poincare": {
+    "num_random_su3_paths": 100000,
+    "path_length_L": 4,
+    "frobenius_violations": 0,
+    "operator_norm_violations": 0,
+    "max_frobenius_lhs_over_rhs": 0.860722
+  },
+  "suite3_os0_cumulant_analytic_strip": {
+    "rho_kp": 0.2415,
+    "convergence_radius": 4.14079,
+    "test_z": 3.5,
+    "partial_sums": {
+      "M_10": 5.25915877,
+      "M_25": 6.36543071,
+      "M_50": 6.46059134,
+      "M_150": 6.46203554
+    },
+    "analytic_strip_ceiling": 6.46203554
+  },
+  "all_checks_pass": true
+}

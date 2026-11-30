@@ -1,0 +1,16 @@
+{
+  "probe_id": "probe_ym147",
+  "stage": "YM397",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+  "metrics": {
+    "pythagorean_blocking_3_4_5_sq": 25,
+    "symanzik_c0_plus_8c1": "1",
+    "dyadic_symanzik_step_factor": "1/16",
+    "initial_scale_gribov_defect_threshold": "575029/4902912",
+    "barrier_2_rung_5d1_lock": "STRICTLY OPEN"
+  },
+  "all_assertions_passed": true
+}

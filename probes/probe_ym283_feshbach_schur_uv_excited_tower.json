@@ -1,0 +1,65 @@
+{
+  "probe": "Probe 38 (YM283) & Half-Picture / Feshbach-Schur Hidden Excited-Tower Synthesis",
+  "author": "Qamar Munawer",
+  "date": "2026-11-28",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_lock": "status: verified-finite | open_horizon_lock: STRICTLY OPEN",
+  "elapsed_seconds": 0.1063,
+  "suite1_kms_half_picture_traceout": {
+    "full_two_half_purity": 0.9999999999999996,
+    "visible_half_purity": 0.109435,
+    "boltzmann_p_max_ceiling": 0.19714,
+    "visible_half_linear_entropy": 0.890565,
+    "chiral_skew_recovery_err": 2.220446049250313e-16
+  },
+  "suite2_feshbach_schur_65d_and_optics": {
+    "bare_visible_energy_Hpp": 1.0,
+    "exact_65d_ground_energy_E0": 0.98982331,
+    "feshbach_schur_identity_err": 1.1102230246251565e-16,
+    "excited_tower_downward_shift": -0.01017669,
+    "subgap_refractive_index_n": 1.131477,
+    "subluminal_group_velocity_vg_over_c": 0.877524
+  },
+  "suite3_uv_excited_tower_dichotomy": {
+    "bare_hessian_gap_kappa_B": 1.2,
+    "subcritical_q0p68_sweep": [
+      {
+        "uv_shells_N": 4,
+        "cumulative_schur_pull": 0.207553,
+        "retained_ir_gap": 0.992447,
+        "above_three_quarter_floor": true
+      },
+      {
+        "uv_shells_N": 16,
+        "cumulative_schur_pull": 0.263448,
+        "retained_ir_gap": 0.936552,
+        "above_three_quarter_floor": true
+      },
+      {
+        "uv_shells_N": 64,
+        "cumulative_schur_pull": 0.264,
+        "retained_ir_gap": 0.936,
+        "above_three_quarter_floor": true
+      },
+      {
+        "uv_shells_N": 256,
+        "cumulative_schur_pull": 0.264,
+        "retained_ir_gap": 0.936,
+        "above_three_quarter_floor": true
+      },
+      {
+        "uv_shells_N": 512,
+        "cumulative_schur_pull": 0.264,
+        "retained_ir_gap": 0.936,
+        "above_three_quarter_floor": true
+      }
+    ],
+    "marginal_q1_30shell_retained_gap": -0.3
+  },
+  "suite4_navier_stokes_excited_subgrid_eddy_drain": {
+    "sgs_power_transfer_from_coarse": -0.00601337,
+    "effective_eddy_viscosity_nu_eddy": 0.008191,
+    "excited_modes_drain_visible_eddies": true
+  },
+  "all_checks_pass": true
+}

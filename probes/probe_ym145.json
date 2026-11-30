@@ -1,0 +1,15 @@
+{
+  "probe_id": "probe_ym145",
+  "stage": "YM395",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+  "metrics": {
+    "milestone_395_verified": true,
+    "euler_surgery_s2_to_t2": "2 -> 0",
+    "mobius_double_twist_parity": 1,
+    "peter_weyl_162_sum": "361/233"
+  },
+  "all_assertions_passed": true
+}

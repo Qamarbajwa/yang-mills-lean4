@@ -1,0 +1,61 @@
+{
+  "certificate": "YM321_MilestoneFeynmanWheelOsterwalderSchraderReflectionPositivityAndRealTimeMassGapCert",
+  "probe": "Probe 71",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "false_positive_gate_triggered": false,
+  "os_gram_quadratic_form_64modes": 98.54403660291402,
+  "os_gram_imag_cancellation_err": 5.22107863922295e-16,
+  "unreflected_trap_negative_val": -0.8125,
+  "seed_box_M0_fm": 1.6,
+  "real_time_mass_gap_floor_fm_inv": 1.1750090731143388,
+  "real_time_mass_gap_at_K16_fm_inv": 2.547039031396088,
+  "transfer_matrix_u0_at_K16": 0.01698775565141708,
+  "real_time_mass_gap_window_sweep": [
+    {
+      "fugacity_w": 0.3333333333333333,
+      "pontryagin_p_w": 0.37401599999999996,
+      "transfer_matrix_contraction_u0": 0.03713326247319551,
+      "real_time_mass_gap_fm_inv": 2.058276342763202,
+      "mass_gap_floor_fm_inv": 1.1750090731143388
+    },
+    {
+      "fugacity_w": 0.5,
+      "pontryagin_p_w": 0.50390625,
+      "transfer_matrix_contraction_u0": 0.003552713678800501,
+      "real_time_mass_gap_fm_inv": 3.5250272193430163,
+      "mass_gap_floor_fm_inv": 1.1750090731143388
+    },
+    {
+      "fugacity_w": 0.57735027,
+      "pontryagin_p_w": 0.5437112184732212,
+      "transfer_matrix_contraction_u0": 0.0011570607059943152,
+      "real_time_mass_gap_fm_inv": 4.226170227311898,
+      "mass_gap_floor_fm_inv": 1.1750090731143388
+    },
+    {
+      "fugacity_w": 0.75,
+      "pontryagin_p_w": 0.601776,
+      "transfer_matrix_contraction_u0": 8.976230167355556e-05,
+      "real_time_mass_gap_fm_inv": 5.823965921242471,
+      "mass_gap_floor_fm_inv": 1.1750090731143388
+    },
+    {
+      "fugacity_w": 1.0,
+      "pontryagin_p_w": 0.6419753086419753,
+      "transfer_matrix_contraction_u0": 1.8816764231589316e-06,
+      "real_time_mass_gap_fm_inv": 8.23959216501082,
+      "mass_gap_floor_fm_inv": 1.1750090731143388
+    }
+  ]
+}

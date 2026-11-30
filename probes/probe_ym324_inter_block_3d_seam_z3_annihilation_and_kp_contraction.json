@@ -1,0 +1,39 @@
+{
+  "certificate": "YM324_InterBlock3DSeamZ3FundamentalAnnihilationAndKoteckyPreissAdjointContractionCert",
+  "probe": "Probe 74",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "z3_fundamental_seam_average_abs": 1.1702778228589004e-16,
+  "z3_adjoint_seam_average": 1.0,
+  "real_time_mass_gap_floor_fm_inv": 1.1750090731143388,
+  "kotecky_preiss_step_sweep": [
+    {
+      "p_w": 0.374016,
+      "chi_8": 0.09178741964800002,
+      "eight_neighbor_kp_step": 0.7342993571840002,
+      "D20_chain_sum": 3.7558165567726896
+    },
+    {
+      "p_w": 0.5,
+      "chi_8": -0.0546875,
+      "eight_neighbor_kp_step": 0.4375,
+      "D20_chain_sum": 1.7777776604397943
+    },
+    {
+      "p_w": 0.6419753086419753,
+      "chi_8": -0.12345679012345678,
+      "eight_neighbor_kp_step": 0.9876543209876543,
+      "D20_chain_sum": 17.819307585903413
+    }
+  ]
+}

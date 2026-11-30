@@ -1,0 +1,18 @@
+{
+  "certificate": "YM376_ExplicitWB4Glueball0pp2pp0mpProjectorOrthogonalityAndParsevalActionDecompositionCert",
+  "probe": "Probe 126",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "max_parseval_0pp_2pp_err_2k": 5.684341886080802e-14,
+  "max_polarization_6plane_err_2k": 8.526512829121202e-14,
+  "min_breathing_plus_pseudoscalar_slack_2k": 0.3669318261235972,
+  "glueball_0pp_mass_gap_floor_fm_inv": 1.1750090731143388,
+  "luscher_weisz_symanzik_step_ratio": 0.0625
+}

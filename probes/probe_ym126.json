@@ -1,0 +1,22 @@
+{
+  "probe_id": "probe_ym126",
+  "stage": "YM376",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+  "clifford_torus_s3_radius_sq": "1",
+  "sample_proper_time_rate_sq": "5/8",
+  "slice_net_global_charge": 0,
+  "casimir_depth_ratio_3_to_8": "4/9",
+  "sustained_4d_time_depths_by_channel": {
+    "rep_3_fundamental": 9.0,
+    "rep_8_adjoint": 4.0,
+    "rep_6_symmetric": 3.6,
+    "rep_10_decuplet": 2.0,
+    "rep_27_biadjoint": 1.5
+  },
+  "transfer_matrix_contraction_u0": "625/4096",
+  "mass_gap_log_floor": 1.88001452,
+  "all_assertions_passed": true
+}

@@ -1,0 +1,86 @@
+{
+  "certificate": "YM342_Hypothesis41Rung5CCrossoverEnvelopeAndRung5DContinuumSyncReductionCert",
+  "probe": "Probe 92",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "open_horizon_note": "Hypothesis 4.1 continuum 4D SU(3) path integral remains STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "R0_envelope_beta_0p20_to_6p0": [
+    0.002188707636537738,
+    0.06328863573434595
+  ],
+  "var_envelope_beta_0p20_to_6p0": [
+    0.015594541910331383,
+    0.08385744234800839
+  ],
+  "exact_beta_full_window_threshold": 2.638634101150853,
+  "inner_ir_basin_mu_sq_max_22_over_159": 0.13836477987421383,
+  "real_time_mass_gap_fm_inv": 4.2261702199170905,
+  "real_time_mass_gap_floor_fm_inv": 1.1750090731143388,
+  "rung5c_crossover_sweep": [
+    {
+      "beta": 0.2,
+      "R0_milnor_ricci": 0.06328863573434595,
+      "var_casimir_milnor_ricci": 0.08385744234800839,
+      "discharges_full_pontryagin_window": false,
+      "w1_equilibrium_8_chi8_with_var": 0.23293733985557885
+    },
+    {
+      "beta": 0.5,
+      "R0_milnor_ricci": 0.042077580539119,
+      "var_casimir_milnor_ricci": 0.06837606837606838,
+      "discharges_full_pontryagin_window": false,
+      "w1_equilibrium_8_chi8_with_var": 0.37226970560303885
+    },
+    {
+      "beta": 1.0,
+      "R0_milnor_ricci": 0.024605920799692427,
+      "var_casimir_milnor_ricci": 0.05228758169934641,
+      "discharges_full_pontryagin_window": false,
+      "w1_equilibrium_8_chi8_with_var": 0.5170660856935367
+    },
+    {
+      "beta": 2.0,
+      "R0_milnor_ricci": 0.01137777777777778,
+      "var_casimir_milnor_ricci": 0.035555555555555556,
+      "discharges_full_pontryagin_window": false,
+      "w1_equilibrium_8_chi8_with_var": 0.6676543209876543
+    },
+    {
+      "beta": 2.638635,
+      "R0_milnor_ricci": 0.007844088652477764,
+      "var_casimir_milnor_ricci": 0.02952228659556815,
+      "discharges_full_pontryagin_window": true,
+      "w1_equilibrium_8_chi8_with_var": 0.721953741627541
+    },
+    {
+      "beta": 3.102992,
+      "R0_milnor_ricci": 0.006215687572194415,
+      "var_casimir_milnor_ricci": 0.026279877329737408,
+      "discharges_full_pontryagin_window": true,
+      "w1_equilibrium_8_chi8_with_var": 0.7511354250200177
+    },
+    {
+      "beta": 4.5,
+      "R0_milnor_ricci": 0.0035116598079561042,
+      "var_casimir_milnor_ricci": 0.019753086419753086,
+      "discharges_full_pontryagin_window": true,
+      "w1_equilibrium_8_chi8_with_var": 0.8098765432098766
+    },
+    {
+      "beta": 6.0,
+      "R0_milnor_ricci": 0.002188707636537738,
+      "var_casimir_milnor_ricci": 0.015594541910331383,
+      "discharges_full_pontryagin_window": true,
+      "w1_equilibrium_8_chi8_with_var": 0.8473034437946718
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "probe_id": "probe_ym117",
+  "stage": "YM367",
+  "source_receipt": "probe_ym367_multiscale_balaban_flow_7bianchi_and_shooting_entropy.json",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "certificate": "YM367_MultiscaleBalabanFlow7BianchiConstraintAndMatchedShootingRelativeEntropyCert",
+  "probe": "Probe 117",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "single_hypercube_7_bianchi": 7,
+  "t42_torus_45_bianchi": 45,
+  "seven_bianchi_balaban_seed_range": [
+    0.015320953455764166,
+    0.4430204501404217
+  ],
+  "matched_shooting_7bianchi_kl_sum_5000": 0.18048909461739818,
+  "matched_shooting_7bianchi_kl_ceiling_700_over_3591": 0.1949317738791423,
+  "all_assertions_passed": true
+}

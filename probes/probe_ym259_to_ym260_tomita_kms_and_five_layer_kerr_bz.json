@@ -1,0 +1,36 @@
+{
+  "probe": "probe_ym259_to_ym260_tomita_kms_and_five_layer_kerr_bz",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "elapsed_seconds": 0.3811,
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "all_pass": true,
+  "ym259_tomita_modular_and_kms_thermal_time": {
+    "batch_states": 4096,
+    "hilbert_dim": 16,
+    "modular_inversion_max_err": 2.220446049250313e-16,
+    "modular_cocycle_max_err": 4.0962277164541986e-16,
+    "modular_hamiltonian_freq_max_err": 7.105427357601002e-15,
+    "kms_trace_swap_max_err": 2.5944085402646755e-14,
+    "naive_unshifted_commutator_mean_gap": 2.8659900322551857,
+    "unitary_modular_norm_max_err": 1.1368683772161603e-13,
+    "canonical_tomita_half_weight_max_err": 2.220446049250313e-16
+  },
+  "ym260_five_layer_kerr_zamo_photon_ring_and_bz": {
+    "grid_points_five_layer": 1048576,
+    "five_layer_order_violations": 0,
+    "equatorial_inner_ergo_ring_touch_err": 0.0,
+    "ergosphere_interior_points": 524288,
+    "zamo_lapse_nonpos_violations": 0,
+    "static_gtt_nonneg_violations": 0,
+    "photon_cubic_max_residual": 2.3092638912203256e-14,
+    "schwarzschild_r_ph_over_m": 3.0,
+    "schwarzschild_shadow_b_sq_over_m2": 27.0,
+    "extremal_prograde_r_ph_over_m": 1.0000000000000004,
+    "extremal_retrograde_r_ph_over_m": 4.0,
+    "blandford_znajek_bound_violations": 0,
+    "blandford_znajek_opt_omega_f_ratio": 0.5,
+    "blandford_znajek_max_normalized_power": 0.25
+  }
+}

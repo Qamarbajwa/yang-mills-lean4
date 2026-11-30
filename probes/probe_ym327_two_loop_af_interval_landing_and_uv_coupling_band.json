@@ -1,0 +1,50 @@
+{
+  "certificate": "YM327_TwoLoopAsymptoticFreedomIntervalLandingAndUVEntranceCouplingBandCert",
+  "probe": "Probe 77",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "delta_poly_action": 0.21317207333338795,
+  "delta_2loop_action": 0.061958632117072025,
+  "remaining_band_budget_action": 0.2741754388835949,
+  "max_allowed_delta_beta0": 0.22125685277035748,
+  "uv_coupling_band_sweep": [
+    {
+      "beta0": 5.8,
+      "S_2loop_perturbed_in_ln3": 3.4120516962639202,
+      "w": 0.635918380081838,
+      "eight_chi8": 0.8007696915706372
+    },
+    {
+      "beta0": 5.9,
+      "S_2loop_perturbed_in_ln3": 3.5248460510261217,
+      "w": 0.5618039567689553,
+      "eight_chi8": 0.6571173538508042
+    },
+    {
+      "beta0": 6.0,
+      "S_2loop_perturbed_in_ln3": 3.637640405788322,
+      "w": 0.49632735226277974,
+      "eight_chi8": 0.44918919164784377
+    },
+    {
+      "beta0": 6.1,
+      "S_2loop_perturbed_in_ln3": 3.750434760550522,
+      "w": 0.43848185409895635,
+      "eight_chi8": 0.1670929694292782
+    },
+    {
+      "beta0": 6.2,
+      "S_2loop_perturbed_in_ln3": 3.863229115312724,
+      "w": 0.3873780792001626,
+      "eight_chi8": 0.19389280879554804
+    }
+  ]
+}

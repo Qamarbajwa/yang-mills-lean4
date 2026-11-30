@@ -1,0 +1,29 @@
+{
+  "probe": "probe_ym252_to_ym253_two_sided_loop_photon_exclusion_and_single_kernel",
+  "author": "Qamar Munawer",
+  "date": "2026-11-28",
+  "methodology": "ai is being used as a tool",
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.2869,
+  "all_pass": true,
+  "ym252_two_sided_cns_loop_sandwich": {
+    "grid_points": 131072,
+    "lower_half_violations": 0,
+    "upper_three_halves_violations": 0,
+    "min_w_over_w_trunc": 0.576924,
+    "max_w_over_w_trunc": 1.423076
+  },
+  "ym252_semisimple_maxwell_photon_exclusion": {
+    "commutator_samples_8x8": 65536,
+    "max_abs_commutator_trace": 8.881784197001252e-15,
+    "u1_abelian_generator_variance": 1.001434
+  },
+  "ym253_single_premise_ope_and_polchinski_ov": {
+    "ope_four_point_lower_bound": 0.043,
+    "min_abs_localized_u4_across_V": 0.043001,
+    "slice_diluted_kurtosis_at_V16384": 2.62e-06,
+    "su3_global_polchinski_lsi_cap": 19.182079
+  }
+}

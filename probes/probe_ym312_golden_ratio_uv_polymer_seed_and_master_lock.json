@@ -1,0 +1,109 @@
+{
+  "certificate": "YM312_GoldenRatioUVPolymerSeedLawAndMasterContinuumLockCert",
+  "probe": "Probe 62",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (first-principles 4D SU(3) RG flow proving c_sheet * R_0 * Theta^2 <= ln 3 / (2*phi) with ratio 80/(81*phi^2) as a -> 0, L -> infty)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "uv_seed_action_ceiling_ln3_over_2phi": 0.3394898674,
+  "half_log3_cumulative_tolerance": 0.5493061443,
+  "max_allowed_uv_polymer_seed_R0": 0.27396495,
+  "adjoint_fibonacci_polymer_step_ratio_q": 0.3772503815,
+  "five_shell_cumulative_R_tot_at_R0_max": 0.43656645,
+  "shell_accumulation_sweep": [
+    {
+      "N_shells": 1,
+      "cumulative_R_tot": 0.2739649471,
+      "R0_times_phi_ceiling": 0.4432845962,
+      "cumulative_action_shift": 0.3394898674,
+      "half_log3_tolerance": 0.5493061443
+    },
+    {
+      "N_shells": 5,
+      "cumulative_R_tot": 0.4365664488,
+      "R0_times_phi_ceiling": 0.4432845962,
+      "cumulative_action_shift": 0.5409811999,
+      "half_log3_tolerance": 0.5493061443
+    },
+    {
+      "N_shells": 10,
+      "cumulative_R_tot": 0.4399022395,
+      "R0_times_phi_ceiling": 0.4432845962,
+      "cumulative_action_shift": 0.5451148205,
+      "half_log3_tolerance": 0.5493061443
+    },
+    {
+      "N_shells": 50,
+      "cumulative_R_tot": 0.4399279244,
+      "R0_times_phi_ceiling": 0.4432845962,
+      "cumulative_action_shift": 0.5451466486,
+      "half_log3_tolerance": 0.5493061443
+    },
+    {
+      "N_shells": 200,
+      "cumulative_R_tot": 0.4399279244,
+      "R0_times_phi_ceiling": 0.4432845962,
+      "cumulative_action_shift": 0.5451466486,
+      "half_log3_tolerance": 0.5493061443
+    }
+  ],
+  "five_shell_signed_seed_sweep": [
+    {
+      "seed_fraction": -1.0,
+      "R_tot_5shell": -0.43656645,
+      "beta_5": 2.66642572,
+      "delta_F_plane": 0.00832494,
+      "fugacity_w5": 0.99170961,
+      "pontryagin_p5": 0.64114394,
+      "seed_box_purity_u0": 2.1482e-06,
+      "eight_neighbor_adjoint_factor": 0.9868089541
+    },
+    {
+      "seed_fraction": -0.5,
+      "R_tot_5shell": -0.21828322,
+      "beta_5": 2.88470895,
+      "delta_F_plane": 0.27881554,
+      "fugacity_w5": 0.75667946,
+      "pontryagin_p5": 0.60338494,
+      "seed_box_purity_u0": 8.11855e-05,
+      "eight_neighbor_adjoint_factor": 0.9189073142
+    },
+    {
+      "seed_fraction": 0.0,
+      "R_tot_5shell": 0.0,
+      "beta_5": 3.10299217,
+      "delta_F_plane": 0.54930614,
+      "fugacity_w5": 0.57735027,
+      "pontryagin_p5": 0.54371122,
+      "seed_box_purity_u0": 0.0011570607,
+      "eight_neighbor_adjoint_factor": 0.6938596428
+    },
+    {
+      "seed_fraction": 0.5,
+      "R_tot_5shell": 0.21828322,
+      "beta_5": 3.3212754,
+      "delta_F_plane": 0.81979674,
+      "fugacity_w5": 0.44052118,
+      "pontryagin_p5": 0.46532148,
+      "seed_box_purity_u0": 0.0083201292,
+      "eight_neighbor_adjoint_factor": 0.1790673196
+    },
+    {
+      "seed_fraction": 1.0,
+      "R_tot_5shell": 0.43656645,
+      "beta_5": 3.53955862,
+      "delta_F_plane": 1.09028734,
+      "fugacity_w5": 0.3361199,
+      "pontryagin_p5": 0.37678612,
+      "seed_box_purity_u0": 0.0357471404,
+      "eight_neighbor_adjoint_factor": 0.7016222766
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "probe": "Probe 35 - YM280 Untwisted Quartic Toron Mass Gap, Dimension-Free Langevin & Scaled Heat-Flow OS3",
+  "author": "Qamar Munawer",
+  "date": "2026-11-28",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_lock": "status: verified-finite | open_horizon_lock: STRICTLY OPEN",
+  "device": "CPU",
+  "elapsed_seconds": 0.1278,
+  "suite1_untwisted_quartic_toron_spectrum": [
+    {
+      "g": 0.2,
+      "untwisted_ground_energy_E0": 0.36263869,
+      "untwisted_first_excited_E1": 1.29946941,
+      "spectral_gap_E1_minus_E0": 0.93683072,
+      "ym280_analytical_lb_075_g23": 0.25649639,
+      "ratio_E0_over_lb": 1.413816,
+      "exceeds_lb": true
+    },
+    {
+      "g": 0.5,
+      "untwisted_ground_energy_E0": 0.66798618,
+      "untwisted_first_excited_E1": 2.39364312,
+      "spectral_gap_E1_minus_E0": 1.72565694,
+      "ym280_analytical_lb_075_g23": 0.47247039,
+      "ratio_E0_over_lb": 1.413816,
+      "exceeds_lb": true
+    },
+    {
+      "g": 1.0,
+      "untwisted_ground_energy_E0": 1.06036197,
+      "untwisted_first_excited_E1": 3.7996716,
+      "spectral_gap_E1_minus_E0": 2.73930964,
+      "ym280_analytical_lb_075_g23": 0.75,
+      "ratio_E0_over_lb": 1.413816,
+      "exceeds_lb": true
+    },
+    {
+      "g": 2.0,
+      "untwisted_ground_energy_E0": 1.6832197,
+      "untwisted_first_excited_E1": 6.0316027,
+      "spectral_gap_E1_minus_E0": 4.348383,
+      "ym280_analytical_lb_075_g23": 1.19055079,
+      "ratio_E0_over_lb": 1.413816,
+      "exceeds_lb": true
+    },
+    {
+      "g": 4.0,
+      "untwisted_ground_energy_E0": 2.67194472,
+      "untwisted_first_excited_E1": 9.57457247,
+      "spectral_gap_E1_minus_E0": 6.90262775,
+      "ym280_analytical_lb_075_g23": 1.88988157,
+      "ratio_E0_over_lb": 1.413816,
+      "exceeds_lb": true
+    }
+  ],
+  "suite2_dimension_free_langevin_gap": [
+    {
+      "L": 2,
+      "total_link_dof": 64,
+      "exact_min_eigenvalue": 0.36,
+      "random_mode_rayleigh_quotient": 0.939784,
+      "ym280_dimension_free_lb": 0.36,
+      "gap_holds": true
+    },
+    {
+      "L": 3,
+      "total_link_dof": 324,
+      "exact_min_eigenvalue": 0.36,
+      "random_mode_rayleigh_quotient": 1.007633,
+      "ym280_dimension_free_lb": 0.36,
+      "gap_holds": true
+    },
+    {
+      "L": 4,
+      "total_link_dof": 1024,
+      "exact_min_eigenvalue": 0.36,
+      "random_mode_rayleigh_quotient": 1.005115,
+      "ym280_dimension_free_lb": 0.36,
+      "gap_holds": true
+    },
+    {
+      "L": 6,
+      "total_link_dof": 5184,
+      "exact_min_eigenvalue": 0.36,
+      "random_mode_rayleigh_quotient": 0.998003,
+      "ym280_dimension_free_lb": 0.36,
+      "gap_holds": true
+    },
+    {
+      "L": 8,
+      "total_link_dof": 16384,
+      "exact_min_eigenvalue": 0.36,
+      "random_mode_rayleigh_quotient": 1.000513,
+      "ym280_dimension_free_lb": 0.36,
+      "gap_holds": true
+    }
+  ],
+  "suite3_scaled_heat_flow_os3_restoration": {
+    "physical_separation_tau": 0.05,
+    "steps": [
+      {
+        "dyadic_step_k": 0,
+        "lattice_spacing_a": 0.2,
+        "heat_flow_time_t_flow": 0.005,
+        "os3_violation_collar_r_viol": 0.2,
+        "os3_restored_at_tau_005": false
+      },
+      {
+        "dyadic_step_k": 1,
+        "lattice_spacing_a": 0.1,
+        "heat_flow_time_t_flow": 0.00125,
+        "os3_violation_collar_r_viol": 0.1,
+        "os3_restored_at_tau_005": false
+      },
+      {
+        "dyadic_step_k": 2,
+        "lattice_spacing_a": 0.05,
+        "heat_flow_time_t_flow": 0.0003125,
+        "os3_violation_collar_r_viol": 0.05,
+        "os3_restored_at_tau_005": false
+      },
+      {
+        "dyadic_step_k": 3,
+        "lattice_spacing_a": 0.025,
+        "heat_flow_time_t_flow": 7.8125e-05,
+        "os3_violation_collar_r_viol": 0.025,
+        "os3_restored_at_tau_005": true
+      },
+      {
+        "dyadic_step_k": 4,
+        "lattice_spacing_a": 0.0125,
+        "heat_flow_time_t_flow": 1.953125e-05,
+        "os3_violation_collar_r_viol": 0.0125,
+        "os3_restored_at_tau_005": true
+      },
+      {
+        "dyadic_step_k": 5,
+        "lattice_spacing_a": 0.00625,
+        "heat_flow_time_t_flow": 4.88281e-06,
+        "os3_violation_collar_r_viol": 0.00625,
+        "os3_restored_at_tau_005": true
+      },
+      {
+        "dyadic_step_k": 6,
+        "lattice_spacing_a": 0.003125,
+        "heat_flow_time_t_flow": 1.2207e-06,
+        "os3_violation_collar_r_viol": 0.003125,
+        "os3_restored_at_tau_005": true
+      },
+      {
+        "dyadic_step_k": 7,
+        "lattice_spacing_a": 0.0015625,
+        "heat_flow_time_t_flow": 3.0518e-07,
+        "os3_violation_collar_r_viol": 0.0015625,
+        "os3_restored_at_tau_005": true
+      },
+      {
+        "dyadic_step_k": 8,
+        "lattice_spacing_a": 0.00078125,
+        "heat_flow_time_t_flow": 7.629e-08,
+        "os3_violation_collar_r_viol": 0.00078125,
+        "os3_restored_at_tau_005": true
+      }
+    ]
+  },
+  "all_checks_pass": true
+}

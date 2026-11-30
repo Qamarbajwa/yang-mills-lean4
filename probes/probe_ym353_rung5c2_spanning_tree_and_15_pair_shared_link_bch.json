@@ -1,0 +1,61 @@
+{
+  "certificate": "YM353_Rung5C2SpanningTreeGaugeFixingAnd15PairSharedLinkBCHSeamContractionCert",
+  "probe": "Probe 103",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "independent_loop_links_64_minus_19": 45,
+  "bch_plaquette_pairs_per_4d_link": 15,
+  "eta_bch_envelope_beta_0p20_to_6p0": [
+    0.03283061454806607,
+    0.9493295360151893
+  ],
+  "eps_bch_at_beta6_16_over_29241": 0.0005471769091344345,
+  "ym344_eps0_threshold_1_over_1458": 0.0006858710562414266,
+  "bch_peter_weyl_tail_100modes": 0.0006155740227762388,
+  "eight_full_bch_seam_factor": 0.9925789131698641,
+  "rayleigh_floor_1_over_162_rho": 0.015432098765432098,
+  "bch_crossover_sweep": [
+    {
+      "beta": 0.2,
+      "eta_bch_15_pair": 0.9493295360151893,
+      "eight_chi8_eta_bch_product": 0.9376094182866067
+    },
+    {
+      "beta": 0.5,
+      "eta_bch_15_pair": 0.631163708086785,
+      "eight_chi8_eta_bch_product": 0.6233715635425037
+    },
+    {
+      "beta": 1.0,
+      "eta_bch_15_pair": 0.3690888119953864,
+      "eight_chi8_eta_bch_product": 0.36453215999544336
+    },
+    {
+      "beta": 2.0,
+      "eta_bch_15_pair": 0.1706666666666667,
+      "eight_chi8_eta_bch_product": 0.16855967078189302
+    },
+    {
+      "beta": 3.102992,
+      "eta_bch_15_pair": 0.09323531358291623,
+      "eight_chi8_eta_bch_product": 0.09208426032880615
+    },
+    {
+      "beta": 4.5,
+      "eta_bch_15_pair": 0.05267489711934156,
+      "eight_chi8_eta_bch_product": 0.05202458974749784
+    },
+    {
+      "beta": 6.0,
+      "eta_bch_15_pair": 0.03283061454806607,
+      "eight_chi8_eta_bch_product": 0.0324252983190776
+    }
+  ]
+}

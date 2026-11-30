@@ -1,0 +1,63 @@
+{
+  "certificate": "YM297_MilnorRicciCosetCurvature4DBianchiOfBianchiAndPiazzaShenDisintegrationCert",
+  "probe": "Probe 48",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (infinite-volume 4D Otto-Reznikoff K_block^2 < rho_int * rho_coarse across beta in [0.20, 6.0])"
+  },
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "all_checks_pass": true,
+  "su3_8d_ricci_err_from_1p5_I8": 1.5543122344752192e-15,
+  "min_6d_coset_ricci_curvature": 1.4999999999999993,
+  "min_2d_cartan_ricci_curvature": 1.4999999999999993,
+  "chain_homology_2d": {
+    "d": 2,
+    "V": 4,
+    "E": 4,
+    "F": 1,
+    "C3": 0,
+    "rank_d1_tree_links": 3,
+    "independent_loops_E_minus_rank_d1": 1,
+    "dependent_bianchi_F_minus_loops": 0,
+    "rank_d3_independent_cube_constraints": 0,
+    "d1_d2_exact_zero_err": 0.0,
+    "d2_d3_bianchi_of_bianchi_zero_err": 0.0
+  },
+  "chain_homology_3d": {
+    "d": 3,
+    "V": 8,
+    "E": 12,
+    "F": 6,
+    "C3": 1,
+    "rank_d1_tree_links": 7,
+    "independent_loops_E_minus_rank_d1": 5,
+    "dependent_bianchi_F_minus_loops": 1,
+    "rank_d3_independent_cube_constraints": 1,
+    "d1_d2_exact_zero_err": 0.0,
+    "d2_d3_bianchi_of_bianchi_zero_err": 0.0
+  },
+  "chain_homology_4d": {
+    "d": 4,
+    "V": 16,
+    "E": 32,
+    "F": 24,
+    "C3": 8,
+    "rank_d1_tree_links": 15,
+    "independent_loops_E_minus_rank_d1": 17,
+    "dependent_bianchi_F_minus_loops": 7,
+    "rank_d3_independent_cube_constraints": 7,
+    "d1_d2_exact_zero_err": 0.0,
+    "d2_d3_bianchi_of_bianchi_zero_err": 0.0
+  },
+  "holley_stroock_beta1_8cubes": 3.496365171440552e-05,
+  "holley_stroock_beta1_7bianchi": 0.00013264048298982476,
+  "bianchi_of_bianchi_improvement_factor_beta1": 3.79366789,
+  "shen_zhu_zhu_4d_threshold": 0.020833333333333332,
+  "otto_reznikoff_subcritical_lsi": 9.948036224236858e-05,
+  "otto_reznikoff_supercritical_lsi": -5.83618125155229e-05
+}

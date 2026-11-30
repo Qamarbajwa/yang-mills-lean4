@@ -1,0 +1,38 @@
+{
+  "probe": "Probe 44: YM293 Premise D Z_3 Cumulant Survival, Toroidal Polar-Nozzle Unlock & Heegaard Space Partition",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (5-shell crossover polymer/piercing hypotheses remain explicit in Gate 5)"
+  },
+  "suite1_z3_fourth_cumulant_floor": {
+    "min_p_one_minus_p": 0.1875,
+    "least_negative_k4_minus_243_div_2048": -0.1186523438,
+    "most_negative_k4_at_half": -0.6328125,
+    "min_standardized_abs_kurtosis_2_div_3": 0.6666666667,
+    "gaussian_zero_outside_window_p": 0.21132487,
+    "pass": true
+  },
+  "suite2_coherent_survival_vs_triviality": {
+    "c_xi": 0.75,
+    "coherent_u4_magnitude": 0.0053580797,
+    "analytic_floor_243_2048_c_xi_16": 0.0011892045,
+    "max_N0_16_cancellation_err": 0.0,
+    "uncorrelated_N64_kurtosis": 1.0927518208821617e-07,
+    "mc_coherent_k4": -0.541851,
+    "mc_uncorrelated_256_kurtosis": 0.012484,
+    "pass": true
+  },
+  "suite3_toroidal_nozzle_and_heegaard_s3": {
+    "polar_throat_sigma_r0": 0.7225,
+    "polar_lapse_sq": 1.0,
+    "equatorial_lapse_sq": 0.0925,
+    "vol_inner_donut": 9.86960438,
+    "vol_outer_donut": 9.86960438,
+    "exact_pi_sq": 9.8696044,
+    "pass": true
+  },
+  "all_checks_pass": true
+}

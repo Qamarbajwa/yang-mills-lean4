@@ -1,0 +1,96 @@
+{
+  "probe_id": "probe_ym113",
+  "stage": "YM363",
+  "source_receipt": "probe_ym363_non_perturbative_fractional_power_remainder_and_headroom.json",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "certificate": "YM363_NonPerturbativeFractionalPowerRemainderAnd729VortexHeadroomAbsorptionCert",
+  "probe": "Probe 113",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "max_fractional_np_remainder_2_over_513": 0.003898635477582846,
+  "total_np_variance_ceiling_2506_over_124659": 0.02010284054901772,
+  "min_pontryagin_window_headroom": 0.029522293646222223,
+  "fractional_vs_quadratic_hierarchy": [
+    {
+      "u_root_scale": 0.05,
+      "mu_linear_u2": 0.0025000000000000005,
+      "fractional_p3_2_u3": 0.00012500000000000003,
+      "perturbative_quad_p2_u4": 6.250000000000001e-06,
+      "np_over_quad_dominance_ratio": 20.0
+    },
+    {
+      "u_root_scale": 0.1,
+      "mu_linear_u2": 0.010000000000000002,
+      "fractional_p3_2_u3": 0.0010000000000000002,
+      "perturbative_quad_p2_u4": 0.00010000000000000002,
+      "np_over_quad_dominance_ratio": 10.0
+    },
+    {
+      "u_root_scale": 0.2,
+      "mu_linear_u2": 0.04000000000000001,
+      "fractional_p3_2_u3": 0.008000000000000002,
+      "perturbative_quad_p2_u4": 0.0016000000000000003,
+      "np_over_quad_dominance_ratio": 5.0
+    },
+    {
+      "u_root_scale": 0.3333333333333333,
+      "mu_linear_u2": 0.1111111111111111,
+      "fractional_p3_2_u3": 0.03703703703703703,
+      "perturbative_quad_p2_u4": 0.012345679012345677,
+      "np_over_quad_dominance_ratio": 3.0
+    },
+    {
+      "u_root_scale": 0.5,
+      "mu_linear_u2": 0.25,
+      "fractional_p3_2_u3": 0.125,
+      "perturbative_quad_p2_u4": 0.0625,
+      "np_over_quad_dominance_ratio": 2.0
+    }
+  ],
+  "non_perturbative_absorption_sweep": [
+    {
+      "beta": 6.0,
+      "var_cmr": 0.015594541910331383,
+      "fractional_np_remainder": 0.003898635477582845,
+      "four_p_LF": 0.0006096631611034899,
+      "var_total_np": 0.02010284054901772
+    },
+    {
+      "beta": 7.0,
+      "var_cmr": 0.013675213675213675,
+      "fractional_np_remainder": 0.0034188034188034184,
+      "four_p_LF": 8.135189115317792e-05,
+      "var_total_np": 0.01717536898517027
+    },
+    {
+      "beta": 8.0,
+      "var_cmr": 0.0121765601217656,
+      "fractional_np_remainder": 0.0030441400304413997,
+      "four_p_LF": 1.0855388051034128e-05,
+      "var_total_np": 0.015231555540258035
+    },
+    {
+      "beta": 10.0,
+      "var_cmr": 0.009987515605493134,
+      "fractional_np_remainder": 0.002496878901373283,
+      "four_p_LF": 1.9328615743363173e-07,
+      "var_total_np": 0.01248458779302385
+    },
+    {
+      "beta": 12.0,
+      "var_cmr": 0.008465608465608464,
+      "fractional_np_remainder": 0.0021164021164021157,
+      "four_p_LF": 3.4415663889509244e-09,
+      "var_total_np": 0.01058201402357697
+    }
+  ],
+  "all_assertions_passed": true
+}

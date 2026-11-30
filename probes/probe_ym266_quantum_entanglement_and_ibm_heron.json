@@ -1,0 +1,167 @@
+{
+  "probe": "YM266_YM267_Quantum_Entanglement_S3_Donuts_And_IBM_Heron",
+  "device_used": "RTX_CUDA",
+  "elapsed_seconds": 1.7424,
+  "pillar1_bell_chsh": {
+    "classical_lhv_max_sampled": 1.992192,
+    "classical_ceiling": 2.0,
+    "quantum_bell_chsh": 2.828427124746,
+    "tsirelson_exact_2sqrt2": 2.828427124746,
+    "landau_tsirelson_commutator_identity_err": 8.881784197001252e-16
+  },
+  "pillar2_ppt_negativity": {
+    "bell_min_ppt_eigenvalue": -0.5,
+    "bell_negativity": 0.5,
+    "separable_256_mixtures_min_ppt_eig": 0.006512676961
+  },
+  "pillar3_multipartite_monogamy": {
+    "ghz_3_tangle_borromean": 1.0,
+    "ghz_pairwise_concurrence_AB": 0.0,
+    "w_3_tangle_hopf_chain": 0.0,
+    "w_pairwise_concurrence_AB": 0.666666666667
+  },
+  "pillar4_teleportation_swapping": {
+    "max_teleportation_infidelity_512_states": 8.881784197001252e-16,
+    "max_nosignaling_trace_err": 4.442933630532053e-16,
+    "four_body_swapped_AD_concurrence": 1.0
+  },
+  "pillar5_plaquette_trotter_entanglement": {
+    "n_qubits_simulated_locally": 20,
+    "half_chain_entanglement_entropy_bits_steps_0_to_4": [
+      5e-06,
+      5.318351,
+      8.452875,
+      7.331312,
+      7.165488
+    ]
+  },
+  "pillar6_pc_vs_ibm_heron_memory_wall": {
+    "156_unentangled_product_complex_params": 312,
+    "pc_28_qubit_complex128_gb": 4.0,
+    "50_qubit_complex128_tb": 16384.0,
+    "ibm_heron_r2_156_qubit_hilbert_dim_log10": 46.96
+  },
+  "all_checks_pass": true,
+  "ibm_quantum_hardware_run": {
+    "backend": "ibm_fez",
+    "num_qubits_device": 156,
+    "job_id": "dc5ej8ls2omc738glt5g",
+    "qpu_quantum_seconds_used": 17,
+    "wall_clock_queue_plus_exec_seconds": 41.6,
+    "shots_per_circuit": 2048,
+    "total_circuits_in_batch": 28,
+    "exp1_bell_chsh": {
+      "correlators_E00_E01_E10_E11": [
+        0.7314,
+        0.7002,
+        0.6133,
+        -0.6914
+      ],
+      "hardware_CHSH_S": 2.7363,
+      "classical_LHV_bound": 2.0,
+      "quantum_tsirelson_limit": 2.8284,
+      "violates_local_realism_on_hardware": true
+    },
+    "exp2_ghz3_borromean_vs_w3_hopf": {
+      "ghz3_000_plus_111_population": 0.9614,
+      "ghz3_traced_qubit2_AB_XX_coherence": 0.0488,
+      "w3_single_excitation_001_010_100_pop": 0.9673,
+      "w3_traced_qubit2_AB_XX_coherence": 0.6533,
+      "theory_ghz_vs_w_AB_XX": [
+        0.0,
+        0.6667
+      ]
+    },
+    "exp3_four_body_hub_entanglement_swapping": {
+      "swapped_outer_AD_ZZ_correlator": 0.9102,
+      "swapped_outer_AD_XX_correlator": 0.9121,
+      "swapped_outer_AD_YY_aligned_correlator": 0.7969,
+      "exact_swapped_bell_state_fidelity": 0.9048,
+      "classical_separable_fidelity_ceiling": 0.5,
+      "certified_entangled_without_direct_interaction": true
+    },
+    "exp4_ym267_s3_clifford_donut_sweep": [
+      {
+        "slice": "0_core_ring",
+        "eta_rad": 0.0,
+        "theory_R_Bloch": 1.0,
+        "exp_R_Bloch": 1.0,
+        "theory_Concurrence": 0.0,
+        "exp_Concurrence": 0.0186,
+        "exp_R2_plus_C2": 1.0003,
+        "exp_Clifford_Torus_Area": 0.3663
+      },
+      {
+        "slice": "pi_8_thin_donut",
+        "eta_rad": 0.392699,
+        "theory_R_Bloch": 0.7071,
+        "exp_R_Bloch": 0.7061,
+        "theory_Concurrence": 0.7071,
+        "exp_Concurrence": 0.6748,
+        "exp_R2_plus_C2": 0.9539,
+        "exp_Clifford_Torus_Area": 13.3201
+      },
+      {
+        "slice": "pi_4_clifford_torus",
+        "eta_rad": 0.785398,
+        "theory_R_Bloch": 0.0,
+        "exp_R_Bloch": 0.001,
+        "theory_Concurrence": 1.0,
+        "exp_Concurrence": 0.9619,
+        "exp_R2_plus_C2": 0.9253,
+        "exp_Clifford_Torus_Area": 18.9874
+      },
+      {
+        "slice": "3pi_8_fat_donut",
+        "eta_rad": 1.178097,
+        "theory_R_Bloch": 0.7071,
+        "exp_R_Bloch": 0.6895,
+        "theory_Concurrence": 0.7071,
+        "exp_Concurrence": 0.6895,
+        "exp_R2_plus_C2": 0.9507,
+        "exp_Clifford_Torus_Area": 13.6093
+      },
+      {
+        "slice": "pi_2_polar_axis",
+        "eta_rad": 1.570796,
+        "theory_R_Bloch": 1.0,
+        "exp_R_Bloch": 0.9766,
+        "theory_Concurrence": 0.0,
+        "exp_Concurrence": 0.0327,
+        "exp_R2_plus_C2": 0.9547,
+        "exp_Clifford_Torus_Area": 0.6458
+      }
+    ],
+    "exp5_heavy_hex_beyond_pc_ram_ghz": {
+      "ghz_50_qubits": {
+        "n_qubits_entangled": 50,
+        "hilbert_dim_log10": 15.05,
+        "classical_statevector_ram_equivalent_TB": 16384.0,
+        "bfs_root_physical_qubit": 29,
+        "transpiled_2qubit_gate_depth": 11,
+        "transpiled_2qubit_gate_count": 49,
+        "exact_all0_plus_all1_bitstring_frac": 0.1987,
+        "mean_bond_ZZ_ferromagnetic_agreement": 0.9504,
+        "mean_bond_ZZ_correlator": 0.9008,
+        "min_bond_ZZ_agreement": 0.8184,
+        "macroscopic_abs_magnetization": 0.7448,
+        "unentangled_random_noise_abs_magnetization": 0.1128
+      },
+      "ghz_100_qubits": {
+        "n_qubits_entangled": 100,
+        "hilbert_dim_log10": 30.1,
+        "classical_statevector_ram_equivalent_TB": 1.8446744073709552e+19,
+        "bfs_root_physical_qubit": 47,
+        "transpiled_2qubit_gate_depth": 16,
+        "transpiled_2qubit_gate_count": 99,
+        "exact_all0_plus_all1_bitstring_frac": 0.0171,
+        "mean_bond_ZZ_ferromagnetic_agreement": 0.9405,
+        "mean_bond_ZZ_correlator": 0.881,
+        "min_bond_ZZ_agreement": 0.5137,
+        "macroscopic_abs_magnetization": 0.7061,
+        "unentangled_random_noise_abs_magnetization": 0.0798
+      }
+    },
+    "circuits_execution_time_seconds": 14.8382
+  }
+}

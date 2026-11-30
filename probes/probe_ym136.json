@@ -1,0 +1,14 @@
+{
+  "probe_id": "probe_ym136",
+  "stage": "YM386",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1 - Barrier 1 Rung 5C)",
+  "raw_small_field_defect_margin": "286674707921/30434326171875",
+  "bch_shared_link_seam_dressing": "16/29241",
+  "net_bch_adjusted_small_field_margin": "5130413200499/578252197265625",
+  "net_bch_adjusted_margin_float": 0.00887228,
+  "bch_share_of_margin_percent": 5.809,
+  "all_assertions_passed": true
+}

@@ -1,0 +1,59 @@
+{
+  "certificate": "YM357_MatchedTrajectoryShootingAndIntegratedCoveringComparisonTransferCert",
+  "probe": "Probe 107",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "target_terminal_coupling_H": 6.0,
+  "max_terminal_landing_err": 8.881784197001252e-16,
+  "sub_span_drift_ceiling_100_over_3591": 0.0278473962684489,
+  "rough_island_covering_factors": {
+    "N_rough_1": 0.12194768545054199,
+    "N_rough_2": 0.014871237986744333,
+    "N_rough_4": 0.00022115371925838763,
+    "N_rough_8": 4.890896754181773e-08
+  },
+  "matched_shooting_sweep": [
+    {
+      "N_uv_depth": 5,
+      "K_ref": 5,
+      "beta_init_tuned": 6.0,
+      "beta_terminal_landed": 6.0,
+      "sub_span_polymer_drift": 0
+    },
+    {
+      "N_uv_depth": 10,
+      "K_ref": 5,
+      "beta_init_tuned": 8.897007826873168,
+      "beta_terminal_landed": 5.999999999999999,
+      "sub_span_polymer_drift": 0.007257886049928786
+    },
+    {
+      "N_uv_depth": 25,
+      "K_ref": 5,
+      "beta_init_tuned": 17.588031307492674,
+      "beta_terminal_landed": 6.0,
+      "sub_span_polymer_drift": 0.015759323675095537
+    },
+    {
+      "N_uv_depth": 100,
+      "K_ref": 5,
+      "beta_init_tuned": 61.0431487105902,
+      "beta_terminal_landed": 6.0,
+      "sub_span_polymer_drift": 0.022779834249683818
+    },
+    {
+      "N_uv_depth": 1000,
+      "K_ref": 5,
+      "beta_init_tuned": 582.5045575477606,
+      "beta_terminal_landed": 6.0,
+      "sub_span_polymer_drift": 0.02552176631859411
+    }
+  ]
+}

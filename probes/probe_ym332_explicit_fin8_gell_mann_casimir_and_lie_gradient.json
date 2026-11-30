@@ -1,0 +1,23 @@
+{
+  "certificate": "YM332_ExplicitFin8GellMannCasimirOperatorSumAndLieDerivativeGradientCeilingCert",
+  "probe": "Probe 82",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "gell_mann_trace_ortho_err": 1.1102230246251565e-16,
+  "casimir_operator_4_3_err": 2.220446049250313e-16,
+  "haar_samples_gradient": 3000,
+  "max_observed_grad_sq": 0.1143978172327007,
+  "theoretical_ceiling_4_27": 0.14814814814814814,
+  "max_eig_formula_match_err": 2.7755575615628914e-16,
+  "cartan_clock_grad_sq": 0.08333333333333333,
+  "cartan_bakry_emery_ratio": 0.05555555555555555,
+  "exact_haar_var_re_chi3": 0.05555555555555555,
+  "empirical_haar_var_20k": 0.055547393621852424
+}

@@ -1,0 +1,65 @@
+{
+  "certificate": "YM304_Grassmannian3DSliceStressResolutionMinimal4DCollarAndUnifiedCondition123Cert",
+  "probe": "Probe 54",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (first-principles 4D SU(3) RG flow locking tau_min, A_nbr, w >= 1/3 as a -> 0, L -> infty)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "max_grassmannian_antipodal_stress_err": 0.0,
+  "max_grassmannian_hopf_sphere_err_5k": 1.3322676295501878e-15,
+  "minimal_4d_collar_tau_min": 1.04563955,
+  "minimal_4d_collar_energy": 6.27383732,
+  "max_collar_poly5_factorization_err": 2.2737367544323206e-13,
+  "condition1_gershgorin_floor": 0.9728869,
+  "condition1_fibonacci_target_floor": 0.92705098,
+  "condition2_collar_vortex_fugacity_w": 0.39304922,
+  "condition2_pontryagin_piercing_prob_pw": 0.42862248,
+  "condition2_seed_box_purity_u0": 0.0162553141,
+  "condition2_fourth_cumulant_k4": -0.58201658,
+  "minimal_4d_collar_variational_sweep": [
+    {
+      "tau_over_tau_min": 0.2,
+      "tau": 0.20912791,
+      "stress_energy": 785.23347841,
+      "excess_above_minimum": 778.9596410984
+    },
+    {
+      "tau_over_tau_min": 0.5,
+      "tau": 0.52281978,
+      "stress_energy": 22.58581434,
+      "excess_above_minimum": 16.3119770204
+    },
+    {
+      "tau_over_tau_min": 0.8,
+      "tau": 0.83651164,
+      "stress_energy": 7.07865301,
+      "excess_above_minimum": 0.8048156931
+    },
+    {
+      "tau_over_tau_min": 1.0,
+      "tau": 1.04563955,
+      "stress_energy": 6.27383732,
+      "excess_above_minimum": 0.0
+    },
+    {
+      "tau_over_tau_min": 1.25,
+      "tau": 1.30704944,
+      "stress_energy": 6.78779007,
+      "excess_above_minimum": 0.5139527529
+    },
+    {
+      "tau_over_tau_min": 2.0,
+      "tau": 2.09127911,
+      "stress_energy": 10.11656267,
+      "excess_above_minimum": 3.8427253558
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "certificate": "YM331_Explicit9StateTensorProductAdjointTraceAndFin3CartanClockMatrixCert",
+  "probe": "Probe 81",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "su3_samples": 3000,
+  "max_imag_tensor_trace_err": 2.354478825055738e-16,
+  "max_real_factorization_err": 1.7763568394002505e-15,
+  "max_su3_adj_match_err": 3.3306690738754696e-16,
+  "cartan_matrix_unitarity_err": 1.1102230246251565e-16,
+  "cartan_matrix_cube_identity_err": 1.2412670766236366e-15,
+  "cartan_9state_trace": 3.3306690738754696e-16,
+  "cartan_adjoint_character": -0.12499999999999996,
+  "scalar_9state_trace": 8.999999999999998,
+  "scalar_adjoint_character": 0.9999999999999998
+}

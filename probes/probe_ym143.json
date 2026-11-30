@@ -1,0 +1,17 @@
+{
+  "probe_id": "probe_ym143",
+  "stage": "YM393",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+  "metrics": {
+    "mobius_single_half_twist_parity": -1,
+    "mobius_double_cover_torus_parity": 1,
+    "mobius_central_geodesic_sigma": "1/2",
+    "z3_vortex_antivortex_mod3": 0,
+    "z3_triple_piercing_mod3": 0,
+    "t42_center_vortex_sectors": 729
+  },
+  "all_assertions_passed": true
+}

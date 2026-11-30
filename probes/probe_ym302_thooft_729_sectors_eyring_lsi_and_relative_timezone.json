@@ -1,0 +1,75 @@
+{
+  "certificate": "YM302_THooft729VortexSectorsEyringZegarlinskiMixtureLSIAndRelativeTimeZoneCert",
+  "probe": "Probe 52",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (first-principles L -> infty uniform bound on inter-block C_inter across beta in [0.20, 6.0])",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "suite4_pass": true,
+  "b2_t4_planes": 6,
+  "orthogonal_4d_piercing_pairs": 3,
+  "total_z3_thooft_sectors_3_pow_6": 729,
+  "single_plane_twisted_sectors_486": 486,
+  "single_plane_twist_fraction_2_over_3": 0.6666666667,
+  "pontryagin_4d_nontrivial_sectors_468": 468,
+  "pontryagin_4d_untwisted_sectors_261": 261,
+  "pontryagin_4d_piercing_fraction_52_over_81": 0.6419753086,
+  "seed_purity_u0_at_52_over_81": 1.8816764231589316e-06,
+  "sector_counts_by_twisted_planes": {
+    "0": 1,
+    "1": 12,
+    "2": 60,
+    "3": 160,
+    "4": 240,
+    "5": 192,
+    "6": 64
+  },
+  "max_n0_continuum_barrier_invariance_err": 0.0,
+  "eyring_mixture_lsi_floor_at_beta_star": 0.052214437,
+  "cross_timezone_sgrA_clock_ratio": 0.1500000001,
+  "cross_timezone_visibility_contrast_sq": 0.7224999998,
+  "cross_timezone_redshift_n4": 0.00050625,
+  "same_gravity_clock_ratio": 1.0,
+  "same_gravity_visibility_contrast_sq": 0.0,
+  "same_gravity_proton_clock_cancellation_err": 0.0,
+  "two_altitude_gps_loop_contrast_sq": 2.7984106980061988e-19,
+  "fibonacci_golden_partition_err": 0.0,
+  "fibonacci_schur_unit_err": 0.0,
+  "max_hopf_s3_to_s2_sphere_err_1k": 8.881784197001252e-16,
+  "max_hopf_clifford_area_err_1k": 4.440892098500626e-16,
+  "eyring_mixture_lsi_sweep": [
+    {
+      "beta": 0.55,
+      "sigma_mix_inverse_lsi": 19.1517912998,
+      "rho_mix_lsi_floor": 0.052214437
+    },
+    {
+      "beta": 1.0,
+      "sigma_mix_inverse_lsi": 19.0532151772,
+      "rho_mix_lsi_floor": 0.0524845802
+    },
+    {
+      "beta": 2.0,
+      "sigma_mix_inverse_lsi": 18.9462633055,
+      "rho_mix_lsi_floor": 0.0527808562
+    },
+    {
+      "beta": 4.0,
+      "sigma_mix_inverse_lsi": 18.8651274029,
+      "rho_mix_lsi_floor": 0.0530078583
+    },
+    {
+      "beta": 6.0,
+      "sigma_mix_inverse_lsi": 18.8314856871,
+      "rho_mix_lsi_floor": 0.0531025548
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "probe": "probe_ym262_kerr_antiverse_ctc_kms_half_shift_and_erepr",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "elapsed_seconds": 2.2273,
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "all_pass": true,
+  "kerr_ring_disk_antiverse_and_carter_ctc": {
+    "open_disk_points": 262144,
+    "disk_sigma_nonpos_violations": 0,
+    "disk_kretschmann_rel_err": 1.2458990079971216e-15,
+    "disk_kretschmann_nonneg_violations": 0,
+    "antiverse_points": 1048576,
+    "antiverse_horizon_violations": 0,
+    "antiverse_repulsion_violations": 0,
+    "carter_root_max_err": 2.886579864025407e-15,
+    "extremal_r_ctc_err": 2.220446049250313e-16,
+    "ctc_inside_sign_violations": 0,
+    "ctc_outside_sign_violations": 0
+  },
+  "kms_half_strip_tfd_mirror_to_full_kms": {
+    "batch_size": 4096,
+    "hilbert_dim": 16,
+    "chalf_sq_max_err": 3.3306690738754696e-16,
+    "tfd_bipartite_vs_trace_err": 1.8619006149354548e-16,
+    "tfd_single_shift_max_err": 2.7755575615628914e-16,
+    "double_throat_kms_rel_err": 3.484465137161288e-16
+  },
+  "sachs_anti_pinch_and_algebraic_erepr": {
+    "surface_orthogonal_classical_defocus_violations": 0,
+    "seam_holonomy_max_err": 1.807312143953211e-15,
+    "diamond_dim": 12,
+    "bipartite_dim": 144,
+    "cobordism_count": 200,
+    "numerical_rank": 144,
+    "wormhole_null_states_count": 56,
+    "cobordism_expansion_max_err": 3.585260786642064e-15,
+    "null_state_residual": 2.721407442392281e-15
+  }
+}

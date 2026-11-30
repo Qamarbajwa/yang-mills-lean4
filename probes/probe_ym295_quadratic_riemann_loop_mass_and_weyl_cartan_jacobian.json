@@ -1,0 +1,36 @@
+{
+  "certificate": "YM295_QuadraticRiemannHolonomyLoopGravitationalMassAndWeylCartanJacobianCert",
+  "probe": "Probe 46",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (4D multi-plaquette loop-space LSI curvature across 5 crossover shells)"
+  },
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "suite4_pass": true,
+  "all_checks_pass": true,
+  "riemann_trials": 1000,
+  "max_linear_trace_so4": 0.0,
+  "min_quadratic_frobenius_trace": 0.435435,
+  "max_quadratic_kretschmann_seam_diff": 3.552713678800501e-15,
+  "max_quadratic_kretschmann_seam_sq_var": 1.262177448353619e-29,
+  "proton_loop_mass_fraction": 0.9904079,
+  "proton_schwarzschild_ratio_rs_over_rp": 2.952497854757192e-39,
+  "weyl_jacobian_at_identity": 0.0,
+  "weyl_jacobian_at_z3_vortex_peak": 27.0,
+  "max_sampled_weyl_jacobian_10k": 26.99895646,
+  "schur_rho_eff_bare": 0.11833333,
+  "schur_rho_eff_weyl_boosted": 0.14673913,
+  "schur_stiffness_weyl_gain": 0.0284058,
+  "polar_clock_unlock_speedup_factor": 50.0,
+  "polar_vs_jammed_bulk_shear_ratio_t6": 2421747.63,
+  "clifford_torus_product_t0_to_t12": [
+    0.36,
+    0.99999999999994
+  ],
+  "equilibrium_locked_loop_energy": 0.245
+}

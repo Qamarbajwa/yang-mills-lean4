@@ -1,0 +1,36 @@
+{
+  "probe": "probe_ym261_null_cone_tauberian_gauge_threshold_and_trace_gap",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "elapsed_seconds": 0.5245,
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "all_pass": true,
+  "dilog_vs_harmonic_order_of_limits": {
+    "modes_summed": 65536,
+    "diamond_areas_tested": 2048,
+    "re_li2_clausen_max_err": 1.3912775376212494e-08,
+    "dilog_ceiling_violations": 0,
+    "perturbative_harmonic_sum_65536": 11.667578183235786,
+    "harmonic_euler_maclaurin_err": 7.629375128104243e-06
+  },
+  "tauberian_sen_gauge_threshold": {
+    "nv_sweep_count": 257,
+    "threshold_mismatches": 0,
+    "pure_gravity_q": "257/302",
+    "pure_su3_ym_q": "17/22",
+    "sm_gauge_q": "101/146",
+    "full_3gen_sm_q": "49/61",
+    "critical_nv19_q": "2/11",
+    "breakdown_nv20_q": "-1/14",
+    "su5_gut_nv24_q": "11/2"
+  },
+  "sot_fock_trace_gap_and_weyl_uv": {
+    "fock_truncation_dim": 256,
+    "tr_commutator_of_compressed": 0.0,
+    "tr_compressed_infinite_commutator": 256.0,
+    "boundary_leakage_trace_gap": 256.0,
+    "commutator_matrix_max_err": 5.684341886080802e-14,
+    "weyl_double_mode_sum_65536_err": 0.0
+  }
+}

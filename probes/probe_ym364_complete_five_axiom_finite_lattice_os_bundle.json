@@ -1,0 +1,27 @@
+{
+  "certificate": "YM364_CompleteFiveAxiomFiniteLatticeOsterwalderSchraderVerificationBundleCert",
+  "probe": "Probe 114",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "os0_prime_renormalized_moment_ceiling": 2.2837325779998103,
+  "os1_inclined_isometry_err": 1.7763568394002505e-15,
+  "os1_symanzik_step_ratio": 0.0625,
+  "os2_min_reflection_gram_500": 0.001687787924080632,
+  "os3_nine_state_imag_time_trace": 0.0,
+  "os4_s2_k4_vs_bound": [
+    4.915244347916307e-09,
+    0.0036467742406090216
+  ],
+  "os4_susceptibility_vs_ceiling": [
+    6.751932630722772,
+    7.938417490956818
+  ],
+  "os4_real_time_mass_gap_fm_inv": 4.2261702199170905
+}

@@ -1,0 +1,14 @@
+{
+  "probe_id": "probe_ym138",
+  "stage": "YM388",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1 - Barrier 3 Rung 5D-2)",
+  "total_center_vortex_sectors": 729,
+  "twisted_vortex_sector_fraction": "728/729",
+  "untwisted_toron_sector_fraction": "1/729",
+  "twisted_complement_weighted_borel_envelope": "229376/2403",
+  "twisted_complement_weighted_borel_float": 95.454016,
+  "all_assertions_passed": true
+}

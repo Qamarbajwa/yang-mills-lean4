@@ -1,0 +1,72 @@
+{
+  "certificate": "YM344_ExplicitFin5SU3CasimirSpectrumAndRung5CPeterWeylCharacterRemainderCert",
+  "probe": "Probe 94",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "su3_casimir_ladder_fin5": [
+    {
+      "irrep": "1_singlet",
+      "dim": 1,
+      "dynkin_pq": [
+        0,
+        0
+      ],
+      "triality_mod_3": 0,
+      "casimir_C2": 0.0
+    },
+    {
+      "irrep": "3_fundamental",
+      "dim": 3,
+      "dynkin_pq": [
+        1,
+        0
+      ],
+      "triality_mod_3": 1,
+      "casimir_C2": 1.3333333333333333
+    },
+    {
+      "irrep": "8_adjoint",
+      "dim": 8,
+      "dynkin_pq": [
+        1,
+        1
+      ],
+      "triality_mod_3": 0,
+      "casimir_C2": 3.0
+    },
+    {
+      "irrep": "10_decuplet",
+      "dim": 10,
+      "dynkin_pq": [
+        3,
+        0
+      ],
+      "triality_mod_3": 0,
+      "casimir_C2": 6.0
+    },
+    {
+      "irrep": "27_icosaseptet",
+      "dim": 27,
+      "dynkin_pq": [
+        2,
+        2
+      ],
+      "triality_mod_3": 0,
+      "casimir_C2": 8.0
+    }
+  ],
+  "casimir_ratio_C2_8_over_C2_3": 2.25,
+  "casimir_gap_10_minus_8": 3.0,
+  "casimir_gap_27_minus_8": 5.0,
+  "higher_peter_weyl_tail_100modes": 0.0007716049382716049,
+  "higher_peter_weyl_ceiling_1_over_1296": 0.0007716049382716049,
+  "eight_neighbor_untruncated_seam_factor": 0.9938271604938271,
+  "untruncated_rayleigh_floor_1_over_162_rho": 0.015432098765432098
+}

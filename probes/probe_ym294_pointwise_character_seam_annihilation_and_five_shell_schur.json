@@ -1,0 +1,106 @@
+{
+  "certificate": "YM294_PointwiseCharacterSeamAnnihilationAndFiveShellLoopSchurContractionCert",
+  "probe": "Probe 45",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (non-Abelian loop-Jacobian delta_margin > 0 across 5 crossover shells)"
+  },
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "all_checks_pass": true,
+  "su3_haar_trials": 1000,
+  "max_closed_character_seam_gradient": 7.216449660063518e-16,
+  "max_closed_character_seam_sq_variance": 5.207714569623086e-31,
+  "max_cut_open_link_seam_jump": 2.892444,
+  "rho_IR_anchor": 0.2,
+  "delta_margin": 0.72,
+  "five_shell_floor_delta5_rhoIR": 0.03869835,
+  "rho_0_actual_at_0p05fm": 0.05138127,
+  "three_regime_actual_variance_K50": 3.354282,
+  "three_regime_master_loop_envelope": 6.091815,
+  "seam_annihilation_comparison": [
+    {
+      "J_seam": 0.0,
+      "cut_open_quadratic_variance": 0.845,
+      "loop_char_quadratic_variance": 0.845,
+      "rho_eff_cut_open": 1.323958,
+      "rho_eff_loop_char": 1.323958,
+      "stiffness_gain": 0.0
+    },
+    {
+      "J_seam": 0.5,
+      "cut_open_quadratic_variance": 1.345,
+      "loop_char_quadratic_variance": 0.845,
+      "rho_eff_cut_open": 0.948958,
+      "rho_eff_loop_char": 1.323958,
+      "stiffness_gain": 0.375
+    },
+    {
+      "J_seam": 1.2,
+      "cut_open_quadratic_variance": 3.725,
+      "loop_char_quadratic_variance": 0.845,
+      "rho_eff_cut_open": 0.073958,
+      "rho_eff_loop_char": 1.323958,
+      "stiffness_gain": 1.25
+    },
+    {
+      "J_seam": 2.0,
+      "cut_open_quadratic_variance": 8.845,
+      "loop_char_quadratic_variance": 0.845,
+      "rho_eff_cut_open": -1.426042,
+      "rho_eff_loop_char": 1.323958,
+      "stiffness_gain": 2.75
+    }
+  ],
+  "five_shell_crossover_cascade": [
+    {
+      "shell_index_j": 0,
+      "scale_fm": 0.05,
+      "gamma_j": 3.2,
+      "K_loop_j": 0.226615,
+      "rho_in_next": 0.06742949,
+      "rho_out_eff": 0.05138127,
+      "step_ratio_rho_out_over_rho_in": 0.762
+    },
+    {
+      "shell_index_j": 1,
+      "scale_fm": 0.1,
+      "gamma_j": 2.6,
+      "K_loop_j": 0.234004,
+      "rho_in_next": 0.08849015,
+      "rho_out_eff": 0.06742949,
+      "step_ratio_rho_out_over_rho_in": 0.762
+    },
+    {
+      "shell_index_j": 2,
+      "scale_fm": 0.2,
+      "gamma_j": 2.1,
+      "K_loop_j": 0.240917,
+      "rho_in_next": 0.1161288,
+      "rho_out_eff": 0.08849015,
+      "step_ratio_rho_out_over_rho_in": 0.762
+    },
+    {
+      "shell_index_j": 3,
+      "scale_fm": 0.4,
+      "gamma_j": 1.8,
+      "K_loop_j": 0.255515,
+      "rho_in_next": 0.1524,
+      "rho_out_eff": 0.1161288,
+      "step_ratio_rho_out_over_rho_in": 0.762
+    },
+    {
+      "shell_index_j": 4,
+      "scale_fm": 0.8,
+      "gamma_j": 1.5,
+      "K_loop_j": 0.267208,
+      "rho_in_next": 0.2,
+      "rho_out_eff": 0.1524,
+      "step_ratio_rho_out_over_rho_in": 0.762
+    }
+  ]
+}

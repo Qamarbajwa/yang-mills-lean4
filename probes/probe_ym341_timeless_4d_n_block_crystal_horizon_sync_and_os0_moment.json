@@ -1,0 +1,24 @@
+{
+  "certificate": "YM341_Timeless4DNBlockCrystalHorizonSynchronizationAndCompactOS0PrimeMomentBoundCert",
+  "probe": "Probe 91",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "n_blocks_4d_crystal": 1024,
+  "global_4d_time_sum": 0.0,
+  "total_clock_energy_without_3d_space": 0.0,
+  "single_block_3d_clock_energy": 24.0,
+  "max_3d_horizon_clock_anisotropy_1024_blocks": 1.1102230246251565e-15,
+  "total_extensive_3d_clock_energy": 24576.0,
+  "os0_prime_alpha": 1.75,
+  "os0_prime_mean_exp_moment": 1.4599059612205523,
+  "os0_prime_exp_alpha_ceiling": 5.754602676005731
+}

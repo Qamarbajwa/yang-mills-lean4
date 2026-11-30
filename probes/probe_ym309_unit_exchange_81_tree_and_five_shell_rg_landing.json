@@ -1,0 +1,82 @@
+{
+  "certificate": "YM309_Strict80Over81UnitExchangeTreeCeilingAndFiveShellRGLandingCert",
+  "probe": "Probe 59",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (first-principles 4D SU(3) RG flow locking c_sheet * beta_5 * Theta^2 in [3 ln 3, 4 ln 3] as a -> 0, L -> infty)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "unit_exchange_infinite_tree_ceiling_81": 81.0,
+  "five_shell_beta_0": 6.0,
+  "five_shell_delta_beta_1loop": 0.5794015654,
+  "five_shell_beta_5_seed_box": 3.10299217,
+  "five_shell_seed_box_fugacity_w5": 0.57735027,
+  "five_shell_seed_box_pontryagin_p5": 0.54371122,
+  "five_shell_seed_box_purity_u0": 0.0011570607,
+  "five_shell_unit_gershgorin_floor": 0.45921054,
+  "unit_exchange_tree_depth_sweep": [
+    {
+      "depth_D": 1,
+      "unit_exchange_80_81_tree_sum": 1.0,
+      "ceiling_81": 81.0
+    },
+    {
+      "depth_D": 10,
+      "unit_exchange_80_81_tree_sum": 9.46234498,
+      "ceiling_81": 81.0
+    },
+    {
+      "depth_D": 50,
+      "unit_exchange_80_81_tree_sum": 37.4755367,
+      "ceiling_81": 81.0
+    },
+    {
+      "depth_D": 200,
+      "unit_exchange_80_81_tree_sum": 74.24728156,
+      "ceiling_81": 81.0
+    },
+    {
+      "depth_D": 1000,
+      "unit_exchange_80_81_tree_sum": 80.99967382,
+      "ceiling_81": 81.0
+    }
+  ],
+  "five_shell_rg_trajectory": [
+    {
+      "shell_k": 0,
+      "beta_k": 6.0,
+      "sheet_action_in_ln3_units": 6.76766129
+    },
+    {
+      "shell_k": 1,
+      "beta_k": 5.42059843,
+      "sheet_action_in_ln3_units": 6.11412903
+    },
+    {
+      "shell_k": 2,
+      "beta_k": 4.84119687,
+      "sheet_action_in_ln3_units": 5.46059677
+    },
+    {
+      "shell_k": 3,
+      "beta_k": 4.2617953,
+      "sheet_action_in_ln3_units": 4.80706451
+    },
+    {
+      "shell_k": 4,
+      "beta_k": 3.68239374,
+      "sheet_action_in_ln3_units": 4.15353226
+    },
+    {
+      "shell_k": 5,
+      "beta_k": 3.10299217,
+      "sheet_action_in_ln3_units": 3.5
+    }
+  ]
+}

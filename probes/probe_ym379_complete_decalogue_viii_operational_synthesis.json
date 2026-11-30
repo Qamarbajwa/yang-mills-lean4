@@ -1,0 +1,26 @@
+{
+  "certificate": "YM379_CompleteDecalogueVIIIOperationalSynthesisAndHerbstStringTensionBridgeCert",
+  "probe": "Probe 129",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "toron_valley_runaway_vs_percolating": [
+    8.0,
+    0.9876543209876543
+  ],
+  "zwanziger_gribov_ir_floor": 2.0880249999999996,
+  "all_n_borel_composite_ceiling": 2.832152117545376,
+  "riemann_schur_complement_S": 1.9375,
+  "multiscale_polchinski_lsi_range": [
+    0.10526315789473684,
+    0.13311055416318573
+  ],
+  "wilson_string_tension_floor_fm_inv2": 0.18359516767411543,
+  "linear_confining_potential_floor_at_2fm": 0.36719033534823087
+}

@@ -1,0 +1,54 @@
+{
+  "probe": "probe_ym248_to_ym251_perturbed_basin_decimation_and_2pp_glueball",
+  "author": "Qamar Munawer",
+  "date": "2026-11-28",
+  "methodology": "ai is being used as a tool",
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.2442,
+  "all_pass": true,
+  "ym248_perturbed_ir_basin_and_polchinski_lsi": {
+    "perturbed_dobrushin_ratio": "181/182",
+    "remaining_dobrushin_slack": "1/182",
+    "perturbed_glueball_bound_violations_d1_128": 0,
+    "polchinski_amplification_K10000": 1.450533,
+    "ym248_analytic_cap_K_infty": 3.59664
+  },
+  "ym249_rational_decimation_and_cns_loop_merger": {
+    "all_rational_landings_valid": true,
+    "rational_decimations": {
+      "beta0_1": {
+        "steps_k": 4,
+        "landed_rational_beta": "1/16"
+      },
+      "beta0_6": {
+        "steps_k": 7,
+        "landed_rational_beta": "3/64"
+      },
+      "beta0_16": {
+        "steps_k": 8,
+        "landed_rational_beta": "1/16"
+      },
+      "beta0_64": {
+        "steps_k": 10,
+        "landed_rational_beta": "1/16"
+      },
+      "beta0_256": {
+        "steps_k": 12,
+        "landed_rational_beta": "1/16"
+      }
+    },
+    "cns_max_merger_deviation": 0.052061,
+    "cns_analytic_perturbation_bound": 0.055176,
+    "cns_bound_violations_65536": 0
+  },
+  "ym250_ym251_hypercubic_projectors_and_symanzik": {
+    "projector_idempotence_err": 1.1102230246251565e-16,
+    "projector_orthogonality_err": 3.39234813079909e-17,
+    "partition_of_unity_err": 0.0,
+    "spin2_2pp_trace_rank": 5.0,
+    "symanzik_linear_bound_violations": 0,
+    "symanzik_2pp_splitting_at_2_minus_12": 5.553821424674595e-07
+  }
+}

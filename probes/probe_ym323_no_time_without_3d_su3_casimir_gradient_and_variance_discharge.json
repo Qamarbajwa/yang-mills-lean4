@@ -1,0 +1,61 @@
+{
+  "certificate": "YM323_NoTimeWithout3DProjectionSU3CasimirGradientAndVarianceDischargeCert",
+  "probe": "Probe 73",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "false_positive_gate_triggered": false,
+  "clock_energy_without_3d_sphere": 0.0,
+  "clock_energy_on_unit_3d_hopf_sphere": 24.0,
+  "su3_casimir_c2_matrix_err": 2.220446049250313e-16,
+  "exact_L_chi_sq_ceiling_4_over_27": 0.14814814814814814,
+  "max_sampled_su3_grad_norm_sq_3k": 0.11437136206137456,
+  "cartan_120deg_clock_grad_norm_sq": 0.08333333333333334,
+  "ir_variance_bound_at_beta0_8_over_81": 0.09876543209876543,
+  "w1_total_second_moment_at_beta0_73_over_729": 0.10013717421124828,
+  "vortex_basin_ceiling_2_over_9": 0.2222222222222222,
+  "exact_cW_beta_full_window_threshold": 3.5181788015344706,
+  "crossover_shell_variance_discharge_sweep": [
+    {
+      "shell": "seed_box_beta5_3p103",
+      "beta": 3.102992173,
+      "c_W_times_beta": 4.137322897333333,
+      "casimir_milnor_ricci_variance_bound": 0.0262798762544235,
+      "min_window_headroom_0p02952": 0.029522293646222223,
+      "discharges_full_window": true
+    },
+    {
+      "shell": "crossover_mid_4p50",
+      "beta": 4.5,
+      "c_W_times_beta": 6.0,
+      "casimir_milnor_ricci_variance_bound": 0.019753086419753086,
+      "min_window_headroom_0p02952": 0.029522293646222223,
+      "discharges_full_window": true
+    },
+    {
+      "shell": "uv_entrance_beta0_6p00",
+      "beta": 6.0,
+      "c_W_times_beta": 8.0,
+      "casimir_milnor_ricci_variance_bound": 0.015594541910331383,
+      "min_window_headroom_0p02952": 0.029522293646222223,
+      "discharges_full_window": true
+    },
+    {
+      "shell": "deep_uv_K16_15p27",
+      "beta": 15.27042505,
+      "c_W_times_beta": 20.360566733333332,
+      "casimir_milnor_ricci_variance_bound": 0.006776958253431259,
+      "min_window_headroom_0p02952": 0.029522293646222223,
+      "discharges_full_window": true
+    }
+  ]
+}

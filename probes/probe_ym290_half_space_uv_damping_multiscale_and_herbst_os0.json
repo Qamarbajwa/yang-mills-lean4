@@ -1,0 +1,69 @@
+{
+  "probe": "Probe 41: YM290 Half-Space Time-Gap UV Damping, Multiscale Variance Dichotomy & Pointwise-Unbounded Herbst OS0'",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (4D SU(3) continuum crossover & non-perturbative contact subtraction)"
+  },
+  "suite1_multiscale_dimension_dichotomy": {
+    "K_dyadic_shells": 20,
+    "sum_delta_eff_0_dirichlet": 1.0666666667,
+    "ceiling_16_div_15": 1.0666666667,
+    "sum_delta_1": 1.3333333333,
+    "ceiling_4_div_3": 1.3333333333,
+    "sum_delta_2_marginal": 20.0,
+    "sum_delta_4_raw_divergent": 8.059505464097528e+22,
+    "link_sensitivity_O_a2_cancellation_err": 4.440892098500626e-16,
+    "pass": true
+  },
+  "suite2_pointwise_unbounded_herbst_su3_os0": {
+    "beta": 5.7,
+    "single_plaquette_var": 0.067199,
+    "herbst_uniform_ceiling": 3.297443,
+    "max_m_free_os0_factorial_ratio": 0.062682,
+    "subcell_refinement_sweep": [
+      {
+        "subdivisions_m": 2,
+        "plaquettes_m4": 16,
+        "diverging_pointwise_cap_M": 5.6109,
+        "measured_exp_abs_moment": 1.24272,
+        "herbst_uniform_ceiling": 3.297443
+      },
+      {
+        "subdivisions_m": 4,
+        "plaquettes_m4": 256,
+        "diverging_pointwise_cap_M": 22.4435,
+        "measured_exp_abs_moment": 1.245534,
+        "herbst_uniform_ceiling": 3.297443
+      },
+      {
+        "subdivisions_m": 6,
+        "plaquettes_m4": 1296,
+        "diverging_pointwise_cap_M": 50.4978,
+        "measured_exp_abs_moment": 1.245888,
+        "herbst_uniform_ceiling": 3.297443
+      },
+      {
+        "subdivisions_m": 8,
+        "plaquettes_m4": 4096,
+        "diverging_pointwise_cap_M": 89.7739,
+        "measured_exp_abs_moment": 1.237216,
+        "herbst_uniform_ceiling": 3.297443
+      }
+    ],
+    "pass": true
+  },
+  "suite3_separated_time_gap_uv_damping": {
+    "time_gap_delta": 0.25,
+    "peak_energy_E_star": 16.0,
+    "max_grid_E4_exp_minus_delta_E": 1200.33371021,
+    "exact_envelope_4_over_e_delta_pow4": 1200.33371021,
+    "peak_identity_err": 2.2737367544323206e-13,
+    "tau_min": 0.15,
+    "reflected_pole_ceiling_2tau_minus8": 15241.579,
+    "pass": true
+  },
+  "all_checks_pass": true
+}

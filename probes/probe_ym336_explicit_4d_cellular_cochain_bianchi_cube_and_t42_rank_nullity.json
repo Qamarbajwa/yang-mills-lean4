@@ -1,0 +1,55 @@
+{
+  "certificate": "YM336_Explicit4DCellularCochainBianchiCubeExactnessAndT42RankNullityCert",
+  "probe": "Probe 86",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "cochain_dims": [
+    16,
+    64,
+    96,
+    64,
+    16
+  ],
+  "d0_shape": [
+    64,
+    16
+  ],
+  "d1_shape": [
+    96,
+    64
+  ],
+  "d2_shape": [
+    64,
+    96
+  ],
+  "d3_shape": [
+    16,
+    64
+  ],
+  "max_abs_d1_d0": 0.0,
+  "max_abs_d2_d1": 0.0,
+  "max_abs_d3_d2": 0.0,
+  "svd_ranks": [
+    15,
+    45,
+    45,
+    15
+  ],
+  "betti_numbers": [
+    1,
+    4,
+    6,
+    4,
+    1
+  ],
+  "euler_cells": 0,
+  "euler_betti": 0,
+  "z3_vortex_sectors_3_pow_b2": 729
+}

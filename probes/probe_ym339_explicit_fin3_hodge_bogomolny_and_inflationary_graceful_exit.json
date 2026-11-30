@@ -1,0 +1,30 @@
+{
+  "certificate": "YM339_ExplicitFin3HodgeSelfDualBogomolnyBoundAndInflationaryGracefulExitCert",
+  "probe": "Probe 89",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "bogomolny_samples": 2000,
+  "max_self_dual_err": 7.105427357601002e-15,
+  "max_anti_self_dual_err": 1.0658141036401503e-14,
+  "max_bogomolny_violation": 0.0,
+  "min_topological_action_ge1": 2.174811897913883,
+  "instanton_S_ym": 2.0000000000000004,
+  "instanton_Q_top": 1.0000000000000002,
+  "unknotted_q_zero_max": 0.0,
+  "stage1_branching_factor": 57.6650390625,
+  "stage2_weyl_peak": 27.0,
+  "stage2_s_ent_3ln3": 3.295836866004329,
+  "stage2_var_beta6": 0.015594541910331383,
+  "stage2_m2_crit_2_9": 0.2222222222222222,
+  "stage3_tree_sum_unit_le_81": 44.423429879871186,
+  "stage3_tree_sum_fib_le_phi": 1.618033988749895,
+  "stage3_emergent_3d_clock_energy": 4.8,
+  "stage3_mass_gap_floor": 1.8800145169829423
+}

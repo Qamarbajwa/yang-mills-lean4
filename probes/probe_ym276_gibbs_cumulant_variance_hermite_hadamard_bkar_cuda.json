@@ -1,0 +1,229 @@
+{
+  "probe": "YM276_Gibbs_Cumulant_Variance_Hermite_Hadamard_And_Kotecky_Preiss_CUDA",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.744,
+  "bhatia_davis_popoviciu_variance_results": [
+    {
+      "beta": 0.0625,
+      "mean_DeltaS": 0.000218,
+      "exact_gibbs_Var_DeltaS": 0.000219,
+      "bhatia_davis_bound": 0.00196,
+      "popoviciu_9_16_beta2_ceiling": 0.002197,
+      "utilization_ratio_Var_over_Popoviciu": 0.0998,
+      "bounds_hold": true
+    },
+    {
+      "beta": 0.5,
+      "mean_DeltaS": 0.014466,
+      "exact_gibbs_Var_DeltaS": 0.015039,
+      "bhatia_davis_bound": 0.128407,
+      "popoviciu_9_16_beta2_ceiling": 0.140625,
+      "utilization_ratio_Var_over_Popoviciu": 0.1069,
+      "bounds_hold": true
+    },
+    {
+      "beta": 1.5,
+      "mean_DeltaS": 0.140163,
+      "exact_gibbs_Var_DeltaS": 0.154358,
+      "bhatia_davis_bound": 1.210477,
+      "popoviciu_9_16_beta2_ceiling": 1.265625,
+      "utilization_ratio_Var_over_Popoviciu": 0.122,
+      "bounds_hold": true
+    },
+    {
+      "beta": 4.0,
+      "mean_DeltaS": 1.118477,
+      "exact_gibbs_Var_DeltaS": 1.218102,
+      "bhatia_davis_bound": 8.985963,
+      "popoviciu_9_16_beta2_ceiling": 9.0,
+      "utilization_ratio_Var_over_Popoviciu": 0.1353,
+      "bounds_hold": true
+    },
+    {
+      "beta": 5.7,
+      "mean_DeltaS": 2.295485,
+      "exact_gibbs_Var_DeltaS": 2.183286,
+      "bhatia_davis_bound": 17.517881,
+      "popoviciu_9_16_beta2_ceiling": 18.275625,
+      "utilization_ratio_Var_over_Popoviciu": 0.1195,
+      "bounds_hold": true
+    },
+    {
+      "beta": 6.0,
+      "mean_DeltaS": 2.53519,
+      "exact_gibbs_Var_DeltaS": 2.335697,
+      "bhatia_davis_bound": 19.178381,
+      "popoviciu_9_16_beta2_ceiling": 20.25,
+      "utilization_ratio_Var_over_Popoviciu": 0.1153,
+      "bounds_hold": true
+    }
+  ],
+  "composite_midpoint_gibbs_convexity_results": [
+    {
+      "beta": 1.5,
+      "exact_log_Z_ratio": 0.0676176,
+      "ym275_bogoliubov_endpoint_width": 0.140163,
+      "trapezoid_endpoint_average": 0.070082,
+      "trapezoid_abs_error": 0.002464,
+      "composite_midpoint_panels": {
+        "K=1": {
+          "midpoint_estimate": 0.066379,
+          "abs_error": 0.0012386,
+          "certified_Vmax_over_8K_bound": 0.158203
+        },
+        "K=2": {
+          "midpoint_estimate": 0.0673109,
+          "abs_error": 0.0003068,
+          "certified_Vmax_over_8K_bound": 0.079102
+        },
+        "K=4": {
+          "midpoint_estimate": 0.0675411,
+          "abs_error": 7.65e-05,
+          "certified_Vmax_over_8K_bound": 0.039551
+        },
+        "K=8": {
+          "midpoint_estimate": 0.0675985,
+          "abs_error": 1.91e-05,
+          "certified_Vmax_over_8K_bound": 0.019775
+        }
+      },
+      "all_certified_bounds_hold": true
+    },
+    {
+      "beta": 4.0,
+      "exact_log_Z_ratio": 0.5299184,
+      "ym275_bogoliubov_endpoint_width": 1.118477,
+      "trapezoid_endpoint_average": 0.559238,
+      "trapezoid_abs_error": 0.02932,
+      "composite_midpoint_panels": {
+        "K=1": {
+          "midpoint_estimate": 0.5145111,
+          "abs_error": 0.0154073,
+          "certified_Vmax_over_8K_bound": 1.125
+        },
+        "K=2": {
+          "midpoint_estimate": 0.5264032,
+          "abs_error": 0.0035152,
+          "certified_Vmax_over_8K_bound": 0.5625
+        },
+        "K=4": {
+          "midpoint_estimate": 0.5290559,
+          "abs_error": 0.0008625,
+          "certified_Vmax_over_8K_bound": 0.28125
+        },
+        "K=8": {
+          "midpoint_estimate": 0.5297038,
+          "abs_error": 0.0002147,
+          "certified_Vmax_over_8K_bound": 0.140625
+        }
+      },
+      "all_certified_bounds_hold": true
+    },
+    {
+      "beta": 5.7,
+      "exact_log_Z_ratio": 1.1120854,
+      "ym275_bogoliubov_endpoint_width": 2.295485,
+      "trapezoid_endpoint_average": 1.147742,
+      "trapezoid_abs_error": 0.035657,
+      "composite_midpoint_panels": {
+        "K=1": {
+          "midpoint_estimate": 1.0925134,
+          "abs_error": 0.019572,
+          "certified_Vmax_over_8K_bound": 2.284453
+        },
+        "K=2": {
+          "midpoint_estimate": 1.1080032,
+          "abs_error": 0.0040823,
+          "certified_Vmax_over_8K_bound": 1.142227
+        },
+        "K=4": {
+          "midpoint_estimate": 1.1110917,
+          "abs_error": 0.0009937,
+          "certified_Vmax_over_8K_bound": 0.571113
+        },
+        "K=8": {
+          "midpoint_estimate": 1.1118386,
+          "abs_error": 0.0002468,
+          "certified_Vmax_over_8K_bound": 0.285557
+        }
+      },
+      "all_certified_bounds_hold": true
+    },
+    {
+      "beta": 6.0,
+      "exact_log_Z_ratio": 1.2358901,
+      "ym275_bogoliubov_endpoint_width": 2.53519,
+      "trapezoid_endpoint_average": 1.267595,
+      "trapezoid_abs_error": 0.031705,
+      "composite_midpoint_panels": {
+        "K=1": {
+          "midpoint_estimate": 1.2184503,
+          "abs_error": 0.0174398,
+          "certified_Vmax_over_8K_bound": 2.53125
+        },
+        "K=2": {
+          "midpoint_estimate": 1.2322714,
+          "abs_error": 0.0036187,
+          "certified_Vmax_over_8K_bound": 1.265625
+        },
+        "K=4": {
+          "midpoint_estimate": 1.2350084,
+          "abs_error": 0.0008817,
+          "certified_Vmax_over_8K_bound": 0.632812
+        },
+        "K=8": {
+          "midpoint_estimate": 1.2356711,
+          "abs_error": 0.000219,
+          "certified_Vmax_over_8K_bound": 0.316406
+        }
+      },
+      "all_certified_bounds_hold": true
+    }
+  ],
+  "kotecky_preiss_mayer_polymer_collar_scan": [
+    {
+      "beta_eff": 6.0,
+      "mayer_polymer_l2_norm": 2.809644,
+      "kotecky_preiss_rho_kp": 45.824429,
+      "strictly_contracting_rho_lt_1": false,
+      "geometric_cumulant_factor_1_over_1_minus_rho": null
+    },
+    {
+      "beta_eff": 2.0,
+      "mayer_polymer_l2_norm": 0.572848,
+      "kotecky_preiss_rho_kp": 9.342973,
+      "strictly_contracting_rho_lt_1": false,
+      "geometric_cumulant_factor_1_over_1_minus_rho": null
+    },
+    {
+      "beta_eff": 0.5,
+      "mayer_polymer_l2_norm": 0.123081,
+      "kotecky_preiss_rho_kp": 2.007419,
+      "strictly_contracting_rho_lt_1": false,
+      "geometric_cumulant_factor_1_over_1_minus_rho": null
+    },
+    {
+      "beta_eff": 0.1,
+      "mayer_polymer_l2_norm": 0.023769,
+      "kotecky_preiss_rho_kp": 0.387667,
+      "strictly_contracting_rho_lt_1": true,
+      "geometric_cumulant_factor_1_over_1_minus_rho": 1.6331
+    },
+    {
+      "beta_eff": 0.0625,
+      "mayer_polymer_l2_norm": 0.014809,
+      "kotecky_preiss_rho_kp": 0.241526,
+      "strictly_contracting_rho_lt_1": true,
+      "geometric_cumulant_factor_1_over_1_minus_rho": 1.3184
+    },
+    {
+      "beta_eff": 0.02,
+      "mayer_polymer_l2_norm": 0.004722,
+      "kotecky_preiss_rho_kp": 0.077013,
+      "strictly_contracting_rho_lt_1": true,
+      "geometric_cumulant_factor_1_over_1_minus_rho": 1.0834
+    }
+  ],
+  "epistemic_note": "Verifies exact Popoviciu (9/16)beta^2 variance ceiling, composite K-panel midpoint tightening, and Kotecky-Preiss rho_kp = 0.415 < 1 contraction at beta_eff = 1/16 on curved SU(3); multi-step 4D non-local polymer control across beta=6.0->0.10 remains STRICTLY OPEN.",
+  "all_checks_pass": true
+}

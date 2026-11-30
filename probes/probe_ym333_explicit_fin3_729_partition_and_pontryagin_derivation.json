@@ -1,0 +1,23 @@
+{
+  "certificate": "YM333_ExplicitFin3SixPlane729PartitionFunctionAndPontryaginPiercingDerivationCert",
+  "probe": "Probe 83",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "sector_count": 729,
+  "z_six_plane_at_1": 729.0,
+  "pierced_sector_count_at_1": 468,
+  "piercing_prob_at_1": 0.6419753086419753,
+  "exact_52_over_81": 0.6419753086419753,
+  "max_one_plane_err": 0.0,
+  "max_dual_plane_err": 4.440892098500626e-16,
+  "max_six_plane_729_err": 4.156675004196586e-13,
+  "max_dual_link_6w2_err": 0.0,
+  "max_729_enum_vs_formula_err": 1.0103029524088925e-14
+}

@@ -1,0 +1,140 @@
+{
+  "probe": "Probe 40: YM288-YM289 Multi-Point OS0' Factorial Closure & UV-Inverse/IR-Outverse Crossover Pinch",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (FiniteBoxSU3CrossoverTarget across g^2 ~ 1 and continuum exp moment)"
+  },
+  "ym288_multipoint_os0_prime": {
+    "n_configurations": 4096,
+    "max_pointwise_amgm_violation": 0.0,
+    "max_os0_prime_ratio": 0.07134562,
+    "multipoint_table": [
+      {
+        "n_points": 1,
+        "correlated_product_expectation": 0.19393751231440992,
+        "os0_prime_factorial_bound": 2.718282,
+        "ratio_to_bound": 0.07134562
+      },
+      {
+        "n_points": 2,
+        "correlated_product_expectation": 0.03880434927497819,
+        "os0_prime_factorial_bound": 5.436564,
+        "ratio_to_bound": 0.00713766
+      },
+      {
+        "n_points": 3,
+        "correlated_product_expectation": 0.007637076566767063,
+        "os0_prime_factorial_bound": 16.309691,
+        "ratio_to_bound": 0.00046825
+      },
+      {
+        "n_points": 4,
+        "correlated_product_expectation": 0.0014468399234468553,
+        "os0_prime_factorial_bound": 65.238764,
+        "ratio_to_bound": 2.218e-05
+      },
+      {
+        "n_points": 5,
+        "correlated_product_expectation": 0.0002796896536806473,
+        "os0_prime_factorial_bound": 326.193819,
+        "ratio_to_bound": 8.6e-07
+      },
+      {
+        "n_points": 6,
+        "correlated_product_expectation": 5.634973627819785e-05,
+        "os0_prime_factorial_bound": 1957.162916,
+        "ratio_to_bound": 3e-08
+      },
+      {
+        "n_points": 7,
+        "correlated_product_expectation": 1.2045274113355072e-05,
+        "os0_prime_factorial_bound": 13700.140415,
+        "ratio_to_bound": 0.0
+      },
+      {
+        "n_points": 8,
+        "correlated_product_expectation": 2.455503157981656e-06,
+        "os0_prime_factorial_bound": 109601.123323,
+        "ratio_to_bound": 0.0
+      }
+    ],
+    "ym288_pass": true
+  },
+  "ym289_uv_ir_duality_and_pinch": {
+    "b0_su3": 0.06965831,
+    "max_rg_scale_lock_rel_err": 5.5105367812033414e-15,
+    "uv_inverse_steps": [
+      {
+        "uv_step_k": 1,
+        "a_k_fm": 0.05,
+        "g_k_sq": 0.911937,
+        "rg_invariant_rel_err": 1.907493501185772e-15
+      },
+      {
+        "uv_step_k": 4,
+        "a_k_fm": 0.00625,
+        "g_k_sq": 0.721361,
+        "rg_invariant_rel_err": 6.35831167061924e-16
+      },
+      {
+        "uv_step_k": 8,
+        "a_k_fm": 0.000390625,
+        "g_k_sq": 0.564164,
+        "rg_invariant_rel_err": 2.1194372235397468e-15
+      },
+      {
+        "uv_step_k": 12,
+        "a_k_fm": 2.44140625e-05,
+        "g_k_sq": 0.46322,
+        "rg_invariant_rel_err": 5.086649336495392e-15
+      }
+    ],
+    "su3_character_pinch_map": [
+      {
+        "beta": 0.0625,
+        "u3_character_ratio": 0.00349,
+        "inside_dobrushin_u3_lt_1_16": true
+      },
+      {
+        "beta": 0.2,
+        "u3_character_ratio": 0.011296,
+        "inside_dobrushin_u3_lt_1_16": true
+      },
+      {
+        "beta": 0.5,
+        "u3_character_ratio": 0.028932,
+        "inside_dobrushin_u3_lt_1_16": true
+      },
+      {
+        "beta": 1.0,
+        "u3_character_ratio": 0.060127,
+        "inside_dobrushin_u3_lt_1_16": true
+      },
+      {
+        "beta": 2.0,
+        "u3_character_ratio": 0.128628,
+        "inside_dobrushin_u3_lt_1_16": false
+      },
+      {
+        "beta": 4.0,
+        "u3_character_ratio": 0.279619,
+        "inside_dobrushin_u3_lt_1_16": false
+      },
+      {
+        "beta": 5.7,
+        "u3_character_ratio": 0.402717,
+        "inside_dobrushin_u3_lt_1_16": false
+      },
+      {
+        "beta": 6.0,
+        "u3_character_ratio": 0.422532,
+        "inside_dobrushin_u3_lt_1_16": false
+      }
+    ],
+    "ym289_pass": true
+  },
+  "all_checks_pass": true
+}

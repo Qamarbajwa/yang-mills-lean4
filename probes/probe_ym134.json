@@ -1,0 +1,13 @@
+{
+  "probe_id": "probe_ym134",
+  "stage": "YM384",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+  "horizon_peierls_tunneling_ceiling": "1/6561",
+  "small_field_classical_survival_weight": "6560/6561",
+  "survival_to_tunneling_odds_ratio": "6560",
+  "two_plaquette_compound_tunneling": "1/43046721",
+  "all_assertions_passed": true
+}

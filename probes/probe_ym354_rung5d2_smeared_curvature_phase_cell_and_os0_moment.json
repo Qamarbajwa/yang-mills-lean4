@@ -1,0 +1,79 @@
+{
+  "certificate": "YM354_Rung5D2SmearedContinuumCurvaturePhaseCellCancellationAndOS0PrimeMomentCert",
+  "probe": "Probe 104",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "invariant_block_4d_volume_fm4": 0.4096000000000001,
+  "max_volume_partition_err_K0_to_K5": 0.0,
+  "k_uniform_smeared_variance_ceiling": 1.4400000000000004,
+  "k_uniform_os0_prime_moment_ceiling": 1.7917629080071988,
+  "phase_cell_dyadic_sweep": [
+    {
+      "K_dyadic": 0,
+      "fine_4d_subcells_16_pow_K": 1,
+      "a_K_fm": 0.8,
+      "divergent_point_curvature_var_K": 3.814697265624999,
+      "smeared_curvature_var_sampled": 0.041982018654318894,
+      "smeared_curvature_var_ceiling": 1.4400000000000004,
+      "os0_prime_moment_sampled": 1.017148086477352,
+      "os0_prime_moment_ceiling": 1.7917629080071988
+    },
+    {
+      "K_dyadic": 1,
+      "fine_4d_subcells_16_pow_K": 16,
+      "a_K_fm": 0.4,
+      "divergent_point_curvature_var_K": 61.035156249999986,
+      "smeared_curvature_var_sampled": 0.4356411449565376,
+      "smeared_curvature_var_ceiling": 1.4400000000000004,
+      "os0_prime_moment_sampled": 1.192956480859582,
+      "os0_prime_moment_ceiling": 1.7917629080071988
+    },
+    {
+      "K_dyadic": 2,
+      "fine_4d_subcells_16_pow_K": 256,
+      "a_K_fm": 0.2,
+      "divergent_point_curvature_var_K": 976.5624999999998,
+      "smeared_curvature_var_sampled": 0.5188937734327568,
+      "smeared_curvature_var_ceiling": 1.4400000000000004,
+      "os0_prime_moment_sampled": 1.2338655664254417,
+      "os0_prime_moment_ceiling": 1.7917629080071988
+    },
+    {
+      "K_dyadic": 3,
+      "fine_4d_subcells_16_pow_K": 4096,
+      "a_K_fm": 0.1,
+      "divergent_point_curvature_var_K": 15624.999999999996,
+      "smeared_curvature_var_sampled": 0.4763676665923662,
+      "smeared_curvature_var_ceiling": 1.4400000000000004,
+      "os0_prime_moment_sampled": 1.212796566645604,
+      "os0_prime_moment_ceiling": 1.7917629080071988
+    },
+    {
+      "K_dyadic": 4,
+      "fine_4d_subcells_16_pow_K": 65536,
+      "a_K_fm": 0.05,
+      "divergent_point_curvature_var_K": 249999.99999999994,
+      "smeared_curvature_var_sampled": 0.81,
+      "smeared_curvature_var_ceiling": 1.4400000000000004,
+      "os0_prime_moment_sampled": 1.388258383473292,
+      "os0_prime_moment_ceiling": 1.7917629080071988
+    },
+    {
+      "K_dyadic": 5,
+      "fine_4d_subcells_16_pow_K": 1048576,
+      "a_K_fm": 0.025,
+      "divergent_point_curvature_var_K": 3999999.999999999,
+      "smeared_curvature_var_sampled": 0.81,
+      "smeared_curvature_var_ceiling": 1.4400000000000004,
+      "os0_prime_moment_sampled": 1.388258383473292,
+      "os0_prime_moment_ceiling": 1.7917629080071988
+    }
+  ]
+}

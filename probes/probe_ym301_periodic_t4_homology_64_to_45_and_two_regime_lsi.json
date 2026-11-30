@@ -1,0 +1,59 @@
+{
+  "certificate": "YM301_PeriodicT4Homology64To45BianchiReductionAndTwoRegimeSaddleLSICert",
+  "probe": "Probe 51",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (first-principles L -> infty derivation of high-beta multi-saddle LSI >= rho_sad(beta))",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "all_checks_pass": true,
+  "periodic_t4_homology": {
+    "L": 2,
+    "d": 4,
+    "cell_counts": {
+      "C_0": 16,
+      "C_1": 64,
+      "C_2": 96,
+      "C_3": 64,
+      "C_4": 16
+    },
+    "boundary_ranks": {
+      "rank_d1": 15,
+      "rank_d2": 45,
+      "rank_d3": 45,
+      "rank_d4": 15
+    },
+    "cycle_dims": {
+      "ker_d0": 16,
+      "ker_d1": 49,
+      "ker_d2": 51,
+      "ker_d3": 19,
+      "ker_d4": 1
+    },
+    "betti_numbers": [
+      1,
+      4,
+      6,
+      4,
+      1
+    ],
+    "composition_zero_errors": {
+      "d1_d2_err": 0.0,
+      "d2_d3_err": 0.0,
+      "d3_d4_err": 0.0
+    }
+  },
+  "redundant_3cubes_eliminated": 19,
+  "independent_local_bianchi_3cubes": 45,
+  "holley_stroock_gain_45_vs_64_at_beta0p25": 563.0302,
+  "vortex_action_2pi2_over_9": 2.19324542,
+  "two_regime_crossover_floor": 0.16620474,
+  "min_sampled_two_regime_envelope_0_to_6": 0.21379347,
+  "naive_hs_at_beta6": 5.6627018164186466e-11,
+  "two_regime_at_beta6": 0.73625719
+}

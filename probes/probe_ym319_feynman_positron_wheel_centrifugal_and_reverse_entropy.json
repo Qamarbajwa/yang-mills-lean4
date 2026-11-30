@@ -1,0 +1,61 @@
+{
+  "certificate": "YM319_FeynmanStueckelbergPositronWheelCentrifugalVirialAndEntropicRecirculationCert",
+  "probe": "Probe 69",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "forward_electron_current": 0.25,
+  "backward_positron_current": 0.25,
+  "total_closed_wheel_current": 0.5,
+  "net_4d_wheel_time_displacement": 0.0,
+  "emergent_3d_wheel_rest_mass_energy": 9.830400000000004,
+  "centrifugal_confining_force_balance_err": 0.0,
+  "equilibrium_wheel_energy": 6.347999999999999,
+  "net_4d_cycle_entropy_production": 0.0,
+  "bare_twist_action": 3.845143010338384,
+  "weyl_entropic_pull_ln27": 3.295836866004329,
+  "entropic_pulled_net_free_energy": 0.549306144334055,
+  "entropic_pulled_fugacity_w": 0.5773502691896256,
+  "entropic_pulled_8_neighbor_adjoint_factor": 0.6938596428197861,
+  "feynman_wheel_centrifugal_sweep": [
+    {
+      "R_over_R_eq": 0.25,
+      "wheel_energy": 50.982375,
+      "centrifugal_excess_above_eq": 44.634375
+    },
+    {
+      "R_over_R_eq": 0.5,
+      "wheel_energy": 13.4895,
+      "centrifugal_excess_above_eq": 7.141500000000001
+    },
+    {
+      "R_over_R_eq": 0.8,
+      "wheel_energy": 6.990734999999999,
+      "centrifugal_excess_above_eq": 0.6427350000000001
+    },
+    {
+      "R_over_R_eq": 1.0,
+      "wheel_energy": 6.347999999999999,
+      "centrifugal_excess_above_eq": 0.0
+    },
+    {
+      "R_over_R_eq": 1.25,
+      "wheel_energy": 6.990734999999999,
+      "centrifugal_excess_above_eq": 0.6427350000000001
+    },
+    {
+      "R_over_R_eq": 1.6,
+      "wheel_energy": 9.365283749999998,
+      "centrifugal_excess_above_eq": 3.017283749999999
+    }
+  ]
+}

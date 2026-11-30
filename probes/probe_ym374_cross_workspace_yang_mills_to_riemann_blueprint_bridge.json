@@ -1,0 +1,19 @@
+{
+  "certificate": "YM374_CrossWorkspaceYangMillsToRiemannBlueprintSpectralPositivityAndEulerZetaBridgeCert",
+  "probe": "Probe 124",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "schur_complement_S": 1.9375,
+  "max_schur_completion_identity_err_1k": 5.684341886080802e-14,
+  "riemann_critical_line_defect_at_half": 0.0,
+  "yang_mills_instanton_self_dual_defect": 0.0,
+  "quantum_euler_25qubit_states": 33554432,
+  "mass_gap_floor_fm_inv": 1.1750090731143388
+}

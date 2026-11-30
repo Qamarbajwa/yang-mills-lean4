@@ -1,0 +1,106 @@
+{
+  "certificate": "YM308_Strict80Over81AdjointContractionGoldenTreeCollapseAndContinuumVortexFreeEnergyCert",
+  "probe": "Probe 58",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (first-principles 4D SU(3) RG flow locking 3 ln 3 <= kappa_v * Theta^2 <= 4 ln 3 as a -> 0, L -> infty)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "max_abs_adjoint_char_10_over_81": 0.1234567901,
+  "eight_neighbor_adjoint_contraction_80_over_81": 0.987654321,
+  "unit_exchange_gershgorin_floor_1_over_81_rho": 0.0185185185,
+  "asymptotic_80_over_81_fib_tree_ceiling": 1.6057817946,
+  "golden_ratio_phi_ceiling": 1.6180339887,
+  "max_n0_continuum_vortex_action_err": 0.0,
+  "branching_tree_collapse_by_depth": [
+    {
+      "depth_D": 1,
+      "raw_8_pow_D": 8,
+      "collapsed_80_over_81_fib_tree_sum": 1.0,
+      "collapsed_fib_tree_sum": 1.0,
+      "golden_ratio_phi_ceiling": 1.6180339887,
+      "reduction_factor": 8.0
+    },
+    {
+      "depth_D": 5,
+      "raw_8_pow_D": 32768,
+      "collapsed_80_over_81_fib_tree_sum": 1.5935120657,
+      "collapsed_fib_tree_sum": 1.6048783713,
+      "golden_ratio_phi_ceiling": 1.6180339887,
+      "reduction_factor": 20563.38
+    },
+    {
+      "depth_D": 10,
+      "raw_8_pow_D": 1073741824,
+      "collapsed_80_over_81_fib_tree_sum": 1.605688042,
+      "collapsed_fib_tree_sum": 1.6179270254,
+      "golden_ratio_phi_ceiling": 1.6180339887,
+      "reduction_factor": 668711353.6
+    },
+    {
+      "depth_D": 20,
+      "raw_8_pow_D": 1152921504606846976,
+      "collapsed_80_over_81_fib_tree_sum": 1.6057817891,
+      "collapsed_fib_tree_sum": 1.6180339817,
+      "golden_ratio_phi_ceiling": 1.6180339887,
+      "reduction_factor": 7.17981429623002e+17
+    }
+  ],
+  "continuum_vortex_free_energy_window_sweep": [
+    {
+      "action_in_ln3_units": 3.0,
+      "delta_F_plane": 0.0,
+      "fugacity_w": 1.0,
+      "pontryagin_p": 0.64197531,
+      "seed_box_purity_u0": 1.8817e-06,
+      "eight_neighbor_adjoint_factor": 0.987654321
+    },
+    {
+      "action_in_ln3_units": 3.2,
+      "delta_F_plane": 0.21972246,
+      "fugacity_w": 0.80274156,
+      "pontryagin_p": 0.61349268,
+      "seed_box_purity_u0": 4.04727e-05,
+      "eight_neighbor_adjoint_factor": 0.942743667
+    },
+    {
+      "action_in_ln3_units": 3.4,
+      "delta_F_plane": 0.43944492,
+      "fugacity_w": 0.64439401,
+      "pontryagin_p": 0.57052904,
+      "seed_box_purity_u0": 0.0004324526,
+      "eight_neighbor_adjoint_factor": 0.8128405391
+    },
+    {
+      "action_in_ln3_units": 3.6,
+      "delta_F_plane": 0.65916737,
+      "fugacity_w": 0.51728186,
+      "pontryagin_p": 0.51373989,
+      "seed_box_purity_u0": 0.002768848,
+      "eight_neighbor_adjoint_factor": 0.5264213991
+    },
+    {
+      "action_in_ln3_units": 3.8,
+      "delta_F_plane": 0.87888983,
+      "fugacity_w": 0.41524365,
+      "pontryagin_p": 0.4464797,
+      "seed_box_purity_u0": 0.0118995756,
+      "eight_neighbor_adjoint_factor": 0.0182334188
+    },
+    {
+      "action_in_ln3_units": 4.0,
+      "delta_F_plane": 1.09861229,
+      "fugacity_w": 0.33333333,
+      "pontryagin_p": 0.374016,
+      "seed_box_purity_u0": 0.0371332625,
+      "eight_neighbor_adjoint_factor": 0.7342993572
+    }
+  ]
+}

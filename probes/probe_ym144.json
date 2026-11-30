@@ -1,0 +1,15 @@
+{
+  "probe_id": "probe_ym144",
+  "stage": "YM394",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+  "metrics": {
+    "peter_weyl_branch_multiplicity": 162,
+    "mr_seed_beta_6": "64/29241",
+    "shifted_162_polymer_ratio": "128/361",
+    "peter_weyl_162_geometric_sum": "361/233"
+  },
+  "all_assertions_passed": true
+}

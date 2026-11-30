@@ -1,0 +1,21 @@
+{
+  "probe_id": "probe_ym151",
+  "stage": "YM401",
+  "certificate": "YM401_ExplicitWB4Glueball0pp2pp0mpProjectorOrthogonalityAndParsevalActionDecompositionCert",
+  "authors": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+  "pdf_write_deferred_per_user_directive": true,
+  "metrics": {
+    "target_lake_build_jobs": 4114,
+    "max_parseval_0pp_2pp_err_2k": 5.684341886080802e-14,
+    "max_polarization_6plane_err_2k": 5.684341886080802e-14,
+    "min_breathing_plus_pseudoscalar_slack_2k": 0.5606700435537668,
+    "glueball_0pp_mass_gap_floor_fm_inv": 1.1750090731143388,
+    "luscher_weisz_symanzik_step_ratio": 0.0625
+  },
+  "all_assertions_passed": true,
+  "all_checks_pass": true
+}

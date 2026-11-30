@@ -1,0 +1,23 @@
+{
+  "certificate": "YM337_ExplicitFin3WeylVandermondeMeasure27PeakAndLog27EntropyDerivationCert",
+  "probe": "Probe 87",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "haar_su3_samples": 5000,
+  "max_chord_sum_identity_err": 1.9539925233402755e-14,
+  "max_weyl_envelope_violation": 0.0,
+  "min_observed_weyl_density": 0.016808390987465515,
+  "max_observed_weyl_density": 26.99997349085563,
+  "cartan_clock_chord_sum": 9.0,
+  "cartan_clock_weyl_peak": 27.000000000000007,
+  "cartan_log27_entropy": 3.295836866004329,
+  "three_ln3": 3.295836866004329,
+  "scalar_center_weyl_density": 0.0
+}

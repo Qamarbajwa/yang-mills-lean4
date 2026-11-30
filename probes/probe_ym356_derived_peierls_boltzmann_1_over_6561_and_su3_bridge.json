@@ -1,0 +1,54 @@
+{
+  "certificate": "YM356_DerivedPeierlsBoltzmann1Over6561LargeFieldSuppressionAndConcreteSU3BridgeCert",
+  "probe": "Probe 106",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "deltaS_LF_11_over_6_ln3": 2.014122529224868,
+  "derived_p_LF_at_beta6_1_over_6561": 0.00015241579027587258,
+  "discharged_ym351_threshold_1_over_1600": 0.000625,
+  "derived_peierls_uv_sweep": [
+    {
+      "beta": 6.0,
+      "free_energy_barrier_in_ln3": 8.0,
+      "derived_p_LF_boltzmann": 0.00015241579027587248,
+      "peierls_two_region_variance": 0.02754158462129808
+    },
+    {
+      "beta": 6.5,
+      "free_energy_barrier_in_ln3": 8.916666666666666,
+      "derived_p_LF_boltzmann": 5.567610075370848e-05,
+      "peierls_two_region_variance": 0.02561811580363061
+    },
+    {
+      "beta": 7.0,
+      "free_energy_barrier_in_ln3": 9.833333333333334,
+      "derived_p_LF_boltzmann": 2.033797278829448e-05,
+      "peierls_two_region_variance": 0.024104887315230337
+    },
+    {
+      "beta": 8.0,
+      "free_energy_barrier_in_ln3": 11.666666666666666,
+      "derived_p_LF_boltzmann": 2.713847012758532e-06,
+      "peierls_two_region_variance": 0.02169101335342745
+    },
+    {
+      "beta": 10.0,
+      "free_energy_barrier_in_ln3": 15.333333333333332,
+      "derived_p_LF_boltzmann": 4.832153935840793e-08,
+      "peierls_two_region_variance": 0.018140781978737218
+    },
+    {
+      "beta": 12.0,
+      "free_energy_barrier_in_ln3": 19.0,
+      "derived_p_LF_boltzmann": 8.603915972377311e-10,
+      "peierls_two_region_variance": 0.01559454533848036
+    }
+  ]
+}

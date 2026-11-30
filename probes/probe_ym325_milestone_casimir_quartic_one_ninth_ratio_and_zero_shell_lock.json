@@ -1,0 +1,25 @@
+{
+  "certificate": "YM325_MilestoneCasimirQuarticCumulantOneNinthRatioAndZeroShellUVEntranceLockCert",
+  "probe": "Probe 75",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "C_quart_16_over_81": 0.19753086419753085,
+  "c_W_4_over_3": 1.3333333333333333,
+  "C_poly_1_over_9": 0.1111111111111111,
+  "beta_unit_threshold_sq": 20.30298385719613,
+  "beta_unit_threshold": 4.5058832493969625,
+  "R0_mr_at_beta0_6": 0.002188707636537738,
+  "tree81_ceiling_at_beta0_6": 0.1772853185595568,
+  "cumulative_200shell_shift_at_beta0_6": 0.2013724840233613,
+  "real_time_mass_gap_at_beta0_6_fm_inv": 3.274171058020522
+}

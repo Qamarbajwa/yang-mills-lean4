@@ -1,0 +1,55 @@
+{
+  "probe_id": "probe_ym122",
+  "stage": "YM372",
+  "source_receipt": "probe_ym372_gribov_horizon_zwanziger_fmd_and_orbit_quotient.json",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "certificate": "YM372_GribovHorizonZwanzigerFundamentalModularDomainAndGaugeOrbitQuotientCert",
+  "probe": "Probe 122",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "zwanziger_ir_floor_at_p0": 2.0880249999999996,
+  "gribov_copies_tested": 12,
+  "unquotiented_overcounted_sum": 45.0,
+  "fmd_quotiented_exact_expectation": 3.75,
+  "zwanziger_gribov_momentum_sweep": [
+    {
+      "p_sq": 0.0,
+      "unregularized_fp_eig": 0.0,
+      "zwanziger_gribov_eig": 2.0880249999999996
+    },
+    {
+      "p_sq": 0.1,
+      "unregularized_fp_eig": 0.1,
+      "zwanziger_gribov_eig": 1.5914464285714285
+    },
+    {
+      "p_sq": 0.5,
+      "unregularized_fp_eig": 0.5,
+      "zwanziger_gribov_eig": 1.1960083333333333
+    },
+    {
+      "p_sq": 1.0,
+      "unregularized_fp_eig": 1.0,
+      "zwanziger_gribov_eig": 1.417605
+    },
+    {
+      "p_sq": 4.0,
+      "unregularized_fp_eig": 4.0,
+      "zwanziger_gribov_eig": 4.122825
+    },
+    {
+      "p_sq": 10.0,
+      "unregularized_fp_eig": 10.0,
+      "zwanziger_gribov_eig": 10.05092743902439
+    }
+  ],
+  "all_assertions_passed": true
+}

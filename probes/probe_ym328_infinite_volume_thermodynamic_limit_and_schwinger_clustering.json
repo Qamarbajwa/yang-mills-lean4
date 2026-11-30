@@ -1,0 +1,70 @@
+{
+  "certificate": "YM328_InfiniteVolumeThermodynamicLimitAndUniformExponentialSchwingerClusteringCert",
+  "probe": "Probe 78",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "susceptibility_ceiling_4096_over_3471": 1.1800633823105733,
+  "exponential_clustering_sweep": [
+    {
+      "K_dist": 1,
+      "u0_pow": 0.152587890625,
+      "exp_decay": 0.15258789062499997
+    },
+    {
+      "K_dist": 2,
+      "u0_pow": 0.023283064365386963,
+      "exp_decay": 0.02328306436538696
+    },
+    {
+      "K_dist": 4,
+      "u0_pow": 0.0005421010862427522,
+      "exp_decay": 0.000542101086242752
+    },
+    {
+      "K_dist": 8,
+      "u0_pow": 2.938735877055719e-07,
+      "exp_decay": 2.938735877055717e-07
+    },
+    {
+      "K_dist": 16,
+      "u0_pow": 8.636168555094445e-14,
+      "exp_decay": 8.636168555094432e-14
+    }
+  ],
+  "infinite_volume_susceptibility_sweep": [
+    {
+      "M_boxes": 1,
+      "susceptibility_partial_sum": 1.0,
+      "ceiling_4096_over_3471": 1.1800633823105733
+    },
+    {
+      "M_boxes": 5,
+      "susceptibility_partial_sum": 1.1799657697554302,
+      "ceiling_4096_over_3471": 1.1800633823105733
+    },
+    {
+      "M_boxes": 20,
+      "susceptibility_partial_sum": 1.1800633823105733,
+      "ceiling_4096_over_3471": 1.1800633823105733
+    },
+    {
+      "M_boxes": 100,
+      "susceptibility_partial_sum": 1.1800633823105733,
+      "ceiling_4096_over_3471": 1.1800633823105733
+    },
+    {
+      "M_boxes": 1000,
+      "susceptibility_partial_sum": 1.1800633823105733,
+      "ceiling_4096_over_3471": 1.1800633823105733
+    }
+  ]
+}

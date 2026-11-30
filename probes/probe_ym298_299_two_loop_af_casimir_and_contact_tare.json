@@ -1,0 +1,38 @@
+{
+  "certificates": [
+    "YM298",
+    "YM299"
+  ],
+  "probe": "Probe 49",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (first-principles polymer remainder |R_k| and Kogut-Susskind C_UV as a -> 0)"
+  },
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "all_checks_pass": true,
+  "b0_su3": 0.0696583138,
+  "b1_su3": 0.0040903523,
+  "dyadic_delta_beta_1loop_su3": 0.5794015654,
+  "polymer_remainder_envelope": 0.11428571,
+  "uv_to_ir_beta_trajectory": [
+    6.0,
+    5.46059843,
+    4.90719687,
+    4.3446953,
+    3.77627874,
+    3.20401742,
+    2.62925702,
+    2.05287221,
+    1.47543154,
+    0.89730455
+  ],
+  "fund_casimir_4_over_3_err": 2.220446049250313e-16,
+  "adj_casimir_3_err": 1.6011864169946884e-15,
+  "max_resolvent_damping_lhs_over_rhs": 0.13533463,
+  "separated_support_contact_cap": 390625.0
+}

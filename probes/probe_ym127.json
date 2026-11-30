@@ -1,0 +1,18 @@
+{
+  "probe_id": "probe_ym127",
+  "stage": "YM377",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1 - Barrier 1 Rung 5C)",
+  "peierls_p_lf": "1/6561",
+  "baseline_peierls_total_variance": "2506/124659",
+  "quantum_variance_headroom": "64868321/2197265625",
+  "max_allowable_small_field_defect": "286674707921/30434326171875",
+  "max_allowable_small_field_defect_float": 0.00941945,
+  "crossover_hessian_denom_range": [
+    "49/30",
+    "11/2"
+  ],
+  "all_assertions_passed": true
+}

@@ -1,0 +1,25 @@
+{
+  "certificate": "YM334_ExplicitNBlock4DHypercubicQuadraticOperatorCoercivityAndRayleighFloorCert",
+  "probe": "Probe 84",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "n_blocks_4d": 81,
+  "all_8_shifts_bijective": true,
+  "max_shift_norm_invariance_err": 4.263256414560601e-14,
+  "rho_int": 2.5,
+  "unit_exchange_floor_1_81": 0.030864197530864196,
+  "min_eig_H_unit": 0.030864197530863835,
+  "min_rayleigh_unit_1000": 2.0838007032570873,
+  "fibonacci_floor_1_phi": 1.545084971874737,
+  "min_eig_H_fib": 1.5450849718747375,
+  "min_rayleigh_fib_1000": 2.3390388399222357,
+  "p_w_ref": 0.6419753086419753,
+  "a_unit_max_at_pw_ref": 0.30864197530864196
+}

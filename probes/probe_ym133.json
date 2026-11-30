@@ -1,0 +1,16 @@
+{
+  "probe_id": "probe_ym133",
+  "stage": "YM383",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+  "clifford_max_radius_product_sq": "1/4",
+  "clifford_min_curvature_tension": "4",
+  "sample_off_balanced_radii_sq": [
+    "1/4",
+    "3/4"
+  ],
+  "sample_off_balanced_willmore_deficit": "4/3",
+  "all_assertions_passed": true
+}

@@ -1,0 +1,25 @@
+{
+  "certificate": "YM322_SU3CasimirCharacterGradientNormAndBakryEmeryVarianceDischargeCert",
+  "probe": "Probe 72",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "su3_casimir_4_over_3_err": 2.220446049250313e-16,
+  "eig_formula_match_err_20k_haar": 6.661338147750939e-16,
+  "max_sampled_frobenius_grad_sq": 0.22938154988585774,
+  "exact_frobenius_ceiling_8_over_27": 0.2962962962962963,
+  "max_sampled_casimir_grad_sq": 0.11469077494292888,
+  "exact_casimir_ceiling_4_over_27": 0.14814814814814814,
+  "pontryagin_min_headroom": 0.029522293646222223,
+  "var_frob_bound_at_beta_8p6": 0.029336266960029337,
+  "var_frob_bound_at_K16": 0.01766778692154085,
+  "var_casimir_bound_at_beta_2p01_cW2": 0.026838432635534086
+}

@@ -1,0 +1,75 @@
+{
+  "certificate": "YM352_InfiniteUVShellTelescopicRGRemainderAndContinuumLandingInvarianceCert",
+  "probe": "Probe 102",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "physical_1loop_delta_beta": 0.5794015653746337,
+  "max_telescopic_identity_err_to_K5000": 2.168404344971009e-18,
+  "analytic_infinite_uv_seed_ceiling": 0.02910361923200115,
+  "rational_ceiling_6148_over_204687": 0.03003610390498664,
+  "infinite_uv_shell_convergence_sweep": [
+    {
+      "K_uv_shells": 1,
+      "sum_shifted_milnor_ricci_seeds": 0.0018718871756689028,
+      "sum_telescopic_dominating_terms": 0.002024108138446063,
+      "total_uv_seed_sum_including_k0": 0.004060594812206641,
+      "analytic_infinite_uv_ceiling": 0.02910361923200115,
+      "rational_ceiling_6148_over_204687": 0.03003610390498664
+    },
+    {
+      "K_uv_shells": 5,
+      "sum_shifted_milnor_ricci_seeds": 0.007257886049928786,
+      "sum_telescopic_dominating_terms": 0.007780148538956403,
+      "total_uv_seed_sum_including_k0": 0.009446593686466524,
+      "analytic_infinite_uv_ceiling": 0.02910361923200115,
+      "rational_ceiling_6148_over_204687": 0.03003610390498664
+    },
+    {
+      "K_uv_shells": 16,
+      "sum_shifted_milnor_ricci_seeds": 0.014357942110139724,
+      "sum_telescopic_dominating_terms": 0.015218432572827081,
+      "total_uv_seed_sum_including_k0": 0.016546649746677463,
+      "analytic_infinite_uv_ceiling": 0.02910361923200115,
+      "rational_ceiling_6148_over_204687": 0.03003610390498664
+    },
+    {
+      "K_uv_shells": 64,
+      "sum_shifted_milnor_ricci_seeds": 0.021540485163882357,
+      "sum_telescopic_dominating_terms": 0.022576909792126225,
+      "total_uv_seed_sum_including_k0": 0.023729192800420094,
+      "analytic_infinite_uv_ceiling": 0.02910361923200115,
+      "rational_ceiling_6148_over_204687": 0.03003610390498664
+    },
+    {
+      "K_uv_shells": 256,
+      "sum_shifted_milnor_ricci_seeds": 0.02461885706838379,
+      "sum_telescopic_dominating_terms": 0.025681289699738527,
+      "total_uv_seed_sum_including_k0": 0.026807564704921526,
+      "analytic_infinite_uv_ceiling": 0.02910361923200115,
+      "rational_ceiling_6148_over_204687": 0.03003610390498664
+    },
+    {
+      "K_uv_shells": 1000,
+      "sum_shifted_milnor_ricci_seeds": 0.02552338765242869,
+      "sum_telescopic_dominating_terms": 0.026587954972458305,
+      "total_uv_seed_sum_including_k0": 0.027712095288966426,
+      "analytic_infinite_uv_ceiling": 0.02910361923200115,
+      "rational_ceiling_6148_over_204687": 0.03003610390498664
+    },
+    {
+      "K_uv_shells": 5000,
+      "sum_shifted_milnor_ricci_seeds": 0.025784156373914027,
+      "sum_telescopic_dominating_terms": 0.026848878546512227,
+      "total_uv_seed_sum_including_k0": 0.027972864010451765,
+      "analytic_infinite_uv_ceiling": 0.02910361923200115,
+      "rational_ceiling_6148_over_204687": 0.03003610390498664
+    }
+  ]
+}

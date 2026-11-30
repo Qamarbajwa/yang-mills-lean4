@@ -1,0 +1,96 @@
+{
+  "certificate": "YM310_Minimal4DCollarVortexLockAndFiveShellPolymerRGLandingCert",
+  "probe": "Probe 60",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (first-principles 4D SU(3) RG flow locking polymer remainder R_tot in [r_min, r_max] as a -> 0, L -> infty)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "unit_exchange_step_factor_80_over_81": 0.987654321,
+  "unit_exchange_infinite_tree_ceiling_81": 81.0,
+  "minimal_4d_collar_tau_min": 1.43096908,
+  "minimal_4d_collar_energy": 1.78871135,
+  "collar_locked_vortex_action_n64": 3.84514301,
+  "collar_locked_seed_box_purity_u0": 0.0011570607,
+  "five_shell_1loop_beta_5": 3.10299217,
+  "allowed_5shell_polymer_remainder_band": [
+    -0.4432846,
+    0.4432846
+  ],
+  "unit_exchange_tree_sweep": [
+    {
+      "depth_D": 1,
+      "unit_exchange_tree_sum": 1.0,
+      "ceiling_81": 81.0
+    },
+    {
+      "depth_D": 10,
+      "unit_exchange_tree_sum": 9.46234498,
+      "ceiling_81": 81.0
+    },
+    {
+      "depth_D": 50,
+      "unit_exchange_tree_sum": 37.4755367,
+      "ceiling_81": 81.0
+    },
+    {
+      "depth_D": 200,
+      "unit_exchange_tree_sum": 74.24728156,
+      "ceiling_81": 81.0
+    },
+    {
+      "depth_D": 1000,
+      "unit_exchange_tree_sum": 80.99967382,
+      "ceiling_81": 81.0
+    }
+  ],
+  "five_shell_rg_remainder_landing_sweep": [
+    {
+      "R_tot": -0.4432846,
+      "beta_5": 2.65970758,
+      "fugacity_w5": 1.0,
+      "pontryagin_p5": 0.64197531,
+      "seed_box_purity_u0": 1.8817e-06,
+      "eight_neighbor_adjoint_factor": 0.987654321
+    },
+    {
+      "R_tot": -0.2216423,
+      "beta_5": 2.88134988,
+      "fugacity_w5": 0.75983569,
+      "pontryagin_p5": 0.60413195,
+      "seed_box_purity_u0": 7.74194e-05,
+      "eight_neighbor_adjoint_factor": 0.9208105347
+    },
+    {
+      "R_tot": 0.0,
+      "beta_5": 3.10299217,
+      "fugacity_w5": 0.57735027,
+      "pontryagin_p5": 0.54371122,
+      "seed_box_purity_u0": 0.0011570607,
+      "eight_neighbor_adjoint_factor": 0.6938596428
+    },
+    {
+      "R_tot": 0.2216423,
+      "beta_5": 3.32463447,
+      "fugacity_w5": 0.43869134,
+      "pontryagin_p5": 0.4640091,
+      "seed_box_purity_u0": 0.008539183,
+      "eight_neighbor_adjoint_factor": 0.1683307012
+    },
+    {
+      "R_tot": 0.4432846,
+      "beta_5": 3.54627677,
+      "fugacity_w5": 0.33333333,
+      "pontryagin_p5": 0.374016,
+      "seed_box_purity_u0": 0.0371332625,
+      "eight_neighbor_adjoint_factor": 0.7342993572
+    }
+  ]
+}

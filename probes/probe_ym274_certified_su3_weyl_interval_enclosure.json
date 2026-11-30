@@ -1,0 +1,131 @@
+{
+  "probe": "YM274_Certified_Midpoint_Lipschitz_SU3_Weyl_Haar_Interval_And_MK_RG",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 1.302,
+  "cartan_2torus_boxes_per_integral": 16777216,
+  "su3_certified_weyl_haar_enclosures": [
+    {
+      "beta": 0.0625,
+      "grid_boxes": 16777216,
+      "Z_interval_normalized_by_24pi2": [
+        0.99371,
+        1.006507
+      ],
+      "u3_plaquette_midpoint": 0.0034903,
+      "u3_certified_interval": [
+        0.001032,
+        0.00598
+      ],
+      "interval_half_width": 0.002474
+    },
+    {
+      "beta": 0.5,
+      "grid_boxes": 16777216,
+      "Z_interval_normalized_by_24pi2": [
+        1.000248,
+        1.014077
+      ],
+      "u3_plaquette_midpoint": 0.0289317,
+      "u3_certified_interval": [
+        0.026151,
+        0.031751
+      ],
+      "interval_half_width": 0.0028
+    },
+    {
+      "beta": 2.0,
+      "grid_boxes": 16777216,
+      "Z_interval_normalized_by_24pi2": [
+        1.121177,
+        1.140736
+      ],
+      "u3_plaquette_midpoint": 0.1286278,
+      "u3_certified_interval": [
+        0.124168,
+        0.133165
+      ],
+      "interval_half_width": 0.004498
+    },
+    {
+      "beta": 5.7,
+      "grid_boxes": 16777216,
+      "Z_interval_normalized_by_24pi2": [
+        2.997161,
+        3.084225
+      ],
+      "u3_plaquette_midpoint": 0.4027166,
+      "u3_certified_interval": [
+        0.389419,
+        0.4164
+      ],
+      "interval_half_width": 0.013491
+    },
+    {
+      "beta": 6.0,
+      "grid_boxes": 16777216,
+      "Z_interval_normalized_by_24pi2": [
+        3.390389,
+        3.492492
+      ],
+      "u3_plaquette_midpoint": 0.4225317,
+      "u3_certified_interval": [
+        0.40827,
+        0.437223
+      ],
+      "interval_half_width": 0.014477
+    }
+  ],
+  "su2_4d_migdal_kadanoff_non_gaussian_rg_from_beta_6": [
+    {
+      "rg_step_k": 0,
+      "coarse_scale_b_pow_k": 1,
+      "plaquette_char_expectation": 0.7627261,
+      "effective_beta_proxy": 4.214538,
+      "inside_dobrushin_1_over_16_basin": false
+    },
+    {
+      "rg_step_k": 1,
+      "coarse_scale_b_pow_k": 2,
+      "plaquette_char_expectation": 0.7194719,
+      "effective_beta_proxy": 3.564705,
+      "inside_dobrushin_1_over_16_basin": false
+    },
+    {
+      "rg_step_k": 2,
+      "coarse_scale_b_pow_k": 4,
+      "plaquette_char_expectation": 0.648826,
+      "effective_beta_proxy": 2.847591,
+      "inside_dobrushin_1_over_16_basin": false
+    },
+    {
+      "rg_step_k": 3,
+      "coarse_scale_b_pow_k": 8,
+      "plaquette_char_expectation": 0.5248995,
+      "effective_beta_proxy": 2.104818,
+      "inside_dobrushin_1_over_16_basin": false
+    },
+    {
+      "rg_step_k": 4,
+      "coarse_scale_b_pow_k": 16,
+      "plaquette_char_expectation": 0.2815186,
+      "effective_beta_proxy": 1.391825,
+      "inside_dobrushin_1_over_16_basin": false
+    },
+    {
+      "rg_step_k": 5,
+      "coarse_scale_b_pow_k": 32,
+      "plaquette_char_expectation": 0.0251091,
+      "effective_beta_proxy": 0.100437,
+      "inside_dobrushin_1_over_16_basin": false
+    },
+    {
+      "rg_step_k": 6,
+      "coarse_scale_b_pow_k": 64,
+      "plaquette_char_expectation": 1.6e-06,
+      "effective_beta_proxy": 6e-06,
+      "inside_dobrushin_1_over_16_basin": true
+    }
+  ],
+  "epistemic_note": "Midpoint-Lipschitz intervals rigorously enclose exact 1-link SU(3) Weyl-Haar expectations; 4D Migdal-Kadanoff provides a Jensen free-energy lower bound (YM274 Thm 3), while full 4D non-bond-moved polymer enclosure across g^2~1 remains STRICTLY OPEN.",
+  "all_checks_pass": true
+}

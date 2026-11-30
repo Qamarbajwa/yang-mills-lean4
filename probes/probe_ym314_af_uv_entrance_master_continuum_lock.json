@@ -1,0 +1,116 @@
+{
+  "certificate": "YM314_AsymptoticFreedomUVEntranceMasterContinuumLockCert",
+  "probe": "Probe 64",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (first-principles 4D SU(3) RG flow proving R_0 <= C_poly / beta_uv^2 with ratio <= 80/81 as a -> 0, L -> infty)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "unit_seed_action_ceiling_ln3_over_162": 0.0067815573,
+  "fib_seed_action_ceiling_ln3_over_2phi": 0.3394898674,
+  "max_allowed_unit_uv_seed_R0": 0.00547265,
+  "beta_uv_fib_threshold": 2.09287419,
+  "beta_uv_unit_threshold": 14.80784338,
+  "unit_shell_accumulation_sweep": [
+    {
+      "N_shells": 1,
+      "unit_cumulative_R_tot": 0.0054726493,
+      "ceiling_81_R0_unit": 0.4432845962,
+      "unit_action_shift": 0.0067815573,
+      "half_log3_tolerance": 0.5493061443
+    },
+    {
+      "N_shells": 5,
+      "unit_cumulative_R_tot": 0.0266959008,
+      "ceiling_81_R0_unit": 0.4432845962,
+      "unit_action_shift": 0.0330808299,
+      "half_log3_tolerance": 0.5493061443
+    },
+    {
+      "N_shells": 10,
+      "unit_cumulative_R_tot": 0.051784096,
+      "ceiling_81_R0_unit": 0.4432845962,
+      "unit_action_shift": 0.064169435,
+      "half_log3_tolerance": 0.5493061443
+    },
+    {
+      "N_shells": 50,
+      "unit_cumulative_R_tot": 0.205090471,
+      "ceiling_81_R0_unit": 0.4432845962,
+      "unit_action_shift": 0.2541425009,
+      "half_log3_tolerance": 0.5493061443
+    },
+    {
+      "N_shells": 200,
+      "unit_cumulative_R_tot": 0.4063293361,
+      "ceiling_81_R0_unit": 0.4432845962,
+      "unit_action_shift": 0.5035121971,
+      "half_log3_tolerance": 0.5493061443
+    },
+    {
+      "N_shells": 1000,
+      "unit_cumulative_R_tot": 0.4432828111,
+      "ceiling_81_R0_unit": 0.4432845962,
+      "unit_action_shift": 0.5493039323,
+      "half_log3_tolerance": 0.5493061443
+    }
+  ],
+  "asymptotic_freedom_uv_coupling_sweep": [
+    {
+      "beta_uv": 2.5,
+      "R0_uv": 0.192,
+      "seed_action": 0.2379211473,
+      "R_tot_5shell": 0.30595432,
+      "fugacity_w5": 0.39517113,
+      "pontryagin_p5": 0.43038466,
+      "seed_box_purity_u0": 0.0157792954,
+      "eight_neighbor_adjoint_factor": 0.130540988
+    },
+    {
+      "beta_uv": 4.0,
+      "R0_uv": 0.075,
+      "seed_action": 0.0929379482,
+      "R_tot_5shell": 0.1195134,
+      "fugacity_w5": 0.49787617,
+      "pontryagin_p5": 0.50265732,
+      "seed_box_purity_u0": 0.0036630215,
+      "eight_neighbor_adjoint_factor": 0.4552938931
+    },
+    {
+      "beta_uv": 6.0,
+      "R0_uv": 0.03333333,
+      "seed_action": 0.0413057547,
+      "R_tot_5shell": 0.05311707,
+      "fugacity_w5": 0.54057204,
+      "pontryagin_p5": 0.52610408,
+      "seed_box_purity_u0": 0.0019762596,
+      "eight_neighbor_adjoint_factor": 0.5999037277
+    },
+    {
+      "beta_uv": 10.0,
+      "R0_uv": 0.012,
+      "seed_action": 0.0148700717,
+      "R_tot_5shell": 0.01912214,
+      "fugacity_w5": 0.5638304,
+      "pontryagin_p5": 0.53749846,
+      "seed_box_purity_u0": 0.0014092486,
+      "eight_neighbor_adjoint_factor": 0.6621403578
+    },
+    {
+      "beta_uv": 16.0,
+      "R0_uv": 0.0046875,
+      "seed_action": 0.0058086218,
+      "R_tot_5shell": 0.00746959,
+      "fugacity_w5": 0.57203091,
+      "pontryagin_p5": 0.54130165,
+      "seed_box_purity_u0": 0.0012504621,
+      "eight_neighbor_adjoint_factor": 0.6817431402
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "probe_id": "probe_ym137",
+  "stage": "YM387",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1 - Barrier 2 Rung 5D-1)",
+  "allowable_cumulative_gribov_defect": "497/3591",
+  "rg_geometric_series_multiplier": "4096/3471",
+  "initial_scale_gribov_defect_threshold": "82147/700416",
+  "initial_scale_gribov_defect_threshold_float": 0.11728316,
+  "all_assertions_passed": true
+}

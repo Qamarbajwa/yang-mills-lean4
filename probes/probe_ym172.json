@@ -1,0 +1,22 @@
+{
+  "probe_id": "probe_ym172",
+  "stage": "YM422",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+  "pdf_write_deferred_per_user_directive": true,
+  "metrics": {
+    "target_lake_build_jobs": 4135,
+    "u0_contraction": "625/4096",
+    "os4_susceptibility_bound_factor": "4096/3471",
+    "casimir_lifetime_hierarchy": [
+      "1",
+      "4/9",
+      "2/9",
+      "1/6"
+    ],
+    "fin7_glueball_casimir_coercivity": true
+  },
+  "all_assertions_passed": true
+}

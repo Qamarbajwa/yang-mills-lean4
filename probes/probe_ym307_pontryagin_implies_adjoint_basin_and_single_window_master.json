@@ -1,0 +1,111 @@
+{
+  "certificate": "YM307_PontryaginCharacterSquaringImpliesAdjointBasinAndMasterSingleWindowReductionCert",
+  "probe": "Probe 57",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (first-principles 4D SU(3) RG flow locking Delta_F in [0, ln 3] and kappa_ex <= rho_int/phi^2 as a -> 0, L -> infty; worst-case P vs NP also STRICTLY OPEN)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "suite4_pass": true,
+  "min_chi_mean_sq_on_window": 0.0013717421,
+  "max_chi_mean_sq_on_window": 0.1926999286,
+  "vortex_basin_threshold_2_over_9": 0.2222222222,
+  "max_abs_adjoint_char_on_window": 0.1234567901,
+  "adjoint_eighth_threshold": 0.125,
+  "master_gershgorin_floor": 0.96241821,
+  "fibonacci_target_floor": 0.92705098,
+  "effective_branching_factor_1_over_phi2": 0.3819660113,
+  "infinite_tree_golden_ratio_ceiling_phi": 1.6180339887,
+  "tree_ceiling_phi_err": 2.220446049250313e-16,
+  "branching_tree_collapse_by_depth": [
+    {
+      "depth_D": 1,
+      "raw_8_pow_D": 8,
+      "adjoint_fibonacci_collapsed_tree_sum": 1.0,
+      "golden_ratio_phi_ceiling": 1.6180339887,
+      "reduction_ratio": 8.0
+    },
+    {
+      "depth_D": 5,
+      "raw_8_pow_D": 32768,
+      "adjoint_fibonacci_collapsed_tree_sum": 1.6048783713,
+      "golden_ratio_phi_ceiling": 1.6180339887,
+      "reduction_ratio": 20417.75
+    },
+    {
+      "depth_D": 10,
+      "raw_8_pow_D": 1073741824,
+      "adjoint_fibonacci_collapsed_tree_sum": 1.6179270254,
+      "golden_ratio_phi_ceiling": 1.6180339887,
+      "reduction_ratio": 663652814.45
+    },
+    {
+      "depth_D": 20,
+      "raw_8_pow_D": 1152921504606846976,
+      "adjoint_fibonacci_collapsed_tree_sum": 1.6180339817,
+      "golden_ratio_phi_ceiling": 1.6180339887,
+      "reduction_ratio": 7.12544679321613e+17
+    }
+  ],
+  "pontryagin_to_adjoint_window_trace": [
+    {
+      "w": 0.33333333,
+      "p_w": 0.374016,
+      "chi_mean": 0.438976,
+      "chi_mean_sq": 0.1926999286,
+      "adjoint_char_chi8": 0.09178742,
+      "abs_adjoint_char_le_0p125": true
+    },
+    {
+      "w": 0.5,
+      "p_w": 0.50390625,
+      "chi_mean": 0.24414062,
+      "chi_mean_sq": 0.0596046448,
+      "adjoint_char_chi8": -0.05794477,
+      "abs_adjoint_char_le_0p125": true
+    },
+    {
+      "w": 0.75,
+      "p_w": 0.601776,
+      "chi_mean": 0.097336,
+      "chi_mean_sq": 0.0094742969,
+      "adjoint_char_chi8": -0.11434142,
+      "abs_adjoint_char_le_0p125": true
+    },
+    {
+      "w": 1.0,
+      "p_w": 0.64197531,
+      "chi_mean": 0.03703704,
+      "chi_mean_sq": 0.0013717421,
+      "adjoint_char_chi8": -0.12345679,
+      "abs_adjoint_char_le_0p125": true
+    }
+  ],
+  "peter_weyl_haar_variance_by_N": {
+    "SU(3)": {
+      "mc_mean_chi_fund_sq": 0.05545629,
+      "mc_mean_abs_tr_over_N_sq": 0.1128484,
+      "peter_weyl_1_over_N2": 0.11111111,
+      "strictly_below_2_over_9": true
+    },
+    "SU(4)": {
+      "mc_mean_chi_fund_sq": 0.03137998,
+      "mc_mean_abs_tr_over_N_sq": 0.0631951,
+      "peter_weyl_1_over_N2": 0.0625,
+      "strictly_below_2_over_9": true
+    },
+    "SU(5)": {
+      "mc_mean_chi_fund_sq": 0.02006576,
+      "mc_mean_abs_tr_over_N_sq": 0.03955149,
+      "peter_weyl_1_over_N2": 0.04,
+      "strictly_below_2_over_9": true
+    }
+  }
+}

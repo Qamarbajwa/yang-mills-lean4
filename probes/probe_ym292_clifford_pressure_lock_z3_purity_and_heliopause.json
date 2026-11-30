@@ -1,0 +1,44 @@
+{
+  "probe": "Probe 43: YM292 5-State Clifford Torus Pressure Lock, Z_3 4D Purity, Schur-Lapse Decay & Voyager 1 Heliopause",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Gate 5 Premises A-D remain explicit hypotheses)"
+  },
+  "suite1_clifford_2d_pressure_lock": {
+    "max_identity_err": 4.440892098500626e-16,
+    "clifford_pi4_peak": 1.0000000000000004,
+    "pass": true
+  },
+  "suite2_continuum_vortex_and_z3_purity": {
+    "max_N0_grid": 256,
+    "max_4d_hypercubes": 4294967296,
+    "max_vortex_cancellation_err": 0.0,
+    "log_shell_cancellation_err_K60": 1.3877787807814457e-15,
+    "u0_max_625_div_4096": 0.1525878906,
+    "u1_squaring_1171875_div_8388608": 0.1396983862,
+    "u5_squaring_cascade": 0.009893067720355376,
+    "u9_squaring_cascade": 3.958808250560475e-21,
+    "pass": true
+  },
+  "suite3_schur_lapse_current_time_decay": {
+    "core_lapse_sq": 0.0925,
+    "core_lapse_N": 0.304138,
+    "ejected_strictly_faster_than_clamped": true,
+    "max_rational_envelope": 0.96306369,
+    "pass": true
+  },
+  "suite4_voyager1_heliopause_and_cell_dilution": {
+    "r_heliopause_au": 121.7161,
+    "voyager1_observed_au": 121.6,
+    "shell_lock_sq_err": 0.0,
+    "single_ion_temp_K": 50000.0,
+    "single_ion_energy_J": 1.0354867500000001e-18,
+    "smeared_1m3_cell_density_J_m3": 2.0709735000000004e-15,
+    "safe_threshold_J_m3": 1e-06,
+    "pass": true
+  },
+  "all_checks_pass": true
+}

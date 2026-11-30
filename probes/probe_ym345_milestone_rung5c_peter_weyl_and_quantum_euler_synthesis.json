@@ -1,0 +1,27 @@
+{
+  "certificate": "YM345_MilestoneHypothesis41Rung5CPeterWeylRemainderAndQuantumEulerSynthesisCert",
+  "probe": "Probe 95",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "false_positive_gate_triggered": false,
+  "ym341_extensive_3d_clock_energy_1024blocks": 24576.0,
+  "ym342_rung5c_r0_range": [
+    0.002188707636537738,
+    0.06328863573434595
+  ],
+  "ym342_rung5c_var_range": [
+    0.015594541910331383,
+    0.08385744234800839
+  ],
+  "ym342_inner_ir_mu_sq_ceiling_22_over_159": 0.13836477987421383,
+  "ym343_10qubit_spanned_composite_states": 1024,
+  "ym344_untruncated_peter_weyl_rayleigh_floor": 0.015432098765432098,
+  "ym345_real_time_mass_gap_floor_fm_inv": 1.1750090731143388
+}

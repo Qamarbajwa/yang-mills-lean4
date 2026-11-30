@@ -1,0 +1,16 @@
+{
+  "probe_id": "probe_ym148",
+  "stage": "YM398",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+  "metrics": {
+    "verified_finite_os_axioms": 5,
+    "sample_mass_shell_v_g_sq_over_c_sq": "3/7",
+    "twisted_728_729_borel_envelope": "229376/2403",
+    "untwisted_toron_sector_fraction": "1/729",
+    "barrier_3_rung_5d2_lock": "STRICTLY OPEN"
+  },
+  "all_assertions_passed": true
+}

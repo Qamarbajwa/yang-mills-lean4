@@ -1,0 +1,30 @@
+{
+  "probe_id": "probe_ym125",
+  "stage": "YM375",
+  "source_receipt": "probe_ym375_milestone_world_open_barrier_models_and_riemann_synthesis.json",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "certificate": "YM375_MilestoneWorldOpenBarrierStructuralModelsAndRiemannBlueprintBridgeSynthesisCert",
+  "probe": "Probe 125",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "verified_certificate_range": "YM101-YM375 (4,088 Lean 4 build jobs, 0 sorry, Probes 1-125)",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1: three irreducible continuum 4D SU(3) measure barriers remain open and unsolved)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "false_positive_gate_triggered": false,
+  "milestone_375_summary": {
+    "ym371_toron_valley_runaway_8chi8": 8.0,
+    "ym371_percolating_8chi8_ceiling": 0.9876543209876543,
+    "ym372_zwanziger_gribov_ir_floor": 2.0880249999999996,
+    "ym373_all_n_borel_composite_ceiling": 2.832152117545376,
+    "ym374_schur_complement_S": 1.9375,
+    "ym374_quantum_euler_25qubit_states": 33554432,
+    "ym375_real_time_mass_gap_floor_fm_inv": 1.1750090731143388
+  },
+  "all_assertions_passed": true
+}

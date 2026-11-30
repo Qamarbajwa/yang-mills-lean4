@@ -1,0 +1,29 @@
+{
+  "certificate": "YM358_InclinedPythagorean5StepBlockingRotationAndOffsetUniquenessCert",
+  "probe": "Probe 108",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "pythagorean_5step_cos_sin": [
+    0.6,
+    0.8
+  ],
+  "inclined_angle_over_pi": 0.2951672353008666,
+  "max_so2_norm_preservation_err_2k": 4.547473508864641e-13,
+  "max_reflected_forward_inverse_err_2k": 7.105427357601002e-15,
+  "luscher_weisz_c0_plus_8c1": 1.0,
+  "symanzik_o_a4_defects_K0_to_K5": [
+    0.10240000000000002,
+    0.006400000000000001,
+    0.0004000000000000001,
+    2.5000000000000005e-05,
+    1.5625000000000003e-06,
+    9.765625000000002e-08
+  ]
+}

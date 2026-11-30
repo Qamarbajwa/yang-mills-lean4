@@ -1,0 +1,38 @@
+{
+  "probe": "probe_ym264_diagonal_persistence_gershgorin_schmidt_and_wb4",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "elapsed_seconds": 7.3106,
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "all_pass": true,
+  "level_a_virial_and_klein_shear_extinction": {
+    "pockets_tested": 262144,
+    "klein_shear_max_err": 0.0,
+    "odd_flux_cancel_err": 0.0
+  },
+  "level_b_gershgorin_dobrushin_coercivity": {
+    "matrices_tested": 4096,
+    "matrix_dim": 64,
+    "total_eigenvalues_checked": 262144,
+    "dobrushin_net_diagonal_gap": "1/182",
+    "gershgorin_analytic_floor": 0.005494505494505475,
+    "min_eigenvalue_observed": 0.7125613637034625,
+    "gershgorin_floor_violations": 0
+  },
+  "level_c_partial_trace_schmidt_clock": {
+    "tfd_states_tested": 4096,
+    "modes_per_wedge": 32,
+    "mean_pure_cross_wedge_coherence": 0.014349,
+    "max_partial_trace_offdiag": 0.0,
+    "chalf_gram_square_max_err": 2.221400853895297e-16
+  },
+  "level_d_wb4_commutant_and_joint_diagonal": {
+    "commutant_matrices_tested": 16384,
+    "commutator_max_err": 8.881784197001252e-16,
+    "cross_channel_block_max_err": 3.8548200548452684e-16,
+    "joint_scaling_phys_mass_err": 0.0,
+    "L_phys_at_k20": 1048576.0,
+    "rot_defect_at_k20": 3.1832314562052486e-13
+  }
+}

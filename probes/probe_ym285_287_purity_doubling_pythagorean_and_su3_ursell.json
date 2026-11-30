@@ -1,0 +1,191 @@
+{
+  "probe": "Probe 39: YM285-YM287 Coupled Purity Squaring, 4D Partition Doubling, Pythagorean SO(2) OS3, and SU(3) OS0'/Ursell",
+  "author": "Qamar Munawer",
+  "date": "2026-11-28",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (4D SU(3) finite-box g^2 ~ 1 crossover threshold Delta_beta^(4D)(M0) <= eps_*)"
+  },
+  "ym285_purity_and_4d_doubling": {
+    "max_envelope_identity_err": 2.498001805406602e-16,
+    "cascade_n0_60": {
+      "n0": 60,
+      "b0": 26.25,
+      "u0": 0.125,
+      "G_u0": 7.768463820346963,
+      "C_envelope": 7.9,
+      "r_contraction": 0.9875,
+      "margin_C_times_1_minus_3u0": 4.9375,
+      "u_cascade": [
+        0.125,
+        0.1234375,
+        0.12037084960937501,
+        0.11446421734189394,
+        0.10350625070836944,
+        0.08463699709206025,
+        0.05659102808641519,
+        0.02530010123303172,
+        0.00505675146697306,
+        0.00020200880965000014,
+        3.2237971749205895e-07
+      ],
+      "spectral_ratio_cascade": [
+        0.6,
+        0.588089330024814,
+        0.5652209135830683,
+        0.5229802150175037,
+        0.4503657685864327,
+        0.34032265360736785,
+        0.20448997863164758,
+        0.08213432382124769,
+        0.015403936029258516,
+        0.0006063939196916883
+      ],
+      "uniform_gap_floor": 0.000479191703118479,
+      "passes": true
+    },
+    "cascade_n0_2304": {
+      "n0": 2304,
+      "b0": 784.0,
+      "u0": 0.01,
+      "G_u0": 4.6849070666081065,
+      "C_envelope": 5.0,
+      "r_contraction": 0.05,
+      "margin_C_times_1_minus_3u0": 4.85,
+      "u_cascade": [
+        0.01,
+        0.0005,
+        1.25e-06,
+        7.8125e-12,
+        3.0517578125e-22,
+        4.656612873077394e-43
+      ],
+      "spectral_ratio_cascade": [
+        0.030927835051546393,
+        0.0015022533800701052,
+        3.750014062552735e-06,
+        2.343750000054932e-11,
+        9.1552734375e-22
+      ],
+      "uniform_gap_floor": 0.0038210870836147843,
+      "passes": true
+    },
+    "doubling_4d_bulk_tare_max_err": 3.0931692762692364e-09,
+    "doubling_4d_scales": [
+      {
+        "L": 4,
+        "delta_4d": -5.054553120604396,
+        "intensive_free_energy_step": 0.0012340217579600576,
+        "bulk_leak_abs": 5.631051180898794e-13
+      },
+      {
+        "L": 8,
+        "delta_4d": -6.092165985464817,
+        "intensive_free_energy_step": 9.295907570594508e-05,
+        "bulk_leak_abs": 4.711786516509164e-12
+      },
+      {
+        "L": 16,
+        "delta_4d": -6.18683113809675,
+        "intensive_free_energy_step": 5.9002219563453195e-06,
+        "bulk_leak_abs": 2.269411325528381e-10
+      },
+      {
+        "L": 32,
+        "delta_4d": -6.187499970197678,
+        "intensive_free_energy_step": 3.6880373777137265e-07,
+        "bulk_leak_abs": 3.0931692762692364e-09
+      },
+      {
+        "L": 64,
+        "delta_4d": -6.1875,
+        "intensive_free_energy_step": 2.3050233721733093e-08,
+        "bulk_leak_abs": 0.0
+      }
+    ],
+    "ym285_pass": true
+  },
+  "ym286_pythagorean_and_seam_os3": {
+    "orthogonality_err": 2.6645352591003756e-17,
+    "det_err": 0.0,
+    "pythagorean_angle_deg": 53.13010235415599,
+    "max_angular_gap_256_iter_rad": 0.06308927571068068,
+    "min_int_gap_5q_vs_2k": 1,
+    "seam_os3_pair_expectation": 0.0022822262770827236,
+    "seam_os3_fubini_sq_err": 0.0,
+    "ym286_pass": true
+  },
+  "ym287_su3_moments_and_ursell": {
+    "diaconis_shahshahani_moments": {
+      "k=1": 0.9999999999999997,
+      "k=2": 1.9999999999999993,
+      "k=3": 5.999999999999997,
+      "k=4": 22.99999999999999
+    },
+    "ds_k4_exact_23_err": 1.0658141036401503e-14,
+    "su3_mod_trace_centered_m2": 0.9999999999999997,
+    "su3_mod_trace_centered_m4": 7.999999999999997,
+    "su3_mod_trace_ursell_u4": 4.999999999999999,
+    "su3_haar_cubic_re_tr_moment": 0.2500000000000001,
+    "max_os0_prime_factorial_ratio_le_1": 0.2758867238625625,
+    "compact_high_var_witness": {
+      "m2": 0.4773360679990602,
+      "m4": 0.2585512537187554,
+      "ursell_u4": -0.42499791171965484,
+      "bound_m2_1_minus_3m2": -0.2062130974393501
+    },
+    "wilson_plaquette_cumulants_by_beta": [
+      {
+        "beta": 0.0,
+        "mean_chi": 2.7755575615628914e-17,
+        "var_m2": 0.05555555555555555,
+        "skew_m3": 0.00925925925925926,
+        "kurt_m4": 0.00925925925925926,
+        "ursell_u4": 1.734723475976807e-18
+      },
+      {
+        "beta": 0.5,
+        "mean_chi": 0.028931672799122912,
+        "var_m2": 0.06015676898812765,
+        "skew_m3": 0.009085636446477589,
+        "kurt_m4": 0.010137600447534633,
+        "ursell_u4": -0.0007189101177382355
+      },
+      {
+        "beta": 1.5,
+        "mean_chi": 0.09344221472710545,
+        "var_m2": 0.06860337326951878,
+        "skew_m3": 0.007516485804178341,
+        "kurt_m4": 0.011665468195523299,
+        "ursell_u4": -0.0024538002763474717
+      },
+      {
+        "beta": 3.0,
+        "mean_chi": 0.2030750500302189,
+        "var_m2": 0.07621696971424871,
+        "skew_m3": 0.0021381796928934306,
+        "kurt_m4": 0.013032602524442043,
+        "ursell_u4": -0.004394476892826071
+      },
+      {
+        "beta": 5.7,
+        "mean_chi": 0.4027166073161719,
+        "var_m2": 0.0671987136430086,
+        "skew_m3": -0.0074981663217427545,
+        "kurt_m4": 0.011851741618705747,
+        "ursell_u4": -0.001695259727119463
+      },
+      {
+        "beta": 6.0,
+        "mean_chi": 0.4225317396499835,
+        "var_m2": 0.06488048337556981,
+        "skew_m3": -0.007932010137678767,
+        "kurt_m4": 0.011426748315704964,
+        "ursell_u4": -0.0012016830534378083
+      }
+    ],
+    "ym287_pass": true
+  },
+  "all_checks_pass": true
+}

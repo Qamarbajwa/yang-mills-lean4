@@ -1,0 +1,57 @@
+{
+  "certificate": "YM320_FourZeroTimeMechanismsVarianceHeadroomDecompositionAndScalarCenterContrastCert",
+  "probe": "Probe 70",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "null_4d_proper_time_interval": 0.0,
+  "cartan_120deg_clock_chi8": -0.12499999999999996,
+  "scalar_center_chi8": 0.9999999999999998,
+  "collar_4d_stationarity_derivative": 1.1102230246251565e-16,
+  "min_quantum_variance_headroom": 0.029522293646222223,
+  "max_quantum_variance_headroom": 0.22085048010973937,
+  "cumulative_200shell_action_shift_at_K16": 0.3925594896050142,
+  "quantum_variance_headroom_sweep": [
+    {
+      "w": 0.3333333333333333,
+      "p_w": 0.37401599999999996,
+      "mean_chi_sq": 0.19269992857600002,
+      "headroom_2_over_9_minus_mu2": 0.029522293646222192,
+      "fluctuation_averaged_chi8": 0.125,
+      "eight_neighbor_fluctuation_factor": 1.0
+    },
+    {
+      "w": 0.5,
+      "p_w": 0.50390625,
+      "mean_chi_sq": 0.059604644775390625,
+      "headroom_2_over_9_minus_mu2": 0.16261757744683158,
+      "fluctuation_averaged_chi8": -0.024732194275685543,
+      "eight_neighbor_fluctuation_factor": 0.19785755420548434
+    },
+    {
+      "w": 0.75,
+      "p_w": 0.601776,
+      "mean_chi_sq": 0.009474296896000017,
+      "headroom_2_over_9_minus_mu2": 0.2127479253262222,
+      "fluctuation_averaged_chi8": -0.08112883563999998,
+      "eight_neighbor_fluctuation_factor": 0.6490306851199998
+    },
+    {
+      "w": 1.0,
+      "p_w": 0.6419753086419753,
+      "mean_chi_sq": 0.0013717421124828572,
+      "headroom_2_over_9_minus_mu2": 0.22085048010973934,
+      "fluctuation_averaged_chi8": -0.09024420977145678,
+      "eight_neighbor_fluctuation_factor": 0.7219536781716542
+    }
+  ]
+}

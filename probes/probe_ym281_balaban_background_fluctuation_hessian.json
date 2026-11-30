@@ -1,0 +1,49 @@
+{
+  "probe": "Probe 36 - YM281 Balaban 392D Covariant Background-Fluctuation Hessian & Collar Absorption",
+  "author": "Qamar Munawer",
+  "date": "2026-11-28",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_lock": "status: verified-finite | open_horizon_lock: STRICTLY OPEN",
+  "device": "CPU",
+  "elapsed_seconds": 0.0765,
+  "suite1_392d_covariant_hessian_sweep": [
+    {
+      "background_field_F_max": 0.0,
+      "hessian_dim": 392,
+      "measured_min_eigenvalue": 1.25,
+      "ym281_coercivity_lb": 1.25,
+      "strictly_coercive": true
+    },
+    {
+      "background_field_F_max": 0.05,
+      "hessian_dim": 392,
+      "measured_min_eigenvalue": 1.2384766,
+      "ym281_coercivity_lb": 1.15,
+      "strictly_coercive": true
+    },
+    {
+      "background_field_F_max": 0.15,
+      "hessian_dim": 392,
+      "measured_min_eigenvalue": 1.2154299,
+      "ym281_coercivity_lb": 0.95,
+      "strictly_coercive": true
+    },
+    {
+      "background_field_F_max": 0.3,
+      "hessian_dim": 392,
+      "measured_min_eigenvalue": 1.1808599,
+      "ym281_coercivity_lb": 0.65,
+      "strictly_coercive": true
+    }
+  ],
+  "suite2_cubic_collar_absorption": {
+    "num_fluctuation_trials": 10000,
+    "collar_linf_radius": 0.270833,
+    "quarter_hessian_floor_violations": 0
+  },
+  "suite3_instanton_action_monotonicity": {
+    "coarse_instanton_action": 315.82734,
+    "monotonicity_violations": 0
+  },
+  "all_checks_pass": true
+}

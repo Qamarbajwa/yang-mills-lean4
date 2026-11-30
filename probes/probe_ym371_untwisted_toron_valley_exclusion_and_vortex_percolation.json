@@ -1,0 +1,47 @@
+{
+  "certificate": "YM371_UntwistedInfiniteVolumeToronValleyExclusionAndLocalVortexPercolationCert",
+  "probe": "Probe 121",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "toron_valley_supercritical_8chi8": 8.0,
+  "toron_valley_weyl_density": 0.0,
+  "local_vortex_percolation_sweep": [
+    {
+      "rho_pair_percolation": 0.3333333333333333,
+      "p_loc_piercing": 0.37401599999999996,
+      "eight_abs_chi8_contraction": 0.7342993571840002,
+      "q0_mass_gap_fm_inv": 2.058276342763202
+    },
+    {
+      "rho_pair_percolation": 0.5,
+      "p_loc_piercing": 0.50390625,
+      "eight_abs_chi8_contraction": 0.4635581970214844,
+      "q0_mass_gap_fm_inv": 3.5250272193430163
+    },
+    {
+      "rho_pair_percolation": 0.5773502691896258,
+      "p_loc_piercing": 0.5437112181095285,
+      "eight_abs_chi8_contraction": 0.6938596428197872,
+      "q0_mass_gap_fm_inv": 4.2261702199170905
+    },
+    {
+      "rho_pair_percolation": 0.75,
+      "p_loc_piercing": 0.601776,
+      "eight_abs_chi8_contraction": 0.9147313279359999,
+      "q0_mass_gap_fm_inv": 5.823965921242471
+    },
+    {
+      "rho_pair_percolation": 1.0,
+      "p_loc_piercing": 0.6419753086419753,
+      "eight_abs_chi8_contraction": 0.9876543209876543,
+      "q0_mass_gap_fm_inv": 8.23959216501082
+    }
+  ]
+}

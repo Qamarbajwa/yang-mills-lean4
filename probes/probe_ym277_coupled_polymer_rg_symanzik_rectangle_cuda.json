@@ -1,0 +1,104 @@
+{
+  "probe": "Probe 32 - YM277 Coupled 2-Variable Polymer RG, Symanzik 1x2 Cancellation & UV Seed",
+  "author": "Qamar Munawer",
+  "date": "2026-11-28",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_lock": "status: verified-finite | open_horizon_lock: STRICTLY OPEN",
+  "device": "CPU",
+  "elapsed_seconds": 6.0024,
+  "suite1_symanzik_improvement": {
+    "c0": 1.6666666666666667,
+    "c1": -0.08333333333333333,
+    "continuum_norm_error": 0.0,
+    "o_a2_artifact_cancellation_error": 0.0,
+    "spacing_convergence": [
+      {
+        "a": 0.2,
+        "wilson_1x1_error": 0.001532875690730906,
+        "symanzik_improved_error": 5.341443584272465e-06,
+        "improvement_factor": 286.98
+      },
+      {
+        "a": 0.1,
+        "wilson_1x1_error": 0.0003810173739473566,
+        "symanzik_improved_error": 3.5249470070608524e-07,
+        "improvement_factor": 1080.92
+      },
+      {
+        "a": 0.05,
+        "wilson_1x1_error": 9.511575157072905e-05,
+        "symanzik_improved_error": 2.206605331789291e-08,
+        "improvement_factor": 4310.5
+      },
+      {
+        "a": 0.025,
+        "wilson_1x1_error": 2.3769231767500898e-05,
+        "symanzik_improved_error": 2.9702171833179136e-09,
+        "improvement_factor": 8002.52
+      }
+    ]
+  },
+  "suite2_non_bond_moved_2x2_rg": {
+    "steps": [
+      {
+        "beta_in": 6.0,
+        "u3_fine_1x1": 0.62025,
+        "u3_coarse_2x2_non_bond_moved": 0.25237,
+        "inverted_beta_eff_out": 3.64405,
+        "strictly_contracts_beta": true
+      },
+      {
+        "beta_in": 3.8,
+        "u3_fine_1x1": 0.27538,
+        "u3_coarse_2x2_non_bond_moved": 0.00633,
+        "inverted_beta_eff_out": 0.11352,
+        "strictly_contracts_beta": true
+      },
+      {
+        "beta_in": 2.0,
+        "u3_fine_1x1": 0.1272,
+        "u3_coarse_2x2_non_bond_moved": 0.0005,
+        "inverted_beta_eff_out": 0.0085,
+        "strictly_contracts_beta": true
+      },
+      {
+        "beta_in": 0.8,
+        "u3_fine_1x1": 0.04551,
+        "u3_coarse_2x2_non_bond_moved": 0.0005,
+        "inverted_beta_eff_out": 0.0085,
+        "strictly_contracts_beta": true
+      },
+      {
+        "beta_in": 0.2,
+        "u3_fine_1x1": 0.00891,
+        "u3_coarse_2x2_non_bond_moved": 0.00288,
+        "inverted_beta_eff_out": 0.05101,
+        "strictly_contracts_beta": true
+      }
+    ],
+    "polymer_shrinkage_factor_theta": 0.367879,
+    "coupled_polymer_trajectory": [
+      0.02,
+      0.157358,
+      0.207889,
+      0.226478,
+      0.233317,
+      0.235832,
+      0.236758
+    ],
+    "polymer_basin_ceiling_eps_star": 0.35,
+    "polymer_stays_in_basin": true
+  },
+  "suite3_uv_peierls_seed": {
+    "delta_beta_per_dyadic_step": 0.579402,
+    "peierls_ratio_r": 0.484687,
+    "partial_sums": {
+      "N_10": 0.00193918,
+      "N_50": 0.001940568,
+      "N_200": 0.001940568,
+      "N_1000": 0.001940568
+    },
+    "analytic_ceiling": 0.001940568
+  },
+  "all_checks_pass": true
+}

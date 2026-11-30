@@ -1,0 +1,23 @@
+{
+  "probe_id": "probe_ym176",
+  "stage": "YM426",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+  "pdf_write_deferred_per_user_directive": true,
+  "metrics": {
+    "target_lake_build_jobs": 4139,
+    "torus_major_minor_radii": [
+      3.0,
+      1.0
+    ],
+    "hollow_core_clearance_R_minus_r": 2.0,
+    "shell_dist_sq_range": [
+      4.0,
+      16.0
+    ],
+    "sample_proper_time_rate_sq": "1/2"
+  },
+  "all_assertions_passed": true
+}

@@ -1,0 +1,68 @@
+{
+  "certificate": "YM351_SmallFieldLargeFieldPeierlsVarianceDecompositionAndNonConvexSU3DischargeCert",
+  "probe": "Probe 101",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "small_field_stiffness_c_SF_2_over_3": 0.6666666666666666,
+  "var_small_field_at_beta6_8_over_297": 0.026936026936026935,
+  "peierls_bound_at_pLF_1_over_1600": 0.029419191919191918,
+  "additive_ceiling_3497_over_118800": 0.029436026936026934,
+  "min_pontryagin_window_headroom": 0.029522293646222223,
+  "peierls_non_convex_uv_sweep": [
+    {
+      "beta": 6.0,
+      "var_small_field": 0.026936026936026935,
+      "p_LF_physical_boltzmann": 0.00012340980408667956,
+      "peierls_two_region_variance_bound": 0.027426341982566604,
+      "min_window_headroom_0p02952": 0.029522293646222223,
+      "discharges_full_pontryagin_window": true
+    },
+    {
+      "beta": 7.0,
+      "var_small_field": 0.024024024024024024,
+      "p_LF_physical_boltzmann": 2.7536449349747158e-05,
+      "peierls_two_region_variance_bound": 0.0241335082851023,
+      "min_window_headroom_0p02952": 0.029522293646222223,
+      "discharges_full_pontryagin_window": true
+    },
+    {
+      "beta": 8.0,
+      "var_small_field": 0.02168021680216802,
+      "p_LF_physical_boltzmann": 6.14421235332821e-06,
+      "peierls_two_region_variance_bound": 0.021704660443725435,
+      "min_window_headroom_0p02952": 0.029522293646222223,
+      "discharges_full_pontryagin_window": true
+    },
+    {
+      "beta": 10.0,
+      "var_small_field": 0.018140589569160998,
+      "p_LF_physical_boltzmann": 3.059023205018258e-07,
+      "peierls_two_region_variance_bound": 0.018141807629194564,
+      "min_window_headroom_0p02952": 0.029522293646222223,
+      "discharges_full_pontryagin_window": true
+    },
+    {
+      "beta": 12.0,
+      "var_small_field": 0.015594541910331383,
+      "p_LF_physical_boltzmann": 1.522997974471263e-08,
+      "peierls_two_region_variance_bound": 0.015594602592745805,
+      "min_window_headroom_0p02952": 0.029522293646222223,
+      "discharges_full_pontryagin_window": true
+    },
+    {
+      "beta": 15.0,
+      "var_small_field": 0.01288244766505636,
+      "p_LF_physical_boltzmann": 1.6918979226151304e-10,
+      "peierls_two_region_variance_bound": 0.012882448339635953,
+      "min_window_headroom_0p02952": 0.029522293646222223,
+      "discharges_full_pontryagin_window": true
+    }
+  ]
+}

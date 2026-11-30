@@ -1,0 +1,253 @@
+{
+  "probe": "YM268_Kogut_Susskind_Lattice_Gauge_Heavy_Hex_IBM_Heron",
+  "backend": "ibm_kingston",
+  "num_qubits_device": 156,
+  "job_id": "dc5f6umq4uuc73aa73fg",
+  "qpu_charge_time_seconds": 15,
+  "wall_clock_seconds": 25.37,
+  "total_circuits": 24,
+  "shots_per_circuit": 2048,
+  "expA_gauss_law_superselection": {
+    "vacuum_sector": [
+      {
+        "trotter_steps": 0,
+        "G_vL_star": 0.9932,
+        "G_vR_star": 0.9824,
+        "G_vT_star": 0.9873,
+        "G_vB_star": 0.9941,
+        "endpoint_Z4_Z5": [
+          0.999,
+          0.9951
+        ]
+      },
+      {
+        "trotter_steps": 1,
+        "G_vL_star": 0.9395,
+        "G_vR_star": 0.9492,
+        "G_vT_star": 0.958,
+        "G_vB_star": 0.9668,
+        "endpoint_Z4_Z5": [
+          0.9932,
+          0.9941
+        ]
+      },
+      {
+        "trotter_steps": 2,
+        "G_vL_star": 0.8359,
+        "G_vR_star": 0.9453,
+        "G_vT_star": 0.9082,
+        "G_vB_star": 0.9023,
+        "endpoint_Z4_Z5": [
+          0.9932,
+          0.9951
+        ]
+      },
+      {
+        "trotter_steps": 3,
+        "G_vL_star": 0.8223,
+        "G_vR_star": 0.9121,
+        "G_vT_star": 0.9072,
+        "G_vB_star": 0.9072,
+        "endpoint_Z4_Z5": [
+          0.9941,
+          0.9941
+        ]
+      }
+    ],
+    "qqbar_string_sector": [
+      {
+        "trotter_steps": 0,
+        "G_vL_star": 0.9697,
+        "G_vR_star": 0.9727,
+        "G_vT_star": 0.9785,
+        "G_vB_star": 0.9951,
+        "endpoint_Z4_Z5": [
+          -0.9834,
+          -0.9873
+        ]
+      },
+      {
+        "trotter_steps": 1,
+        "G_vL_star": 0.8613,
+        "G_vR_star": 0.9131,
+        "G_vT_star": 0.9014,
+        "G_vB_star": 0.9688,
+        "endpoint_Z4_Z5": [
+          -0.9873,
+          -0.9873
+        ]
+      },
+      {
+        "trotter_steps": 2,
+        "G_vL_star": 0.834,
+        "G_vR_star": 0.9258,
+        "G_vT_star": 0.915,
+        "G_vB_star": 0.9219,
+        "endpoint_Z4_Z5": [
+          -0.9863,
+          -0.9932
+        ]
+      },
+      {
+        "trotter_steps": 3,
+        "G_vL_star": 0.8145,
+        "G_vR_star": 0.8838,
+        "G_vT_star": 0.9014,
+        "G_vB_star": 0.8975,
+        "endpoint_Z4_Z5": [
+          -0.9873,
+          -0.9883
+        ]
+      }
+    ]
+  },
+  "expB_confining_vs_deconfined_flux_string": {
+    "strong_confining_g2_2.0": [
+      {
+        "time": 0.0,
+        "theory_shortest_flux_tube_prob": 1.0,
+        "exp_shortest_flux_tube_prob": 0.9912,
+        "exp_bowed_3link_detour_prob": 0.0,
+        "gauss_sector_retention_frac": 0.9912
+      },
+      {
+        "time": 0.35,
+        "theory_shortest_flux_tube_prob": 0.9743,
+        "exp_shortest_flux_tube_prob": 0.8848,
+        "exp_bowed_3link_detour_prob": 0.0259,
+        "gauss_sector_retention_frac": 0.9106
+      },
+      {
+        "time": 0.7,
+        "theory_shortest_flux_tube_prob": 0.9421,
+        "exp_shortest_flux_tube_prob": 0.8247,
+        "exp_bowed_3link_detour_prob": 0.0728,
+        "gauss_sector_retention_frac": 0.8975
+      },
+      {
+        "time": 1.05,
+        "theory_shortest_flux_tube_prob": 0.9596,
+        "exp_shortest_flux_tube_prob": 0.8662,
+        "exp_bowed_3link_detour_prob": 0.0479,
+        "gauss_sector_retention_frac": 0.9141
+      }
+    ],
+    "weak_deconfined_g2_0.45": [
+      {
+        "time": 0.0,
+        "theory_shortest_flux_tube_prob": 1.0,
+        "exp_shortest_flux_tube_prob": 0.9888,
+        "exp_bowed_3link_detour_prob": 0.0,
+        "gauss_sector_retention_frac": 0.9888
+      },
+      {
+        "time": 0.35,
+        "theory_shortest_flux_tube_prob": 0.5119,
+        "exp_shortest_flux_tube_prob": 0.5044,
+        "exp_bowed_3link_detour_prob": 0.4209,
+        "gauss_sector_retention_frac": 0.9253
+      },
+      {
+        "time": 0.7,
+        "theory_shortest_flux_tube_prob": 0.0396,
+        "exp_shortest_flux_tube_prob": 0.0308,
+        "exp_bowed_3link_detour_prob": 0.8633,
+        "gauss_sector_retention_frac": 0.894
+      },
+      {
+        "time": 1.05,
+        "theory_shortest_flux_tube_prob": 0.5432,
+        "exp_shortest_flux_tube_prob": 0.4575,
+        "exp_bowed_3link_detour_prob": 0.4365,
+        "gauss_sector_retention_frac": 0.894
+      }
+    ]
+  },
+  "expC_0pp_glueball_quench_and_mass_gap": {
+    "coupling_g2": 0.85,
+    "exact_continuum_0pp_mass_gap": 4.1348,
+    "exact_trotter_floquet_0pp_gap": 4.1086,
+    "hardware_fitted_0pp_mass_gap": 4.276,
+    "hardware_fitted_osc_amplitude": 0.3022,
+    "relative_error_vs_trotter_pct": 4.07,
+    "relative_error_vs_continuum_pct": 3.42,
+    "time_series": [
+      {
+        "time": 0.0,
+        "theory_vac_survival": 1.0,
+        "raw_0000_prob": 0.9937,
+        "gauss_projected_0000_prob": 1.0,
+        "closed_loop_1111_prob": 0.0,
+        "subspace_0000_plus_1111_frac": 0.9937
+      },
+      {
+        "time": 0.2,
+        "theory_vac_survival": 0.9477,
+        "raw_0000_prob": 0.894,
+        "gauss_projected_0000_prob": 0.9414,
+        "closed_loop_1111_prob": 0.0557,
+        "subspace_0000_plus_1111_frac": 0.9497
+      },
+      {
+        "time": 0.4,
+        "theory_vac_survival": 0.8246,
+        "raw_0000_prob": 0.7651,
+        "gauss_projected_0000_prob": 0.8217,
+        "closed_loop_1111_prob": 0.166,
+        "subspace_0000_plus_1111_frac": 0.9312
+      },
+      {
+        "time": 0.6,
+        "theory_vac_survival": 0.7102,
+        "raw_0000_prob": 0.6562,
+        "gauss_projected_0000_prob": 0.723,
+        "closed_loop_1111_prob": 0.2515,
+        "subspace_0000_plus_1111_frac": 0.9077
+      },
+      {
+        "time": 0.8,
+        "theory_vac_survival": 0.6784,
+        "raw_0000_prob": 0.6255,
+        "gauss_projected_0000_prob": 0.7117,
+        "closed_loop_1111_prob": 0.2534,
+        "subspace_0000_plus_1111_frac": 0.8789
+      },
+      {
+        "time": 1.0,
+        "theory_vac_survival": 0.7497,
+        "raw_0000_prob": 0.6924,
+        "gauss_projected_0000_prob": 0.7795,
+        "closed_loop_1111_prob": 0.1958,
+        "subspace_0000_plus_1111_frac": 0.8882
+      }
+    ]
+  },
+  "expD_60qubit_heavy_hex_dual_kogut_susskind": {
+    "confining_strong_g2_2.2": {
+      "n_plaquettes_qubits": 60,
+      "n_heavy_hex_gauge_links": 63,
+      "hilbert_dim_log10": 18.06,
+      "classical_statevector_ram_equivalent_EB": 16.0,
+      "coupling_g2": 2.2,
+      "transpiled_2qubit_gate_count": 378,
+      "transpiled_2qubit_gate_depth": 18,
+      "mean_zero_electric_flux_link_frac": 0.9256,
+      "mean_shared_link_ZZ_correlator": 0.8512,
+      "dual_vortex_excitation_density": 0.0426,
+      "konig_heavy_hex_edge_colors": 3
+    },
+    "deconfined_weak_g2_0.40": {
+      "n_plaquettes_qubits": 60,
+      "n_heavy_hex_gauge_links": 63,
+      "hilbert_dim_log10": 18.06,
+      "classical_statevector_ram_equivalent_EB": 16.0,
+      "coupling_g2": 0.4,
+      "transpiled_2qubit_gate_count": 378,
+      "transpiled_2qubit_gate_depth": 18,
+      "mean_zero_electric_flux_link_frac": 0.7532,
+      "mean_shared_link_ZZ_correlator": 0.5063,
+      "dual_vortex_excitation_density": 0.8532,
+      "konig_heavy_hex_edge_colors": 3
+    }
+  }
+}

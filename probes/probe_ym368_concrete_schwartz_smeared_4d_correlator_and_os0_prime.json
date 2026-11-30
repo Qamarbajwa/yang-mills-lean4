@@ -1,0 +1,50 @@
+{
+  "certificate": "YM368_ConcreteSchwartzSmeared4DOffDiagonalWilsonCorrelatorAndOS0PrimeFactorialCert",
+  "probe": "Probe 118",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "k_uniform_smearing_ceiling_a04_fmax_Fmax": 1.2288000000000001,
+  "os0_prime_linear_vs_exp_hierarchy": [
+    0.6771651840000001,
+    1.6771651840000001,
+    1.9682900757839772,
+    2.2837325779998103
+  ],
+  "dyadic_schwartz_smearing_sweep": [
+    {
+      "K_dyadic": 0,
+      "n_subcells_16_pow_K": 1,
+      "max_abs_cfg_smeared_obs": 0.4394007628276902,
+      "wilson_haar_expectation_smeared_obs": 0.07848604796512293,
+      "k_uniform_smearing_ceiling": 1.2288000000000001
+    },
+    {
+      "K_dyadic": 1,
+      "n_subcells_16_pow_K": 16,
+      "max_abs_cfg_smeared_obs": 0.26848708038271885,
+      "wilson_haar_expectation_smeared_obs": -0.00987990747680745,
+      "k_uniform_smearing_ceiling": 1.2288000000000001
+    },
+    {
+      "K_dyadic": 2,
+      "n_subcells_16_pow_K": 256,
+      "max_abs_cfg_smeared_obs": 0.06710062126884528,
+      "wilson_haar_expectation_smeared_obs": -0.0003545665943116573,
+      "k_uniform_smearing_ceiling": 1.2288000000000001
+    },
+    {
+      "K_dyadic": 3,
+      "n_subcells_16_pow_K": 4096,
+      "max_abs_cfg_smeared_obs": 0.017179548112328732,
+      "wilson_haar_expectation_smeared_obs": 5.548421616774475e-05,
+      "k_uniform_smearing_ceiling": 1.2288000000000001
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "certificate": "YM306_AdjointBasin8NeighborCancellationVortexFreeEnergyAndCasimirGeometricTailCert",
+  "probe": "Probe 56",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (first-principles 4D SU(3) RG expectations <chi_fund^2> <= 2/9 and Delta_F in [0, ln 3] across a -> 0, L -> infty)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "vortex_basin_chi3_limit_sqrt2_over_3": 0.47140452,
+  "max_abs_adjoint_char_in_basin": 0.125,
+  "min_gershgorin_floor_in_basin": 0.94996894,
+  "fibonacci_target_floor": 0.92705098,
+  "weyl_peak_entropy_ln27": 3.29583687,
+  "collar_casimir_decay_ratio_q": 0.38520509,
+  "geometric_casimir_uv_ceiling": 0.73195141,
+  "casimir_partial_sums_by_M_modes": {
+    "8": 0.73159658,
+    "32": 0.73195141,
+    "128": 0.73195141,
+    "512": 0.73195141,
+    "2048": 0.73195141
+  },
+  "vortex_free_energy_fugacity_sweep": [
+    {
+      "delta_F_plane": 0.0,
+      "fugacity_w": 1.0,
+      "pontryagin_piercing_prob_pw": 0.64197531,
+      "seed_box_purity_u0": 1.8817e-06
+    },
+    {
+      "delta_F_plane": 0.13732654,
+      "fugacity_w": 0.87168554,
+      "pontryagin_piercing_prob_pw": 0.62581732,
+      "seed_box_purity_u0": 1.40963e-05
+    },
+    {
+      "delta_F_plane": 0.27465307,
+      "fugacity_w": 0.75983569,
+      "pontryagin_piercing_prob_pw": 0.60413195,
+      "seed_box_purity_u0": 7.74194e-05
+    },
+    {
+      "delta_F_plane": 0.41197961,
+      "fugacity_w": 0.66233778,
+      "pontryagin_piercing_prob_pw": 0.5766963,
+      "seed_box_purity_u0": 0.0003317134
+    },
+    {
+      "delta_F_plane": 0.54930614,
+      "fugacity_w": 0.57735027,
+      "pontryagin_piercing_prob_pw": 0.54371122,
+      "seed_box_purity_u0": 0.0011570607
+    },
+    {
+      "delta_F_plane": 0.68663268,
+      "fugacity_w": 0.50326788,
+      "pontryagin_piercing_prob_pw": 0.50581042,
+      "seed_box_purity_u0": 0.0033893525
+    },
+    {
+      "delta_F_plane": 0.82395922,
+      "fugacity_w": 0.43869134,
+      "pontryagin_piercing_prob_pw": 0.4640091,
+      "seed_box_purity_u0": 0.008539183
+    },
+    {
+      "delta_F_plane": 0.96128575,
+      "fugacity_w": 0.3824009,
+      "pontryagin_piercing_prob_pw": 0.41959999,
+      "seed_box_purity_u0": 0.0188634776
+    },
+    {
+      "delta_F_plane": 1.09861229,
+      "fugacity_w": 0.33333333,
+      "pontryagin_piercing_prob_pw": 0.374016,
+      "seed_box_purity_u0": 0.0371332625
+    }
+  ]
+}

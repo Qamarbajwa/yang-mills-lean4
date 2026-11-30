@@ -1,0 +1,22 @@
+{
+  "certificate": "YM338_ExplicitFinNModesTransferMatrixSpectralExpansionAndDerivedSchwingerClusteringCert",
+  "probe": "Probe 88",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "n_modes": 32,
+  "trials": 50,
+  "k_dist_max": 24,
+  "min_observed_s2": 2.4334176762371064e-46,
+  "max_step_decay_violation": 0.0,
+  "max_exp_clustering_violation": 0.0,
+  "max_susceptibility_violation": 0.0,
+  "u0_ceiling_625_4096": 0.152587890625,
+  "susceptibility_ceiling_4096_3471": 1.1800633823105733
+}

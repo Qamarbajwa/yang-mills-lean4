@@ -1,0 +1,148 @@
+{
+  "certificate": "YM316_MilnorRicciRegularizedPolymerSeedInductiveBootstrapAnd16ShellMasterLockCert",
+  "probe": "Probe 66",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (first-principles 4D SU(3) RG flow proving multi-scale remainder <= C_quart / (3/2 + c_W * beta)^2 with ratio <= 80/81 as a -> 0, L -> infty)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "milnor_ricci_ir_cap_4_over_9_Cquart": 0.5333333333333333,
+  "beta_uv_at_K16": 15.27042504599414,
+  "R0_milnor_ricci_at_K16": 0.004266709808248556,
+  "R0_bare_perturbative_at_K16": 0.005146109165850001,
+  "calibration_lhs_219p27": 219.2722256577182,
+  "calibration_16shell_rational_228p61": 228.6144,
+  "beta_uv_16_sq_233p19": 233.18588108532512,
+  "milnor_ricci_seed_sweep": [
+    {
+      "beta": 0.0,
+      "R0_milnor_ricci": 0.5333333333333333,
+      "ir_cap_4_over_9_Cquart": 0.5333333333333333
+    },
+    {
+      "beta": 0.05,
+      "R0_milnor_ricci": 0.49947970863683655,
+      "ir_cap_4_over_9_Cquart": 0.5333333333333333,
+      "perturbative_Cpoly_over_beta2": 479.9999999999999,
+      "milnor_ricci_suppression_ratio": 0.001040582726326743
+    },
+    {
+      "beta": 0.2,
+      "R0_milnor_ricci": 0.4152249134948097,
+      "ir_cap_4_over_9_Cquart": 0.5333333333333333,
+      "perturbative_Cpoly_over_beta2": 29.999999999999993,
+      "milnor_ricci_suppression_ratio": 0.013840830449826994
+    },
+    {
+      "beta": 1.0,
+      "R0_milnor_ricci": 0.192,
+      "ir_cap_4_over_9_Cquart": 0.5333333333333333,
+      "perturbative_Cpoly_over_beta2": 1.2,
+      "milnor_ricci_suppression_ratio": 0.16
+    },
+    {
+      "beta": 6.0,
+      "R0_milnor_ricci": 0.021333333333333333,
+      "ir_cap_4_over_9_Cquart": 0.5333333333333333,
+      "perturbative_Cpoly_over_beta2": 0.03333333333333333,
+      "milnor_ricci_suppression_ratio": 0.64
+    },
+    {
+      "beta": 15.27042505,
+      "R0_milnor_ricci": 0.004266709806210223,
+      "ir_cap_4_over_9_Cquart": 0.5333333333333333,
+      "perturbative_Cpoly_over_beta2": 0.005146109163150063,
+      "milnor_ricci_suppression_ratio": 0.8291137383487727
+    }
+  ],
+  "inductive_shell_bootstrap_trace": [
+    {
+      "intermediate_shell_m": 0,
+      "R_part_m": 0,
+      "action_S_m_in_ln3_units": 3.5000000000000004,
+      "fugacity_w_m": 0.5773502691896254,
+      "pontryagin_p_m": 0.5437112181095283,
+      "seed_box_purity_u0_m": 0.001157060719684308,
+      "intermediate_8_neighbor_adjoint_factor": 0.6938596428197861
+    },
+    {
+      "intermediate_shell_m": 1,
+      "R_part_m": 0.004266709808248556,
+      "action_S_m_in_ln3_units": 3.5048126077977897,
+      "fugacity_w_m": 0.5743057641118465,
+      "pontryagin_p_m": 0.542337581118505,
+      "seed_box_purity_u0_m": 0.0012096395940535472,
+      "intermediate_8_neighbor_adjoint_factor": 0.6869811393568475
+    },
+    {
+      "intermediate_shell_m": 2,
+      "R_part_m": 0.008480744186765648,
+      "action_S_m_in_ln3_units": 3.509565800684495,
+      "fugacity_w_m": 0.5713146041770113,
+      "pontryagin_p_m": 0.5409737508262722,
+      "seed_box_purity_u0_m": 0.0012635959955027305,
+      "intermediate_8_neighbor_adjoint_factor": 0.6800761408776752
+    },
+    {
+      "intermediate_shell_m": 3,
+      "R_part_m": 0.012642753449498579,
+      "action_S_m_in_ln3_units": 3.5142603121775378,
+      "fugacity_w_m": 0.5683756640354131,
+      "pontryagin_p_m": 0.5396198284492737,
+      "seed_box_purity_u0_m": 0.0013189261579360568,
+      "intermediate_8_neighbor_adjoint_factor": 0.6731467932040125
+    },
+    {
+      "intermediate_shell_m": 4,
+      "R_part_m": 0.016753379881827398,
+      "action_S_m_in_ln3_units": 3.5188968667385674,
+      "fugacity_w_m": 0.5654878470128377,
+      "pontryagin_p_m": 0.5382759075428933,
+      "seed_box_purity_u0_m": 0.0013756251363070174,
+      "intermediate_8_neighbor_adjoint_factor": 0.6661952126753297
+    },
+    {
+      "intermediate_shell_m": 5,
+      "R_part_m": 0.020813257839683023,
+      "action_S_m_in_ln3_units": 3.523476179885263,
+      "fugacity_w_m": 0.5626500842507348,
+      "pontryagin_p_m": 0.5369420742456132,
+      "seed_box_purity_u0_m": 0.001433686829713686,
+      "intermediate_8_neighbor_adjoint_factor": 0.6592234849541293
+    },
+    {
+      "intermediate_shell_m": 10,
+      "R_part_m": 0.040373080141719676,
+      "action_S_m_in_ln3_units": 3.545538555243479,
+      "fugacity_w_m": 0.5491765191020632,
+      "pontryagin_p_m": 0.5304267474496318,
+      "seed_box_purity_u0_m": 0.001744144834108641,
+      "intermediate_8_neighbor_adjoint_factor": 0.6241333593376502
+    },
+    {
+      "intermediate_shell_m": 50,
+      "R_part_m": 0.1598972400052822,
+      "action_S_m_in_ln3_units": 3.6803550601465256,
+      "fugacity_w_m": 0.4735743153215255,
+      "pontryagin_p_m": 0.48770856260112705,
+      "seed_box_purity_u0_m": 0.005192428398519954,
+      "intermediate_8_neighbor_adjoint_factor": 0.3514734390326667
+    },
+    {
+      "intermediate_shell_m": 200,
+      "R_part_m": 0.316791604488028,
+      "action_S_m_in_ln3_units": 3.857323046223094,
+      "fugacity_w_m": 0.38989974619643847,
+      "pontryagin_p_m": 0.42598514846125035,
+      "seed_box_purity_u0_m": 0.01698775565141708,
+      "intermediate_8_neighbor_adjoint_factor": 0.1730337624146987
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "certificate": "YM329_DyadicContinuumCauchyConvergenceAndMassGapLimitPreservationCert",
+  "probe": "Probe 79",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "real_time_mass_gap_floor_fm_inv": 1.1750090731143388,
+  "preserved_half_floor_fm_inv": 0.5875045365571694,
+  "perturbed_mass_gap_fm_inv": 1.9595344948910545,
+  "dyadic_cauchy_tail_sweep": [
+    {
+      "K_start": 0,
+      "base_symanzik_defect": 0.01328125,
+      "cauchy_tail_M50": 0.017708333333333333,
+      "four_thirds_ceiling": 0.017708333333333333
+    },
+    {
+      "K_start": 2,
+      "base_symanzik_defect": 0.000830078125,
+      "cauchy_tail_M50": 0.0011067708333333333,
+      "four_thirds_ceiling": 0.0011067708333333333
+    },
+    {
+      "K_start": 4,
+      "base_symanzik_defect": 5.18798828125e-05,
+      "cauchy_tail_M50": 6.917317708333333e-05,
+      "four_thirds_ceiling": 6.917317708333333e-05
+    },
+    {
+      "K_start": 8,
+      "base_symanzik_defect": 2.0265579223632812e-07,
+      "cauchy_tail_M50": 2.702077229817708e-07,
+      "four_thirds_ceiling": 2.702077229817708e-07
+    },
+    {
+      "K_start": 12,
+      "base_symanzik_defect": 7.916241884231567e-10,
+      "cauchy_tail_M50": 1.0554989178975423e-09,
+      "four_thirds_ceiling": 1.0554989178975423e-09
+    }
+  ]
+}

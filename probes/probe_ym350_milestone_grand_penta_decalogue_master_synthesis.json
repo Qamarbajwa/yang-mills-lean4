@@ -1,0 +1,46 @@
+{
+  "certificate": "YM350_MilestoneGrandPentaDecalogueMasterSynthesisAndHypothesis41EpistemicDossierCert",
+  "probe": "Probe 100",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "verified_certificate_range": "YM101-YM350 (4,063 Lean 4 build jobs, 0 sorry, Probes 1-100)",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1: untruncated a->0, L->inf 4D SU(3) Wilson-Haar continuum path integral & R^4 Wightman reconstruction)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "false_positive_gate_triggered": false,
+  "penta_decalogue_summary": {
+    "t42_cochain_ranks": [
+      15,
+      45,
+      45,
+      15
+    ],
+    "thooft_729_sectors": 729,
+    "su3_casimir_ladder_fin5": [
+      0.0,
+      1.3333333333333333,
+      3.0,
+      6.0,
+      8.0
+    ],
+    "rung5c_r0_envelope": [
+      0.002188707636537738,
+      0.06328863573434595
+    ],
+    "rung5c_var_envelope": [
+      0.015594541910331383,
+      0.08385744234800839
+    ],
+    "quantum_euler_25qubit_states": 33554432,
+    "untruncated_162_tree_beta6_shift": 0.3545706371191136,
+    "untruncated_peter_weyl_rayleigh_floor": 0.015432098765432098,
+    "invariant_physical_seed_box_length_fm": 1.6,
+    "real_time_mass_gap_fm_inv": 4.2261702199170905,
+    "real_time_mass_gap_floor_fm_inv": 1.1750090731143388,
+    "subluminal_group_velocity_sq_ratio": 0.14381236700810524
+  }
+}

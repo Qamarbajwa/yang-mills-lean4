@@ -1,0 +1,70 @@
+{
+  "certificate": "YM313_DualUVPolymerSeedLawsAndAFThresholdCert",
+  "probe": "Probe 63",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (first-principles 4D SU(3) RG flow proving |R k| <= R_0 * (80/81)^k across crossover as a -> 0, L -> infty)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "fib_seed_action_ceiling_ln3_over_2phi": 0.3394898674,
+  "unit_seed_action_ceiling_ln3_over_162": 0.0067815573,
+  "R0_fib_max": 0.27396495,
+  "R0_unit_max": 0.00547265,
+  "beta_uv_fib_threshold": 2.09287419,
+  "beta_uv_unit_threshold": 14.80784338,
+  "beta_uv_sample_6p0_seed_action": 0.0413057547,
+  "beta_5_perturbed_at_beta6": 3.15610924,
+  "fugacity_w5_at_beta6": 0.54057204,
+  "pontryagin_p5_at_beta6": 0.52610408,
+  "seed_box_purity_u0_at_beta6": 0.0019762596,
+  "eight_neighbor_adjoint_factor_at_beta6": 0.5999037277,
+  "dual_shell_accumulation_sweep": [
+    {
+      "N_shells": 1,
+      "fib_cumulative_R_tot": 0.2739649471,
+      "fib_action_shift": 0.3394898674,
+      "unit_cumulative_R_tot": 0.0054726493,
+      "unit_action_shift": 0.0067815573,
+      "half_log3_tolerance": 0.5493061443
+    },
+    {
+      "N_shells": 5,
+      "fib_cumulative_R_tot": 0.4365664488,
+      "fib_action_shift": 0.5409811999,
+      "unit_cumulative_R_tot": 0.0266959008,
+      "unit_action_shift": 0.0330808299,
+      "half_log3_tolerance": 0.5493061443
+    },
+    {
+      "N_shells": 10,
+      "fib_cumulative_R_tot": 0.4399022395,
+      "fib_action_shift": 0.5451148205,
+      "unit_cumulative_R_tot": 0.051784096,
+      "unit_action_shift": 0.064169435,
+      "half_log3_tolerance": 0.5493061443
+    },
+    {
+      "N_shells": 50,
+      "fib_cumulative_R_tot": 0.4399279244,
+      "fib_action_shift": 0.5451466486,
+      "unit_cumulative_R_tot": 0.205090471,
+      "unit_action_shift": 0.2541425009,
+      "half_log3_tolerance": 0.5493061443
+    },
+    {
+      "N_shells": 200,
+      "fib_cumulative_R_tot": 0.4399279244,
+      "fib_action_shift": 0.5451466486,
+      "unit_cumulative_R_tot": 0.4063293361,
+      "unit_action_shift": 0.5035121971,
+      "half_log3_tolerance": 0.5493061443
+    }
+  ]
+}

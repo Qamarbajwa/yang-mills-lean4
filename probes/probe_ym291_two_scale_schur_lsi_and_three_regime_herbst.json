@@ -1,0 +1,107 @@
+{
+  "probe": "Probe 42: YM291 Two-Scale Schur LSI, Whirlpool ZAMO Horizon Split, 3-Regime Herbst OS0' & Open Premise B",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (5-shell crossover polymer wall & non-perturbative Premises A-D)"
+  },
+  "suite1_schur_and_whirlpool_zamo_split": {
+    "critical_K": 1.414214,
+    "subcritical_all_positive_definite": true,
+    "supercritical_all_saddle": true,
+    "whirlpool_ym_neg_gtt_lab": -0.955,
+    "whirlpool_ym_zamo_lapse_sq": 1.25,
+    "whirlpool_ergo_neg_gtt_lab": -1.495,
+    "whirlpool_ergo_zamo_lapse_sq": 0.71,
+    "lorentzian_square_completion_err": 7.105427357601002e-15,
+    "schur_phase_sweep": [
+      {
+        "sqrt_lambda_KS": 0.0,
+        "lambda_KS": 0.0,
+        "min_eigenvalue": 1.25,
+        "schur_effective_rho": 1.25
+      },
+      {
+        "sqrt_lambda_KS": 0.25,
+        "lambda_KS": 0.0625,
+        "min_eigenvalue": 1.030507,
+        "schur_effective_rho": 1.171875
+      },
+      {
+        "sqrt_lambda_KS": 0.5,
+        "lambda_KS": 0.25,
+        "min_eigenvalue": 0.69656,
+        "schur_effective_rho": 0.9375
+      },
+      {
+        "sqrt_lambda_KS": 0.75,
+        "lambda_KS": 0.5625,
+        "min_eigenvalue": 0.35,
+        "schur_effective_rho": 0.546875
+      },
+      {
+        "sqrt_lambda_KS": 0.95,
+        "lambda_KS": 0.9025,
+        "min_eigenvalue": 0.070148,
+        "schur_effective_rho": 0.121875
+      },
+      {
+        "sqrt_lambda_KS": 1.05,
+        "lambda_KS": 1.1025,
+        "min_eigenvalue": -0.070201,
+        "schur_effective_rho": -0.128125
+      },
+      {
+        "sqrt_lambda_KS": 1.25,
+        "lambda_KS": 1.5625,
+        "min_eigenvalue": -0.351408,
+        "schur_effective_rho": -0.703125
+      },
+      {
+        "sqrt_lambda_KS": 1.5,
+        "lambda_KS": 2.25,
+        "min_eigenvalue": -0.703526,
+        "schur_effective_rho": -1.5625
+      }
+    ],
+    "pass": true
+  },
+  "suite2_deep_uv_amplification_telescoping": {
+    "mu_uv": 2.25,
+    "exact_limit_16C0_div_16_minus_mu": 1.163636363636,
+    "sum_K30": 1.163636363636,
+    "sum_K60": 1.163636363636,
+    "plateau_err_K30": 0.0,
+    "plateau_err_K60": 0.0,
+    "raw_delta4_sum_K60": 6.824675426743171e+91,
+    "pass": true
+  },
+  "suite3_three_regime_su3_os0_closure": {
+    "sigma_total_sq": 0.443091,
+    "herbst_half_laplace_ceiling": 1.248004,
+    "measured_max_exp_pos": 1.015856,
+    "measured_max_exp_neg": 1.016751,
+    "C_3reg_envelope": 2.496008,
+    "max_multipoint_os0_factorial_ratio": 0.0479,
+    "pass": true
+  },
+  "suite4_open_premise_b_and_rankine_core": {
+    "time_gap_delta": 0.25,
+    "ir_shift_m0": 0.5,
+    "max_grid_correlator_weight": 1958.625053,
+    "analytic_open_premise_b_ceiling": 1958.625053,
+    "rankine_core_vorticity_const_err": 1.7763568394002505e-15,
+    "pass": true
+  },
+  "suite5_fibonacci_zamo_redshift_and_seam_audit": {
+    "max_fib_continued_fraction_err": 2.220446049250313e-16,
+    "golden_ratio_convergence_err_k20": 3.732536946188247e-09,
+    "redshift_n4_suppression_verified": true,
+    "linear_closed_seam_flux_sum": 0.0,
+    "quadratic_seam_variance_sum_positive": 208.825425,
+    "pass": true
+  },
+  "all_checks_pass": true
+}

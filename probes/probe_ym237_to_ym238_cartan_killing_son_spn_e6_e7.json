@@ -1,0 +1,24 @@
+{
+  "probe": "probe_ym237_to_ym238_cartan_killing_son_spn_e6_e7",
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_sec": 0.5157,
+  "all_pass": true,
+  "ym237_son_spn": {
+    "son_n5_to_n16_min_gap": 4.0,
+    "n17_pigeonhole_collision_min_ev": 0.0
+  },
+  "ym238_exceptional_e6_78d": {
+    "dim": 78,
+    "comm_err": 3.268183195649516e-15,
+    "zero_modes": 0,
+    "lambda_min": 3.0
+  },
+  "ym238_exceptional_e7_133d": {
+    "dim": 133,
+    "comm_err": 7.054461684617346e-15,
+    "zero_modes": 0,
+    "lambda_min": 1.0
+  }
+}

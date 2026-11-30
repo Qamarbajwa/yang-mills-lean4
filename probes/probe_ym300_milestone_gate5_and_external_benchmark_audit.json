@@ -1,0 +1,47 @@
+{
+  "certificate": "YM300_MilestoneThreeHundredGate5SynthesisAndExternalBenchmarkAlignmentCert",
+  "probe": "Probe 50",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "clay_millennium_mass_gap_status": "STRICTLY OPEN",
+    "false_positive_gate_triggered": false
+  },
+  "external_benchmark_alignment": {
+    "Piazza_Shen_arXiv_2610_35286": {
+      "dimension": 2,
+      "bianchi_cube_constraints_unit_cell": 0,
+      "volume_uniform_lsi_all_beta": true
+    },
+    "OpenAI_YM_20261028_Gross_Jaffe_Report": {
+      "dimension": 4,
+      "uv_scaling_limit_wightman_existence": "subsequential_compactness",
+      "mass_gap_and_infinite_volume_uniqueness": "OPEN"
+    },
+    "YangMillsBlueprint_YM101_YM300": {
+      "verified_certificates": 293,
+      "build_jobs": 4013,
+      "su3_8d_milnor_ricci": 1.5,
+      "unit_4cell_bianchi_of_bianchi_reduction": "8_cubes -> 7_constraints vs 17_loops",
+      "periodic_2_pow_4_block_split": "49_loops (>=73.5 Ricci/Weyl, 98 at Z3) vs 47_bianchi",
+      "remaining_gate5_locks": [
+        "Lock 1 (Premise A): Uniform 5-shell 4D Otto-Reznikoff coset bound K_block^2 < rho_int * rho_coarse across beta in [0.20, 6.0]",
+        "Lock 2 (Premises C & D): First-principles polymer remainder bound |R_k| <= R0 * q^k as a -> 0 landing p_pierce in [1/4, 2/3]",
+        "Lock 3 (Premise B): First-principles lattice Kogut-Susskind operator-energy constant C_UV as a -> 0"
+      ]
+    }
+  },
+  "five_shell_loop_schur_floor": 0.04746094,
+  "three_regime_herbst_sigma_loop": 3.02366255,
+  "os0_prime_factorial_bounds_n1_to_6": [
+    5.837206,
+    23.348822,
+    140.092933,
+    1120.743465,
+    11207.43465,
+    134489.215797
+  ],
+  "all_checks_pass": true
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "probe_ym263_hierarchical_b2x2_schur_collar_and_obligation_reduction",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "elapsed_seconds": 2.682,
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "all_pass": true,
+  "hierarchical_b2x2_l12_schur_collar": {
+    "lattice_sites_l12": 20736,
+    "bloch_superblocks": 81,
+    "superblock_dim": 256,
+    "crossover_couplings_tested": 16,
+    "baniewicz_b2x2_vs_b4_max_err": 1.777835450037754e-15,
+    "dense_l6_1296_vs_bloch_err": 1.2434497875801753e-14,
+    "max_inter_superblock_collar_ratio": 5.621485019607999e-05,
+    "dobrushin_1_over_182_budget": 0.005494505494505495,
+    "collar_safety_factor_over_budget": 97.7412,
+    "min_supercoarse_spectral_gap": 10.359588
+  },
+  "ym263_obligation_reductions": {
+    "uv_scales_tested": 4096,
+    "s4_nontriviality_violations": 0,
+    "two_point_positivity_violations": 0,
+    "symanzik_bound_violations": 0,
+    "symanzik_2pp_splitting_at_2_minus_16": 2.8153740102268622e-11
+  }
+}

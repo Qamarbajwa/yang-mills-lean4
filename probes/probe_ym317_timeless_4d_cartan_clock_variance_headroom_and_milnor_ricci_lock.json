@@ -1,0 +1,49 @@
+{
+  "certificate": "YM317_Timeless4DCartanClockVarianceHeadroomAndMilnorRicci16ShellLockCert",
+  "probe": "Probe 67",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "cartan_clock_vector_sum_abs": 0.0,
+  "pontryagin_mu_max_headroom": 0.02952229364622222,
+  "beta_uv_at_K16": 15.27042504599414,
+  "variance_headroom_sweep": [
+    {
+      "mu": 0.037037037037037035,
+      "available_headroom_2_over_9_minus_mu2": 0.22085048010973934,
+      "sample_var": 0.11042524005486967,
+      "E_chi2": 0.11179698216735252,
+      "expected_adjoint_chi8": 0.0007716049382715806
+    },
+    {
+      "mu": 0.25,
+      "available_headroom_2_over_9_minus_mu2": 0.1597222222222222,
+      "sample_var": 0.0798611111111111,
+      "E_chi2": 0.1423611111111111,
+      "expected_adjoint_chi8": 0.03515625
+    },
+    {
+      "mu": 0.4,
+      "available_headroom_2_over_9_minus_mu2": 0.06222222222222218,
+      "sample_var": 0.03111111111111109,
+      "E_chi2": 0.19111111111111112,
+      "expected_adjoint_chi8": 0.09000000000000002
+    },
+    {
+      "mu": 0.438976,
+      "available_headroom_2_over_9_minus_mu2": 0.02952229364622222,
+      "sample_var": 0.01476114682311111,
+      "E_chi2": 0.2074610753991111,
+      "expected_adjoint_chi8": 0.10839370982399998
+    }
+  ]
+}

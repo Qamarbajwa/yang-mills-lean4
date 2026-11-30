@@ -1,0 +1,19 @@
+{
+  "probe_id": "probe_ym158",
+  "stage": "YM408",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+  "pdf_write_deferred_per_user_directive": true,
+  "metrics": {
+    "target_lake_build_jobs": 4121,
+    "twisted_vortex_sector_share": "728/729",
+    "untwisted_toron_sector_share": "1/729",
+    "canonical_lattice_string_tension_floor": "10/81",
+    "deconfined_toron_string_tension": "0",
+    "sector_averaged_string_tension_floor": "7280/59049",
+    "sample_4d_wilson_area_action": "10/27"
+  },
+  "all_assertions_passed": true
+}

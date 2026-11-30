@@ -1,0 +1,27 @@
+{
+  "certificate": "YM360_MilestoneSixDecalogueMasterSynthesisAndO3O4OpenAIYMBenchmarkDossierCert",
+  "probe": "Probe 110",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "verified_certificate_range": "YM101-YM360 (4,073 Lean 4 build jobs, 0 sorry, Probes 1-110)",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1: three irreducible continuum 4D SU(3) measure barriers remain open and unsolved)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "false_positive_gate_triggered": false,
+  "six_decalogue_summary": {
+    "ym356_derived_p_LF_1_over_6561": 0.00015241579027587258,
+    "ym357_shooting_terminal_H": 6.0,
+    "ym357_rough_island_covering_ceiling": 0.3333333333333333,
+    "ym358_pythagorean_5step_norm": 1.0,
+    "ym358_symanzik_a4_step_ratio": 0.0625,
+    "ym359_off_diagonal_ren_var_ceiling": 2.0390400000000004,
+    "ym359_os0_prime_ren_moment_ceiling": 2.2837325779998103,
+    "ym359_multiscale_kl_ceiling": 0.09746588693957114,
+    "ym360_real_time_mass_gap_fm_inv": 4.2261702199170905,
+    "ym360_mass_gap_floor_fm_inv": 1.1750090731143388
+  }
+}

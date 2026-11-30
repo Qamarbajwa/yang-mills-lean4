@@ -1,0 +1,20 @@
+{
+  "certificate": "YM349_Explicit3Plus1DRelativisticMassShellHyperboloidAndLorentzGroupVelocityBoundCert",
+  "probe": "Probe 99",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "rest_mass_gap_fm_inv": 4.2261702199170905,
+  "mass_gap_floor_fm_inv": 1.1750090731143388,
+  "rest_frame_energy_sq": 17.86051472771407,
+  "floor_energy_sq": 1.3806463219010174,
+  "max_hyperboloid_invariant_err_3k": 2.1316282072803006e-14,
+  "max_group_velocity_sq_over_c_sq_3k": 0.9663456627809125,
+  "strictly_subluminal_inside_light_cone": true
+}

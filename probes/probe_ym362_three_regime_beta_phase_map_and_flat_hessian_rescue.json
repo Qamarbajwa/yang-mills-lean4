@@ -1,0 +1,73 @@
+{
+  "certificate": "YM362_ThreeRegimeBetaPhaseMapAndMilnorRicciRescueOfFlatHessianSaddleCert",
+  "probe": "Probe 112",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "flat_hessian_rescued_var_8_over_81": 0.09876543209876543,
+  "flat_hessian_rescued_seed_64_over_729": 0.0877914951989026,
+  "three_regime_beta_phase_map": [
+    {
+      "beta": 0.0,
+      "regime": "Regime_I_Strong_Disorder_Cao_Nissim_Sheffield",
+      "var_cmr": 0.09876543209876543,
+      "r0_mr": 0.0877914951989026,
+      "eta_bch_15pair": 1.316872427983539
+    },
+    {
+      "beta": 0.1,
+      "regime": "Regime_I_Strong_Disorder_Cao_Nissim_Sheffield",
+      "var_cmr": 0.09070294784580499,
+      "r0_mr": 0.07404322273126937,
+      "eta_bch_15pair": 1.1106483409690406
+    },
+    {
+      "beta": 0.2,
+      "regime": "Regime_I_Strong_Disorder_Cao_Nissim_Sheffield",
+      "var_cmr": 0.08385744234800839,
+      "r0_mr": 0.06328863573434595,
+      "eta_bch_15pair": 0.9493295360151893
+    },
+    {
+      "beta": 1.0,
+      "regime": "Regime_II_Quantum_Crossover_Bridge_Rung5C",
+      "var_cmr": 0.05228758169934641,
+      "r0_mr": 0.024605920799692427,
+      "eta_bch_15pair": 0.3690888119953864
+    },
+    {
+      "beta": 3.102992,
+      "regime": "Regime_II_Quantum_Crossover_Bridge_Rung5C",
+      "var_cmr": 0.026279877329737408,
+      "r0_mr": 0.006215687572194415,
+      "eta_bch_15pair": 0.09323531358291623
+    },
+    {
+      "beta": 6.0,
+      "regime": "Regime_II_Quantum_Crossover_Bridge_Rung5C",
+      "var_cmr": 0.015594541910331383,
+      "r0_mr": 0.002188707636537738,
+      "eta_bch_15pair": 0.03283061454806607
+    },
+    {
+      "beta": 8.0,
+      "regime": "Regime_III_Weak_UV_Peierls_Boundary_Rung5C1_5D1",
+      "var_cmr": 0.0121765601217656,
+      "r0_mr": 0.0013344175475907508,
+      "eta_bch_15pair": 0.02001626321386126
+    },
+    {
+      "beta": 12.0,
+      "regime": "Regime_III_Weak_UV_Peierls_Boundary_Rung5C1_5D1",
+      "var_cmr": 0.008465608465608464,
+      "r0_mr": 0.0006449987402368354,
+      "eta_bch_15pair": 0.00967498110355253
+    }
+  ]
+}

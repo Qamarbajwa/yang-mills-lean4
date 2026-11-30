@@ -1,0 +1,35 @@
+{
+  "certificate": "YM355_MilestoneHypothesis41FourSubRungCompleteReductionAndContinuumDossierCert",
+  "probe": "Probe 105",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "verified_certificate_range": "YM101-YM355 (4,068 Lean 4 build jobs, 0 sorry, Probes 1-105)",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1: untruncated a->0, L->inf 4D SU(3) Wilson-Haar continuum path integral & R^4 Wightman reconstruction)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "false_positive_gate_triggered": false,
+  "four_sub_rung_summary": {
+    "rung5c1_peierls_ceiling_vs_headroom": [
+      0.029436026936026937,
+      0.029522293646222223
+    ],
+    "rung5c2_eta_bch_crossover_range": [
+      0.03283061454806607,
+      0.9493295360151893
+    ],
+    "rung5c2_eps_bch_vs_ym344_threshold": [
+      0.0005471769091344345,
+      0.0006858710562414266
+    ],
+    "rung5c2_untruncated_rayleigh_floor": 0.015432098765432098,
+    "rung5d1_infinite_uv_seed_ceiling_6148_over_204687": 0.03003610390498664,
+    "rung5d2_k_uniform_smeared_var_ceiling": 1.4400000000000004,
+    "rung5d2_k_uniform_os0_prime_moment_ceiling": 1.7917629080071988,
+    "rung5d2_real_time_mass_gap_fm_inv": 4.2261702199170905,
+    "rung5d2_subluminal_vg_over_c_sq": 0.14381236700810524
+  }
+}

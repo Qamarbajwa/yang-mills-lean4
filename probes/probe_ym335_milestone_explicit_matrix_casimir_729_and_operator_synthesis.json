@@ -1,0 +1,25 @@
+{
+  "certificate": "YM335_MilestoneExplicitMatrixCasimir729PartitionAndNBlockOperatorSynthesisCert",
+  "probe": "Probe 85",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "false_positive_gate_triggered": false,
+  "scalar_center_rejected_as_expected": true,
+  "cartan_clock_accepted_as_expected": true,
+  "pillar_ym331_pass": true,
+  "pillar_ym332_pass": true,
+  "pillar_ym333_pass": true,
+  "pillar_ym334_pass": true,
+  "var_beta_at_beta6": 0.015594541910331383,
+  "var_headroom_ceiling": 0.029522293646222223,
+  "max_fluct_adj8_across_window": 0.8746502343769826,
+  "mass_gap_floor_ln_4096_625": 1.8800145169829423,
+  "min_mass_gap_across_window": 3.293242148421123
+}

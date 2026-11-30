@@ -1,0 +1,49 @@
+{
+  "certificate": "YM378_Explicit4DWilsonAreaLawStringTensionAndLinearQuarkConfinementPotentialCert",
+  "probe": "Probe 128",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "deconfined_toron_string_tension": 0.0,
+  "confining_string_tension_fm_inv2": 0.6603390968620454,
+  "string_tension_floor_fm_inv2": 0.18359516767411543,
+  "max_dyadic_scale_drift_K0_to_K12": 0.0,
+  "linear_confining_potential_sweep": [
+    {
+      "R_separation_fm": 0.5,
+      "V_conf_fm_inv": 0.3301695484310227,
+      "V_floor_fm_inv": 0.09179758383705772
+    },
+    {
+      "R_separation_fm": 1.0,
+      "V_conf_fm_inv": 0.6603390968620454,
+      "V_floor_fm_inv": 0.18359516767411543
+    },
+    {
+      "R_separation_fm": 1.6,
+      "V_conf_fm_inv": 1.0565425549792726,
+      "V_floor_fm_inv": 0.2937522682785847
+    },
+    {
+      "R_separation_fm": 2.5,
+      "V_conf_fm_inv": 1.6508477421551135,
+      "V_floor_fm_inv": 0.4589879191852886
+    },
+    {
+      "R_separation_fm": 4.0,
+      "V_conf_fm_inv": 2.6413563874481816,
+      "V_floor_fm_inv": 0.7343806706964617
+    },
+    {
+      "R_separation_fm": 5.0,
+      "V_conf_fm_inv": 3.301695484310227,
+      "V_floor_fm_inv": 0.9179758383705772
+    }
+  ]
+}

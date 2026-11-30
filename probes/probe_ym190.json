@@ -1,0 +1,32 @@
+{
+  "probe_id": "probe_ym190",
+  "stage": "YM440",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-projective-limit (Tier 1B)",
+  "open_horizon_lock": "STRICTLY OPEN (Tier 2: Hypothesis 4.1 Frechet Haar path-integral equivalence)",
+  "pdf_write_deferred_per_user_directive": true,
+  "metrics": {
+    "tetradeca_decalogue_certificates": 140,
+    "tier1a_verified_finite_certificates": 338,
+    "tier1b_verified_projective_limit_certificates": 10,
+    "total_workspace_certificates": 348,
+    "target_lake_build_jobs": 4153,
+    "sorry_count": 0,
+    "free_defect_hypothesis_binders_in_tier1b": 0,
+    "barrier_1_unconditional_derived_variance": "654106/31668003",
+    "barrier_1_unconditional_reserve": "68556172791857/7731446044921875",
+    "barrier_2_unconditional_infinite_rg_limit": "233637206/710468577",
+    "barrier_2_unconditional_rg_reserve": "3185653/710468577",
+    "barrier_3_all_729_infinite_borel_limit": "169971712/1780623",
+    "symanzik_infinite_cauchy_envelope": "16/15",
+    "rational_log_spectral_gap_floor": "15/8",
+    "all_729_sector_weyl_string_tension_floor": "196750/1594323",
+    "three_tier_epistemic_boundary": {
+      "Tier_1A_Verified_Finite": "YM101-YM430 (338 certs)",
+      "Tier_1B_Verified_Projective_Limit": "YM431-YM440 (10 certs, K->infty, a_K->0, N->infty)",
+      "Tier_2_Hypothesis_4_1": "STRICTLY OPEN (Frechet Haar path-integral equivalence)"
+    }
+  },
+  "all_assertions_passed": true
+}

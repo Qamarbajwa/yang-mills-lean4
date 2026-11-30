@@ -1,0 +1,23 @@
+{
+  "certificate": "YM365_MilestoneRelativisticBudgetBetaPhaseMapFractionalRemainderAndOSSynthesisCert",
+  "probe": "Probe 115",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "verified_certificate_range": "YM101-YM365 (4,078 Lean 4 build jobs, 0 sorry, Probes 1-115)",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1: three irreducible continuum 4D SU(3) measure barriers remain open and unsolved)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "false_positive_gate_triggered": false,
+  "ym361_unit_budget_sum": 1.0,
+  "ym361_quantum_boundary_tunneling_amp": 0.22313016014842982,
+  "ym362_flat_hessian_rescued_var_8_over_81": 0.09876543209876543,
+  "ym362_crossover_bch_ceiling_8000_over_8427": 0.9493295360151893,
+  "ym363_np_fractional_total_var_2506_over_124659": 0.02010284054901772,
+  "ym363_pontryagin_headroom": 0.029522293646222223,
+  "ym364_os0_prime_ren_moment_ceiling": 2.2837325779998103,
+  "ym365_mass_gap_floor_fm_inv": 1.1750090731143388
+}

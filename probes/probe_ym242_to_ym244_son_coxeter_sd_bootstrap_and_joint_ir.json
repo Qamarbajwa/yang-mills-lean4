@@ -1,0 +1,89 @@
+{
+  "probe": "probe_ym242_to_ym244_son_coxeter_sd_bootstrap_and_joint_ir",
+  "author": "Qamar Munawer",
+  "date": "2026-11-27",
+  "methodology": "ai is being used as a tool",
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.823,
+  "all_pass": true,
+  "ym242_all_son_signed_coxeter_clifford": {
+    "commuting_so17_decompositions_with_zero_mode": 9,
+    "tested_ranks": "SO(3)..SO(26)",
+    "total_zero_modes_pair_and_quad": 0,
+    "max_det_minus_one_err": 0.0,
+    "max_orthogonality_err": 0.0,
+    "so17_minimal_pair_gap": 0.04093306,
+    "so17_four_link_gap": 0.44205082,
+    "min_n_sq_times_pair_gap": 11.099428,
+    "quad_gaps_sample": {
+      "SO(3)": 4.87689437,
+      "SO(10)": 1.07486455,
+      "SO(16)": 0.40065284,
+      "SO(17)": 0.44205082,
+      "SO(18)": 0.44505719,
+      "SO(24)": 0.21479509,
+      "SO(26)": 0.28704727
+    }
+  },
+  "ym243_schwinger_dyson_coupled_loop_bootstrap": {
+    "grid_points": 1048576,
+    "psd_cone_area_fraction": 0.666689,
+    "sd_coupled_ribbon_area_fraction": 0.008006,
+    "area_compression_factor": 83.27,
+    "exact_sd_max_feasible_u_p": 0.780774,
+    "ym243_analytic_ceiling_4_over_4_plus_gamma": 0.8,
+    "analytic_ceiling_violations": 0
+  },
+  "ym244_joint_szz_ricci_and_dobrushin_windows": {
+    "all_cartan_killing_windows_valid": true,
+    "windows": {
+      "SU(2)": {
+        "beta_joint": "1/24",
+        "K_SZZ_at_beta_joint": "1/4",
+        "dobrushin_18_sum": "3/8"
+      },
+      "SU(3)": {
+        "beta_joint": "1/16",
+        "K_SZZ_at_beta_joint": "3/8",
+        "dobrushin_18_sum": "9/16"
+      },
+      "SO(17)": {
+        "beta_joint": "10/91",
+        "K_SZZ_at_beta_joint": "1125/364",
+        "dobrushin_18_sum": "90/91"
+      },
+      "Sp(2)": {
+        "beta_joint": "1/16",
+        "K_SZZ_at_beta_joint": "3/8",
+        "dobrushin_18_sum": "9/16"
+      },
+      "G2": {
+        "beta_joint": "1/12",
+        "K_SZZ_at_beta_joint": "1/2",
+        "dobrushin_18_sum": "3/4"
+      },
+      "F4": {
+        "beta_joint": "10/91",
+        "K_SZZ_at_beta_joint": "579/364",
+        "dobrushin_18_sum": "90/91"
+      },
+      "E6": {
+        "beta_joint": "10/91",
+        "K_SZZ_at_beta_joint": "213/91",
+        "dobrushin_18_sum": "90/91"
+      },
+      "E7": {
+        "beta_joint": "10/91",
+        "K_SZZ_at_beta_joint": "699/182",
+        "dobrushin_18_sum": "90/91"
+      },
+      "E8": {
+        "beta_joint": "10/91",
+        "K_SZZ_at_beta_joint": "1245/182",
+        "dobrushin_18_sum": "90/91"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "probe": "Probe 37 (YM282) & Layer 1 PDE Operator Closure: Concrete SU(3) Schwartz Smearing + 3D Leray/Biot-Savart/Weak-Strong",
+  "author": "Qamar Munawer",
+  "date": "2026-11-28",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_lock": "status: verified-finite | open_horizon_lock: STRICTLY OPEN",
+  "elapsed_seconds": 0.0394,
+  "partA_ym282_concrete_su3_wilson_schwartz": {
+    "su3_samples": 4096,
+    "partition_Z_in_0_1": 0.00988,
+    "unit_expectation_val": 1.0,
+    "plaquette_defect_expectation": 0.607985,
+    "gauge_conjugation_max_err": 9.43689570931383e-16,
+    "schwartz_4d_smearing_linearity_err": 2.168404344971009e-19,
+    "tared_vacuum_smearing_val": 0.0
+  },
+  "partB_ns_leray_biot_savart_weak_strong": {
+    "fourier_modes_tested": 32767,
+    "leray_divergence_max_err": 2.1316282072803006e-14,
+    "leray_idempotence_max_err": 1.0243274055213821e-15,
+    "leray_parseval_rel_err": 3.445276941903419e-16,
+    "biot_savart_curl_inversion_rel_err": 2.5617513004085653e-16,
+    "sobolev_lagrange_gain_rel_err": 3.450868179321243e-16,
+    "weak_strong_ediff_upper_bound": 0.0
+  },
+  "all_checks_pass": true
+}

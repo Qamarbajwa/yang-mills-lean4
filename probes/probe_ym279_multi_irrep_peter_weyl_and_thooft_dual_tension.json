@@ -1,0 +1,160 @@
+{
+  "probe": "Probe 34 - YM279 Multi-Irrep Peter-Weyl Character Enclosures & 't Hooft Dual Tension Pincer",
+  "author": "Qamar Munawer",
+  "date": "2026-11-28",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_lock": "status: verified-finite | open_horizon_lock: STRICTLY OPEN",
+  "device": "CPU",
+  "elapsed_seconds": 2.8941,
+  "suite1_and_2_multi_irrep_and_dual_tension": [
+    {
+      "beta": 6.0,
+      "grid_M": 4096,
+      "u3_interval": [
+        0.4086359,
+        0.4364878
+      ],
+      "u6_interval": [
+        0.1293547,
+        0.1426237
+      ],
+      "u8_interval": [
+        0.154909,
+        0.1696721
+      ],
+      "u10_interval": [
+        0.0303766,
+        0.0397536
+      ],
+      "hierarchy_u3_gt_higher": true,
+      "higher_tail_1plaq_hi": 3.8639332,
+      "higher_tail_4plaq_glued_hi": 0.011645557,
+      "dual_magnetic_tension_sigma_M": 1.950866,
+      "tomboulis_yaffe_electric_tension_lb_sigma_E": 0.106613,
+      "joint_dual_tension_sum": 2.057479
+    },
+    {
+      "beta": 3.8,
+      "grid_M": 2048,
+      "u3_interval": [
+        0.248997,
+        0.279858
+      ],
+      "u6_interval": [
+        0.0452883,
+        0.0590577
+      ],
+      "u8_interval": [
+        0.0586285,
+        0.0737354
+      ],
+      "u10_interval": [
+        0.0021974,
+        0.0141282
+      ],
+      "hierarchy_u3_gt_higher": true,
+      "higher_tail_1plaq_hi": 1.5811396,
+      "higher_tail_4plaq_glued_hi": 0.000383255,
+      "dual_magnetic_tension_sigma_M": 0.82839,
+      "tomboulis_yaffe_electric_tension_lb_sigma_E": 0.327564,
+      "joint_dual_tension_sum": 1.155954
+    },
+    {
+      "beta": 2.0,
+      "grid_M": 2048,
+      "u3_interval": [
+        0.1218427,
+        0.1354873
+      ],
+      "u6_interval": [
+        0.0092796,
+        0.0154312
+      ],
+      "u8_interval": [
+        0.0135129,
+        0.0200588
+      ],
+      "u10_interval": [
+        0.0,
+        0.0040809
+      ],
+      "hierarchy_u3_gt_higher": true,
+      "higher_tail_1plaq_hi": 0.4272628,
+      "higher_tail_4plaq_glued_hi": 1.981e-06,
+      "dual_magnetic_tension_sigma_M": 0.22884,
+      "tomboulis_yaffe_electric_tension_lb_sigma_E": 0.596592,
+      "joint_dual_tension_sum": 0.825432
+    },
+    {
+      "beta": 0.8,
+      "grid_M": 1024,
+      "u3_interval": [
+        0.0425755,
+        0.0523037
+      ],
+      "u6_interval": [
+        0.0,
+        0.0039675
+      ],
+      "u8_interval": [
+        5.2e-05,
+        0.0047909
+      ],
+      "u10_interval": [
+        0.0,
+        0.0025646
+      ],
+      "hierarchy_u3_gt_higher": true,
+      "higher_tail_1plaq_hi": 0.1372292,
+      "higher_tail_4plaq_glued_hi": 8e-09,
+      "dual_magnetic_tension_sigma_M": 0.033335,
+      "tomboulis_yaffe_electric_tension_lb_sigma_E": 0.725411,
+      "joint_dual_tension_sum": 0.758746
+    },
+    {
+      "beta": 0.2,
+      "grid_M": 1024,
+      "u3_interval": [
+        0.0101728,
+        0.0124471
+      ],
+      "u6_interval": [
+        0.0,
+        0.0006419
+      ],
+      "u8_interval": [
+        0.0,
+        0.0007017
+      ],
+      "u10_interval": [
+        0.0,
+        0.0006197
+      ],
+      "hierarchy_u3_gt_higher": true,
+      "higher_tail_1plaq_hi": 0.0257104,
+      "higher_tail_4plaq_glued_hi": 0.0,
+      "dual_magnetic_tension_sigma_M": 0.002024,
+      "tomboulis_yaffe_electric_tension_lb_sigma_E": 0.748483,
+      "joint_dual_tension_sum": 0.750508
+    }
+  ],
+  "suite3_six_staple_bkar_budget": {
+    "num_transverse_staples": 6,
+    "eta_per_staple": 0.032,
+    "six_eta_total": 0.192,
+    "basin_budget_1_minus_theta_eps_star": 0.22124,
+    "trajectory_8_directional_steps": [
+      0.02,
+      0.199358,
+      0.26534,
+      0.289613,
+      0.298543,
+      0.301828,
+      0.303036,
+      0.303481,
+      0.303644
+    ],
+    "stays_in_basin": true
+  },
+  "all_checks_pass": true
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "probe_ym230_to_ym231_hopfion_two_donuts_and_window_cover",
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_sec": 0.2625,
+  "all_pass": true,
+  "ym230_hopf_fibration_and_optical_hopfion": {
+    "gauss_linking_number_two_donuts": 1.000001,
+    "min_3d_fiber_separation": 0.828427,
+    "hopf_norm_sq_err": 1.2212453270876722e-15,
+    "u1_phase_fiber_invariance_err": 8.326672684688674e-16,
+    "null_hopfion_e_dot_b_err": 2.6645352591003757e-15,
+    "null_hopfion_e2_minus_b2_err": 7.105427357601002e-15,
+    "poynting_causal_saturation_err": 8.526512829121202e-14
+  },
+  "ym231_window_cover_and_joint_continuum_envelope": {
+    "beta_window": [
+      0.5,
+      4.0
+    ],
+    "mesh_subintervals": 1400,
+    "certified_continuous_upper_bound": 0.64225,
+    "strict_contraction_margin_below_one": 0.35775,
+    "joint_symanzik_luscher_defects": [
+      0.07346534,
+      0.01523209,
+      0.00387424,
+      0.00100841,
+      7.931e-05
+    ]
+  }
+}

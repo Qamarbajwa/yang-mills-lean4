@@ -1,0 +1,73 @@
+{
+  "certificate": "YM347_ExplicitDyadicDimensionalTransmutationAndPhysicalScaleInvarianceCert",
+  "probe": "Probe 97",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "invariant_physical_seed_box_length_fm": 1.6,
+  "invariant_physical_mass_gap_fm_inv": 4.2261702199170905,
+  "max_L_phys_drift_K0_to_K16": 0.0,
+  "max_m_gap_drift_K0_to_K16": 0.0,
+  "dyadic_dimensional_transmutation_sweep": [
+    {
+      "K": 0,
+      "N_K_cells": 2,
+      "a_K_fm": 0.8,
+      "L_phys_fm": 1.6,
+      "beta_K": 6.0,
+      "R0_milnor_ricci_K": 0.002188707636537738,
+      "physical_mass_gap_fm_inv": 4.2261702199170905
+    },
+    {
+      "K": 2,
+      "N_K_cells": 8,
+      "a_K_fm": 0.2,
+      "L_phys_fm": 1.6,
+      "beta_K": 7.158803130749267,
+      "R0_milnor_ricci_K": 0.001619190519661592,
+      "physical_mass_gap_fm_inv": 4.2261702199170905
+    },
+    {
+      "K": 4,
+      "N_K_cells": 32,
+      "a_K_fm": 0.05,
+      "L_phys_fm": 1.6,
+      "beta_K": 8.317606261498534,
+      "R0_milnor_ricci_K": 0.0012461597762627138,
+      "physical_mass_gap_fm_inv": 4.2261702199170905
+    },
+    {
+      "K": 8,
+      "N_K_cells": 512,
+      "a_K_fm": 0.003125,
+      "L_phys_fm": 1.6,
+      "beta_K": 10.635212522997069,
+      "R0_milnor_ricci_K": 0.0008033913480083571,
+      "physical_mass_gap_fm_inv": 4.2261702199170905
+    },
+    {
+      "K": 12,
+      "N_K_cells": 8192,
+      "a_K_fm": 0.0001953125,
+      "L_phys_fm": 1.6,
+      "beta_K": 12.952818784495605,
+      "R0_milnor_ricci_K": 0.0005606434460457299,
+      "physical_mass_gap_fm_inv": 4.2261702199170905
+    },
+    {
+      "K": 16,
+      "N_K_cells": 131072,
+      "a_K_fm": 1.220703125e-05,
+      "L_phys_fm": 1.6,
+      "beta_K": 15.27042504599414,
+      "R0_milnor_ricci_K": 0.0004133444687207337,
+      "physical_mass_gap_fm_inv": 4.2261702199170905
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "probe": "probe_ym239_to_ym241_rational_enclosures_and_loop_bootstrap",
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_sec": 0.1294,
+  "all_pass": true,
+  "ym240_exact_rational_arithmetic": {
+    "bessel_ratio_strict_quarter_bound_200_pts": true,
+    "dobrushin_18_neighbor_max_rational": "90/91",
+    "dobrushin_exact_slack": "1/91",
+    "pade_crossover_ceiling_exact": "321/500",
+    "pade_crossover_slack_exact": "179/500"
+  },
+  "ym239_makeenko_migdal_3x3_sdp_cone": {
+    "grid_pairs_tested": 1048576,
+    "psd_feasible_area_fraction": 0.666689,
+    "bootstrap_bound_violations": 0
+  }
+}

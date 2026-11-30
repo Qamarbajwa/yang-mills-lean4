@@ -1,0 +1,72 @@
+{
+  "certificate": "YM326_IntervalBasedOneLoopLandingDyadicProjectiveInvarianceAndFinalBoundarySynthesisCert",
+  "probe": "Probe 76",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "delta_poly_beta6": 0.21968711664778998,
+  "open_landing_interval_width": 0.6592380553725299,
+  "window_fraction_open": 0.6000643376852718,
+  "real_time_mass_gap_floor_fm_inv": 1.1750090731143388,
+  "interval_landing_sweep": [
+    {
+      "offset_from_midpoint": -0.3,
+      "s_1loop": 3.5451430103383843,
+      "s_pert_min": 3.3254558936905942,
+      "s_pert_max": 3.7648301269861744
+    },
+    {
+      "offset_from_midpoint": 0.0,
+      "s_1loop": 3.845143010338384,
+      "s_pert_min": 3.625455893690594,
+      "s_pert_max": 4.064830126986174
+    },
+    {
+      "offset_from_midpoint": 0.3,
+      "s_1loop": 4.145143010338384,
+      "s_pert_min": 3.9254558936905943,
+      "s_pert_max": 4.364830126986174
+    }
+  ],
+  "dyadic_projective_sweep": [
+    {
+      "K": 0,
+      "N_refined": 8,
+      "action_invariant": 4.064830126986174,
+      "symanzik_anisotropy_err": 0.01328125
+    },
+    {
+      "K": 1,
+      "N_refined": 16,
+      "action_invariant": 4.064830126986174,
+      "symanzik_anisotropy_err": 0.0033203125
+    },
+    {
+      "K": 2,
+      "N_refined": 32,
+      "action_invariant": 4.064830126986174,
+      "symanzik_anisotropy_err": 0.000830078125
+    },
+    {
+      "K": 4,
+      "N_refined": 128,
+      "action_invariant": 4.064830126986174,
+      "symanzik_anisotropy_err": 5.18798828125e-05
+    },
+    {
+      "K": 8,
+      "N_refined": 2048,
+      "action_invariant": 4.064830126986174,
+      "symanzik_anisotropy_err": 2.0265579223632812e-07
+    }
+  ]
+}

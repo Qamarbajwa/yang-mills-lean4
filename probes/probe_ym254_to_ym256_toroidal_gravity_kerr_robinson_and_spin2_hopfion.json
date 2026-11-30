@@ -1,0 +1,49 @@
+{
+  "probe": "Probe 19 \u2014 Toroidal Gravity: Kerr Ring/Ergotorus, Penrose-Robinson Congruence & Spin-2 Weyl Hopfions",
+  "author": "Qamar Munawer",
+  "date": "2026-11-28",
+  "methodology_note": "ai is being used as a tool",
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.3021,
+  "all_pass": true,
+  "ym254_kerr_ring_and_ergotorus": {
+    "grid_points": 1048576,
+    "ring_radius_err": 4.440892098500626e-16,
+    "kerr_schild_quartic_err": 0.0,
+    "polar_north_pinch_err": 0.0,
+    "polar_south_pinch_err": 0.0,
+    "min_belt_thickness": 0.0,
+    "extremal_equator_thickness": 1.0,
+    "horizon_gtt_identity_err": 7.771561172376096e-16,
+    "min_interior_gtt_numerator": 2.3576922636436848e-08
+  },
+  "ym255_robinson_congruence_and_clifford_tori": {
+    "null_rays_tested": 262144,
+    "focal_ring_radius_a": 1.2,
+    "major_radius_R": 1.5,
+    "minor_radius_r0": 0.9,
+    "null_speed_err": 2.220446049250313e-16,
+    "throat_identity_err": 1.0658141036401503e-14,
+    "min_impact_radius": 1.1999999999999997,
+    "conserved_lz": 0.7200000000000001,
+    "conserved_lz_err": 6.661338147750939e-16,
+    "torus_quartic_err": 2.842170943040401e-14,
+    "min_torus_hole_radius": 0.5999999999999999
+  },
+  "ym256_spin2_weyl_hopfion_double_copy": {
+    "voxels_3d": 884736,
+    "em_orthogonality_max_err": 1.1102230246251565e-16,
+    "em_null_amplitude_max_err": 3.3306690738754696e-16,
+    "weyl_tendex_trace_max_err": 3.885780586188048e-16,
+    "weyl_vortex_trace_max_err": 1.8041124150158794e-16,
+    "ym250_scalar_a1_proj_max_err": 1.2952601953960158e-16,
+    "petrov_type_n_norm_diff_max_err": 4.440892098500626e-16,
+    "petrov_pontryagin_max_err": 1.6653345369377348e-16,
+    "bel_robinson_4x_u_em_sq_max_err": 1.3322676295501878e-15,
+    "spin1_hopf_phase_winding": 1.0,
+    "spin2_weyl_phase_winding": 2.0,
+    "quadratic_helicity_ratio": 4.0
+  }
+}

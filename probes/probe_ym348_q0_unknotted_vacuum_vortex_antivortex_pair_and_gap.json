@@ -1,0 +1,19 @@
+{
+  "certificate": "YM348_ExplicitQ0UnknottedVacuumVortexAntivortexPairActionFloorAndGapProtectionCert",
+  "probe": "Probe 98",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "max_global_topological_charge_Q_plus_add_Q_minus": 0.0,
+  "min_observed_vortex_antivortex_pair_action_2k": 4.000010438780904,
+  "exact_q0_pair_action_floor": 4.0,
+  "q0_center_vortex_piercing_p_w": 0.5437112181095285,
+  "q0_real_time_mass_gap_fm_inv": 4.2261702199170905,
+  "q0_mass_gap_floor_fm_inv": 1.1750090731143388
+}

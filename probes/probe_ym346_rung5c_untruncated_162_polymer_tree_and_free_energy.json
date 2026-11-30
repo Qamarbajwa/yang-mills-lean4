@@ -1,0 +1,28 @@
+{
+  "certificate": "YM346_ExplicitRung5CUntruncated162PolymerTreeAndCrossoverFreeEnergyConvergenceCert",
+  "probe": "Probe 96",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "untruncated_step_ratio_161_over_162": 0.9938271604938271,
+  "tree_sum_D500": 154.67266986656134,
+  "tree_sum_D2000": 161.99932198704298,
+  "exact_162_tree_ceiling": 162.0,
+  "max_coupling_shift_128_over_361": 0.3545706371191136,
+  "calib_324_lhs_vs_29241_over_64": [
+    365.4537094295303,
+    456.890625
+  ],
+  "untruncated_action_shift_vs_half_ln3": [
+    0.4195011465086465,
+    0.5493061443340549
+  ],
+  "real_time_mass_gap_fm_inv": 2.4566149335929452,
+  "mass_gap_floor_fm_inv": 1.1750090731143388
+}

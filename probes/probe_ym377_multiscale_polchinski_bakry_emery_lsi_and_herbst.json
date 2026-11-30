@@ -1,0 +1,68 @@
+{
+  "certificate": "YM377_MultiscalePolchinskiBakryEmeryLogSobolevCompositionAndHerbstSubGaussianCert",
+  "probe": "Probe 127",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "local_lsi_strong_cap_2_over_3": 0.6666666666666666,
+  "local_lsi_at_beta6_2_over_19": 0.10526315789473684,
+  "multiscale_lsi_ceiling_478_over_3591": 0.13311055416318573,
+  "herbst_sub_gaussian_mgf_ceiling": 1.1289601552602606,
+  "multiscale_lsi_uv_sweep": [
+    {
+      "K_uv_shells": 0,
+      "c_lsi_renormalized": 0.10526315789473684,
+      "rational_ceiling_478_over_3591": 0.13311055416318573,
+      "herbst_sub_gaussian_mgf": 1.100672165392864,
+      "herbst_mgf_ceiling": 1.1289601552602606
+    },
+    {
+      "K_uv_shells": 1,
+      "c_lsi_renormalized": 0.10713504507040573,
+      "rational_ceiling_478_over_3591": 0.13311055416318573,
+      "herbst_sub_gaussian_mgf": 1.102551247024411,
+      "herbst_mgf_ceiling": 1.1289601552602606
+    },
+    {
+      "K_uv_shells": 5,
+      "c_lsi_renormalized": 0.11252104394466562,
+      "rational_ceiling_478_over_3591": 0.13311055416318573,
+      "herbst_sub_gaussian_mgf": 1.1079758602331566,
+      "herbst_mgf_ceiling": 1.1289601552602606
+    },
+    {
+      "K_uv_shells": 25,
+      "c_lsi_renormalized": 0.12235718369432025,
+      "rational_ceiling_478_over_3591": 0.13311055416318573,
+      "herbst_sub_gaussian_mgf": 1.1179514898122125,
+      "herbst_mgf_ceiling": 1.1289601552602606
+    },
+    {
+      "K_uv_shells": 100,
+      "c_lsi_renormalized": 0.12817909074577585,
+      "rational_ceiling_478_over_3591": 0.13311055416318573,
+      "herbst_sub_gaussian_mgf": 1.1238982207553228,
+      "herbst_mgf_ceiling": 1.1289601552602606
+    },
+    {
+      "K_uv_shells": 1000,
+      "c_lsi_renormalized": 0.1307865455471655,
+      "rational_ceiling_478_over_3591": 0.13311055416318573,
+      "herbst_sub_gaussian_mgf": 1.126571826510023,
+      "herbst_mgf_ceiling": 1.1289601552602606
+    },
+    {
+      "K_uv_shells": 5000,
+      "c_lsi_renormalized": 0.13104731426865085,
+      "rational_ceiling_478_over_3591": 0.13311055416318573,
+      "herbst_sub_gaussian_mgf": 1.1268395605096673,
+      "herbst_mgf_ceiling": 1.1289601552602606
+    }
+  ]
+}

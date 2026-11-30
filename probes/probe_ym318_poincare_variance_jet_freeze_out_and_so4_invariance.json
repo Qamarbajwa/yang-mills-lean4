@@ -1,0 +1,53 @@
+{
+  "certificate": "YM318_PoincareMilnorRicciVarianceControlJetToHadronFreezeOutAndSO4RotationalInvarianceCert",
+  "probe": "Probe 68",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "suite1_pass": true,
+  "suite2_pass": true,
+  "suite3_pass": true,
+  "poincare_beta_threshold": 0.6170441818973549,
+  "hot_jet_8_chi8_factor": 2.15,
+  "cold_hadron_8_chi8_factor": 0.734299357184,
+  "cold_hadron_D20_tree": 3.7558165567726864,
+  "so4_norm_rot_err": 2.220446049250313e-16,
+  "hopf_X3_invariance_err": 5.551115123125783e-17,
+  "symanzik_anisotropy_N100": 8.499999999999999e-05,
+  "poincare_variance_sweep": [
+    {
+      "beta": 0.6170441818973549,
+      "poincare_var_bound": 0.02952229364622222,
+      "headroom": 0.02952229364622222,
+      "E_chi2": 0.2222222222222222,
+      "adjoint_chi8": 0.125
+    },
+    {
+      "beta": 20.0,
+      "poincare_var_bound": 0.0029069767441860465,
+      "headroom": 0.02952229364622222,
+      "E_chi2": 0.19560690532018604,
+      "adjoint_chi8": 0.0950577684852093
+    },
+    {
+      "beta": 25.0,
+      "poincare_var_bound": 0.0023584905660377358,
+      "headroom": 0.02952229364622222,
+      "E_chi2": 0.19505841914203773,
+      "adjoint_chi8": 0.09444072153479244
+    },
+    {
+      "beta": 50.0,
+      "poincare_var_bound": 0.0012135922330097086,
+      "headroom": 0.02952229364622222,
+      "E_chi2": 0.1939135208090097,
+      "adjoint_chi8": 0.09315271091013591
+    }
+  ]
+}

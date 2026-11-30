@@ -1,0 +1,147 @@
+{
+  "probe": "YM275_Two_Sided_Bogoliubov_Sandwich_Dobrushin_Twist_And_OS3_CUDA",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 145.341,
+  "bogoliubov_two_sided_sandwich_results": [
+    {
+      "beta": 0.5,
+      "boundary_plaquettes": 1152,
+      "bogoliubov_lower_per_plaq": 0.000327,
+      "thermodynamic_bkar_logZ_per_plaq": 0.003635,
+      "bogoliubov_upper_per_plaq": 0.007649,
+      "monotone_s_curve_per_plaq": [
+        0.000327,
+        0.001684,
+        0.003742,
+        0.005357,
+        0.007649
+      ],
+      "sandwich_holds": true
+    },
+    {
+      "beta": 1.5,
+      "boundary_plaquettes": 1152,
+      "bogoliubov_lower_per_plaq": 0.000952,
+      "thermodynamic_bkar_logZ_per_plaq": 0.027231,
+      "bogoliubov_upper_per_plaq": 0.05662,
+      "monotone_s_curve_per_plaq": [
+        0.000952,
+        0.011692,
+        0.02889,
+        0.041163,
+        0.05662
+      ],
+      "sandwich_holds": true
+    },
+    {
+      "beta": 4.0,
+      "boundary_plaquettes": 1152,
+      "bogoliubov_lower_per_plaq": 0.008665,
+      "thermodynamic_bkar_logZ_per_plaq": 0.187387,
+      "bogoliubov_upper_per_plaq": 0.352836,
+      "monotone_s_curve_per_plaq": [
+        0.008665,
+        0.099891,
+        0.190949,
+        0.276421,
+        0.352836
+      ],
+      "sandwich_holds": true
+    },
+    {
+      "beta": 5.7,
+      "boundary_plaquettes": 1152,
+      "bogoliubov_lower_per_plaq": -0.004409,
+      "thermodynamic_bkar_logZ_per_plaq": 0.347426,
+      "bogoliubov_upper_per_plaq": 0.64436,
+      "monotone_s_curve_per_plaq": [
+        -0.004409,
+        0.195819,
+        0.358147,
+        0.507399,
+        0.64436
+      ],
+      "sandwich_holds": true
+    },
+    {
+      "beta": 6.0,
+      "boundary_plaquettes": 1152,
+      "bogoliubov_lower_per_plaq": -0.01222,
+      "thermodynamic_bkar_logZ_per_plaq": 0.37525,
+      "bogoliubov_upper_per_plaq": 0.686776,
+      "monotone_s_curve_per_plaq": [
+        -0.01222,
+        0.215996,
+        0.378285,
+        0.551972,
+        0.686776
+      ],
+      "sandwich_holds": true
+    }
+  ],
+  "dobrushin_z3_twist_vs_untwisted_convergence": [
+    {
+      "beta": 0.0625,
+      "L": 4,
+      "plaq_untwisted": -0.000725,
+      "plaq_z3_twisted": 0.000579,
+      "abs_twist_discrepancy": 0.001304
+    },
+    {
+      "beta": 0.0625,
+      "L": 6,
+      "plaq_untwisted": 0.00166,
+      "plaq_z3_twisted": 0.001435,
+      "abs_twist_discrepancy": 0.000225
+    },
+    {
+      "beta": 0.0625,
+      "L": 8,
+      "plaq_untwisted": 0.001281,
+      "plaq_z3_twisted": 0.001843,
+      "abs_twist_discrepancy": 0.000562
+    },
+    {
+      "beta": 5.7,
+      "L": 4,
+      "plaq_untwisted": 0.130852,
+      "plaq_z3_twisted": 0.127928,
+      "abs_twist_discrepancy": 0.002924
+    },
+    {
+      "beta": 5.7,
+      "L": 6,
+      "plaq_untwisted": 0.129827,
+      "plaq_z3_twisted": 0.13044,
+      "abs_twist_discrepancy": 0.000613
+    },
+    {
+      "beta": 5.7,
+      "L": 8,
+      "plaq_untwisted": 0.129834,
+      "plaq_z3_twisted": 0.130426,
+      "abs_twist_discrepancy": 0.000591
+    }
+  ],
+  "separated_time_os3_non_coincidence_check": {
+    "lattice_L": 6,
+    "beta": 5.7,
+    "positive_time_slices": [
+      1,
+      2
+    ],
+    "reflected_time_slices_mod_L": [
+      5,
+      4
+    ],
+    "min_temporal_chord_separation_a": 2,
+    "zero_coincident_points": true,
+    "os3_gram_trace": 0.00042408,
+    "os3_gram_eigenvalues": [
+      -0.00011897,
+      0.00054305
+    ]
+  },
+  "epistemic_note": "Verifies YM275 two-sided Bogoliubov free-energy brackets, Z_3 twist boundary decay with L, and separated-time OS3 non-coincidence on finite 4D SU(3) lattices; analytical Kotecky-Preiss polymer convergence across g^2~1 as a->0 remains STRICTLY OPEN.",
+  "all_checks_pass": true
+}

@@ -1,0 +1,26 @@
+{
+  "probe_id": "probe_ym119",
+  "stage": "YM369",
+  "source_receipt": "probe_ym369_concrete_hilbert_os_reflection_gram_and_wightman_transfer.json",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "certificate": "YM369_ConcreteHilbertSpaceOSReflectionGramMatrixAndWightmanMassShellTransferCert",
+  "probe": "Probe 119",
+  "author": "Qamar Munawer",
+  "date": "2026-11-30",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "n_modes_os_hilbert": 32,
+  "min_excited_gram_positivity_500": 0.007742005555859244,
+  "max_excited_contraction_ratio": 0.0008305415001385296,
+  "u0_ceiling_625_over_4096": 0.152587890625,
+  "wightman_real_time_mass_gap_fm_inv": 4.2261702199170905,
+  "subluminal_group_velocity_sq_ratio": 0.11188177082803857,
+  "relativistic_unit_budget_sum": 1.0,
+  "all_assertions_passed": true
+}

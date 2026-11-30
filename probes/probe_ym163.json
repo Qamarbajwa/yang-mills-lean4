@@ -1,0 +1,16 @@
+{
+  "probe_id": "probe_ym163",
+  "stage": "YM413",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+  "pdf_write_deferred_per_user_directive": true,
+  "metrics": {
+    "target_lake_build_jobs": 4126,
+    "polchinski_gribov_reserve_margin": "1/189",
+    "rg_geometric_series_multiplier": "4096/3471",
+    "residual_scale0_gribov_threshold": "1157/258048"
+  },
+  "all_assertions_passed": true
+}

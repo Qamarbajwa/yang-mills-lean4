@@ -1,0 +1,19 @@
+{
+  "probe_id": "probe_ym157",
+  "stage": "YM407",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+  "pdf_write_deferred_per_user_directive": true,
+  "metrics": {
+    "target_lake_build_jobs": 4120,
+    "polchinski_multiscale_lsi_ceiling": "478/3591",
+    "seven_bianchi_kl_ceiling": "700/3591",
+    "allowable_gribov_bianchi_margin": "497/3591",
+    "combined_bianchi_polchinski_envelope": "62/189",
+    "rough_island_covering_ceiling": "1/3",
+    "polchinski_gribov_reserve_margin": "1/189"
+  },
+  "all_assertions_passed": true
+}

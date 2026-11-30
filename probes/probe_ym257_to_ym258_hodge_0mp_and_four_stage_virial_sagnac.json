@@ -1,0 +1,36 @@
+{
+  "probe": "Probe 20 \u2014 YM257 4D Hodge 0-+ Projectors & YM258 4-Stage Virial Equivalence + c^-4 Kerr Sagnac",
+  "author": "Qamar Munawer",
+  "date": "2026-11-28",
+  "methodology_note": "ai is being used as a tool",
+  "status": "verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.2534,
+  "all_pass": true,
+  "ym257_hodge_self_dual_and_0mp_pseudoscalar": {
+    "samples": 262144,
+    "star_involution_err": 0.0,
+    "projector_algebra_err": 0.0,
+    "parity_sd_asd_swap_err": 0.0,
+    "trace_sd": 3.0,
+    "trace_asd": 3.0,
+    "pontryagin_ident_err": 3.552713678800501e-15,
+    "chiral_diff_err": 1.0658141036401503e-14,
+    "parity_0mp_flip_err": 0.0,
+    "parity_0pp_even_err": 0.0,
+    "bogomolnyi_bound_violations": 0
+  },
+  "ym258_virial_equivalence_and_kerr_sagnac_c4": {
+    "pockets_tested": 262144,
+    "unconfined_rad_43_rel_err": 5.918498839402547e-16,
+    "unconfined_rad_2x_rel_err": 5.538650448573704e-16,
+    "confined_virial_equivalence_rel_err": 0.0,
+    "earth_kerr_path_shift_nm": 28.5936,
+    "earth_kerr_time_shift_as": 95.3781,
+    "earth_kinematic_sagnac_ns": 207.3861,
+    "kerr_to_kinematic_ratio": 4.5990592859944915e-10,
+    "dim_bridge_rel_err": 0.0,
+    "ratio_formula_rel_err": 1.1241165871029859e-16
+  }
+}

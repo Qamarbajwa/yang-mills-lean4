@@ -1,0 +1,28 @@
+{
+  "probe_id": "probe_ym160",
+  "stage": "YM410",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-finite",
+  "open_horizon_lock": "STRICTLY OPEN (Hypothesis 4.1)",
+  "pdf_write_deferred_per_user_directive": true,
+  "metrics": {
+    "hendeca_decalogue_certificates": 110,
+    "total_workspace_certificates": 318,
+    "target_lake_build_jobs": 4123,
+    "sorry_count": 0,
+    "primary_glueball_multiplicity": 7,
+    "polchinski_multiscale_lsi_ceiling": "478/3591",
+    "combined_bianchi_polchinski_envelope": "1178/3591",
+    "polchinski_gribov_reserve_margin": "1/189",
+    "sector_averaged_string_tension_floor": "7280/59049",
+    "herbst_sub_gaussian_quadratic_proxy": "239/3591",
+    "herbst_weighted_borel_composite_index": "54820864/8629173",
+    "world_open_barriers_strictly_open": {
+      "Barrier_1_Rung_5C": "STRICTLY OPEN",
+      "Barrier_2_Rung_5D1": "STRICTLY OPEN",
+      "Barrier_3_Rung_5D2": "STRICTLY OPEN"
+    }
+  },
+  "all_assertions_passed": true
+}

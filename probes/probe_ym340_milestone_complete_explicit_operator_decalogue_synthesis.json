@@ -1,0 +1,48 @@
+{
+  "certificate": "YM340_MilestoneCompleteExplicitOperatorMatrixCochainVandermondeSpectralSynthesisCert",
+  "probe": "Probe 90",
+  "author": "Qamar Munawer",
+  "date": "2026-11-29",
+  "methodology_note": "ai is being used as a tool",
+  "epistemic_status": {
+    "status": "verified-finite",
+    "open_horizon_lock": "STRICTLY OPEN",
+    "open_horizon_note": "Hypothesis 4.1 uniform (a -> 0, L -> infinity) Wilson-Haar continuum limit remains STRICTLY OPEN",
+    "pdf_write_deferred_per_user_directive": true
+  },
+  "all_checks_pass": true,
+  "false_positive_gate_triggered": false,
+  "scalar_center_rejected": true,
+  "unknotted_q0_distinguished": true,
+  "decade_pillars_pass": {
+    "ym331_matrix_trace": true,
+    "ym332_gell_mann_casimir": true,
+    "ym333_729_partition": true,
+    "ym334_n_block_coercivity": true,
+    "ym335_milestone_synthesis": true,
+    "ym336_cochain_bianchi_rank_nullity": true,
+    "ym337_weyl_vandermonde_27_peak": true,
+    "ym338_spectral_expansion_clustering": true,
+    "ym339_bogomolny_and_3stage_exit": true
+  },
+  "key_metrics": {
+    "t42_svd_ranks": [
+      15,
+      45,
+      45,
+      15
+    ],
+    "t42_betti": [
+      1,
+      4,
+      6,
+      4,
+      1
+    ],
+    "weyl_peak": 27.000000000000007,
+    "weyl_entropy_3ln3": 3.295836866004329,
+    "spectral_max_exp_violation": 0.0,
+    "bogomolny_min_action_ge1": 2.174811897913883,
+    "mass_gap_floor_ln_4096_625": 1.8800145169829423
+  }
+}

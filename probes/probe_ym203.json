@@ -1,0 +1,16 @@
+{
+  "probe_id": "probe_ym203",
+  "stage": "YM453",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_status": "status: verified-projective-limit (Tier 1B)",
+  "open_horizon_lock": "STRICTLY OPEN (Tier 2: Hypothesis 4.1 Frechet Haar path-integral equivalence)",
+  "pdf_write_deferred_per_user_directive": true,
+  "metrics": {
+    "target_lake_build_jobs": 4166,
+    "dyadic_cauchy_window_sum_k2_m1": "1/256",
+    "symanzik_cauchy_tail_k2": "1/240",
+    "transfer_contraction_u0": "625/4096"
+  },
+  "all_assertions_passed": true
+}
