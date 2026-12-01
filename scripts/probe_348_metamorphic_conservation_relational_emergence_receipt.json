@@ -1,0 +1,48 @@
+{
+  "authors": "Qamar Munawer",
+  "coupled_2body_min_gw_luminosity": 5.172191590301628,
+  "coupled_horizon_plasma_min_bz_power": 163.39950226826656,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "isolated_1body_blandford_znajek_power": 0.0,
+  "isolated_1body_gw_luminosity": 0.0,
+  "lock1_unitary_trace_max_error": 1.1102230246251565e-15,
+  "metamorphic_5channel_16step_max_energy_drift": 1.4210854715202004e-14,
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.MetamorphicConservationAndRelationalMultiBodyEmergenceBochner",
+  "n_samples": 262144,
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_348_metamorphic_conservation_and_relational_multi_body_emergence_bochner",
+  "reduced_mass_harmonic_sum_max_error": 5.551115123125783e-17,
+  "relational_cocycle_energy_conservation_max_error": 1.7763568394002505e-15,
+  "relational_simplex_thresholds": {
+    "N=1": {
+      "pairs_C_N_2": 0,
+      "tetrahedra_C_N_4": 0,
+      "triplets_C_N_3": 0
+    },
+    "N=2": {
+      "pairs_C_N_2": 1,
+      "tetrahedra_C_N_4": 0,
+      "triplets_C_N_3": 0
+    },
+    "N=3": {
+      "pairs_C_N_2": 3,
+      "tetrahedra_C_N_4": 0,
+      "triplets_C_N_3": 1
+    },
+    "N=4": {
+      "pairs_C_N_2": 6,
+      "tetrahedra_C_N_4": 1,
+      "triplets_C_N_3": 4
+    }
+  },
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "two_zone_bochner_measure_sum": 1.0,
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}
