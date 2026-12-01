@@ -1,0 +1,83 @@
+{
+  "probe_id": "Probe_335",
+  "stage": "Left_Hand_Side_PhysicalMechanism_Module_VIII_4D_Donut_MultiRoll_Z3_Holonomy",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "alexander_4d_donut_topology": {
+    "loop_1d_codimension_in_4d": 3,
+    "linking_2d_surface_dim": 2,
+    "transverse_3d_slice_intersection_dim": 0,
+    "torus_4d_betti_numbers": [
+      1,
+      4,
+      6,
+      4,
+      1
+    ],
+    "torus_4d_euler_characteristic": 0,
+    "internal_2d_plaquettes_over_1d_loops_ratio": "72/45 = 8/5"
+  },
+  "multiroll_w_1_to_6_benchmarks": {
+    "w_1_rolls": {
+      "triality_mod_3": 1,
+      "physical_channel": "1-Roll Quark (3) [CONFINED]",
+      "z3_center_averaged_holonomy_magnitude": 0.0,
+      "unaveraged_holonomy_magnitude": 2.999514,
+      "passes_through_3d_slices_wL": 4,
+      "transfer_3d_l2_damping_factor": 0.135754665601,
+      "clamped_2d_area_string_action": 3.547773
+    },
+    "w_2_rolls": {
+      "triality_mod_3": 2,
+      "physical_channel": "2-Roll Diquark (3_bar) [CONFINED ALONE / PAIRS WITH 1-ROLL]",
+      "z3_center_averaged_holonomy_magnitude": 0.0,
+      "unaveraged_holonomy_magnitude": 2.998055,
+      "passes_through_3d_slices_wL": 8,
+      "transfer_3d_l2_damping_factor": 0.018429329232439333,
+      "clamped_2d_area_string_action": 7.095547
+    },
+    "w_3_rolls": {
+      "triality_mod_3": 0,
+      "physical_channel": "3-Roll Singlet (1) [SURVIVES Z_3]",
+      "z3_center_averaged_holonomy_magnitude": 2.995624916467,
+      "unaveraged_holonomy_magnitude": 2.995625,
+      "passes_through_3d_slices_wL": 12,
+      "transfer_3d_l2_damping_factor": 0.0025018674272005354,
+      "clamped_2d_area_string_action": 10.64332
+    },
+    "w_4_rolls": {
+      "triality_mod_3": 1,
+      "physical_channel": "1-Roll Quark (3) [CONFINED]",
+      "z3_center_averaged_holonomy_magnitude": 0.0,
+      "unaveraged_holonomy_magnitude": 2.992226,
+      "passes_through_3d_slices_wL": 16,
+      "transfer_3d_l2_damping_factor": 0.0003396401759576429,
+      "clamped_2d_area_string_action": 14.191094
+    },
+    "w_5_rolls": {
+      "triality_mod_3": 2,
+      "physical_channel": "2-Roll Diquark (3_bar) [CONFINED ALONE / PAIRS WITH 1-ROLL]",
+      "z3_center_averaged_holonomy_magnitude": 0.0,
+      "unaveraged_holonomy_magnitude": 2.98786,
+      "passes_through_3d_slices_wL": 20,
+      "transfer_3d_l2_damping_factor": 4.6107738511794616e-05,
+      "clamped_2d_area_string_action": 17.738867
+    },
+    "w_6_rolls": {
+      "triality_mod_3": 0,
+      "physical_channel": "3-Roll Singlet (1) [SURVIVES Z_3]",
+      "z3_center_averaged_holonomy_magnitude": 2.982531365488,
+      "unaveraged_holonomy_magnitude": 2.982531,
+      "passes_through_3d_slices_wL": 24,
+      "transfer_3d_l2_damping_factor": 6.259340623287027e-06,
+      "clamped_2d_area_string_action": 21.286641
+    }
+  },
+  "simultaneous_2roll_plus_1roll_singlet_trace": 2.995625,
+  "fundamental_string_tension_floor_float": 0.8869433671434089,
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "fe729d2bded60c7b7d17bfca876ab71e3750aedfe069022bc5856c384528a640"
+}

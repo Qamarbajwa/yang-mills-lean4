@@ -1,0 +1,59 @@
+{
+  "probe_id": "Probe_334",
+  "stage": "Left_Hand_Side_PhysicalMechanism_Module_VII_Singlet_SWAP_And_Tanner_Decoupling",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "singlet_swap_9x9_projector_algebra": {
+    "swap_involution_error": 0.0,
+    "swap_decomposition_error": 0.0,
+    "diquark_3bar_idempotence_error": 0.0,
+    "sextet_6_idempotence_error": 0.0,
+    "diquark_sextet_orthogonality_error": 0.0,
+    "trace_w_swap": 3.0,
+    "trace_p_3bar_diquark_rank": 3.0,
+    "trace_p_6_sextet_rank": 6.0,
+    "singlet_32_block_rank": 1,
+    "excited_32_slice_correlator_weight": 1.1535544912453865e-07
+  },
+  "tanner_72_check_45_variable_multiblock_decoupling": {
+    "per_loop_hessian_floor": "1397728/1315845",
+    "moore_80_collar_cross_coupling": "64/106386615",
+    "net_tanner_loop_coercivity_exact": "40795464032/38405568015",
+    "net_tanner_loop_coercivity_float": 1.0622278523798054,
+    "volume_scaling_benchmarks": {
+      "B_1_blocks": {
+        "total_internal_loop_variables": 45,
+        "total_internal_plaquette_checks": 72,
+        "global_loop_norm_sq": 0.026668,
+        "net_coupled_tanner_action": 0.028327,
+        "effective_per_loop_stiffness_ratio": 1.062222989
+      },
+      "B_16_blocks": {
+        "total_internal_loop_variables": 720,
+        "total_internal_plaquette_checks": 1152,
+        "global_loop_norm_sq": 0.523149,
+        "net_coupled_tanner_action": 0.555701,
+        "effective_per_loop_stiffness_ratio": 1.062222989
+      },
+      "B_256_blocks": {
+        "total_internal_loop_variables": 11520,
+        "total_internal_plaquette_checks": 18432,
+        "global_loop_norm_sq": 8.505369,
+        "net_coupled_tanner_action": 9.034599,
+        "effective_per_loop_stiffness_ratio": 1.062222989
+      },
+      "B_4096_blocks": {
+        "total_internal_loop_variables": 184320,
+        "total_internal_plaquette_checks": 294912,
+        "global_loop_norm_sq": 134.187423,
+        "net_coupled_tanner_action": 142.536965,
+        "effective_per_loop_stiffness_ratio": 1.062222989
+      }
+    }
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "d88e79e3225386ae149654bcebaca4d48c88f65d0a3781a1d3c085525f532f5d"
+}
