@@ -1,0 +1,65 @@
+{
+  "authors": "Qamar Munawer",
+  "beta_records": [
+    {
+      "beta": 0.2,
+      "exp_collar_ceiling": 0.9995623542675365,
+      "min_tangent_gap": 0.0,
+      "radon_nikodym_integral": 1.0000000000000002,
+      "z_exp": 0.9431009358760517,
+      "z_large": 0.023816178219662223,
+      "z_small": 0.9192847576563895
+    },
+    {
+      "beta": 1.0,
+      "exp_collar_ceiling": 0.997813685837498,
+      "min_tangent_gap": 0.0,
+      "radon_nikodym_integral": 1.0000000000000002,
+      "z_exp": 0.9197801810894053,
+      "z_large": 0.0013009045218654793,
+      "z_small": 0.9184792765675398
+    },
+    {
+      "beta": 2.3,
+      "exp_collar_ceiling": 0.9949786219178728,
+      "min_tangent_gap": 0.0,
+      "radon_nikodym_integral": 1.0,
+      "z_exp": 0.917227819877856,
+      "z_large": 5.544524343887668e-05,
+      "z_small": 0.9171723746344171
+    },
+    {
+      "beta": 4.0,
+      "exp_collar_ceiling": 0.9912833813884818,
+      "min_tangent_gap": 0.0,
+      "radon_nikodym_integral": 1.0,
+      "z_exp": 0.9154685943725556,
+      "z_large": 1.5078259647943775e-06,
+      "z_small": 0.9154670865465908
+    },
+    {
+      "beta": 6.0,
+      "exp_collar_ceiling": 0.9869536059013618,
+      "min_tangent_gap": 1.1102230246251565e-16,
+      "radon_nikodym_integral": 1.0,
+      "z_exp": 0.9134663011457325,
+      "z_large": 2.7633621209285453e-08,
+      "z_small": 0.9134662735121114
+    }
+  ],
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.IntrinsicRealExpWilsonBoltzmannAndPeierlsSuppressionBochner",
+  "n_samples": 262144,
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_340_intrinsic_real_exp_wilson_boltzmann_and_peierls_suppression_bochner",
+  "s_collar": 0.0021887076365377377,
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}

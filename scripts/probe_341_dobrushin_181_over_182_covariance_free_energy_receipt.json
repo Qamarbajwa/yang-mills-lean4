@@ -1,0 +1,160 @@
+{
+  "authors": "Qamar Munawer",
+  "centered_zero_mean_error": 2.548319797638244e-16,
+  "covariance_decay_records": [
+    {
+      "cov_ab": 1.4952631808966314e-05,
+      "d": 0,
+      "dobrushin_bound": 0.00010582225998564809
+    },
+    {
+      "cov_ab": 1.4626701113883283e-05,
+      "d": 4,
+      "dobrushin_bound": 0.00010351559429675596
+    },
+    {
+      "cov_ab": 1.369091990035076e-05,
+      "d": 16,
+      "dobrushin_bound": 9.689291515014962e-05
+    },
+    {
+      "cov_ab": 1.2535671988219607e-05,
+      "d": 32,
+      "dobrushin_bound": 8.87170337088563e-05
+    },
+    {
+      "cov_ab": 1.0509392206260522e-05,
+      "d": 64,
+      "dobrushin_bound": 7.437671498572978e-05
+    }
+  ],
+  "device": "cuda",
+  "dobrushin_ratio": 0.9945054945054945,
+  "dobrushin_saddle_floor": 1.489581559987839,
+  "free_energy_records": [
+    {
+      "L": 4,
+      "beta": 0.2,
+      "f_intensive": 0.04248499147399991,
+      "s_max_per_site": 0.085,
+      "u_intensive": 0.04242482269615762
+    },
+    {
+      "L": 4,
+      "beta": 1.5,
+      "f_intensive": 0.04209395030212428,
+      "s_max_per_site": 0.085,
+      "u_intensive": 0.041642859245793494
+    },
+    {
+      "L": 4,
+      "beta": 3.0,
+      "f_intensive": 0.04164310013758432,
+      "s_max_per_site": 0.085,
+      "u_intensive": 0.04074200298006589
+    },
+    {
+      "L": 4,
+      "beta": 6.0,
+      "f_intensive": 0.04074393207430727,
+      "s_max_per_site": 0.085,
+      "u_intensive": 0.03895040818397641
+    },
+    {
+      "L": 8,
+      "beta": 0.2,
+      "f_intensive": 0.04248499147399991,
+      "s_max_per_site": 0.085,
+      "u_intensive": 0.04242482269615762
+    },
+    {
+      "L": 8,
+      "beta": 1.5,
+      "f_intensive": 0.04209395030212428,
+      "s_max_per_site": 0.085,
+      "u_intensive": 0.041642859245793494
+    },
+    {
+      "L": 8,
+      "beta": 3.0,
+      "f_intensive": 0.04164310013758432,
+      "s_max_per_site": 0.085,
+      "u_intensive": 0.04074200298006589
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "f_intensive": 0.04074393207430727,
+      "s_max_per_site": 0.085,
+      "u_intensive": 0.03895040818397641
+    },
+    {
+      "L": 12,
+      "beta": 0.2,
+      "f_intensive": 0.04248499147399991,
+      "s_max_per_site": 0.085,
+      "u_intensive": 0.04242482269615762
+    },
+    {
+      "L": 12,
+      "beta": 1.5,
+      "f_intensive": 0.04209395030212428,
+      "s_max_per_site": 0.085,
+      "u_intensive": 0.041642859245793494
+    },
+    {
+      "L": 12,
+      "beta": 3.0,
+      "f_intensive": 0.04164310013758432,
+      "s_max_per_site": 0.085,
+      "u_intensive": 0.04074200298006589
+    },
+    {
+      "L": 12,
+      "beta": 6.0,
+      "f_intensive": 0.04074393207430727,
+      "s_max_per_site": 0.085,
+      "u_intensive": 0.03895040818397641
+    },
+    {
+      "L": 16,
+      "beta": 0.2,
+      "f_intensive": 0.04248499147399991,
+      "s_max_per_site": 0.085,
+      "u_intensive": 0.04242482269615762
+    },
+    {
+      "L": 16,
+      "beta": 1.5,
+      "f_intensive": 0.04209395030212428,
+      "s_max_per_site": 0.085,
+      "u_intensive": 0.041642859245793494
+    },
+    {
+      "L": 16,
+      "beta": 3.0,
+      "f_intensive": 0.04164310013758432,
+      "s_max_per_site": 0.085,
+      "u_intensive": 0.04074200298006589
+    },
+    {
+      "L": 16,
+      "beta": 6.0,
+      "f_intensive": 0.04074393207430727,
+      "s_max_per_site": 0.085,
+      "u_intensive": 0.03895040818397641
+    }
+  ],
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "max_telescoping_error": 2.042810365310288e-14,
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Dobrushin181Over182CovarianceAndLogPartitionFreeEnergyBochner",
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_341_dobrushin_181_over_182_covariance_and_log_partition_free_energy_bochner",
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  }
+}

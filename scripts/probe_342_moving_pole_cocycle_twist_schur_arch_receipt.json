@@ -1,0 +1,23 @@
+{
+  "authors": "Qamar Munawer",
+  "bochner_expected_cocycle_twist": 0.9936710957980822,
+  "bochner_expected_radial_escape": 0.006328904201917764,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "max_radial_escape_ratio": 0.018999943622492584,
+  "methodology": "ai is being used as a tool",
+  "min_cocycle_twist_delta": 0.9810000563775074,
+  "module": "YangMillsBlueprint.PhysicalMechanism.MovingPoleCocycleTwistAndSchurCenterWallArchBochner",
+  "moving_pole_gauge_trace_max_error": 2.318213734067276e-15,
+  "n_samples": 262144,
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_342_moving_pole_cocycle_twist_and_schur_center_wall_arch_bochner",
+  "schur_complement_center_stiffness": 2.0371428571428574,
+  "schur_identity_max_error": 1.4210854715202004e-14,
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  }
+}

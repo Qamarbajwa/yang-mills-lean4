@@ -1,0 +1,24 @@
+{
+  "authors": "Qamar Munawer",
+  "bochner_external_u1_expectation": 1.75,
+  "bochner_internal_su3_coiled_expectation": 1.4308663098681906,
+  "boundary_open_color_leakage": 2.6741322718340057e-15,
+  "boundary_singlet_photon_transmission_error": 4.0943002132167226e-15,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.U1OutsideFreePropagationVsSU3InsideDonutConfinementBochner",
+  "n_samples": 262144,
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_344_u1_outside_free_propagation_vs_su3_inside_donut_confinement_bochner",
+  "status": "PASS",
+  "su3_max_radial_escape_fraction": 0.018999987379001163,
+  "su3_min_coiled_fraction": 0.9810000126209989,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "u1_cocycle_twist": 0.0,
+  "u1_su3_matrix_commutator_error": 1.1102230246251565e-16
+}

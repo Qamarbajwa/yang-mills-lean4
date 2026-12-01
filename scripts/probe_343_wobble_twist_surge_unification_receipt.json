@@ -1,0 +1,25 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.WobbleTwistSurgeUnificationAndPin3CenterVortexBochner",
+  "n_samples": 262144,
+  "pdf_write_deferred_per_user_directive": true,
+  "pillar1_wobble_trace_max_error": 3.297661419549934e-15,
+  "pillar1_z3_cyclotomic_error": 8.158439733063109e-16,
+  "pillar2_budding_margin_max_error": 2.220446049250313e-16,
+  "pillar2_min_twist_speed_reinforcement": 1.3389289676979388e-13,
+  "pillar2_sos_identity_max_error": 6.217248937900877e-15,
+  "pillar3_large_zone_partition": 0.0028744093004358664,
+  "pillar3_peierls_collar_ceiling": 0.9945431737700979,
+  "pillar3_radon_nikodym_integral": 1.0,
+  "pillar3_untruncated_two_zone_envelope": 9.18727071630709e-06,
+  "probe_id": "probe_343_wobble_twist_surge_unification_and_pin3_center_vortex_bochner",
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  }
+}
