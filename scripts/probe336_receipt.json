@@ -1,0 +1,35 @@
+{
+  "probe_id": "Probe_336",
+  "stage": "Left_Hand_Side_PhysicalMechanism_Module_IX_Untruncated_Bochner_Small_Large_Peierls_Split",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "two_zone_untruncated_envelope_rationals": {
+    "small_field_dyadic_45loop_core_bound": "3/349432",
+    "single_cell_peierls_8gen_factor": "1/6561",
+    "large_field_80_hypercollar_peierls_bound": "622784/1034680755285",
+    "combined_untruncated_two_zone_envelope": "3321662924543/361550565680748120",
+    "combined_untruncated_envelope_float": 9.187270716307089e-06
+  },
+  "gpu_65536_untruncated_bochner_integral_add_benchmarks": {
+    "small_field_fraction_sampled": 0.7996,
+    "large_field_excursion_fraction_sampled": 0.2004,
+    "partition_of_unity_max_error": 0.0,
+    "measure_theory_integral_add_error": 0.0,
+    "bochner_small_field_integral": 3.4111881080342795e-06,
+    "bochner_large_field_peierls_integral": 6.128671517791796e-08,
+    "bochner_untruncated_total_defect": 3.4724748232121975e-06
+  },
+  "untruncated_physical_observables": {
+    "os4_electric_transfer_gap": 1.995619112,
+    "glueball_0pp_mass_gap": 0.285088445,
+    "glueball_2pp_mass_gap": 1.425442223,
+    "glueball_0mp_mass_gap": 1.785088445,
+    "fundamental_string_tension": 0.886941828,
+    "os2_reflection_positivity_floor": 0.99780782
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "9dc9c4c3dc8864ded60517ee5b675547c52a89c792901ce9baade80b591dbed4"
+}
