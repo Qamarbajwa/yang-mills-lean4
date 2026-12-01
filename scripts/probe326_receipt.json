@@ -1,0 +1,42 @@
+{
+  "probe_id": "Probe_326",
+  "stage": "YM683_YM690_Triad_Subslab_Ricci_Weyl_Sync_And_Grand_32_Decalogue_Milestone_YM690",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "triad_subslab_invariants": {
+    "hollow_eye_7sewing_share_448_over_2025": "448/2025",
+    "hollow_eye_38internal_share_2432_over_2025": "2432/2025",
+    "riemann_per_subslab_349432_half": "1/2",
+    "riemann_two_subslab_variance_margin": "1600223/3200450",
+    "phase_c21_8layer_defect_float": 0.000817821303164305,
+    "phase_c21_8layer_lsi_reserve_float": 2.4029949191688292e-05,
+    "cuda_10component_weyl_double_copy_norm_sq": 2.0102776132352487
+  },
+  "milestone_ym690_ledger": {
+    "baseline_commit_ym670": "3e20f66",
+    "decalogues_completed": 32,
+    "certificate_range": "YM101-YM690",
+    "tier_1a_certificates": 338,
+    "tier_1b_certificates": 260,
+    "total_certificates": 598,
+    "lake_build_jobs": 4403,
+    "yangmillsblueprint_theorems": 1056,
+    "total_ast_audited_theorems": 1368,
+    "required_nonempty_structs": 237,
+    "print_axioms_checks": 1336,
+    "sorryAx_count": 0,
+    "probes_completed": 326,
+    "tier2_premise_id": 122,
+    "tier2_premise_name": "SeventeenthGenerationLuscherWeiszMultiLevelCorrelatorTier2Premise",
+    "tier2_three_obligations": {
+      "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+      "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+      "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+    },
+    "tier2_hypothesis_4_1_status": "STRICTLY_OPEN"
+  },
+  "status": "PASS",
+  "sha256": "c9a57990da218be1491d73c670d7d95c7d4a31c6171922c990a7749a0891c3dc"
+}

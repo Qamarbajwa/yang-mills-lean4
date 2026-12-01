@@ -1,0 +1,25 @@
+{
+  "probe_id": "Probe_324",
+  "stage": "YM671_YM678_Luscher_Weisz_Multi_Level_Subslab_And_Ricci_Wilson_Flow",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "exact_rationals": {
+    "two_subslab_variance_factor": "1/1600225",
+    "ancient_uv_reverse_flow_damping": "1/25603600",
+    "seven_sewing_loop_greens_norm": "1315845/156545536",
+    "layer8_subslab_sewing_defect": "2048/13815156955285125",
+    "total_8layer_defect_float": 0.000817821303164305,
+    "lsi_8layer_reserve_float": 2.4029949191688292e-05,
+    "m_0pp_8layer_floor_float": 0.28497210906053716
+  },
+  "cuda_multilevel_snr_benchmark": {
+    "unfactorized_snr_at_tau8": 0.10230703168282196,
+    "multilevel_factorized_snr_at_tau8": 1.0,
+    "snr_gain_at_tau8": 9.774499206469565
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "203458e2373b361050dc87b86748f6edf565ed639353f1f67af19511d8c3b3eb"
+}
