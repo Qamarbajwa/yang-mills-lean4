@@ -1,0 +1,20 @@
+{
+  "probe_id": "Probe_331",
+  "stage": "Left_Hand_Side_PhysicalMechanism_Module_IV_SUN3_Matrix_Trace_And_Weyl_Coercivity",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "sun3_matrix_trace_benchmarks_65536_samples": {
+    "max_cartan_root_to_angle_identity_error": 1.734723475976807e-18,
+    "max_2d_sum_of_squares_identity_error": 1.734723475976807e-18,
+    "max_su3_gauge_conjugation_trace_error": 2.9976021664879227e-15,
+    "min_lower_weyl_quadratic_coercivity_margin": 2.532278993568949e-12,
+    "min_upper_weyl_quadratic_smoothness_margin": -1.646948098630804e-16,
+    "max_observed_matrix_plaquette_deficit": 0.0021737942998387716,
+    "weyl_collar_ceiling_64_over_29241_float": 0.002188707636537738
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "796120c0859d4d06f85758ccada8c44f0052ea7da57046087c6efa506d46e858"
+}

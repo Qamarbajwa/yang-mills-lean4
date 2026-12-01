@@ -1,0 +1,40 @@
+{
+  "probe_id": "Probe_330",
+  "stage": "Left_Hand_Side_PhysicalMechanism_Modules_I_II_III_Mathlib_Bochner_Audit",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "module1_encapsulated_pocket_and_2and3_area_law": {
+    "nc3_uniqueness_verified_across_nc_2_to_6": true,
+    "cartan_neutrality_max_residual": 0.0,
+    "bochner_2and3_fluctuating_casimir_expectation": -2.5,
+    "pointwise_2and3_cancellation_error": 0.0,
+    "max_sos_pocket_factorization_error": 3.637978807091713e-12,
+    "two_capsule_budding_surplus_ratio": "3/8"
+  },
+  "module2_symmetric_transfer_and_reflection_positivity_l2": {
+    "half_slice_milnor_ricci_weight": "29177/29241",
+    "half_slice_symanzik_reflection_weight": "87403/87723",
+    "subslab_sewing_reflection_floor_float": 0.996352148686399,
+    "gpu_bochner_os_reflection_inner_product": 1.0068459456812586
+  },
+  "module3_dyadic_16cell_block_spin_and_45loop_clamping": {
+    "per_loop_chiral_hessian_floor": "1397728/1315845",
+    "block16_chiral_greens_propagator_norm": "1315845/22363648",
+    "single_step_45loop_bochner_bound": "45/5590912",
+    "all_scale_dyadic_45loop_bochner_bound": "3/349432",
+    "gpu_measured_d_lhs_all_scale": 2.8591302076794046e-06,
+    "lhs_0pp_glueball_transfer_gap": 0.2850885322281024,
+    "lhs_0pp_transfer_contraction_lambda_sq": 0.6055275452393316,
+    "slice_16_bochner_l2_correlator_ratio": 0.00032669498015383135
+  },
+  "tier2_three_obligations": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "58c35e218a96e17dd4a648ba2b603c90fb51c3478c8e3823cbcf336ce56eff88"
+}

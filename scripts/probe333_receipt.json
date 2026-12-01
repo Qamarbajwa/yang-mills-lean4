@@ -1,0 +1,34 @@
+{
+  "probe_id": "Probe_333",
+  "stage": "Left_Hand_Side_PhysicalMechanism_Module_VI_Cubic_Oh_Glueball_Projectors_And_Spectrum",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "cubic_oh_6x6_projector_algebra": {
+    "j6_square_identity_error": 0.0,
+    "projector_completeness_error": 0.0,
+    "p_0pp_idempotence_error": 2.7755575615628914e-17,
+    "p_2pp_idempotence_error": 1.1102230246251565e-16,
+    "p_0pp_p_2pp_orthogonality_error": 2.0045693500176437e-17,
+    "p_asd_p_0pp_chiral_orthogonality_error": 0.0,
+    "trace_p_0pp_breathing_dim": 1.0,
+    "trace_p_2pp_quadrupole_dim": 5.0
+  },
+  "gpu_65536_nodal_slicing_benchmarks": {
+    "max_6face_pythagorean_split_error": 1.0658141036401503e-14,
+    "max_pairwise_nodal_slice_formula_error": 1.0658141036401503e-14
+  },
+  "lhs_bochner_three_glueball_mass_spectrum": {
+    "delta_0pp_scalar_breathing_float": 0.28508893943895286,
+    "delta_2pp_tensor_quadrupole_float": 1.4254446971947645,
+    "delta_0mp_pseudoscalar_chiral_float": 1.7850889394389529,
+    "lambda_0pp_transfer_factor_float": 0.7781562577579901,
+    "lambda_2pp_transfer_factor_float": 0.412295527148727,
+    "lambda_0mp_transfer_factor_float": 0.35905496080906013,
+    "strict_mass_and_decay_hierarchy_verified": true
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "54347aa61c4dffa4cd4a03e0483e66a9e78ac033e19d758553cf3e269896d99a"
+}

@@ -1,0 +1,47 @@
+{
+  "probe_id": "Probe_Encapsulated_Energy_2And3_Area_Superposition",
+  "workspace_anchor": "YM690 @ 941d314 (598 Certificates, 4,403 jobs, 0 sorryAx)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "su3_exact_2and3_equivalence": {
+    "single_quark_casimir_c2_3": "4/3",
+    "two_quark_diquark_attraction_3bar": "-2/3",
+    "two_quark_sextet_repulsion_6": "1/3",
+    "two_body_diquark_to_third_quark_tube": "-4/3",
+    "total_binding_via_2body_decomposition": "-2",
+    "total_binding_via_3body_triangle_decomposition": "-2",
+    "exact_2body_equals_3body_identity_holds": true,
+    "baryon_keystone_arch_lock": "1",
+    "proton_electric_charge_lock": "1"
+  },
+  "encapsulated_pressure_and_energy_pocket": {
+    "peak_outward_repulsive_pressure_pa": 1e+35,
+    "peak_inward_confining_pressure_pa": -5.472333039909709e+33,
+    "pressure_neutral_boundary_node_fm": 0.6,
+    "von_laue_net_force_integral_residual": 5.889240206871867e-15,
+    "accumulative_energy_floor_xmin_mev": 938.272088,
+    "variational_equilibrium_radius_fm": 0.8413841384138414,
+    "variational_minimum_energy_mev": 938.2720885001623,
+    "pion_budding_energy_ceiling_xmax_mev": 1077.842478,
+    "delta_1232_resonance_jump_threshold_mev": 1232.0
+  },
+  "cuda_2and3_area_superposition_65536_samples": {
+    "mean_enclosed_2d_triangle_area_fm2": 0.20823083551279772,
+    "reference_node_equilateral_area_fm2": 0.46765371804359684,
+    "mean_closest_diquark_pair_distance_fm": 0.5253178991124564,
+    "mean_3body_triangle_perimeter_fm": 2.344263624446503,
+    "mean_2body_diquark_tube_superposition_weight": 0.44437146442702435,
+    "mean_3body_triangle_area_superposition_weight": 0.5556285355729756,
+    "superposition_unity_sum": 1.0,
+    "simultaneous_pair_relay_shares_1_over_3_each": [
+      0.3357,
+      0.3313,
+      0.333
+    ]
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "6232c573331861705117a2c87d6a9851102a4797290780c44c3dec362977aa8d"
+}
