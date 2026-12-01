@@ -1,0 +1,71 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gain1a_finset_stencil_split_records": [
+    {
+      "L": 4,
+      "action_diff_cancel_max_error": 2.362554596402333e-12,
+      "complement_plaquette_count": 3060,
+      "dlr_complement_cancel_error": 0.0,
+      "finset_split_error": 4.547473508864641e-13,
+      "max_complement_sum_drift": 0.0,
+      "stencil_plaquette_count": 12
+    },
+    {
+      "L": 8,
+      "action_diff_cancel_max_error": 4.3428372009657323e-11,
+      "complement_plaquette_count": 49140,
+      "dlr_complement_cancel_error": 5.551115123125783e-17,
+      "finset_split_error": 0.0,
+      "max_complement_sum_drift": 0.0,
+      "stencil_plaquette_count": 12
+    }
+  ],
+  "gain1b_even_macro_L8_collisions": 0,
+  "gain1b_macro_color_parallel_records": [
+    {
+      "inter_block_cross_term_error": 1.4551915228366852e-11,
+      "macro_color_id": 0,
+      "parallel_blocks_updated": 16,
+      "parallel_links_updated": 1024,
+      "simultaneous_delta_s": -83.6812714018306,
+      "sum_16_individual_blocks_delta_s": -83.68127140181605
+    },
+    {
+      "inter_block_cross_term_error": 1.4551915228366852e-11,
+      "macro_color_id": 7,
+      "parallel_blocks_updated": 16,
+      "parallel_links_updated": 1024,
+      "simultaneous_delta_s": 19.291572379283025,
+      "sum_16_individual_blocks_delta_s": 19.291572379297577
+    },
+    {
+      "inter_block_cross_term_error": 2.9103830456733704e-11,
+      "macro_color_id": 15,
+      "parallel_blocks_updated": 16,
+      "parallel_links_updated": 1024,
+      "simultaneous_delta_s": -84.34841867085197,
+      "sum_16_individual_blocks_delta_s": -84.34841867082287
+    }
+  ],
+  "gain1b_odd_macro_L6_collisions_falsified": 4752,
+  "gain1b_two_level_total_slots": 128,
+  "gain2_su3_milnor_ricci_saddle_curvature": 1.489581559987839,
+  "gain2_su3_single_well_strictly_convex": true,
+  "gain2_u1_double_well_hysteresis_gap": 2.0,
+  "gain2_u1_double_well_spinodal_barrier": 1.2,
+  "gain3_palindromic_vcycle_min_eigenvalue": 9.275362636050156e-06,
+  "gain3_palindromic_vcycle_square_error": 3.0855524802563243e-15,
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.YM234FinsetStencil16ColorMultigridAndGaugeCrossoverDetectorBochner",
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_351_ym234_finset_stencil_16color_multigrid_and_gauge_crossover_detector_bochner",
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}
