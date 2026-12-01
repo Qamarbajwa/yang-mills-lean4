@@ -1,0 +1,28 @@
+{
+  "probe_id": "Probe_318",
+  "stage": "YM631_YM638_Symanzik_1x2_Improvement_1000th_Theorem_And_6Layer_OS_Wightman",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "milestone_1000_blueprint_theorem": "YM633 (1,000 YangMillsBlueprint.* Theorems)",
+  "exact_rationals": {
+    "symanzik_improved_alignment_87403_over_87723": "87403/87723",
+    "symanzik_counterterm_shift_128_over_87723": "128/87723",
+    "block_16cell_symanzik_shift_8_over_87723": "8/87723",
+    "symanzik_oa4_uv_anisotropy_tail": "3534340804/69319984220355",
+    "symanzik_counterterm_uv_defect": "452395622912/6080956975762201665",
+    "os1_6layer_rotational_anisotropy_float": 5.2795792840926685e-05,
+    "total_6layer_defect_float": 0.0008175840808975869,
+    "lsi_6layer_reserve_float": 2.4044775583358176e-05,
+    "m_0pp_6layer_floor_float": 0.2849721429494324
+  },
+  "cuda_anisotropy_scaling_benchmark": {
+    "step_4_unimproved_oa2_factor": 0.003906249999999999,
+    "step_4_symanzik_oa4_factor": 1.5258789062499995e-05,
+    "sum_8_scales_oa4_over_oa2_ratio": 0.2000030517578125
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "ea80c209c98ca016adcce16ca212bd7741a4411c361c1909e0120c8ecd7699ff"
+}
