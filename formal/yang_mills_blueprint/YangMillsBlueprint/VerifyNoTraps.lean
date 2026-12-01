@@ -680,6 +680,7 @@ import YangMillsBlueprint.PhysicalMechanism.ZeroTrustPatchedDLR18Beta352Quotient
 import YangMillsBlueprint.PhysicalMechanism.EightBinChromaticEvenTorusZeroCongestionFactorizationBochner
 import YangMillsBlueprint.PhysicalMechanism.PalindromicPrimeSOSFilterAndSymmetric8BinDLRTransferBochner
 import YangMillsBlueprint.PhysicalMechanism.MetamorphicConservationAndRelationalMultiBodyEmergenceBochner
+import YangMillsBlueprint.PhysicalMechanism.MinimalParameterMatterAndCelestialUpgradesBochner
 
 /-!
 # Hardened Metaprogramming AST & Axiom Auditor (`VerifyNoTraps`)
@@ -2270,6 +2271,12 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.relational_cocycle_and_bochner_two_zone_measure_metamorphism
   , ``YangMillsBlueprint.PhysicalMechanism.master_metamorphic_conservation_and_relational_emergence_with_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_metamorphic_conservation_and_relational_multi_body_emergence_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.pauli_spin_orbital_cap_forces_valence_shell_jump
+  , ``YangMillsBlueprint.PhysicalMechanism.water_double_well_nucleation_critical_radius_and_barrier
+  , ``YangMillsBlueprint.PhysicalMechanism.two_body_quadrupole_inspiral_chirp_and_energy_conservation
+  , ``YangMillsBlueprint.PhysicalMechanism.flrw_continuity_equation_and_flat_halo_velocity_identity
+  , ``YangMillsBlueprint.PhysicalMechanism.master_minimal_parameter_upgrades_with_bochner_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_minimal_parameter_matter_and_celestial_upgrades_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2550,6 +2557,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismEightBinChromaticEvenTorusZeroCongestionFactorizationCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismPalindromicPrimeSOSFilterAndSymmetric8BinDLRTransferCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismMetamorphicConservationAndRelationalMultiBodyEmergenceCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismMinimalParameterMatterAndCelestialUpgradesCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4345,5 +4353,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.relational_cocycle_and_bochner_two_zone_measure_metamorphism
 #print axioms YangMillsBlueprint.PhysicalMechanism.master_metamorphic_conservation_and_relational_emergence_with_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_metamorphic_conservation_and_relational_multi_body_emergence_cert_nonempty
+
+#print axioms YangMillsBlueprint.PhysicalMechanism.pauli_spin_orbital_cap_forces_valence_shell_jump
+#print axioms YangMillsBlueprint.PhysicalMechanism.water_double_well_nucleation_critical_radius_and_barrier
+#print axioms YangMillsBlueprint.PhysicalMechanism.two_body_quadrupole_inspiral_chirp_and_energy_conservation
+#print axioms YangMillsBlueprint.PhysicalMechanism.flrw_continuity_equation_and_flat_halo_velocity_identity
+#print axioms YangMillsBlueprint.PhysicalMechanism.master_minimal_parameter_upgrades_with_bochner_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_minimal_parameter_matter_and_celestial_upgrades_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
