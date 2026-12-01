@@ -1,0 +1,35 @@
+{
+  "probe_id": "Probe_338",
+  "stage": "Left_Hand_Side_PhysicalMechanism_Module_XI_Continuum_Projective_Cauchy_And_Wightman_Bochner",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dyadic_projective_cauchy_convergence": {
+    "continuum_core_limit_exact": "3/349432",
+    "cauchy_tail_at_K_4_float": 1.3100221842160994e-10,
+    "cauchy_tail_at_K_8_float": 1.9989352176148978e-15,
+    "cauchy_tail_at_K_12_float": 3.050133083518826e-20,
+    "exact_closed_form_verified_K_1_to_12": true
+  },
+  "intrinsic_markov_peierls_bochner_moment_audit": {
+    "bochner_moment_expectation_m_bound": 1.0,
+    "peierls_80_hypercollar_factor": 6.019093298284608e-07,
+    "measured_bochner_large_field_integral": 5.357069216764825e-08,
+    "intrinsic_markov_peierls_upper_bound": 6.019093298284607e-07
+  },
+  "reconstructed_wightman_physical_spectrum_unit_scale": {
+    "m_0pp_scalar_glueball_gev": 0.285087707,
+    "m_2pp_tensor_glueball_gev": 1.425438533,
+    "m_0mp_pseudoscalar_glueball_gev": 1.785087707,
+    "sigma_phys_string_tension_gev2": 0.886939531
+  },
+  "tier2_three_obligations": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "942758313611063788c41b7e4d606e2e0475c536033b333d4f6b8149ccfc0ea8"
+}

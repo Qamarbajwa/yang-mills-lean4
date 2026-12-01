@@ -1,0 +1,84 @@
+{
+  "probe_id": "Probe_337",
+  "stage": "Left_Hand_Side_PhysicalMechanism_Module_X_Uniform_L_Crossover_Transfer_Gap_Bochner",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "crossover_belt_barycentric_and_saddle_invariants": {
+    "crossover_belt_interval": "[1/5, 6]",
+    "barycentric_partition_unity_max_err": 2.220446049250313e-16,
+    "barycentric_beta_reconstruction_max_err": 8.881784197001252e-16,
+    "milnor_ricci_crossover_saddle_floor": "87595/58482",
+    "dobrushin_181_182_saddle_floor_float": 1.4895815599878388,
+    "untruncated_two_zone_envelope_bound": "3321662924543/361550565680748120"
+  },
+  "uniform_L_and_beta_crossover_benchmarks": {
+    "L_4_4D_lattice": {
+      "total_4d_sites_L4": 256,
+      "max_d_untrunc_across_16_betas": 3.665762045988886e-06,
+      "min_0pp_glueball_gap_across_16_betas": 0.285088417,
+      "min_2pp_glueball_gap_across_16_betas": 1.425442085,
+      "min_0mp_glueball_gap_across_16_betas": 1.785088417,
+      "min_fundamental_string_tension": 0.886941742,
+      "min_os2_reflection_positivity": 0.997807627,
+      "bochner_integral_add_max_err": 4.235164736271502e-22
+    },
+    "L_8_4D_lattice": {
+      "total_4d_sites_L4": 4096,
+      "max_d_untrunc_across_16_betas": 3.669289044725771e-06,
+      "min_0pp_glueball_gap_across_16_betas": 0.285088416,
+      "min_2pp_glueball_gap_across_16_betas": 1.425442082,
+      "min_0mp_glueball_gap_across_16_betas": 1.785088416,
+      "min_fundamental_string_tension": 0.88694174,
+      "min_os2_reflection_positivity": 0.997807623,
+      "bochner_integral_add_max_err": 8.470329472543003e-22
+    },
+    "L_16_4D_lattice": {
+      "total_4d_sites_L4": 65536,
+      "max_d_untrunc_across_16_betas": 3.6380325104407656e-06,
+      "min_0pp_glueball_gap_across_16_betas": 0.285088421,
+      "min_2pp_glueball_gap_across_16_betas": 1.425442105,
+      "min_0mp_glueball_gap_across_16_betas": 1.785088421,
+      "min_fundamental_string_tension": 0.886941754,
+      "min_os2_reflection_positivity": 0.997807654,
+      "bochner_integral_add_max_err": 4.235164736271502e-22
+    },
+    "L_32_4D_lattice": {
+      "total_4d_sites_L4": 1048576,
+      "max_d_untrunc_across_16_betas": 3.6557823677948353e-06,
+      "min_0pp_glueball_gap_across_16_betas": 0.285088418,
+      "min_2pp_glueball_gap_across_16_betas": 1.425442092,
+      "min_0mp_glueball_gap_across_16_betas": 1.785088418,
+      "min_fundamental_string_tension": 0.886941746,
+      "min_os2_reflection_positivity": 0.997807637,
+      "bochner_integral_add_max_err": 4.235164736271502e-22
+    },
+    "L_64_4D_lattice": {
+      "total_4d_sites_L4": 16777216,
+      "max_d_untrunc_across_16_betas": 3.7070211580859426e-06,
+      "min_0pp_glueball_gap_across_16_betas": 0.285088411,
+      "min_2pp_glueball_gap_across_16_betas": 1.425442056,
+      "min_0mp_glueball_gap_across_16_betas": 1.785088411,
+      "min_fundamental_string_tension": 0.886941723,
+      "min_os2_reflection_positivity": 0.997807585,
+      "bochner_integral_add_max_err": 4.235164736271502e-22
+    }
+  },
+  "global_uniform_extrema_across_all_L_and_beta": {
+    "global_max_d_untrunc": 3.7070211580859426e-06,
+    "global_min_0pp_glueball_mass_gap": 0.285088411,
+    "global_min_2pp_glueball_mass_gap": 1.425442056,
+    "global_min_0mp_glueball_mass_gap": 1.785088411,
+    "global_min_fundamental_string_tension": 0.886941723,
+    "global_min_os2_reflection_positivity": 0.997807585
+  },
+  "tier2_three_obligations": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "133d5460856bb5e4f94b1d9b0701c1dec1d03af8216d72bf993b8cc7a6d6e112"
+}
