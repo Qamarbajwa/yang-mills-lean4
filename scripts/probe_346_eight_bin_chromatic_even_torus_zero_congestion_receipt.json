@@ -1,0 +1,46 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "even_torus_records": [
+    {
+      "L": 4,
+      "L4_128link_individual_sum_vs_simultaneous_error": 1.1823431123048067e-11,
+      "disjoint_12staple_sum_error": 1.3642420526593924e-12,
+      "links_per_bin_half_L4": 128,
+      "max_plaquette_single_bin_occupancy": 1,
+      "simultaneous_bin_delta_s": -19.16682103106723,
+      "total_links_4L4": 1024
+    },
+    {
+      "L": 6,
+      "L4_128link_individual_sum_vs_simultaneous_error": 0.0,
+      "disjoint_12staple_sum_error": 0.0,
+      "links_per_bin_half_L4": 648,
+      "max_plaquette_single_bin_occupancy": 1,
+      "simultaneous_bin_delta_s": 118.50934837385284,
+      "total_links_4L4": 5184
+    },
+    {
+      "L": 8,
+      "L4_128link_individual_sum_vs_simultaneous_error": 0.0,
+      "disjoint_12staple_sum_error": 2.1827872842550278e-11,
+      "links_per_bin_half_L4": 2048,
+      "max_plaquette_single_bin_occupancy": 1,
+      "simultaneous_bin_delta_s": 178.1807740976801,
+      "total_links_4L4": 16384
+    }
+  ],
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.EightBinChromaticEvenTorusZeroCongestionFactorizationBochner",
+  "odd_L5_boundary_wrap_max_occupancy_falsified": 2,
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_346_eight_bin_chromatic_even_torus_zero_congestion_factorization_bochner",
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}

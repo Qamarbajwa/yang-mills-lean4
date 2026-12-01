@@ -1,0 +1,29 @@
+{
+  "authors": "Qamar Munawer",
+  "catch1a_max_su3_single_link_action_over_beta": 18.0,
+  "catch1a_naive_12beta_falsified_by_z3_center": true,
+  "catch1a_unconditional_sos_max_error": 8.881784197001252e-16,
+  "catch1b_ym234_changed_ordered_plaquettes": 12,
+  "catch1b_ym234_non_touching_plaquette_max_drift": 0.0,
+  "catch2_2pow4_cochain_d1_d0_closure_error": 0.0,
+  "catch2_2pow4_d0_spanning_tree_rank": 15,
+  "catch2_net_bakry_emery_352_curvature_floor": 1.4584973075602603,
+  "catch2_origin_360_min_eigenvalue": 1.156742921595348,
+  "catch3_ir_single_link_dlr_floor": 0.38776010329632493,
+  "catch3_uv_chessboard_rp_peierls_factor": 0.9947608740172683,
+  "catch4_site4d_spatial_time_reflection_commutation_error": 0,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.ZeroTrustPatchedDLR18Beta352QuotientAndTwoRole3DFlowBochner",
+  "n_samples": 262144,
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_345_zero_trust_patched_dlr_18beta_352quotient_and_two_role_3dflow_bochner",
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}
