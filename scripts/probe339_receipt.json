@@ -1,0 +1,102 @@
+{
+  "probe_id": "Probe_339",
+  "stage": "Left_Hand_Side_PhysicalMechanism_Module_XII_Wilson_Gibbs_Radon_Nikodym_Density_Bochner",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "radon_nikodym_global_invariants": {
+    "max_partition_function_two_zone_split_error": 1.1102230246251565e-16,
+    "max_radon_nikodym_unit_normalization_error": 1.1102230246251565e-16,
+    "max_gibbs_2and3_casimir_cancellation_error": 4.440892098500626e-16,
+    "max_d_gibbs_across_crossover_belt": 4.0627329863776955e-08,
+    "untruncated_two_zone_envelope_bound": "1167959003166736/1912919527946703676365"
+  },
+  "crossover_belt_radon_nikodym_benchmarks": {
+    "beta_0.20": {
+      "Z_beta_total": 0.9392641,
+      "Z_beta_small_zone": 0.82075795,
+      "Z_beta_large_zone": 0.11850615,
+      "radon_nikodym_unit_integral": 1.0,
+      "gibbs_2and3_casimir_expectation": -2.5,
+      "d_gibbs_total": 4.0627329863776955e-08,
+      "wightman_m_0pp_gev": 0.285088935,
+      "wightman_m_2pp_gev": 1.425444674,
+      "wightman_m_0mp_gev": 1.785088935
+    },
+    "beta_0.50": {
+      "Z_beta_total": 0.8923336,
+      "Z_beta_small_zone": 0.82048691,
+      "Z_beta_large_zone": 0.07184668,
+      "radon_nikodym_unit_integral": 1.0,
+      "gibbs_2and3_casimir_expectation": -2.5,
+      "d_gibbs_total": 2.7378388857858094e-08,
+      "wightman_m_0pp_gev": 0.285088937,
+      "wightman_m_2pp_gev": 1.425444684,
+      "wightman_m_0mp_gev": 1.785088937
+    },
+    "beta_1.00": {
+      "Z_beta_total": 0.86005791,
+      "Z_beta_small_zone": 0.82003545,
+      "Z_beta_large_zone": 0.04002246,
+      "radon_nikodym_unit_integral": 1.0,
+      "gibbs_2and3_casimir_expectation": -2.5,
+      "d_gibbs_total": 1.755534612822093e-08,
+      "wightman_m_0pp_gev": 0.285088938,
+      "wightman_m_2pp_gev": 1.425444691,
+      "wightman_m_0mp_gev": 1.785088938
+    },
+    "beta_2.30": {
+      "Z_beta_total": 0.83664316,
+      "Z_beta_small_zone": 0.8188632,
+      "Z_beta_large_zone": 0.01777995,
+      "radon_nikodym_unit_integral": 1.0,
+      "gibbs_2and3_casimir_expectation": -2.5,
+      "d_gibbs_total": 1.0323530176913681e-08,
+      "wightman_m_0pp_gev": 0.285088939,
+      "wightman_m_2pp_gev": 1.425444696,
+      "wightman_m_0mp_gev": 1.785088939
+    },
+    "beta_4.00": {
+      "Z_beta_total": 0.82754671,
+      "Z_beta_small_zone": 0.81733363,
+      "Z_beta_large_zone": 0.01021307,
+      "radon_nikodym_unit_integral": 1.0,
+      "gibbs_2and3_casimir_expectation": -2.5,
+      "d_gibbs_total": 7.80711303733461e-09,
+      "wightman_m_0pp_gev": 0.28508894,
+      "wightman_m_2pp_gev": 1.425444698,
+      "wightman_m_0mp_gev": 1.78508894
+    },
+    "beta_5.50": {
+      "Z_beta_total": 0.82336961,
+      "Z_beta_small_zone": 0.81598717,
+      "Z_beta_large_zone": 0.00738244,
+      "radon_nikodym_unit_integral": 1.0,
+      "gibbs_2and3_casimir_expectation": -2.5,
+      "d_gibbs_total": 6.8545525177620316e-09,
+      "wightman_m_0pp_gev": 0.28508894,
+      "wightman_m_2pp_gev": 1.425444698,
+      "wightman_m_0mp_gev": 1.78508894
+    },
+    "beta_6.00": {
+      "Z_beta_total": 0.82229024,
+      "Z_beta_small_zone": 0.815539,
+      "Z_beta_large_zone": 0.00675123,
+      "radon_nikodym_unit_integral": 1.0,
+      "gibbs_2and3_casimir_expectation": -2.5,
+      "d_gibbs_total": 6.640751186434013e-09,
+      "wightman_m_0pp_gev": 0.28508894,
+      "wightman_m_2pp_gev": 1.425444699,
+      "wightman_m_0mp_gev": 1.78508894
+    }
+  },
+  "tier2_three_obligations": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "dced88dc01f0e665e0be7e6d83c8d253895060588cfd19dc7a6b21c7b58f7424"
+}
