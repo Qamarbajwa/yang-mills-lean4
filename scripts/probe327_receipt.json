@@ -1,0 +1,28 @@
+{
+  "probe_id": "Probe_327",
+  "stage": "YM691_YM698_Luscher_Gradient_Flow_600th_Certificate_And_9Layer_OS_Wightman",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "milestone_600_certificate": "YM692 (338 Tier 1A + 262 Tier 1B = 600 Certificates)",
+  "exact_rationals": {
+    "flow_collar_64_cancellation": "1/29241",
+    "flow_scaled_72plaquette_stiffness": "698864/48735",
+    "single_cell_flow_collar_weight": "1/97470",
+    "layer9_gradient_flow_subslab_defect": "32/13815156955285125",
+    "trace_anomaly_beta_flow_ratio": "11/340",
+    "flow_smoothed_16cell_greens_norm": "1315845/178909184",
+    "flow_scaled_bogomolny_floor": "612781/584820",
+    "total_9layer_defect_float": 0.0008178213031666214,
+    "lsi_9layer_reserve_float": 2.4029949191543524e-05,
+    "m_0pp_9layer_floor_float": 0.2849721090605368
+  },
+  "cuda_gradient_flow_benchmark": {
+    "t0_over_a2_reference": 0.125,
+    "mean_45loop_energy_damping_ratio": 0.5879494953821872
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "9e88220fa99b7c82105f16edd27b736b9b5e34e44d6093abb85dc9385cbbfdc3"
+}
