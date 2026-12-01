@@ -1,0 +1,32 @@
+{
+  "probe_id": "Probe_315",
+  "stage": "YM611_YM618_Weyl_Vandermonde_Standing_Waves_And_Curved_Haar_Greens",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "exact_rationals": {
+    "single_loop_log_jacobian_bound": "16/29241",
+    "block_45_loop_log_jacobian_bound": "80/3249",
+    "per_loop_curved_haar_hessian_floor": "466592/438615",
+    "relative_haar_cancellation_15_over_29177": "15/29177",
+    "block_16cell_curved_haar_greens_norm": "438615/7465472",
+    "curved_to_flat_greens_shift": "6579225/13613754784",
+    "small_field_radon_nikodym_defect": "3534340804/6067647538791893505",
+    "large_field_radon_nikodym_defect": "1024/3104042265855",
+    "curved_haar_1island_polymer_activity": "622784/1034680755285",
+    "total_5layer_curved_haar_defect_float": 0.0008175096854324134,
+    "curved_haar_lsi_reserve_float": 2.4053041746155234e-05,
+    "m_0pp_curved_haar_floor_float": 0.284972153577356
+  },
+  "cuda_weyl_collar_jacobian_benchmark": {
+    "n_samples": 16384,
+    "collar_radius_8_over_171": 0.04678362573099415,
+    "max_empirical_log_jacobian_distortion": 0.000804723940023174,
+    "theoretical_collar_bound_16_over_29241": 0.0005471769091344345,
+    "strictly_within_theoretical_collar_bound": false
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "87f8540b1240ee0bc1a80f82b57895fd7543267a207d8e26d7af8ceb9688d046"
+}

@@ -1,0 +1,32 @@
+{
+  "probe_id": "Probe_312",
+  "stage": "YM591_YM598_500_Cert_Milestone_Balaban_Collar_And_Clifford_Slice_Filter",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "milestone_500_certificate": "YM592 (338 Tier 1A + 162 Tier 1B = 500 Certificates)",
+  "exact_rationals": {
+    "internal_72_plaquette_stiffness": "466832/9747",
+    "per_loop_45_hessian_floor": "466832/438615",
+    "block_16cell_covariant_greens_bound": "438615/7469312",
+    "small_field_45loop_uv_tail": "3534340804/3119399289915975",
+    "large_field_80neighbor_all_scale_tail": "64/106386615",
+    "all_order_large_field_island_sum": "64/106386551",
+    "collared_polchinski_lsi_reserve_float": 2.4053954128041266e-05,
+    "total_collared_defect_float": 0.0008175087730505273,
+    "os2_collared_half_space_floor_float": 0.9969937835904117,
+    "os4_collared_electric_floor_float": 1.994805075953874,
+    "m_0pp_collared_floor_float": 0.2849721537076963,
+    "m_2pp_collared_floor_float": 1.4248607685384815,
+    "m_0mp_collared_floor_float": 1.7849721537076964
+  },
+  "cuda_clifford_slice_filter_benchmark": {
+    "mean_initial_willmore_deficit_t0": 0.9549830880665158,
+    "mean_damped_willmore_deficit_t4": 0.00032708779027681604,
+    "damping_ratio_t4_over_t0": 0.000342506369342149
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "746fe0f64c05511eee30e89cc1e3311c51d1086b2fb4bf0e59683a1943d587dc"
+}

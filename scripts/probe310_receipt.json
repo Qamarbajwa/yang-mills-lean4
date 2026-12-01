@@ -1,0 +1,29 @@
+{
+  "probe_id": "Probe_310",
+  "stage": "YM579_YM582_Schwinger_Cumulants_Forward_Tube_Glueball_Hierarchy",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "exact_rationals": {
+    "c1_peierls_all_scale": "64/81075",
+    "c2_cumulant_bound": "4096/6573155625",
+    "c3_cumulant_bound": "262144/532918592296875",
+    "c4_cumulant_bound": "16777216/43206374870469140625",
+    "all_order_cumulant_sum": "64/81011",
+    "four_step_anisotropy_residual": "883585201/887295798020544",
+    "four_slice_eow_commutator_bound": "4096/12839827372694415",
+    "m_0pp_floor_float": 0.2849724015075711,
+    "m_0pp_kallen_lehmann_sq_float": 0.08120926962099229,
+    "m_2pp_quintuplet_floor_float": 1.4248620075378553,
+    "m_0mp_pseudoscalar_floor_float": 1.784972401507571
+  },
+  "cuda_correlator_benchmarks": {
+    "c_0pp_at_t4": 0.3196762657970027,
+    "c_2pp_at_t4": 0.0033385045116129846,
+    "c_0mp_at_t4": 0.0007900790269708976
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "c03d99ba39b9b8a8a6bb7e2978ef603921d4949607827cbdc74d3f6d9af19c5d"
+}

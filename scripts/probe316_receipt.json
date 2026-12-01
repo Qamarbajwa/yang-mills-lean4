@@ -1,0 +1,28 @@
+{
+  "probe_id": "Probe_316",
+  "stage": "YM619_YM622_Faddeev_Popov_Tree_Unity_And_5173403776425_Schwinger_Mayer",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "exact_rationals": {
+    "spanning_tree_15link_faddeev_popov_determinant": "1",
+    "closed_81_block_curved_haar_activity": "38924/63869182425",
+    "kotecky_preiss_curved_haar_euler_bound": "38924/21289727475",
+    "ursell_mayer_curved_haar_pinned_sum": "38924/63869143501",
+    "schwinger_mayer_curved_1pt_5173403776425": "4086960256/5173403776425",
+    "schwinger_mayer_curved_all_order_sum": "4086960256/5169316816169",
+    "four_step_curved_haar_collar_residual": "9731/1059513093411840",
+    "four_step_curved_anisotropy_float": 9.958272678146083e-07,
+    "four_slice_curved_eow_float": 6.813022454925407e-13
+  },
+  "cuda_series_benchmarks": {
+    "cuda_16_order_curved_ursell_mayer_sum": 6.09433567860364e-07,
+    "exact_curved_ursell_mayer_sum_float": 6.094335678603638e-07,
+    "cuda_16_order_curved_schwinger_mayer_sum": 0.0007906190317483503,
+    "exact_curved_schwinger_mayer_sum_float": 0.0007906190317483504
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "e1f533f1de8a74610135887db85fe6a11ef922269cbbf82aa880a4dcf74da957"
+}

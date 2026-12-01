@@ -1,0 +1,35 @@
+{
+  "probe_id": "Probe_309",
+  "stage": "YM571_YM578_Phase_C_Dyadic_RG_Continuum_OS_Wightman",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "exact_rationals": {
+    "single_step_16cell_bch_peierls": "883585201/18499466488644",
+    "infinite_slice_16cell_bch_peierls": "883585201/18485329125428",
+    "uv_tail_infinite_slice_bch_peierls": "3534340804/69319984220355",
+    "all_scale_infinite_slice_bch_peierls": "56549452864/69319984220355",
+    "all_scale_subvortex_bch_peierls": "56549452864/623879857983195",
+    "net_all_scale_lsi_reserve": "339928432998578187429480821/13717065823039106982424072265625",
+    "net_all_scale_lsi_reserve_float": 2.4781424641677834e-05,
+    "all_scale_peierls_tail": "64/81075",
+    "uv_rotational_anisotropy_tail": "3534340804/13863996844071",
+    "os2_half_space_floor_float": 0.9969955181895351,
+    "os4_electric_floor_float": 1.9948068105529975,
+    "glueball_per_channel_floor_float": 0.2849724015075711,
+    "bm_neighbor_all_scale_float": 0.021727326633802484,
+    "e_cage_exact": "116708/29241"
+  },
+  "cuda_benchmark": {
+    "n_blocks_16cell": 4096,
+    "dyadic_16_scale_sum_float": 1.0666666666666667,
+    "exact_16_over_15_float": 1.0666666666666667,
+    "min_coarse_6staple_stiffness": 5.992039183487199,
+    "mean_coarse_6staple_stiffness": 5.99342790663259,
+    "theoretical_floor_29177_over_29241_x6": 5.986867754180773
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "e05d2c1783949f94d8da2f140b7226ca2280863cddcac4b6d5be2b273843039c"
+}

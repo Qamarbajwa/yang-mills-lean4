@@ -1,0 +1,48 @@
+{
+  "probe_id": "Probe_317",
+  "stage": "YM623_YM630_Triad_29162_Curved_Haar_Sync_And_Milestone_YM630",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "triad_curved_haar_invariants": {
+    "exact_64_over_45_hollow_eye_link_to_loop_lock": "64/45",
+    "curved_haar_hollow_eye_64_45_lock": "1866368/1312965",
+    "curved_haar_four_thirds_lock": "116648/87531",
+    "riemann_curved_haar_72plaquette_half": "1/2",
+    "riemann_5173403776425_restoring_margin": "5165229855913/10346807552850",
+    "phase_a_defect_float": 0.0007642038339147942,
+    "phase_b_defect_float": 0.0007647882880566602,
+    "phase_c1_defect_float": 0.0008157741739271042,
+    "phase_c5_defect_float": 0.0008175087730505273,
+    "phase_c9_curved_haar_defect_float": 0.0008175096854324134,
+    "phase_c9_curved_haar_lsi_reserve_float": 2.4053041746155234e-05,
+    "cuda_360mode_curved_haar_energy": 1.062180346987054
+  },
+  "milestone_ym630_ledger": {
+    "decalogues_completed": 29,
+    "certificate_range": "YM101-YM630",
+    "tier_1a_certificates": 338,
+    "tier_1b_certificates": 200,
+    "milestone_200_tier1b_certificate": "YM630",
+    "total_certificates": 538,
+    "lake_build_jobs": 4343,
+    "yangmillsblueprint_theorems": 997,
+    "total_ast_audited_theorems": 1309,
+    "nonempty_structs": 177,
+    "print_axioms_checks": 1277,
+    "sorryAx_count": 0,
+    "probes_completed": 317,
+    "json_receipts": 332,
+    "tier2_premise_id": 119,
+    "tier2_premise_name": "FourteenthGenerationHaarRadonNikodymContinuumTier2Premise",
+    "tier2_three_obligations": {
+      "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+      "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+      "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+    },
+    "tier2_hypothesis_4_1_status": "STRICTLY_OPEN"
+  },
+  "status": "PASS",
+  "sha256": "0fb6de78499c8651a49f6fd8568959ddf060b32ceb3319d949af435295385cd5"
+}

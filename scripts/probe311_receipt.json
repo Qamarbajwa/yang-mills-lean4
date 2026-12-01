@@ -1,0 +1,40 @@
+{
+  "probe_id": "Probe_311",
+  "stage": "YM583_YM590_Triad_Sync_And_Grand_27_Decalogue_Milestone_YM590",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "triad_invariants": {
+    "navier_stokes_eye_over_16_15_exact": "146205/116708",
+    "navier_stokes_eye_over_16_15_float": 1.2527418857319121,
+    "riemann_critical_half": "1/2",
+    "riemann_all_scale_restoring_margin_float": 0.4991842258260729,
+    "phase_a_bch_peierls_float": 0.0007642038339147942,
+    "phase_b_bch_peierls_float": 0.0007647882880566602,
+    "phase_c_all_scale_bch_peierls_float": 0.0008157741739271042,
+    "phase_b_lsi_reserve_float": 3.044652307172717e-05,
+    "phase_c_lsi_reserve_float": 2.4781424641677834e-05,
+    "cuda_16shell_triad_defect_float": 0.0008157741739271042
+  },
+  "milestone_ym590_ledger": {
+    "decalogues_completed": 27,
+    "certificate_range": "YM101-YM590",
+    "tier_1a_certificates": 338,
+    "tier_1b_certificates": 160,
+    "total_certificates": 498,
+    "lake_build_jobs": 4303,
+    "yangmillsblueprint_theorems": 957,
+    "total_ast_audited_theorems": 1269,
+    "nonempty_structs": 137,
+    "print_axioms_checks": 1237,
+    "sorryAx_count": 0,
+    "probes_completed": 311,
+    "json_receipts": 326,
+    "tier2_premise_id": 117,
+    "tier2_premise_name": "TwelfthGenerationDyadicContinuumWightmanTier2Premise",
+    "tier2_hypothesis_4_1_status": "STRICTLY_OPEN"
+  },
+  "status": "PASS",
+  "sha256": "a4c03794d4486dfe5c68075eb99481d6d386228bbb5bdb5a8f6a67df15ad5d3d"
+}
