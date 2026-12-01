@@ -1,0 +1,28 @@
+{
+  "anchored_29_global_min_fourier_response": 0.011578842708678988,
+  "anchored_29_global_min_poly": 0.33578643855169066,
+  "anchored_29_nyquist_value": 0.034482758620689655,
+  "anchored_29_shifted_sos_floor": 0.3125,
+  "anchored_29_shifted_sos_max_error": 1.4210854715202004e-14,
+  "anchored_29_sine_phase_skew_max_error": 8.673617379884035e-19,
+  "authors": "Qamar Munawer",
+  "bochner_9tap_conservation_error": 2.220446049250313e-16,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "mirrored_34_nyquist_value": -2.521331645303373e-17,
+  "module": "YangMillsBlueprint.PhysicalMechanism.PalindromicPrimeSOSFilterAndSymmetric8BinDLRTransferBochner",
+  "one_way_8bin_sweep_asymmetry_norm": 2.1491576238150105,
+  "palindromic_8bin_sweep_min_eigenvalue": -1.0448732131422322e-16,
+  "palindromic_8bin_sweep_square_error": 7.666729428300146e-16,
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_347_palindromic_prime_sos_filter_and_symmetric_8bin_dlr_transfer_bochner",
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "unanchored_27_nyquist_value": -0.037037037037037035,
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}
