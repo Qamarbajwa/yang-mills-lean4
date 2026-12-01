@@ -681,6 +681,7 @@ import YangMillsBlueprint.PhysicalMechanism.EightBinChromaticEvenTorusZeroConges
 import YangMillsBlueprint.PhysicalMechanism.PalindromicPrimeSOSFilterAndSymmetric8BinDLRTransferBochner
 import YangMillsBlueprint.PhysicalMechanism.MetamorphicConservationAndRelationalMultiBodyEmergenceBochner
 import YangMillsBlueprint.PhysicalMechanism.MinimalParameterMatterAndCelestialUpgradesBochner
+import YangMillsBlueprint.PhysicalMechanism.FerromagnetMadelungGamowBoseGlassUpgradesBochner
 
 /-!
 # Hardened Metaprogramming AST & Axiom Auditor (`VerifyNoTraps`)
@@ -2277,6 +2278,12 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.flrw_continuity_equation_and_flat_halo_velocity_identity
   , ``YangMillsBlueprint.PhysicalMechanism.master_minimal_parameter_upgrades_with_bochner_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_minimal_parameter_matter_and_celestial_upgrades_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.ferromagnet_ising_pitchfork_bifurcation_and_hysteresis_gap
+  , ``YangMillsBlueprint.PhysicalMechanism.long_range_madelung_evjen_alternating_shell_inequality
+  , ``YangMillsBlueprint.PhysicalMechanism.stellar_gamow_peak_exponent_maximization_and_positivity
+  , ``YangMillsBlueprint.PhysicalMechanism.bose_condensate_fraction_and_glassy_arrhenius_slowdown
+  , ``YangMillsBlueprint.PhysicalMechanism.master_second_wave_matter_upgrades_with_bochner_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_ferromagnet_madelung_gamow_bose_glass_upgrades_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2558,6 +2565,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismPalindromicPrimeSOSFilterAndSymmetric8BinDLRTransferCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismMetamorphicConservationAndRelationalMultiBodyEmergenceCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismMinimalParameterMatterAndCelestialUpgradesCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismFerromagnetMadelungGamowBoseGlassUpgradesCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4360,5 +4368,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.flrw_continuity_equation_and_flat_halo_velocity_identity
 #print axioms YangMillsBlueprint.PhysicalMechanism.master_minimal_parameter_upgrades_with_bochner_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_minimal_parameter_matter_and_celestial_upgrades_cert_nonempty
+
+#print axioms YangMillsBlueprint.PhysicalMechanism.ferromagnet_ising_pitchfork_bifurcation_and_hysteresis_gap
+#print axioms YangMillsBlueprint.PhysicalMechanism.long_range_madelung_evjen_alternating_shell_inequality
+#print axioms YangMillsBlueprint.PhysicalMechanism.stellar_gamow_peak_exponent_maximization_and_positivity
+#print axioms YangMillsBlueprint.PhysicalMechanism.bose_condensate_fraction_and_glassy_arrhenius_slowdown
+#print axioms YangMillsBlueprint.PhysicalMechanism.master_second_wave_matter_upgrades_with_bochner_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_ferromagnet_madelung_gamow_bose_glass_upgrades_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

@@ -1,0 +1,31 @@
+{
+  "authors": "Qamar Munawer",
+  "benchmark_5_ferromagnet": {
+    "baseline_dobrushin_M": 0.0,
+    "upgraded_hysteresis_gap_at_h0": 1.9150080481545375,
+    "upgraded_pass": true
+  },
+  "benchmark_6_ionic_nacl_madelung": {
+    "abs_error": 1.2087873724198062e-07,
+    "baseline_nn_only": 6.0,
+    "reference_madelung": 1.7475645946,
+    "upgraded_evjen_madelung": 1.7475647154787373,
+    "upgraded_pass": true
+  },
+  "benchmark_7_stellar_gamow_tunneling": {
+    "analytic_gamow_peak_keV": 5.9277681760168575,
+    "baseline_classical_barrier_prob": 9.197309610209872e-168,
+    "upgraded_gamow_peak_keV": 5.926495726495727,
+    "upgraded_pass": true
+  },
+  "benchmark_8_bose_and_glass": {
+    "bose_condensate_frac_at_0_05Tc": 0.988819660112501,
+    "glass_tau_cold_over_hot": 1586013452313430.8,
+    "upgraded_pass": true
+  },
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "probe_id": "probe_350_ferromagnet_ionic_gamow_bose_glass_stress_test_gpu",
+  "status": "PASS"
+}
