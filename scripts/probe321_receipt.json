@@ -1,0 +1,28 @@
+{
+  "probe_id": "Probe_321",
+  "stage": "YM651_YM658_Two_Hand_SO4_Chiral_Projectors_And_Osterwalder_Seiler_Area_Law",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "exact_rationals": {
+    "su3_to_su2_casimir_ratio_16_over_9": "16/9",
+    "block_72_symanzik_curved_haar_stiffness": "1397728/29241",
+    "single_chiral_hand_36plaquette_stiffness": "698864/29241",
+    "per_loop_chiral_hessian_floor": "1397728/1315845",
+    "block_16cell_chiral_greens_norm": "1315845/22363648",
+    "bogomolny_single_hand_topological_floor": "612781/175446",
+    "all_scale_chiral_tunneling_tail": "2048/8633259045",
+    "total_7layer_defect_float": 0.000817821303016062,
+    "fundamental_string_tension_floor_float": 0.8865798948550704,
+    "lsi_7layer_reserve_float": 2.4029949200953477e-05
+  },
+  "cuda_chiral_and_area_law_benchmarks": {
+    "max_sd_asd_projector_orthogonality_residual": 7.105427357601002e-15,
+    "wilson_loop_area_4_exp_decay": 0.028830553192797124,
+    "wilson_loop_area_8_exp_decay": 0.0008312007974027045
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "067b21d6b7db73790bd103fa012b92edb87cf57d3398d1caef38b1dfd6ec15ac"
+}

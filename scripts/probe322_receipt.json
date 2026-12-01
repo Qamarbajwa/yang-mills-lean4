@@ -1,0 +1,25 @@
+{
+  "probe_id": "Probe_322",
+  "stage": "YM659_YM662_Chiral_81Block_Ursell_Mayer_And_Surface_Pinned_Schwinger_Cumulants",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "exact_rationals": {
+    "factorization_6561_x_1315845": "8633259045",
+    "chiral_81block_incompatibility_shift": "512/56695259642943375",
+    "seven_layer_81block_kotecky_preiss_float": 1.8284662589496003e-06,
+    "seven_layer_surface_pinned_schwinger_1pt_float": 0.0007900093283476292,
+    "four_tile_2x2_wilson_area_bound_float": 3.895192072825975e-13,
+    "four_step_chiral_tunneling_residual": "1/276264289440",
+    "total_four_step_7layer_anisotropy_float": 7.907878445507411e-10
+  },
+  "cuda_surface_tiling_benchmarks": {
+    "tile_1_weight": 0.0007900093283476292,
+    "tile_2_weight": 6.241147388762722e-07,
+    "tile_4_2x2_loop_weight": 3.895192072825974e-13
+  },
+  "tier2_hypothesis_4_1_status": "STRICTLY_OPEN",
+  "status": "PASS",
+  "sha256": "6d3230cd5b780c861ae60ccab15c0ac76540f600eeaff28e269c9e7d53b72e7b"
+}

@@ -1,0 +1,42 @@
+{
+  "probe_id": "Probe_323",
+  "stage": "YM663_YM670_Triad_Two_Hand_Chiral_Sync_And_Grand_31_Decalogue_Milestone_YM670",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "triad_chiral_invariants": {
+    "exact_87723_over_116708_hollow_eye_to_16_9_casimir_lock": "87723/116708",
+    "symanzik_curved_haar_chiral_4_3_lock": "349432/262593",
+    "riemann_two_hand_chiral_698864_half": "1/2",
+    "riemann_chiral_tunneling_margin": "8633254949/17266518090",
+    "phase_c17_7layer_defect_float": 0.000817821303016062,
+    "phase_c17_7layer_lsi_reserve_float": 2.4029949200953477e-05,
+    "cuda_72mode_two_hand_chiral_energy": 1.0604289616434583
+  },
+  "milestone_ym670_ledger": {
+    "baseline_commit_ym651": "2006d01",
+    "decalogues_completed": 31,
+    "certificate_range": "YM101-YM670",
+    "tier_1a_certificates": 338,
+    "tier_1b_certificates": 240,
+    "total_certificates": 578,
+    "lake_build_jobs": 4383,
+    "yangmillsblueprint_theorems": 1036,
+    "total_ast_audited_theorems": 1348,
+    "required_nonempty_structs": 217,
+    "print_axioms_checks": 1316,
+    "sorryAx_count": 0,
+    "probes_completed": 323,
+    "tier2_premise_id": 121,
+    "tier2_premise_name": "SixteenthGenerationOsterwalderSeilerConfinementTier2Premise",
+    "tier2_three_obligations": {
+      "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+      "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+      "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+    },
+    "tier2_hypothesis_4_1_status": "STRICTLY_OPEN"
+  },
+  "status": "PASS",
+  "sha256": "b5bd86ce2d1aa6f567b06a59ae2adf723213eea9982ea15bf03e6fd8144a47bd"
+}
