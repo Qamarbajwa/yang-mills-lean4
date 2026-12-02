@@ -1,0 +1,30 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.TopologicalInstantonSlicingModularTimeAndQuarkDiquarkBridgeBochner",
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_356_topological_instanton_slicing_modular_time_and_quark_diquark_gpu",
+  "section1_bps_self_dual_sos_max_error": 3.552713678800501e-15,
+  "section1_cross_slice_winding_additivity_max_error": 8.881784197001252e-16,
+  "section2_global_4d_360x360_purity": 1.0,
+  "section2_global_4d_renyi2_entropy": -0.0,
+  "section2_modular_hamiltonian_levels": [
+    0.03125016,
+    3.48131505
+  ],
+  "section2_reduced_3d_180x180_slice_purity": 0.94035936,
+  "section2_reduced_3d_slice_renyi2_entropy": 0.06149318,
+  "section3_diquark_3bar_covariance_max_error": 1.8099019058861317e-14,
+  "section3_proton_4d_gluon_sea_fraction": 0.990419,
+  "section3_proton_bare_valence_fraction": 0.009581,
+  "section3_singlet_2plus1_gauge_invariance_max_error": 2.929642751054232e-14,
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}
