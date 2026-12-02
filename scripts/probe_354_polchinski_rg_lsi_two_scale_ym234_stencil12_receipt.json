@@ -1,0 +1,58 @@
+{
+  "authors": "Qamar Munawer",
+  "clamped_bakry_emery_local_lsi_scales": [
+    0.941417,
+    0.117677,
+    0.034867,
+    0.01471
+  ],
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "lattice_records": [
+    {
+      "L": 4,
+      "constructive_stencil_cardinality": 12,
+      "empirical_equals_constructive_12": true,
+      "exp_minus_18beta_floor": 1.7317228272655658e-19,
+      "max_stencil_defect_sum": 14.969047564892058,
+      "z_stencil_partition_integral": 9.202035622128303e-12
+    },
+    {
+      "L": 6,
+      "constructive_stencil_cardinality": 12,
+      "empirical_equals_constructive_12": true,
+      "exp_minus_18beta_floor": 1.7317228272655658e-19,
+      "max_stencil_defect_sum": 14.177767912166168,
+      "z_stencil_partition_integral": 7.097541104922842e-12
+    },
+    {
+      "L": 8,
+      "constructive_stencil_cardinality": 12,
+      "empirical_equals_constructive_12": true,
+      "exp_minus_18beta_floor": 1.7317228272655658e-19,
+      "max_stencil_defect_sum": 13.86278323330775,
+      "z_stencil_partition_integral": 1.1822572661337207e-12
+    }
+  ],
+  "max_su3_12plaquette_stencil_defect_sum": 18.0,
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSITwoScaleDisintegrationAndYM234Stencil12Bochner",
+  "pdf_write_deferred_per_user_directive": true,
+  "piazza_shen_flat_hessian_lsi_scales": [
+    1.25,
+    2.5,
+    3.7499999999999996,
+    5.0
+  ],
+  "polchinski_rg_lsi_final_iterate": 1.0,
+  "polchinski_rg_lsi_fixed_point": 1.0,
+  "polchinski_two_scale_variance_split_error": 1.1102230246251565e-16,
+  "probe_id": "probe_354_polchinski_rg_lsi_two_scale_disintegration_and_ym234_stencil12_bochner",
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}
