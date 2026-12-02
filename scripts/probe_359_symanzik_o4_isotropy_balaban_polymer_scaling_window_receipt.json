@@ -1,0 +1,20 @@
+{
+  "authors": "Qamar Munawer",
+  "balaban_12scale_partition_max_error": 5.551115123125783e-16,
+  "balaban_polymer_sum_k12": 1.0666666666666629,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.SymanzikO4IsotropyBalabanPolymerAndScalingWindowBridgeBochner",
+  "probe_id": "probe_359_symanzik_o4_isotropy_balaban_polymer_and_scaling_window_gpu",
+  "s3_360x360_i4_max": 1.0,
+  "s3_360x360_i4_min": 0.26354152,
+  "scaling_window_cancellation_max_error": 1.3322676295501878e-15,
+  "status": "PASS",
+  "symanzik_oa2_cancellation_max_error": 2.220446049250313e-16,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  }
+}

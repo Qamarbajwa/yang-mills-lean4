@@ -689,6 +689,7 @@ import YangMillsBlueprint.PhysicalMechanism.FourDEuclideanMultiTimeSlicingAndSO4
 import YangMillsBlueprint.PhysicalMechanism.TopologicalInstantonSlicingModularTimeAndQuarkDiquarkBridgeBochner
 import YangMillsBlueprint.PhysicalMechanism.CoriolisHemisphereVortexChiralityAndRossbyScaleBochner
 import YangMillsBlueprint.PhysicalMechanism.Hierarchical360x360SlideInnerTimeAndPartHolonomyBochner
+import YangMillsBlueprint.PhysicalMechanism.SymanzikO4IsotropyBalabanPolymerAndScalingWindowBridgeBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2330,6 +2331,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod30_inter_slide_nonabelian_holonomy_path_memory
   , ``YangMillsBlueprint.PhysicalMechanism.mod30_master_hierarchical_slide_inner_time_bochner_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_hierarchical_360x360_slide_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod31_balaban_multiscale_chi_zeta_polymer_partition_and_cluster_convergence
+  , ``YangMillsBlueprint.PhysicalMechanism.mod31_scaling_window_mass_to_spacing_ratio_cancellation_and_uniform_floor
+  , ``YangMillsBlueprint.PhysicalMechanism.mod31_symanzik_luscher_weisz_o_a2_cancellation_and_s3_fourth_moment_bounds
+  , ``YangMillsBlueprint.PhysicalMechanism.mod31_master_symanzik_balaban_scaling_bridge_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_symanzik_o4_isotropy_balaban_polymer_and_scaling_window_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2619,6 +2625,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismTopologicalInstantonSlicingModularTimeAndQuarkDiquarkCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismCoriolisHemisphereVortexAndRossbyCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismHierarchical360x360SlideCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismSymanzikO4IsotropyBalabanPolymerAndScalingWindowCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4483,5 +4490,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod30_inter_slide_nonabelian_holonomy_path_memory
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod30_master_hierarchical_slide_inner_time_bochner_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_hierarchical_360x360_slide_cert_nonempty
+
+-- Module XXXI: Symanzik O(a^2) Cancellation, Balaban (chi_k, zeta_k) Polymer Partition & Weak-Coupling Scaling Window
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod31_balaban_multiscale_chi_zeta_polymer_partition_and_cluster_convergence
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod31_scaling_window_mass_to_spacing_ratio_cancellation_and_uniform_floor
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod31_symanzik_luscher_weisz_o_a2_cancellation_and_s3_fourth_moment_bounds
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod31_master_symanzik_balaban_scaling_bridge_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_symanzik_o4_isotropy_balaban_polymer_and_scaling_window_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
