@@ -1,0 +1,18 @@
+{
+  "area_vs_perimeter_crossover_verified": true,
+  "authors": "Qamar Munawer",
+  "boundary_gauge_covariance_max_error": 2.0746001842977598e-15,
+  "budding_threshold_19_over_8_verified": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.DiscreteStokesBoundaryCancellationQuarkDiquarkBuddingAndAreaPerimeterBochner",
+  "probe_id": "probe_361_discrete_stokes_boundary_quark_diquark_budding_and_area_perimeter_gpu",
+  "status": "PASS",
+  "stokes_shared_edge_cancel_max_error": 2.0782711237719537e-15,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  }
+}
