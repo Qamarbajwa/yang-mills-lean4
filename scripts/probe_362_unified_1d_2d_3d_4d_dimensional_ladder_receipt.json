@@ -1,0 +1,19 @@
+{
+  "authors": "Qamar Munawer",
+  "cochain_d1_d2_max_error": 0.0,
+  "cochain_d2_d3_max_error": 0.0,
+  "cochain_d3_d4_max_error": 0.0,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "hypercube_euler_sum": 0,
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Unified1D2D3D4DDimensionalLadderAndBoundaryBianchiBochner",
+  "probe_id": "probe_362_unified_1d_2d_3d_4d_dimensional_ladder_gpu",
+  "status": "PASS",
+  "su3_3d_cube_bianchi_max_error": 4.121830100530586e-15,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  }
+}
