@@ -687,6 +687,7 @@ import YangMillsBlueprint.PhysicalMechanism.MultiLayerCouplingAndIndividualHolon
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSITwoScaleDisintegrationAndYM234Stencil12Bochner
 import YangMillsBlueprint.PhysicalMechanism.FourDEuclideanMultiTimeSlicingAndSO4IsotropyBochner
 import YangMillsBlueprint.PhysicalMechanism.TopologicalInstantonSlicingModularTimeAndQuarkDiquarkBridgeBochner
+import YangMillsBlueprint.PhysicalMechanism.CoriolisHemisphereVortexChiralityAndRossbyScaleBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2318,6 +2319,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod28_su3_quark_diquark_2plus1_duality_and_4d_gluon_sea_mass_dominance
   , ``YangMillsBlueprint.PhysicalMechanism.mod28_master_instanton_modular_diquark_bochner_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_topological_instanton_slicing_modular_time_and_quark_diquark_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod29_coriolis_3d_zero_work_and_omega_antisymmetry
+  , ``YangMillsBlueprint.PhysicalMechanism.mod29_hemisphere_coriolis_chirality_reversal_on_inward_drain
+  , ``YangMillsBlueprint.PhysicalMechanism.mod29_rossby_number_scale_separation_coriolis_vs_swirl
+  , ``YangMillsBlueprint.PhysicalMechanism.mod29_master_coriolis_rossby_bochner_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_coriolis_hemisphere_vortex_and_rossby_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2605,6 +2611,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismPolchinskiRGLSITwoScaleDisintegrationAndYM234Stencil12Cert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismFourDEuclideanMultiTimeSlicingAndSO4IsotropyCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismTopologicalInstantonSlicingModularTimeAndQuarkDiquarkCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismCoriolisHemisphereVortexAndRossbyCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4455,5 +4462,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod28_su3_quark_diquark_2plus1_duality_and_4d_gluon_sea_mass_dominance
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod28_master_instanton_modular_diquark_bochner_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_topological_instanton_slicing_modular_time_and_quark_diquark_cert_nonempty
+
+-- Module XXIX: 3D Rotating-Frame Coriolis Vortex Chirality, Zero-Work Skew-Symmetry & Rossby Scale Separation
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod29_coriolis_3d_zero_work_and_omega_antisymmetry
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod29_hemisphere_coriolis_chirality_reversal_on_inward_drain
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod29_rossby_number_scale_separation_coriolis_vs_swirl
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod29_master_coriolis_rossby_bochner_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_coriolis_hemisphere_vortex_and_rossby_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

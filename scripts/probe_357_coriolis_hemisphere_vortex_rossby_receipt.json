@@ -1,0 +1,17 @@
+{
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "module": "YangMillsBlueprint.PhysicalMechanism.CoriolisHemisphereVortexChiralityAndRossbyScaleBochner",
+  "north_45deg_azimuthal_coriolis": 5.156304602088245e-06,
+  "probe_id": "probe_357_coriolis_hemisphere_vortex_rossby_gpu",
+  "rossby_cyclone": 0.387875,
+  "rossby_household_sink": 9696.87,
+  "south_45deg_azimuthal_coriolis": -5.156304602088245e-06,
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "zero_work_max_error": 8.978928711655954e-15
+}
