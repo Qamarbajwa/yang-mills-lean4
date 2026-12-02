@@ -1,0 +1,18 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "inter_sphere_holonomy_commutator": 0.09224,
+  "joint_partition_max_error": 2.220446049250313e-16,
+  "max_middle_gray_renyi2_entropy": 0.69314718,
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.TwoCoupled360x360SpheresAndUnifiedFractionMechanismBochner",
+  "probe_id": "probe_363_two_coupled_360x360_spheres_and_unified_fraction_mechanism_gpu",
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "two_sphere_joint_slide_count": 16796160000
+}
