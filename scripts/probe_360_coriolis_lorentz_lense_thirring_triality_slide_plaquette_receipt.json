@@ -1,0 +1,16 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.CoriolisLorentzLenseThirringZeroWorkTrialityAndSlidePlaquetteBochner",
+  "probe_id": "probe_360_coriolis_lorentz_lense_thirring_triality_and_slide_plaquette_gpu",
+  "slide_plaquette_su2_commutator_norm": 0.0008615006912959566,
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "triality_zero_work_max_error": 2.786659791809143e-14
+}

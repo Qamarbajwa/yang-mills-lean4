@@ -690,6 +690,7 @@ import YangMillsBlueprint.PhysicalMechanism.TopologicalInstantonSlicingModularTi
 import YangMillsBlueprint.PhysicalMechanism.CoriolisHemisphereVortexChiralityAndRossbyScaleBochner
 import YangMillsBlueprint.PhysicalMechanism.Hierarchical360x360SlideInnerTimeAndPartHolonomyBochner
 import YangMillsBlueprint.PhysicalMechanism.SymanzikO4IsotropyBalabanPolymerAndScalingWindowBridgeBochner
+import YangMillsBlueprint.PhysicalMechanism.CoriolisLorentzLenseThirringZeroWorkTrialityAndSlidePlaquetteBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2336,6 +2337,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod31_symanzik_luscher_weisz_o_a2_cancellation_and_s3_fourth_moment_bounds
   , ``YangMillsBlueprint.PhysicalMechanism.mod31_master_symanzik_balaban_scaling_bridge_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_symanzik_o4_isotropy_balaban_polymer_and_scaling_window_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod32_coriolis_lorentz_lense_thirring_zero_work_triality
+  , ``YangMillsBlueprint.PhysicalMechanism.mod32_slide_plaquette_holonomy_area_and_commutator_bound
+  , ``YangMillsBlueprint.PhysicalMechanism.mod32_triality_energy_conservation_and_su3_diquark_invariance
+  , ``YangMillsBlueprint.PhysicalMechanism.mod32_master_triality_slide_plaquette_bochner_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_coriolis_lorentz_lense_thirring_triality_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2626,6 +2632,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismCoriolisHemisphereVortexAndRossbyCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismHierarchical360x360SlideCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismSymanzikO4IsotropyBalabanPolymerAndScalingWindowCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismCoriolisLorentzLenseThirringTrialityCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4497,5 +4504,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod31_symanzik_luscher_weisz_o_a2_cancellation_and_s3_fourth_moment_bounds
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod31_master_symanzik_balaban_scaling_bridge_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_symanzik_o4_isotropy_balaban_polymer_and_scaling_window_cert_nonempty
+
+-- Module XXXII: Coriolis-Lorentz-Lense-Thirring Zero-Work Triality & Slide-Plaquette Holonomy
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod32_coriolis_lorentz_lense_thirring_zero_work_triality
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod32_slide_plaquette_holonomy_area_and_commutator_bound
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod32_triality_energy_conservation_and_su3_diquark_invariance
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod32_master_triality_slide_plaquette_bochner_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_coriolis_lorentz_lense_thirring_triality_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
