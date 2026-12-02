@@ -1,0 +1,24 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "flat_torus_moments_without_delta": [
+    3.0,
+    15.0
+  ],
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "haar_delta_sq_mean": 5.999999999999998,
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.SU3WeylVandermondeHaarJacobianAndEigenvalueRepulsionBochner",
+  "peter_weyl_moments_with_delta": [
+    1.0,
+    2.0
+  ],
+  "probe_id": "probe_361_su3_weyl_vandermonde_haar_jacobian_and_eigenvalue_repulsion_gpu",
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "weyl_wall_max_value": 0.0
+}

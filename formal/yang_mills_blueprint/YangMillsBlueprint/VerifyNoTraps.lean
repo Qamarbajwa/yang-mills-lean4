@@ -693,6 +693,7 @@ import YangMillsBlueprint.PhysicalMechanism.SymanzikO4IsotropyBalabanPolymerAndS
 import YangMillsBlueprint.PhysicalMechanism.CoriolisLorentzLenseThirringZeroWorkTrialityAndSlidePlaquetteBochner
 import YangMillsBlueprint.PhysicalMechanism.DiscreteStokesBoundaryCancellationQuarkDiquarkBuddingAndAreaPerimeterBochner
 import YangMillsBlueprint.PhysicalMechanism.Unified1D2D3D4DDimensionalLadderAndBoundaryBianchiBochner
+import YangMillsBlueprint.PhysicalMechanism.SU3WeylVandermondeHaarJacobianAndEigenvalueRepulsionBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2354,6 +2355,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod34_unified_1d_2d_3d_4d_energy_and_defect_ladder
   , ``YangMillsBlueprint.PhysicalMechanism.mod34_master_unified_4d_ladder_bochner_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_unified_1d_2d_3d_4d_ladder_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod33_su3_weyl_vandermonde_nonneg_and_boundary_vanishing
+  , ``YangMillsBlueprint.PhysicalMechanism.mod33_su3_vandermonde_upper_bound_and_peter_weyl_moments
+  , ``YangMillsBlueprint.PhysicalMechanism.mod33_weyl_jacobian_weighted_bochner_positivity_and_peierls_preservation
+  , ``YangMillsBlueprint.PhysicalMechanism.mod33_master_weyl_vandermonde_bochner_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_su3_weyl_vandermonde_jacobian_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2647,6 +2653,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismCoriolisLorentzLenseThirringTrialityCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismDiscreteStokesBoundaryQuarkDiquarkBuddingAndAreaPerimeterCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismUnified1D2D3D4DLadderCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismSU3WeylVandermondeJacobianCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4539,5 +4546,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod34_unified_1d_2d_3d_4d_energy_and_defect_ladder
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod34_master_unified_4d_ladder_bochner_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_unified_1d_2d_3d_4d_ladder_cert_nonempty
+
+-- SU(3) Weyl Vandermonde Haar Jacobian & Eigenvalue Repulsion
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod33_su3_weyl_vandermonde_nonneg_and_boundary_vanishing
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod33_su3_vandermonde_upper_bound_and_peter_weyl_moments
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod33_weyl_jacobian_weighted_bochner_positivity_and_peierls_preservation
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod33_master_weyl_vandermonde_bochner_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_su3_weyl_vandermonde_jacobian_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
