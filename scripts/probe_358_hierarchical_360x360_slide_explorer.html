@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Probe 358: 360x360 4D Slide &times; Inner Time Explorer</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; background: #0d1117; color: #e6edf3; margin: 24px; }
+  h1 { font-size: 20px; margin-bottom: 6px; }
+  .sub { color: #8b949e; font-size: 13px; margin-bottom: 18px; }
+  .grid { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .panel { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 16px; }
+  label { display: block; font-size: 13px; margin: 10px 0 4px; color: #c9d1d9; }
+  input[type=range] { width: 280px; }
+  .val { color: #58a6ff; font-weight: 600; font-family: monospace; }
+  .bar-wrap { margin: 8px 0; }
+  .bar-bg { width: 280px; height: 14px; background: #21262d; border-radius: 7px; overflow: hidden; }
+  .bar-fill { height: 100%; transition: width 0.08s; }
+  canvas { border: 1px solid #30363d; border-radius: 8px; cursor: crosshair; }
+</style>
+</head>
+<body>
+  <h1>360 &times; 360 4D Slide &times; Inner Modular Time Explorer (Probe 358)</h1>
+  <div class="sub">129,600 outer 4D slice orientations (&theta;, &phi;) &times; inner modular time &tau; | Tier 2 Horizon Lock: strictly OPEN (false, false, false)</div>
+  <div class="grid">
+    <div class="panel">
+      <canvas id="sphereMap" width="360" height="360"></canvas>
+      <div class="sub" style="margin-top:8px;">Click or drag on the 360&times;360 map to select a 4D slide (&theta;, &phi;).</div>
+    </div>
+    <div class="panel">
+      <label>Outer Slide &theta;: <span id="thetaVal" class="val">45&deg;</span></label>
+      <input id="thetaSlider" type="range" min="0" max="359" value="45" />
+      <label>Outer Slide &phi;: <span id="phiVal" class="val">90&deg;</span></label>
+      <input id="phiSlider" type="range" min="0" max="359" value="90" />
+      <label>Inner Modular Time &tau;: <span id="tauVal" class="val">0</span></label>
+      <input id="tauSlider" type="range" min="0" max="32" value="0" />
+
+      <div class="bar-wrap"><div>Diquark (2q) Share: <span id="dqVal" class="val"></span></div><div class="bar-bg"><div id="dqBar" class="bar-fill" style="background:#58a6ff;"></div></div></div>
+      <div class="bar-wrap"><div>3rd Quark Share: <span id="q3Val" class="val"></span></div><div class="bar-bg"><div id="q3Bar" class="bar-fill" style="background:#a371f7;"></div></div></div>
+      <div class="bar-wrap"><div>4D Gluon-Sea Share: <span id="glueVal" class="val"></span></div><div class="bar-bg"><div id="glueBar" class="bar-fill" style="background:#3fb950;"></div></div></div>
+      <div class="bar-wrap"><div>Coriolis / Chiral Mode: <span id="corVal" class="val"></span></div><div class="bar-bg"><div id="corBar" class="bar-fill" style="background:#f78166;"></div></div></div>
+      <div style="margin-top:12px;font-size:13px;">
+        Inner Modular Weight e<sup>-k&tau;</sup>: <span id="modW" class="val"></span><br/>
+        3D Slice Purity Tr(&rho;<sub>3D</sub>&sup2;): <span id="purVal" class="val"></span>
+      </div>
+    </div>
+  </div>
+<script>
+const canvas = document.getElementById('sphereMap');
+const ctx = canvas.getContext('2d');
+const thS = document.getElementById('thetaSlider');
+const phS = document.getElementById('phiSlider');
+const taS = document.getElementById('tauSlider');
+
+function drawMap(selTh, selPh) {
+  const img = ctx.createImageData(360, 360);
+  for (let i = 0; i < 360; i++) {
+    const th = (i * Math.PI) / 180;
+    for (let j = 0; j < 360; j++) {
+      const ph = (j * Math.PI) / 180;
+      const idx = (i * 360 + j) * 4;
+      const v = 0.5 + 0.5 * Math.cos(2 * th) * Math.sin(ph);
+      img.data[idx] = Math.floor(40 + 180 * v);
+      img.data[idx + 1] = Math.floor(90 + 120 * (1 - v));
+      img.data[idx + 2] = Math.floor(170 + 70 * Math.sin(th));
+      img.data[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(selPh, selTh, 6, 0, 2 * Math.PI);
+  ctx.stroke();
+}
+
+function update() {
+  const i = +thS.value, j = +phS.value, tau = +taS.value;
+  document.getElementById('thetaVal').textContent = i + '°';
+  document.getElementById('phiVal').textContent = j + '°';
+  document.getElementById('tauVal').textContent = tau;
+
+  const th = (i * Math.PI) / 180, ph = (j * Math.PI) / 180;
+  const kMod = 0.08;
+  const wMod = Math.exp(-kMod * tau);
+  const mix = Math.cos(th + 0.05 * tau) ** 2;
+  const dq = 0.006 * mix + 0.002;
+  const q3 = 0.003 * (1 - mix) + 0.001;
+  const cor = 0.015 * Math.abs(Math.sin(ph));
+  const glue = 1.0 - (dq + q3 + cor);
+  const purity = 0.5 + 0.45 * Math.cos(th) ** 2 * wMod;
+
+  document.getElementById('dqVal').textContent = (dq * 100).toFixed(2) + '%';
+  document.getElementById('q3Val').textContent = (q3 * 100).toFixed(2) + '%';
+  document.getElementById('glueVal').textContent = (glue * 100).toFixed(2) + '%';
+  document.getElementById('corVal').textContent = (cor * 100).toFixed(2) + '%';
+  document.getElementById('dqBar').style.width = Math.min(100, dq * 400) + '%';
+  document.getElementById('q3Bar').style.width = Math.min(100, q3 * 400) + '%';
+  document.getElementById('glueBar').style.width = (glue * 100) + '%';
+  document.getElementById('corBar').style.width = Math.min(100, cor * 400) + '%';
+  document.getElementById('modW').textContent = wMod.toFixed(5);
+  document.getElementById('purVal').textContent = purity.toFixed(5);
+  drawMap(i, j);
+}
+
+canvas.addEventListener('click', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  phS.value = Math.max(0, Math.min(359, Math.floor(e.clientX - rect.left)));
+  thS.value = Math.max(0, Math.min(359, Math.floor(e.clientY - rect.top)));
+  update();
+});
+[thS, phS, taS].forEach(el => el.addEventListener('input', update));
+update();
+</script>
+</body>
+</html>

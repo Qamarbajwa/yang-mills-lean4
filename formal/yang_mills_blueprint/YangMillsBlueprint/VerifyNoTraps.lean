@@ -688,6 +688,7 @@ import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSITwoScaleDisintegratio
 import YangMillsBlueprint.PhysicalMechanism.FourDEuclideanMultiTimeSlicingAndSO4IsotropyBochner
 import YangMillsBlueprint.PhysicalMechanism.TopologicalInstantonSlicingModularTimeAndQuarkDiquarkBridgeBochner
 import YangMillsBlueprint.PhysicalMechanism.CoriolisHemisphereVortexChiralityAndRossbyScaleBochner
+import YangMillsBlueprint.PhysicalMechanism.Hierarchical360x360SlideInnerTimeAndPartHolonomyBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2324,6 +2325,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod29_rossby_number_scale_separation_coriolis_vs_swirl
   , ``YangMillsBlueprint.PhysicalMechanism.mod29_master_coriolis_rossby_bochner_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_coriolis_hemisphere_vortex_and_rossby_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod30_outer_360x360_slide_cardinality_and_s3_unit_norm
+  , ``YangMillsBlueprint.PhysicalMechanism.mod30_inner_modular_time_decay_and_four_part_conservation
+  , ``YangMillsBlueprint.PhysicalMechanism.mod30_inter_slide_nonabelian_holonomy_path_memory
+  , ``YangMillsBlueprint.PhysicalMechanism.mod30_master_hierarchical_slide_inner_time_bochner_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_hierarchical_360x360_slide_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2612,6 +2618,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismFourDEuclideanMultiTimeSlicingAndSO4IsotropyCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismTopologicalInstantonSlicingModularTimeAndQuarkDiquarkCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismCoriolisHemisphereVortexAndRossbyCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismHierarchical360x360SlideCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4469,5 +4476,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod29_rossby_number_scale_separation_coriolis_vs_swirl
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod29_master_coriolis_rossby_bochner_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_coriolis_hemisphere_vortex_and_rossby_cert_nonempty
+
+-- Module XXX: Hierarchical 360x360 Slide x Inner Modular Time x Per-Part Holonomy
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod30_outer_360x360_slide_cardinality_and_s3_unit_norm
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod30_inner_modular_time_decay_and_four_part_conservation
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod30_inter_slide_nonabelian_holonomy_path_memory
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod30_master_hierarchical_slide_inner_time_bochner_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_hierarchical_360x360_slide_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

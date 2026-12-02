@@ -1,0 +1,17 @@
+{
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "html_explorer": "D:\\Comfy UI\\yang mills and the mass gap\\scripts\\probe_358_hierarchical_360x360_slide_explorer.html",
+  "inner_tau_steps": 33,
+  "max_four_part_conservation_error": 0.0,
+  "max_s3_norm_error": 4.440892098500626e-16,
+  "module": "YangMillsBlueprint.PhysicalMechanism.Hierarchical360x360SlideInnerTimeAndPartHolonomyBochner",
+  "outer_slide_count": 129600,
+  "probe_id": "probe_358_hierarchical_360x360_slide_inner_time_and_part_holonomy_gpu",
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  }
+}
