@@ -686,6 +686,7 @@ import YangMillsBlueprint.PhysicalMechanism.YM234FinsetStencil16ColorMultigridAn
 import YangMillsBlueprint.PhysicalMechanism.MultiLayerCouplingAndIndividualHolonomyMemoryBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSITwoScaleDisintegrationAndYM234Stencil12Bochner
 import YangMillsBlueprint.PhysicalMechanism.FourDEuclideanMultiTimeSlicingAndSO4IsotropyBochner
+import YangMillsBlueprint.PhysicalMechanism.TopologicalInstantonSlicingModularTimeAndQuarkDiquarkBridgeBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2312,6 +2313,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod27_euclidean_reflection_positivity_vs_ultrahyperbolic_indefiniteness
   , ``YangMillsBlueprint.PhysicalMechanism.mod27_joint_euclidean_time_and_polchinski_rg_scale_contraction
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_four_d_euclidean_multi_time_slicing_and_so4_isotropy_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod28_cross_slice_instanton_winding_additivity_and_bps_bound
+  , ``YangMillsBlueprint.PhysicalMechanism.mod28_still_4d_pure_state_reduced_3d_purity_and_renyi2_entropy
+  , ``YangMillsBlueprint.PhysicalMechanism.mod28_su3_diquark_2plus1_and_4d_gluon_sea_energy_partition
+  , ``YangMillsBlueprint.PhysicalMechanism.mod28_master_instanton_modular_diquark_synthesis_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_topological_instanton_modular_and_diquark_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2598,6 +2604,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismMultiLayerCouplingAndIndividualHolonomyMemoryCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismPolchinskiRGLSITwoScaleDisintegrationAndYM234Stencil12Cert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismFourDEuclideanMultiTimeSlicingAndSO4IsotropyCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismTopologicalInstantonModularAndDiquarkCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4441,5 +4448,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod27_euclidean_reflection_positivity_vs_ultrahyperbolic_indefiniteness
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod27_joint_euclidean_time_and_polchinski_rg_scale_contraction
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_four_d_euclidean_multi_time_slicing_and_so4_isotropy_cert_nonempty
+
+-- Module XXVIII: Cross-Slice 4D Instanton Winding, Modular 3D Entropy & SU(3) Diquark + Gluon-Sea Energy Split
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod28_cross_slice_instanton_winding_additivity_and_bps_bound
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod28_still_4d_pure_state_reduced_3d_purity_and_renyi2_entropy
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod28_su3_diquark_2plus1_and_4d_gluon_sea_energy_partition
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod28_master_instanton_modular_diquark_synthesis_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_topological_instanton_modular_and_diquark_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

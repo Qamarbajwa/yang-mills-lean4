@@ -1,0 +1,20 @@
+{
+  "bps_suppression_verified": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "module": "YangMillsBlueprint.PhysicalMechanism.TopologicalInstantonSlicingModularTimeAndQuarkDiquarkBridgeBochner",
+  "probe_id": "probe_356_topological_instanton_modular_and_diquark_gpu",
+  "proton_4d_gluon_sea_mev": 929.272,
+  "proton_valence_mev": 9.0,
+  "reduced_3d_renyi2_modular_entropy": 9.210340375298447,
+  "reduced_3d_slice_purity": 9.999999966777357e-05,
+  "sphere_360x360_cells": 129600,
+  "status": "PASS",
+  "su3_diquark_dim": 3,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "winding_additivity_verified": true
+}
