@@ -694,6 +694,7 @@ import YangMillsBlueprint.PhysicalMechanism.CoriolisLorentzLenseThirringZeroWork
 import YangMillsBlueprint.PhysicalMechanism.DiscreteStokesBoundaryCancellationQuarkDiquarkBuddingAndAreaPerimeterBochner
 import YangMillsBlueprint.PhysicalMechanism.Unified1D2D3D4DDimensionalLadderAndBoundaryBianchiBochner
 import YangMillsBlueprint.PhysicalMechanism.SU3WeylVandermondeHaarJacobianAndEigenvalueRepulsionBochner
+import YangMillsBlueprint.PhysicalMechanism.TwoRegimeCharacterPeierlsCrossoverAndPureGaugeNf0SplitBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2360,6 +2361,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod33_weyl_jacobian_weighted_bochner_positivity_and_peierls_preservation
   , ``YangMillsBlueprint.PhysicalMechanism.mod33_master_weyl_vandermonde_bochner_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_su3_weyl_vandermonde_jacobian_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod34_concrete_ym234_character_expansion_strong_coupling_decay
+  , ``YangMillsBlueprint.PhysicalMechanism.mod34_two_regime_peierls_crossover_vs_percolation_threshold
+  , ``YangMillsBlueprint.PhysicalMechanism.mod34_pure_gauge_nf0_unbroken_area_law_vs_nf_gt_0_string_breaking
+  , ``YangMillsBlueprint.PhysicalMechanism.mod34_master_two_regime_peierls_nf0_split_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_two_regime_peierls_crossover_and_nf0_split_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2654,6 +2660,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismDiscreteStokesBoundaryQuarkDiquarkBuddingAndAreaPerimeterCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismUnified1D2D3D4DLadderCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismSU3WeylVandermondeJacobianCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismTwoRegimePeierlsCrossoverAndNf0SplitCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4553,5 +4560,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod33_weyl_jacobian_weighted_bochner_positivity_and_peierls_preservation
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod33_master_weyl_vandermonde_bochner_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_su3_weyl_vandermonde_jacobian_cert_nonempty
+
+-- Iteration v2.2: Two-Regime Character-Peierls Crossover & Pure-Gauge Nf=0 Split
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod34_concrete_ym234_character_expansion_strong_coupling_decay
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod34_two_regime_peierls_crossover_vs_percolation_threshold
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod34_pure_gauge_nf0_unbroken_area_law_vs_nf_gt_0_string_breaking
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod34_master_two_regime_peierls_nf0_split_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_two_regime_peierls_crossover_and_nf0_split_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

@@ -1,0 +1,16 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.TwoRegimeCharacterPeierlsCrossoverAndPureGaugeNf0SplitBochner",
+  "nf_gt_0_string_breaking_R_at_T10": 4.74,
+  "peierls_critical_beta_c": 2.993708,
+  "probe_id": "probe_362_two_regime_character_peierls_crossover_and_nf0_split_gpu",
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  }
+}
