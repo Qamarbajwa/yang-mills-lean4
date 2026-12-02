@@ -1,0 +1,32 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "probe_id": "probe_352_quantum_gravity_real_scenarios_gpu",
+  "scenario_1_bmv_superposition": {
+    "baseline_classical_concurrence": 0.0,
+    "pass": true,
+    "state_norm": 1.0,
+    "upgraded_qg_concurrence": 0.7071067811865476
+  },
+  "scenario_2_hawking_page_curve": {
+    "evaporation_energy_conservation_err": 0.0,
+    "final_entropy_over_S_BH0": 0.0021544346900305776,
+    "page_peak_entropy_over_S_BH0": 0.49989327705876035,
+    "pass": true
+  },
+  "scenario_3_magnetar_gertsenshtein": {
+    "max_gamma_to_graviton_prob": 0.012251608884571863,
+    "n_samples": 262144,
+    "pass": true,
+    "unitarity_prob_sum_err": 2.220446049250313e-16
+  },
+  "scenario_4_bh_ringdown_echoes": {
+    "classical_qnm_energy": 6.741120153167305,
+    "echo_delay_dt": 1033.0024763775857,
+    "pass": true,
+    "quantum_echo_energy": 0.43103024436702453
+  },
+  "status": "PASS"
+}
