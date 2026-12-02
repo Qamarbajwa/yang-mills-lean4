@@ -685,6 +685,7 @@ import YangMillsBlueprint.PhysicalMechanism.FerromagnetMadelungGamowBoseGlassUpg
 import YangMillsBlueprint.PhysicalMechanism.YM234FinsetStencil16ColorMultigridAndGaugeCrossoverDetectorBochner
 import YangMillsBlueprint.PhysicalMechanism.MultiLayerCouplingAndIndividualHolonomyMemoryBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSITwoScaleDisintegrationAndYM234Stencil12Bochner
+import YangMillsBlueprint.PhysicalMechanism.FourDEuclideanMultiTimeSlicingAndSO4IsotropyBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2306,6 +2307,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod26_end_to_end_finset_dlr_complement_cancellation_and_18beta_partition_floor
   , ``YangMillsBlueprint.PhysicalMechanism.mod26_master_frontier_synthesis_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_polchinski_rg_lsi_two_scale_and_ym234_stencil12_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod27_four_axis_transfer_and_12stencil_isotropy
+  , ``YangMillsBlueprint.PhysicalMechanism.mod27_s3_unit_direction_isotropic_mass_gap_envelope
+  , ``YangMillsBlueprint.PhysicalMechanism.mod27_euclidean_reflection_positivity_vs_ultrahyperbolic_indefiniteness
+  , ``YangMillsBlueprint.PhysicalMechanism.mod27_joint_euclidean_time_and_polchinski_rg_scale_contraction
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_four_d_euclidean_multi_time_slicing_and_so4_isotropy_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2591,6 +2597,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismYM234FinsetStencil16ColorMultigridAndGaugeCrossoverDetectorCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismMultiLayerCouplingAndIndividualHolonomyMemoryCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismPolchinskiRGLSITwoScaleDisintegrationAndYM234Stencil12Cert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismFourDEuclideanMultiTimeSlicingAndSO4IsotropyCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4427,5 +4434,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod26_end_to_end_finset_dlr_complement_cancellation_and_18beta_partition_floor
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod26_master_frontier_synthesis_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_polchinski_rg_lsi_two_scale_and_ym234_stencil12_cert_nonempty
+
+-- Module XXVII: 4D Euclidean Multi-Time Slicing, S^3 Isotropy, (+,+,+,+) vs. (-,-,+,+) & Joint Spacetime-RG Contraction
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod27_four_axis_transfer_and_12stencil_isotropy
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod27_s3_unit_direction_isotropic_mass_gap_envelope
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod27_euclidean_reflection_positivity_vs_ultrahyperbolic_indefiniteness
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod27_joint_euclidean_time_and_polchinski_rg_scale_contraction
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_four_d_euclidean_multi_time_slicing_and_so4_isotropy_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

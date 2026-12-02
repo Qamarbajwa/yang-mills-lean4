@@ -1,0 +1,58 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "euclidean_min_norm_sq": 0.0027299706521063897,
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "joint_spacetime_rg_contraction_verified": true,
+  "lattice_4axis_isotropy_records": [
+    {
+      "L": 4,
+      "max_axis_slicing_action_error": 0.0,
+      "touched_plaquettes_per_axis": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    {
+      "L": 6,
+      "max_axis_slicing_action_error": 7.275957614183426e-12,
+      "touched_plaquettes_per_axis": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    {
+      "L": 8,
+      "max_axis_slicing_action_error": 0.0,
+      "touched_plaquettes_per_axis": [
+        12,
+        12,
+        12,
+        12
+      ]
+    }
+  ],
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.FourDEuclideanMultiTimeSlicingAndSO4IsotropyBochner",
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_355_four_d_euclidean_multi_time_slicing_and_so4_isotropy_gpu",
+  "s3_64dir_mass_isotropy_max_error": 1.6653345369377348e-16,
+  "s3_hyperplane_commutation_max_error": 3.1086244689504383e-15,
+  "s3_involution_max_error": 4.440892098500626e-15,
+  "s3_isometry_max_error": 2.4868995751603507e-14,
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "ultrahyperbolic_min_and_max": [
+    -26.4785,
+    23.3531
+  ],
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}
