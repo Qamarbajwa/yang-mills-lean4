@@ -728,6 +728,7 @@ import YangMillsBlueprint.PhysicalMechanism.ConcreteSU3MatrixCartanEmbeddingAndA
 import YangMillsBlueprint.PhysicalMechanism.ConcreteCartanProdMeasureTwoZonePeierlsAndCheckerboardTransfer
 import YangMillsBlueprint.PhysicalMechanism.SU3HermitianUnitarityAndOsterwalderSchraderWightmanReconstruction
 import YangMillsBlueprint.PhysicalMechanism.FiniteLatticeMaximalTreeGaugeFixingAndWeylFlagQuotientJacobian
+import YangMillsBlueprint.PhysicalMechanism.DobrushinMultiLinkOscillationContractionAndTwoLoopAsymptoticScalingBridge
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2565,6 +2566,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod66_su3_flag_manifold_coset_section_bochner_invariance
   , ``YangMillsBlueprint.PhysicalMechanism.mod66_master_maximal_tree_gauge_fixing_flag_quotient_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_maximal_tree_gauge_fixing_flag_quotient_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod67_dobrushin_18_neighbor_link_stencil_oscillation_contraction
+  , ``YangMillsBlueprint.PhysicalMechanism.mod67_su3_one_and_two_loop_asymptotic_freedom_and_rg_invariant_mass_gap
+  , ``YangMillsBlueprint.PhysicalMechanism.mod67_bochner_dobrushin_perturbation_and_rg_scale_os_instantiation
+  , ``YangMillsBlueprint.PhysicalMechanism.mod67_master_dobrushin_oscillation_asymptotic_scaling_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_dobrushin_oscillation_asymptotic_scaling_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2893,6 +2899,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.Grand64ModuleLayer1CClosureAndLayer2FirewallCapstoneCert
   , ``YangMillsBlueprint.PhysicalMechanism.SU3HermitianUnitarityAndOsterwalderSchraderWightmanReconstructionCert
   , ``YangMillsBlueprint.PhysicalMechanism.FiniteLatticeMaximalTreeGaugeFixingAndWeylFlagQuotientJacobianCert
+  , ``YangMillsBlueprint.PhysicalMechanism.DobrushinMultiLinkOscillationContractionAndTwoLoopAsymptoticScalingBridgeCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -5067,5 +5074,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod66_su3_flag_manifold_coset_section_bochner_invariance
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod66_master_maximal_tree_gauge_fixing_flag_quotient_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_maximal_tree_gauge_fixing_flag_quotient_cert_nonempty
+
+-- Module LXVII: 4D 18-Neighbor Dobrushin Multi-Link Oscillation Contraction and 2-Loop SU(3) Asymptotic-Scaling RG Mass-Gap Invariance
+#check YangMillsBlueprint.PhysicalMechanism.DobrushinMultiLinkOscillationContractionAndTwoLoopAsymptoticScalingBridgeCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.DobrushinMultiLinkOscillationContractionAndTwoLoopAsymptoticScalingBridgeCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod67_dobrushin_18_neighbor_link_stencil_oscillation_contraction
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod67_su3_one_and_two_loop_asymptotic_freedom_and_rg_invariant_mass_gap
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod67_bochner_dobrushin_perturbation_and_rg_scale_os_instantiation
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod67_master_dobrushin_oscillation_asymptotic_scaling_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_dobrushin_oscillation_asymptotic_scaling_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

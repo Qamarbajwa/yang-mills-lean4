@@ -1,0 +1,85 @@
+{
+  "probe_id": "probe_395_dobrushin_18_neighbor_oscillation_asymptotic_scaling_audit",
+  "module": "Module LXVII (DobrushinMultiLinkOscillationContractionAndTwoLoopAsymptoticScalingBridge.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "su3_one_loop_beta0": 0.069658313754,
+    "su3_two_loop_beta1": 0.004090352305,
+    "max_asymptotic_exponent_identity_error": 0.0,
+    "all_18_neighbor_dobrushin_contractions_hold": true,
+    "max_uv_lattice_spacing_monotonicity_violation": -1.232739797215202e-13,
+    "max_uv_correlation_length_monotonicity_violation": -20.810920158321203,
+    "reconstructed_rg_invariant_physical_mass_gap": 1.68,
+    "max_rg_mass_gap_cancellation_error_up_to_beta_8": 2.220446049250313e-16,
+    "max_a_xi_product_invariance_error_up_to_beta_8": 1.1102230246251565e-16,
+    "all_bochner_dobrushin_boundary_sandwiches_hold": true,
+    "dobrushin_sweep_profiles": [
+      {
+        "beta": 0.5,
+        "dobrushin_18_neighbor_row_sum": 0.0277777778,
+        "strong_coupling_uniqueness_margin": 0.9722222222,
+        "margin_identity_error": 0.0,
+        "final_t8_max_oscillation": 0.0
+      },
+      {
+        "beta": 1.5,
+        "dobrushin_18_neighbor_row_sum": 0.0833333333,
+        "strong_coupling_uniqueness_margin": 0.9166666667,
+        "margin_identity_error": 0.0,
+        "final_t8_max_oscillation": 2.94e-10
+      },
+      {
+        "beta": 3.0,
+        "dobrushin_18_neighbor_row_sum": 0.1666666667,
+        "strong_coupling_uniqueness_margin": 0.8333333333,
+        "margin_identity_error": 0.0,
+        "final_t8_max_oscillation": 1.5062e-07
+      },
+      {
+        "beta": 6.0,
+        "dobrushin_18_neighbor_row_sum": 0.3333333333,
+        "strong_coupling_uniqueness_margin": 0.6666666667,
+        "margin_identity_error": 0.0,
+        "final_t8_max_oscillation": 7.7117617e-05
+      },
+      {
+        "beta": 9.0,
+        "dobrushin_18_neighbor_row_sum": 0.5,
+        "strong_coupling_uniqueness_margin": 0.5,
+        "margin_identity_error": 0.0,
+        "final_t8_max_oscillation": 0.002964660276
+      },
+      {
+        "beta": 12.0,
+        "dobrushin_18_neighbor_row_sum": 0.6666666667,
+        "strong_coupling_uniqueness_margin": 0.3333333333,
+        "margin_identity_error": 0.0,
+        "final_t8_max_oscillation": 0.039484220056
+      },
+      {
+        "beta": 15.0,
+        "dobrushin_18_neighbor_row_sum": 0.8333333333,
+        "strong_coupling_uniqueness_margin": 0.1666666667,
+        "margin_identity_error": 1.1102230246251565e-16,
+        "final_t8_max_oscillation": 0.294180363836
+      }
+    ],
+    "elapsed_seconds": 0.1709
+  },
+  "priority_ladder_flags": {
+    "mod64AllLayer1CResidualSeamsClosed": true,
+    "mod65SU3HermitianUnitarityAndOSWightmanReconstructionProved": true,
+    "mod66MaximalTreeGaugeFixingAndFlagQuotientInvarianceProved": true,
+    "mod67DobrushinOscillationAndAsymptoticScalingBridgeProved": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "bcadff03f4158429fafba38345c4ac5e58e33f0441705024852e96b81180b400"
+}
