@@ -1,0 +1,49 @@
+{
+  "probe_id": "probe_417_cern_upsilon_sequential_melting_and_droplet_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.SequentialQuarkoniumMeltingAndSmallDropletSchurScreening",
+  "module_roman": "LXXXIX",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "lean_jobs_target": 4518,
+  "sorryAx_count": 0,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.251,
+  "cern_benchmark_file": "cern_lhc_qgp_confinement_benchmark.json",
+  "upsilon_radii_fm": [
+    0.2,
+    0.5,
+    0.78
+  ],
+  "pbpb_5p02_tev_calibration": {
+    "fitted_m_d_gev": 0.7595,
+    "r_1s_pred": 0.3193,
+    "r_2s_pred": 0.1169,
+    "r_3s_pred": 0.0624,
+    "ratio_2s_over_1s_pred": 0.3662,
+    "cms_obs_1s": 0.37,
+    "cms_obs_2s_over_1s": 0.28,
+    "below_cms_3s_upper_limit_0p096": true
+  },
+  "oo_5p36_tev_light_ion_droplet": {
+    "fitted_m_d_gev": 0.245,
+    "d21_pred": 0.5932,
+    "d31_pred": 0.4022,
+    "d32_pred": 0.678,
+    "cms_obs_d21": 0.664,
+    "cms_obs_d31": 0.392,
+    "cms_obs_d32": 0.59,
+    "naive_fixed_radius_rmse": 0.46571,
+    "state_resolved_schur_rmse": 0.06546,
+    "droplet_beats_fixed_radius_4x_plus": true
+  },
+  "strict_seq_across_all_265_temps": true,
+  "monotone_cooling_drop": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "72e31a7e04f1c1e992afc6789d2a212e205e58aa6b3fe15364494978127093b6"
+}

@@ -1,0 +1,77 @@
+{
+  "benchmark_id": "cern_lhc_alice_cms_totem_qgp_confinement_benchmark_v1",
+  "purpose": "Published CERN LHC (ALICE, CMS, TOTEM+D0, JETSCAPE/Trajectum & Lattice QCD) experimental data used to audit, falsify naive toy parameters, and calibrate the QGP/confinement/RG/SU(3)-topology model",
+  "sources": [
+    "CMS Collaboration, PbPb 5.02 TeV Upsilon(1S,2S,3S) Suppression (PLB 790 (2019) 270 / arXiv:1805.09215 & CMS-HIN-21-007 / arXiv:2303.17026)",
+    "CMS Collaboration, Light-Ion OO & NeNe 5.36 TeV Sequential Upsilon Suppression (CMS-PAS-HIN-25-015 / arXiv:2607.13758), Charged-Particle R_AA in OO (CMS-HIN-25-008 / PRL 136 (2026) 162301) & Collective Flow v2, v3 (CMS-HIN-25-009 / PRL 137 (2026) 082302)",
+    "ALICE Collaboration, Chemical Freeze-Out & Strangeness Enhancement in pp 5.02/13 TeV and Pb-Pb 5.02/5.36 TeV (Nature Phys. 13 (2017) 535 & 2025/2026 event-by-event P(n_S))",
+    "JETSCAPE & Trajectum Bayesian QGP Extractions (JETSCAPE, Phys. Rev. C 104 (2021) 024905; Trajectum ALICE Pb-Pb shear viscosity fits)",
+    "CMS Collaboration, Determination of alpha_s(m_Z) and Running from Inclusive Jets 100-1600 GeV (CMS-SMP-24-007 / PLB 868 (2025) 139651 / arXiv:2412.16665)",
+    "TOTEM & D0 Collaborations, Observation of C-odd Three-Gluon Odderon Exchange in Elastic pp vs p-pbar Scattering (>5 sigma to 7 sigma)"
+  ],
+  "cms_upsilon_sequential_melting_pbpb_5p02_tev": {
+    "upsilon_1s_raa": 0.37,
+    "upsilon_1s_raa_stat": 0.02,
+    "upsilon_1s_raa_syst": 0.03,
+    "upsilon_2s_over_1s_ratio": 0.28,
+    "upsilon_2s_over_1s_stat": 0.12,
+    "upsilon_2s_over_1s_syst": 0.06,
+    "upsilon_3s_upper_limit_2019_95cl": 0.096,
+    "upsilon_3s_observation_significance_sigma": 5.0,
+    "sequential_ordering_pbpb": "R_AA(1S) > R_AA(2S) > R_AA(3S)"
+  },
+  "cms_light_ion_oo_nene_5p36_tev": {
+    "oo_d21_upsilon_2s_over_1s": 0.664,
+    "oo_d21_stat": 0.055,
+    "oo_d21_syst": 0.007,
+    "oo_d31_upsilon_3s_over_1s": 0.392,
+    "oo_d31_stat": 0.077,
+    "oo_d31_syst": 0.023,
+    "oo_d32_upsilon_3s_over_2s": 0.59,
+    "oo_d32_stat": 0.12,
+    "oo_d32_syst": 0.04,
+    "nene_d21_upsilon_2s_over_1s": 0.271,
+    "nene_d21_stat": 0.117,
+    "nene_d21_syst": 0.008,
+    "oo_charged_particle_raa_min_at_6_gev": 0.69
+  },
+  "alice_qgp_crossover_viscosity_and_jet_quenching": {
+    "chemical_freezeout_t_ch_mev": 156.5,
+    "chemical_freezeout_uncertainty_mev": 1.5,
+    "lattice_pseudocritical_t_pc_mev": 156.0,
+    "kss_lower_bound_1_over_4pi": 0.07957747154594767,
+    "bayesian_eta_over_s_min_range": [0.08, 0.12],
+    "bayesian_eta_over_s_broad_range": [0.08, 0.20],
+    "jetscape_qhat_over_t3_range": [2.0, 4.0],
+    "jetscape_qhat_over_t3_broad_range": [2.0, 5.0]
+  },
+  "alice_small_system_strangeness_and_ropes": {
+    "pp_energies_tev": [5.02, 13.0],
+    "enhancement_ordering": "Omega > Xi > Lambda > K_S0",
+    "requires_multi_string_rope_tension_boost": true,
+    "smooth_scaling_with_charged_multiplicity_dn_deta": true
+  },
+  "cms_running_coupling_and_confinement_scales": {
+    "alpha_s_at_mz": 0.1176,
+    "alpha_s_at_mz_plus": 0.0014,
+    "alpha_s_at_mz_minus": 0.0016,
+    "z_boson_mass_gev": 91.1876,
+    "cms_probed_energy_range_gev": [100.0, 1600.0],
+    "lattice_string_tension_sigma_gev2": 0.18,
+    "lattice_sqrt_sigma_mev": 440.0,
+    "mit_bag_b_quarter_gev_range": [0.145, 0.220],
+    "hbar_c_gev_fm": 0.1973269804
+  },
+  "totem_d0_odderon_and_su3_topology": {
+    "odderon_min_discovery_sigma": 5.2,
+    "odderon_c_parity": -1,
+    "requires_three_gluon_symmetric_d_abc_nonzero": true,
+    "su3_adjoint_dim": 8,
+    "su2_d_abc_vanishes_identically": true
+  },
+  "epistemic_classification": {
+    "full_qcd_flavor_count": "Nf = 2 + 1 (smooth thermal crossover & string breaking)",
+    "clay_millennium_pure_gauge_flavor_count": "Nf = 0 (Tier 2 horizon strictly OPEN)",
+    "tier2_flags_all_false": true
+  }
+}
