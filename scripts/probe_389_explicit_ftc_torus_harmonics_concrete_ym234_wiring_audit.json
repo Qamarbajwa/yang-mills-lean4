@@ -1,0 +1,33 @@
+{
+  "probe_id": "probe_389_explicit_ftc_torus_harmonics_concrete_ym234_wiring_audit",
+  "module": "Module LXI (ExplicitFTCWeylTorusHarmonicsAndConcreteYM234ComplementWiring.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "max_ftc_boundary_primitive_A_error": 7.549516567451064e-15,
+    "ftc_boundary_primitive_B_error": 4.898587196589413e-16,
+    "max_antiderivative_finite_diff_verification_error": 7.2595293332256e-08,
+    "spatial_damping_weight_range": [
+      0.5827486917,
+      0.9999954821
+    ],
+    "all_derived_damped_transfer_l2_bounds_hold": true,
+    "ym234_L4_complement_plaquette_count": 3060,
+    "ym234_complement_link_update_discrepancy": 0.0,
+    "max_concrete_ym234_full_gibbs_dlr_cancellation_error": 2.642742795433417e-19,
+    "elapsed_seconds": 0.1971
+  },
+  "residual_layer1b_flags": {
+    "mod60AllLayer1BPlumbingGapsClosed": true,
+    "mod61Residual1B2And1B5ExplicitFTCTorusAndConcreteYM234Closed": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "2fbb01c0955015a4d1251f81c216f50a60708e8ef471633993febf189d4c45e7"
+}
