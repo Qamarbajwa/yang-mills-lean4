@@ -285,3 +285,57 @@ def measure_planar_wilson_loops_4d(
                     n_planes += 1
             results[(r_len, t_len)] = total_val / n_planes
     return results
+
+
+def measure_polyakov_loop_4d(u: torch.Tensor) -> complex:
+    """
+    Computes the spatially averaged temporal Polyakov loop:
+      P = (1 / L^3) sum_{vec{x}} (1/3) Tr [ prod_{t=0}^{L-1} U_0(t, vec{x}) ]
+    where axis 0 is Euclidean time t and direction mu=0 is the temporal link.
+    """
+    L = u.shape[0]
+    eye = torch.eye(3, dtype=u.dtype, device=u.device)
+    poly = eye.view(1, 1, 1, 3, 3).expand(L, L, L, 3, 3).clone()
+    for t_idx in range(L):
+        poly = poly @ u[t_idx, :, :, :, 0, :, :]
+    tr_poly = torch.diagonal(poly, dim1=-2, dim2=-1).sum(dim=-1) / 3.0
+    mean_p = tr_poly.mean()
+    return complex(float(mean_p.real.item()), float(mean_p.imag.item()))
+
+
+def apply_z3_center_slice_twist_4d(u: torch.Tensor, k_sector: int = 1, t_slice: int = 0) -> torch.Tensor:
+    """
+    Multiplies all temporal links U_0(t_slice, vec{x}) on time slice t_slice by the
+    SU(3) center element z_k = exp(2 * pi * i * k_sector / 3) * I_3.
+    Leaves the 4D Wilson action S_W(U) strictly invariant while rotating the Polyakov loop by z_k.
+    """
+    import cmath
+
+    phase = cmath.exp(2j * cmath.pi * (k_sector % 3) / 3.0)
+    u_twisted = u.clone()
+    u_twisted[t_slice, :, :, :, 0, :, :] = u_twisted[t_slice, :, :, :, 0, :, :] * phase
+    return u_twisted
+
+
+def measure_0pp_and_2pp_glueball_time_slices_4d(u: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+    """
+    Computes both the scalar 0++ breathing time-slice operator
+      O_{0++}(t) = (P_{12}(t) + P_{13}(t) + P_{23}(t)) / 3
+    and the orthogonal quadrupole tensor 2++ E-irrep time-slice operator
+      O_{2++}(t) = P_{12}(t) - P_{23}(t)
+    on each Euclidean time slice t in {0, ..., L-1}.
+    """
+    spatial_planes: Dict[Tuple[int, int], torch.Tensor] = {}
+    for mu in (1, 2, 3):
+        u_mu = u[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            u_nu = u[..., nu, :, :]
+            u_nu_shift_mu = torch.roll(u_nu, shifts=-1, dims=mu)
+            u_mu_shift_nu = torch.roll(u_mu, shifts=-1, dims=nu)
+            plaq = u_mu @ u_nu_shift_mu @ u_mu_shift_nu.conj().transpose(-1, -2) @ u_nu.conj().transpose(-1, -2)
+            tr_re = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+            spatial_planes[(mu, nu)] = tr_re.mean(dim=(1, 2, 3))
+
+    op_0pp = (spatial_planes[(1, 2)] + spatial_planes[(1, 3)] + spatial_planes[(2, 3)]) / 3.0
+    op_2pp = spatial_planes[(1, 2)] - spatial_planes[(2, 3)]
+    return op_0pp, op_2pp

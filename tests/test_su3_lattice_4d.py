@@ -91,3 +91,34 @@ def test_planar_wilson_loops_exact_4d_gauge_invariance() -> None:
     w2 = measure_planar_wilson_loops_4d(u_gauged, max_r=2, max_t=2)
     for key in [(1, 1), (1, 2), (2, 1), (2, 2)]:
         assert abs(w1[key] - w2[key]) < 1e-13
+
+
+def test_polyakov_loop_z3_center_covariance_and_2pp_glueball_channel() -> None:
+    import cmath
+    from ymmg.su3_lattice_4d import (
+        apply_z3_center_slice_twist_4d,
+        measure_0pp_and_2pp_glueball_time_slices_4d,
+        measure_polyakov_loop_4d,
+    )
+
+    torch.manual_seed(777)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    L = 4
+    u = project_to_su3(torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.complex128, device=device))
+
+    p_untwisted, _ = average_plaquette_and_time_slices(u)
+    poly_0 = measure_polyakov_loop_4d(u)
+
+    for k in (1, 2):
+        u_k = apply_z3_center_slice_twist_4d(u, k_sector=k, t_slice=0)
+        p_k, _ = average_plaquette_and_time_slices(u_k)
+        poly_k = measure_polyakov_loop_4d(u_k)
+        expected_phase = cmath.exp(2j * cmath.pi * k / 3.0)
+        assert abs(float(p_untwisted.item()) - float(p_k.item())) < 1e-13
+        assert abs(poly_k - expected_phase * poly_0) < 1e-13
+
+    u_gauged = apply_random_gauge_transform_4d(u)
+    op0_a, op2_a = measure_0pp_and_2pp_glueball_time_slices_4d(u)
+    op0_b, op2_b = measure_0pp_and_2pp_glueball_time_slices_4d(u_gauged)
+    assert float(torch.max(torch.abs(op0_a - op0_b)).item()) < 1e-13
+    assert float(torch.max(torch.abs(op2_a - op2_b)).item()) < 1e-13

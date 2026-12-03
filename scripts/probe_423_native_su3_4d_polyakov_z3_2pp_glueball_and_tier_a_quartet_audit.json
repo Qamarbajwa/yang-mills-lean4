@@ -1,0 +1,57 @@
+{
+  "probe_id": "probe_423_native_su3_4d_polyakov_z3_2pp_glueball_and_tier_a_quartet_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DWilsonTwoSliceTransferKernelOS3AndGrandTierACapstone",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 1.0735,
+  "z3_center_symmetry_and_polyakov_covariance": {
+    "sectors": [
+      {
+        "k_sector": 0,
+        "mean_plaquette": 0.74204021,
+        "polyakov_abs": 0.69014561,
+        "polyakov_real": 0.69014444,
+        "polyakov_imag": -0.00127418,
+        "plaquette_drift": 0.0,
+        "polyakov_covariance_err": 0.0
+      },
+      {
+        "k_sector": 1,
+        "mean_plaquette": 0.74204021,
+        "polyakov_abs": 0.69014561,
+        "polyakov_real": -0.34396875,
+        "polyakov_imag": 0.5983197,
+        "plaquette_drift": 1.1102230246251565e-16,
+        "polyakov_covariance_err": 0.0
+      },
+      {
+        "k_sector": 2,
+        "mean_plaquette": 0.74204021,
+        "polyakov_abs": 0.69014561,
+        "polyakov_real": -0.34617569,
+        "polyakov_imag": -0.59704553,
+        "plaquette_drift": 0.0,
+        "polyakov_covariance_err": 1.2412670766236366e-16
+      }
+    ],
+    "max_plaquette_drift": 1.1102230246251565e-16,
+    "max_polyakov_covariance_err": 1.2412670766236366e-16,
+    "z3_symmetry_verified": true
+  },
+  "glueball_0pp_and_2pp_channels_beta_5_6": {
+    "c_0pp_t0_variance": 0.00012041,
+    "c_0pp_t0_jackknife_err": 1.801e-05,
+    "c_2pp_t0_variance": 0.00050198,
+    "c_2pp_t0_jackknife_err": 0.0001452,
+    "os_young_reflection_bound_holds": true,
+    "channels_nondegenerate_pos": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "e32e40f0ac7c32fb2a52db7da726ded1c23d37d014cb9927ddd3c239150d7266"
+}
