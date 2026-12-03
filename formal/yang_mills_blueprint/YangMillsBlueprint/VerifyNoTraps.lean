@@ -723,6 +723,7 @@ import YangMillsBlueprint.PhysicalMechanism.CenteredL2VarianceTransferContractio
 import YangMillsBlueprint.PhysicalMechanism.BoundedObservableAutoIntegrabilityAndWeylTrigPolynomialExpansion
 import YangMillsBlueprint.PhysicalMechanism.Grand60ModuleLayer1BPlumbingClosureAndLayer2FirewallCapstone
 import YangMillsBlueprint.PhysicalMechanism.ExplicitFTCWeylTorusHarmonicsAndConcreteYM234ComplementWiring
+import YangMillsBlueprint.PhysicalMechanism.HasDerivAtFTC2DWeylTorusIntegralAndOffDiagonalMarkovL2Contraction
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2535,6 +2536,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod61_concrete_ym234_complement_sum_full_gibbs_dlr_invariance_without_h_ext_inv
   , ``YangMillsBlueprint.PhysicalMechanism.mod61_master_explicit_ftc_torus_concrete_ym234_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_explicit_ftc_torus_concrete_ym234_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod62_hasDerivAt_weyl_harmonics_primitives_A_and_B
+  , ``YangMillsBlueprint.PhysicalMechanism.mod62_unconditional_ftc_2d_iterated_weyl_vandermonde_torus_integral
+  , ``YangMillsBlueprint.PhysicalMechanism.mod62_off_diagonal_doeblin_markov_stationary_invariance_and_l2_contraction
+  , ``YangMillsBlueprint.PhysicalMechanism.mod62_master_hasderivat_ftc_2d_weyl_torus_and_offdiagonal_markov_synthesis
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_hasderivat_ftc_2d_weyl_offdiagonal_markov_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2858,6 +2864,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.BoundedObservableAutoIntegrabilityAndWeylTrigPolynomialExpansionCert
   , ``YangMillsBlueprint.PhysicalMechanism.Grand60ModuleLayer1BPlumbingClosureAndLayer2FirewallCapstoneCert
   , ``YangMillsBlueprint.PhysicalMechanism.ExplicitFTCWeylTorusHarmonicsAndConcreteYM234ComplementWiringCert
+  , ``YangMillsBlueprint.PhysicalMechanism.HasDerivAtFTC2DWeylTorusIntegralAndOffDiagonalMarkovL2ContractionCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4987,5 +4994,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod61_concrete_ym234_complement_sum_full_gibbs_dlr_invariance_without_h_ext_inv
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod61_master_explicit_ftc_torus_concrete_ym234_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_explicit_ftc_torus_concrete_ym234_cert_nonempty
+
+-- Module LXII: Exact HasDerivAt FTC 2D Iterated Cartan Torus Weyl Integral and Off-Diagonal Doeblin-Gibbs Markov L2 Contraction
+#check YangMillsBlueprint.PhysicalMechanism.HasDerivAtFTC2DWeylTorusIntegralAndOffDiagonalMarkovL2ContractionCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.HasDerivAtFTC2DWeylTorusIntegralAndOffDiagonalMarkovL2ContractionCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod62_hasDerivAt_weyl_harmonics_primitives_A_and_B
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod62_unconditional_ftc_2d_iterated_weyl_vandermonde_torus_integral
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod62_off_diagonal_doeblin_markov_stationary_invariance_and_l2_contraction
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod62_master_hasderivat_ftc_2d_weyl_torus_and_offdiagonal_markov_synthesis
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_hasderivat_ftc_2d_weyl_offdiagonal_markov_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

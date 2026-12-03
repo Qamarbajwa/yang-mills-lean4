@@ -1,0 +1,32 @@
+{
+  "probe_id": "probe_390_hasderivat_ftc_2d_weyl_torus_offdiagonal_markov_audit",
+  "module": "Module LXII (HasDerivAtFTC2DWeylTorusIntegralAndOffDiagonalMarkovL2Contraction.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "max_harmonic_part_A_B_split_error": 7.105427357601002e-15,
+    "max_inner_1d_ftc_integral_partA_error": 3.039235529911366e-15,
+    "outer_1d_ftc_integral_partB_error": 1.3461454173580023e-15,
+    "iterated_2d_harmonics_integral_abs": 1.8984813721090177e-14,
+    "iterated_2d_weyl_sine_vs_24pi2_error": 2.842170943040401e-14,
+    "iterated_2d_weyl_normalized_error": 0.0,
+    "offdiagonal_markov_constant_preservation_error": 0.0,
+    "offdiagonal_markov_stationary_expectation_error": 1.734723475976807e-17,
+    "offdiagonal_markov_centered_subspace_error": 1.734723475976807e-18,
+    "offdiagonal_markov_l2_variance_contraction_error": 0.0,
+    "elapsed_seconds": 0.2223
+  },
+  "layer1c_flags": {
+    "mod61Residual1B2And1B5ExplicitFTCTorusAndConcreteYM234Closed": true,
+    "mod62Layer1CHasDerivAtFTCTorusAndOffDiagonalMarkovClosed": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "de3349f7e2125aec41284e0358a4d7f5ab6f5ffb68595ad8dcbb9ad65ff10c75"
+}
