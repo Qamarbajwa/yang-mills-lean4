@@ -1,0 +1,49 @@
+{
+  "probe_id": "probe_411_nonabelian_stokes_and_concentric_wilson_nesting_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.NonAbelianSurfaceHolonomyStokesDefectAndConcentricWilsonAreaLawNesting",
+  "module_roman": "LXXXIII",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "lean_jobs_target": 4512,
+  "sorryAx_count": 0,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.2588,
+  "nonabelian_stokes_commutator": {
+    "batch_size": 2048,
+    "abelian_u1_max_commutator_sq": 0.0,
+    "su3_min_commutator_frob_sq": 0.9915861022491294,
+    "su3_mean_commutator_frob_sq": 48.90999709757138
+  },
+  "concentric_wilson_nesting": {
+    "sigma_mit_bag_min": 0.3625,
+    "sigma_eff": 0.42,
+    "t_height": 4.0,
+    "r_widths": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0
+    ],
+    "w_area_values": [
+      0.18637397603940997,
+      0.03473525894473856,
+      0.006473748318289405,
+      0.0012065382139580404,
+      0.0002248673241788482,
+      4.19094172885549e-05
+    ],
+    "max_telescoping_quotient_error": 1.1102230246251565e-16,
+    "strictly_nested_and_bounded_by_bag_floor": true,
+    "area_undercuts_perimeter_for_r_ge_3": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "350193551221234965c909300b03170b0e9b9c6e5f60cf332ac4b7fcd6bec46f"
+}
