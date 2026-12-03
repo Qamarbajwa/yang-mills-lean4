@@ -740,6 +740,7 @@ import YangMillsBlueprint.PhysicalMechanism.CoincidentPointUVRegularizationAndFl
 import YangMillsBlueprint.PhysicalMechanism.Grand76ModuleW2BarrierDiagnosticAndEightLevelFirewallCapstone
 import YangMillsBlueprint.PhysicalMechanism.NullConeTauberianGaugeThresholdAndFiniteGNUVRegularizationBridge
 import YangMillsBlueprint.PhysicalMechanism.ThreeDimObservationalProjectionEntanglementMirageAndThermodynamicUnification
+import YangMillsBlueprint.PhysicalMechanism.IBMHeronFourArmHolographicKMSMirageZAMOAndAreaLawProtocol
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2634,6 +2635,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod78_thermodynamic_kms_half_shift_landauer_and_specious_present_free_energy
   , ``YangMillsBlueprint.PhysicalMechanism.mod78_grand_78_module_3d_observational_projection_thermo_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_3d_observational_projection_thermo_unification_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod79_arm_a_tfd_traversable_wormhole_sign_asymmetry_and_kms_gibbs
+  , ``YangMillsBlueprint.PhysicalMechanism.mod79_arm_b_hopf_projection_vs_depolarizing_noise_and_schur_ring_taring
+  , ``YangMillsBlueprint.PhysicalMechanism.mod79_arm_c_and_d_zamo_spatial_os3_and_heavy_hex_area_vs_volume_law
+  , ``YangMillsBlueprint.PhysicalMechanism.mod79_grand_79_module_ibm_heron_four_arm_protocol_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_ibm_heron_four_arm_protocol_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2974,6 +2980,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.Grand76ModuleW2BarrierDiagnosticAndEightLevelFirewallCapstoneCert
   , ``YangMillsBlueprint.PhysicalMechanism.NullConeTauberianGaugeThresholdAndFiniteGNUVRegularizationBridgeCert
   , ``YangMillsBlueprint.PhysicalMechanism.ThreeDimObservationalProjectionEntanglementMirageAndThermodynamicUnificationCert
+  , ``YangMillsBlueprint.PhysicalMechanism.IBMHeronFourArmHolographicKMSMirageZAMOAndAreaLawProtocolCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -5256,5 +5263,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod78_thermodynamic_kms_half_shift_landauer_and_specious_present_free_energy
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod78_grand_78_module_3d_observational_projection_thermo_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_3d_observational_projection_thermo_unification_cert_nonempty
+
+-- Module LXXIX: Four-Arm Decisive IBM Heron Quantum-Gravity, 3D Observational Projection, ZAMO Recovery, and Heavy-Hex Area-Law Protocol
+#check YangMillsBlueprint.PhysicalMechanism.IBMHeronFourArmHolographicKMSMirageZAMOAndAreaLawProtocolCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.IBMHeronFourArmHolographicKMSMirageZAMOAndAreaLawProtocolCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod79_arm_a_tfd_traversable_wormhole_sign_asymmetry_and_kms_gibbs
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod79_arm_b_hopf_projection_vs_depolarizing_noise_and_schur_ring_taring
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod79_arm_c_and_d_zamo_spatial_os3_and_heavy_hex_area_vs_volume_law
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod79_grand_79_module_ibm_heron_four_arm_protocol_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_ibm_heron_four_arm_protocol_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

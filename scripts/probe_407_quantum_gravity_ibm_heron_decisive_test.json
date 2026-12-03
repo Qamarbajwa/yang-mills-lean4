@@ -1,0 +1,128 @@
+{
+  "probe_id": "probe_407_quantum_gravity_ibm_heron_decisive_test",
+  "module": "Module LXXIX (IBMHeronFourArmHolographicKMSMirageZAMOAndAreaLawProtocol.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "ibm_backend_target": "ibm_fez",
+  "ibm_hardware_status": "PREFLIGHT_LOCAL_RTX_A2000_ONLY (pass --run-ibm to submit to QPU)",
+  "ibm_job_id": null,
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "arm_a_all_traversable_wormhole_sign_hierarchies_hold": true,
+    "arm_a_all_kms_half_shift_gibbs_match": true,
+    "arm_a_tfd_profiles": [
+      {
+        "beta": 0.2,
+        "transmission_plus_g_traversable": 0.68957178,
+        "transmission_zero_g_uncoupled_control": 0.5,
+        "transmission_minus_g_wrong_sign_control": 0.31042822,
+        "signed_contrast_gap": 0.37914355,
+        "shot_noise_sigma_separation": 34.32,
+        "kms_half_shift_gibbs_max_error": 0.0
+      },
+      {
+        "beta": 0.8,
+        "transmission_plus_g_traversable": 0.672664,
+        "transmission_zero_g_uncoupled_control": 0.5,
+        "transmission_minus_g_wrong_sign_control": 0.327336,
+        "signed_contrast_gap": 0.34532801,
+        "shot_noise_sigma_separation": 31.26,
+        "kms_half_shift_gibbs_max_error": 1.3877787807814457e-17
+      },
+      {
+        "beta": 1.6,
+        "transmission_plus_g_traversable": 0.6535411,
+        "transmission_zero_g_uncoupled_control": 0.5,
+        "transmission_minus_g_wrong_sign_control": 0.3464589,
+        "signed_contrast_gap": 0.3070822,
+        "shot_noise_sigma_separation": 27.79,
+        "kms_half_shift_gibbs_max_error": 1.3877787807814457e-17
+      },
+      {
+        "beta": 2.4,
+        "transmission_plus_g_traversable": 0.63774361,
+        "transmission_zero_g_uncoupled_control": 0.5,
+        "transmission_minus_g_wrong_sign_control": 0.36225639,
+        "signed_contrast_gap": 0.27548721,
+        "shot_noise_sigma_separation": 24.93,
+        "kms_half_shift_gibbs_max_error": 1.3877787807814457e-17
+      }
+    ],
+    "arm_b_max_coherent_hopf_conservation_error": 2.220446049250313e-16,
+    "arm_b_depolarized_hopf_sum_v_sq": 0.7225,
+    "arm_b_depolarizing_noise_cleanly_separated": true,
+    "arm_b_8qubit_ring_empty_focus_F2_mirage": 0.33749463,
+    "arm_b_8qubit_ring_open_wall_control": 0.0,
+    "arm_b_8qubit_ring_schur_taring_max_error": 0.0,
+    "arm_c_lab_frame_lapse_negative": -1.495,
+    "arm_c_comoving_zamo_lapse_positive": 0.71,
+    "arm_c_4d_hinge_os3_vs_3d_spatial_slice": [
+      -0.43,
+      0.42
+    ],
+    "arm_d_all_heavy_hex_area_lt_volume_hold": true,
+    "arm_d_heavy_hex_scaling_profiles": [
+      {
+        "n_bulk_qubits": 8,
+        "n_boundary_cut_links": 5,
+        "horizon_area_law_entropy_nats": 3.4657359,
+        "scrambled_volume_law_entropy_nats": 5.54517744,
+        "volume_to_area_entropy_ratio": 1.6,
+        "classical_statevector_ram_gb": 3.814697265625e-06
+      },
+      {
+        "n_bulk_qubits": 16,
+        "n_boundary_cut_links": 7,
+        "horizon_area_law_entropy_nats": 4.85203026,
+        "scrambled_volume_law_entropy_nats": 11.09035489,
+        "volume_to_area_entropy_ratio": 2.2857,
+        "classical_statevector_ram_gb": 0.0009765625
+      },
+      {
+        "n_bulk_qubits": 32,
+        "n_boundary_cut_links": 9,
+        "horizon_area_law_entropy_nats": 6.23832463,
+        "scrambled_volume_law_entropy_nats": 22.18070978,
+        "volume_to_area_entropy_ratio": 3.5556,
+        "classical_statevector_ram_gb": 64.0
+      },
+      {
+        "n_bulk_qubits": 64,
+        "n_boundary_cut_links": 12,
+        "horizon_area_law_entropy_nats": 8.31776617,
+        "scrambled_volume_law_entropy_nats": 44.36141956,
+        "volume_to_area_entropy_ratio": 5.3333,
+        "classical_statevector_ram_gb": 274877906944.0
+      },
+      {
+        "n_bulk_qubits": 100,
+        "n_boundary_cut_links": 14,
+        "horizon_area_law_entropy_nats": 9.70406053,
+        "scrambled_volume_law_entropy_nats": 69.31471806,
+        "volume_to_area_entropy_ratio": 7.1429,
+        "classical_statevector_ram_gb": 1.888946593147858e+22
+      }
+    ],
+    "elapsed_seconds": 0.2082
+  },
+  "epistemic_ledger": {
+    "mod52Tier2SubPremiseAuditLedgerComplete": true,
+    "mod56AllLayer1FormalizationSeamsClosed": true,
+    "mod60AllLayer1BPlumbingGapsClosed": true,
+    "mod64AllLayer1CResidualSeamsClosed": true,
+    "mod68AllPriorityLadderMilestonesProved": true,
+    "mod72AllSupercriticalFlowQuartetMilestonesProved": true,
+    "mod76AllW2BarrierDiagnosticQuartetProved": true,
+    "mod77NullConeGaugeThresholdAndFiniteGNUVBridgeProved": true,
+    "mod78ThreeDimObservationalProjectionAndThermoUnificationProved": true,
+    "mod79IBMHeronFourArmExperimentalProtocolProved": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "12d8864cceed2acabe8b747b42b41a2906b640eb514d3d75989d77f7e801d4ef"
+}
