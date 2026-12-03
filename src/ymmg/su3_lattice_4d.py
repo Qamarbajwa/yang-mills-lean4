@@ -16,7 +16,7 @@ Implements:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List, Tuple
+from typing import Dict, List, Tuple
 import math
 
 import torch
@@ -246,3 +246,42 @@ def luscher_gradient_flow_step_4d(u: torch.Tensor, dt: float = 0.02) -> Tuple[to
     plaq, _ = average_plaquette_and_time_slices(u_next)
     action_density_e = float(2.0 * (1.0 - plaq.item()))
     return u_next, action_density_e
+
+
+def measure_planar_wilson_loops_4d(
+    u: torch.Tensor, max_r: int = 2, max_t: int = 2
+) -> Dict[Tuple[int, int], float]:
+    """
+    Computes exact gauge-invariant planar rectangular R x T Wilson loops
+      W(R, T) = < (1/3) Re Tr [ U_mu(x, R) U_nu(x + R*mu, T) U_mu^dag(x + T*nu, R) U_nu^dag(x, T) ] >
+    averaged over all 4D sites x and all 6 (mu < nu) lattice planes.
+    """
+    eye = torch.eye(3, dtype=u.dtype, device=u.device)
+    shape_site = u.shape[:4] + (3, 3)
+
+    max_len = max(max_r, max_t)
+    lines: List[Dict[int, torch.Tensor]] = [{} for _ in range(4)]
+    for mu in range(4):
+        cur = eye.view(1, 1, 1, 1, 3, 3).expand(shape_site).clone()
+        u_mu = u[..., mu, :, :]
+        for length in range(1, max_len + 1):
+            cur = cur @ torch.roll(u_mu, shifts=-(length - 1), dims=mu)
+            lines[mu][length] = cur
+
+    results: Dict[Tuple[int, int], float] = {}
+    for r_len in range(1, max_r + 1):
+        for t_len in range(1, max_t + 1):
+            total_val = 0.0
+            n_planes = 0
+            for mu in range(4):
+                for nu in range(mu + 1, 4):
+                    seg_bottom = lines[mu][r_len]
+                    seg_right = torch.roll(lines[nu][t_len], shifts=-r_len, dims=mu)
+                    seg_top = torch.roll(lines[mu][r_len], shifts=-t_len, dims=nu).conj().transpose(-1, -2)
+                    seg_left = lines[nu][t_len].conj().transpose(-1, -2)
+                    loop = seg_bottom @ seg_right @ seg_top @ seg_left
+                    tr_re = torch.diagonal(loop, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+                    total_val += float(tr_re.mean().item())
+                    n_planes += 1
+            results[(r_len, t_len)] = total_val / n_planes
+    return results

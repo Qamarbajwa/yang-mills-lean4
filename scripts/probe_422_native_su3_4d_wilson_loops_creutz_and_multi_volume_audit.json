@@ -1,0 +1,55 @@
+{
+  "probe_id": "probe_422_native_su3_4d_wilson_loops_creutz_and_multi_volume_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DWilsonKoteckyPreissPolymerAndOSReflectionBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 3.9257,
+  "multi_volume_wilson_loops_and_creutz": [
+    {
+      "L": 4,
+      "sites_4d": 256,
+      "links_4d": 1024,
+      "beta": 5.6,
+      "W_1x1_mean": 0.692765,
+      "W_1x1_jackknife_err": 0.007799,
+      "W_1x2_mean": 0.537441,
+      "W_1x2_jackknife_err": 0.011237,
+      "W_2x2_mean": 0.389633,
+      "W_2x2_jackknife_err": 0.014303,
+      "creutz_chi_11": 0.067741,
+      "area_ordering_holds": true
+    },
+    {
+      "L": 6,
+      "sites_4d": 1296,
+      "links_4d": 5184,
+      "beta": 5.6,
+      "W_1x1_mean": 0.723207,
+      "W_1x1_jackknife_err": 0.008239,
+      "W_1x2_mean": 0.580908,
+      "W_1x2_jackknife_err": 0.012463,
+      "W_2x2_mean": 0.440554,
+      "W_2x2_jackknife_err": 0.016501,
+      "creutz_chi_11": 0.057454,
+      "area_ordering_holds": true
+    }
+  ],
+  "all_area_ordering_holds": true,
+  "kotecky_preiss_strong_coupling_check": {
+    "beta_kp": 0.25,
+    "alpha_kp": 0.5,
+    "mean_plaquette": 0.048661,
+    "s_plaq_mean": 0.237835,
+    "kp_weight_mayer_exp_alpha": 0.34898,
+    "kp_action_upper_bound": 0.392123,
+    "kp_damping_holds": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "1a80a0f242581c0849868d732b69ddb9d4682817eee810d8de2ef33f92742b40"
+}

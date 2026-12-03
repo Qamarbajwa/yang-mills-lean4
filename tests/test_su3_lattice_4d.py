@@ -76,3 +76,18 @@ def test_measure_su3_correlator_4d_end_to_end() -> None:
     assert len(res.c_t_mean) == 4
     assert len(res.c_t_jackknife_err) == 4
     assert res.c_t_mean[0] > 0.0
+
+
+def test_planar_wilson_loops_exact_4d_gauge_invariance() -> None:
+    from ymmg.su3_lattice_4d import measure_planar_wilson_loops_4d
+
+    torch.manual_seed(314)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    L = 4
+    u = project_to_su3(torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.complex128, device=device))
+    u_gauged = apply_random_gauge_transform_4d(u)
+
+    w1 = measure_planar_wilson_loops_4d(u, max_r=2, max_t=2)
+    w2 = measure_planar_wilson_loops_4d(u_gauged, max_r=2, max_t=2)
+    for key in [(1, 1), (1, 2), (2, 1), (2, 2)]:
+        assert abs(w1[key] - w2[key]) < 1e-13
