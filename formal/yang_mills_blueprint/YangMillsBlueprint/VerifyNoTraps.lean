@@ -729,6 +729,7 @@ import YangMillsBlueprint.PhysicalMechanism.ConcreteCartanProdMeasureTwoZonePeie
 import YangMillsBlueprint.PhysicalMechanism.SU3HermitianUnitarityAndOsterwalderSchraderWightmanReconstruction
 import YangMillsBlueprint.PhysicalMechanism.FiniteLatticeMaximalTreeGaugeFixingAndWeylFlagQuotientJacobian
 import YangMillsBlueprint.PhysicalMechanism.DobrushinMultiLinkOscillationContractionAndTwoLoopAsymptoticScalingBridge
+import YangMillsBlueprint.PhysicalMechanism.Grand68ModulePriorityLadderAndOSWightmanCapstone
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2571,6 +2572,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod67_bochner_dobrushin_perturbation_and_rg_scale_os_instantiation
   , ``YangMillsBlueprint.PhysicalMechanism.mod67_master_dobrushin_oscillation_asymptotic_scaling_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_dobrushin_oscillation_asymptotic_scaling_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod68_su3_hermitian_cartan_group_maximal_tree_and_flag_quotient_synthesis
+  , ``YangMillsBlueprint.PhysicalMechanism.mod68_dobrushin_oscillation_asymptotic_rg_and_os_wightman_reconstruction_chain
+  , ``YangMillsBlueprint.PhysicalMechanism.mod68_joint_68_module_four_mechanism_defect_and_dobrushin_contraction
+  , ``YangMillsBlueprint.PhysicalMechanism.mod68_grand_68_module_priority_ladder_and_six_level_epistemic_firewall_capstone
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_68_module_priority_ladder_capstone_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2900,6 +2906,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.SU3HermitianUnitarityAndOsterwalderSchraderWightmanReconstructionCert
   , ``YangMillsBlueprint.PhysicalMechanism.FiniteLatticeMaximalTreeGaugeFixingAndWeylFlagQuotientJacobianCert
   , ``YangMillsBlueprint.PhysicalMechanism.DobrushinMultiLinkOscillationContractionAndTwoLoopAsymptoticScalingBridgeCert
+  , ``YangMillsBlueprint.PhysicalMechanism.Grand68ModulePriorityLadderAndOSWightmanCapstoneCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -5083,5 +5090,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod67_bochner_dobrushin_perturbation_and_rg_scale_os_instantiation
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod67_master_dobrushin_oscillation_asymptotic_scaling_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_dobrushin_oscillation_asymptotic_scaling_cert_nonempty
+
+-- Module LXVIII: Grand 68-Module Priority-Ladder Synthesis, OS-to-Wightman RG Bridge, and Six-Level Epistemic Firewall Capstone
+#check YangMillsBlueprint.PhysicalMechanism.Grand68ModulePriorityLadderAndOSWightmanCapstoneCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.Grand68ModulePriorityLadderAndOSWightmanCapstoneCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod68_su3_hermitian_cartan_group_maximal_tree_and_flag_quotient_synthesis
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod68_dobrushin_oscillation_asymptotic_rg_and_os_wightman_reconstruction_chain
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod68_joint_68_module_four_mechanism_defect_and_dobrushin_contraction
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod68_grand_68_module_priority_ladder_and_six_level_epistemic_firewall_capstone
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_68_module_priority_ladder_capstone_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
