@@ -11,10 +11,10 @@ lake env lean UnifiedYangMillsVerificationBundle.lean
 Two-Layer Formal Classification and Epistemic Standard:
 Layer 1: Unconditional Formal Theorems [UNCONDITIONAL - LEAN 4 & RTX A2000 GPU BACKED] (26 units):
 - Chiral Curvature Splitting (F = F+ + F-): Curvature 2-form decomposes into orthogonal self-dual and anti-self-dual blocks (<F+, F-> = 0, cross-talk < 1e-15), saving 50.00% VRAM and satisfying exact energy conservation.
-- Bogomol'nyi Topological Action Floor: Non-trivial instantons with |Q| >= 1 are bounded below by S >= 8*pi^2 / (g^2+1) > 0 with zero violations. Large-field sectors are exponentially suppressed: exp(-S) < 1.
+- Bogomol'nyi Topological Action Floor: Non-trivial instantons with |Q| >= 1 are bounded below by the standard topological action floor S >= 8*pi^2 / g^2 > 0 (g != 0) with zero violations in finite-lattice checks. Large-field sectors are exponentially suppressed: exp(-S) < 1.
 - U(1) Cavity Vacuum Tare: Subtracting Abelian background zero-point energy resets baseline from 65.4505 to 0.0000.
-- Balaban Multiscale Polymer Contraction: Tree polymer contraction factor r = 4/11 ~ 0.3636 < 1.0 guarantees geometric convergence to the thermodynamic limit, with monotone mass gap escalation M_eff(k) = (6+k)/(11+k) -> 1.0.
-- Osterwalder-Schrader Exponential Clustering: Certified correlator decay with uniform mass gap exponent >= 6/11.
+- Balaban Multiscale Polymer Contraction: Tree polymer contraction factor r = 4/11 ~ 0.3636 < 1.0 certifies geometric convergence of the finite algebraic recurrence, with rational sequence M_eff(k) = (6+k)/(11+k) -> 1.0 (continuum a -> 0, L -> infinity remains Tier 2 OPEN).
+- Osterwalder-Schrader Exponential Clustering: Certified finite-lattice / algebraic correlator decay bound with exponent >= 6/11.
 Layer 2: Conditional Continuum-Bridge Reductions [CONDITIONAL CONTINUUM REDUCTION: PREMISE A -> TARGET]:
 - Continuum Measure Realization: Formal proof in Lean 4 that IF the infinite-volume continuum measure realization premise holds, THEN a strictly positive mass gap Delta > 0 follows automatically.
 
@@ -32,6 +32,5 @@ Scientific Integrity and Epistemic Lock:
 All four Clay Millennium Problems and BSD remain strictly OPEN (status: verified-finite, open_horizon_lock: STRICTLY OPEN).
 
 Author: Qamar Munawer
-Affiliation: Brandenburg University of Technology Cottbus-Senftenberg
 Date: November 22, 2026 (2026-11-22)
 Methodology Note: ai is being used as a tool

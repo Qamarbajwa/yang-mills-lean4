@@ -21,12 +21,18 @@
 \contentsline {subsection}{\numberline {6.1}Bell Entanglement Purity, Silicon p--n Voltage, Chiplet Architecture, and Landauer Limit}{13}{subsection.6.1}%
 \contentsline {subsection}{\numberline {6.2}Gravitational Shear, Kerr Rotational Bounds, and Pleba\'nski Half-Time Factorization}{14}{subsection.6.2}%
 \contentsline {subsection}{\numberline {6.3}Universal Large-$N$ Diophantine Twists, Non-Toral $G_2, F_4, E_8$ Spectra, Hopf-Linked Center Vortices, Steiner Y-Junctions, and Surfaceology--Ba\l aban Synthesis}{15}{subsection.6.3}%
-\contentsline {section}{\numberline {A}Formal Lean~4 Concordance Ledger: UV Flow, Collar Bounds, and Twisted Cartan Closure}{15}{appendix.A}%
-\contentsline {section}{\numberline {B}Formal Lean~4 Concordance Ledger: Crossover Stiffness, Dobrushin Mixing, and Schur Hierarchy}{18}{appendix.B}%
-\contentsline {section}{\numberline {C}Detailed Derivation of Schur Dominance, Polydisk Bounds, and Half-Time Gluing}{21}{appendix.C}%
-\contentsline {subsection}{\numberline {C.1}Exact Schur Complement Extraction of the Spin-$1$ Paramagnetic Pull}{21}{subsection.C.1}%
-\contentsline {subsection}{\numberline {C.2}Exact Proof of the Two-Sided Weyl Collar Inequality}{22}{subsection.C.2}%
-\contentsline {subsection}{\numberline {C.3}Proof of Half-Time Horizon Factorization and Matched Split-Disc Bounds}{22}{subsection.C.3}%
-\contentsline {section}{\numberline {D}Curved Geometric Bridge: Causal-Diamond Ricci Transport, 4D Chern--Gauss--Bonnet Splitting, and Closed-Torus Holonomy}{22}{appendix.D}%
-\contentsline {subsection}{\numberline {D.1}4D Chern--Gauss--Bonnet Curvature Orthogonalization and Bakry--\'Emery Orbit Tightening}{22}{subsection.D.1}%
-\contentsline {section}{\numberline {E}Open Continuum Frontier and Cross-Workspace Coupling Architecture}{23}{appendix.E}%
+\contentsline {subsection}{\numberline {6.4}Four-Stage Energy-to-Gravity Virial Equivalence, Modular Thermal Time, and Five-Layer Kerr--Weyl Geometry}{15}{subsection.6.4}%
+\contentsline {section}{\numberline {A}Formal Lean~4 Concordance Ledger: UV Flow, Collar Bounds, and Twisted Cartan Closure}{17}{appendix.A}%
+\contentsline {section}{\numberline {B}Formal Lean~4 Concordance Ledger: Crossover Stiffness, Dobrushin Mixing, and Schur Hierarchy}{19}{appendix.B}%
+\contentsline {section}{\numberline {C}Detailed Derivation of Schur Dominance, Polydisk Bounds, and Half-Time Gluing}{25}{appendix.C}%
+\contentsline {subsection}{\numberline {C.1}Exact Schur Complement Extraction of the Spin-$1$ Paramagnetic Pull}{25}{subsection.C.1}%
+\contentsline {subsection}{\numberline {C.2}Exact Proof of the Two-Sided Weyl Collar Inequality}{26}{subsection.C.2}%
+\contentsline {subsection}{\numberline {C.3}Proof of Half-Time Horizon Factorization and Matched Split-Disc Bounds}{26}{subsection.C.3}%
+\contentsline {section}{\numberline {D}Curved Geometric Bridge: Causal-Diamond Ricci Transport, 4D Chern--Gauss--Bonnet Splitting, and Closed-Torus Holonomy}{26}{appendix.D}%
+\contentsline {subsection}{\numberline {D.1}4D Chern--Gauss--Bonnet Curvature Orthogonalization and Bakry--\'Emery Orbit Tightening}{26}{subsection.D.1}%
+\contentsline {section}{\numberline {E}Concrete $\mathrm {SU}(N)$ Haar Measures, Curved $4\mathrm {D}$ $\mathrm {SU}(3)$ Multiscale RG, and $156$-Qubit Superconducting Hardware Verification}{27}{appendix.E}%
+\contentsline {subsection}{\numberline {E.1}Concrete $\mathrm {SU}(N)$ Compactness, Hinge-Conditioned Fubini $\mathrm {OS3}$, and Completed Hilbert Semigroups}{27}{subsection.E.1}%
+\contentsline {subsection}{\numberline {E.2}Curved $4\mathrm {D}$ $\mathrm {SU}(3)$ Crossover Monte Carlo and Two-Step $b=2$ Decimation on RTX~A2000}{28}{subsection.E.2}%
+\contentsline {subsection}{\numberline {E.3}Hopf Clifford-Donut Entanglement and Real-Time Kogut--Susskind Gauge Dynamics on $156$-Qubit IBM Heron~r2}{28}{subsection.E.3}%
+\contentsline {subsection}{\numberline {E.4}Zero-Monte-Carlo Weyl Enclosures, Covariant Ba\l aban Hessians, Whirlpool--ZAMO Schur LSI, Five-State Clifford Pressure Lock, Pointwise Loop-Seam Annihilation, and $8\mathrm {D}$ Milnor--Ricci / Bianchi Homology Bridge (\texttt {YM271}--\texttt {YM300})}{29}{subsection.E.4}%
+\contentsline {section}{\numberline {F}Open Continuum Frontier and Cross-Workspace Coupling Architecture}{30}{appendix.F}%

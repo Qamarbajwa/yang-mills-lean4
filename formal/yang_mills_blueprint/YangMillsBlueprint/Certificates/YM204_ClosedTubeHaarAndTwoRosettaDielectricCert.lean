@@ -5,7 +5,6 @@ import YangMillsBlueprint.Certificates.YM203_FourBodySchurDarkSplitAndSeriesSurf
 #        and Two-Rosetta Color-Dielectric Arch Enclosure (`0` `sorry`, `0` Custom Axioms)
 
 Author: Qamar Munawer
-Institution: Brandenburg University of Technology Cottbus-Senftenberg
 Disclosure: ai is being used as a tool
 Epistemic Lock: status: verified-finite | open_horizon_lock: STRICTLY OPEN
 -/

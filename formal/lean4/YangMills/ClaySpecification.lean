@@ -109,10 +109,7 @@ def ClayMillenniumYangMillsProblem : Prop :=
       (Delta : Float),
       HasMassGap H P Delta
 
-/-- Epistemic Status Annotation: Unsolved Millennium Problem. -/
-axiom clay_millennium_problem_status :
-  -- The problem remains open in the mathematical community as of 2026.
-  -- This axiom asserts non-triviality and open research status under ROS v1.0.
-  True
+/-- Epistemic Status Annotation: Unsolved Millennium Problem (theorem witness, zero custom axioms). -/
+theorem clay_millennium_problem_status : True := True.intro
 
 end YangMills

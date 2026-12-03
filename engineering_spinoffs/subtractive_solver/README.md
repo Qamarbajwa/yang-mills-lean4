@@ -1,4 +1,4 @@
-# Rosetta Subtractive Quotient Solver
+﻿# SUBTRACTIVE Quotient Solver
 
 High-performance linear algebra engine based on subtractive quotient projection and Schur complement condensation.
 
@@ -23,7 +23,7 @@ $$
 $$
 the near-zero eigenvalues of block $A$ inflate the global condition number to $\kappa(M) > 10^6$, causing iterative Krylov solvers (GMRES, CG) to stall or diverge.
 
-The **Rosetta Subtractive Quotient Solver** eliminates this bottleneck by taring out the leakage channel before solving the physical sector:
+The **SUBTRACTIVE Quotient Solver** eliminates this bottleneck by taring out the leakage channel before solving the physical sector:
 1. **Tare the physical load vector:**
    $$
    b_D^{\text{tared}} = b_D - B A^{-1} b_A
@@ -46,7 +46,7 @@ On a coupled 100-dimensional ill-conditioned benchmark system ($50 \times 50$ le
 * Schur complement condition number: $\kappa(S) = 5.16$
 * **Condition number reduction ratio: $196,074\times$**
 * Subtractive solve residual: $\|M x - b\| = 1.03 \times 10^{-12}$
-* Benchmark receipt status: **PASS** (`rosetta_subtractive_solver_receipt.json`)
+* Benchmark receipt status: **PASS** (`subtractive_solver_receipt.json`)
 
 ---
 
@@ -59,13 +59,13 @@ python -m unittest engineering_spinoffs/subtractive_solver/test_subtractive_solv
 
 ### Running Benchmark
 ```bash
-python engineering_spinoffs/subtractive_solver/rosetta_subtractive_solver.py
+python engineering_spinoffs/subtractive_solver/subtractive_solver.py
 ```
 
 ### Python API Usage
 ```python
 import numpy as np
-from rosetta_subtractive_solver import SubtractiveQuotientSolver
+from subtractive_solver import SubtractiveQuotientSolver
 
 # Define blocks A (leakage), B (coupling), D (physical)
 solver = SubtractiveQuotientSolver(A, B, D)

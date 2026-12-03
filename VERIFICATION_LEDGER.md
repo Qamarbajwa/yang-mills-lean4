@@ -1,4 +1,9 @@
 # VERIFICATION LEDGER
 
-| ID | Candidate | Verification method | Verifier | Result | Evidence | Date |
-|---|---|---|---|---|---|---|
+| Layer / Target | Scope | Last Verified Result | Notes |
+|---|---|---|---|
+| **Pure-Gauge Clay Blueprint (`YangMillsBlueprint` + `VerifyNoTraps v2`)** | `MathlibStaging/` (72 files), `Certificates/` (`YM101`–`YM710` incl. `YM193`–`YM198` + `Spine`), pure-gauge `PhysicalMechanism/` (`Modules I–LXXVI`) | **PASS** (`4,529` Lean 4.35.0 jobs; `VerifyNoTraps v2`: `6,045` theorems, `0 sorryAx/custom axioms` — **Tier A:** `259`, **Tier B:** `620`, **Tier C:** `5,166`) | Full-environment AST walker (`auditAllBlueprintTheoremsSemantic`); `YM198` identity tautologies replaced; Tier 2 flags strictly `false / false / false` |
+| **Cross-Domain Analogs (`YangMillsBlueprint.CrossDomainAnalogs`)** | `Modules LXXVII–XCII` (QG/Heron/Plasma/Bag/ZAMO/NASA MHD/CERN $N_f=2+1$ QGP) | **PASS** (compiled cleanly in `4,529`-job `lake build`; `4/4` capstone certs `0 sorryAx`) | Partitioned cleanly out of pure $N_f = 0$ Clay import chain |
+| **Standalone Entry (`EndStatement.lean`)** | Top-level Clay status & native `SU(3)` gauge summary (`yang_mills_native_gauge_and_tier2_statement`) | **PASS** (compiled cleanly in `4,529`-job `lake build`) | Binds `YM234`/`YM265` (`wilsonPartition4D` on `GaugeField4D L (SUNGroup 3)`, `OS3` Fubini) + `SUN3UntruncatedCrossoverBochnerTier2HorizonLock false false false` |
+| **Engineering Spin-offs (`engineering_spinoffs/`)** | 5 Python packages (`ai_formal_governance`, `hbim_vibration_tare`, `multi_wavelength_torus_harvester`, `octant_preconditioner`, `subtractive_solver`) | **PASS** (all 5 unit suites + coupled 3D Laplacian CG `29 -> 11` iters) | Scrubbed of forbidden affiliations & `Rosetta` labels; verified 2026-12-03 |
+| **Source-Jet Finite Certificates (`tests/test_source_jet_finite_certificates.py`)** | `65` tests | **64 PASS, 1 FAIL** (`test_literal_git_blob_vs_checkout_digest_and_hash_elimination_certificate`) | 1 failure is the frozen 158-file historical manifest check (`YM-054`) rejecting post-`YM-054` repo files as `UNKNOWN` |

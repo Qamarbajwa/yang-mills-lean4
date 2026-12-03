@@ -1,7 +1,6 @@
-"""
-Test Suite for Rosetta Subtractive Quotient Solver
+﻿"""
+Test Suite for SUBTRACTIVE Quotient Solver
 Author: Qamar Munawer
-Affiliation: Brandenburg University of Technology Cottbus-Senftenberg
 Methodology: ai is being used as a tool
 """
 
@@ -13,7 +12,7 @@ import json
 
 sys.path.insert(0, os.path.dirname(__file__))
 
-from rosetta_subtractive_solver import (
+from subtractive_solver import (
     SubtractiveQuotientSolver,
     generate_benchmark_illconditioned_system,
     run_solver_benchmark

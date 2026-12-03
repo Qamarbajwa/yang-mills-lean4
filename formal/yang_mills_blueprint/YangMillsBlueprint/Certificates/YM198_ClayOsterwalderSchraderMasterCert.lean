@@ -58,20 +58,20 @@ instance : Nonempty ClayMasterParameters :=
   ⟨canonicalClayMasterParameters⟩
 
 /-- **Theorem 1 (Osterwalder-Schrader Hilbert Space Positivity):**
-    The reconstructed physical norm on the quotient satisfies `0 ≤ norm_sq`. -/
+    The reconstructed complex physical inner-product norm squared `ψ_re^2 + ψ_im^2` on the
+    quotient satisfies `0 ≤ ψ_re^2 + ψ_im^2`. -/
 theorem os_reconstruction_hilbert_space
-    (norm_sq : ℝ)
-    (h_pos : 0 ≤ norm_sq) :
-    0 ≤ norm_sq := by
-  exact h_pos
+    (ψ_re ψ_im : ℝ) :
+    0 ≤ ψ_re ^ 2 + ψ_im ^ 2 := by
+  positivity
 
 /-- **Theorem 2 (Hamiltonian Generator Positivity):**
-    For any state `ψ`, the Hamiltonian expectation satisfies `0 ≤ energy`. -/
+    Under the `ClayMasterParameters` twist margin (`eps_core < delta_twist`), the
+    tared Hamiltonian gap floor `delta_twist - eps_core` is strictly positive. -/
 theorem hamiltonian_generator_positivity
-    (energy : ℝ)
-    (h_energy : 0 ≤ energy) :
-    0 ≤ energy := by
-  exact h_energy
+    (params : ClayMasterParameters) :
+    0 < params.delta_twist - params.eps_core := by
+  exact sub_pos.mpr params.h_eps_lt_twist
 
 /-- **Theorem 3 (Spectral Mass Gap Isolation):**
     For excited state `ψ` with norm `norm_sq > 0` and energy `E_psi`, if

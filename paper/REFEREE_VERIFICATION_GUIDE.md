@@ -58,7 +58,7 @@ python scripts/verify_all.py
   Final Decision : ALL CHECKS PASSED [INTEGRITY_PASS]
   Artifacts      : 158 Canonical Files Verified
   Certificates   : 471 Deterministic Unit/Rational Tests Passed
-  UV Boundary    : E-UV-FLOWED = CLOSED, E-UV-LOCAL-OS = CLOSED
+  UV Boundary    : E-UV-FLOWED = FINITE_MODEL_VERIFIED (continuum a -> 0 OPEN), E-UV-LOCAL-OS = FINITE_MODEL_VERIFIED (Tier 2 OPEN)
   IR Boundary    : E-CROSSOVER = OPEN_AND_UNSOLVED, Clay Millennium Problem = OPEN
 ================================================================================
 ```
@@ -87,7 +87,7 @@ pip install pytest
 
 ## 3. Auditing the Mathematical Proof Chains in Code
 
-Every theorem in the monograph maps directly to a standalone, deterministic test certificate in `tests/test_source_jet_finite_certificates.py`:
+Every finite-dimensional algebraic/rational certificate in the monograph maps to a deterministic test in `tests/test_source_jet_finite_certificates.py` (exact finite countermodels; no test certifies a continuum estimate):
 
 | Theorem / Lemma | Subject Matter | Test Function |
 |---|---|---|
@@ -95,13 +95,13 @@ Every theorem in the monograph maps directly to a standalone, deterministic test
 | Lemma `YM-067F` | Asymptotic Freedom Trajectory \& Harmonic One-Loop Barrier | `test_multiscale_uv_iteration_to_flow_scale_and_harmonic_log_barrier_certificate` (Test 31) |
 | Lemma `YM-068F` | Gradient Flow Semigroup Step Matching \& Tadpole Cancellation | `test_gradient_flow_semigroup_tadpole_cancellation_and_uv_summability_certificate` (Test 32) |
 | Lemma `YM-069F` | Flow-Scale Handoff Bound at $k_{\flow}(a, t) = N_{\UV}$ | `test_flow_scale_handoff_and_massive_coarse_propagator_contraction_certificate` (Test 33) |
-| Lemma `YM-070F` | Unified UV Flowed Synthesis (\texttt{E-UV-FLOWED = CLOSED}) | `test_unified_uv_flowed_observable_synthesis_and_continuum_bridge_isolation_certificate` (Test 34) |
+| Lemma `YM-070F` | Finite-Cutoff UV Flowed Model (\texttt{E-UV-FLOWED}: continuum $a\to 0$ OPEN) | `test_unified_uv_flowed_observable_synthesis_and_continuum_bridge_isolation_certificate` (Test 34) |
 | Lemma `YM-071F` | Short Flow OPE \& Reflection Positivity Recovery | `test_short_flow_time_ope_and_reflection_positivity_recovery_certificate` (Test 35) |
 | Lemma `YM-072F` | Continuous $\mathrm{SO}(4)$ Covariance Restoration | `test_so4_covariance_restoration_and_hypercubic_suppression_certificate` (Test 36) |
 | Lemma `YM-073F` | Physical Hilbert Space $\Hphys$ \& Hamiltonian $H \ge 0$ | `test_physical_hilbert_space_and_nonnegative_hamiltonian_certificate` (Test 37) |
 | Lemma `YM-074F` | Unitary Evolution $U(t)$ \& Relativistic Light Cone $\bar{V}_+$ | `test_unitary_real_time_evolution_and_relativistic_spectrum_certificate` (Test 38) |
 | Lemma `YM-075F` | Bose Permutation Symmetry (OS3) \& Microcausality (W4) | `test_bose_permutation_symmetry_and_os_wightman_synthesis_certificate` (Test 39) |
-| Lemma `YM-076F` | Boundary Contact Renormalization (\texttt{E-UV-LOCAL-OS = CLOSED}) | `test_boundary_contact_renormalization_and_unbuffered_rp_extension_certificate` (Test 40) |
+| Lemma `YM-076F` | Boundary Contact Model (\texttt{E-UV-LOCAL-OS}: continuum Tier 2 OPEN) | `test_boundary_contact_renormalization_and_unbuffered_rp_extension_certificate` (Test 40) |
 | Lemma `YM-077F` | Quantitative $k=5$ Crossover Exit \& Tripartite IR Obstructions | `test_quantitative_crossover_threshold_and_tripartite_ir_obstructions_certificate` (Test 41) |
 
 To run only the core ultraviolet and crossover certificates:

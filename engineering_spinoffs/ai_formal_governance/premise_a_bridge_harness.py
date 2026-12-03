@@ -1,11 +1,10 @@
-"""
+﻿"""
 AI Formal Governance Sandbox: Zero-Trust Premise A -> Verdict Harness
 ======================================================================
 Neuro-Symbolic compliance verification framework inspired by Lean 4 
 "Bridge vs. Train" formal architecture.
 
 Author: Qamar Munawer
-Affiliation: Brandenburg University of Technology Cottbus-Senftenberg
 Methodology: ai is being used as a tool
 Epistemic Status: Practical engineering toolkit based on deterministic formal verification.
 """
@@ -226,7 +225,6 @@ def run_governance_benchmark(output_path: str = "ai_formal_governance_receipt.js
     receipt = {
         "benchmark_name": "AI Formal Governance Premise A -> Verdict Sandbox",
         "author": "Qamar Munawer",
-        "affiliation": "Brandenburg University of Technology Cottbus-Senftenberg",
         "methodology": "ai is being used as a tool",
         "epistemic_status": "verified-finite deterministic formal governance",
         "municipal_verification": res_bldg,

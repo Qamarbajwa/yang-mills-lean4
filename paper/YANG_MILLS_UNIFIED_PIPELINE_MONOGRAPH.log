@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.7.21)  27 NOV 2026 21:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.7.21)  29 NOV 2026 16:40
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -956,11 +956,11 @@ LaTeX Font Info:    Trying to load font information for OMX+lmex on input line
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <17.28> on input line 40.
+LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <12> on input line 40.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 40.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 40.
+(Font)              <10> on input line 40.
 LaTeX Font Info:    Trying to load font information for U+msa on input line 40.
 
 
@@ -986,6 +986,10 @@ LaTeX Font Info:    Trying to load font information for U+rsfs on input line 40
 File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <8> on input line 40.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <6> on input line 40.
+LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9> on input line 42.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 42.
@@ -999,10 +1003,6 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 46.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 46.
  [1
 
 {C:/Users/arqam/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/arqa
@@ -1011,6 +1011,9 @@ pData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/arqam/AppDat
 a/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/arqam/AppDat
 a/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/Users/arqam/AppDat
 a/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 46.
+
 (YANG_MILLS_UNIFIED_PIPELINE_MONOGRAPH.toc [2])
 \tf@toc=\write5
 \openout5 = `YANG_MILLS_UNIFIED_PIPELINE_MONOGRAPH.toc'.
@@ -1151,7 +1154,7 @@ akov Spin-Averaging, and Un-cer-tainty
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <7> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 703.
 LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 
-750.
+751.
 
 (C:\Users\arqam\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmss.fd
 File: ot1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -1160,244 +1163,119 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmss' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-
-Underfull \hbox (badness 10000) in paragraph at lines 770--771
+ [15]
+[16]
+Underfull \hbox (badness 10000) in paragraph at lines 793--794
 []|\T1/lmtt/m/n/7 [propext,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 770--771
+Underfull \hbox (badness 10000) in paragraph at lines 793--794
 \T1/lmtt/m/n/7 Classical.choice,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 771--772
+Underfull \hbox (badness 10000) in paragraph at lines 794--795
 []|\T1/lmtt/m/n/7 [propext,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 771--772
+Underfull \hbox (badness 10000) in paragraph at lines 794--795
 \T1/lmtt/m/n/7 Classical.choice,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 772--772
+Underfull \hbox (badness 10000) in paragraph at lines 795--795
 []|\T1/lmtt/m/n/8 AsymptoticFreedomFlow.runningCoupling_le_inv_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 772--773
+Underfull \hbox (badness 10000) in paragraph at lines 795--796
 []|\T1/lmtt/m/n/7 [propext,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 772--773
+Underfull \hbox (badness 10000) in paragraph at lines 795--796
 \T1/lmtt/m/n/7 Classical.choice,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 773--774
+Underfull \hbox (badness 10000) in paragraph at lines 796--797
 []|\T1/lmtt/m/n/7 [propext,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 773--774
+Underfull \hbox (badness 10000) in paragraph at lines 796--797
 \T1/lmtt/m/n/7 Classical.choice,
  []
 
 
-Underfull \hbox (badness 2310) in paragraph at lines 774--774
+Underfull \hbox (badness 2310) in paragraph at lines 797--797
 []|\T1/lmr/m/n/10 Canonical $\OML/lmm/m/it/10 k \OT1/lmr/m/n/10 = 5$ \T1/lmr/m/
 n/10 UV
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 774--775
+Underfull \hbox (badness 10000) in paragraph at lines 797--798
 []|\T1/lmtt/m/n/7 [propext,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 774--775
+Underfull \hbox (badness 10000) in paragraph at lines 797--798
 \T1/lmtt/m/n/7 Classical.choice,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 775--775
+Underfull \hbox (badness 10000) in paragraph at lines 798--798
 []|\T1/lmtt/m/n/8 SpectralMassGapBridge.coercivity_orthogonal_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 775--776
+Underfull \hbox (badness 10000) in paragraph at lines 798--799
 []|\T1/lmtt/m/n/7 [propext,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 775--776
+Underfull \hbox (badness 10000) in paragraph at lines 798--799
 \T1/lmtt/m/n/7 Classical.choice,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 776--776
+Underfull \hbox (badness 10000) in paragraph at lines 799--799
 []|\T1/lmtt/m/n/8 OsterwalderSchraderBridge.clustering_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 776--777
+Underfull \hbox (badness 10000) in paragraph at lines 799--800
 []|\T1/lmtt/m/n/7 [propext,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 776--777
+Underfull \hbox (badness 10000) in paragraph at lines 799--800
 \T1/lmtt/m/n/7 Classical.choice,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 777--777
+Underfull \hbox (badness 10000) in paragraph at lines 800--800
 []|\T1/lmtt/m/n/8 UrsellCumulantNonGaussian.ursellFour_ne_zero_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 777--778
+Underfull \hbox (badness 10000) in paragraph at lines 800--801
 []|\T1/lmtt/m/n/7 [propext,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 777--778
+Underfull \hbox (badness 10000) in paragraph at lines 800--801
 \T1/lmtt/m/n/7 Classical.choice,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 778--778
+Underfull \hbox (badness 10000) in paragraph at lines 801--801
 []|\T1/lmtt/m/n/8 SymanzikRotationalBound.symanzikBound_lt_of_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 778--779
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 778--779
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 779--779
-[]|\T1/lmtt/m/n/8 EffectiveMassTransferGap.effectiveMassRatio_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 779--780
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 779--780
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 780--781
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 780--781
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 781--781
-[]|\T1/lmr/m/n/10 Shifted ge-o-met-ric tail
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 781--782
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 781--782
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 1014) in paragraph at lines 782--782
-[]|\T1/lmr/m/n/10 Canonical poly-mer \T1/lmtt/m/n/10 tsum
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 782--783
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 782--783
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 783--784
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 783--784
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 784--784
-[]|\T1/lmr/m/n/10 Integral cu-bic col-lar
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 784--785
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 784--785
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 785--785
-[]|\T1/lmtt/m/n/8 Certificates.su2_real_weyl_collar_integral_lt_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 785--786
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 785--786
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-[15]
-ignored error: Infinite glue shrinkage found in box being split [16]
-Underfull \hbox (badness 10000) in paragraph at lines 799--800
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 799--800
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 800--801
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 800--801
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 801--802
 []|\T1/lmtt/m/n/7 [propext,
  []
@@ -1405,16 +1283,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 801--802
 
 Underfull \hbox (badness 10000) in paragraph at lines 801--802
 \T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 1688) in paragraph at lines 802--802
-[]|\T1/lmr/m/n/10 Universal Jor-dan bound
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 802--802
-[]|\T1/lmtt/m/n/8 ClockShiftMatrices.jordan_spectral_gap_le_four_
+[]|\T1/lmtt/m/n/8 EffectiveMassTransferGap.effectiveMassRatio_
  []
 
 
@@ -1425,11 +1298,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 802--803
 
 Underfull \hbox (badness 10000) in paragraph at lines 802--803
 \T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 803--803
-[]|\T1/lmtt/m/n/8 ClockShiftMatrices.secant_spectral_gap_le_four_
  []
 
 
@@ -1444,12 +1312,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 803--804
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 804--804
-[]|\T1/lmr/m/n/10 Exact $[]\OT1/lmr/m/n/10 (5)$ \T1/lmr/m/n/10 gap
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 804--804
-[]|\T1/lmtt/m/n/8 ClockShiftMatrices.four_mul_sin_pi_div_five_sq_
+[]|\T1/lmr/m/n/10 Shifted ge-o-met-ric tail
  []
 
 
@@ -1463,6 +1326,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 804--805
  []
 
 
+Underfull \hbox (badness 1014) in paragraph at lines 805--805
+[]|\T1/lmr/m/n/10 Canonical poly-mer \T1/lmtt/m/n/10 tsum
+ []
+
+
 Underfull \hbox (badness 10000) in paragraph at lines 805--806
 []|\T1/lmtt/m/n/7 [propext,
  []
@@ -1470,16 +1338,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 805--806
 
 Underfull \hbox (badness 10000) in paragraph at lines 805--806
 \T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 3271) in paragraph at lines 806--806
-[]|\T1/lmr/m/n/10 Two-plane spi-ral bound
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 806--806
-[]|\T1/lmtt/m/n/8 Certificates.sun_coprime_spiral_two_plane_gap_
  []
 
 
@@ -1493,13 +1351,23 @@ Underfull \hbox (badness 10000) in paragraph at lines 806--807
  []
 
 
-Underfull \hbox (badness 2980) in paragraph at lines 808--808
-[]|\T1/lmr/m/n/10 Canonical TEK 4-plane
+Underfull \hbox (badness 10000) in paragraph at lines 807--807
+[]|\T1/lmr/m/n/10 Integral cu-bic col-lar
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 807--808
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 807--808
+\T1/lmtt/m/n/7 Classical.choice,
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 808--808
-[]|\T1/lmtt/m/n/8 Certificates.canonical_tek_four_plane_gap_gt_
+[]|\T1/lmtt/m/n/8 Certificates.su2_real_weyl_collar_integral_lt_
  []
 
 
@@ -1509,117 +1377,197 @@ Underfull \hbox (badness 10000) in paragraph at lines 808--809
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 808--809
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 809--809
-[]|\T1/lmtt/m/n/8 Certificates.g2_coxeter_cartan_zero_mode_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 809--810
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 809--810
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 810--811
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 810--811
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 811--811
-[]|\T1/lmr/m/n/10 Exceptional $\OML/lmm/m/it/10 E[]; E[]; E[]$
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 811--811
-[]|\T1/lmtt/m/n/8 Certificates.e6_, e7_, e8_coxeter_cartan_zero_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 811--812
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 811--812
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 812--812
-[]|\T1/lmr/m/n/10 Arbitrary-rank
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 812--812
-[]|\T1/lmtt/m/n/8 Certificates.so_odd_bn_, sp_cn_, spin_dn_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 812--813
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 812--813
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 813--813
-[]|\T1/lmr/m/n/10 Centerless al-cove gap
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 813--813
-[]|\T1/lmtt/m/n/8 CenterlessWeylAlcoveGap.weylAlcoveCoerciveGap_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 813--814
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 813--814
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 814--814
-[]|\T1/lmtt/m/n/8 Certificates.canonical_so3_adjoint_bianchi_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 814--815
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 814--815
 \T1/lmtt/m/n/7 Classical.choice,
  []
 
 ignored error: Infinite glue shrinkage found in box being split [17]
+Underfull \hbox (badness 10000) in paragraph at lines 822--823
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 822--823
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 823--824
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 823--824
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 824--825
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 824--825
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 1688) in paragraph at lines 825--825
+[]|\T1/lmr/m/n/10 Universal Jor-dan bound
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 825--825
+[]|\T1/lmtt/m/n/8 ClockShiftMatrices.jordan_spectral_gap_le_four_
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 825--826
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 825--826
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 826--826
+[]|\T1/lmtt/m/n/8 ClockShiftMatrices.secant_spectral_gap_le_four_
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 826--827
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 826--827
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 827--827
+[]|\T1/lmr/m/n/10 Exact $[]\OT1/lmr/m/n/10 (5)$ \T1/lmr/m/n/10 gap
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 827--827
+[]|\T1/lmtt/m/n/8 ClockShiftMatrices.four_mul_sin_pi_div_five_sq_
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 827--828
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 827--828
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 828--829
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 828--829
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 3271) in paragraph at lines 829--829
+[]|\T1/lmr/m/n/10 Two-plane spi-ral bound
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 829--829
+[]|\T1/lmtt/m/n/8 Certificates.sun_coprime_spiral_two_plane_gap_
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 829--830
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 829--830
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 2980) in paragraph at lines 831--831
+[]|\T1/lmr/m/n/10 Canonical TEK 4-plane
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 831--831
+[]|\T1/lmtt/m/n/8 Certificates.canonical_tek_four_plane_gap_gt_
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 831--832
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 831--832
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 832--832
+[]|\T1/lmtt/m/n/8 Certificates.g2_coxeter_cartan_zero_mode_
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 832--833
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 832--833
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 833--834
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 833--834
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
 Underfull \hbox (badness 10000) in paragraph at lines 834--834
-[]|\T1/lmr/m/n/10 Lagrange cross-product
+[]|\T1/lmr/m/n/10 Exceptional $\OML/lmm/m/it/10 E[]; E[]; E[]$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 834--834
+[]|\T1/lmtt/m/n/8 Certificates.e6_, e7_, e8_coxeter_cartan_zero_
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 834--835
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 834--835
+\T1/lmtt/m/n/7 Classical.choice,
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 835--835
-[]|\T1/lmtt/m/n/8 NonAbelianCommutatorStiffness.
+[]|\T1/lmr/m/n/10 Arbitrary-rank
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 835--835
+[]|\T1/lmtt/m/n/8 Certificates.so_odd_bn_, sp_cn_, spin_dn_
  []
 
 
@@ -1634,7 +1582,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 835--836
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 836--836
-[]|\T1/lmtt/m/n/8 Certificates.canonical_zero_mode_energy_eq_
+[]|\T1/lmr/m/n/10 Centerless al-cove gap
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 836--836
+[]|\T1/lmtt/m/n/8 CenterlessWeylAlcoveGap.weylAlcoveCoerciveGap_
  []
 
 
@@ -1649,170 +1602,65 @@ Underfull \hbox (badness 10000) in paragraph at lines 836--837
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 837--837
-[]|\T1/lmtt/m/n/8 QuarticQuantumStiffness.cubic_defect_
+[]|\T1/lmtt/m/n/8 Certificates.canonical_so3_adjoint_bianchi_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 838--838
-[]|\T1/lmtt/m/n/8 QuarticQuantumStiffness.three_mul_sq_le_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 838--839
+Underfull \hbox (badness 10000) in paragraph at lines 837--838
 []|\T1/lmtt/m/n/7 [propext,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 838--839
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 839--839
-[]|\T1/lmr/m/n/10 Area screen-ing
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 839--839
-[]|\T1/lmtt/m/n/8 ExponentialAreaScreening.quartic_mul_exp_neg_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 839--840
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 839--840
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 4569) in paragraph at lines 840--840
-[]|\T1/lmr/m/n/10 Levi-stratum mode bal-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 840--840
-[]|\T1/lmtt/m/n/8 LeviStratumCounting.stratum_dimension_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 841--841
-[]|\T1/lmtt/m/n/8 Certificates.su3_central_vs_regular_exponent_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 841--842
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 841--842
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 842--843
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 842--843
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 843--843
-[]|\T1/lmr/m/n/10 Curved Brascamp--Lieb
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 843--843
-[]|\T1/lmtt/m/n/8 Certificates.canonical_curved_brascamp_lieb_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 843--844
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 843--844
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 844--844
-[]|\T1/lmtt/m/n/8 Certificates.canonical_vortex_rg_persistence_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 844--845
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 844--845
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 845--845
-[]|\T1/lmr/m/n/10 Dobrushin log-Sobolev
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 845--845
-[]|\T1/lmtt/m/n/8 Certificates.dobrushin_global_log_sobolev_gap_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 845--846
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 845--846
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 846--846
-[]|\T1/lmtt/m/n/8 YM187_S3CocyclePullAndBalabanConvergenceCert.
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 846--847
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 846--847
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 847--847
-[]|\T1/lmtt/m/n/8 YM187_S3CocyclePullAndBalabanConvergenceCert.
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 847--847
-\T1/lmtt/m/n/8 ym_YM2_balaban_polymer_tree_geometric_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 847--848
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 847--848
+Underfull \hbox (badness 10000) in paragraph at lines 837--838
 \T1/lmtt/m/n/7 Classical.choice,
  []
 
 ignored error: Infinite glue shrinkage found in box being split [18]
+Underfull \hbox (badness 10000) in paragraph at lines 857--857
+[]|\T1/lmr/m/n/10 Lagrange cross-product
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 858--858
+[]|\T1/lmtt/m/n/8 NonAbelianCommutatorStiffness.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 858--859
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 858--859
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 859--859
+[]|\T1/lmtt/m/n/8 Certificates.canonical_zero_mode_energy_eq_
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 859--860
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 859--860
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 860--860
+[]|\T1/lmtt/m/n/8 QuarticQuantumStiffness.cubic_defect_
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 861--861
+[]|\T1/lmtt/m/n/8 QuarticQuantumStiffness.three_mul_sq_le_
+ []
+
+
 Underfull \hbox (badness 10000) in paragraph at lines 861--862
 []|\T1/lmtt/m/n/7 [propext,
  []
@@ -1820,6 +1668,16 @@ Underfull \hbox (badness 10000) in paragraph at lines 861--862
 
 Underfull \hbox (badness 10000) in paragraph at lines 861--862
 \T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 862--862
+[]|\T1/lmr/m/n/10 Area screen-ing
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 862--862
+[]|\T1/lmtt/m/n/8 ExponentialAreaScreening.quartic_mul_exp_neg_
  []
 
 
@@ -1833,28 +1691,18 @@ Underfull \hbox (badness 10000) in paragraph at lines 862--863
  []
 
 
-Underfull \hbox (badness 2547) in paragraph at lines 863--863
-[]|\T1/lmr/m/n/10 Tomboulis char-ac-ter de-
+Underfull \hbox (badness 4569) in paragraph at lines 863--863
+[]|\T1/lmr/m/n/10 Levi-stratum mode bal-
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 863--863
-[]|\T1/lmtt/m/n/8 TomboulisCharacterFlow.characterTrajectory_le_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 863--864
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 863--864
-\T1/lmtt/m/n/7 Classical.choice,
+[]|\T1/lmtt/m/n/8 LeviStratumCounting.stratum_dimension_
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 864--864
-[]|\T1/lmtt/m/n/8 VortexSpreadingBound.spreadTrigCost_lt_of_
+[]|\T1/lmtt/m/n/8 Certificates.su3_central_vs_regular_exponent_
  []
 
 
@@ -1865,11 +1713,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 864--865
 
 Underfull \hbox (badness 10000) in paragraph at lines 864--865
 \T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 865--865
-[]|\T1/lmtt/m/n/8 Certificates.canonical_bianchi_transport_
  []
 
 
@@ -1884,7 +1727,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 865--866
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 866--866
-[]|\T1/lmtt/m/n/8 SliceMarkovTensorization.schur_symmetric_
+[]|\T1/lmr/m/n/10 Curved Brascamp--Lieb
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 866--866
+[]|\T1/lmtt/m/n/8 Certificates.canonical_curved_brascamp_lieb_
  []
 
 
@@ -1899,17 +1747,27 @@ Underfull \hbox (badness 10000) in paragraph at lines 866--867
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 867--867
-[]|\T1/lmtt/m/n/8 BianchiDyadicAccumulation.one_sub_
+[]|\T1/lmtt/m/n/8 Certificates.canonical_vortex_rg_persistence_
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 867--868
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 867--868
+\T1/lmtt/m/n/7 Classical.choice,
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 868--868
-[]|\T1/lmr/m/n/10 Super-block Do-brushin
+[]|\T1/lmr/m/n/10 Dobrushin log-Sobolev
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 868--868
-[]|\T1/lmtt/m/n/8 IsotropicSuperblockDobrushin.superblock_
+[]|\T1/lmtt/m/n/8 Certificates.dobrushin_global_log_sobolev_gap_
  []
 
 
@@ -1923,13 +1781,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 868--869
  []
 
 
-Underfull \hbox (badness 4726) in paragraph at lines 869--869
-[]|\T1/lmr/m/n/10 Schur partial-trace con-
- []
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 869--869
-[]|\T1/lmtt/m/n/8 SchurPartialTraceContraction.
+[]|\T1/lmtt/m/n/8 YM187_S3CocyclePullAndBalabanConvergenceCert.
  []
 
 
@@ -1944,7 +1797,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 869--870
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 870--870
-[]|\T1/lmtt/m/n/8 SimpleGroupUniformClosure.uniform_block_schur_
+[]|\T1/lmtt/m/n/8 YM187_S3CocyclePullAndBalabanConvergenceCert.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 870--870
+\T1/lmtt/m/n/8 ym_YM2_balaban_polymer_tree_geometric_
  []
 
 
@@ -1957,223 +1815,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 870--871
 \T1/lmtt/m/n/7 Classical.choice,
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 871--872
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 871--872
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 872--873
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 872--873
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 873--874
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 873--874
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 874--874
-[]|\T1/lmtt/m/n/8 YM214_GravitationalEnergyHarnessing
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 874--875
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 874--875
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 875--875
-[]|\T1/lmr/m/n/10 Split-disc Bell/p-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 875--875
-[]|\T1/lmtt/m/n/8 YM215_SplitDiscEdgeModeEntanglement
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 875--876
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 875--876
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 1755) in paragraph at lines 876--876
-[]|\T1/lmr/m/n/10 Pleba«ski op-tics / half-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 876--876
-[]|\T1/lmtt/m/n/8 YM216_PlebanskiTransformationOptics
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 876--877
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 876--877
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 1789) in paragraph at lines 877--877
-[]|\T1/lmr/m/n/10 4-plane TEK Pfaf-fian /
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 877--877
-[]|\T1/lmtt/m/n/8 YM217_Symmetric4PlaneTEKLargeN
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 877--878
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 877--878
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 1997) in paragraph at lines 878--878
-[]|\T1/lmr/m/n/10 Non-toral $\OT1/lmr/m/n/10 (\U/msb/m/n/10 Z[]\OT1/lmr/m/n/10 
-)[] \OMS/lmsy/m/n/10 ^^Z \OML/lmm/m/it/10 G[]$
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 878--878
-[]|\T1/lmtt/m/n/8 YM218_BorelFriedmanMorganG2Fano
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 878--879
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 878--879
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 879--879
-[]|\T1/lmtt/m/n/8 YM219_TomboulisYaffeHopfCenter
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 879--880
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 879--880
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 880--880
-[]|\T1/lmtt/m/n/8 YM220_SteinerYJunctionCKSPion
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 880--881
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 880--881
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 881--881
-[]|\T1/lmtt/m/n/8 YM221_SurfaceologyScaffoldedGluon
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 881--882
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 881--882
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 882--882
-[]|\T1/lmtt/m/n/8 YM222_AllIntegerRankDiophantine
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 882--883
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 882--883
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 8113) in paragraph at lines 883--883
-[]|\T1/lmr/m/n/10 Centerless $\OML/lmm/m/it/10 F[]; E[]$ \T1/lmr/m/n/10 twist
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 883--883
-[]|\T1/lmtt/m/n/8 YM223_BorelFriedmanMorganF4AndE8
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 883--884
-[]|\T1/lmtt/m/n/7 [propext,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 883--884
-\T1/lmtt/m/n/7 Classical.choice,
- []
-
-
-Underfull \hbox (badness 3068) in paragraph at lines 884--884
-[]|\T1/lmr/m/n/10 Baªaban fiber weight /
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 884--884
-[]|\T1/lmtt/m/n/8 YM224_BalabanCompactFiberWeight
- []
-
-
+ignored error: Infinite glue shrinkage found in box being split [19]
 Underfull \hbox (badness 10000) in paragraph at lines 884--885
 []|\T1/lmtt/m/n/7 [propext,
  []
@@ -2184,16 +1826,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 884--885
  []
 
 
-Underfull \hbox (badness 1655) in paragraph at lines 885--885
-[]|\T1/lmr/m/n/10 Bakry--Émery $\OT1/lmr/m/n/10 ^^@[]$ \T1/lmr/m/n/10 / di-a-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 885--885
-[]|\T1/lmtt/m/n/8 YM225_BakryEmeryGamma2Hessian
- []
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 885--886
 []|\T1/lmtt/m/n/7 [propext,
  []
@@ -2201,11 +1833,16 @@ Underfull \hbox (badness 10000) in paragraph at lines 885--886
 
 Underfull \hbox (badness 10000) in paragraph at lines 885--886
 \T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 2547) in paragraph at lines 886--886
+[]|\T1/lmr/m/n/10 Tomboulis char-ac-ter de-
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 886--886
-[]|\T1/lmtt/m/n/8 YM226_FourManifoldTraceFreeEinstein
+[]|\T1/lmtt/m/n/8 TomboulisCharacterFlow.characterTrajectory_le_
  []
 
 
@@ -2219,13 +1856,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 886--887
  []
 
 
-Underfull \hbox (badness 3354) in paragraph at lines 887--887
-[]|\T1/lmr/m/n/10 Charged Pen-rose / $\OML/lmm/m/it/10 C[]$
- []
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 887--887
-[]|\T1/lmtt/m/n/8 YM227_ChargedSpacetimePenrose
+[]|\T1/lmtt/m/n/8 VortexSpreadingBound.spreadTrigCost_lt_of_
  []
 
 
@@ -2240,7 +1872,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 887--888
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 888--888
-[]|\T1/lmtt/m/n/8 YM228_WholeTorusHolonomyCycleRank
+[]|\T1/lmtt/m/n/8 Certificates.canonical_bianchi_transport_
  []
 
 
@@ -2255,114 +1887,1364 @@ Underfull \hbox (badness 10000) in paragraph at lines 888--889
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 889--889
+[]|\T1/lmtt/m/n/8 SliceMarkovTensorization.schur_symmetric_
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 889--890
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 889--890
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 890--890
+[]|\T1/lmtt/m/n/8 BianchiDyadicAccumulation.one_sub_
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 891--891
+[]|\T1/lmr/m/n/10 Super-block Do-brushin
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 891--891
+[]|\T1/lmtt/m/n/8 IsotropicSuperblockDobrushin.superblock_
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 891--892
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 891--892
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 4726) in paragraph at lines 892--892
+[]|\T1/lmr/m/n/10 Schur partial-trace con-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 892--892
+[]|\T1/lmtt/m/n/8 SchurPartialTraceContraction.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 892--893
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 892--893
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 893--893
+[]|\T1/lmtt/m/n/8 SimpleGroupUniformClosure.uniform_block_schur_
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 893--894
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 893--894
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 894--895
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 894--895
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 895--896
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 895--896
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 896--897
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 896--897
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 897--897
+[]|\T1/lmtt/m/n/8 YM214_GravitationalEnergyHarnessing
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 897--898
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 897--898
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 898--898
+[]|\T1/lmr/m/n/10 Split-disc Bell/p-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 898--898
+[]|\T1/lmtt/m/n/8 YM215_SplitDiscEdgeModeEntanglement
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 898--899
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 898--899
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 1755) in paragraph at lines 899--899
+[]|\T1/lmr/m/n/10 Pleba«ski op-tics / half-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 899--899
+[]|\T1/lmtt/m/n/8 YM216_PlebanskiTransformationOptics
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 899--900
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 899--900
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 1789) in paragraph at lines 900--900
+[]|\T1/lmr/m/n/10 4-plane TEK Pfaf-fian /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 900--900
+[]|\T1/lmtt/m/n/8 YM217_Symmetric4PlaneTEKLargeN
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 900--901
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 900--901
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 1997) in paragraph at lines 901--901
+[]|\T1/lmr/m/n/10 Non-toral $\OT1/lmr/m/n/10 (\U/msb/m/n/10 Z[]\OT1/lmr/m/n/10 
+)[] \OMS/lmsy/m/n/10 ^^Z \OML/lmm/m/it/10 G[]$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 901--901
+[]|\T1/lmtt/m/n/8 YM218_BorelFriedmanMorganG2Fano
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 901--902
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 901--902
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 902--902
+[]|\T1/lmtt/m/n/8 YM219_TomboulisYaffeHopfCenter
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 902--903
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 902--903
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 903--903
+[]|\T1/lmtt/m/n/8 YM220_SteinerYJunctionCKSPion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 903--904
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 903--904
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 904--904
+[]|\T1/lmtt/m/n/8 YM221_SurfaceologyScaffoldedGluon
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 904--905
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 904--905
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 905--905
+[]|\T1/lmtt/m/n/8 YM222_AllIntegerRankDiophantine
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 905--906
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 905--906
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 8113) in paragraph at lines 906--906
+[]|\T1/lmr/m/n/10 Centerless $\OML/lmm/m/it/10 F[]; E[]$ \T1/lmr/m/n/10 twist
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 906--906
+[]|\T1/lmtt/m/n/8 YM223_BorelFriedmanMorganF4AndE8
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 906--907
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 906--907
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 3068) in paragraph at lines 907--907
+[]|\T1/lmr/m/n/10 Baªaban fiber weight /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 907--907
+[]|\T1/lmtt/m/n/8 YM224_BalabanCompactFiberWeight
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 907--908
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 907--908
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 1655) in paragraph at lines 908--908
+[]|\T1/lmr/m/n/10 Bakry--Émery $\OT1/lmr/m/n/10 ^^@[]$ \T1/lmr/m/n/10 / di-a-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 908--908
+[]|\T1/lmtt/m/n/8 YM225_BakryEmeryGamma2Hessian
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 908--909
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 908--909
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 909--909
+[]|\T1/lmtt/m/n/8 YM226_FourManifoldTraceFreeEinstein
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 909--910
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 909--910
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 3354) in paragraph at lines 910--910
+[]|\T1/lmr/m/n/10 Charged Pen-rose / $\OML/lmm/m/it/10 C[]$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 910--910
+[]|\T1/lmtt/m/n/8 YM227_ChargedSpacetimePenrose
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 910--911
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 910--911
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 911--911
+[]|\T1/lmtt/m/n/8 YM228_WholeTorusHolonomyCycleRank
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 911--912
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 911--912
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 912--912
 []|\T1/lmtt/m/n/8 YM229_MuonG2ThreeWindowHVP
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 889--890
+Underfull \hbox (badness 10000) in paragraph at lines 912--913
 []|\T1/lmtt/m/n/7 [propext,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 889--890
+Underfull \hbox (badness 10000) in paragraph at lines 912--913
 \T1/lmtt/m/n/7 Classical.choice,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 890--890
+Underfull \hbox (badness 10000) in paragraph at lines 913--913
 []|\T1/lmr/m/n/10 4D Ricci-flow CGB /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 890--890
+Underfull \hbox (badness 10000) in paragraph at lines 913--913
 []|\T1/lmtt/m/n/8 YM230_RicciFlowChernGaussBonnet
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 890--891
+Underfull \hbox (badness 10000) in paragraph at lines 913--914
 []|\T1/lmtt/m/n/7 [propext,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 890--891
+Underfull \hbox (badness 10000) in paragraph at lines 913--914
 \T1/lmtt/m/n/7 Classical.choice,
  []
 
-ignored error: Infinite glue shrinkage found in box being split [19]
+
+Underfull \hbox (badness 10000) in paragraph at lines 914--914
+[]|\T1/lmtt/m/n/8 YM230_HopfFibrationRanadaHopfion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 914--915
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 914--915
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 915--915
+[]|\T1/lmr/m/n/10 Window-$\OML/lmm/m/it/10 W$ \T1/lmr/m/n/10 mesh /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 915--915
+[]|\T1/lmtt/m/n/8 YM231_IntermediateWindowFiniteCover
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 915--916
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 915--916
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 916--916
+[]|\T1/lmtt/m/n/8 YM232_ExactClayWightmanAndOS
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 916--917
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 916--917
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 917--917
+[]|\T1/lmtt/m/n/8 YM233_GNSHilbertQuotientSemigroup
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 917--918
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 917--918
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 918--919
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 918--919
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 919--919
+[]|$[]\OT1/lmr/m/n/10 (\OML/lmm/m/it/10 N\OT1/lmr/m/n/10 )\OML/lmm/m/it/10 ; []
+\OT1/lmr/m/n/10 (\OML/lmm/m/it/10 N\OT1/lmr/m/n/10 )\OML/lmm/m/it/10 ; E[]; E[]
+$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 919--920
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 919--920
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 1248) in paragraph at lines 920--920
+[]|\T1/lmr/m/n/10 Loop SDP / $\U/msb/m/n/10 Q$ \T1/lmr/m/n/10 Bessel--
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 920--921
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 920--921
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 921--921
+[]|\T1/lmtt/m/n/8 YM241_MinimalClayContinuumReduction
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 921--922
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 921--922
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 922--922
+[]|\T1/lmr/m/n/10 All-$[]\OT1/lmr/m/n/10 (\OML/lmm/m/it/10 N\OT1/lmr/m/n/10 )$ 
+\T1/lmr/m/n/10 Coxeter--
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 922--922
+[]|\T1/lmtt/m/n/8 YM242_AllSONSignedCoxeterCliffordTwistGapCert
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 922--923
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 922--923
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 923--923
+[]|\T1/lmtt/m/n/8 YM243_SchwingerDysonCoupledLoopBootstrapCert
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 923--924
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 923--924
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 1067) in paragraph at lines 924--924
+[]|\T1/lmr/m/n/10 Joint SZZ--Dobrushin $\U/msb/m/n/10 Q$\T1/lmr/m/n/10 -
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 924--924
+[]|\T1/lmtt/m/n/8 YM244_StrongCouplingRicciAndDobrushin
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 924--925
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 924--925
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 925--926
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 925--926
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 926--926
+[]|\T1/lmtt/m/n/8 YM246_CenterlessConnectedGlueballDecayCert
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 926--927
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 926--927
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 1092) in paragraph at lines 927--927
+[]|\T1/lmr/m/n/10 3-stage RG IR-basin re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 927--928
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 927--928
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 928--928
+[]|\T1/lmr/m/n/10 Perturbed $\OT1/lmr/m/n/10 181\OML/lmm/m/it/10 =\OT1/lmr/m/n/
+10 182$ \T1/lmr/m/n/10 &
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 928--928
+[]|\T1/lmtt/m/n/8 YM248_PerturbedIRBasinAndPolchinski
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 928--929
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 928--929
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+[]|$\U/msb/m/n/10 Q$\T1/lmr/m/n/10 -decimation & loop
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+[]|\T1/lmtt/m/n/8 YM249_MultistepRationalDecimation
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--930
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--930
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 930--930
+[]|\T1/lmtt/m/n/8 YM250_HypercubicGlueballProjectors
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 930--931
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 930--931
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 4416) in paragraph at lines 931--931
+[]|\T1/lmr/m/n/10 Airtight perturbed-basin
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 931--931
+[]|\T1/lmtt/m/n/8 YM251_AirtightPerturbedBasinThreeStage
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 931--932
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 931--932
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 932--932
+[]|\T1/lmtt/m/n/8 YM252_TwoSidedLoopSandwichSemisimple
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 932--933
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 932--933
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 1442) in paragraph at lines 933--933
+[]|\T1/lmr/m/n/10 Single-premise ker-nel re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 933--933
+[]|\T1/lmtt/m/n/8 YM253_SinglePremiseMultiscaleGaugeKernel
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 933--934
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 933--934
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 934--934
+[]|\T1/lmtt/m/n/8 YM254_KerrRingSingularityAndToroidal
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 934--935
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 934--935
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 935--935
+[]|\T1/lmtt/m/n/8 YM255_PenroseRobinsonNullCongruence
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 935--936
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 935--936
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 936--936
+[]|\T1/lmtt/m/n/8 YM256_Spin2GravitationalHopfionWeyl
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 936--937
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 936--937
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 2020) in paragraph at lines 937--937
+[]|\T1/lmr/m/n/10 4D Hodge $\OT1/lmr/m/n/10 3[]3$ \T1/lmr/m/n/10 & $\OT1/lmr/m/
+n/10 0[]$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 937--937
+[]|\T1/lmtt/m/n/8 YM257_HodgeSelfDualAndPseudoscalar
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 937--938
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 937--938
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 938--938
+[]|\T1/lmtt/m/n/8 YM258_FourStageEnergyToGravityVirial
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 938--939
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 938--939
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 939--940
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 939--940
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 940--940
+[]|\T1/lmtt/m/n/8 YM260_FiveLayerKerrZAMOLapsePhotonRing
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 940--941
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 940--941
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 941--941
+[]|\T1/lmtt/m/n/8 YM261_NullConeTauberianClockRatioGauge
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 941--942
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 941--942
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 942--942
+[]|\T1/lmtt/m/n/8 YM262_KerrRingAntiverseCTCTorusKMS
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 942--943
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 942--943
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 943--943
+[]|\T1/lmtt/m/n/8 YM263_ClayObligationReductionToUV
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 943--944
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 943--944
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 5893) in paragraph at lines 944--944
+[]|\T1/lmr/m/n/10 Diagonal per-sis-tence &
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 944--944
+[]|\T1/lmtt/m/n/8 YM264_DiagonalPersistenceGershgorin
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 944--945
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 944--945
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 945--946
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 945--946
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 946--947
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 946--947
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 947--948
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 947--948
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 948--948
+[]|\T1/lmtt/m/n/8 YM285_CoupledPuritySquaringAnd4D
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 948--949
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 948--949
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 949--949
+[]|\T1/lmr/m/n/10 Pythagorean $[]\OT1/lmr/m/n/10 (2)$ \T1/lmr/m/n/10 &
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 949--949
+[]|\T1/lmtt/m/n/8 YM286_PythagoreanInclinedRotational
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 949--950
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 949--950
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 1648) in paragraph at lines 950--950
+[]|\T1/lmr/m/n/10 Unit-cell $[][]$ & $[]\OT1/lmr/m/n/10 (3)$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 950--950
+[]|\T1/lmtt/m/n/8 YM287_SingleCellExponentialMoment
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 950--951
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 950--951
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 2698) in paragraph at lines 951--951
+[]|\T1/lmr/m/n/10 Multi-point $\OML/lmm/m/it/10 n$\T1/lmr/m/n/10 -fold $[][]$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 951--951
+[]|\T1/lmtt/m/n/8 YM288_MultiPointProductOS0Prime
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 951--952
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 951--952
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 952--952
+[]|\T1/lmr/m/n/10 UV/IR scale lock &
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 952--952
+[]|\T1/lmtt/m/n/8 YM289_OutverseInverseRGDualityAnd
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 952--953
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 952--953
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 953--953
+[]|\T1/lmtt/m/n/8 YM290_HalfSpaceTimeGapUVDamping
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 953--954
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 953--954
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 5817) in paragraph at lines 954--954
+[]|\T1/lmr/m/n/10 Whirlpool--ZAMO Schur
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 954--954
+[]|\T1/lmtt/m/n/8 YM291_TwoScaleSchurComplementLSI
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 954--955
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 954--955
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 955--955
+[]|\T1/lmtt/m/n/8 YM292_CliffordTorusPressureLock4D
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 955--956
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 955--956
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 956--956
+[]|\T1/lmtt/m/n/8 YM293_CoherentDomainCumulantSurvival
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 956--957
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 956--957
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 957--957
+[]|\T1/lmtt/m/n/8 YM294_PointwiseCharacterSeamAnnihilation
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 957--958
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 957--958
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 958--958
+[]|\T1/lmtt/m/n/8 YM295_QuadraticRiemannHolonomyLoop
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 958--959
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 958--959
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 959--959
+[]|\T1/lmtt/m/n/8 YM296_WeylCartanLogConcavityFloorTree
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 959--960
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 959--960
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 1424) in paragraph at lines 960--960
+[]|$\OT1/lmr/m/n/10 8D$ \T1/lmr/m/n/10 Milnor--Ricci $[]\OML/lmm/m/it/10 I[]$ \
+T1/lmr/m/n/10 &
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 960--960
+[]|\T1/lmtt/m/n/8 YM297_MilnorRicciCosetCurvature4DBianchi
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 960--961
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 960--961
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 961--961
+[]|\T1/lmtt/m/n/8 YM298_TwoLoopAsymptoticFreedomScaleSetting
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 961--962
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 961--962
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 962--962
+[]|\T1/lmtt/m/n/8 YM299_SU3CasimirEigenvalueTransferForm
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 962--963
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 962--963
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 963--963
+[]|\T1/lmtt/m/n/8 YM300_MilestoneThreeHundredGate5Synthesis
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 963--964
+[]|\T1/lmtt/m/n/7 [propext,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 963--964
+\T1/lmtt/m/n/7 Classical.choice,
+ []
+
 ignored error: Infinite glue shrinkage found in box being split [20]
+ignored error: Infinite glue shrinkage found in box being split [21]
+ignored error: Infinite glue shrinkage found in box being split [22]
+ignored error: Infinite glue shrinkage found in box being split [23]
+ignored error: Infinite glue shrinkage found in box being split [24]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 900.
+(hyperref)                removing `math shift' on input line 973.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 900.
+(hyperref)                removing `math shift' on input line 973.
 
-[21] [22] [23] [24] [25] (YANG_MILLS_UNIFIED_PIPELINE_MONOGRAPH.aux)
+[25] [26]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <14.4> on input line 1054.
+
+Overfull \hbox (27.12595pt too wide) detected at line 1071
+[][][][][] \OML/lmm/m/it/10 w\OT1/lmr/m/n/10 (\OML/lmm/m/it/10 h\OT1/lmr/m/n/10
+ ) \OML/lmm/m/it/10 F\OT1/lmr/m/n/10 (\OML/lmm/m/it/10 u[]; h\OT1/lmr/m/n/10 ) 
+\OML/lmm/m/it/10 F\OT1/lmr/m/n/10 (\OML/lmm/m/it/10 u[]; h\OT1/lmr/m/n/10 ) d[]
+(\OML/lmm/m/it/10 ^^V[] \OMS/lmsy/m/n/10 
+ \OML/lmm/m/it/10 ^^V[]\OT1/lmr/m/n/10 ) \OMS/lmsy/m/n/10 
+ \OML/lmm/m/it/10 ^^V[][] \OT1/lmr/m/n/10 = [][] \OML/lmm/m/it/10 w\OT1/lmr/m/n
+/10 (\OML/lmm/m/it/10 h\OT1/lmr/m/n/10 )  [][] d\OML/lmm/m/it/10 ^^V[]\OT1/lmr/
+m/n/10 (\OML/lmm/m/it/10 h\OT1/lmr/m/n/10 ) \OMS/lmsy/m/n/10 ^^U \OT1/lmr/m/n/1
+0 0\OML/lmm/m/it/10 ;
+ []
+
+[27]
+Overfull \hbox (9.23341pt too wide) in paragraph at lines 1111--1114
+\T1/lmr/m/n/10 Table [][]16[][] records the live hard-ware mea-sure-ments ex-e-
+cuted on \T1/lmtt/m/n/10 ibm_fez \T1/lmr/m/n/10 ($\OT1/lmr/m/n/10 156$ \T1/lmr/
+m/n/10 qubits, job \T1/lmtt/m/n/10 dc5ej8ls2omc738glt5g\T1/lmr/m/n/10 ,
+ []
+
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <9> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 1135.
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 1138.
+
+Overfull \hbox (9.10768pt too wide) in paragraph at lines 1138--1138
+[]\T1/lmr/bx/n/12 Zero-Monte-Carlo Weyl En-clo-sures, Co-vari-ant Baªa-ban Hes-
+sians, Whirlpool--
+ []
+
+[28]
+Overfull \hbox (20.67874pt too wide) detected at line 1154
+[][][]\OML/lmm/m/it/10 S[]\OT1/lmr/m/n/10 (\OML/lmm/m/it/10 f; g\OT1/lmr/m/n/10
+ ) = \OML/lmm/m/it/10 a[] [] [][][]\OMS/lmsy/m/n/10 O\OT1/lmr/m/n/10 (\OML/lmm/
+m/it/10 x\OT1/lmr/m/n/10 )\OML/lmm/m/it/10 ; \OMS/lmsy/m/n/10 O\OT1/lmr/m/n/10 
+(\OML/lmm/m/it/10 y\OT1/lmr/m/n/10 )[] \OML/lmm/m/it/10 f\OT1/lmr/m/n/10 (\OML/
+lmm/m/it/10 ax\OT1/lmr/m/n/10 ) \OML/lmm/m/it/10 g\OT1/lmr/m/n/10 (\OML/lmm/m/i
+t/10 ay\OT1/lmr/m/n/10 )\OML/lmm/m/it/10 ;  ^^T[] \OMS/lmsy/m/n/10 ^^@ [] \OML/
+lmm/m/it/10 ^^N[]q[] \OMS/lmsy/m/n/10 ^^U []\OML/lmm/m/it/10 ^^T[] \OT1/lmr/m/n
+/10 (\OMS/lmsy/m/n/10 8\OML/lmm/m/it/10 N \OMS/lmsy/m/n/10 2 \U/msb/m/n/10 N\OM
+L/lmm/m/it/10 ;  \OT1/lmr/m/n/10 0 \OMS/lmsy/m/n/10 ^^T \OML/lmm/m/it/10 q < \O
+T1/lmr/m/n/10 1)\OML/lmm/m/it/10 ;
+ []
+
+
+Overfull \hbox (16.70538pt too wide) detected at line 1160
+[][][]\OML/lmm/m/it/10 f[]\OT1/lmr/m/n/10 1 \OMS/lmsy/m/n/10 ^^@ \OT1/lmr/m/n/1
+0 (1 \OMS/lmsy/m/n/10 ^^@ \OML/lmm/m/it/10 u\OT1/lmr/m/n/10 )[][] = \OML/lmm/m/
+it/10 G\OT1/lmr/m/n/10 (\OML/lmm/m/it/10 u\OT1/lmr/m/n/10 )\OML/lmm/m/it/10 u[]
+;  \OT1/lmr/m/n/10 ^^A[](\OML/lmm/m/it/10 L\OT1/lmr/m/n/10 ) = 16 [] \OMS/lmsy/
+m/n/10 Z[] ^^@ [] Z[]\OML/lmm/m/it/10 ;  \OT1/lmr/m/n/10 5[] \OMS/lmsy/m/n/10 6
+\OT1/lmr/m/n/10 = (2[])[]  (\OML/lmm/m/it/10 q \OMS/lmsy/m/n/10 ^^U \OT1/lmr/m/
+n/10 1)\OML/lmm/m/it/10 ;  [][] \OMS/lmsy/m/n/10 j\OML/lmm/m/it/10 X[]\OMS/lmsy
+/m/n/10 j[][] ^^T \OT1/lmr/m/n/10 2\OML/lmm/m/it/10 e[][];
+ []
+
+
+Overfull \hbox (1.19193pt too wide) detected at line 1176
+[][][]\OT1/lmr/m/n/10 4\OML/lmm/m/it/10 r[]r[] \OT1/lmr/m/n/10 = 1 \OMS/lmsy/m/
+n/10 ^^@ \OT1/lmr/m/n/10 (\OML/lmm/m/it/10 r[] \OMS/lmsy/m/n/10 ^^@ \OML/lmm/m/
+it/10 r[]\OT1/lmr/m/n/10 )[]\OML/lmm/m/it/10 ;  N[][][][][] \OT1/lmr/m/n/10 = ^
+^B[]\OML/lmm/m/it/10 ;  u[] \OT1/lmr/m/n/10 = []1 \OMS/lmsy/m/n/10 ^^@ []\OML/l
+mm/m/it/10 p[][] \OMS/lmsy/m/n/10 ^^T [] \OML/lmm/m/it/10 < [];  \OMS/lmsy/m/n/
+10 j\OML/lmm/m/it/10 ^^T[]\OT1/lmr/m/n/10 (\OML/lmm/m/it/10 p\OT1/lmr/m/n/10 )\
+OMS/lmsy/m/n/10 j ^^U []\OML/lmm/m/it/10 ;   [] \OMS/lmsy/m/n/10 ^^U []\OML/lmm
+/m/it/10 :
+ []
+
+[29] [30] [31] [32] [33] (YANG_MILLS_UNIFIED_PIPELINE_MONOGRAPH.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `YANG_MILLS_UNIFIED_PIPELINE_MONOGRAPH.out' h
 as not changed.
-(rerunfilecheck)             Checksum: CE3A41E33409841829D17AA0F2DA3AF1;14054.
+(rerunfilecheck)             Checksum: 62A287F4DBFDF7C84D5263EE04234608;18173.
  ) 
 Here is how much of TeX's memory you used:
- 26937 strings out of 467871
- 511922 string characters out of 5418376
- 955319 words of memory out of 5000000
- 55085 multiletter control sequences out of 15000+600000
- 762510 words of font info for 143 fonts, out of 8000000 for 9000
+ 27069 strings out of 467871
+ 514370 string characters out of 5418376
+ 1000318 words of memory out of 5000000
+ 55175 multiletter control sequences out of 15000+600000
+ 782022 words of font info for 166 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,15n,94p,4044b,899s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,17n,94p,5170b,899s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/eul
 er/eufm10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/
 amsfonts/euler/eufm5.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/ty
 pe1/public/amsfonts/euler/eufm7.pfb><C:/Users/arqam/AppData/Local/Programs/MiKT
 eX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKT
 eX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/arqam/AppData/Local/Programs/MiKT
-eX/fonts/type1/public/lm/lmbx7.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTe
-X/fonts/type1/public/lm/lmbx9.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX
-/fonts/type1/public/lm/lmex10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX
-/fonts/type1/public/lm/lmmi10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX
-/fonts/type1/public/lm/lmmi12.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX
-/fonts/type1/public/lm/lmmi5.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/
-fonts/type1/public/lm/lmmi6.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/f
-onts/type1/public/lm/lmmi7.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fo
-nts/type1/public/lm/lmmi8.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fon
-ts/type1/public/lm/lmmi9.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/font
-s/type1/public/lm/lmmib10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fon
-ts/type1/public/lm/lmr10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/font
-s/type1/public/lm/lmr12.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts
-/type1/public/lm/lmr5.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/t
-ype1/public/lm/lmr6.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/typ
-e1/public/lm/lmr7.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1
-/public/lm/lmr8.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/p
-ublic/lm/lmr9.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/pub
-lic/lm/lmri10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/pub
-lic/lm/lmss10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/pub
-lic/lm/lmss8.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/publ
-ic/lm/lmss9.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/publi
-c/lm/lmssbx10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/pub
-lic/lm/lmsy10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/pub
-lic/lm/lmsy5.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/publ
-ic/lm/lmsy6.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/publi
-c/lm/lmsy7.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public
-/lm/lmsy9.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/
-lm/lmtk10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/
-lm/lmtt10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/
-lm/lmtt8.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/l
-m/lmtt9.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/am
-sfonts/symbols/msam10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/t
-ype1/public/amsfonts/symbols/msam7.pfb><C:/Users/arqam/AppData/Local/Programs/M
-iKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><C:/Users/arqam/AppData/Lo
-cal/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm7.pfb><C:/Users/arq
-am/AppData/Local/Programs/MiKTeX/fonts/type1/public/rsfs/rsfs10.pfb><C:/Users/a
-rqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/rsfs/rsfs7.pfb>
-Output written on YANG_MILLS_UNIFIED_PIPELINE_MONOGRAPH.pdf (25 pages, 956342 b
-ytes).
+eX/fonts/type1/public/lm/lmbx5.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTe
+X/fonts/type1/public/lm/lmbx6.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX
+/fonts/type1/public/lm/lmbx7.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/
+fonts/type1/public/lm/lmbx9.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/f
+onts/type1/public/lm/lmex10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/f
+onts/type1/public/lm/lmmi10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/f
+onts/type1/public/lm/lmmi12.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/f
+onts/type1/public/lm/lmmi5.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fo
+nts/type1/public/lm/lmmi6.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fon
+ts/type1/public/lm/lmmi7.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/font
+s/type1/public/lm/lmmi8.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/lm/lmmi9.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/
+type1/public/lm/lmmib10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/lm/lmr10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/
+type1/public/lm/lmr12.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/t
+ype1/public/lm/lmr17.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/ty
+pe1/public/lm/lmr5.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type
+1/public/lm/lmr6.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/
+public/lm/lmr7.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/pu
+blic/lm/lmr8.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/publ
+ic/lm/lmr9.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public
+/lm/lmri10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public
+/lm/lmss10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public
+/lm/lmss8.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/
+lm/lmss9.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/l
+m/lmssbx10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public
+/lm/lmsy10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public
+/lm/lmsy5.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/
+lm/lmsy6.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/l
+m/lmsy7.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm
+/lmsy9.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/
+lmtk10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/
+lmtt10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/
+lmtt8.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/l
+mtt9.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lm
+tti10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsf
+onts/symbols/msam10.pfb><C:/Users/arqam/AppData/Local/Programs/MiKTeX/fonts/typ
+e1/public/amsfonts/symbols/msam7.pfb><C:/Users/arqam/AppData/Local/Programs/MiK
+TeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><C:/Users/arqam/AppData/Loca
+l/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm7.pfb><C:/Users/arqam
+/AppData/Local/Programs/MiKTeX/fonts/type1/public/rsfs/rsfs10.pfb><C:/Users/arq
+am/AppData/Local/Programs/MiKTeX/fonts/type1/public/rsfs/rsfs7.pfb>
+Output written on YANG_MILLS_UNIFIED_PIPELINE_MONOGRAPH.pdf (33 pages, 1136854 
+bytes).
 PDF statistics:
- 778 PDF objects out of 1000 (max. 8388607)
- 215 named destinations out of 1000 (max. 500000)
- 23309 words of extra memory for PDF output out of 24883 (max. 10000000)
+ 912 PDF objects out of 1000 (max. 8388607)
+ 255 named destinations out of 1000 (max. 500000)
+ 27453 words of extra memory for PDF output out of 29859 (max. 10000000)
 

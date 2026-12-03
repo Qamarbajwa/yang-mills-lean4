@@ -1,4 +1,4 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
+﻿import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Rat.Defs
 import Mathlib.Data.Rat.Lemmas
@@ -8,7 +8,6 @@ import Mathlib.Tactic
 Unified Yang-Mills Verification Bundle (Lean 4)
 Certified Zero-Axiom Horizon Verification
 Author: Qamar Munawer
-Affiliation: Brandenburg University of Technology Cottbus-Senftenberg
 Date: November 22, 2026
 Methodology Note: ai is being used as a tool
 -/
@@ -17,7 +16,6 @@ Methodology Note: ai is being used as a tool
 Copyright (c) 2026 Qamar Munawer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Qamar Munawer
-Affiliation: Brandenburg University of Technology Cottbus-Senftenberg
 Methodology note: ai is being used as a tool.
 Epistemic Boundary: All four Clay Millennium Problems remain strictly OPEN
 (status: verified-finite, open_horizon_lock: STRICTLY OPEN).
@@ -122,7 +120,6 @@ end YangMillsBalabanContraction
 Copyright (c) 2026 Qamar Munawer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Qamar Munawer
-Affiliation: Brandenburg University of Technology Cottbus-Senftenberg
 Methodology note: ai is being used as a tool.
 Epistemic Boundary: All four Clay Millennium Problems remain strictly OPEN (status: verified-finite, open_horizon_lock: STRICTLY OPEN).
 -/
@@ -405,7 +402,6 @@ end YangMillsBalabanContraction.UnconditionalDischarge
 Copyright (c) 2026 Qamar Munawer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Qamar Munawer
-Affiliation: Brandenburg University of Technology Cottbus-Senftenberg
 Methodology note: ai is being used as a tool.
 Epistemic Boundary: All four Clay Millennium Problems remain strictly OPEN
 (status: verified-finite, open_horizon_lock: STRICTLY OPEN).
@@ -526,7 +522,6 @@ end YangMillsBlueprint.Certificates
 Copyright (c) 2026 Qamar Munawer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Qamar Munawer
-Affiliation: Brandenburg University of Technology Cottbus-Senftenberg
 Methodology note: ai is being used as a tool.
 Epistemic Boundary: All four Clay Millennium Problems remain strictly OPEN
 (status: verified-finite, open_horizon_lock: STRICTLY OPEN).

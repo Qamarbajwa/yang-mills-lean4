@@ -1,8 +1,7 @@
-"""Orthogonal Torus Multi-Wavelength Harvester, Critical Time-Rate Matching,
+﻿"""Orthogonal Torus Multi-Wavelength Harvester, Critical Time-Rate Matching,
 and Symmetric Strang-Trotter Time-Slicing Engine (Companion to YM211-YM213).
 
 Author: Qamar Munawer
-Affiliation: Brandenburg University of Technology Cottbus-Senftenberg
 Methodology Note: ai is being used as a tool
 Epistemic Lock: status: verified-finite | open_horizon_lock: STRICTLY OPEN
 """

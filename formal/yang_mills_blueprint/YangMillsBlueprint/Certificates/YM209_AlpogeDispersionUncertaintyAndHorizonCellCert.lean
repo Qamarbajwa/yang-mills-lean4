@@ -6,7 +6,6 @@ import YangMillsBlueprint.Certificates.YM208_TemporalNullPolyakovZ3AndWavelength
 #        Micro-Cell Pitch & `M`-Uniform Möbius Floor (`0` `sorry`, `0` Custom Axioms)
 
 Author: Qamar Munawer
-Institution: Brandenburg University of Technology Cottbus-Senftenberg
 Disclosure: ai is being used as a tool
 Epistemic Lock: status: verified-finite | open_horizon_lock: STRICTLY OPEN
 -/

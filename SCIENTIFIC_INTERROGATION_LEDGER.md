@@ -1,4 +1,8 @@
 # SCIENTIFIC INTERROGATION LEDGER
 
-| ID | Unknown | Baseline | Hypothesis | Perturbation/test | Observation | Conclusion | Status |
-|---|---|---|---|---|---|---|---|
+| Interrogation Track | Scope & Hardware | Key Verified Findings | Structural Limitations |
+|---|---|---|---|
+| **CPU 4D Lattice MCRG (`probes/*.py`, 5 scripts)** | 4D $U(1)$, $SU(2)$, $SO(3)$ checkerboard MC ($L \in \{4,6,8,12,16\}$) | Measured Schwinger–Dyson $\Delta\beta_{2\times}$, abelian-subtracted Schur pull, and $2^4$-fiber paramagnetic dominance with jackknife error bars | $U(1)/SU(2)/SO(3)$ only; does not cover $SU(3)$ continuum scaling |
+| **CUDA 4D $SU(3)$ Lattice MC (`scripts/probe_ym271/275/277.py`, 3 scripts)** | Cabibbo–Marinari heatbath + overrelaxation on RTX A2000 GPU | Real 4D $SU(3)$ Wilson plaquette sweeps, Bogoliubov–Jensen sandwich, and APE-smeared blocking | Single small volume ($L=8$, `n_therm=10`, `n_meas=5` in `probe_ym271`), max $2\times 2$ Wilson loop, no $C(t)$ glueball correlator or jackknife errors (Phase 4 target) |
+| **CUDA Algebraic & Multi-Mission Probes (`scripts/probe_361..420.py`, 63 scripts)** | Closed-form GPU tensor checks + NASA/CERN empirical calibration | Verified finite algebraic identities (`SHA-256` receipts) and calibrated phenomenological models against NASA Fermi/eROSITA/Chandra (`Probes 413–416`) & CERN CMS/ALICE/TOTEM (`Probes 417–420`) | **0 / 63** run a 4D $SU(3)$ lattice gauge simulation; `probe_413..420` belong to cross-domain astrophysics/QCD rather than pure $N_f = 0$ Yang–Mills |
+| **Full-Project 7-Gap Paradigm Audit (2026-12-03)** | All 799 `.lean` files, 460 probe scripts, `src/`, `tests/`, `paper/`, `engineering_spinoffs/` | Isolated Goodhart-drift pattern (scalar/`ℚ` proxies vs. native `GaugeField4D`/`SUNGroup` proofs), verification blind spots, and 260-commit governance lag | Initiated the 4-Phase Paradigm Pivot (Phases 1–4) |

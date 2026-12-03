@@ -1,7 +1,6 @@
-{
+﻿{
   "benchmark_name": "AI Formal Governance Premise A -> Verdict Sandbox",
   "author": "Qamar Munawer",
-  "affiliation": "Brandenburg University of Technology Cottbus-Senftenberg",
   "methodology": "ai is being used as a tool",
   "epistemic_status": "verified-finite deterministic formal governance",
   "municipal_verification": {

@@ -16,7 +16,7 @@ flowchart TD
     AUDIT --> LOG["paper/VERIFY_LOG.txt + Paper 1–4 PDFs"]
     PROBES --> GOV["governance/chrysalis_manifest.json<br/>(106/106 HMAC-SHA256 verified)"]
     LOG --> GOV
-    GOV --> REL["GitHub v1.1.0–v1.3.0-rosetta & Zenodo 10.5281/zenodo.24393101<br/>+ Plain-English Guides (Seeing Negatively, Explained For Everyone)"]
+    GOV --> REL["GitHub & Zenodo 10.5281/zenodo.24393101<br/>+ Plain-English Guides (Seeing Negatively, Explained For Everyone)"]
     HYP["Hypothesis 4.1 (OPEN Clay Frontier)<br/>True (a -> 0, L -> infty) Wilson Gibbs measure<br/>Peierls entropy, E[delta] >= c/beta_k, Gamma_blk < 1"] -.->|"Explicitly parameterized"| CERTS
 ```
 
@@ -34,7 +34,7 @@ flowchart TD
 | **Python Test Suite** | `tests/test_*.py` (`src/ymmg/ros.py`) | `57` test files | **DONE** | `ros.py` updated; `test_coscientist_engine.py` `36/36` pass |
 | **Papers & Plain-English Guides** | `paper/paper_1..4`, `SEEING_NEGATIVELY_*`, `YANG_MILLS_EXPLAINED_*` | `4` papers + `2` guides | **DONE** | Paper 4 (`15` pp.) & guides compiled to PDF |
 | **Governance Manifest** | `governance/chrysalis_manifest.json`, `chrysalis_policy.yaml` | `106/106` artifacts | **DONE** | Gate 3 HMAC-SHA256 `passed=True` |
-| **Release Sync (`YM185`)** | `dist/`, GitHub `main`, Zenodo | `v1.3.0-rosetta` (`YM184`) | **PENDING (Sync)** | `YM185` (`e362900`) is on `release/v1.10.0-ym176`, not yet tagged in a new Zenodo/GitHub release or merged to `origin/main` |
+| **Release Sync (`YM185`)** | `dist/`, GitHub `main`, Zenodo | `YM184`..`YM185` | **PENDING (Sync)** | `YM185` (`e362900`) is on `release/v1.10.0-ym176`, not yet tagged in a new Zenodo/GitHub release or merged to `origin/main` |
 | **Clay Continuum Proof** | Hypothesis 4.1 (`hyp:p4-crossover`) | `3` analytic Wilson bounds | **OPEN (Math Frontier)** | Uniform $(a \to 0, L \to \infty)$ Wilson Gibbs measure bounds remain unsolved |
 
 ---

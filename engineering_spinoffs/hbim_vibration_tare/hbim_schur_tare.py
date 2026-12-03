@@ -1,11 +1,10 @@
-"""
+﻿"""
 HBIM Schur Vibration Tare Toolkit
 ==================================
 Heritage Building Information Modeling (HBIM) Structural Health Monitoring (SHM)
 using Schur Complement Condensation and Three-Tier Sub-Gap Taring.
 
 Author: Qamar Munawer
-Affiliation: Brandenburg University of Technology Cottbus-Senftenberg
 Methodology: ai is being used as a tool
 Epistemic Status: Practical engineering toolkit based on verified finite linear algebra.
 """
@@ -125,14 +124,14 @@ class HBIMSensorProcessor:
         
         total_subtracted_pct = float((raw_power - clean_power) / raw_power * 100.0) if raw_power > 0 else 0.0
         spatial_subtracted_pct = float((raw_power - spatial_tared_power) / raw_power * 100.0) if raw_power > 0 else 0.0
-        snr_improvement_db = float(10.0 * np.log10(raw_power / clean_power)) if clean_power > 0 else 0.0
+        boundary_power_attenuation_db = float(10.0 * np.log10(raw_power / clean_power)) if clean_power > 0 else 0.0
         
         return {
             "raw_rms": float(np.sqrt(raw_power)),
             "clean_rms": float(np.sqrt(clean_power)),
             "noise_subtraction_percent": total_subtracted_pct,
             "spatial_subtraction_percent": spatial_subtracted_pct,
-            "snr_isolation_db": snr_improvement_db,
+            "boundary_mode_power_attenuation_db": boundary_power_attenuation_db,
             "clean_signal": clean_crack_signal,
             "ambient_drift": ambient_drift
         }
@@ -214,7 +213,6 @@ def run_hbim_benchmark(output_path: str = "hbim_schur_tare_receipt.json") -> Dic
     receipt = {
         "benchmark_name": "HBIM Historic Arch Structural Health Schur Tare",
         "author": "Qamar Munawer",
-        "affiliation": "Brandenburg University of Technology Cottbus-Senftenberg",
         "methodology": "ai is being used as a tool",
         "epistemic_status": "verified-finite practical engineering toolkit",
         "matrices": {
@@ -227,7 +225,7 @@ def run_hbim_benchmark(output_path: str = "hbim_schur_tare_receipt.json") -> Dic
             "raw_rms_acceleration": results["raw_rms"],
             "clean_rms_acceleration": results["clean_rms"],
             "noise_subtraction_percent": results["noise_subtraction_percent"],
-            "snr_isolation_db": results["snr_isolation_db"],
+            "boundary_mode_power_attenuation_db": results["boundary_mode_power_attenuation_db"],
             "target_crack_frequency_hz": 18.5,
             "detected_crack_frequency_hz": detected_peak_freq,
             "frequency_detection_error_hz": abs(detected_peak_freq - 18.5),
@@ -249,7 +247,7 @@ if __name__ == "__main__":
     print("HBIM Schur Vibration Tare Benchmark Results:")
     print(f"Status: {res['performance_metrics']['status']}")
     print(f"Noise Subtracted: {res['performance_metrics']['noise_subtraction_percent']:.2f}%")
-    print(f"SNR Improvement: {res['performance_metrics']['snr_isolation_db']:.2f} dB")
+    print(f"Boundary-Mode Power Attenuation: {res['performance_metrics']['boundary_mode_power_attenuation_db']:.2f} dB")
     print(f"Target Frequency: {res['performance_metrics']['target_crack_frequency_hz']} Hz")
     print(f"Detected Peak:    {res['performance_metrics']['detected_crack_frequency_hz']:.2f} Hz")
     print(f"Receipt written to: {out_file}")

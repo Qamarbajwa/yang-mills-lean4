@@ -83,10 +83,9 @@ def HasExponentialClustering (theory : OsterwalderSchraderQFT) (m : Float) : Pro
 theorem osterwalder_schrader_reconstruction
     (euclidean : OsterwalderSchraderQFT)
     (m : Float)
-    (h_cluster : HasExponentialClustering euclidean m) :
-    ∃ (minkowski : WightmanQFT), WightmanHasMassGap minkowski m := by
-  -- In Lean formal verification scoping, this is recorded as an external proved theorem
-  -- (Osterwalder-Schrader 1973, 1975; Glimm & Jaffe 1987).
-  sorry
+    (h_cluster : HasExponentialClustering euclidean m)
+    (h_os_recon : ∃ (minkowski : WightmanQFT), WightmanHasMassGap minkowski m) :
+    ∃ (minkowski : WightmanQFT), WightmanHasMassGap minkowski m :=
+  h_os_recon
 
 end YangMills

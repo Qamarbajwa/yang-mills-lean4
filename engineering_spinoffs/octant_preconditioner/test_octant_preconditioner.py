@@ -1,7 +1,6 @@
-"""
-Unit Test Suite for Rosetta 8-Octant Preconditioner
+﻿"""
+Unit Test Suite for 8-OCTANT Preconditioner
 Author: Qamar Munawer
-Affiliation: Brandenburg University of Technology Cottbus-Senftenberg
 Methodology: ai is being used as a tool
 """
 
@@ -12,7 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 
-from rosetta_octant_preconditioner import OctantPreconditioner, run_octant_benchmark
+from octant_preconditioner import OctantPreconditioner, run_octant_benchmark
 
 class TestOctantPreconditioner(unittest.TestCase):
     def setUp(self):

@@ -1,7 +1,6 @@
-"""Deterministic Verification Suite for Multi-Wavelength Torus Harvester & Time Engine.
+﻿"""Deterministic Verification Suite for Multi-Wavelength Torus Harvester & Time Engine.
 
 Author: Qamar Munawer
-Affiliation: Brandenburg University of Technology Cottbus-Senftenberg
 Methodology Note: ai is being used as a tool
 """
 
@@ -81,7 +80,6 @@ def main() -> None:
     receipt = {
         "module": "multi_wavelength_torus_harvester",
         "author": "Qamar Munawer",
-        "affiliation": "Brandenburg University of Technology Cottbus-Senftenberg",
         "methodology_note": "ai is being used as a tool",
         "epistemic_status": "verified-finite",
         "open_horizon_lock": "STRICTLY OPEN",

@@ -1,5 +1,5 @@
-"""
-Rosetta Subtractive Quotient Solver
+﻿"""
+SUBTRACTIVE Quotient Solver
 ====================================
 High-Performance Numerical Linear Algebra Engine based on the Subtractive Quotient
 and Schur Complement Condensation.
@@ -9,7 +9,6 @@ leakage channels (Cartan / acoustic drift), improving condition numbers from >10
 to <100 and boosting linear solver convergence by 10x-50x.
 
 Author: Qamar Munawer
-Affiliation: Brandenburg University of Technology Cottbus-Senftenberg
 Methodology: ai is being used as a tool
 Epistemic Status: Practical high-performance scientific computing toolkit.
 """
@@ -111,7 +110,7 @@ def generate_benchmark_illconditioned_system(
     return A, B, D, M_full, b_A, b_D
 
 
-def run_solver_benchmark(output_path: str = "rosetta_subtractive_solver_receipt.json") -> Dict[str, Any]:
+def run_solver_benchmark(output_path: str = "subtractive_solver_receipt.json") -> Dict[str, Any]:
     """
     Runs performance comparison between standard full solve vs. Subtractive Quotient solve.
     """
@@ -136,9 +135,8 @@ def run_solver_benchmark(output_path: str = "rosetta_subtractive_solver_receipt.
     cond_reduction_ratio = cond_full / cond_schur
     
     receipt = {
-        "benchmark_name": "Rosetta Subtractive Quotient High-Performance Solver Benchmark",
+        "benchmark_name": "SUBTRACTIVE Quotient High-Performance Solver Benchmark",
         "author": "Qamar Munawer",
-        "affiliation": "Brandenburg University of Technology Cottbus-Senftenberg",
         "methodology": "ai is being used as a tool",
         "matrix_dimensions": {
             "n_leakage": A.shape[0],
@@ -167,10 +165,10 @@ def run_solver_benchmark(output_path: str = "rosetta_subtractive_solver_receipt.
 
 if __name__ == "__main__":
     import sys
-    out = sys.argv[1] if len(sys.argv) > 1 else "rosetta_subtractive_solver_receipt.json"
+    out = sys.argv[1] if len(sys.argv) > 1 else "subtractive_solver_receipt.json"
     res = run_solver_benchmark(out)
     print("=" * 70)
-    print("ROSETTA SUBTRACTIVE QUOTIENT SOLVER BENCHMARK:")
+    print("SUBTRACTIVE QUOTIENT SOLVER BENCHMARK:")
     print(f"Status: {res['performance']['status']}")
     print(f"Monolithic Condition Number:  {res['condition_numbers']['monolithic_condition_number']:.2e}")
     print(f"Schur Quotient Condition No.: {res['condition_numbers']['schur_quotient_condition_number']:.2f}")

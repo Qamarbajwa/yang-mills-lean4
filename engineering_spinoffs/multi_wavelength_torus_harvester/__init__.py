@@ -1,7 +1,6 @@
-"""Multi-Wavelength Orthogonal Torus Harvester & Strang-Feshbach Time Engine.
+﻿"""Multi-Wavelength Orthogonal Torus Harvester & Strang-Feshbach Time Engine.
 
 Author: Qamar Munawer
-Affiliation: Brandenburg University of Technology Cottbus-Senftenberg
 Methodology Note: ai is being used as a tool
 Epistemic & Thermodynamic Scope: status: verified-finite | open_horizon_lock: STRICTLY OPEN
 Strictly obeys First-Law energy conservation (0 <= eta <= 1) and Carnot's Second Law.

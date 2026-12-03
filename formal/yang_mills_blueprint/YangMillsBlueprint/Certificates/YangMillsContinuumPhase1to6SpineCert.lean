@@ -3,7 +3,7 @@ import Mathlib.Tactic
 /-!
 # YM189–YM191: The Six-Phase Continuum Limit Spine (Twist-Eaters, Gradient Flow & Symanzik SO(4) Restoration)
 
-Author: Qamar Munawer, Brandenburg University of Technology Cottbus-Senftenberg
+Author: Qamar Munawer
 Methodology note: ai is being used as a tool.
 
 Epistemic Lock (`open_horizon_lock: STRICTLY OPEN`):

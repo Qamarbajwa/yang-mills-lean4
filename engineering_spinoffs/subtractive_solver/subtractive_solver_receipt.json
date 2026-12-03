@@ -1,7 +1,6 @@
-{
-  "benchmark_name": "Rosetta Subtractive Quotient High-Performance Solver Benchmark",
+﻿{
+  "benchmark_name": "SUBTRACTIVE Quotient High-Performance Solver Benchmark",
   "author": "Qamar Munawer",
-  "affiliation": "Brandenburg University of Technology Cottbus-Senftenberg",
   "methodology": "ai is being used as a tool",
   "matrix_dimensions": {
     "n_leakage": 50,

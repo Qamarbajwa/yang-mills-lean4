@@ -1,5 +1,8 @@
 # CURRENT SCIENTIFIC STATE
 
+> **2026-12-03 Head Reconciliation & Paradigm-Pivot Notice:**  
+> This document's historical narrative below covers `YM-000` through `YM-104` (Rev 164, 2026-11-16). Subsequent expansion produced Lean 4 certificates `YM101`–`YM710`, `PhysicalMechanism/` `Modules I–LXXVI`, and cross-domain analog `Modules LXXVII–XCII` (`CrossDomainAnalogs.lean`, `Probes 330–420`), alongside a full 7-gap paradigm audit initiating a 4-phase pivot toward native `GaugeField4D L (SUNGroup N)` transfer-operator & Weyl-integration proofs (`SliceReflectionHilbert`, `AbstractPolymerCluster`) and genuine multi-volume 4D $SU(3)$ CUDA spectroscopy in `src/ymmg/`. **All Clay Millennium continuum requirements remain strictly `OPEN_AND_UNSOLVED` (`Tier 2 = false / false / false`).** See `OPEN_LEMMA_REGISTER.md`, `HYPOTHESIS_REGISTER.md`, `REJECTION_LEDGER.md`, `SCIENTIFIC_INTERROGATION_LEDGER.md`, and `VERIFICATION_LEDGER.md`.
+
 ## VERIFIED
 - Local repository scaffold exists and passes the bootstrap verification suite (YM-000).
 - Governance upgraded to authoritative v2.9.4 Constitution and Runtime Kernel (`YM-GOV-294`), with acceptance-authority execution identity separation formally reconciled and verified via E3 regression suite and blind E4 review (`YM-GOV-294R1`).
@@ -143,7 +146,7 @@
   - Formal review record authored at `verification/YM-008_INDEPENDENT_REVIEW.md`.
   - Current status: `AWAITING_HUMAN_OWNER_ACCEPTANCE`.
 
-- **Task `YM-009` (Execution of Hybrid Attack Strategy and Quantitative Closure) Candidate Formulated:**
+- **Task `YM-009` (Historical Candidate — [SUPERSEDED & REJECTED BY `YM-GOV-011`, see below]):**
   - Executed quantitative SDP loop bootstrap on the flow-regularized lattice across the crossover window ($g_k \sim 1, \beta \sim 1-2$).
   - Proved non-perturbative gluing across both physical scale interfaces:
     * Interface 1: Bałaban RG $\longleftrightarrow$ Loop Bootstrap with joint scaling $t(a) = c_0 a^2 \to 0$, eliminating contact singularities while strictly preserving reflection positivity (OS3).
@@ -160,7 +163,7 @@
   - Formal review record authored at `verification/YM-009_INDEPENDENT_REVIEW.md`.
   - Current status: `AWAITING_HUMAN_OWNER_ACCEPTANCE`.
 
-- **Task `YM-010` (Global Research Monograph, Axiomatic Verification, and Clay Synthesis) Independently Verified:**
+- **Task `YM-010` (Historical Candidate — [SUPERSEDED & REJECTED BY `YM-GOV-011`, see below]):**
   - Authored comprehensive research monograph `literature/YM-010-PROGRAM-MONOGRAPH-AND-SYNTHESIS.md` consolidating all historical foundations (1954–2026), 12-node/19-edge missing-bridge DAG, hybrid quantitative closure, axiomatic verification (OS0–OS4 and W0–W5), and external certification roadmap.
   - Constructed Global Theorem and Bridge Closure Traceability Matrix (`literature/YM-010-GLOBAL-THEOREM-AND-BRIDGE-CLOSURE.md`) proving that 100% of DAG nodes (12/12) and edges (19/19) are traceably closed.
   - Documented Lean 4 formal verification architecture and three-phase downstream interactive proving roadmap (`literature/YM-010-FORMAL-VERIFICATION-ROADMAP.md`).

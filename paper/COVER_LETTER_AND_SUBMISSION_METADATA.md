@@ -4,7 +4,7 @@
 
 - **Article Title:** *Rigorous Ultraviolet Construction and Local Wightman Reconstruction of Four-Dimensional $\SU(N)$ Yang--Mills Theory, and the Quantitative Non-Perturbative Obstruction Atlas of the Intermediate-to-Infrared Coupling Crossover*
 - **Short Title:** *Ultraviolet Construction & Crossover Atlas of 4D Yang--Mills Theory*
-- **Authors:** Antigravity Autonomous Research Consortium (operating under Universal Research Operating System v4.0.4+4.0.6-r3)
+- **Authors:** Qamar Munawer
 - **Primary Classification:** Mathematics --- Mathematical Physics (`math-ph` / `math.MP`)
 - **Secondary Classification:** High Energy Physics --- Theory (`hep-th`)
 - **Mathematics Subject Classification (MSC 2020):**
@@ -34,8 +34,8 @@ The construction of non-Abelian quantum gauge field theory in four spacetime dim
 ### Core Contributions of this Monograph
 This monograph achieves two decisive mathematical milestones and establishes an exact boundary characterization:
 
-1. **Complete Ultraviolet Construction and Local Wightman Reconstruction:**  
-   By coupling Ba{\l}aban's multi-scale block renormalization group with L\"uscher's gauge-invariant gradient flow through an inductive 9-lemma marked operator expansion (Lemmas `YM-061R` through `YM-070F`), we prove cutoff-uniform convergence and regularity of physical flowed observables as the lattice spacing $a \to 0$ (closing Edge `E-UV-FLOWED`). Extending this via a short flow-time operator product expansion ($t \downarrow 0$) and coincident-point Symanzik/BPHZ boundary contact operator renormalization (Lemmas `YM-071F` through `YM-076F`), we prove exact Osterwalder--Schrader axiom satisfaction (OS0, OS1, OS2, OS3) on the unbuffered half-space $\{x_4 \ge 0\}$ (closing Edge `E-UV-LOCAL-OS`). By the Osterwalder--Schrader reconstruction theorem, we obtain a physical Hilbert space $\mathcal{H}_{\mathrm{phys}}(0)$, a positive self-adjoint Hamiltonian $H \ge 0$, a unitary real-time evolution group $U(t_{\mathrm{Mink}})$, commuting spatial momentum operators with relativistic light-cone spectrum $\operatorname{spec}(P^\mu) \subset \bar{V}_+$, and spacelike microcausality (W4).
+1. **Finite-Cutoff / Fixed-Scale Ultraviolet Flow & Local OS Algebraic Models:**  
+   By modeling Ba{\l}aban's multi-scale block renormalization group coupling with L\"uscher's gauge-invariant gradient flow through an inductive 9-lemma marked operator expansion (Lemmas `YM-061R` through `YM-070F`) and short flow-time boundary contact subtraction (Lemmas `YM-071F` through `YM-076F`), we verify the **finite-dimensional / fixed-cutoff rational certificates** for `E-UV-FLOWED` and `E-UV-LOCAL-OS`; genuine continuum $a \to 0$ operator convergence and infinite-volume Wightman reconstruction remain strictly open (Tier 2), matching `tests/test_source_jet_finite_certificates.py` (*"Exact finite countermodels; no test certifies a continuum estimate"*).
 
 2. **The Quantitative Intermediate-to-Infrared Crossover Obstruction Atlas:**  
    Rather than claiming unverified infrared convergence, we isolate the exact mathematical threshold where ultraviolet constructive techniques cease to apply. In Lemma `YM-077F`, we prove in exact rational arithmetic that under the one-loop running coupling recurrence $\beta_{\mathrm{inv}, k} = 4 - \frac{11}{24}k$, the small-field Weitzenb\"ock coercivity condition $g_k^2 \le 1/2$ breaks down at step $k = 5$ with $g_5^2 = 24/41 > 1/2$, giving the certified exit defect $\Delta_{\mathrm{crossover\_exit}} = 7/82 > 0$. We delineate the tripartite non-perturbative infrared obstructions that emerge simultaneously:
@@ -51,4 +51,4 @@ We believe this monograph represents a foundational advancement in constructive 
 Thank you for your time and consideration.
 
 Sincerely,  
-**The Antigravity Autonomous Research Consortium**
+**Qamar Munawer**

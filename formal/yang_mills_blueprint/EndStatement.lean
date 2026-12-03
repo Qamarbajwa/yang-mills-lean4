@@ -4,6 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Qamar Munawer
 Methodology: ai is being used as a tool
 -/
+import YangMillsBlueprint.Certificates.YM234_Native4DWilsonHaarMeasureAndGaugeInvarianceCert
+import YangMillsBlueprint.Certificates.YM265_ConcreteSUNHaarFubiniOS3AndHilbertCompletionCert
+import YangMillsBlueprint.PhysicalMechanism.UniformLCrossoverAnalyticTransferGapBochner
 
 /-!
 # Zero-Trust Core Statement Ledger (`EndStatement.lean`)
@@ -48,5 +51,27 @@ theorem yang_mills_end_statement_verified :
   refine ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩, ?_, ⟨rfl, rfl, rfl⟩⟩
   unfold nonAbelianPathOrderWitness
   decide
+
+/-- Native 4D `SU(3)` Wilson–Haar partition bounds (`GaugeField4D L (SUNGroup 3)`),
+    `OS3` Fubini product reflection positivity, and strict `Tier 2` open-horizon lock. -/
+theorem yang_mills_native_gauge_and_tier2_statement
+    (L : ℕ) [NeZero L] (β : ℝ) (hβ : 0 ≤ β)
+    {Ω : Type*} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+    [MeasureTheory.SFinite μ] (F : Ω → ℝ) (hF : MeasureTheory.Integrable F μ) :
+    (0 < YangMillsBlueprint.Certificates.wilsonPartition4D L
+          (YangMillsBlueprint.Certificates.SUNGroup 3)
+          (YangMillsBlueprint.Certificates.sunChar 3) β ∧
+     YangMillsBlueprint.Certificates.wilsonPartition4D L
+          (YangMillsBlueprint.Certificates.SUNGroup 3)
+          (YangMillsBlueprint.Certificates.sunChar 3) β ≤ 1) ∧
+    (0 ≤ ∫ p : Ω × Ω, F p.1 * F p.2 ∂(μ.prod μ)) ∧
+    YangMillsBlueprint.PhysicalMechanism.UniformLCrossoverAnalyticTransferGapBochner.SUN3UntruncatedCrossoverBochnerTier2HorizonLock
+      false false false := by
+  have h265 :=
+    YangMillsBlueprint.Certificates.ym265_concrete_sun_wilson_haar_partition_and_character_closure
+      3 L β 1 hβ one_pos
+  have h_os3 :=
+    YangMillsBlueprint.Certificates.ym265_fubini_product_hinge_reflection_positivity μ F hF
+  exact ⟨h265.2.2.2.2, h_os3.2, ⟨rfl, rfl, rfl⟩⟩
 
 end YangMillsEndStatement

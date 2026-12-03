@@ -1,0 +1,15 @@
+{
+  "benchmark_name": "8-Octant Preconditioner Benchmark (Coupled 3D Anisotropic Laplacian CG)",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "dimension": 64,
+  "total_octants": 8,
+  "partition_of_unity_error": 0.0,
+  "homochiral_filtering_energy_ratio": 0.75,
+  "raw_matrix_condition_number": 9.435329323540694,
+  "unpreconditioned_cg_iterations": 29,
+  "preconditioned_cg_iterations": 11,
+  "preconditioned_residual": 6.464922495536279e-10,
+  "solve_time_seconds": 0.0035357000306248665,
+  "status": "PASS"
+}

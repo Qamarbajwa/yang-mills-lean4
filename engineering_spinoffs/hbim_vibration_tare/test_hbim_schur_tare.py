@@ -1,7 +1,6 @@
-"""
+﻿"""
 Test Suite for HBIM Schur Vibration Tare
 Author: Qamar Munawer
-Affiliation: Brandenburg University of Technology Cottbus-Senftenberg
 Methodology: ai is being used as a tool
 """
 

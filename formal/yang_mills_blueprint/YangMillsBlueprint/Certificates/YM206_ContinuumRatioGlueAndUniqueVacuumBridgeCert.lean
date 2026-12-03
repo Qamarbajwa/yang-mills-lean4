@@ -5,7 +5,6 @@ import YangMillsBlueprint.Certificates.YM205_4DSpanningTreeGaugeAndMultiscaleBlo
 #        and Subsequence-Free Cauchy Infinite-Volume Vacuum Uniqueness (`0` `sorry`, `0` Custom Axioms)
 
 Author: Qamar Munawer
-Institution: Brandenburg University of Technology Cottbus-Senftenberg
 Disclosure: ai is being used as a tool
 Epistemic Lock: status: verified-finite | open_horizon_lock: STRICTLY OPEN
 -/

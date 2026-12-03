@@ -1,5 +1,5 @@
-"""
-Hard Automated Quality & Depth Gate Verifier for Hydrogen's Unified Pipeline Monographs (P1..P6).
+r"""
+Hard Automated Quality & Depth Gate Verifier for Hydrogen's Unified Pipeline Monographs (P1..P7).
 Fails with non-zero exit code unless EVERY checked monograph meets true arXiv:2611.34924v1-style
 monograph standards:
   1. Compiled PDF >= 20 pages (compiled twice with pdflatex, 0 undefined references/citations)
@@ -31,7 +31,13 @@ TARGETS = {
     "P4_NS": Path(r"D:\Comfy UI\tubulance\paper\NAVIER_STOKES_PFAFFIAN_AND_SILICON_SCHUR_UNIFIED_PIPELINE.tex"),
     "P5_BSD": Path(r"D:\Comfy UI\birch and swinnerton dyer\paper\BSD_UNIFIED_MODULAR_SELMER_AND_CASSELS_TATE_PIPELINE.tex"),
     "P6_UDC": Path(r"D:\Comfy UI\unit distance complexity\paper\UDC_UNIFIED_RELATIONAL_CLOCK_RIGIDITY_AND_CHIP_PIPELINE.tex"),
+    "P7_TIME_GRAVITY": Path(r"D:\Comfy UI\yang mills and the mass gap\paper\TIME_AND_GRAVITY_UNIFIED_PIPELINE_MONOGRAPH.tex"),
+    "P8_GRAVITY_MAGNETISM": Path(r"D:\Comfy UI\yang mills and the mass gap\paper\GRAVITY_AND_MAGNETISM_UNIFIED_PIPELINE_MONOGRAPH.tex"),
+    "P9_QG_SCIENTIFIC": Path(r"D:\Comfy UI\yang mills and the mass gap\paper\STRUCTURAL_LAWS_OF_QUANTUM_GRAVITATIONAL_REGIMES.tex"),
+    "P10_COMMON_READER": Path(r"D:\Comfy UI\yang mills and the mass gap\paper\HOW_ENERGY_TIME_MAGNETISM_AND_GRAVITY_FIT_TOGETHER_FOR_EVERYONE.tex"),
 }
+
+NO_PIPELINE_WORD_TARGETS = {"P9_QG_SCIENTIFIC", "P10_COMMON_READER"}
 
 FORBIDDEN_RE = re.compile(r"Rosetta|rosetta|Brandenburg|Cottbus|@b-tu")
 
@@ -96,6 +102,8 @@ def check_one(code: str, tex_path: Path) -> list[str]:
         errors.append(f"{code}: contains {thm_boxes} isolated theorem/lemma boxes (must be 0)")
     if forb:
         errors.append(f"{code}: forbidden tokens found: {forb[:5]}")
+    if code in NO_PIPELINE_WORD_TARGETS and re.search(r"\bpipeline\b", txt, re.IGNORECASE):
+        errors.append(f"{code}: contains internal jargon word 'pipeline' (must be 0 for audience-tailored papers)")
     if "\\author{Qamar Munawer}" not in txt:
         errors.append(f"{code}: missing exact '\\author{{Qamar Munawer}}'")
     if "ai is being used as a tool" not in txt:

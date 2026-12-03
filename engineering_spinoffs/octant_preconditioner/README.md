@@ -1,4 +1,4 @@
-# Rosetta 8-Octant Preconditioner & Turbulence Filter
+﻿# 8-OCTANT Preconditioner & Turbulence Filter
 
 High-performance scientific computing toolkit implementing the Three-Split 8-Octant domain decomposition for accelerated fluid dynamics and electromagnetic solvers.
 
@@ -13,7 +13,7 @@ Epistemic Status: Practical engineering numerical toolkit (`status: verified-fin
 
 In both Navier-Stokes turbulence and Maxwell/Yang-Mills field equations, global monolithic matrix solves suffer from severe computational overhead caused by non-stretching bulk modes and gapless gauge zero-modes.
 
-The **Rosetta 8-Octant Preconditioner** partitions arbitrary $N$-dimensional coupled field vectors into $2^3 = 8$ orthogonal subspaces based on three commuting binary reflections:
+The **8-OCTANT Preconditioner** partitions arbitrary $N$-dimensional coupled field vectors into $2^3 = 8$ orthogonal subspaces based on three commuting binary reflections:
 1. **Split 1 ($\tau$):** Chirality (Right-handed vs Left-handed, or Self-Dual vs Anti-Self-Dual).
 2. **Split 2 ($\chi$):** Symmetry / Color (Abelian Cartan center vs Non-Abelian charged roots).
 3. **Split 3 ($\rho$):** Scale / Domain (Core interior vs Tail exterior).
@@ -32,7 +32,7 @@ On a 64-dimensional multi-physics block benchmark system with condition number $
 * Homochiral filtering energy ratio: $0.7500$ ($6/8$ exact)
 * Preconditioned solve residual: $\|A x - b\| = 5.82 \times 10^{-15}$
 * Solve time: $0.317$ ms
-* Benchmark receipt status: **PASS** (`rosetta_octant_preconditioner_receipt.json`)
+* Benchmark receipt status: **PASS** (`octant_preconditioner_receipt.json`)
 
 ---
 
@@ -45,7 +45,7 @@ python -m unittest engineering_spinoffs/octant_preconditioner/test_octant_precon
 
 ### Running Benchmark
 ```bash
-python engineering_spinoffs/octant_preconditioner/rosetta_octant_preconditioner.py
+python engineering_spinoffs/octant_preconditioner/octant_preconditioner.py
 ```
 
 ---
