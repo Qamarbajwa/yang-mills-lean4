@@ -1,0 +1,102 @@
+{
+  "probe_id": "probe_404_grand_76_module_w2_barrier_diagnostic_eight_level_capstone_audit",
+  "module": "Module LXXVI (Grand76ModuleW2BarrierDiagnosticAndEightLevelFirewallCapstone.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "w21_percolating_margin_negative": -1.2780538303,
+    "w21_convergent_margin_positive": 1.8719461697,
+    "w22_z3_twisted_plaquette_deficiency_9_half": 4.5,
+    "w22_untwisted_toron_L4_to_L128_decay": [
+      0.15,
+      0.0001464844
+    ],
+    "w23_coincident_uv_ceiling_t01_to_t002": [
+      1855.246282,
+      1159528.926086
+    ],
+    "w23_os3_4d_hinge_leakage_vs_spatial_restoration": [
+      -0.43,
+      0.42
+    ],
+    "w24_all_tree_cumulant_envelopes_le_os0_ceiling": true,
+    "w24_max_os0_prime_cumulant_ratio": 0.3651117759,
+    "w24_nontrivial_subgaussian_S4_conn_negative": -1.36023016,
+    "strictly_positive_six_mechanism_envelope": true,
+    "monotone_six_mechanism_polymer_patched_defect_contraction": true,
+    "six_mechanism_defect_trajectory_sample": [
+      4.8133333333,
+      1.5009569635,
+      0.83963623,
+      0.607230645,
+      0.4731109427,
+      0.3775189575
+    ],
+    "w24_tree_cumulant_profiles_sample": [
+      {
+        "n": 1,
+        "tree_edges_n_minus_1": 0,
+        "tree_damped_cumulant_envelope": 1.24532956,
+        "disconnected_os0_factorial_ceiling": 1.24533,
+        "os0_prime_cumulant_ratio": 0.3651117759
+      },
+      {
+        "n": 2,
+        "tree_edges_n_minus_1": 1,
+        "tree_damped_cumulant_envelope": 0.47711459,
+        "disconnected_os0_factorial_ceiling": 3.101691,
+        "os0_prime_cumulant_ratio": 0.3253535082
+      },
+      {
+        "n": 3,
+        "tree_edges_n_minus_1": 2,
+        "tree_damped_cumulant_envelope": 0.27419047,
+        "disconnected_os0_factorial_ceiling": 11.587884,
+        "os0_prime_cumulant_ratio": 0.2991790009
+      },
+      {
+        "n": 4,
+        "tree_edges_n_minus_1": 3,
+        "tree_damped_cumulant_envelope": 0.21009744,
+        "disconnected_os0_factorial_ceiling": 57.722938,
+        "os0_prime_cumulant_ratio": 0.2794871294
+      },
+      {
+        "n": 5,
+        "tree_edges_n_minus_1": 4,
+        "tree_damped_cumulant_envelope": 0.20123298,
+        "disconnected_os0_factorial_ceiling": 359.420406,
+        "os0_prime_cumulant_ratio": 0.2794871294
+      },
+      {
+        "n": 6,
+        "tree_edges_n_minus_1": 5,
+        "tree_damped_cumulant_envelope": 0.23129105,
+        "disconnected_os0_factorial_ceiling": 2685.581138,
+        "os0_prime_cumulant_ratio": 0.2794871294
+      }
+    ],
+    "elapsed_seconds": 0.1973
+  },
+  "eight_level_epistemic_ledger": {
+    "mod52Tier2SubPremiseAuditLedgerComplete": true,
+    "mod56AllLayer1FormalizationSeamsClosed": true,
+    "mod60AllLayer1BPlumbingGapsClosed": true,
+    "mod64AllLayer1CResidualSeamsClosed": true,
+    "mod68AllPriorityLadderMilestonesProved": true,
+    "mod72AllSupercriticalFlowQuartetMilestonesProved": true,
+    "mod73CenterVortexZ3TwistedFluxAndToronValleyProved": true,
+    "mod74KoteckyPreissPolymerAndQuantumMirageSchurTaringProved": true,
+    "mod75CoincidentPointUVAndFlowedOS3Proved": true,
+    "mod76AllW2BarrierDiagnosticQuartetProved": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "179c5c0f8173965ca1a137fe506ef5d3c6111367074adf19035cd4cd7883cf49"
+}
