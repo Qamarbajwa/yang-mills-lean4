@@ -741,6 +741,7 @@ import YangMillsBlueprint.PhysicalMechanism.Grand76ModuleW2BarrierDiagnosticAndE
 import YangMillsBlueprint.PhysicalMechanism.NullConeTauberianGaugeThresholdAndFiniteGNUVRegularizationBridge
 import YangMillsBlueprint.PhysicalMechanism.ThreeDimObservationalProjectionEntanglementMirageAndThermodynamicUnification
 import YangMillsBlueprint.PhysicalMechanism.IBMHeronFourArmHolographicKMSMirageZAMOAndAreaLawProtocol
+import YangMillsBlueprint.PhysicalMechanism.Grand80ModuleCrossDimensionalPlasmaQGPAndNineLevelFirewallCapstone
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2640,6 +2641,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod79_arm_c_and_d_zamo_spatial_os3_and_heavy_hex_area_vs_volume_law
   , ``YangMillsBlueprint.PhysicalMechanism.mod79_grand_79_module_ibm_heron_four_arm_protocol_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_ibm_heron_four_arm_protocol_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod80_cross_dimensional_plasma_cowling_taylor_beltrami_and_blandford_znajek
+  , ``YangMillsBlueprint.PhysicalMechanism.mod80_four_dim_confined_flux_donut_vs_qgp_debye_color_screening_crossover
+  , ``YangMillsBlueprint.PhysicalMechanism.mod80_quantum_gravity_projection_ibm_heron_and_plasma_quartet_synthesis
+  , ``YangMillsBlueprint.PhysicalMechanism.mod80_grand_80_module_nine_level_epistemic_firewall_capstone
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_80_module_plasma_qgp_nine_level_capstone_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2981,6 +2987,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.NullConeTauberianGaugeThresholdAndFiniteGNUVRegularizationBridgeCert
   , ``YangMillsBlueprint.PhysicalMechanism.ThreeDimObservationalProjectionEntanglementMirageAndThermodynamicUnificationCert
   , ``YangMillsBlueprint.PhysicalMechanism.IBMHeronFourArmHolographicKMSMirageZAMOAndAreaLawProtocolCert
+  , ``YangMillsBlueprint.PhysicalMechanism.Grand80ModuleCrossDimensionalPlasmaQGPAndNineLevelFirewallCapstoneCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -5272,5 +5279,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod79_arm_c_and_d_zamo_spatial_os3_and_heavy_hex_area_vs_volume_law
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod79_grand_79_module_ibm_heron_four_arm_protocol_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_ibm_heron_four_arm_protocol_cert_nonempty
+
+-- Module LXXX: Grand 80-Module Cross-Dimensional Plasma Hierarchy, 4D QGP Debye Screening vs. Confined Z_3 Flux Donuts, and Nine-Level Epistemic Firewall Capstone
+#check YangMillsBlueprint.PhysicalMechanism.Grand80ModuleCrossDimensionalPlasmaQGPAndNineLevelFirewallCapstoneCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.Grand80ModuleCrossDimensionalPlasmaQGPAndNineLevelFirewallCapstoneCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod80_cross_dimensional_plasma_cowling_taylor_beltrami_and_blandford_znajek
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod80_four_dim_confined_flux_donut_vs_qgp_debye_color_screening_crossover
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod80_quantum_gravity_projection_ibm_heron_and_plasma_quartet_synthesis
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod80_grand_80_module_nine_level_epistemic_firewall_capstone
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_80_module_plasma_qgp_nine_level_capstone_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

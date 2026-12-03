@@ -1,0 +1,53 @@
+{
+  "probe_id": "probe_408_grand_80_module_cross_dimensional_plasma_qgp_nine_level_capstone_audit",
+  "module": "Module LXXX (Grand80ModuleCrossDimensionalPlasmaQGPAndNineLevelFirewallCapstone.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "all_2d_cowling_ohmic_monotone_decay": true,
+    "cowling_2d_t6_decayed_energy": 0.01129145,
+    "taylor_beltrami_3d_helicity_energy_floor": 1.2000000000000002,
+    "all_3d_mhd_relaxation_above_helicity_floor": true,
+    "blandford_znajek_optimal_power_at_half_omega_H": 1.9845,
+    "max_blandford_znajek_square_completion_error": 4.440892098500626e-16,
+    "all_4d_confined_linear_flux_potentials_grow": true,
+    "all_4d_qgp_debye_screened_potentials_le_coulomb": true,
+    "z3_center_vortex_plaquette_deficiency_9_half": 4.5,
+    "null_cone_tauberian_q_su3_17_22": 0.7727272727,
+    "null_cone_tauberian_q_nv19_ceiling_2_11": 0.1818181818,
+    "null_cone_tauberian_q_nv20_exit_minus_1_14": -0.0714285714,
+    "max_hopf_3d_projection_conservation_error": 2.220446049250313e-16,
+    "monotone_six_mechanism_polymer_patched_defect_contraction": true,
+    "six_mechanism_defect_trajectory_sample": [
+      4.8133333333,
+      1.5009569635,
+      0.83963623,
+      0.607230645,
+      0.4731109427,
+      0.3775189575
+    ],
+    "elapsed_seconds": 0.1383
+  },
+  "nine_level_epistemic_ledger": {
+    "mod52Tier2SubPremiseAuditLedgerComplete": true,
+    "mod56AllLayer1FormalizationSeamsClosed": true,
+    "mod60AllLayer1BPlumbingGapsClosed": true,
+    "mod64AllLayer1CResidualSeamsClosed": true,
+    "mod68AllPriorityLadderMilestonesProved": true,
+    "mod72AllSupercriticalFlowQuartetMilestonesProved": true,
+    "mod76AllW2BarrierDiagnosticQuartetProved": true,
+    "mod77NullConeGaugeThresholdAndFiniteGNUVBridgeProved": true,
+    "mod78ThreeDimObservationalProjectionAndThermoUnificationProved": true,
+    "mod79IBMHeronFourArmExperimentalProtocolProved": true,
+    "mod80AllQuantumGravityProjectionHeronAndPlasmaQuartetProved": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "61eb88048b400e9ac4c041bae4ef0ec357db80308a77b2ded8fef4df0027d563"
+}
