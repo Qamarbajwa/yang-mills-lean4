@@ -1,0 +1,106 @@
+{
+  "probe_id": "probe_428_native_su3_4d_variational_gevp_glueball_spectrum_and_os_hilbert_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DWilsonVariationalGEVPOSHilbertAndVacuumOrthogonalBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 5.1086,
+  "variational_gevp_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "c0_min_eig": 3.943990464141575e-05,
+      "c0_trace": 0.011153249338064969,
+      "c0_eigs": [
+        3.94399e-05,
+        0.0001887749,
+        0.0109250345
+      ],
+      "gevp_transfer_lambdas": [
+        -0.12980482,
+        -0.05467187,
+        0.84149378
+      ],
+      "rayleigh_contraction_deficits": [
+        0.0008166722,
+        0.0007192024,
+        0.0005031341
+      ],
+      "c0_psd_and_contraction_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "c0_min_eig": 1.5534604160681902e-05,
+      "c0_trace": 0.005993536965823232,
+      "c0_eigs": [
+        1.55346e-05,
+        0.0001374277,
+        0.0058405747
+      ],
+      "gevp_transfer_lambdas": [
+        -0.40016521,
+        -0.23710968,
+        0.92686904
+      ],
+      "rayleigh_contraction_deficits": [
+        8.01974e-05,
+        0.0002797451,
+        0.0007006871
+      ],
+      "c0_psd_and_contraction_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 6.0,
+      "c0_min_eig": 7.5895251524657696e-06,
+      "c0_trace": 0.00577933339662574,
+      "c0_eigs": [
+        7.5895e-06,
+        8.46681e-05,
+        0.0056870758
+      ],
+      "gevp_transfer_lambdas": [
+        -0.13243377,
+        0.05431037,
+        0.92747971
+      ],
+      "rayleigh_contraction_deficits": [
+        7.51288e-05,
+        0.0001758892,
+        0.0003437854
+      ],
+      "c0_psd_and_contraction_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "c0_min_eig": 3.7508872677376243e-06,
+      "c0_trace": 0.005991797554414453,
+      "c0_eigs": [
+        3.7509e-06,
+        1.37228e-05,
+        0.0059743238
+      ],
+      "gevp_transfer_lambdas": [
+        -0.26506989,
+        -0.00339664,
+        0.95379994
+      ],
+      "rayleigh_contraction_deficits": [
+        4.83044e-05,
+        9.14338e-05,
+        0.0002019255
+      ],
+      "c0_psd_and_contraction_verified": true
+    }
+  ],
+  "all_gevp_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "b2357c60f51b8f4205ca6bb80d5c7f22233ba9c6975c843d083b311228b2b9e7"
+}

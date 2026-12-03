@@ -199,3 +199,26 @@ def test_os_reflection_gram_matrix_positive_semidefinite_4d() -> None:
     assert res["min_eig_conn"] >= -1e-13
     assert res["trace_raw"] > 0.0
     assert res["psd_verified"] is True
+
+
+def test_variational_gevp_3loop_basis_gauge_invariance_and_psd_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_spatial_3loop_basis_time_slices_4d,
+        measure_variational_gevp_correlator_matrix_4d,
+    )
+
+    torch.manual_seed(1010)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    L = 4
+    u = project_to_su3(torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.complex128, device=device))
+    u_gauged = apply_random_gauge_transform_4d(u)
+
+    b1 = measure_spatial_3loop_basis_time_slices_4d(u)
+    b2 = measure_spatial_3loop_basis_time_slices_4d(u_gauged)
+    assert b1.shape == (L, 3)
+    assert float(torch.max(torch.abs(b1 - b2)).item()) < 1e-13
+
+    gevp_res = measure_variational_gevp_correlator_matrix_4d(L=4, beta=5.6, n_therm=4, n_meas=8, seed=1011)
+    assert gevp_res["c0_min_eig"] >= -1e-14
+    assert gevp_res["c0_trace"] > 0.0
+    assert gevp_res["c0_psd_and_contraction_verified"] is True

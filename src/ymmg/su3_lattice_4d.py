@@ -543,3 +543,106 @@ def measure_os_reflection_gram_matrix_4d(
             and float(torch.min(eig_conn).item()) >= -1e-13
         ),
     }
+
+
+def measure_spatial_3loop_basis_time_slices_4d(u: torch.Tensor) -> torch.Tensor:
+    """
+    Computes the 3-observable spatial 0++ Wilson-loop variational basis on each Euclidean
+    time slice t in {0, ..., L-1}:
+      - Basis 0: Spatial 1x1 plaquette average O_{1x1}(t)
+      - Basis 1: Spatial 1x2 & 2x1 rectangular loop average O_{1x2}(t)
+      - Basis 2: Spatial 2x2 square loop average O_{2x2}(t)
+    Returns a tensor of shape (L, 3) in float64, strictly invariant under all 4D local SU(3)
+    gauge transformations.
+    """
+    L = u.shape[0]
+    eye = torch.eye(3, dtype=u.dtype, device=u.device)
+    shape_site = u.shape[:4] + (3, 3)
+
+    lines: Dict[int, Dict[int, torch.Tensor]] = {1: {}, 2: {}, 3: {}}
+    for mu in (1, 2, 3):
+        cur = eye.view(1, 1, 1, 1, 3, 3).expand(shape_site).clone()
+        u_mu = u[..., mu, :, :]
+        for length in (1, 2):
+            cur = cur @ torch.roll(u_mu, shifts=-(length - 1), dims=mu)
+            lines[mu][length] = cur
+
+    def slice_loop_avg(r_len: int, s_len: int) -> torch.Tensor:
+        acc = torch.zeros((L,), dtype=torch.float64, device=u.device)
+        n_planes = 0
+        for mu in (1, 2, 3):
+            for nu in range(mu + 1, 4):
+                seg_b = lines[mu][r_len]
+                seg_r = torch.roll(lines[nu][s_len], shifts=-r_len, dims=mu)
+                seg_t = torch.roll(lines[mu][r_len], shifts=-s_len, dims=nu).conj().transpose(-1, -2)
+                seg_l = lines[nu][s_len].conj().transpose(-1, -2)
+                loop = seg_b @ seg_r @ seg_t @ seg_l
+                tr_re = torch.diagonal(loop, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+                acc = acc + tr_re.mean(dim=(1, 2, 3))
+                n_planes += 1
+        return acc / n_planes
+
+    o_11 = slice_loop_avg(1, 1)
+    o_12 = 0.5 * (slice_loop_avg(1, 2) + slice_loop_avg(2, 1))
+    o_22 = slice_loop_avg(2, 2)
+    return torch.stack([o_11, o_12, o_22], dim=-1)
+
+
+def measure_variational_gevp_correlator_matrix_4d(
+    L: int,
+    beta: float,
+    n_therm: int = 10,
+    n_meas: int = 14,
+    eps: float = 0.22,
+    seed: int = 428,
+) -> Dict[str, Any]:
+    """
+    Constructs the vacuum-orthogonal (Omega^perp) 3x3 connected correlation matrices
+      C_{ij}(0) = < delta O_i(t) delta O_j(t) >
+      C_{ij}(1) = < delta O_i(t) delta O_j((t + 1) mod L) >
+    in the 3-loop spatial basis (1x1, 1x2, 2x2) and evaluates the Rayleigh-Ritz variational
+    contraction ratios and generalized eigenvalues.
+    """
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    u = cold_start_su3_4d(L, device)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    slice_samples: List[torch.Tensor] = []
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+        slice_samples.append(measure_spatial_3loop_basis_time_slices_4d(u))
+
+    all_slices = torch.stack(slice_samples, dim=0)
+    mean_vec = all_slices.mean(dim=(0, 1), keepdim=True)
+    delta_slices = all_slices - mean_vec
+
+    c0 = torch.einsum("mti,mtj->ij", delta_slices, delta_slices) / (n_meas * L)
+    delta_shift1 = torch.roll(delta_slices, shifts=-1, dims=1)
+    c1_raw = torch.einsum("mti,mtj->ij", delta_slices, delta_shift1) / (n_meas * L)
+    c1 = 0.5 * (c1_raw + c1_raw.T)
+
+    eig_c0 = torch.linalg.eigvalsh(0.5 * (c0 + c0.T))
+    eigvals, eigvecs = torch.linalg.eigh(0.5 * (c0 + c0.T) + 1e-12 * torch.eye(3, dtype=torch.float64, device=device))
+    inv_sqrt = eigvecs @ torch.diag(torch.clamp(eigvals, min=1e-12) ** (-0.5)) @ eigvecs.T
+    m_gevp = inv_sqrt @ c1 @ inv_sqrt
+    gevp_lambdas = torch.linalg.eigvalsh(0.5 * (m_gevp + m_gevp.T))
+
+    diag_c0 = torch.diagonal(c0)
+    diag_c1 = torch.diagonal(c1)
+    rayleigh_deficits = [float((diag_c0[i] - abs(diag_c1[i])).item()) for i in range(3)]
+
+    return {
+        "L": L,
+        "beta": beta,
+        "c0_min_eig": float(torch.min(eig_c0).item()),
+        "c0_trace": float(torch.trace(c0).item()),
+        "c0_eigs": [round(float(x.item()), 10) for x in eig_c0],
+        "gevp_transfer_lambdas": [round(float(x.item()), 8) for x in gevp_lambdas],
+        "rayleigh_contraction_deficits": [round(x, 10) for x in rayleigh_deficits],
+        "c0_psd_and_contraction_verified": bool(
+            float(torch.min(eig_c0).item()) >= -1e-14
+            and all(d >= -1e-14 for d in rayleigh_deficits)
+        ),
+    }
