@@ -724,6 +724,7 @@ import YangMillsBlueprint.PhysicalMechanism.BoundedObservableAutoIntegrabilityAn
 import YangMillsBlueprint.PhysicalMechanism.Grand60ModuleLayer1BPlumbingClosureAndLayer2FirewallCapstone
 import YangMillsBlueprint.PhysicalMechanism.ExplicitFTCWeylTorusHarmonicsAndConcreteYM234ComplementWiring
 import YangMillsBlueprint.PhysicalMechanism.HasDerivAtFTC2DWeylTorusIntegralAndOffDiagonalMarkovL2Contraction
+import YangMillsBlueprint.PhysicalMechanism.ConcreteSU3MatrixCartanEmbeddingAndAnalyticMomentBounds
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2541,6 +2542,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod62_off_diagonal_doeblin_markov_stationary_invariance_and_l2_contraction
   , ``YangMillsBlueprint.PhysicalMechanism.mod62_master_hasderivat_ftc_2d_weyl_torus_and_offdiagonal_markov_synthesis
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_hasderivat_ftc_2d_weyl_offdiagonal_markov_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod63_concrete_su3_cartan_matrix_special_unitarity_and_conjugation_trace
+  , ``YangMillsBlueprint.PhysicalMechanism.mod63_su3_cartan_matrix_fundamental_and_adjoint_trace_identities
+  , ``YangMillsBlueprint.PhysicalMechanism.mod63_derived_dlr_pointwise_floor_and_analytic_variance_cumulant_bounds
+  , ``YangMillsBlueprint.PhysicalMechanism.mod63_master_concrete_su3_matrix_cartan_and_analytic_moments_synthesis
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_concrete_su3_matrix_cartan_analytic_moments_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2865,6 +2871,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.Grand60ModuleLayer1BPlumbingClosureAndLayer2FirewallCapstoneCert
   , ``YangMillsBlueprint.PhysicalMechanism.ExplicitFTCWeylTorusHarmonicsAndConcreteYM234ComplementWiringCert
   , ``YangMillsBlueprint.PhysicalMechanism.HasDerivAtFTC2DWeylTorusIntegralAndOffDiagonalMarkovL2ContractionCert
+  , ``YangMillsBlueprint.PhysicalMechanism.ConcreteSU3MatrixCartanEmbeddingAndAnalyticMomentBoundsCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -5003,5 +5010,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod62_off_diagonal_doeblin_markov_stationary_invariance_and_l2_contraction
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod62_master_hasderivat_ftc_2d_weyl_torus_and_offdiagonal_markov_synthesis
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_hasderivat_ftc_2d_weyl_offdiagonal_markov_cert_nonempty
+
+-- Module LXIII: Concrete SU(3) Matrix Cartan Maximal-Torus Embedding and Analytic Variance & Cumulant Bounds
+#check YangMillsBlueprint.PhysicalMechanism.ConcreteSU3MatrixCartanEmbeddingAndAnalyticMomentBoundsCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.ConcreteSU3MatrixCartanEmbeddingAndAnalyticMomentBoundsCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod63_concrete_su3_cartan_matrix_special_unitarity_and_conjugation_trace
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod63_su3_cartan_matrix_fundamental_and_adjoint_trace_identities
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod63_derived_dlr_pointwise_floor_and_analytic_variance_cumulant_bounds
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod63_master_concrete_su3_matrix_cartan_and_analytic_moments_synthesis
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_concrete_su3_matrix_cartan_analytic_moments_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

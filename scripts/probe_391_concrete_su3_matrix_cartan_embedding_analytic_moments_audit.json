@@ -1,0 +1,39 @@
+{
+  "probe_id": "probe_391_concrete_su3_matrix_cartan_embedding_analytic_moments_audit",
+  "module": "Module LXIII (ConcreteSU3MatrixCartanEmbeddingAndAnalyticMomentBounds.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64 / complex128",
+  "status": "PASS",
+  "metrics": {
+    "su3_cartan_matrix_batch_size": 65536,
+    "max_determinant_unit_error": 6.951101683300488e-16,
+    "max_matrix_unitarity_error": 2.2377237358407904e-16,
+    "max_8d_conjugation_trace_invariance_error": 3.202372833989377e-15,
+    "max_real_trace_bridge_error": 2.6645352591003757e-15,
+    "max_imag_trace_bridge_error": 2.6645352591003757e-15,
+    "max_adjoint_trace_bridge_error": 9.769962616701378e-15,
+    "max_pointwise_dlr_floor_violation": 0.0,
+    "base_weyl_variance_v0": 0.787392029,
+    "analytic_M2_lower_bound_exp_minus_18beta_v0": 0.4588513288,
+    "actual_derived_M2": 0.7873940842,
+    "observable_squared_ceiling_B_sq": 0.9734077733,
+    "analytic_subgaussian_window_B_sq_lt_3_floor": true,
+    "actual_derived_M4": 0.6981273397,
+    "analytic_M4_upper_bound_B_sq_M2": 0.7664555222,
+    "derived_connected_cumulant_S4_conn_negative": -1.1618409916,
+    "elapsed_seconds": 6.2841
+  },
+  "layer1c_flags": {
+    "mod61Residual1B2And1B5ExplicitFTCTorusAndConcreteYM234Closed": true,
+    "mod62Layer1CHasDerivAtFTCTorusAndOffDiagonalMarkovClosed": true,
+    "mod63Layer1CConcreteSU3MatrixAndAnalyticMomentsClosed": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "1101df62209041b1ad4d306dbbe829e0b4d59411a42999bb680e54aedf2bb224"
+}
