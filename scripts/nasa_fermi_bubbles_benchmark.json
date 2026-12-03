@@ -1,9 +1,12 @@
 {
-  "benchmark_id": "nasa_fermi_bubbles_and_erosita_empirical_benchmark_v1",
-  "purpose": "Published NASA Fermi-LAT & SRG/eROSITA observational data used to audit, falsify, and calibrate theoretical/GPU bubble models",
+  "benchmark_id": "nasa_fermi_bubbles_and_multi_mission_thermodynamic_benchmark_v2",
+  "purpose": "Published NASA Fermi-LAT, Chandra, Planck, IXPE, XRISM & SRG/eROSITA observational data used to audit, falsify, and calibrate theoretical/GPU bubble thermodynamics",
   "sources": [
     "Ackermann et al. (Fermi-LAT Collaboration, ApJ 2014, arXiv:1407.7905)",
-    "Predehl et al. / SRG/eROSITA X-ray Bubbles & Halo CGM Shock Observations"
+    "Predehl et al. / SRG/eROSITA X-ray Bubbles & Halo CGM Shock Observations",
+    "NASA Chandra / X-ray Plasma Thermodynamics Studies (2022-2025)",
+    "WMAP / Planck Microwave Haze & Magnetic Equipartition Constraints",
+    "NASA IXPE (2023) Sgr A* X-Ray Reflection Polarimetry & JAXA/NASA XRISM (2024-2026)"
   ],
   "fermi_lat_2014_gamma_ray": {
     "latitude_extent_deg": 55.0,
@@ -22,15 +25,37 @@
   },
   "erosita_outer_x_ray_shell_and_halo": {
     "outer_extent_kpc": 15.0,
+    "soft_medium_band_keV": [0.3, 2.3],
     "ambient_cgm_kT_keV": 0.2,
     "shock_heated_shell_kT_keV_range": [0.3, 0.4],
     "shock_velocity_km_per_s_range": [300.0, 340.0],
     "outer_shock_mach_number": 1.5,
     "total_bubble_energy_erg_range": [8.0e55, 2.4e56]
   },
+  "chandra_thermodynamic_plasma_2022_2025": {
+    "electron_density_cm_minus_3_range": [1.0e-4, 1.0e-3],
+    "typical_distance_kpc": 10.0,
+    "plasma_kT_keV": 0.3,
+    "average_mechanical_power_erg_per_s_range": [1.0e41, 1.0e42],
+    "non_radiative_collisionless_shock": true
+  },
+  "planck_microwave_haze_magnetic_partition": {
+    "magnetic_field_uG_range": [5.0, 10.0],
+    "energy_partition_mode": "hadronic_or_cr_magnetic_thermal_equipartition",
+    "total_energy_erg_range": [1.0e55, 1.0e56]
+  },
+  "ixpe_xrism_episodic_sgr_a_star_2023_2026": {
+    "ixpe_recent_outburst_age_years": 200,
+    "xrism_ruling_out_pure_cr_bombardment_for_cloud_echoes": true,
+    "episodic_historical_flares_confirmed": true,
+    "sun_to_sgr_a_star_kpc_range": [8.0, 8.3],
+    "ecliptic_to_galactic_tilt_deg": 60.2
+  },
   "model_correction_diagnostic_criteria": {
     "uncooled_power_law_rejected_if_no_e_cut_lt_200_gev": true,
     "outer_mach_1p5_must_match_cgm_temperature_jump_factor_1p5_to_2": true,
-    "inner_hard_gamma_index_1p9_cannot_come_from_weak_mach_1p5_outer_shock_alone": true
+    "inner_hard_gamma_index_1p9_cannot_come_from_weak_mach_1p5_outer_shock_alone": true,
+    "adiabatic_energy_retention_must_exceed_99p9_pct": true,
+    "plasma_beta_near_equipartition_0p01_to_5": true
   }
 }

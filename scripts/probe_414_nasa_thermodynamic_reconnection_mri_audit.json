@@ -1,0 +1,45 @@
+{
+  "probe_id": "probe_414_nasa_thermodynamic_reconnection_mri_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.MagneticReconnectionMRIDynamoAndNASAThermodynamicEnergyPartition",
+  "module_roman": "LXXXVI",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "lean_jobs_target": 4515,
+  "sorryAx_count": 0,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.2001,
+  "nasa_benchmark_file": "nasa_fermi_bubbles_benchmark.json",
+  "chandra_planck_equipartition": {
+    "p_thermal_mid_erg_per_cm3": 3.0399164264051814e-13,
+    "p_magnetic_mid_erg_per_cm3": 1.989436788648692e-12,
+    "beta_plasma_mid": 0.1528,
+    "beta_plasma_min_max_range": [
+      0.02416,
+      0.96641
+    ],
+    "near_equipartition": true
+  },
+  "adiabatic_energy_partition": {
+    "fermi_gamma_luminosity_erg_s": 4.4e+37,
+    "chandra_min_mechanical_power_erg_s": 1e+41,
+    "worst_case_radiative_fraction": 0.00044,
+    "adiabatic_retention_fraction": 0.99956,
+    "adiabatic_exceeds_99p9_pct": true
+  },
+  "reconnection_and_mri": {
+    "sweet_parker_rate_at_s1e2": 0.1,
+    "sweet_parker_rate_at_s1e8": 0.0001,
+    "sweet_parker_monotone_slows": true,
+    "harris_sheet_initial_mag_energy": 0.437988,
+    "harris_ohmic_reconnection_heating_rate": 0.026458,
+    "keplerian_mri_shear_monotone": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "87bc16cc53d42d40891ad01767130b293000feecd43d4133f1decb358b322136"
+}
