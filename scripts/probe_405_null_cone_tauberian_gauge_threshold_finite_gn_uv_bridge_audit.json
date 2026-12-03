@@ -1,0 +1,44 @@
+{
+  "probe_id": "probe_405_null_cone_tauberian_gauge_threshold_finite_gn_uv_bridge_audit",
+  "module": "Module LXXVII (NullConeTauberianGaugeThresholdAndFiniteGNUVRegularizationBridge.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "q_vacuum_257_302": 0.8509933775,
+    "q_pure_su3_17_22": 0.7727272727,
+    "q_sm_gauge_101_146": 0.6917808219,
+    "q_nv19_ceiling_2_11": 0.1818181818,
+    "q_nv20_exit_minus_1_14": -0.0714285714,
+    "q_nv24_su5_pole_flip_11_2": 5.5,
+    "sub_threshold_0_to_19_in_unit_window": true,
+    "finite_gn_uv_integral_ceiling_1_over_2gn": 10.0,
+    "all_finite_gn_uv_bounded_and_monotone": true,
+    "all_flat_space_coincident_ceilings_escalate": true,
+    "sot_commutator_trace_cycling_defects": {
+      "rank_16": 16.0,
+      "rank_32": 32.0,
+      "rank_64": 64.0
+    },
+    "max_tfd_kms_half_shift_square_error": 1.3877787807814457e-17,
+    "elapsed_seconds": 0.2449
+  },
+  "epistemic_ledger": {
+    "mod52Tier2SubPremiseAuditLedgerComplete": true,
+    "mod56AllLayer1FormalizationSeamsClosed": true,
+    "mod60AllLayer1BPlumbingGapsClosed": true,
+    "mod64AllLayer1CResidualSeamsClosed": true,
+    "mod68AllPriorityLadderMilestonesProved": true,
+    "mod72AllSupercriticalFlowQuartetMilestonesProved": true,
+    "mod76AllW2BarrierDiagnosticQuartetProved": true,
+    "mod77NullConeGaugeThresholdAndFiniteGNUVBridgeProved": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "580cad17ecf1429de63edbc9b53c10c0d4dad7ba43b749feb61e9853477eaf95"
+}

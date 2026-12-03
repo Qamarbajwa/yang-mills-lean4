@@ -738,6 +738,7 @@ import YangMillsBlueprint.PhysicalMechanism.CenterVortexZ3TwistedFluxAndCartanTo
 import YangMillsBlueprint.PhysicalMechanism.KoteckyPreissPolymerClusterConvergenceAndPercolationHorizon
 import YangMillsBlueprint.PhysicalMechanism.CoincidentPointUVRegularizationAndFlowedOS3ReflectionPositivity
 import YangMillsBlueprint.PhysicalMechanism.Grand76ModuleW2BarrierDiagnosticAndEightLevelFirewallCapstone
+import YangMillsBlueprint.PhysicalMechanism.NullConeTauberianGaugeThresholdAndFiniteGNUVRegularizationBridge
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2622,6 +2623,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod76_joint_76_module_six_mechanism_polymer_patched_defect_contraction
   , ``YangMillsBlueprint.PhysicalMechanism.mod76_grand_76_module_w2_barrier_diagnostic_and_eight_level_firewall_capstone
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_76_module_w2_barrier_diagnostic_capstone_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod77_null_cone_tauberian_clock_ratio_and_nv19_vector_gauge_threshold
+  , ``YangMillsBlueprint.PhysicalMechanism.mod77_finite_gn_gravitational_uv_cutoff_vs_flat_space_coincident_blowup
+  , ``YangMillsBlueprint.PhysicalMechanism.mod77_sot_commutator_boundary_leakage_and_kms_half_shift_gluing
+  , ``YangMillsBlueprint.PhysicalMechanism.mod77_grand_77_module_null_cone_gauge_gravity_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_null_cone_gauge_threshold_finite_gn_uv_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2960,6 +2966,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.KoteckyPreissPolymerClusterConvergenceAndPercolationHorizonCert
   , ``YangMillsBlueprint.PhysicalMechanism.CoincidentPointUVRegularizationAndFlowedOS3ReflectionPositivityCert
   , ``YangMillsBlueprint.PhysicalMechanism.Grand76ModuleW2BarrierDiagnosticAndEightLevelFirewallCapstoneCert
+  , ``YangMillsBlueprint.PhysicalMechanism.NullConeTauberianGaugeThresholdAndFiniteGNUVRegularizationBridgeCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -5224,5 +5231,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod76_joint_76_module_six_mechanism_polymer_patched_defect_contraction
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod76_grand_76_module_w2_barrier_diagnostic_and_eight_level_firewall_capstone
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_76_module_w2_barrier_diagnostic_capstone_cert_nonempty
+
+-- Module LXXVII: 4D Null-Cone Tauberian Vector Gauge Threshold (N_V = 19), Finite-G_N UV Regularization vs. Flat-Space Coincident Blowup, and SOT Trace-Cycling Defect Bridge
+#check YangMillsBlueprint.PhysicalMechanism.NullConeTauberianGaugeThresholdAndFiniteGNUVRegularizationBridgeCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.NullConeTauberianGaugeThresholdAndFiniteGNUVRegularizationBridgeCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod77_null_cone_tauberian_clock_ratio_and_nv19_vector_gauge_threshold
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod77_finite_gn_gravitational_uv_cutoff_vs_flat_space_coincident_blowup
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod77_sot_commutator_boundary_leakage_and_kms_half_shift_gluing
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod77_grand_77_module_null_cone_gauge_gravity_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_null_cone_gauge_threshold_finite_gn_uv_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
