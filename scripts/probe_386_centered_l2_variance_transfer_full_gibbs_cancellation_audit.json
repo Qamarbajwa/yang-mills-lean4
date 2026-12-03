@@ -1,0 +1,123 @@
+{
+  "probe_id": "probe_386_centered_l2_variance_transfer_full_gibbs_cancellation_audit",
+  "module": "Module LVIII (CenteredL2VarianceTransferContractionAndFullGibbsComplementCancellation.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "centered_observable_range": [
+      -1.4708854848,
+      3.0290705834
+    ],
+    "sign_changing_zero_mean_verified": true,
+    "max_centered_mean_drift_across_t": 2.7755575615628914e-17,
+    "initial_centered_L2_variance_M2": 0.8367944529,
+    "squared_crossover_contraction_rate": 0.8969935314,
+    "all_l2_single_step_contractions_hold": true,
+    "all_l2_monotone_dissipations_hold": true,
+    "all_l2_squared_envelope_bounds_hold": true,
+    "max_full_gibbs_dlr_cancellation_error": 1.0367683274392636e-18,
+    "max_full_gibbs_expectation_invariance_error": 8.326672684688674e-17,
+    "l2_variance_trajectory_sample": [
+      {
+        "t": 0,
+        "L2_0_variance_energy": 0.8367944529,
+        "squared_crossover_envelope_bound": 0.8367944529,
+        "centered_mean_drift": 2.7755575615628914e-17
+      },
+      {
+        "t": 1,
+        "L2_0_variance_energy": 0.6353071725,
+        "squared_crossover_envelope_bound": 0.7505992113,
+        "centered_mean_drift": 0.0
+      },
+      {
+        "t": 2,
+        "L2_0_variance_energy": 0.4823349414,
+        "squared_crossover_envelope_bound": 0.6732826372,
+        "centered_mean_drift": 2.7755575615628914e-17
+      },
+      {
+        "t": 3,
+        "L2_0_variance_energy": 0.3661960793,
+        "squared_crossover_envelope_bound": 0.6039301704,
+        "centered_mean_drift": 6.938893903907228e-18
+      },
+      {
+        "t": 4,
+        "L2_0_variance_energy": 0.2780216754,
+        "squared_crossover_envelope_bound": 0.5417214563,
+        "centered_mean_drift": 1.3877787807814457e-17
+      },
+      {
+        "t": 5,
+        "L2_0_variance_energy": 0.2110783166,
+        "squared_crossover_envelope_bound": 0.4859206421,
+        "centered_mean_drift": 6.938893903907228e-18
+      },
+      {
+        "t": 6,
+        "L2_0_variance_energy": 0.1602538927,
+        "squared_crossover_envelope_bound": 0.4358676728,
+        "centered_mean_drift": 0.0
+      }
+    ],
+    "full_gibbs_complement_cancellation_profile": [
+      {
+        "s_comp": 0.0,
+        "Z_full": 0.003571481595364268,
+        "Z_factorization_rel_error": 0.0,
+        "max_pointwise_rho_cancellation_error": 0.0,
+        "expectation_invariance_error": 0.0
+      },
+      {
+        "s_comp": 5.5,
+        "Z_full": 3.3305941396503544e-05,
+        "Z_factorization_rel_error": 2.034550982169738e-16,
+        "max_pointwise_rho_cancellation_error": 6.776263578034403e-20,
+        "expectation_invariance_error": 0.0
+      },
+      {
+        "s_comp": 18.2,
+        "Z_full": 6.828302954366244e-10,
+        "Z_factorization_rel_error": 0.0,
+        "max_pointwise_rho_cancellation_error": 1.2874900798265365e-19,
+        "expectation_invariance_error": 0.0
+      },
+      {
+        "s_comp": 42.0,
+        "Z_full": 1.1182410025794053e-18,
+        "Z_factorization_rel_error": 3.2723419065255524e-15,
+        "max_pointwise_rho_cancellation_error": 2.574980159653073e-19,
+        "expectation_invariance_error": 2.7755575615628914e-17
+      },
+      {
+        "s_comp": 95.0,
+        "Z_full": 3.044871735226315e-38,
+        "Z_factorization_rel_error": 2.4002130925935903e-15,
+        "max_pointwise_rho_cancellation_error": 4.87890977618477e-19,
+        "expectation_invariance_error": 8.326672684688674e-17
+      },
+      {
+        "s_comp": 180.0,
+        "Z_full": 1.2758296335880143e-69,
+        "Z_factorization_rel_error": 3.4294735251938297e-15,
+        "max_pointwise_rho_cancellation_error": 1.0367683274392636e-18,
+        "expectation_invariance_error": 2.7755575615628914e-17
+      }
+    ],
+    "elapsed_seconds": 0.1494
+  },
+  "layer1b_plumbing_flags": {
+    "mod57Layer1BExpectationCauchyAndBilateralCumulantClosed": true,
+    "mod58Layer1BCenteredL2TransferAndFullGibbsCancellationClosed": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "88309e27f71fdca410b67028318aaefbfcaf4d4961638c70a751272387f96397"
+}

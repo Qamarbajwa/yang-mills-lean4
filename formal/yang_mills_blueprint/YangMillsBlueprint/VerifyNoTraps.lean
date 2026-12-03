@@ -719,6 +719,7 @@ import YangMillsBlueprint.PhysicalMechanism.DerivedTransferSemigroupAndHolleyStr
 import YangMillsBlueprint.PhysicalMechanism.DerivedDyadicProjectiveCauchyAndNonGaussianCumulant
 import YangMillsBlueprint.PhysicalMechanism.Layer1SeamEliminationAndLayer2HorizonAudit
 import YangMillsBlueprint.PhysicalMechanism.ExpectationLevelDyadicCauchyAndBilateralCenteredCumulant
+import YangMillsBlueprint.PhysicalMechanism.CenteredL2VarianceTransferContractionAndFullGibbsComplementCancellation
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2511,6 +2512,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod57_su3_adjoint_maximal_torus_trace_envelope_and_weyl_symmetries
   , ``YangMillsBlueprint.PhysicalMechanism.mod57_master_expectation_cauchy_bilateral_cumulant_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_expectation_cauchy_bilateral_cumulant_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod58_centered_l2_variance_transfer_semigroup_contraction
+  , ``YangMillsBlueprint.PhysicalMechanism.mod58_full_gibbs_complement_factorization_and_dlr_cancellation
+  , ``YangMillsBlueprint.PhysicalMechanism.mod58_ym234_gauge_link_update_full_gibbs_l2_transfer_invariance
+  , ``YangMillsBlueprint.PhysicalMechanism.mod58_master_centered_l2_transfer_full_gibbs_cancellation_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_centered_l2_transfer_full_gibbs_cancellation_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2830,6 +2836,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.DerivedDyadicProjectiveCauchyAndNonGaussianCumulantCert
   , ``YangMillsBlueprint.PhysicalMechanism.Layer1SeamEliminationAndLayer2HorizonAuditCert
   , ``YangMillsBlueprint.PhysicalMechanism.ExpectationLevelDyadicCauchyAndBilateralCenteredCumulantCert
+  , ``YangMillsBlueprint.PhysicalMechanism.CenteredL2VarianceTransferContractionAndFullGibbsComplementCancellationCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4923,5 +4930,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod57_su3_adjoint_maximal_torus_trace_envelope_and_weyl_symmetries
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod57_master_expectation_cauchy_bilateral_cumulant_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_expectation_cauchy_bilateral_cumulant_cert_nonempty
+
+-- Module LVIII: Centered L2 Variance Transfer Semigroup Contraction and Full 4D Gibbs Complement Cancellation
+#check YangMillsBlueprint.PhysicalMechanism.CenteredL2VarianceTransferContractionAndFullGibbsComplementCancellationCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.CenteredL2VarianceTransferContractionAndFullGibbsComplementCancellationCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod58_centered_l2_variance_transfer_semigroup_contraction
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod58_full_gibbs_complement_factorization_and_dlr_cancellation
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod58_ym234_gauge_link_update_full_gibbs_l2_transfer_invariance
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod58_master_centered_l2_transfer_full_gibbs_cancellation_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_centered_l2_transfer_full_gibbs_cancellation_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
