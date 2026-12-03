@@ -139,7 +139,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
     def header_footer(fig, p, tot, title, sub):
         fig.text(0.03, 0.955, title, fontsize=13.0, fontweight="bold", color="#0f172a", va="top")
         fig.text(0.03, 0.922, sub, fontsize=8.8, color="#475569", va="top")
-        fig.text(0.03, 0.018, "YangMillsBlueprint v4.1 (361a1af | 4,489 jobs | 0 sorryAx | 60 Modules I-LX incl. XXXV-B | Probes 330-388 | L1A+L1B: true | Tier 2: false^3)  |  Author: Qamar Munawer", fontsize=7.4, color="#64748b")
+        fig.text(0.03, 0.018, "YangMillsBlueprint v4.2 (ec98573 | 4,493 jobs | 0 sorryAx | 64 Modules I-LXIV incl. XXXV-B | Probes 330-392 | L1A+L1B+L1C: true | Tier 2: false^3)  |  Author: Qamar Munawer", fontsize=7.4, color="#64748b")
         fig.text(0.97, 0.018, f"Page {p} / {tot}", fontsize=8.0, color="#475569", ha="right")
 
     def render_table(pdf, p_num, tot, title, sub, headers, widths, rows, bg_hdr="#1e293b"):
@@ -171,7 +171,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
     with PdfPages(OUT_PRIMARY) as pdf:
         # Page 1: Live GPU Falsification Dashboard
         fig = plt.figure(figsize=(11, 8.5))
-        header_footer(fig, 1, 8, "1. Live RTX A2000 GPU Premise-Falsification Dashboard (v4.1 — 60 Modules & Layer-1B Plumbing Closure)", f"Device: {receipt['gpu_name']}  |  Commit 361a1af  |  4,489 lake build jobs PASS  |  0 sorryAx  |  60 Modules I-LX (incl. XXXV-B)  |  Probes 330-388.")
+        header_footer(fig, 1, 8, "1. Live RTX A2000 GPU Premise-Falsification Dashboard (v4.2 — 64 Modules & Layer-1C Priority Closure)", f"Device: {receipt['gpu_name']}  |  Commit ec98573  |  4,493 lake build jobs PASS  |  0 sorryAx  |  64 Modules I-LXIV (incl. XXXV-B)  |  Probes 330-392.")
         ax1 = fig.add_axes([0.07, 0.53, 0.38, 0.31])
         t1 = receipt["test1_weyl_jacobian"]
         ax1.bar(["With |Delta|^2\nE[|Tr|^2]", "No |Delta|^2\nE[|Tr|^2]", "With |Delta|^2\nE[|Tr|^4]", "No |Delta|^2\nE[|Tr|^4]"],
@@ -193,8 +193,9 @@ def render_pdf_from_receipt(receipt: dict) -> None:
             f"FOUR-PILLAR CONTINUUM (Mods XLV-XLVIII + Probes 373-376 @ a4beec1..475b8ec): Weyl-Haar DLR & Kallen-Lehmann, 9*d_0 < 1/1222 & Prokhorov tightness, OS RP + Wightman boundary=1, Poincare E^2-||p||^2=m^2.\n"
             f"TIER 2 BRIDGES (Mods XLIX-LII + Probes 377-380 @ 4095b4f..7f5857c): Flag 1 Weyl-Bochner & PW tail (5.73e-6 @ N=16), Flag 2 Schur-LSI crossover in (0,1), Flag 3 SO(4) (1/4)^k & forward tube, 52-Mod Firewall.\n"
             f"LAYER-1A SEAMS (Mods LIII-LVI + Probes 381-384 @ a8faf30..d2c16a9): Derived Z>=exp(-18b) & int rho=1, inductive T^[t], inductive dyadic Cauchy & O_adj cumulant S4_conn<0, 56-Mod Audit.\n"
-            f"LAYER-1B PLUMBING (Mods LVII-LX + Probes 385-388 @ 5bcc5b2..361a1af): Expectation Cauchy & bilateral cumulant S4_conn!=0, centered L2_0 & full Gibbs cancel, Integrable.mono' & 6+H_roots, 60-Mod Cap.\n\n"
-            "STATUS: 60 LHS MODULES (I-LX, incl. XXXV-B) PASS IN LEAN 4 (4,489 jobs, 0 sorryAx) & GPU (Probes 330-388). LAYER 1A+1B: true | TIER 2 CLAY HORIZON LOCK: false / false / false."
+            f"LAYER-1B PLUMBING (Mods LVII-LX + Probes 385-388 @ 5bcc5b2..361a1af): Expectation Cauchy & bilateral cumulant S4_conn!=0, centered L2_0 & full Gibbs cancel, Integrable.mono' & 6+H_roots, 60-Mod Cap.\n"
+            f"LAYER-1C SEAMS (Mods LXI-LXIV + Probes 389-392 @ f8d6a4b..ec98573): HasDerivAt 2D FTC torus (=1), Matrix(3x3,C) Cartan det=1 & S12 in [0,18], restricted Ioc Bochner, 2-zone Peierls (beta<=6.0) & checkerboard L2_0.\n\n"
+            "STATUS: 64 LHS MODULES (I-LXIV, incl. XXXV-B) PASS IN LEAN 4 (4,493 jobs, 0 sorryAx) & GPU (Probes 330-392). LAYER 1A+1B+1C: true | TIER 2 CLAY HORIZON LOCK: false / false / false."
         )
         ax3.add_patch(FancyBboxPatch((0.0, 0.03), 1.0, 0.94, boxstyle="round,pad=0.02", facecolor="#f8fafc", edgecolor="#334155"))
         ax3.text(0.025, 0.91, summary_txt, va="top", ha="left", fontsize=6.7, color="#0f172a", linespacing=1.20)
@@ -240,7 +241,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
                       ["Crack 5: 1-Loop Symanzik", "Tree Symanzik vs 1-loop O(g^2 a^2)", f"1-loop O(g^2 a^2)={receipt['test5_symanzik_and_s3_anisotropy']['oneloop_oa2_at_k1']:.4f}; S^3 I_4 in [0.25, 1.0].", "CLOSED: Mod XXXVIII + Probe 366 (1347a6d); sub-1/4x + 1/16x decay."],
                       ["Crack 6: UV & Dislocations", "Composite a^-4 & rough sectors", "Unflowed s_p > 1/15 fails admissibility; t^2<E(t)> cancels t^-2.", "CLOSED: Mod XXXIX + Probe 367 (167671b, ca824edc); r^2=8t, eps=1/15."]], "#059669")
 
-        render_table(pdf, 7, 8, "4. Iterative Premise Audit (Part 2/2)", "Cracks 7A-8B, Continuum Pillars, Tier 2 Bridges, Layer-1A Seams & Layer-1B Plumbing (v3.5-v4.1): VERIFIED; Tier 2 Locked.",
+        render_table(pdf, 7, 8, "4. Iterative Premise Audit (Part 2/2)", "Cracks 7A-8B, Continuum Pillars, Tier 2 Bridges, Layer-1A/1B/1C Seams (v3.5-v4.2): VERIFIED; Tier 2 Locked.",
                      ["Premise / Pillar", "Target / Seam", "GPU & Analytic Verification Result", "Closure Status (Lean 4 + GPU)"], [0.22, 0.23, 0.29, 0.26],
                      [["Cracks 7A-7B: Gribov & Schur", "360D zero modes & 180x180 slice", "8 Cartan zero modes; 45-loop floor 1397728/1315845 > 1.", "CLOSED: Mods XLI-XLII + Probes 369-370 (d9ffc21..e8dd201)."],
                       ["Cracks 8A-8B: DLR & Polchinski", "Wrapper seam & 2-zone LSI", "int rho_dlr=1, <1/108846, Schur LSI 1315845/1397728<1.", "CLOSED: Mods XLIII-XLIV + Probes 371-372 (1be0369..fca74c6)."],
@@ -250,18 +251,20 @@ def render_pdf_from_receipt(receipt: dict) -> None:
                       ["Pillar IV & Tier 2 Firewall", "Poincare mass-shell & 3 flags", "E^2-||p||^2 = m_phys^2 >= m_gap^2; Tier 2 flags=false.", "LOCKED: Mod XLVIII + Probe 376 (475b8ec, fbc44899)."],
                       ["Tier 2 Bridges (Mods XLIX-LII)", "Flags 1-3 sub-premises & lock", "PW L1=5.73e-6; gamma in (0,1); SO(4) (1/4)^k; 3-stage.", "PROVED (truex4) / LOCKED (falsex3): Probes 377-380 (7f5857c)."],
                       ["Layer-1A Seams (Mods LIII-LVI)", "No hZ_floor, h_ct_decay, S_cont", "Z>=exp(-18b), int rho=1, T^[t], Cauchy, O_adj S4_conn<0.", "CLOSED (truex4) / LOCKED (falsex3): Probes 381-384 (d2c16a9)."],
-                      ["Layer-1B Plumbing (Mods LVII-LX)", "Exp Cauchy, L2_0, Mono', 6+H", "S4_conn!=0 dichot, rho_full=rho_d, 6+H_roots=W_weyl.", "CLOSED (truex4) / LOCKED (falsex3): Probes 385-388 (361a1af)."]], "#059669")
+                      ["Layer-1B Plumbing (Mods LVII-LX)", "Exp Cauchy, L2_0, Mono', 6+H", "S4_conn!=0 dichot, rho_full=rho_d, 6+H_roots=W_weyl.", "CLOSED (truex4) / LOCKED (falsex3): Probes 385-388 (361a1af)."],
+                      ["Layer-1C Seams (Mods LXI-LXIV)", "FTC, 3x3 C, 2-Zone Peierls, CB", "Ioc Bochner=1, det=1, 2-zone beta<=6.0, T_even o T_odd.", "CLOSED (truex4) / LOCKED (falsex3): Probes 389-392 (ec98573)."]], "#059669")
 
-        render_table(pdf, 8, 8, "5. 60-Module Layer-1A & Layer-1B Plumbing-Closure Capstone (Modules XLV-LX, a4beec1..361a1af)", "60 Modules (I-LX incl. XXXV-B) | Layer 1A: true^4 | Layer 1B: true^4 | Sub-Premises: true^4 | Tier 2 Lock: false/false/false.",
+        render_table(pdf, 8, 8, "5. 64-Module Layer-1A/1B/1C Closure Capstone (Modules LIII-LXIV, a8faf30..ec98573)", "64 Modules (I-LXIV incl. XXXV-B) | Layer 1A: true^4 | Layer 1B: true^4 | Layer 1C: true^4 | Tier 2 Lock: false/false/false.",
                      ["Module / Probe", "Commit", "Core Mathematical & Physical Result", "Verification (Lean 4 + GPU)"], [0.22, 0.11, 0.42, 0.25],
-                     [["Mods XLV-XLVIII (Pillars I-IV)", "a4beec1..475b8ec", "ConcreteWeylHaarDLRBochnerPackage G, Kallen-Lehmann 0++ plateau, 9*d_0<1/1222 Prokhorov, OS RP & Poincare m^2.", "4,475 jobs PASS; Probes 373-376."],
-                      ["Mods XLIX-LII (52-Bridge Cap)", "4095b4f..7f5857c", "PW tail 5.73e-6 @ N=16, 180x180 Schur-LSI crossover, SO(4) (1/4)^k, 3-stage Bochner sandwich, sub-premises true^4.", "4,481 jobs PASS; Probes 377-380."],
-                      ["Mods LIII-LV (Layer-1A Seams)", "a8faf30..60c0214", "Derived Z>=exp(-18b) & int rho=1, inductive T^[t] & Holley-Stroock LSI, inductive dyadic Cauchy without S_cont.", "4,484 jobs PASS; Probes 381-383."],
-                      ["Mod LVI + Probe 384 (56-Cap)", "d2c16a9", "56-Module Seam Capstone: chains integrable_of_integral_eq_one, end-to-end decay/Cauchy; L1A true^4 vs L2 false^3.", "4,485 jobs PASS; Probe 384 (49e8094f...)."],
-                      ["Mod LVII + Probe 385 (Gap 1B-4)", "5bcc5b2", "Expectation-level dyadic Cauchy where pointwise fails; concrete M_2, M_4 bilateral S4_conn=-0.4630/+0.0553.", "4,486 jobs PASS; Probe 385 (58dea89d...)."],
-                      ["Mod LVIII + Probe 386 (Gap 1B-3)", "efced97", "Centered L2_0(rho) transfer contraction on sign-changing O_c & exact 4D Gibbs complement ratio cancellation.", "4,487 jobs PASS; Probe 386 (88309e27...)."],
-                      ["Mod LIX + Probe 387 (Gaps 1B-1/2)", "bda441c", "Integrable.mono' domination for Boltzmann & bounded observables; exact 6+H_roots Weyl trig decomposition (=1).", "4,488 jobs PASS; Probe 387 (1538a550...)."],
-                      ["Mod LX + Probe 388 (60-Cap)", "361a1af", "Grand 60-Module Capstone: auto-integrable full-Gibbs L2_0 + expectation Cauchy + squared-L2 defect; L2 false^3.", "4,489 jobs PASS; Probe 388 (228e25f6...)."]], "#1e40af")
+                     [["Mods LIII-LVI (Layer-1A Seams)", "a8faf30..d2c16a9", "Derived Z>=exp(-18b) & int rho=1, inductive T^[t], dyadic Cauchy without S_cont; 56-Mod Audit.", "4,485 jobs PASS; Probes 381-384."],
+                      ["Mod LVII + Probe 385 (Gap 1B-4)", "5bcc5b2", "Expectation-level dyadic Cauchy; concrete M_2, M_4 bilateral S4_conn=-0.4630/+0.0553.", "4,486 jobs PASS; Probe 385 (58dea89d...)."],
+                      ["Mod LVIII + Probe 386 (Gap 1B-3)", "efced97", "Centered L2_0(rho) transfer contraction on sign-changing O_c & 4D Gibbs complement cancellation.", "4,487 jobs PASS; Probe 386 (88309e27...)."],
+                      ["Mod LIX + Probe 387 (Gaps 1B-1/2)", "bda441c", "Integrable.mono' domination for Boltzmann & bounded observables; exact 6+H_roots trig expansion.", "4,488 jobs PASS; Probe 387 (1538a550...)."],
+                      ["Mod LX + Probe 388 (60-Cap)", "361a1af", "Grand 60-Module Capstone: auto-integrable full-Gibbs L2_0 + expectation Cauchy; L2 false^3.", "4,489 jobs PASS; Probe 388 (228e25f6...)."],
+                      ["Mod LXI + Probe 389 (Res 1B-2/5)", "f8d6a4b", "Explicit FTC torus integral (24*pi^2) & concrete YM234 L=4 3,060-plaquette complement wiring.", "4,490 jobs PASS; Probe 389 (2fbb01c0...)."],
+                      ["Mod LXII + Probe 390 (1C-1/3)", "64b1cd3", "Exact HasDerivAt + integral_eq_sub_of_hasDerivAt 2D torus (=1) & off-diagonal Doeblin Markov L2_0.", "4,491 jobs PASS; Probe 390 (de3349f7...)."],
+                      ["Mod LXIII + Probe 391 (1C-2/4)", "69f9752", "Matrix(Fin 3)(Fin 3) C Cartan det=1, 8D conj trace, analytic M2>=exp(-18b)v0 & S4_conn=-1.1618.", "4,492 jobs PASS; Probe 391 (1101df62...)."],
+                      ["Mod LXIV + Probe 392 (64-Cap)", "ec98573", "S12 in [0,18] from Matrix.trace, Ioc Bochner=1, 2-zone Peierls beta<=6.0, checkerboard T_e o T_o.", "4,493 jobs PASS; Probe 392 (daa36660...)."]], "#1e40af")
 
     OUT_DOCS.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(OUT_PRIMARY, OUT_DOCS)
