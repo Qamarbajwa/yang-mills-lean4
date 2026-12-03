@@ -698,6 +698,7 @@ import YangMillsBlueprint.PhysicalMechanism.TwoRegimeCharacterPeierlsCrossoverAn
 import YangMillsBlueprint.PhysicalMechanism.TwoCoupled360x360SpheresAndUnifiedFractionMechanismBochner
 import YangMillsBlueprint.PhysicalMechanism.TwoCoupled360x360SpheresBlackGrayWhiteMixingBochner
 import YangMillsBlueprint.PhysicalMechanism.EmberFogMieRayleighScatteringDispersionAndTransportHaloBochner
+import YangMillsBlueprint.PhysicalMechanism.BeyondFlatTorusS4WarpedLapseAndObserverSpeciousPresentBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2384,6 +2385,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod36_supersaturated_breath_nucleation_and_clear_air_vs_fog_secondary_halo
   , ``YangMillsBlueprint.PhysicalMechanism.mod36_master_ember_fog_mie_rayleigh_dispersion_bochner_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_ember_fog_mie_rayleigh_dispersion_and_halo_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod37_torus_oblique_winding_vs_s3_ray_isotropy_and_s4_conformal_factor
+  , ``YangMillsBlueprint.PhysicalMechanism.mod37_curved_4d_adm_warped_lapse_multi_clock_dilation_and_modular_redshift
+  , ``YangMillsBlueprint.PhysicalMechanism.mod37_observer_specious_present_mctaggart_flow_and_predictive_free_energy
+  , ``YangMillsBlueprint.PhysicalMechanism.mod37_master_beyond_torus_observer_boundary_gray_zone_bochner_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_beyond_flat_torus_s4_warped_lapse_and_observer_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2682,6 +2688,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismTwoCoupled360x360SpheresAndUnifiedFractionCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismTwoCoupled360x360SpheresBlackGrayWhiteMixingCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismEmberFogMieRayleighDispersionAndHaloCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismBeyondFlatTorusS4WarpedLapseAndObserverCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4609,5 +4616,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod36_supersaturated_breath_nucleation_and_clear_air_vs_fog_secondary_halo
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod36_master_ember_fog_mie_rayleigh_dispersion_bochner_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_ember_fog_mie_rayleigh_dispersion_and_halo_cert_nonempty
+
+-- Module XXXVII: Beyond Flat Torus (S^4, Warped ADM Lapse) & 4D-to-3D Observer Perceptual Boundary
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod37_torus_oblique_winding_vs_s3_ray_isotropy_and_s4_conformal_factor
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod37_curved_4d_adm_warped_lapse_multi_clock_dilation_and_modular_redshift
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod37_observer_specious_present_mctaggart_flow_and_predictive_free_energy
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod37_master_beyond_torus_observer_boundary_gray_zone_bochner_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_beyond_flat_torus_s4_warped_lapse_and_observer_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

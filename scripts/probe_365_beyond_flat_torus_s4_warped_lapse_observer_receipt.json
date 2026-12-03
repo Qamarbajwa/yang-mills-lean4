@@ -1,0 +1,35 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "interactive_html_explorer_path": "D:\\Comfy UI\\yang mills and the mass gap\\scripts\\probe_365_two_sphere_gray_zone_and_observer_explorer.html",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.BeyondFlatTorusS4WarpedLapseAndObserverSpeciousPresentBochner",
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_365_beyond_flat_torus_s4_warped_lapse_and_observer_boundary_gpu",
+  "status": "PASS",
+  "theorem1_s3_129600_ray_norm_anisotropy_max_error": 7.105427357601002e-15,
+  "theorem1_s4_conformal_pole_and_equator": [
+    2.0,
+    1.0
+  ],
+  "theorem1_toron_weight_at_L64": 3.4716407639858937e-25,
+  "theorem1_torus_fibonacci_slope_closure_sq_min_max": [
+    128.0,
+    700544.0
+  ],
+  "theorem2_horizon_lapse_freeze": 0.0,
+  "theorem2_warped_modular_evolution_inner_vs_outer": [
+    0.995433,
+    0.413458,
+    0.398519
+  ],
+  "theorem3_mctaggart_b_to_a_flow_velocity_max_error": 2.7755575615628914e-15,
+  "theorem3_predictive_coding_min_surprised_free_energy": 0.111258,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}
