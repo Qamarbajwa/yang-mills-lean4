@@ -1,0 +1,26 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Grand48ModuleConstructiveContinuumBridgeAndPoincareMassShellCapstoneBochner",
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_376_grand_48_module_constructive_continuum_and_poincare_mass_shell_gpu",
+  "status": "PASS",
+  "theorem1_lorentz_boost_invariance_max_error": 4.142464149481384e-12,
+  "theorem1_mass_shell_identity_max_error": 2.842170943040401e-14,
+  "theorem2_four_pillars_verified": {
+    "pillar1_weyl_dlr_norm_error": 2.220446049250313e-16,
+    "pillar2_infinite_geometric_projective_defect": 8.268543644676378e-05,
+    "pillar3_wightman_minkowski_boundary_unitary_error": 2.220446049250313e-16,
+    "pillar4_poincare_mass_gap_floor_gev_sq": 2.7225
+  },
+  "theorem3_epistemic_tier2_conjunction_locked_false": false,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "total_physical_mechanism_modules_verified": 48,
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}
