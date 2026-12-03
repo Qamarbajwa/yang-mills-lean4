@@ -735,6 +735,7 @@ import YangMillsBlueprint.PhysicalMechanism.ThreeRegimeHerbstMultipointOS0AndPat
 import YangMillsBlueprint.PhysicalMechanism.FourDimBianchiOfBianchiMilnorRicciAndOttoReznikoffBridge
 import YangMillsBlueprint.PhysicalMechanism.Grand72ModuleSupercriticalFlowAndSevenLevelEpistemicCapstone
 import YangMillsBlueprint.PhysicalMechanism.CenterVortexZ3TwistedFluxAndCartanToronValleyLift
+import YangMillsBlueprint.PhysicalMechanism.KoteckyPreissPolymerClusterConvergenceAndPercolationHorizon
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2607,6 +2608,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod73_bochner_center_vortex_boltzmann_suppression_bound
   , ``YangMillsBlueprint.PhysicalMechanism.mod73_grand_73_module_center_vortex_toron_valley_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_center_vortex_z3_twisted_toron_valley_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod74_kotecky_preiss_polymer_convergence_vs_percolation_crossover_transition
+  , ``YangMillsBlueprint.PhysicalMechanism.mod74_quantum_mirage_focal_invariance_and_schur_baseline_taring_cancellation
+  , ``YangMillsBlueprint.PhysicalMechanism.mod74_bochner_kotecky_preiss_polymer_tail_suppression
+  , ``YangMillsBlueprint.PhysicalMechanism.mod74_grand_74_module_kotecky_preiss_polymer_schur_taring_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_kotecky_preiss_polymer_quantum_mirage_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2942,6 +2948,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.FourDimBianchiOfBianchiMilnorRicciAndOttoReznikoffBridgeCert
   , ``YangMillsBlueprint.PhysicalMechanism.Grand72ModuleSupercriticalFlowAndSevenLevelEpistemicCapstoneCert
   , ``YangMillsBlueprint.PhysicalMechanism.CenterVortexZ3TwistedFluxAndCartanToronValleyLiftCert
+  , ``YangMillsBlueprint.PhysicalMechanism.KoteckyPreissPolymerClusterConvergenceAndPercolationHorizonCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -5179,5 +5186,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod73_bochner_center_vortex_boltzmann_suppression_bound
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod73_grand_73_module_center_vortex_toron_valley_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_center_vortex_z3_twisted_toron_valley_cert_nonempty
+
+-- Module LXXIV: Kotecky-Preiss Polymer Cluster Convergence vs. Percolation Horizon (Barrier W2.1) and Quantum Mirage Schur Baseline Taring
+#check YangMillsBlueprint.PhysicalMechanism.KoteckyPreissPolymerClusterConvergenceAndPercolationHorizonCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.KoteckyPreissPolymerClusterConvergenceAndPercolationHorizonCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod74_kotecky_preiss_polymer_convergence_vs_percolation_crossover_transition
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod74_quantum_mirage_focal_invariance_and_schur_baseline_taring_cancellation
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod74_bochner_kotecky_preiss_polymer_tail_suppression
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod74_grand_74_module_kotecky_preiss_polymer_schur_taring_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_kotecky_preiss_polymer_quantum_mirage_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

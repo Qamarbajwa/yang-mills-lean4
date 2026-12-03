@@ -1,0 +1,74 @@
+{
+  "probe_id": "probe_402_kotecky_preiss_polymer_percolation_schur_mirage_taring_audit",
+  "module": "Module LXXIV (KoteckyPreissPolymerClusterConvergenceAndPercolationHorizon.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "critical_percolation_coupling_beta_crit": 1.5680239246,
+    "max_kotecky_preiss_factorization_error": 1.7763568394002505e-15,
+    "supercritical_percolating_regime_margin_negative": true,
+    "convergent_polymer_regime_margin_positive": true,
+    "all_polymer_cluster_weights_monotone_in_n": true,
+    "corral_perimeter_cobalt_atoms": 36,
+    "max_elliptical_focal_path_sum_error": 2.842170943040401e-14,
+    "coherent_mirage_phase_gain_at_empty_focus_F2": 1.0,
+    "raw_abelian_u1_dirichlet_cavity_mirage_floor": 65.4505,
+    "schur_tared_abelian_u1_residual_max": 0.0,
+    "schur_tared_nonabelian_su3_paramagnetic_shift": -0.3743,
+    "paramagnetic_dominance_ratio_C_dom": 13.47,
+    "max_schur_tared_su3_recovery_error": 5.162537064506978e-15,
+    "all_bochner_polymer_tail_bounds_hold": true,
+    "polymer_tail_profiles_sample": [
+      {
+        "polymer_size_n": 1,
+        "bochner_polymer_expectation": 0.1639078261131811,
+        "kotecky_preiss_upper_envelope": 0.23073600406522993
+      },
+      {
+        "polymer_size_n": 2,
+        "bochner_polymer_expectation": 0.0252129578882493,
+        "kotecky_preiss_upper_envelope": 0.035492735714659863
+      },
+      {
+        "polymer_size_n": 4,
+        "bochner_polymer_expectation": 0.0005965845672749874,
+        "kotecky_preiss_upper_envelope": 0.0008398228590071279
+      },
+      {
+        "polymer_size_n": 6,
+        "bochner_polymer_expectation": 1.4116278918490567e-05,
+        "kotecky_preiss_upper_envelope": 1.98717405212467e-05
+      },
+      {
+        "polymer_size_n": 8,
+        "bochner_polymer_expectation": 3.340169046189402e-07,
+        "kotecky_preiss_upper_envelope": 4.7020162300727096e-07
+      },
+      {
+        "polymer_size_n": 10,
+        "bochner_polymer_expectation": 7.903449146579198e-09,
+        "kotecky_preiss_upper_envelope": 1.1125827958667465e-08
+      }
+    ],
+    "elapsed_seconds": 0.3472
+  },
+  "epistemic_ledger": {
+    "mod52Tier2SubPremiseAuditLedgerComplete": true,
+    "mod56AllLayer1FormalizationSeamsClosed": true,
+    "mod60AllLayer1BPlumbingGapsClosed": true,
+    "mod64AllLayer1CResidualSeamsClosed": true,
+    "mod68AllPriorityLadderMilestonesProved": true,
+    "mod72AllSupercriticalFlowQuartetMilestonesProved": true,
+    "mod73CenterVortexZ3TwistedFluxAndToronValleyProved": true,
+    "mod74KoteckyPreissPolymerAndQuantumMirageSchurTaringProved": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "4787323b693e0435a8ff1f50955b0eaf3ba9b4e05632825c20132dc29206321c"
+}
