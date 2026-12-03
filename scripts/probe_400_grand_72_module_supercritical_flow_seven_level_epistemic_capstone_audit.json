@@ -1,0 +1,51 @@
+{
+  "probe_id": "probe_400_grand_72_module_supercritical_flow_seven_level_epistemic_capstone_audit",
+  "module": "Module LXXII (Grand72ModuleSupercriticalFlowAndSevenLevelEpistemicCapstone.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "schur_laminar_subcritical_curvature": 0.9375,
+    "schur_turbulent_supercritical_curvature": -1.5625,
+    "lab_frame_ergosphere_lapse_negative": -1.495,
+    "comoving_zamo_ergosphere_lapse_positive": 0.71,
+    "otto_reznikoff_patched_beta6_retention_7015_7744": 0.9058626033,
+    "otto_reznikoff_patched_beta6_error": 0.0,
+    "bochner_measured_exp_moment": 1.16215957,
+    "three_regime_herbst_envelope_C3reg": 1.24532956,
+    "single_scale_herbst_ceiling": 3.29744254,
+    "max_multipoint_os0_factorial_ratio": 0.1153683655,
+    "max_4d_bianchi_of_bianchi_divergence_error": 4.218847493575595e-15,
+    "su3_milnor_ricci_unit_scale": 1.5,
+    "all_patched_oscillations_le_unpatched_dobrushin": true,
+    "monotone_five_mechanism_patched_defect_contraction": true,
+    "five_mechanism_defect_trajectory_sample": [
+      4.0133333333,
+      1.3778977613,
+      0.8207067709,
+      0.6043188398,
+      0.4726630371,
+      0.3774500589
+    ],
+    "elapsed_seconds": 0.156
+  },
+  "seven_level_epistemic_ledger": {
+    "mod52Tier2SubPremiseAuditLedgerComplete": true,
+    "mod56AllLayer1FormalizationSeamsClosed": true,
+    "mod60AllLayer1BPlumbingGapsClosed": true,
+    "mod64AllLayer1CResidualSeamsClosed": true,
+    "mod68AllPriorityLadderMilestonesProved": true,
+    "mod69SupercriticalFlowZAMOHerbstLuscherDampingProved": true,
+    "mod70ThreeRegimeHerbstOS0AndPatchedDLR352Proved": true,
+    "mod71BianchiOfBianchiMilnorRicciAndOttoReznikoffProved": true,
+    "mod72AllSupercriticalFlowQuartetMilestonesProved": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "15a1c56f0484de94c1eda98d189e9f56db726bac7559ad3cf30954204462a59e"
+}
