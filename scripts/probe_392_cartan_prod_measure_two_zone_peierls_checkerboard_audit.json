@@ -1,0 +1,109 @@
+{
+  "probe_id": "probe_392_cartan_prod_measure_two_zone_peierls_checkerboard_audit",
+  "module": "Module LXIV (ConcreteCartanProdMeasureTwoZonePeierlsAndCheckerboardTransfer.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64 / complex128",
+  "status": "PASS",
+  "metrics": {
+    "concrete_matrix_stencil_S12_range": [
+      0.0001129483,
+      13.499981153
+    ],
+    "restricted_lebesgue_bochner_harmonics_error": 4.9963505555084e-14,
+    "restricted_lebesgue_bochner_weyl_norm_error": 0.0,
+    "all_two_zone_small_field_floors_hold_up_to_beta_6": true,
+    "all_large_field_peierls_exponential_bounds_hold": true,
+    "all_small_field_connected_cumulants_negative": true,
+    "bipartite_checkerboard_stationary_expectation_error": 1.3877787807814457e-17,
+    "bipartite_checkerboard_combined_rate": 0.8372,
+    "all_bipartite_checkerboard_l2_contraction_bounds_hold": true,
+    "two_zone_crossover_profiles": [
+      {
+        "beta": 0.03,
+        "global_exp_minus_18beta_floor": 0.5154927158893219,
+        "two_zone_small_field_M2_floor": 0.5640388732,
+        "actual_derived_M2": 0.8844851042,
+        "large_field_boltzmann_integral": 0.7341719599269629,
+        "peierls_upper_bound_exp_minus_beta_delta": 0.8737159116880344,
+        "derived_connected_cumulant_S4_conn": -1.5437604437
+      },
+      {
+        "beta": 0.85,
+        "global_exp_minus_18beta_floor": 1.7903714750524459e-07,
+        "two_zone_small_field_M2_floor": 2.6964e-06,
+        "actual_derived_M2": 0.8484948682,
+        "large_field_boltzmann_integral": 0.0014797021181141392,
+        "peierls_upper_bound_exp_minus_beta_delta": 0.021818435531042773,
+        "derived_connected_cumulant_S4_conn": -1.3951919423
+      },
+      {
+        "beta": 2.55,
+        "global_exp_minus_18beta_floor": 8.482457939304524e-21,
+        "two_zone_small_field_M2_floor": 3.42e-08,
+        "actual_derived_M2": 0.8544931326,
+        "large_field_boltzmann_integral": 1.517723168537287e-07,
+        "peierls_upper_bound_exp_minus_beta_delta": 1.0386538139003796e-05,
+        "derived_connected_cumulant_S4_conn": -1.4191238978
+      },
+      {
+        "beta": 6.0,
+        "global_exp_minus_18beta_floor": 9.025833837638845e-48,
+        "two_zone_small_field_M2_floor": 1.1e-09,
+        "actual_derived_M2": 0.8572172032,
+        "large_field_boltzmann_integral": 1.0103734713436392e-14,
+        "peierls_upper_bound_exp_minus_beta_delta": 1.8795288165390832e-12,
+        "derived_connected_cumulant_S4_conn": -1.4301093152
+      }
+    ],
+    "checkerboard_l2_trajectory_sample": [
+      {
+        "t_sweep": 0,
+        "checkerboard_L2_0_energy": 0.8367944529,
+        "product_rate_envelope_bound": 0.8367944529
+      },
+      {
+        "t_sweep": 1,
+        "checkerboard_L2_0_energy": 0.3321399553,
+        "product_rate_envelope_bound": 0.5865124453
+      },
+      {
+        "t_sweep": 2,
+        "checkerboard_L2_0_energy": 0.1421318661,
+        "product_rate_envelope_bound": 0.4110888251
+      },
+      {
+        "t_sweep": 3,
+        "checkerboard_L2_0_energy": 0.0636033517,
+        "product_rate_envelope_bound": 0.2881337361
+      },
+      {
+        "t_sweep": 4,
+        "checkerboard_L2_0_energy": 0.0291731176,
+        "product_rate_envelope_bound": 0.2019540421
+      },
+      {
+        "t_sweep": 5,
+        "checkerboard_L2_0_energy": 0.0135603017,
+        "product_rate_envelope_bound": 0.1415503636
+      }
+    ],
+    "elapsed_seconds": 0.2495
+  },
+  "five_level_epistemic_ledger": {
+    "mod52Tier2SubPremiseAuditLedgerComplete": true,
+    "mod56AllLayer1FormalizationSeamsClosed": true,
+    "mod60AllLayer1BPlumbingGapsClosed": true,
+    "mod61Residual1B2And1B5ExplicitFTCTorusAndConcreteYM234Closed": true,
+    "mod62Layer1CHasDerivAtFTCTorusAndOffDiagonalMarkovClosed": true,
+    "mod63Layer1CConcreteSU3MatrixAndAnalyticMomentsClosed": true,
+    "mod64AllLayer1CResidualSeamsClosed": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "daa366609598f53a2d05b530a9a30ebb49604ba4cc97edea78879bf36c2c1c67"
+}

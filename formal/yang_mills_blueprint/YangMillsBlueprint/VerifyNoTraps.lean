@@ -725,6 +725,7 @@ import YangMillsBlueprint.PhysicalMechanism.Grand60ModuleLayer1BPlumbingClosureA
 import YangMillsBlueprint.PhysicalMechanism.ExplicitFTCWeylTorusHarmonicsAndConcreteYM234ComplementWiring
 import YangMillsBlueprint.PhysicalMechanism.HasDerivAtFTC2DWeylTorusIntegralAndOffDiagonalMarkovL2Contraction
 import YangMillsBlueprint.PhysicalMechanism.ConcreteSU3MatrixCartanEmbeddingAndAnalyticMomentBounds
+import YangMillsBlueprint.PhysicalMechanism.ConcreteCartanProdMeasureTwoZonePeierlsAndCheckerboardTransfer
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2547,6 +2548,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod63_derived_dlr_pointwise_floor_and_analytic_variance_cumulant_bounds
   , ``YangMillsBlueprint.PhysicalMechanism.mod63_master_concrete_su3_matrix_cartan_and_analytic_moments_synthesis
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_concrete_su3_matrix_cartan_analytic_moments_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod64_concrete_matrix_stencil_bounds_and_restricted_lebesgue_weyl_normalization
+  , ``YangMillsBlueprint.PhysicalMechanism.mod64_two_zone_small_field_peierls_beta_independent_variance_and_cumulant_bounds
+  , ``YangMillsBlueprint.PhysicalMechanism.mod64_bipartite_checkerboard_coupled_transfer_l2_contraction
+  , ``YangMillsBlueprint.PhysicalMechanism.mod64_grand_64_module_layer1c_closure_vs_layer2_clay_horizon_capstone
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_64_module_layer1c_capstone_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2872,6 +2878,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.ExplicitFTCWeylTorusHarmonicsAndConcreteYM234ComplementWiringCert
   , ``YangMillsBlueprint.PhysicalMechanism.HasDerivAtFTC2DWeylTorusIntegralAndOffDiagonalMarkovL2ContractionCert
   , ``YangMillsBlueprint.PhysicalMechanism.ConcreteSU3MatrixCartanEmbeddingAndAnalyticMomentBoundsCert
+  , ``YangMillsBlueprint.PhysicalMechanism.Grand64ModuleLayer1CClosureAndLayer2FirewallCapstoneCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -5019,5 +5026,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod63_derived_dlr_pointwise_floor_and_analytic_variance_cumulant_bounds
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod63_master_concrete_su3_matrix_cartan_and_analytic_moments_synthesis
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_concrete_su3_matrix_cartan_analytic_moments_cert_nonempty
+
+-- Module LXIV: Concrete Cartan Restricted Measure Bridge, Two-Zone Small-Field Peierls Variance Floor, and Bipartite Checkerboard L2 Transfer Contraction
+#check YangMillsBlueprint.PhysicalMechanism.Grand64ModuleLayer1CClosureAndLayer2FirewallCapstoneCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.Grand64ModuleLayer1CClosureAndLayer2FirewallCapstoneCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod64_concrete_matrix_stencil_bounds_and_restricted_lebesgue_weyl_normalization
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod64_two_zone_small_field_peierls_beta_independent_variance_and_cumulant_bounds
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod64_bipartite_checkerboard_coupled_transfer_l2_contraction
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod64_grand_64_module_layer1c_closure_vs_layer2_clay_horizon_capstone
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_64_module_layer1c_capstone_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
