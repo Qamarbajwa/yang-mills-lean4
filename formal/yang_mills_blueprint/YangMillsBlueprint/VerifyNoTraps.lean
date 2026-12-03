@@ -732,6 +732,7 @@ import YangMillsBlueprint.PhysicalMechanism.DobrushinMultiLinkOscillationContrac
 import YangMillsBlueprint.PhysicalMechanism.Grand68ModulePriorityLadderAndOSWightmanCapstone
 import YangMillsBlueprint.PhysicalMechanism.SupercriticalSchurSaddleZAMOLapseAndHerbstLuscherDamping
 import YangMillsBlueprint.PhysicalMechanism.ThreeRegimeHerbstMultipointOS0AndPatchedDLR352QuotientBridge
+import YangMillsBlueprint.PhysicalMechanism.FourDimBianchiOfBianchiMilnorRicciAndOttoReznikoffBridge
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2589,6 +2590,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod70_multipoint_os0_analyticity_factorial_growth_and_ratio_bound
   , ``YangMillsBlueprint.PhysicalMechanism.mod70_grand_70_module_three_regime_herbst_patched_dlr_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_three_regime_herbst_patched_dlr_352_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod71_four_dim_bianchi_of_bianchi_cyclic_cube_and_hypercube_cancellation
+  , ``YangMillsBlueprint.PhysicalMechanism.mod71_su3_milnor_ricci_killing_curvature_vs_noncompact_sl3_dichotomy
+  , ``YangMillsBlueprint.PhysicalMechanism.mod71_otto_reznikoff_subcritical_vs_supercritical_and_patched_dlr_stabilization
+  , ``YangMillsBlueprint.PhysicalMechanism.mod71_grand_71_module_bianchi_milnor_ricci_otto_reznikoff_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_bianchi_milnor_ricci_otto_reznikoff_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2921,6 +2927,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.Grand68ModulePriorityLadderAndOSWightmanCapstoneCert
   , ``YangMillsBlueprint.PhysicalMechanism.SupercriticalSchurSaddleZAMOLapseAndHerbstLuscherDampingCert
   , ``YangMillsBlueprint.PhysicalMechanism.ThreeRegimeHerbstMultipointOS0AndPatchedDLR352QuotientBridgeCert
+  , ``YangMillsBlueprint.PhysicalMechanism.FourDimBianchiOfBianchiMilnorRicciAndOttoReznikoffBridgeCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -5131,5 +5138,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod70_multipoint_os0_analyticity_factorial_growth_and_ratio_bound
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod70_grand_70_module_three_regime_herbst_patched_dlr_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_three_regime_herbst_patched_dlr_352_cert_nonempty
+
+-- Module LXXI: 4D Bianchi-of-Bianchi Hypercube Conservation, Compact SU(3) Milnor-Ricci Curvature Floor, and Otto-Reznikoff Patched DLR Stabilization
+#check YangMillsBlueprint.PhysicalMechanism.FourDimBianchiOfBianchiMilnorRicciAndOttoReznikoffBridgeCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.FourDimBianchiOfBianchiMilnorRicciAndOttoReznikoffBridgeCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod71_four_dim_bianchi_of_bianchi_cyclic_cube_and_hypercube_cancellation
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod71_su3_milnor_ricci_killing_curvature_vs_noncompact_sl3_dichotomy
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod71_otto_reznikoff_subcritical_vs_supercritical_and_patched_dlr_stabilization
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod71_grand_71_module_bianchi_milnor_ricci_otto_reznikoff_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_bianchi_milnor_ricci_otto_reznikoff_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

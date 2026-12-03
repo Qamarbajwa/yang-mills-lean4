@@ -1,0 +1,41 @@
+{
+  "probe_id": "probe_399_four_dim_bianchi_of_bianchi_milnor_ricci_otto_reznikoff_audit",
+  "module": "Module LXXI (FourDimBianchiOfBianchiMilnorRicciAndOttoReznikoffBridge.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "hypercube_batch_size": 65536,
+    "mean_nonabelian_3cube_bianchi_defect_norm": 5.07834863,
+    "max_4d_bianchi_of_bianchi_divergence_error": 5.551115123125783e-15,
+    "max_exact_potential_3cube_bianchi_error": 8.43769498715119e-15,
+    "su3_milnor_ricci_unit_scale": 1.5,
+    "all_compact_su3_milnor_ricci_positive": true,
+    "all_noncompact_sl3_milnor_ricci_negative": true,
+    "max_milnor_ricci_dual_cancellation_error": 0.0,
+    "ym297_otto_reznikoff_subcritical_lsi": 9.948036224236858e-05,
+    "ym297_otto_reznikoff_supercritical_lsi": -5.836181251552289e-05,
+    "all_patched_18beta_352_otto_reznikoff_positive_up_to_beta_19": true,
+    "patched_beta6_otto_reznikoff_retention_factor_7015_7744": 0.9058626033,
+    "patched_beta6_otto_reznikoff_factor_error": 0.0,
+    "elapsed_seconds": 0.186
+  },
+  "epistemic_ledger": {
+    "mod52Tier2SubPremiseAuditLedgerComplete": true,
+    "mod56AllLayer1FormalizationSeamsClosed": true,
+    "mod60AllLayer1BPlumbingGapsClosed": true,
+    "mod64AllLayer1CResidualSeamsClosed": true,
+    "mod68AllPriorityLadderMilestonesProved": true,
+    "mod69SupercriticalFlowZAMOHerbstLuscherDampingProved": true,
+    "mod70ThreeRegimeHerbstOS0AndPatchedDLR352Proved": true,
+    "mod71BianchiOfBianchiMilnorRicciAndOttoReznikoffProved": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "91eb7809b1d6d8da10b4cb0f9fb2538a5451096c1d457dbc11286c41f23f5686"
+}
