@@ -1,0 +1,44 @@
+{
+  "probe_id": "probe_410_mit_bag_pressure_balance_and_balaban_schur_rg_split_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.MITBagPressureBalanceAndTwoScaleBalabanSchurRGFluctuationSplit",
+  "module_roman": "LXXXII",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "lean_jobs_target": 4511,
+  "sorryAx_count": 0,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.1794,
+  "mit_bag_flux_tube_pressure_balance": {
+    "b_bag": 0.145,
+    "a_star_equilibrium": 1.25,
+    "sigma_min_analytic": 0.3625,
+    "sigma_min_grid": 0.3625,
+    "max_completion_of_square_error": 1.6653345369377348e-16,
+    "bag_floor_verified": true
+  },
+  "balaban_two_scale_schur_rg_split": {
+    "d_ir_bare": 2.4,
+    "a_uv_stiffness": 8.8,
+    "theta_rg_contraction_27_88": 0.3068181818181818,
+    "retained_fraction_61_88": 0.6931818181818181,
+    "ir_retained_floor_analytic": 1.6636363636363634,
+    "min_d_eff_grid": 1.6636363636363636,
+    "balaban_schur_floor_verified": true
+  },
+  "comoving_zamo_subcritical_tracking_window": {
+    "c_wave": 0.8426149773,
+    "v_flow": 1.4849242405,
+    "g_static_lab": -1.4950000000542223,
+    "max_tracking_drift_ratio": 0.95,
+    "min_g_comoving_window": 0.0692249999971023,
+    "zamo_window_verified": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "007f7ad1e03fcbd993fadbdcfae9532f3b6d945e2a2a03f810f08195faaecce5"
+}
