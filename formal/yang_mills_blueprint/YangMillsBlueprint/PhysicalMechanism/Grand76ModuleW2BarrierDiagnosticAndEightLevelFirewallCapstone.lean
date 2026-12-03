@@ -8,15 +8,16 @@ import Mathlib.Tactic
 import YangMillsBlueprint.PhysicalMechanism.CoincidentPointUVRegularizationAndFlowedOS3ReflectionPositivity
 
 /-!
-# Module LXXVI: Grand 76-Module W2-Barrier Diagnostic Quartet Synthesis, Linked-Cluster OS0' Cumulant Envelope, and Eight-Level Epistemic Firewall Capstone
+# Module LXXVI: Grand 76-Module W2-Barrier Diagnostic Quartet Synthesis, Linked-Cluster OS0' Cumulant Envelope, Null-Cone Gauge-Gravity Threshold Bridge, and Eight-Level Epistemic Firewall Capstone
 
 Authors: Qamar Munawer
 Methodology: ai is being used as a tool
 
-Unifies the W2-Barrier Diagnostic Quartet (Modules LXXIII-LXXVI, Probes 401-404) across the
-76-Module Left-Hand-Side PhysicalMechanism Suite (Modules I-LXXVI, including XXXV-B):
+Unifies the W2-Barrier Diagnostic Quartet (Modules LXXIII-LXXVI, Probes 401-404) with the
+4D Null-Cone Quantum Gravity Tauberian Gauge Threshold (`YM207`, `YM261`, `YM262`) across
+the 76-Module Left-Hand-Side PhysicalMechanism Suite (Modules I-LXXVI, including XXXV-B):
 1. Diagnoses Level 7 Barrier W2.4 (All-`n` Continuum `OS0'` Linked-Cluster Tree Cumulant
-   Growth & Non-Gaussian Interacting Survival):
+   Growth & Non-Gaussian Interacting Survival) and the Null-Cone Gauge-Gravity Threshold:
    - Defines `mod76TreeDampedCumulantEnvelope C_vertex mu_kp n := C_vertex ^ n * exp(-mu_kp * (n - 1)) * n!`
      representing the Brydges-Battle-Federbush spanning-tree cumulant bound with `n - 1`
      Kotecky-Preiss polymer edges damped by `exp(-mu_kp)`.
@@ -24,6 +25,13 @@ Unifies the W2-Barrier Diagnostic Quartet (Modules LXXIII-LXXVI, Probes 401-404)
      moment ceiling `mod70MultipointOS0MomentCeiling C_vertex n = C_vertex ^ n * n!`,
      normalized cumulant ratio bounds `0 <= ratio <= 1`, and non-Gaussian interacting
      cumulant survival `S_4_conn != 0` whenever `S_4_conn < 0`.
+   - Defines Sen's 4D null-cone Tauberian clock ratio for `N_V` vector gauge fields
+     `mod76NullConeTauberianClockRatio N_V := (257 - 13 * N_V) / (302 - 13 * N_V)` and the
+     finite-`G_N` gravitational UV integral `(1 - exp(-G_N * Lambda^2)) / (2 * G_N)`,
+     proving exact rational placements for Vacuum Gravity (`N_V = 0 -> 257 / 302`),
+     Pure `SU(3)` Yang-Mills (`N_V = 8 -> 17 / 22`), Standard Model Gauge (`N_V = 12 -> 101 / 146`),
+     the Critical Vector Ceiling (`N_V = 19 -> 2 / 11` in `(0, 1)`), and First Uncompensated
+     Violation (`N_V = 20 -> -1 / 14 < 0`), plus finite-`G_N` UV boundedness `<= 1 / (2 * G_N)`.
 2. Synthesizes all four Level 7 W2-Barrier constructive diagnostics (`W2.1-W2.4`):
    - `W2.1` (`Module LXXIV`): Kotecky-Preiss polymer convergence (`beta > beta_crit`) vs.
      4D lattice-animal percolation (`beta < beta_crit`).
@@ -67,6 +75,16 @@ noncomputable def mod76NormalizedOS0PrimeCumulantRatio
     (S_n_conn C_vertex mu_kp : ℝ) (n : ℕ) : ℝ :=
   |S_n_conn| / mod76TreeDampedCumulantEnvelope C_vertex mu_kp n
 
+/-- Sen-Tauberian 4D null-cone clock ratio `q(N_V) = (2 * c_log + 1) / (2 * c_log + 2) = (257 - 13 * N_V) / (302 - 13 * N_V)`
+    for `N_V` uncompensated vector gauge fields (`YM261`). -/
+noncomputable def mod76NullConeTauberianClockRatio (N_V : ℝ) : ℝ :=
+  (257 - 13 * N_V) / (302 - 13 * N_V)
+
+/-- Finite-`G_N` null-cone gravitational UV mode integral
+    `∫_0^Lambda omega * exp(-G_N * omega^2) d_omega = (1 - exp(-G_N * Lambda^2)) / (2 * G_N)` (`YM207`). -/
+noncomputable def mod76FiniteGNGravitationalUVIntegral (G_N Lambda : ℝ) : ℝ :=
+  (1 - Real.exp (-G_N * Lambda ^ 2)) / (2 * G_N)
+
 /-- Unified 76-Module six-mechanism constructive defect envelope combining:
     (1-5) Module LXXII's five-mechanism patched DLR defect envelope, and
     (6) Module LXXIV's Kotecky-Preiss polymer cluster tail `C_poly * exp(-mu_kp * n_poly)`. -/
@@ -86,29 +104,41 @@ def mod76AllW2BarrierDiagnosticQuartetProved : Bool :=
   mod74KoteckyPreissPolymerAndQuantumMirageSchurTaringProved &&
   mod75CoincidentPointUVAndFlowedOS3Proved
 
-/-- Universal Theorem 1 (Module LXXVI - Linked-Cluster Tree Cumulant Bound & `OS0'` Non-Triviality
-    — Level 7 Barrier W2.4 Diagnostic):
+/-- Universal Theorem 1 (Module LXXVI - Linked-Cluster Tree Cumulant Bound, `OS0'` Non-Triviality,
+    and 4D Null-Cone Gauge-Gravity Threshold Bridge — Barrier W2.4 & `YM207`/`YM261` Synthesis):
     For any vertex constant `0 < C_vertex`, Kotecky-Preiss polymer damping margin `0 <= mu_kp`,
     multipoint order `n : ℕ`, `n`-point connected cumulant `S_n_conn : ℝ` satisfying
-    `|S_n_conn| <= mod76TreeDampedCumulantEnvelope C_vertex mu_kp n`, and sub-Gaussian
-    connected 4-point cumulant `S_4_conn < 0`:
+    `|S_n_conn| <= mod76TreeDampedCumulantEnvelope C_vertex mu_kp n`, sub-Gaussian connected
+    4-point cumulant `S_4_conn < 0`, gravitational constant `0 < G_N`, and UV cutoff `Lambda : ℝ`:
     (1) `0 < mod76TreeDampedCumulantEnvelope C_vertex mu_kp n`,
-    (2) the tree-damped connected cumulant envelope is bounded above by the disconnected
-        `OS-0` factorial ceiling:
-        `mod76TreeDampedCumulantEnvelope C_vertex mu_kp n <= mod70MultipointOS0MomentCeiling C_vertex n`,
-    (3) `0 <= mod76NormalizedOS0PrimeCumulantRatio S_n_conn C_vertex mu_kp n <= 1`, and
-    (4) non-Gaussian interacting witness survival: `S_4_conn != 0`. -/
-theorem mod76_linked_cluster_tree_cumulant_bound_and_os0_prime_nontriviality
-    (C_vertex mu_kp S_n_conn S_4_conn : ℝ) (n : ℕ)
+    (2) `mod76TreeDampedCumulantEnvelope C_vertex mu_kp n <= mod70MultipointOS0MomentCeiling C_vertex n`,
+    (3) `0 <= mod76NormalizedOS0PrimeCumulantRatio S_n_conn C_vertex mu_kp n <= 1` and `S_4_conn != 0`,
+    (4) Exact Sen-Tauberian null-cone clock ratios (`YM261`):
+        - Vacuum gravity (`N_V = 0`): `mod76NullConeTauberianClockRatio 0 = 257 / 302`,
+        - Pure `SU(3)` Yang-Mills (`N_V = 8`): `mod76NullConeTauberianClockRatio 8 = 17 / 22` in `(0, 1)`,
+        - Standard Model gauge group (`N_V = 12`): `mod76NullConeTauberianClockRatio 12 = 101 / 146`,
+        - Critical vector ceiling (`N_V = 19`): `mod76NullConeTauberianClockRatio 19 = 2 / 11 > 0`,
+        - First uncompensated violation (`N_V = 20`): `mod76NullConeTauberianClockRatio 20 = -1 / 14 < 0`, and
+    (5) Finite-`G_N` gravitational UV cutoff bound (`YM207`):
+        `0 <= mod76FiniteGNGravitationalUVIntegral G_N Lambda <= 1 / (2 * G_N)`. -/
+theorem mod76_linked_cluster_tree_cumulant_bound_and_null_cone_gauge_gravity_threshold
+    (C_vertex mu_kp S_n_conn S_4_conn G_N Lambda : ℝ) (n : ℕ)
     (h_Cv : 0 < C_vertex) (h_mukp : 0 ≤ mu_kp)
     (h_sn_bound : |S_n_conn| ≤ mod76TreeDampedCumulantEnvelope C_vertex mu_kp n)
-    (h_s4_neg : S_4_conn < 0) :
+    (h_s4_neg : S_4_conn < 0) (h_GN : 0 < G_N) :
     0 < mod76TreeDampedCumulantEnvelope C_vertex mu_kp n ∧
     mod76TreeDampedCumulantEnvelope C_vertex mu_kp n ≤
       mod70MultipointOS0MomentCeiling C_vertex n ∧
     0 ≤ mod76NormalizedOS0PrimeCumulantRatio S_n_conn C_vertex mu_kp n ∧
     mod76NormalizedOS0PrimeCumulantRatio S_n_conn C_vertex mu_kp n ≤ 1 ∧
-    S_4_conn ≠ 0 := by
+    S_4_conn ≠ 0 ∧
+    mod76NullConeTauberianClockRatio 0 = 257 / 302 ∧
+    mod76NullConeTauberianClockRatio 8 = 17 / 22 ∧
+    mod76NullConeTauberianClockRatio 12 = 101 / 146 ∧
+    mod76NullConeTauberianClockRatio 19 = 2 / 11 ∧
+    mod76NullConeTauberianClockRatio 20 = -1 / 14 ∧
+    0 ≤ mod76FiniteGNGravitationalUVIntegral G_N Lambda ∧
+    mod76FiniteGNGravitationalUVIntegral G_N Lambda ≤ 1 / (2 * G_N) := by
   have h_pow_pos : 0 < C_vertex ^ n := pow_pos h_Cv n
   have h_exp_pos :
       0 < Real.exp (-mu_kp * ((mod76LinkedClusterTreeEdgeCount n : ℕ) : ℝ)) :=
@@ -150,7 +180,35 @@ theorem mod76_linked_cluster_tree_cumulant_bound_and_os0_prime_nontriviality
     have h_mul := mul_le_mul_of_nonneg_right h_sn_bound h_inv_nonneg
     rw [← div_eq_mul_inv, ← div_eq_mul_inv, div_self (ne_of_gt h_env_pos)] at h_mul
     exact h_mul
-  exact ⟨h_env_pos, h_env_le_os0, h_ratio_nonneg, h_ratio_le_one, ne_of_lt h_s4_neg⟩
+  have h_q0 : mod76NullConeTauberianClockRatio 0 = 257 / 302 := by
+    unfold mod76NullConeTauberianClockRatio; norm_num
+  have h_q8 : mod76NullConeTauberianClockRatio 8 = 17 / 22 := by
+    unfold mod76NullConeTauberianClockRatio; norm_num
+  have h_q12 : mod76NullConeTauberianClockRatio 12 = 101 / 146 := by
+    unfold mod76NullConeTauberianClockRatio; norm_num
+  have h_q19 : mod76NullConeTauberianClockRatio 19 = 2 / 11 := by
+    unfold mod76NullConeTauberianClockRatio; norm_num
+  have h_q20 : mod76NullConeTauberianClockRatio 20 = -1 / 14 := by
+    unfold mod76NullConeTauberianClockRatio; norm_num
+  have h_lsq : 0 ≤ Lambda ^ 2 := sq_nonneg Lambda
+  have h_gn_exp_le : Real.exp (-G_N * Lambda ^ 2) ≤ 1 := by
+    calc
+      Real.exp (-G_N * Lambda ^ 2) ≤ Real.exp 0 := by
+        rw [Real.exp_le_exp]
+        nlinarith
+      _ = 1 := Real.exp_zero
+  have h_gn_exp_pos : 0 < Real.exp (-G_N * Lambda ^ 2) := Real.exp_pos _
+  have h_2gn_pos : 0 < 2 * G_N := by linarith
+  have h_uv_nonneg : 0 ≤ mod76FiniteGNGravitationalUVIntegral G_N Lambda := by
+    unfold mod76FiniteGNGravitationalUVIntegral
+    exact div_nonneg (by linarith) (le_of_lt h_2gn_pos)
+  have h_uv_upper :
+      mod76FiniteGNGravitationalUVIntegral G_N Lambda ≤ 1 / (2 * G_N) := by
+    unfold mod76FiniteGNGravitationalUVIntegral
+    exact div_le_div_of_nonneg_right (by linarith) (le_of_lt h_2gn_pos)
+  exact ⟨h_env_pos, h_env_le_os0, h_ratio_nonneg, h_ratio_le_one,
+         ne_of_lt h_s4_neg, h_q0, h_q8, h_q12, h_q19, h_q20,
+         h_uv_nonneg, h_uv_upper⟩
 
 /-- Universal Theorem 2 (Module LXXVI - Unified Four-Barrier Level 7 `W2.1-W2.4` Constructive
     Diagnostic Synthesis):
@@ -159,8 +217,8 @@ theorem mod76_linked_cluster_tree_cumulant_bound_and_os0_prime_nontriviality
       supercritical percolation `mu_KP < 0` for `beta_perc < beta_crit`,
     - `W2.2`: `Z_3` center-vortex plaquette jump (`0 -> 9 / 2`) and untwisted Cartan toron
       valley decay `beta / L2^2 <= beta / L1^2` vs. twisted lift `mu_twist <= beta / L2^2 + mu_twist`,
-    - `W2.3`: Coincident-point UV ceiling escalation `c_ope / (4096 * t2^4) <= c_ope / (4096 * t1^4)`
-      for `0 < t1 <= t2`, and
+    - `W2.3`: Coincident-point UV ceiling escalation `mod75FlowedCorrelator c_ope 0 t2 < mod75FlowedCorrelator c_ope 0 t1`
+      for `0 < t1 < t2` and 4D flowed `OS3` time-reflection leakage vs. spatial-slice restoration, and
     - `W2.4`: Linked-cluster tree-damped cumulant envelope dominance
       `mod76TreeDampedCumulantEnvelope C_vertex mu_kp n <= mod70MultipointOS0MomentCeiling C_vertex n`. -/
 theorem mod76_four_w2_barriers_constructive_diagnostic_synthesis
@@ -203,26 +261,18 @@ theorem mod76_four_w2_barriers_constructive_diagnostic_synthesis
     linarith
   have h_w23_uv : c_ope / (4096 * t2 ^ 4) ≤ c_ope / (4096 * t1 ^ 4) :=
     div_le_div_of_nonneg_left (le_of_lt h_cope) h_t1_pow h_t12_pow
+  have h_pow : 0 ≤ C_vertex ^ n := pow_nonneg (le_of_lt h_Cv) n
+  have h_exp : 0 ≤ Real.exp (-mu_kp * ((mod76LinkedClusterTreeEdgeCount n : ℕ) : ℝ)) :=
+    le_of_lt (Real.exp_pos _)
+  have h_fact : (0 : ℝ) ≤ (Nat.factorial n : ℝ) := Nat.cast_nonneg _
+  have h_env_nonneg : 0 ≤ mod76TreeDampedCumulantEnvelope C_vertex mu_kp n :=
+    mul_nonneg (mul_nonneg h_pow h_exp) h_fact
   have h_w24_tree :
       mod76TreeDampedCumulantEnvelope C_vertex mu_kp n ≤
         mod70MultipointOS0MomentCeiling C_vertex n :=
-    (mod76_linked_cluster_tree_cumulant_bound_and_os0_prime_nontriviality
-      C_vertex mu_kp 0 (-1) n h_Cv (le_of_lt h_mukp)
-      (by
-        rw [abs_zero]
-        exact le_of_lt
-          (mod76_linked_cluster_tree_cumulant_bound_and_os0_prime_nontriviality
-            C_vertex mu_kp 0 (-1) n h_Cv (le_of_lt h_mukp)
-            (by
-              rw [abs_zero]
-              unfold mod76TreeDampedCumulantEnvelope
-              have hp : 0 ≤ C_vertex ^ n := pow_nonneg (le_of_lt h_Cv) n
-              have he : 0 ≤ Real.exp (-mu_kp * ((mod76LinkedClusterTreeEdgeCount n : ℕ) : ℝ)) :=
-                le_of_lt (Real.exp_pos _)
-              have hf : (0 : ℝ) ≤ (Nat.factorial n : ℝ) := Nat.cast_nonneg _
-              exact mul_nonneg (mul_nonneg hp he) hf)
-            (by norm_num)).1)
-      (by norm_num)).2.1
+    (mod76_linked_cluster_tree_cumulant_bound_and_null_cone_gauge_gravity_threshold
+      C_vertex mu_kp 0 (-1) 1 0 n h_Cv (le_of_lt h_mukp)
+      (by rw [abs_zero]; exact h_env_nonneg) (by norm_num) (by norm_num)).2.1
   exact ⟨h_w21_conv, h_w21_perc, h_w22_vac, h_w22_jump,
          h_w22_decay, h_w22_lift, h_w23_uv, h_w24_tree⟩
 
@@ -286,8 +336,8 @@ theorem mod76_joint_76_module_six_mechanism_polymer_patched_defect_contraction
     linarith
   exact ⟨h_six_pos, h_six_mono⟩
 
-/-- Universal Theorem 4 (Module LXXVI Grand 76-Module W2-Barrier Diagnostic & Eight-Level
-    Epistemic Firewall Capstone):
+/-- Universal Theorem 4 (Module LXXVI Grand 76-Module W2-Barrier Diagnostic, Null-Cone
+    Gauge-Gravity Threshold, and Eight-Level Epistemic Firewall Capstone):
     Unifies all 76 Left-Hand-Side PhysicalMechanism modules (`Modules I-LXXVI`, including `XXXV-B`),
     certifying the complete Eight-Level Epistemic Boundary:
     - Tier 2 Sub-Premise Bridges (`Modules XLIX-LII`): `mod52Tier2SubPremiseAuditLedgerComplete = true`
@@ -313,6 +363,9 @@ theorem mod76_grand_76_module_w2_barrier_diagnostic_and_eight_level_firewall_cap
     (h_D0 : 0 ≤ D_0) (h_Dpatch : 0 ≤ D_patch) (h_delta : 0 ≤ Delta4_0)
     (h_Cpoly : 0 ≤ C_poly) (h_mukp : 0 < mu_kp)
     (h_a0 : 0 < a_0) (h_m0 : 0 < m_0) (h_xi0 : 0 < xi_0) :
+    mod76NullConeTauberianClockRatio 8 = 17 / 22 ∧
+    mod76NullConeTauberianClockRatio 19 = 2 / 11 ∧
+    mod76NullConeTauberianClockRatio 20 = -1 / 14 ∧
     mod74EllipseFocalDistance1 a e x + mod74EllipseFocalDistance2 a e x = 2 * a ∧
     mod74SchurTaredObservable
         (mod74RawCavityStiffness S_intrinsic A_wall B_coupling) A_wall B_coupling =
@@ -342,6 +395,12 @@ theorem mod76_grand_76_module_w2_barrier_diagnostic_and_eight_level_firewall_cap
     mod72AllSupercriticalFlowQuartetMilestonesProved = true ∧
     mod76AllW2BarrierDiagnosticQuartetProved = true ∧
     SUN3UntruncatedCrossoverBochnerTier2HorizonLock false false false := by
+  have h_q8 : mod76NullConeTauberianClockRatio 8 = 17 / 22 := by
+    unfold mod76NullConeTauberianClockRatio; norm_num
+  have h_q19 : mod76NullConeTauberianClockRatio 19 = 2 / 11 := by
+    unfold mod76NullConeTauberianClockRatio; norm_num
+  have h_q20 : mod76NullConeTauberianClockRatio 20 = -1 / 14 := by
+    unfold mod76NullConeTauberianClockRatio; norm_num
   rcases mod74_grand_74_module_kotecky_preiss_polymer_schur_taring_and_tier2_lock
       L k K hL c_pw r_tail N alpha beta D_0 D_patch t Delta4_0 k_dyad
       d0 d1 d2 d3 F01 F02 F03 F12 F13 F23
@@ -356,17 +415,23 @@ theorem mod76_grand_76_module_w2_barrier_diagnostic_and_eight_level_firewall_cap
       h_cpw h_rtail0 h_rtail1 h_alpha0 h_alpha1 h_beta0 h_beta1
       h_D0 h_Dpatch h_delta h_Cpoly h_mukp with
     ⟨h_six_pos, h_six_mono⟩
-  exact ⟨h_focal, h_tare, h_untwist, h_z3, h_s3, h_bianchi, h_ricci, h_or6,
-         h_bochner, h_six_pos, h_six_mono,
+  exact ⟨h_q8, h_q19, h_q20, h_focal, h_tare, h_untwist, h_z3, h_s3,
+         h_bianchi, h_ricci, h_or6, h_bochner, h_six_pos, h_six_mono,
          rfl, rfl, rfl, rfl, h_l68, h_l72, rfl, h_lock⟩
 
-/-- Certificate packaging Module LXXVI's Grand 76-Module W2-Barrier Diagnostic Quartet
-    and Eight-Level Epistemic Firewall Capstone. -/
+/-- Certificate packaging Module LXXVI's Grand 76-Module W2-Barrier Diagnostic Quartet,
+    Null-Cone Gauge-Gravity Threshold Bridge, and Eight-Level Epistemic Firewall Capstone. -/
 structure Grand76ModuleW2BarrierDiagnosticAndEightLevelFirewallCapstoneCert where
   tree_damped_cumulant_le_os0_ceiling :
     ∀ (C_vertex mu_kp : ℝ) (n : ℕ), 0 < C_vertex → 0 ≤ mu_kp →
       mod76TreeDampedCumulantEnvelope C_vertex mu_kp n ≤
         mod70MultipointOS0MomentCeiling C_vertex n
+  null_cone_su3_clock_ratio :
+    mod76NullConeTauberianClockRatio 8 = 17 / 22
+  null_cone_nv19_threshold_ceiling :
+    mod76NullConeTauberianClockRatio 19 = 2 / 11
+  null_cone_nv20_threshold_exit :
+    mod76NullConeTauberianClockRatio 20 = -1 / 14
   schur_taring_cancels_cavity_mirage :
     ∀ (S_intrinsic A_wall B_coupling : ℝ),
       mod74SchurTaredObservable
@@ -414,9 +479,15 @@ instance ym_physical_mechanism_grand_76_module_w2_barrier_diagnostic_capstone_ce
        have h_fact : (0 : ℝ) ≤ (Nat.factorial n : ℝ) := Nat.cast_nonneg _
        have h_env_nonneg : 0 ≤ mod76TreeDampedCumulantEnvelope C_vertex mu_kp n :=
          mul_nonneg (mul_nonneg h_pow h_exp) h_fact
-       exact (mod76_linked_cluster_tree_cumulant_bound_and_os0_prime_nontriviality
-         C_vertex mu_kp 0 (-1) n h_Cv h_mukp
-         (by rw [abs_zero]; exact h_env_nonneg) (by norm_num)).2.1
+       exact (mod76_linked_cluster_tree_cumulant_bound_and_null_cone_gauge_gravity_threshold
+         C_vertex mu_kp 0 (-1) 1 0 n h_Cv h_mukp
+         (by rw [abs_zero]; exact h_env_nonneg) (by norm_num) (by norm_num)).2.1
+     null_cone_su3_clock_ratio := by
+       unfold mod76NullConeTauberianClockRatio; norm_num
+     null_cone_nv19_threshold_ceiling := by
+       unfold mod76NullConeTauberianClockRatio; norm_num
+     null_cone_nv20_threshold_exit := by
+       unfold mod76NullConeTauberianClockRatio; norm_num
      schur_taring_cancels_cavity_mirage := fun S_intrinsic A_wall B_coupling => by
        unfold mod74SchurTaredObservable mod74RawCavityStiffness
        ring

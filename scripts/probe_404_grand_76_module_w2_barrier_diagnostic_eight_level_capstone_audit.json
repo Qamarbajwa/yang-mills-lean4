@@ -7,6 +7,13 @@
   "dtype": "float64",
   "status": "PASS",
   "metrics": {
+    "null_cone_tauberian_q_vacuum_257_302": 0.8509933775,
+    "null_cone_tauberian_q_su3_17_22": 0.7727272727,
+    "null_cone_tauberian_q_sm12_101_146": 0.6917808219,
+    "null_cone_tauberian_q_nv19_ceiling_2_11": 0.1818181818,
+    "null_cone_tauberian_q_nv20_exit_minus_1_14": -0.0714285714,
+    "sub_threshold_nv_0_to_19_in_unit_window": true,
+    "all_finite_gn_uv_integrals_bounded_by_1_over_2gn": true,
     "w21_percolating_margin_negative": -1.2780538303,
     "w21_convergent_margin_positive": 1.8719461697,
     "w22_z3_twisted_plaquette_deficiency_9_half": 4.5,
@@ -79,7 +86,7 @@
         "os0_prime_cumulant_ratio": 0.2794871294
       }
     ],
-    "elapsed_seconds": 0.1973
+    "elapsed_seconds": 0.2191
   },
   "eight_level_epistemic_ledger": {
     "mod52Tier2SubPremiseAuditLedgerComplete": true,
@@ -98,5 +105,5 @@
     "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
     "phaseCContinuumR4WightmanMassGapReconstructionProved": false
   },
-  "sha256": "179c5c0f8173965ca1a137fe506ef5d3c6111367074adf19035cd4cd7883cf49"
+  "sha256": "fca2f7cf8cc929c2b4d418785528badb6de337baac21e48a9aa3aeff7a7f4494"
 }

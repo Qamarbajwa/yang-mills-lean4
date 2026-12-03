@@ -2617,7 +2617,7 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_kotecky_preiss_polymer_quantum_mirage_cert_nonempty
   , ``YangMillsBlueprint.PhysicalMechanism.mod75_grand_75_module_coincident_uv_flowed_os3_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_coincident_point_uv_flowed_os3_cert_nonempty
-  , ``YangMillsBlueprint.PhysicalMechanism.mod76_linked_cluster_tree_cumulant_bound_and_os0_prime_nontriviality
+  , ``YangMillsBlueprint.PhysicalMechanism.mod76_linked_cluster_tree_cumulant_bound_and_null_cone_gauge_gravity_threshold
   , ``YangMillsBlueprint.PhysicalMechanism.mod76_four_w2_barriers_constructive_diagnostic_synthesis
   , ``YangMillsBlueprint.PhysicalMechanism.mod76_joint_76_module_six_mechanism_polymer_patched_defect_contraction
   , ``YangMillsBlueprint.PhysicalMechanism.mod76_grand_76_module_w2_barrier_diagnostic_and_eight_level_firewall_capstone
@@ -5216,10 +5216,10 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod75_grand_75_module_coincident_uv_flowed_os3_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_coincident_point_uv_flowed_os3_cert_nonempty
 
--- Module LXXVI: Grand 76-Module W2-Barrier Diagnostic Quartet Synthesis, Linked-Cluster OS0' Cumulant Envelope, and Eight-Level Epistemic Firewall Capstone
+-- Module LXXVI: Grand 76-Module W2-Barrier Diagnostic Quartet Synthesis, Linked-Cluster OS0' Cumulant Envelope, Null-Cone Gauge-Gravity Threshold Bridge, and Eight-Level Epistemic Firewall Capstone
 #check YangMillsBlueprint.PhysicalMechanism.Grand76ModuleW2BarrierDiagnosticAndEightLevelFirewallCapstoneCert
 #check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.Grand76ModuleW2BarrierDiagnosticAndEightLevelFirewallCapstoneCert)
-#print axioms YangMillsBlueprint.PhysicalMechanism.mod76_linked_cluster_tree_cumulant_bound_and_os0_prime_nontriviality
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod76_linked_cluster_tree_cumulant_bound_and_null_cone_gauge_gravity_threshold
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod76_four_w2_barriers_constructive_diagnostic_synthesis
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod76_joint_76_module_six_mechanism_polymer_patched_defect_contraction
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod76_grand_76_module_w2_barrier_diagnostic_and_eight_level_firewall_capstone

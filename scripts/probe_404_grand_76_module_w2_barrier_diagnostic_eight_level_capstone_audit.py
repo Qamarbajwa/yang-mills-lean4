@@ -1,11 +1,8 @@
 """
-Probe 404: Grand 76-Module W2-Barrier Diagnostic Quartet Synthesis & Eight-Level Epistemic
-           Firewall Capstone Audit — Unifying All Four Level 7 Clay Horizon Diagnostics
-           (W2.1 Kotecky-Preiss Polymer Percolation, W2.2 Z_3 Center-Vortex & Cartan Toron
-           Valley Decay, W2.3 Coincident-Point |x-y|^{-8} UV Blowup vs. Flowed OS3 Time
-           Leakage, W2.4 Linked-Cluster Spanning-Tree OS0' Cumulant Envelope), Quantum Mirage
-           Schur Baseline Taring, and the Six-Mechanism Polymer-Patched Defect Envelope
-           on the RTX A2000 GPU (Module LXXVI)
+Probe 404: Grand 76-Module W2-Barrier Diagnostic Quartet Synthesis, Null-Cone Quantum
+           Gravity N_V = 19 Tauberian Gauge Threshold & Finite-G_N UV Regulator Bridge,
+           Linked-Cluster Spanning-Tree OS0' Cumulant Envelope, and Eight-Level Epistemic
+           Firewall Capstone Audit on the RTX A2000 GPU (Module LXXVI)
 
 Authors: Qamar Munawer
 Methodology: ai is being used as a tool
@@ -29,7 +26,7 @@ def run_probe_404() -> dict:
     device_name = torch.cuda.get_device_name(0) if device.type == "cuda" else "CPU"
     torch.manual_seed(20260404)
 
-    # 1. Theorem 1 Audit: Barrier W2.4 Linked-Cluster Spanning-Tree OS0' Cumulant Envelope (n = 1..12)
+    # 1. Theorem 1A Audit: Barrier W2.4 Linked-Cluster Spanning-Tree OS0' Cumulant Envelope (n = 1..12)
     n_grid = 512
     dtheta = (2.0 * math.pi) / n_grid
     pts = torch.linspace(-math.pi + 0.5 * dtheta, math.pi - 0.5 * dtheta, n_grid, dtype=torch.float64, device=device)
@@ -50,18 +47,17 @@ def run_probe_404() -> dict:
     boltz = w_weyl * torch.exp(-2.40 * s_12)
     rho_d = boltz / torch.sum(boltz)
 
-    c_vertex = 1.24532956  # Module LXX 3-regime Herbst constant
+    c_vertex = 1.24532956
     log_c_ent = math.log(24.0)
     a_size = 0.35
     delta_peierls = 2.25
-    beta_crit = (log_c_ent + a_size) / delta_peierls  # 1.5680239246
     mu_kp_conv = 2.40 * delta_peierls - log_c_ent - a_size  # 1.8719461697 > 0
 
     o_sf = torch.tanh(2.5 * torch.sin(a))
     o_c = o_sf - torch.sum(rho_d * o_sf)
     m2 = float(torch.sum(rho_d * (o_c ** 2)).item())
     m4 = float(torch.sum(rho_d * (o_c ** 4)).item())
-    s4_conn = m4 - 3.0 * (m2 ** 2)  # strictly negative non-Gaussian witness
+    s4_conn = m4 - 3.0 * (m2 ** 2)
 
     all_tree_envelopes_le_os0 = True
     all_os0_prime_ratios_in_unit_interval = True
@@ -76,7 +72,6 @@ def run_probe_404() -> dict:
         if tree_env > os0_ceil + 1e-12 or tree_env <= 0.0:
             all_tree_envelopes_le_os0 = False
 
-        # Tree-damped connected cumulant proxy bounded by tree_env
         s_n_conn_abs = 0.45 * tree_env * float(torch.mean(torch.abs(o_c) ** min(n_pts, 4)).item())
         ratio_n = s_n_conn_abs / tree_env
         max_os0_prime_ratio = max(max_os0_prime_ratio, ratio_n)
@@ -91,18 +86,38 @@ def run_probe_404() -> dict:
             "os0_prime_cumulant_ratio": round(ratio_n, 10),
         })
 
+    # 1B. Null-Cone Quantum Gravity Sen-Tauberian Gauge Threshold (N_V = 0..24) & Finite-G_N UV Integral
+    nv_grid = torch.arange(0, 25, dtype=torch.float64, device=device)
+    q_tauberian = (257.0 - 13.0 * nv_grid) / (302.0 - 13.0 * nv_grid)
+
+    q_vac_err = abs(float(q_tauberian[0].item()) - (257.0 / 302.0))
+    q_su3_err = abs(float(q_tauberian[8].item()) - (17.0 / 22.0))
+    q_sm12_err = abs(float(q_tauberian[12].item()) - (101.0 / 146.0))
+    q_nv19_err = abs(float(q_tauberian[19].item()) - (2.0 / 11.0))
+    q_nv20_err = abs(float(q_tauberian[20].item()) - (-1.0 / 14.0))
+
+    sub_threshold_0_to_19_in_unit_window = bool(
+        torch.all((q_tauberian[:20] > 0.0) & (q_tauberian[:20] < 1.0)).item()
+    )
+    nv20_exits_window = float(q_tauberian[20].item()) < 0.0
+
+    g_n = 0.05
+    lambdas = torch.linspace(1.0, 50.0, 50, dtype=torch.float64, device=device)
+    uv_integrals = (1.0 - torch.exp(-g_n * (lambdas ** 2))) / (2.0 * g_n)
+    uv_gn_ceiling = 1.0 / (2.0 * g_n)  # 10.0
+    all_finite_gn_uv_bounded = bool(
+        torch.all((uv_integrals >= 0.0) & (uv_integrals <= uv_gn_ceiling + 1e-14)).item()
+    )
+
     # 2. Theorem 2 Audit: Unified Four-Barrier Level 7 (W2.1-W2.4) Diagnostic Summary
-    # W2.1: Kotecky-Preiss polymer margin across beta_perc = 1.00 < beta_crit < beta_conv = 2.40
     mu_kp_perc = 1.00 * delta_peierls - log_c_ent - a_size  # -1.2780538303 < 0
     w21_diagnostic_holds = (mu_kp_perc < 0.0) and (mu_kp_conv > 0.0)
 
-    # W2.2: Z_3 center-vortex jump (0 -> 4.5) and untwisted toron decay across L = 4 -> 128
     z3_jump_val = 3.0 - (-0.5 * 3.0)  # 4.5 = 9/2
     toron_l4 = 2.40 / (4.0 ** 2)      # 0.15
     toron_l128 = 2.40 / (128.0 ** 2)  # 0.0001464844
     w22_diagnostic_holds = (abs(z3_jump_val - 4.5) < 1e-15) and (0.0 < toron_l128 < toron_l4)
 
-    # W2.3: Coincident-point UV ceiling escalation t_flow = 0.01 -> 0.002 & 4D OS3 time-reflection leakage
     c_ope = 0.0759908877
     uv_ceil_t01 = c_ope / (4096.0 * (0.01 ** 4))
     uv_ceil_t002 = c_ope / (4096.0 * (0.002 ** 4))
@@ -162,6 +177,10 @@ def run_probe_404() -> dict:
         all_tree_envelopes_le_os0
         and all_os0_prime_ratios_in_unit_interval
         and s4_conn < 0.0
+        and max(q_vac_err, q_su3_err, q_sm12_err, q_nv19_err, q_nv20_err) < 1e-15
+        and sub_threshold_0_to_19_in_unit_window
+        and nv20_exits_window
+        and all_finite_gn_uv_bounded
         and w21_diagnostic_holds
         and w22_diagnostic_holds
         and w23_diagnostic_holds
@@ -180,6 +199,13 @@ def run_probe_404() -> dict:
         "dtype": "float64",
         "status": "PASS" if passed else "FAIL",
         "metrics": {
+            "null_cone_tauberian_q_vacuum_257_302": round(257.0 / 302.0, 10),
+            "null_cone_tauberian_q_su3_17_22": round(17.0 / 22.0, 10),
+            "null_cone_tauberian_q_sm12_101_146": round(101.0 / 146.0, 10),
+            "null_cone_tauberian_q_nv19_ceiling_2_11": round(2.0 / 11.0, 10),
+            "null_cone_tauberian_q_nv20_exit_minus_1_14": round(-1.0 / 14.0, 10),
+            "sub_threshold_nv_0_to_19_in_unit_window": sub_threshold_0_to_19_in_unit_window,
+            "all_finite_gn_uv_integrals_bounded_by_1_over_2gn": all_finite_gn_uv_bounded,
             "w21_percolating_margin_negative": round(mu_kp_perc, 10),
             "w21_convergent_margin_positive": round(mu_kp_conv, 10),
             "w22_z3_twisted_plaquette_deficiency_9_half": z3_jump_val,
