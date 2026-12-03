@@ -1,0 +1,38 @@
+{
+  "probe_id": "probe_394_maximal_tree_gauge_fixing_flag_quotient_audit",
+  "module": "Module LXVI (FiniteLatticeMaximalTreeGaugeFixingAndWeylFlagQuotientJacobian.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64 / complex128",
+  "status": "PASS",
+  "metrics": {
+    "lattice_size_L": 4,
+    "total_sites_L4": 256,
+    "total_directed_links_4L4": 1024,
+    "maximal_spanning_tree_links_fixed_to_I3": 255,
+    "independent_non_tree_loop_links": 769,
+    "real_su3_tree_gauge_dofs_eliminated": 2040,
+    "real_su3_physical_loop_dofs_remaining": 6152,
+    "total_unoriented_plaquettes_verified": 1536,
+    "max_tree_link_identity_fixing_error": 2.8867593853717035e-15,
+    "max_4link_plaquette_trace_gauge_invariance_error": 1.5689930090205374e-14,
+    "max_4link_plaquette_adjoint_gauge_invariance_error": 2.3092638912203256e-14,
+    "max_pointwise_flag_coset_section_error": 1.509903313490213e-14,
+    "bochner_2d_cartan_integral": 0.010841420948,
+    "bochner_8d_flag_section_integral": 0.010841420948,
+    "bochner_flag_coset_section_discrepancy": 3.469446951953614e-18,
+    "elapsed_seconds": 6.6277
+  },
+  "priority_ladder_flags": {
+    "mod64AllLayer1CResidualSeamsClosed": true,
+    "mod65SU3HermitianUnitarityAndOSWightmanReconstructionProved": true,
+    "mod66MaximalTreeGaugeFixingAndFlagQuotientInvarianceProved": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "59768fb62049d7ef50d865293479800197da30b4833c46f6407e1c4451f86114"
+}

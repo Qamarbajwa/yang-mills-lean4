@@ -727,6 +727,7 @@ import YangMillsBlueprint.PhysicalMechanism.HasDerivAtFTC2DWeylTorusIntegralAndO
 import YangMillsBlueprint.PhysicalMechanism.ConcreteSU3MatrixCartanEmbeddingAndAnalyticMomentBounds
 import YangMillsBlueprint.PhysicalMechanism.ConcreteCartanProdMeasureTwoZonePeierlsAndCheckerboardTransfer
 import YangMillsBlueprint.PhysicalMechanism.SU3HermitianUnitarityAndOsterwalderSchraderWightmanReconstruction
+import YangMillsBlueprint.PhysicalMechanism.FiniteLatticeMaximalTreeGaugeFixingAndWeylFlagQuotientJacobian
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2559,6 +2560,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod65_fixed_scale_two_zone_checkerboard_instantiates_os_package
   , ``YangMillsBlueprint.PhysicalMechanism.mod65_master_su3_hermitian_unitarity_os_wightman_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_su3_hermitian_unitarity_os_wightman_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod66_telescopic_four_link_plaquette_gauge_invariance_and_tree_link_identity
+  , ``YangMillsBlueprint.PhysicalMechanism.mod66_maximal_spanning_tree_dof_reduction_and_l4_gauge_fixing
+  , ``YangMillsBlueprint.PhysicalMechanism.mod66_su3_flag_manifold_coset_section_bochner_invariance
+  , ``YangMillsBlueprint.PhysicalMechanism.mod66_master_maximal_tree_gauge_fixing_flag_quotient_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_maximal_tree_gauge_fixing_flag_quotient_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2886,6 +2892,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.ConcreteSU3MatrixCartanEmbeddingAndAnalyticMomentBoundsCert
   , ``YangMillsBlueprint.PhysicalMechanism.Grand64ModuleLayer1CClosureAndLayer2FirewallCapstoneCert
   , ``YangMillsBlueprint.PhysicalMechanism.SU3HermitianUnitarityAndOsterwalderSchraderWightmanReconstructionCert
+  , ``YangMillsBlueprint.PhysicalMechanism.FiniteLatticeMaximalTreeGaugeFixingAndWeylFlagQuotientJacobianCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -5051,5 +5058,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod65_fixed_scale_two_zone_checkerboard_instantiates_os_package
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod65_master_su3_hermitian_unitarity_os_wightman_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_su3_hermitian_unitarity_os_wightman_cert_nonempty
+
+-- Module LXVI: Finite-Lattice Maximal-Tree Gauge Fixing, Telescopic 4-Link Plaquette Invariance, and SU(3)/T^2 Flag-Manifold Class-Function Bochner Equivalence
+#check YangMillsBlueprint.PhysicalMechanism.FiniteLatticeMaximalTreeGaugeFixingAndWeylFlagQuotientJacobianCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.FiniteLatticeMaximalTreeGaugeFixingAndWeylFlagQuotientJacobianCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod66_telescopic_four_link_plaquette_gauge_invariance_and_tree_link_identity
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod66_maximal_spanning_tree_dof_reduction_and_l4_gauge_fixing
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod66_su3_flag_manifold_coset_section_bochner_invariance
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod66_master_maximal_tree_gauge_fixing_flag_quotient_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_maximal_tree_gauge_fixing_flag_quotient_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
