@@ -1,0 +1,48 @@
+{
+  "probe_id": "probe_420_grand_92_module_cern_qgp_confinement_eleven_level_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Grand92ModuleCERNBenchmarkedQGPConfinementAndElevenLevelFirewallCapstone",
+  "module_roman": "XCII",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "lean_jobs_target": 4521,
+  "sorryAx_count": 0,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.1837,
+  "cern_benchmark_file": "cern_lhc_qgp_confinement_benchmark.json",
+  "crossover_nf_2plus1_audit": {
+    "t_ch_mev": 156.5,
+    "crossover_width_mev": 18.0,
+    "peak_susceptibility_env": 1.0,
+    "smooth_bounded_in_0_1": true,
+    "clay_millennium_nf0_strictly_separated": true
+  },
+  "integrated_cern_metrics": {
+    "oo_sequential_upsilon_ok": true,
+    "calibrated_mit_bag_sigma_gev2": 0.18,
+    "calibrated_sqrt_sigma_mev": 424.26,
+    "kss_bound_1_over_4pi": 0.079577,
+    "cms_alpha_s_mz": 0.1176,
+    "su3_odderon_casimir_40_over_3": 13.333333
+  },
+  "eleven_level_epistemic_ledger": {
+    "level_1_mod52_tier2_bridges": true,
+    "level_2_mod56_layer1a_seams": true,
+    "level_3_mod60_layer1b_plumbing": true,
+    "level_4_mod64_layer1c_seams": true,
+    "level_5_mod68_priority_ladder": true,
+    "level_6_mod72_supercritical_flow": true,
+    "level_7_mod76_w2_barriers": true,
+    "level_8_mod80_qg_heron_plasma": true,
+    "level_9_mod84_quartet21_bag_zamo_stokes": true,
+    "level_10_mod88_quartet22_nasa_mhd_thermo": true,
+    "level_11_mod92_quartet23_cern_qgp_confinement": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "6dc0eb88bd64c7d9ed1031e38edb51a3fe4a4663476b6930dee481449f48cfc4"
+}
