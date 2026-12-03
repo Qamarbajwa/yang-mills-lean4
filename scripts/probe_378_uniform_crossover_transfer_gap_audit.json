@@ -1,0 +1,93 @@
+{
+  "probe_id": "probe_378_uniform_crossover_transfer_gap_audit",
+  "module": "Module L (UniformCrossoverTransferGap.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "schur_saddle_floor": 1.062228454,
+    "lsi_contraction_reciprocal": 0.9414170711,
+    "reciprocity_error": 1.1102230246251565e-16,
+    "schur_hessian_kernel_range": [
+      0.0,
+      0.2926037489
+    ],
+    "max_schur_envelope_excess": 0.0,
+    "chamber_wall_schur_kernel_max": 0.0,
+    "crossover_gamma_range": [
+      0.0833333333,
+      0.9722222222
+    ],
+    "uniform_crossover_mass_gap_floor": 0.028170877,
+    "max_envelope_monotonicity_violation": -5.949668222563532e-17,
+    "rho_dlr_normalization_error": 0.0,
+    "all_bochner_transfer_bounds_hold": true,
+    "sample_volume_transfer_checks": [
+      {
+        "L": 4,
+        "t": 1,
+        "bochner_E_Ct": 1.3486409592,
+        "crossover_envelope_upper_bound": 1.4268078759,
+        "margin": 0.0781669167
+      },
+      {
+        "L": 4,
+        "t": 2,
+        "bochner_E_Ct": 1.2043031378,
+        "crossover_envelope_upper_bound": 1.2898940587,
+        "margin": 0.0855909209
+      },
+      {
+        "L": 4,
+        "t": 4,
+        "bochner_E_Ct": 0.966930897,
+        "crossover_envelope_upper_bound": 1.054219709,
+        "margin": 0.087288812
+      },
+      {
+        "L": 4,
+        "t": 8,
+        "bochner_E_Ct": 0.6333696017,
+        "crossover_envelope_upper_bound": 0.7041826313,
+        "margin": 0.0708130296
+      },
+      {
+        "L": 6,
+        "t": 1,
+        "bochner_E_Ct": 1.3486409592,
+        "crossover_envelope_upper_bound": 1.4268078759,
+        "margin": 0.0781669167
+      },
+      {
+        "L": 6,
+        "t": 2,
+        "bochner_E_Ct": 1.2043031378,
+        "crossover_envelope_upper_bound": 1.2898940587,
+        "margin": 0.0855909209
+      },
+      {
+        "L": 6,
+        "t": 4,
+        "bochner_E_Ct": 0.966930897,
+        "crossover_envelope_upper_bound": 1.054219709,
+        "margin": 0.087288812
+      },
+      {
+        "L": 6,
+        "t": 8,
+        "bochner_E_Ct": 0.6333696017,
+        "crossover_envelope_upper_bound": 0.7041826313,
+        "margin": 0.0708130296
+      }
+    ],
+    "elapsed_seconds": 0.2299
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "f59440bc709b7e2efe9e536f61be57a8f077113b0ac3927439f3770d25d5f9f6"
+}

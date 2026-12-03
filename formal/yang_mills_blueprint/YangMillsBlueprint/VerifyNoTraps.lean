@@ -711,6 +711,7 @@ import YangMillsBlueprint.PhysicalMechanism.DyadicProjectiveConsistencyAndProkho
 import YangMillsBlueprint.PhysicalMechanism.OsterwalderSchraderReflectionPositivityAndWightmanSemigroupBridgeBochner
 import YangMillsBlueprint.PhysicalMechanism.Grand48ModuleConstructiveContinuumBridgeAndPoincareMassShellCapstoneBochner
 import YangMillsBlueprint.PhysicalMechanism.UntruncatedWeylHaarEquivalence
+import YangMillsBlueprint.PhysicalMechanism.UniformCrossoverTransferGap
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2463,6 +2464,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod49_ym234_gauge_field_pullback_untruncated_dlr_and_complement_invariance
   , ``YangMillsBlueprint.PhysicalMechanism.mod49_s3_unit_norm_and_untruncated_weyl_bridge_synthesis
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_untruncated_weyl_haar_equivalence_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod50_cosine_hessian_saddle_curvature_and_schur_floor
+  , ``YangMillsBlueprint.PhysicalMechanism.mod50_two_regime_crossover_transfer_gap_and_character_peierls_bridge
+  , ``YangMillsBlueprint.PhysicalMechanism.mod50_bochner_untruncated_crossover_covariance_contraction
+  , ``YangMillsBlueprint.PhysicalMechanism.mod50_master_uniform_crossover_transfer_gap_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_uniform_crossover_transfer_gap_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2774,6 +2780,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismOsterwalderSchraderAndWightmanSemigroupCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismGrand48ModuleConstructiveContinuumAndPoincareCert
   , ``YangMillsBlueprint.PhysicalMechanism.UntruncatedWeylHaarEquivalenceCert
+  , ``YangMillsBlueprint.PhysicalMechanism.UniformCrossoverTransferGapCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4795,5 +4802,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod49_ym234_gauge_field_pullback_untruncated_dlr_and_complement_invariance
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod49_s3_unit_norm_and_untruncated_weyl_bridge_synthesis
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_untruncated_weyl_haar_equivalence_cert_nonempty
+
+-- Module L: Uniform Crossover Transfer Gap and Cosine-Hessian Saddle Comparison
+#check YangMillsBlueprint.PhysicalMechanism.UniformCrossoverTransferGapCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.UniformCrossoverTransferGapCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod50_cosine_hessian_saddle_curvature_and_schur_floor
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod50_two_regime_crossover_transfer_gap_and_character_peierls_bridge
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod50_bochner_untruncated_crossover_covariance_contraction
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod50_master_uniform_crossover_transfer_gap_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_uniform_crossover_transfer_gap_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
