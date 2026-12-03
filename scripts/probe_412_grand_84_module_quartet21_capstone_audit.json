@@ -1,0 +1,34 @@
+{
+  "probe_id": "probe_412_grand_84_module_quartet21_capstone_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Grand84ModuleSchurBagBalabanStokesAndNineLevelFirewallCapstone",
+  "module_roman": "LXXXIV",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "lean_jobs_target": 4513,
+  "sorryAx_count": 0,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.1647,
+  "quartet21_metrics": {
+    "schur_bag_closed_floor": 0.81,
+    "schur_bag_qgp_attenuated": 0.01653061224489796,
+    "mit_bag_sigma_min": 0.3625,
+    "balaban_schur_ir_retained_floor": 1.6636363636363634,
+    "static_lab_lapse_neg": -1.4950000000542223,
+    "comoving_zamo_lapse_pos": 0.7099999999702795,
+    "concentric_wilson_nesting_and_bag_bound": true
+  },
+  "quartet21_ledger": {
+    "mod81_schur_bag_confinement_and_universal_zamo_proved": true,
+    "mod82_mit_bag_pressure_balance_and_balaban_schur_rg_proved": true,
+    "mod83_nonabelian_stokes_and_concentric_nesting_proved": true,
+    "mod84_quartet21_capstone_proved": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "88692d79e2537f7247bb74c6ff5074b0cdf93e9af3007b8cbf3a4f40b79b829c"
+}
