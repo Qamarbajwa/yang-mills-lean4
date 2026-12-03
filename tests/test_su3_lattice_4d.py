@@ -136,3 +136,24 @@ def test_gradient_flow_scale_t0_w0_4d() -> None:
     assert flow["monotone_e_smoothing"] is True
     assert flow["e_final"] < flow["e_initial"]
     assert flow["f_max_t2_e"] > 0.0
+
+
+def test_topological_charge_exact_gauge_invariance_and_connected_susceptibility() -> None:
+    from ymmg.su3_lattice_4d import measure_plaquette_dual_topological_density_4d
+
+    torch.manual_seed(512)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    L = 4
+    u = project_to_su3(torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.complex128, device=device))
+    u_gauged = apply_random_gauge_transform_4d(u)
+
+    q1, qsq1 = measure_plaquette_dual_topological_density_4d(u)
+    q2, qsq2 = measure_plaquette_dual_topological_density_4d(u_gauged)
+    assert abs(q1 - q2) < 1e-12
+    assert abs(qsq1 - qsq2) < 1e-13
+    assert qsq1 > 0.0
+
+    u_cold = cold_start_su3_4d(L, device)
+    q_cold, qsq_cold = measure_plaquette_dual_topological_density_4d(u_cold)
+    assert abs(q_cold) < 1e-15
+    assert abs(qsq_cold) < 1e-15

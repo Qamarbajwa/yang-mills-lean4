@@ -400,3 +400,38 @@ def measure_gradient_flow_scale_t0_w0_4d(
         "w0_est": round(math.sqrt(w0_sq_est), 6) if w0_sq_est is not None else None,
         "monotone_e_smoothing": all(e_vals[i + 1] < e_vals[i] for i in range(len(e_vals) - 1)),
     }
+
+
+def measure_plaquette_dual_topological_density_4d(u: torch.Tensor) -> Tuple[float, float]:
+    """
+    Computes the gauge-invariant 4D dual-plaquette Pontryagin topological charge proxy:
+      q(x) = (1 / (4 * pi^2)) * Re Tr [
+          F_{01}(x) F_{23}(x) - F_{02}(x) F_{13}(x) + F_{03}(x) F_{12}(x)
+      ]
+    with F_{mu,nu}(x) = (U_{mu,nu}(x) - U_{mu,nu}^dag(x)) / (2i).
+    Returns (Q_total, q_squared_mean).
+    """
+    plaq_dict: Dict[Tuple[int, int], torch.Tensor] = {}
+    for mu in range(4):
+        u_mu = u[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            u_nu = u[..., nu, :, :]
+            u_nu_shift_mu = torch.roll(u_nu, shifts=-1, dims=mu)
+            u_mu_shift_nu = torch.roll(u_mu, shifts=-1, dims=nu)
+            plaq = (
+                u_mu
+                @ u_nu_shift_mu
+                @ u_mu_shift_nu.conj().transpose(-1, -2)
+                @ u_nu.conj().transpose(-1, -2)
+            )
+            f_munu = (plaq - plaq.conj().transpose(-1, -2)) / 2j
+            plaq_dict[(mu, nu)] = f_munu
+
+    term_01_23 = torch.diagonal(plaq_dict[(0, 1)] @ plaq_dict[(2, 3)], dim1=-2, dim2=-1).real.sum(dim=-1)
+    term_02_13 = torch.diagonal(plaq_dict[(0, 2)] @ plaq_dict[(1, 3)], dim1=-2, dim2=-1).real.sum(dim=-1)
+    term_03_12 = torch.diagonal(plaq_dict[(0, 3)] @ plaq_dict[(1, 2)], dim1=-2, dim2=-1).real.sum(dim=-1)
+
+    q_site = (term_01_23 - term_02_13 + term_03_12) / (4.0 * (math.pi**2))
+    q_total = float(q_site.sum().item())
+    q_sq_mean = float((q_site**2).mean().item())
+    return q_total, q_sq_mean

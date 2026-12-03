@@ -1,0 +1,80 @@
+{
+  "probe_id": "probe_425_native_su3_4d_connected_covariance_susceptibility_and_topology_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DWilsonConnectedCovarianceAndSusceptibilityBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 4.6092,
+  "multi_beta_covariance_and_susceptibilities": [
+    {
+      "beta": 1.5,
+      "mean_plaquette": 0.172546,
+      "mean_wilson_action_4d": 1906.4529,
+      "action_susceptibility_var": 14562.378927,
+      "diag_covariance_identity_err": 8.039933163672686e-10,
+      "polyakov_susceptibility": 0.11058457,
+      "topological_susceptibility_chi_t": 0.00061714,
+      "cov_0pp_2pp": 0.000694082,
+      "cov_symmetry_err": 0.0,
+      "polarization_diff_sq_mean": 0.03256306,
+      "polarization_sum_sq_mean": 0.03400169,
+      "verified": true
+    },
+    {
+      "beta": 4.0,
+      "mean_plaquette": 0.531331,
+      "mean_wilson_action_4d": 2879.4995,
+      "action_susceptibility_var": 60481.361682,
+      "diag_covariance_identity_err": 2.0081643015146255e-09,
+      "polyakov_susceptibility": 0.43882351,
+      "topological_susceptibility_chi_t": 0.00033829,
+      "cov_0pp_2pp": 0.0001252873,
+      "cov_symmetry_err": 0.0,
+      "polarization_diff_sq_mean": 0.27973295,
+      "polarization_sum_sq_mean": 0.29830742,
+      "verified": true
+    },
+    {
+      "beta": 5.6,
+      "mean_plaquette": 0.676538,
+      "mean_wilson_action_4d": 2782.2921,
+      "action_susceptibility_var": 58301.178369,
+      "diag_covariance_identity_err": 2.5320332497358322e-09,
+      "polyakov_susceptibility": 0.31595972,
+      "topological_susceptibility_chi_t": 0.00022272,
+      "cov_0pp_2pp": 0.0002034256,
+      "cov_symmetry_err": 0.0,
+      "polarization_diff_sq_mean": 0.45266612,
+      "polarization_sum_sq_mean": 0.45928071,
+      "verified": true
+    },
+    {
+      "beta": 6.0,
+      "mean_plaquette": 0.698213,
+      "mean_wilson_action_4d": 2781.2714,
+      "action_susceptibility_var": 78093.004976,
+      "diag_covariance_identity_err": 8.294591680169106e-10,
+      "polyakov_susceptibility": 0.3350534,
+      "topological_susceptibility_chi_t": 0.00040685,
+      "cov_0pp_2pp": -7.81948e-05,
+      "cov_symmetry_err": 0.0,
+      "polarization_diff_sq_mean": 0.47133445,
+      "polarization_sum_sq_mean": 0.50295027,
+      "verified": true
+    }
+  ],
+  "all_variances_nonneg": true,
+  "all_cov_symm": true,
+  "topological_gradient_flow_uv_smoothing": {
+    "q_sq_mean_before_flow": 0.00029399,
+    "q_sq_mean_after_8_steps": 0.00014905,
+    "topological_uv_smoothing_holds": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "f91a1e5c8b74bc124123319a1c5446bf4c68e0de8e95271b1b4593bbe95f2d10"
+}
