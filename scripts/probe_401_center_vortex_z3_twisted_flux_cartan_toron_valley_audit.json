@@ -1,0 +1,95 @@
+{
+  "probe_id": "probe_401_center_vortex_z3_twisted_flux_cartan_toron_valley_audit",
+  "module": "Module LXXIII (CenterVortexZ3TwistedFluxAndCartanToronValleyLift.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64 / complex128",
+  "status": "PASS",
+  "metrics": {
+    "max_z3_center_matrix_commutator_z1_error": 1.1102230246251565e-16,
+    "max_z3_center_matrix_commutator_z2_error": 1.1102230246251565e-16,
+    "max_center_trace_scaling_error": 8.916023036845937e-16,
+    "untwisted_vacuum_plaquette_deficiency": 0.0,
+    "z3_twisted_vacuum_plaquette_deficiency_9_half": 4.5,
+    "all_untwisted_toron_curvatures_decay_toward_zero": true,
+    "all_twisted_toron_curvatures_bounded_below_by_mu": true,
+    "all_bochner_z3_vortex_suppression_bounds_hold": true,
+    "toron_valley_L_scaling_profiles": [
+      {
+        "L": 4,
+        "untwisted_toron_curvature_beta_over_L2": 0.15,
+        "twisted_lifted_curvature": 0.4,
+        "twist_gap_difference": 0.25
+      },
+      {
+        "L": 8,
+        "untwisted_toron_curvature_beta_over_L2": 0.0375,
+        "twisted_lifted_curvature": 0.2875,
+        "twist_gap_difference": 0.25
+      },
+      {
+        "L": 16,
+        "untwisted_toron_curvature_beta_over_L2": 0.009375,
+        "twisted_lifted_curvature": 0.259375,
+        "twist_gap_difference": 0.25
+      },
+      {
+        "L": 32,
+        "untwisted_toron_curvature_beta_over_L2": 0.00234375,
+        "twisted_lifted_curvature": 0.25234375,
+        "twist_gap_difference": 0.25
+      },
+      {
+        "L": 64,
+        "untwisted_toron_curvature_beta_over_L2": 0.0005859375,
+        "twisted_lifted_curvature": 0.2505859375,
+        "twist_gap_difference": 0.25
+      },
+      {
+        "L": 128,
+        "untwisted_toron_curvature_beta_over_L2": 0.0001464844,
+        "twisted_lifted_curvature": 0.2501464844,
+        "twist_gap_difference": 0.25
+      }
+    ],
+    "vortex_bochner_suppression_profiles": [
+      {
+        "beta": 0.5,
+        "bochner_center_vortex_boltzmann_integral": 0.015717595080732276,
+        "exp_minus_9_half_beta_bound": 0.10539922456186433
+      },
+      {
+        "beta": 1.5,
+        "bochner_center_vortex_boltzmann_integral": 3.440521555833402e-05,
+        "exp_minus_9_half_beta_bound": 0.0011708796207911744
+      },
+      {
+        "beta": 2.55,
+        "bochner_center_vortex_boltzmann_integral": 1.517723168537287e-07,
+        "exp_minus_9_half_beta_bound": 1.0386538139003796e-05
+      },
+      {
+        "beta": 5.7,
+        "bochner_center_vortex_boltzmann_integral": 4.1263899149173715e-14,
+        "exp_minus_9_half_beta_bound": 7.250142442598514e-12
+      }
+    ],
+    "elapsed_seconds": 5.2616
+  },
+  "epistemic_ledger": {
+    "mod52Tier2SubPremiseAuditLedgerComplete": true,
+    "mod56AllLayer1FormalizationSeamsClosed": true,
+    "mod60AllLayer1BPlumbingGapsClosed": true,
+    "mod64AllLayer1CResidualSeamsClosed": true,
+    "mod68AllPriorityLadderMilestonesProved": true,
+    "mod72AllSupercriticalFlowQuartetMilestonesProved": true,
+    "mod73CenterVortexZ3TwistedFluxAndToronValleyProved": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "ebd288fa5db3b9affb4113140804367df8aeaa74201190b966ee6859146f8987"
+}

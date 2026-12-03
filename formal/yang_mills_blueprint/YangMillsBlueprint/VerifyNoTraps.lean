@@ -734,6 +734,7 @@ import YangMillsBlueprint.PhysicalMechanism.SupercriticalSchurSaddleZAMOLapseAnd
 import YangMillsBlueprint.PhysicalMechanism.ThreeRegimeHerbstMultipointOS0AndPatchedDLR352QuotientBridge
 import YangMillsBlueprint.PhysicalMechanism.FourDimBianchiOfBianchiMilnorRicciAndOttoReznikoffBridge
 import YangMillsBlueprint.PhysicalMechanism.Grand72ModuleSupercriticalFlowAndSevenLevelEpistemicCapstone
+import YangMillsBlueprint.PhysicalMechanism.CenterVortexZ3TwistedFluxAndCartanToronValleyLift
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2601,6 +2602,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod72_joint_72_module_five_mechanism_patched_dlr_defect_contraction
   , ``YangMillsBlueprint.PhysicalMechanism.mod72_grand_72_module_supercritical_flow_and_seven_level_epistemic_firewall_capstone
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_72_module_supercritical_flow_capstone_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod73_su3_center_matrix_commutativity_and_z3_twisted_plaquette_action_jump
+  , ``YangMillsBlueprint.PhysicalMechanism.mod73_untwisted_cartan_toron_valley_degeneracy_vs_twisted_gap_lift
+  , ``YangMillsBlueprint.PhysicalMechanism.mod73_bochner_center_vortex_boltzmann_suppression_bound
+  , ``YangMillsBlueprint.PhysicalMechanism.mod73_grand_73_module_center_vortex_toron_valley_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_center_vortex_z3_twisted_toron_valley_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2935,6 +2941,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.ThreeRegimeHerbstMultipointOS0AndPatchedDLR352QuotientBridgeCert
   , ``YangMillsBlueprint.PhysicalMechanism.FourDimBianchiOfBianchiMilnorRicciAndOttoReznikoffBridgeCert
   , ``YangMillsBlueprint.PhysicalMechanism.Grand72ModuleSupercriticalFlowAndSevenLevelEpistemicCapstoneCert
+  , ``YangMillsBlueprint.PhysicalMechanism.CenterVortexZ3TwistedFluxAndCartanToronValleyLiftCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -5163,5 +5170,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod72_joint_72_module_five_mechanism_patched_dlr_defect_contraction
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod72_grand_72_module_supercritical_flow_and_seven_level_epistemic_firewall_capstone
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_72_module_supercritical_flow_capstone_cert_nonempty
+
+-- Module LXXIII: SU(3) Z_3 Center-Vortex Twisted Plaquette Flux, Flat Cartan Toron Valley Scaling, and Bochner Vortex Suppression
+#check YangMillsBlueprint.PhysicalMechanism.CenterVortexZ3TwistedFluxAndCartanToronValleyLiftCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.CenterVortexZ3TwistedFluxAndCartanToronValleyLiftCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod73_su3_center_matrix_commutativity_and_z3_twisted_plaquette_action_jump
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod73_untwisted_cartan_toron_valley_degeneracy_vs_twisted_gap_lift
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod73_bochner_center_vortex_boltzmann_suppression_bound
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod73_grand_73_module_center_vortex_toron_valley_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_center_vortex_z3_twisted_toron_valley_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
