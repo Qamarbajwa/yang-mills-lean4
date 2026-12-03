@@ -222,3 +222,40 @@ def test_variational_gevp_3loop_basis_gauge_invariance_and_psd_4d() -> None:
     assert gevp_res["c0_min_eig"] >= -1e-14
     assert gevp_res["c0_trace"] > 0.0
     assert gevp_res["c0_psd_and_contraction_verified"] is True
+
+
+def test_spatial_ape_smearing_time_reflection_commutativity_and_hyperbolic_flow_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        apply_euclidean_time_reflection_4d,
+        apply_spatial_ape_geodesic_smearing_4d,
+        measure_spatial_3loop_basis_time_slices_4d,
+        measure_su3_geodesic_and_hyperbolic_flow_trajectory_4d,
+    )
+
+    torch.manual_seed(1111)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    L = 4
+    u = project_to_su3(torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.complex128, device=device))
+
+    lhs = apply_spatial_ape_geodesic_smearing_4d(
+        apply_euclidean_time_reflection_4d(u), alpha_smear=0.25, n_steps=2
+    )
+    rhs = apply_euclidean_time_reflection_4d(
+        apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=0.25, n_steps=2)
+    )
+    comm_err = float(torch.max(torch.abs(lhs - rhs)).item())
+    assert comm_err < 1e-13
+
+    u_gauged = apply_random_gauge_transform_4d(u)
+    b1 = measure_spatial_3loop_basis_time_slices_4d(
+        apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=0.25, n_steps=1)
+    )
+    b2 = measure_spatial_3loop_basis_time_slices_4d(
+        apply_spatial_ape_geodesic_smearing_4d(u_gauged, alpha_smear=0.25, n_steps=1)
+    )
+    assert float(torch.max(torch.abs(b1 - b2)).item()) < 1e-13
+
+    traj = measure_su3_geodesic_and_hyperbolic_flow_trajectory_4d(u, dt=0.02, n_steps=6)
+    assert traj["chordal_monotone_contraction"] is True
+    assert traj["hyperbolic_inward_rg_drift_monotone"] is True
+    assert traj["geodesic_arc_strictly_increasing"] is True

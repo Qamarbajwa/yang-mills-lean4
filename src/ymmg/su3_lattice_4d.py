@@ -646,3 +646,109 @@ def measure_variational_gevp_correlator_matrix_4d(
             and all(d >= -1e-14 for d in rayleigh_deficits)
         ),
     }
+
+
+def apply_spatial_ape_geodesic_smearing_4d(
+    u: torch.Tensor, alpha_smear: float = 0.25, n_steps: int = 1
+) -> torch.Tensor:
+    """
+    Applies 3D spatial-only Stout/APE geodesic link smearing across directions mu in {1, 2, 3}
+    using only spatial staples nu in {1, 2, 3} \\ {mu} within each Euclidean time slice t.
+    Because temporal links (mu = 0) are untouched and no time slices mix:
+      1. S_sp(Theta(U)) == Theta(S_sp(U)) (exact commutativity with Euclidean time reflection)
+      2. All spatial Wilson loops on S_sp(U) remain strictly gauge-invariant.
+    """
+    u_sm = u.clone()
+    for _ in range(n_steps):
+        u_prev = u_sm.clone()
+        for mu in (1, 2, 3):
+            u_mu = u_prev[..., mu, :, :]
+            staple_sp = torch.zeros_like(u_mu)
+            for nu in (1, 2, 3):
+                if nu == mu:
+                    continue
+                u_nu = u_prev[..., nu, :, :]
+                u_nu_x_plus_mu = torch.roll(u_nu, shifts=-1, dims=mu)
+                u_mu_x_plus_nu = torch.roll(u_mu, shifts=-1, dims=nu)
+                fwd = (
+                    u_nu_x_plus_mu
+                    @ u_mu_x_plus_nu.conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                u_nu_x_minus_nu = torch.roll(u_nu, shifts=1, dims=nu)
+                u_nu_x_plus_mu_minus_nu = torch.roll(u_nu_x_minus_nu, shifts=-1, dims=mu)
+                u_mu_x_minus_nu = torch.roll(u_mu, shifts=1, dims=nu)
+                bwd = (
+                    u_nu_x_plus_mu_minus_nu.conj().transpose(-1, -2)
+                    @ u_mu_x_minus_nu.conj().transpose(-1, -2)
+                    @ u_nu_x_minus_nu
+                )
+                staple_sp = staple_sp + fwd + bwd
+            omega_sp = u_mu @ staple_sp
+            z_sp = -project_to_su3_lie_algebra(omega_sp) / 4.0
+            u_sm[..., mu, :, :] = project_to_su3(torch.linalg.matrix_exp(alpha_smear * z_sp) @ u_mu)
+    return u_sm
+
+
+def measure_su3_geodesic_and_hyperbolic_flow_trajectory_4d(
+    u: torch.Tensor, dt: float = 0.025, n_steps: int = 12
+) -> Dict[str, Any]:
+    """
+    Tracks compact SU(3) geodesic arc-length ds_{SU(3)}, squared chordal distance from the
+    flat vacuum d_chord^2(t) = 6 * (1 - <P(t)>), and hyperbolic Poincare RG scale depth
+    rho_hyp(t) = ln(L / sqrt(1 + 8*t)) along Luscher gradient flow.
+    """
+    L = u.shape[0]
+    u_cur = u.clone()
+    plaq0, _ = average_plaquette_and_time_slices(u_cur)
+    p0 = float(plaq0.item())
+
+    chordal_sq_list = [6.0 * (1.0 - p0)]
+    rho_hyp_list = [math.log(float(L))]
+    geodesic_arc_cumulative = [0.0]
+    total_arc = 0.0
+
+    for step in range(1, n_steps + 1):
+        z_norm_acc = 0.0
+        for mu in range(4):
+            v_staple = compute_staple_for_direction(u_cur, mu)
+            u_mu = u_cur[..., mu, :, :]
+            z_force = -project_to_su3_lie_algebra(u_mu @ v_staple) / 6.0
+            frob = torch.linalg.norm(dt * z_force, dim=(-2, -1)).mean().item()
+            z_norm_acc += float(frob)
+        ds_step = z_norm_acc / 4.0
+        total_arc += ds_step
+        geodesic_arc_cumulative.append(total_arc)
+
+        u_cur, _ = luscher_gradient_flow_step_4d(u_cur, dt=dt)
+        plaq_k, _ = average_plaquette_and_time_slices(u_cur)
+        pk = float(plaq_k.item())
+        chordal_sq_list.append(6.0 * (1.0 - pk))
+        t_flow = step * dt
+        a_eff = math.sqrt(1.0 + 8.0 * t_flow)
+        rho_hyp_list.append(math.log(float(L) / a_eff))
+
+    chordal_monotone = all(
+        chordal_sq_list[i + 1] < chordal_sq_list[i] for i in range(len(chordal_sq_list) - 1)
+    )
+    rho_monotone = all(
+        rho_hyp_list[i + 1] < rho_hyp_list[i] for i in range(len(rho_hyp_list) - 1)
+    )
+    arc_monotone = all(
+        geodesic_arc_cumulative[i + 1] > geodesic_arc_cumulative[i]
+        for i in range(len(geodesic_arc_cumulative) - 1)
+    )
+
+    return {
+        "L": L,
+        "dt": dt,
+        "n_steps": n_steps,
+        "chordal_sq_initial": round(chordal_sq_list[0], 6),
+        "chordal_sq_final": round(chordal_sq_list[-1], 6),
+        "rho_hyp_initial_uv": round(rho_hyp_list[0], 6),
+        "rho_hyp_final_ir": round(rho_hyp_list[-1], 6),
+        "total_su3_geodesic_arc_length": round(total_arc, 6),
+        "chordal_monotone_contraction": chordal_monotone,
+        "hyperbolic_inward_rg_drift_monotone": rho_monotone,
+        "geodesic_arc_strictly_increasing": arc_monotone,
+    }
