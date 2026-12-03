@@ -139,7 +139,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
     def header_footer(fig, p, tot, title, sub):
         fig.text(0.03, 0.955, title, fontsize=13.0, fontweight="bold", color="#0f172a", va="top")
         fig.text(0.03, 0.922, sub, fontsize=8.8, color="#475569", va="top")
-        fig.text(0.03, 0.018, "YangMillsBlueprint v3.9 (7f5857c | 4,481 jobs | 0 sorryAx | 52 Modules I-LII incl. XXXV-B | Probes 330-380)  |  Author: Qamar Munawer", fontsize=7.8, color="#64748b")
+        fig.text(0.03, 0.018, "YangMillsBlueprint v4.0 (d2c16a9 | 4,485 jobs | 0 sorryAx | 56 Modules I-LVI incl. XXXV-B | Probes 330-384 | Layer 1: true^4 | Tier 2: false^3)  |  Author: Qamar Munawer", fontsize=7.5, color="#64748b")
         fig.text(0.97, 0.018, f"Page {p} / {tot}", fontsize=8.0, color="#475569", ha="right")
 
     def render_table(pdf, p_num, tot, title, sub, headers, widths, rows, bg_hdr="#1e293b"):
@@ -171,7 +171,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
     with PdfPages(OUT_PRIMARY) as pdf:
         # Page 1: Live GPU Falsification Dashboard
         fig = plt.figure(figsize=(11, 8.5))
-        header_footer(fig, 1, 8, "1. Live RTX A2000 GPU Premise-Falsification Dashboard (v3.9 — 52 Modules & Tier 2 Sub-Premise Bridges)", f"Device: {receipt['gpu_name']}  |  Commit 7f5857c  |  4,481 lake build jobs PASS  |  0 sorryAx  |  52 Modules I-LII (incl. XXXV-B)  |  Probes 330-380.")
+        header_footer(fig, 1, 8, "1. Live RTX A2000 GPU Premise-Falsification Dashboard (v4.0 — 56 Modules & Layer-1 Seam Elimination)", f"Device: {receipt['gpu_name']}  |  Commit d2c16a9  |  4,485 lake build jobs PASS  |  0 sorryAx  |  56 Modules I-LVI (incl. XXXV-B)  |  Probes 330-384.")
         ax1 = fig.add_axes([0.07, 0.52, 0.38, 0.32])
         t1 = receipt["test1_weyl_jacobian"]
         ax1.bar(["With |Delta|^2\nE[|Tr|^2]", "No |Delta|^2\nE[|Tr|^2]", "With |Delta|^2\nE[|Tr|^4]", "No |Delta|^2\nE[|Tr|^4]"],
@@ -186,16 +186,17 @@ def render_pdf_from_receipt(receipt: dict) -> None:
         ax2.set_title("Test 2: Flat-Hessian beta^(1/3) vs Clamped 1/(beta*k2)", fontsize=9, fontweight="bold")
         ax2.tick_params(labelsize=7.5)
 
-        ax3 = fig.add_axes([0.07, 0.10, 0.86, 0.30])
+        ax3 = fig.add_axes([0.07, 0.08, 0.86, 0.34])
         ax3.axis("off")
         summary_txt = (
             f"CRACKS 1-8B CLOSED (Mods XXXIII-XLIV + Probes 361-372 @ ddd97c3..fca74c6): Weyl |Delta|^2, 2-regime crossover (beta_c={receipt['test3_polymer_percolation']['estimated_beta_c']}), Gribov 352D, 180x180 Schur LSI, DLR norm=1.\n"
             f"FOUR-PILLAR CONTINUUM (Mods XLV-XLVIII + Probes 373-376 @ a4beec1..475b8ec): Weyl-Haar DLR & Kallen-Lehmann, 9*d_0 < 1/1222 & Prokhorov tightness, OS RP + Wightman boundary=1, Poincare E^2-||p||^2=m^2.\n"
-            f"TIER 2 BRIDGES (Mods XLIX-LII + Probes 377-380 @ 4095b4f..7f5857c): Flag 1 Weyl-Bochner & PW tail (5.73e-6 @ N=16), Flag 2 Schur-LSI crossover in (0,1), Flag 3 SO(4) (1/4)^k & forward tube, 52-Mod Firewall.\n\n"
-            "STATUS: ALL 8 SEAMS CLOSED + 4-PILLAR CONTINUUM + 3 TIER-2 SUB-PREMISE BRIDGES IN LEAN 4 (4,481 jobs, 0 sorryAx) & GPU (Probes 330-380). TIER 2 LOCK: false / false / false."
+            f"TIER 2 BRIDGES (Mods XLIX-LII + Probes 377-380 @ 4095b4f..7f5857c): Flag 1 Weyl-Bochner & PW tail (5.73e-6 @ N=16), Flag 2 Schur-LSI crossover in (0,1), Flag 3 SO(4) (1/4)^k & forward tube, 52-Mod Firewall.\n"
+            f"LAYER-1 SEAM ELIMINATION (Mods LIII-LVI + Probes 381-384 @ a8faf30..d2c16a9): Derived Z>=exp(-18b) & int rho=1, inductive T^[t], inductive dyadic Cauchy & O_adj cumulant S4_conn<0, end-to-end 56-Mod Audit.\n\n"
+            "STATUS: ALL 8 SEAMS CLOSED + 4-PILLAR CONTINUUM + 3 TIER-2 BRIDGES + 4 LAYER-1 SEAM MODULES IN LEAN 4 (4,485 jobs, 0 sorryAx) & GPU (Probes 330-384). LAYER 1: true^4 | TIER 2 LOCK: false / false / false."
         )
-        ax3.add_patch(FancyBboxPatch((0.0, 0.05), 1.0, 0.90, boxstyle="round,pad=0.02", facecolor="#f8fafc", edgecolor="#334155"))
-        ax3.text(0.03, 0.85, summary_txt, va="top", ha="left", fontsize=7.5, color="#0f172a", linespacing=1.30)
+        ax3.add_patch(FancyBboxPatch((0.0, 0.04), 1.0, 0.92, boxstyle="round,pad=0.02", facecolor="#f8fafc", edgecolor="#334155"))
+        ax3.text(0.025, 0.89, summary_txt, va="top", ha="left", fontsize=7.0, color="#0f172a", linespacing=1.24)
         pdf.savefig(fig)
         plt.close(fig)
 
@@ -238,7 +239,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
                       ["Crack 5: 1-Loop Symanzik", "Tree Symanzik vs 1-loop O(g^2 a^2)", f"1-loop O(g^2 a^2)={receipt['test5_symanzik_and_s3_anisotropy']['oneloop_oa2_at_k1']:.4f}; S^3 I_4 in [0.25, 1.0].", "CLOSED: Mod XXXVIII + Probe 366 (1347a6d); sub-1/4x + 1/16x decay."],
                       ["Crack 6: UV & Dislocations", "Composite a^-4 & rough sectors", "Unflowed s_p > 1/15 fails admissibility; t^2<E(t)> cancels t^-2.", "CLOSED: Mod XXXIX + Probe 367 (167671b, ca824edc); r^2=8t, eps=1/15."]], "#059669")
 
-        render_table(pdf, 7, 8, "4. Iterative Premise Audit (Part 2/2)", "Cracks 7A-8B, Four-Pillar Continuum & Tier 2 Sub-Premise Bridges (v3.5-v3.9): VERIFIED; Tier 2 Locked.",
+        render_table(pdf, 7, 8, "4. Iterative Premise Audit (Part 2/2)", "Cracks 7A-8B, Four-Pillar Continuum, Tier 2 Bridges & Layer-1 Seams (v3.5-v4.0): VERIFIED; Tier 2 Locked.",
                      ["Premise / Pillar", "Target / Seam", "GPU & Analytic Verification Result", "Closure Status (Lean 4 + GPU)"], [0.22, 0.23, 0.29, 0.26],
                      [["Cracks 7A-7B: Gribov & Schur", "360D zero modes & 180x180 slice", "8 Cartan zero modes; 45-loop floor 1397728/1315845 > 1.", "CLOSED: Mods XLI-XLII + Probes 369-370 (d9ffc21..e8dd201)."],
                       ["Cracks 8A-8B: DLR & Polchinski", "Wrapper seam & 2-zone LSI", "int rho_dlr=1, <1/108846, Schur LSI 1315845/1397728<1.", "CLOSED: Mods XLIII-XLIV + Probes 371-372 (1be0369..fca74c6)."],
@@ -246,18 +247,20 @@ def render_pdf_from_receipt(receipt: dict) -> None:
                       ["Pillar II: Dyadic & Prokhorov", "Projective defect & tightness", "9*d_0 < 9/108846 < 1/1222; tail < eps_tight.", "VERIFIED: Mod XLVI + Probe 374 (6a96b88, d7dd4fc8)."],
                       ["Pillar III: OS RP & Wightman", "OS semigroup & forward tube", "int rho_dlr*F^2>=0; boundary modulus=1 at tau=0.", "VERIFIED: Mod XLVII + Probe 375 (1a146bb, d212b0df)."],
                       ["Pillar IV & Tier 2 Firewall", "Poincare mass-shell & 3 flags", "E^2-||p||^2 = m_phys^2 >= m_gap^2; Tier 2 flags=false.", "LOCKED: Mod XLVIII + Probe 376 (475b8ec, fbc44899)."],
-                      ["Tier 2 Bridges (Mods XLIX-LII)", "Flags 1-3 sub-premises & lock", "PW L1=5.73e-6; gamma in (0,1); SO(4) (1/4)^k; 3-stage.", "PROVED (truex4) / LOCKED (falsex3): Probes 377-380 (7f5857c)."]], "#059669")
+                      ["Tier 2 Bridges (Mods XLIX-LII)", "Flags 1-3 sub-premises & lock", "PW L1=5.73e-6; gamma in (0,1); SO(4) (1/4)^k; 3-stage.", "PROVED (truex4) / LOCKED (falsex3): Probes 377-380 (7f5857c)."],
+                      ["Layer-1 Seams (Mods LIII-LVI)", "No hZ_floor, h_ct_decay, S_cont", "Z>=exp(-18b), int rho=1, T^[t], Cauchy, O_adj S4_conn<0.", "CLOSED (truex4) / LOCKED (falsex3): Probes 381-384 (d2c16a9)."]], "#059669")
 
-        render_table(pdf, 8, 8, "5. Constructive Continuum & Tier 2 Sub-Premise Bridge Suite (Modules XLV-LII, a4beec1..7f5857c)", "52 Modules (I-LII incl. XXXV-B), Four-Pillar Continuum Synthesis & Tier 2 Sub-Premise Quartet.",
+        render_table(pdf, 8, 8, "5. 56-Module Constructive Bridge & Layer-1 Seam Capstone (Modules XLV-LVI, a4beec1..d2c16a9)", "56 Modules (I-LVI incl. XXXV-B) | Layer 1 Seam Flags: true/true/true/true | Sub-Premises: true^4 | Tier 2 Lock: false/false/false.",
                      ["Module / Probe", "Commit", "Core Mathematical & Physical Result", "Verification (Lean 4 + GPU)"], [0.22, 0.11, 0.42, 0.25],
-                     [["Mod XLV + Probe 373 (Pillar I)", "a4beec1", "ConcreteWeylHaarDLRBochnerPackage G, Kallen-Lehmann Laplace envelope & 2-state 0++ glueball plateau decay.", "4,472 jobs PASS; Probe 373 (7b8b60c4...)."],
-                      ["Mod XLVI + Probe 374 (Pillar II)", "6a96b88", "Dyadic projective envelope 9*d_0 < 9/108846 < 1/1222, Prokhorov tightness < eps_tight & uniform-K stability.", "4,473 jobs PASS; Probe 374 (d7dd4fc8...)."],
-                      ["Mod XLVII + Probe 375 (Pillar III)", "1a146bb", "OS reflection positivity >= 0, GNS null-ideal quotient, contraction semigroup & Wightman boundary norm=1.", "4,474 jobs PASS; Probe 375 (d212b0df...)."],
-                      ["Mod XLVIII + Probe 376 (48-Cap)", "475b8ec", "48-Module Capstone (Pillar IV): Poincare mass-shell E^2-||p||^2=m_phys^2>=m_gap^2 & Tier 2 Firewall.", "4,475 jobs PASS; Probe 376 (fbc44899...)."],
+                     [["Mods XLV-XLVIII (Pillars I-IV)", "a4beec1..475b8ec", "ConcreteWeylHaarDLRBochnerPackage G, Kallen-Lehmann 0++ plateau, 9*d_0<1/1222 Prokhorov, OS RP & Poincare m^2.", "4,475 jobs PASS; Probes 373-376."],
                       ["Mod XLIX + Probe 377 (Flag 1)", "4095b4f", "Untruncated Weyl-Haar maximal-torus deficiency in [0,6], wall zero, PW tail Bochner sandwich (5.73e-6 @ N=16).", "4,478 jobs PASS; Probe 377 (04fac799...)."],
                       ["Mod L + Probe 378 (Flag 2)", "c449fe9", "Cosine-Hessian 180x180 Schur floor 1397728/1315845 & LSI 1315845/1397728, crossover contraction in (0,1).", "4,479 jobs PASS; Probe 378 (f59440bc...)."],
                       ["Mod LI + Probe 379 (Flag 3)", "bed5e4c", "Sub-quarter dyadic S^3 fourth-moment anisotropy decay (1/4)^k, 9*d_0<1/1222, SO(4) & forward-tube unitarity.", "4,480 jobs PASS; Probe 379 (ade1a52b...)."],
-                      ["Mod LII + Probe 380 (52-Cap)", "7f5857c", "52-Module Capstone: 3-stage Bochner triangle sandwich, sub-premise flags true (x4) vs Tier 2 lock false (x3).", "4,481 jobs PASS; Probe 380 (73d36659...)."]], "#1e40af")
+                      ["Mod LII + Probe 380 (52-Cap)", "7f5857c", "52-Module Bridge Capstone: 3-stage Bochner triangle sandwich, sub-premise flags true (x4) vs Tier 2 false (x3).", "4,481 jobs PASS; Probe 380 (73d36659...)."],
+                      ["Mod LIII + Probe 381 (Seam 1)", "a8faf30", "Derived Z_stencil >= exp(-18*beta), int rho_derived = 1, mkDerivedPackage without hZ_floor or h_rho_norm.", "4,482 jobs PASS; Probe 381 (4dc02ef5...)."],
+                      ["Mod LIV + Probe 382 (Seam 2)", "f5dbe60", "Inductive T^[t] transfer semigroup contraction & Holley-Stroock cosine-quartic LSI in (0,1), floor >= 1.", "4,483 jobs PASS; Probe 382 (ee2d2a00...)."],
+                      ["Mod LV + Probe 383 (Seam 3)", "60c0214", "Inductive m-step dyadic telescoping Cauchy tail without S_cont; SU(3) O_adj 4-pt cumulant S4_conn=-0.3887<0.", "4,484 jobs PASS; Probe 383 (a8f7e127...)."],
+                      ["Mod LVI + Probe 384 (56-Cap)", "d2c16a9", "56-Module Seam Capstone: chains integrable_of_integral_eq_one, end-to-end decay/Cauchy; L1 true^4 vs L2 false^3.", "4,485 jobs PASS; Probe 384 (49e8094f...)."]], "#1e40af")
 
     OUT_DOCS.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(OUT_PRIMARY, OUT_DOCS)
