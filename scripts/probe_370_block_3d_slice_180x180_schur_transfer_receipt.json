@@ -1,0 +1,26 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "full_block_cycle_dimension": 360,
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "half_block_slice_dimension": 180,
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Block3DSlice180x180SchurComplementAndReflectionPositiveTransferBochner",
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_370_block_3d_slice_180x180_schur_complement_and_transfer_gpu",
+  "status": "PASS",
+  "theorem1_clamped_45loop_floor": 1.06222845,
+  "theorem1_gaussian_saddle_projection_max_error": 2.2737367544323206e-13,
+  "theorem1_min_180x180_schur_eigenvalue": 1.22570095,
+  "theorem1_schur_completion_of_squares_max_error": 4.547473508864641e-13,
+  "theorem2_dobrushin_contraction_margin": 0.00549451,
+  "theorem2_reflection_positive_spectral_gap": 1.22570095,
+  "theorem3_palindromic_sandwich_assoc_max_error": 1.2505552149377763e-12,
+  "theorem3_unitary_180x180_trace_max_error": 0.0,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}
