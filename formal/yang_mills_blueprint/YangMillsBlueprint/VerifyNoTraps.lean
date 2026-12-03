@@ -726,6 +726,7 @@ import YangMillsBlueprint.PhysicalMechanism.ExplicitFTCWeylTorusHarmonicsAndConc
 import YangMillsBlueprint.PhysicalMechanism.HasDerivAtFTC2DWeylTorusIntegralAndOffDiagonalMarkovL2Contraction
 import YangMillsBlueprint.PhysicalMechanism.ConcreteSU3MatrixCartanEmbeddingAndAnalyticMomentBounds
 import YangMillsBlueprint.PhysicalMechanism.ConcreteCartanProdMeasureTwoZonePeierlsAndCheckerboardTransfer
+import YangMillsBlueprint.PhysicalMechanism.SU3HermitianUnitarityAndOsterwalderSchraderWightmanReconstruction
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2553,6 +2554,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod64_bipartite_checkerboard_coupled_transfer_l2_contraction
   , ``YangMillsBlueprint.PhysicalMechanism.mod64_grand_64_module_layer1c_closure_vs_layer2_clay_horizon_capstone
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_64_module_layer1c_capstone_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod65_su3_cartan_matrix_hermitian_conjugate_transpose_and_two_sided_unitarity
+  , ``YangMillsBlueprint.PhysicalMechanism.mod65_osterwalder_schrader_to_wightman_spectral_mass_gap_reconstruction
+  , ``YangMillsBlueprint.PhysicalMechanism.mod65_fixed_scale_two_zone_checkerboard_instantiates_os_package
+  , ``YangMillsBlueprint.PhysicalMechanism.mod65_master_su3_hermitian_unitarity_os_wightman_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_su3_hermitian_unitarity_os_wightman_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2879,6 +2885,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.HasDerivAtFTC2DWeylTorusIntegralAndOffDiagonalMarkovL2ContractionCert
   , ``YangMillsBlueprint.PhysicalMechanism.ConcreteSU3MatrixCartanEmbeddingAndAnalyticMomentBoundsCert
   , ``YangMillsBlueprint.PhysicalMechanism.Grand64ModuleLayer1CClosureAndLayer2FirewallCapstoneCert
+  , ``YangMillsBlueprint.PhysicalMechanism.SU3HermitianUnitarityAndOsterwalderSchraderWightmanReconstructionCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -5035,5 +5042,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod64_bipartite_checkerboard_coupled_transfer_l2_contraction
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod64_grand_64_module_layer1c_closure_vs_layer2_clay_horizon_capstone
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_64_module_layer1c_capstone_cert_nonempty
+
+-- Module LXV: SU(3) Hermitian Conjugate-Transpose Group Homomorphism and Standalone Osterwalder-Schrader to Wightman Spectral Mass-Gap Reconstruction
+#check YangMillsBlueprint.PhysicalMechanism.SU3HermitianUnitarityAndOsterwalderSchraderWightmanReconstructionCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.SU3HermitianUnitarityAndOsterwalderSchraderWightmanReconstructionCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod65_su3_cartan_matrix_hermitian_conjugate_transpose_and_two_sided_unitarity
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod65_osterwalder_schrader_to_wightman_spectral_mass_gap_reconstruction
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod65_fixed_scale_two_zone_checkerboard_instantiates_os_package
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod65_master_su3_hermitian_unitarity_os_wightman_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_su3_hermitian_unitarity_os_wightman_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
