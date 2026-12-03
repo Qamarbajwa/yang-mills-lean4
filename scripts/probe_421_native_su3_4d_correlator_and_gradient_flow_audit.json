@@ -1,0 +1,71 @@
+{
+  "probe_id": "probe_421_native_su3_4d_correlator_and_gradient_flow_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DWilsonTruncatedCorrelatorAndStrongCouplingPlaquetteMayerBound",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 7.4727,
+  "multi_beta_su3_4d_monte_carlo": [
+    {
+      "beta": 1.0,
+      "mean_plaquette": 0.084959,
+      "plaquette_jackknife_err": 0.009504,
+      "s_plaq_mean": 0.915041,
+      "mayer_activity_mean": -0.5995,
+      "linear_mayer_bound_holds": true,
+      "c_t0_variance": 0.00150553,
+      "c_t1_correlator": 0.00115163,
+      "m_eff_t0_t1": 0.267963
+    },
+    {
+      "beta": 2.5,
+      "mean_plaquette": 0.269785,
+      "plaquette_jackknife_err": 0.019719,
+      "s_plaq_mean": 1.825539,
+      "mayer_activity_mean": -0.838869,
+      "linear_mayer_bound_holds": true,
+      "c_t0_variance": 0.00675657,
+      "c_t1_correlator": 0.00548634,
+      "m_eff_t0_t1": 0.208254
+    },
+    {
+      "beta": 5.6,
+      "mean_plaquette": 0.659735,
+      "plaquette_jackknife_err": 0.007884,
+      "s_plaq_mean": 1.905485,
+      "mayer_activity_mean": -0.85125,
+      "linear_mayer_bound_holds": true,
+      "c_t0_variance": 0.00104062,
+      "c_t1_correlator": 0.00083816,
+      "m_eff_t0_t1": 0.216361
+    },
+    {
+      "beta": 6.0,
+      "mean_plaquette": 0.667384,
+      "plaquette_jackknife_err": 0.00844,
+      "s_plaq_mean": 1.995695,
+      "mayer_activity_mean": -0.864081,
+      "linear_mayer_bound_holds": true,
+      "c_t0_variance": 0.00148503,
+      "c_t1_correlator": 0.00137677,
+      "m_eff_t0_t1": 0.075693
+    }
+  ],
+  "plaquette_monotone_with_beta": true,
+  "all_mayer_bounds_hold": true,
+  "luscher_gradient_flow_beta_5_6": {
+    "dt": 0.02,
+    "steps": 10,
+    "e_initial": 0.51897,
+    "e_final": 0.347203,
+    "t2_e_final": 0.013888,
+    "gradient_flow_monotone_smoothing": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "fd3b26c94af13b55aa7818e0cefc4211ac596ff25dd810bebcbce5d6576b5cb3"
+}

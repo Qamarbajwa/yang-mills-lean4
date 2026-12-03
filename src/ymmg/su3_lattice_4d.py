@@ -217,3 +217,32 @@ def measure_su3_correlator_4d(
         c_t_jackknife_err=[float(x) for x in c_err.tolist()],
         m_eff_t0_t1=m_eff,
     )
+
+
+def project_to_su3_lie_algebra(m: torch.Tensor) -> torch.Tensor:
+    """Projects 3x3 complex matrices onto traceless anti-Hermitian su(3) generators."""
+    ah = 0.5 * (m - m.conj().transpose(-1, -2))
+    tr = torch.diagonal(ah, dim1=-2, dim2=-1).sum(dim=-1, keepdim=True).unsqueeze(-1) / 3.0
+    eye = torch.eye(3, dtype=m.dtype, device=m.device)
+    return ah - tr * eye
+
+
+def luscher_gradient_flow_step_4d(u: torch.Tensor, dt: float = 0.02) -> Tuple[torch.Tensor, float]:
+    """
+    Executes one smoothing step of 4D SU(3) Wilson gradient flow:
+      V_mu(t + dt) = project_to_su3(exp(dt * Z_mu(V)) @ V_mu(t))
+    where Z_mu = -P_{su(3)}(V_mu @ V_staple) / 6.0 drives the Wilson action monotonically down.
+    Returns (u_flowed, action_density_E) where E = 2 * (1 - <plaquette>).
+    """
+    u_next = u.clone()
+    for mu in range(4):
+        v_staple = compute_staple_for_direction(u_next, mu)
+        u_mu = u_next[..., mu, :, :]
+        omega = u_mu @ v_staple
+        z_force = -project_to_su3_lie_algebra(omega) / 6.0
+        step_mat = torch.linalg.matrix_exp(dt * z_force)
+        u_next[..., mu, :, :] = project_to_su3(step_mat @ u_mu)
+
+    plaq, _ = average_plaquette_and_time_slices(u_next)
+    action_density_e = float(2.0 * (1.0 - plaq.item()))
+    return u_next, action_density_e
