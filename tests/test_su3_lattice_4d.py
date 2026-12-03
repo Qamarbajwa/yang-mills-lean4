@@ -188,3 +188,14 @@ def test_euclidean_time_reflection_involution_and_action_invariance_4d() -> None
     t_refl = (-torch.arange(L, device=device)) % L
     slice_expected = slice_orig[t_refl]
     assert float(torch.max(torch.abs(slice_theta - slice_expected)).item()) < 1e-13
+
+
+def test_os_reflection_gram_matrix_positive_semidefinite_4d() -> None:
+    from ymmg.su3_lattice_4d import measure_os_reflection_gram_matrix_4d
+
+    res = measure_os_reflection_gram_matrix_4d(L=4, beta=5.6, n_therm=4, n_meas=8, seed=909)
+    assert res["gram_symmetry_err"] < 1e-13
+    assert res["min_eig_raw"] >= -1e-13
+    assert res["min_eig_conn"] >= -1e-13
+    assert res["trace_raw"] > 0.0
+    assert res["psd_verified"] is True

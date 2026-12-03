@@ -1,0 +1,128 @@
+{
+  "probe_id": "probe_427_native_su3_4d_os_gram_matrix_and_grand_bochner_quartet_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DWilsonFubiniOS3HilbertAndGrandBochnerQuartetCapstone",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 10.5114,
+  "os_reflection_gram_matrix_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "gram_symmetry_err": 0.0,
+      "min_eig_raw": 5.803896990657488e-05,
+      "min_eig_conn": 1.8921291187589927e-05,
+      "eig_raw": [
+        5.8039e-05,
+        0.001090687,
+        0.1831155773
+      ],
+      "eig_conn": [
+        1.89213e-05,
+        7.12802e-05,
+        0.0049477288
+      ],
+      "trace_raw": 0.1842643032801142,
+      "trace_conn": 0.005037930270234378,
+      "psd_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "gram_symmetry_err": 0.0,
+      "min_eig_raw": 0.00014766308226921238,
+      "min_eig_conn": 5.395177940475334e-06,
+      "eig_raw": [
+        0.0001476631,
+        0.0013040724,
+        0.6582954227
+      ],
+      "eig_conn": [
+        5.3952e-06,
+        0.0001504532,
+        0.0046302785
+      ],
+      "trace_raw": 0.6597471581002109,
+      "trace_conn": 0.004786126904899503,
+      "psd_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 6.0,
+      "gram_symmetry_err": 0.0,
+      "min_eig_raw": 5.690577931528247e-05,
+      "min_eig_conn": 1.3533601048459202e-05,
+      "eig_raw": [
+        5.69058e-05,
+        0.0017812684,
+        0.6852434839
+      ],
+      "eig_conn": [
+        1.35336e-05,
+        0.0001005231,
+        0.0054519826
+      ],
+      "trace_raw": 0.6870816580097389,
+      "trace_conn": 0.005566039290147434,
+      "psd_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "gram_symmetry_err": 0.0,
+      "min_eig_raw": 1.7116475912017765e-05,
+      "min_eig_conn": 4.639257112119953e-06,
+      "eig_raw": [
+        1.71165e-05,
+        0.0010366999,
+        0.7707908168
+      ],
+      "eig_conn": [
+        4.6393e-06,
+        1.72508e-05,
+        0.0041455784
+      ],
+      "trace_raw": 0.7718446331390545,
+      "trace_conn": 0.004167468538929358,
+      "psd_verified": true
+    }
+  ],
+  "all_gram_psd": true,
+  "integrated_bochner_mayer_and_kp_slacks": [
+    {
+      "beta": 0.4,
+      "alpha_kp": 0.45,
+      "mayer_abs_expect": 0.3146113,
+      "mayer_linear_action_slack_expect": 0.06321443,
+      "kotecky_preiss_expect": 0.49340874,
+      "kotecky_preiss_action_slack_expect": 0.09913996,
+      "verified": true
+    },
+    {
+      "beta": 1.5,
+      "alpha_kp": 0.45,
+      "mayer_abs_expect": 0.70100988,
+      "mayer_linear_action_slack_expect": 0.50938816,
+      "kotecky_preiss_expect": 1.09940233,
+      "kotecky_preiss_action_slack_expect": 0.79887966,
+      "verified": true
+    },
+    {
+      "beta": 5.6,
+      "alpha_kp": 0.45,
+      "mayer_abs_expect": 0.80140789,
+      "mayer_linear_action_slack_expect": 0.83271478,
+      "kotecky_preiss_expect": 1.25685776,
+      "kotecky_preiss_action_slack_expect": 1.30595674,
+      "verified": true
+    }
+  ],
+  "all_slacks_nonneg": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "51d74b7e7016dc57de8777ddf7a065adc2bf58f9844185c5ea6ce54ec8ec444c"
+}

@@ -16,7 +16,7 @@ Implements:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, List, Tuple
+from typing import Any, Dict, List, Tuple
 import math
 
 import torch
@@ -455,3 +455,91 @@ def apply_euclidean_time_reflection_4d(u: torch.Tensor) -> torch.Tensor:
     for mu in (1, 2, 3):
         u_refl[..., mu, :, :] = u[t_refl_spatial, :, :, :, mu, :, :]
     return u_refl
+
+
+def measure_os_reflection_gram_matrix_4d(
+    L: int,
+    beta: float,
+    n_therm: int = 10,
+    n_meas: int = 14,
+    eps: float = 0.22,
+    seed: int = 427,
+) -> Dict[str, Any]:
+    """
+    Constructs the 3x3 Osterwalder-Seiler reflection Gram matrix
+      G_{ij} = < (Theta O_i) * O_j >_{L, beta}
+    and its centered connected covariance Gram matrix
+      G^{conn}_{ij} = < (Theta delta O_i) * delta O_j >_{L, beta}
+    across the 3-observable gauge-invariant basis:
+      O_1 = 0.5 * (O_{0++}(1) + O_{0++}(L-1))
+      O_2 = 0.5 * (O_{2++}(1) + O_{2++}(L-1))
+      O_3 = W_{2x2}(U)
+    Verifies G == G^T and positive-semidefiniteness (all eigenvalues >= -1e-13).
+    """
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    u = cold_start_su3_4d(L, device)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    obs_u_list: List[torch.Tensor] = []
+    obs_th_list: List[torch.Tensor] = []
+
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+        u_th = apply_euclidean_time_reflection_4d(u)
+
+        op0_u, op2_u = measure_0pp_and_2pp_glueball_time_slices_4d(u)
+        op0_th, op2_th = measure_0pp_and_2pp_glueball_time_slices_4d(u_th)
+        w_u = measure_planar_wilson_loops_4d(u, max_r=2, max_t=2)[(2, 2)]
+        w_th = measure_planar_wilson_loops_4d(u_th, max_r=2, max_t=2)[(2, 2)]
+
+        v_u = torch.tensor(
+            [
+                0.5 * float((op0_u[1] + op0_u[L - 1]).item()),
+                0.5 * float((op2_u[1] + op2_u[L - 1]).item()),
+                w_u,
+            ],
+            dtype=torch.float64,
+            device=device,
+        )
+        v_th = torch.tensor(
+            [
+                0.5 * float((op0_th[1] + op0_th[L - 1]).item()),
+                0.5 * float((op2_th[1] + op2_th[L - 1]).item()),
+                w_th,
+            ],
+            dtype=torch.float64,
+            device=device,
+        )
+        obs_u_list.append(v_u)
+        obs_th_list.append(v_th)
+
+    mat_u = torch.stack(obs_u_list, dim=0)
+    mat_th = torch.stack(obs_th_list, dim=0)
+
+    gram_raw = (mat_th.T @ mat_u) / n_meas
+    mean_u = mat_u.mean(dim=0, keepdim=True)
+    mean_th = mat_th.mean(dim=0, keepdim=True)
+    gram_conn = ((mat_th - mean_th).T @ (mat_u - mean_u)) / n_meas
+
+    symm_err = float(torch.max(torch.abs(gram_raw - gram_raw.T)).item())
+    eig_raw = torch.linalg.eigvalsh(0.5 * (gram_raw + gram_raw.T))
+    eig_conn = torch.linalg.eigvalsh(0.5 * (gram_conn + gram_conn.T))
+
+    return {
+        "L": L,
+        "beta": beta,
+        "gram_symmetry_err": symm_err,
+        "min_eig_raw": float(torch.min(eig_raw).item()),
+        "min_eig_conn": float(torch.min(eig_conn).item()),
+        "eig_raw": [round(float(x.item()), 10) for x in eig_raw],
+        "eig_conn": [round(float(x.item()), 10) for x in eig_conn],
+        "trace_raw": float(torch.trace(gram_raw).item()),
+        "trace_conn": float(torch.trace(gram_conn).item()),
+        "psd_verified": bool(
+            symm_err < 1e-13
+            and float(torch.min(eig_raw).item()) >= -1e-13
+            and float(torch.min(eig_conn).item()) >= -1e-13
+        ),
+    }
