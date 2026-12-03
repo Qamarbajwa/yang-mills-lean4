@@ -1,0 +1,98 @@
+{
+  "probe_id": "probe_383_derived_dyadic_projective_cauchy_nongaussian_audit",
+  "module": "Module LV (DerivedDyadicProjectiveCauchyAndNonGaussianCumulant.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "derived_rho_norm_error": 1.1102230246251565e-16,
+    "all_adjacent_dyadic_step_bounds_hold": true,
+    "all_inductive_telescoping_cauchy_bounds_hold": true,
+    "all_bochner_projective_cauchy_bounds_hold": true,
+    "centered_trace_second_moment_M2": 0.8210741948,
+    "centered_trace_fourth_moment_M4": 1.6338085394,
+    "compact_su3_empirical_kurtosis_ratio": 2.4234627873,
+    "connected_four_point_cumulant_S4_conn": -0.3886799609,
+    "non_gaussian_cumulant_strictly_negative": true,
+    "sample_dyadic_cauchy_pairs": [
+      {
+        "k": 0,
+        "m": 1,
+        "telescoping_sum_bound": 0.16,
+        "uniform_tail_envelope_4_3_Delta4_k": 0.2133333333,
+        "max_pointwise_diff": 0.135918091,
+        "bochner_expectation_diff": 0.008319705356
+      },
+      {
+        "k": 0,
+        "m": 2,
+        "telescoping_sum_bound": 0.2,
+        "uniform_tail_envelope_4_3_Delta4_k": 0.2133333333,
+        "max_pointwise_diff": 0.1698362314,
+        "bochner_expectation_diff": 0.008651663893
+      },
+      {
+        "k": 0,
+        "m": 4,
+        "telescoping_sum_bound": 0.2125,
+        "uniform_tail_envelope_4_3_Delta4_k": 0.2133333333,
+        "max_pointwise_diff": 0.1803948159,
+        "bochner_expectation_diff": 0.008651832826
+      },
+      {
+        "k": 2,
+        "m": 1,
+        "telescoping_sum_bound": 0.01,
+        "uniform_tail_envelope_4_3_Delta4_k": 0.0133333333,
+        "max_pointwise_diff": 0.0084948807,
+        "bochner_expectation_diff": 1.6892e-07
+      },
+      {
+        "k": 2,
+        "m": 2,
+        "telescoping_sum_bound": 0.0125,
+        "uniform_tail_envelope_4_3_Delta4_k": 0.0133333333,
+        "max_pointwise_diff": 0.0105585845,
+        "bochner_expectation_diff": 1.68933e-07
+      },
+      {
+        "k": 2,
+        "m": 4,
+        "telescoping_sum_bound": 0.01328125,
+        "uniform_tail_envelope_4_3_Delta4_k": 0.0133333333,
+        "max_pointwise_diff": 0.0112118271,
+        "bochner_expectation_diff": 1.68933e-07
+      },
+      {
+        "k": 4,
+        "m": 1,
+        "telescoping_sum_bound": 0.000625,
+        "uniform_tail_envelope_4_3_Delta4_k": 0.0008333333,
+        "max_pointwise_diff": 0.00053093,
+        "bochner_expectation_diff": 0.0
+      },
+      {
+        "k": 4,
+        "m": 2,
+        "telescoping_sum_bound": 0.00078125,
+        "uniform_tail_envelope_4_3_Delta4_k": 0.0008333333,
+        "max_pointwise_diff": 0.0006532426,
+        "bochner_expectation_diff": 0.0
+      }
+    ],
+    "elapsed_seconds": 0.1491
+  },
+  "layer1_seam_flags": {
+    "mod53Layer1DerivedDLRRadonNikodymSeamClosed": true,
+    "mod54Layer1DerivedTransferSemigroupSeamClosed": true,
+    "mod55Layer1DerivedDyadicCauchyAndCumulantSeamClosed": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "a8f7e127ecd4b0a3680a92e3251d8dbdf8183f2cdb23e02551b6226439423c93"
+}

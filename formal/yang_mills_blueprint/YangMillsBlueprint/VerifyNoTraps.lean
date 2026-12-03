@@ -716,6 +716,7 @@ import YangMillsBlueprint.PhysicalMechanism.ContinuumSO4RotationalRecoveryAndFor
 import YangMillsBlueprint.PhysicalMechanism.Tier2SubPremiseBridgeAudit
 import YangMillsBlueprint.PhysicalMechanism.DerivedWeylDLRPartitionAndRadonNikodym
 import YangMillsBlueprint.PhysicalMechanism.DerivedTransferSemigroupAndHolleyStroockLSI
+import YangMillsBlueprint.PhysicalMechanism.DerivedDyadicProjectiveCauchyAndNonGaussianCumulant
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2493,6 +2494,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod54_derived_bochner_iterated_transfer_semigroup_decay
   , ``YangMillsBlueprint.PhysicalMechanism.mod54_master_derived_transfer_semigroup_holley_stroock_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_derived_transfer_semigroup_holley_stroock_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod55_inductive_dyadic_telescoping_cauchy_envelope_derived
+  , ``YangMillsBlueprint.PhysicalMechanism.mod55_derived_bochner_dyadic_projective_cauchy_convergence
+  , ``YangMillsBlueprint.PhysicalMechanism.mod55_non_gaussian_connected_four_point_cumulant_witness
+  , ``YangMillsBlueprint.PhysicalMechanism.mod55_master_derived_dyadic_cauchy_nongaussian_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_derived_dyadic_cauchy_nongaussian_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2809,6 +2815,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.Tier2SubPremiseBridgeAuditCert
   , ``YangMillsBlueprint.PhysicalMechanism.DerivedWeylDLRPartitionAndRadonNikodymCert
   , ``YangMillsBlueprint.PhysicalMechanism.DerivedTransferSemigroupAndHolleyStroockLSICert
+  , ``YangMillsBlueprint.PhysicalMechanism.DerivedDyadicProjectiveCauchyAndNonGaussianCumulantCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4875,5 +4882,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod54_derived_bochner_iterated_transfer_semigroup_decay
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod54_master_derived_transfer_semigroup_holley_stroock_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_derived_transfer_semigroup_holley_stroock_cert_nonempty
+
+-- Module LV: Derived Dyadic Projective Cauchy Convergence and Non-Gaussian Connected 4-Point Cumulant
+#check YangMillsBlueprint.PhysicalMechanism.DerivedDyadicProjectiveCauchyAndNonGaussianCumulantCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.DerivedDyadicProjectiveCauchyAndNonGaussianCumulantCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod55_inductive_dyadic_telescoping_cauchy_envelope_derived
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod55_derived_bochner_dyadic_projective_cauchy_convergence
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod55_non_gaussian_connected_four_point_cumulant_witness
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod55_master_derived_dyadic_cauchy_nongaussian_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_derived_dyadic_cauchy_nongaussian_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
