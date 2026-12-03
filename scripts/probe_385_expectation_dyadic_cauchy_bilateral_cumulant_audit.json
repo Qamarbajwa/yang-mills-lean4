@@ -1,0 +1,84 @@
+{
+  "probe_id": "probe_385_expectation_dyadic_cauchy_bilateral_cumulant_audit",
+  "module": "Module LVII (ExpectationLevelDyadicCauchyAndBilateralCenteredCumulant.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "adjoint_trace_range": [
+      -1.4999984322,
+      2.9999905876
+    ],
+    "adjoint_weyl_transposition_error": 4.440892098500626e-16,
+    "adjoint_charge_conjugation_error": 0.0,
+    "pointwise_oscillation_exceeds_delta4_bound": true,
+    "all_expectation_level_step_bounds_hold": true,
+    "all_expectation_level_cauchy_bounds_hold": true,
+    "adjoint_centered_zero_mean_error": 1.9081958235744878e-17,
+    "adjoint_M2": 0.8367944529,
+    "adjoint_M4": 1.6376821158,
+    "adjoint_subgaussian_kurtosis_c_sub": 2.3387942703,
+    "adjoint_connected_cumulant_S4_conn_negative": -0.4629927532,
+    "fundamental_centered_zero_mean_error": 2.3852447794681098e-17,
+    "fundamental_M2": 0.4607426268,
+    "fundamental_M4": 0.692198541,
+    "fundamental_supergaussian_kurtosis_c_sup": 3.2607228848,
+    "fundamental_connected_cumulant_S4_conn_positive": 0.0553472364,
+    "expectation_cauchy_sample": [
+      {
+        "k": 0,
+        "m": 1,
+        "expectation_diff": 0.030712550632,
+        "telescoping_bound": 0.16,
+        "uniform_tail_bound": 0.2133333333
+      },
+      {
+        "k": 0,
+        "m": 2,
+        "expectation_diff": 0.032745152975,
+        "telescoping_bound": 0.2,
+        "uniform_tail_bound": 0.2133333333
+      },
+      {
+        "k": 0,
+        "m": 3,
+        "expectation_diff": 0.032758039541,
+        "telescoping_bound": 0.21,
+        "uniform_tail_bound": 0.2133333333
+      },
+      {
+        "k": 2,
+        "m": 1,
+        "expectation_diff": 1.2886566e-05,
+        "telescoping_bound": 0.01,
+        "uniform_tail_bound": 0.0133333333
+      },
+      {
+        "k": 2,
+        "m": 2,
+        "expectation_diff": 1.2897844e-05,
+        "telescoping_bound": 0.0125,
+        "uniform_tail_bound": 0.0133333333
+      },
+      {
+        "k": 2,
+        "m": 3,
+        "expectation_diff": 1.2897846e-05,
+        "telescoping_bound": 0.013125,
+        "uniform_tail_bound": 0.0133333333
+      }
+    ],
+    "elapsed_seconds": 0.2355
+  },
+  "layer1b_plumbing_flags": {
+    "mod57Layer1BExpectationCauchyAndBilateralCumulantClosed": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "58dea89d2d4731dad3e06d9b17e584692a0d6864d9b91edcb3330e483ce60840"
+}

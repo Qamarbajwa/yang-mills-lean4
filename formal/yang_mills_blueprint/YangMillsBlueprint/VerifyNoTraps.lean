@@ -718,6 +718,7 @@ import YangMillsBlueprint.PhysicalMechanism.DerivedWeylDLRPartitionAndRadonNikod
 import YangMillsBlueprint.PhysicalMechanism.DerivedTransferSemigroupAndHolleyStroockLSI
 import YangMillsBlueprint.PhysicalMechanism.DerivedDyadicProjectiveCauchyAndNonGaussianCumulant
 import YangMillsBlueprint.PhysicalMechanism.Layer1SeamEliminationAndLayer2HorizonAudit
+import YangMillsBlueprint.PhysicalMechanism.ExpectationLevelDyadicCauchyAndBilateralCenteredCumulant
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2505,6 +2506,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod56_joint_layer1_derived_envelope_contraction_and_holley_stroock
   , ``YangMillsBlueprint.PhysicalMechanism.mod56_grand_56_module_layer1_seam_closure_vs_layer2_clay_horizon_capstone
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_layer1_seam_elimination_layer2_horizon_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod57_expectation_level_dyadic_projective_cauchy_convergence
+  , ``YangMillsBlueprint.PhysicalMechanism.mod57_concrete_centered_moments_and_bilateral_nongaussian_cumulant_dichotomy
+  , ``YangMillsBlueprint.PhysicalMechanism.mod57_su3_adjoint_maximal_torus_trace_envelope_and_weyl_symmetries
+  , ``YangMillsBlueprint.PhysicalMechanism.mod57_master_expectation_cauchy_bilateral_cumulant_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_expectation_cauchy_bilateral_cumulant_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2823,6 +2829,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.DerivedTransferSemigroupAndHolleyStroockLSICert
   , ``YangMillsBlueprint.PhysicalMechanism.DerivedDyadicProjectiveCauchyAndNonGaussianCumulantCert
   , ``YangMillsBlueprint.PhysicalMechanism.Layer1SeamEliminationAndLayer2HorizonAuditCert
+  , ``YangMillsBlueprint.PhysicalMechanism.ExpectationLevelDyadicCauchyAndBilateralCenteredCumulantCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4907,5 +4914,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod56_joint_layer1_derived_envelope_contraction_and_holley_stroock
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod56_grand_56_module_layer1_seam_closure_vs_layer2_clay_horizon_capstone
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_layer1_seam_elimination_layer2_horizon_cert_nonempty
+
+-- Module LVII: Expectation-Level Dyadic Projective Cauchy Convergence and Bilateral Centered 4-Point Cumulant Dichotomy
+#check YangMillsBlueprint.PhysicalMechanism.ExpectationLevelDyadicCauchyAndBilateralCenteredCumulantCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.ExpectationLevelDyadicCauchyAndBilateralCenteredCumulantCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod57_expectation_level_dyadic_projective_cauchy_convergence
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod57_concrete_centered_moments_and_bilateral_nongaussian_cumulant_dichotomy
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod57_su3_adjoint_maximal_torus_trace_envelope_and_weyl_symmetries
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod57_master_expectation_cauchy_bilateral_cumulant_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_expectation_cauchy_bilateral_cumulant_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
