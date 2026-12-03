@@ -1,0 +1,35 @@
+{
+  "probe_id": "probe_387_bounded_auto_integrability_weyl_trig_expansion_audit",
+  "module": "Module LIX (BoundedObservableAutoIntegrabilityAndWeylTrigPolynomialExpansion.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "max_weyl_sine_vs_cosine_product_error": 2.1316282072803006e-14,
+    "max_weyl_sine_vs_constant6_trig_poly_error": 2.1316282072803006e-14,
+    "constant_six_torus_integral": 236.8705056261,
+    "zero_mean_root_harmonics_torus_integral_abs": 1.2101430968414206e-14,
+    "unnormalized_weyl_integral_vs_24pi2_error": 2.842170943040401e-14,
+    "derived_weyl_torus_normalization_error": 0.0,
+    "max_boltzmann_domination_excess": 5.502743273084515e-22,
+    "derived_rho_norm_error": 0.0,
+    "max_fundamental_domination_excess": 4.485741194528787e-19,
+    "max_adjoint_domination_excess": 4.455067368891063e-19,
+    "fundamental_expectation_in_M_obs_sandwich": 1.5549882246,
+    "adjoint_expectation_in_M_obs_sandwich": -0.0291082329,
+    "elapsed_seconds": 0.2561
+  },
+  "layer1b_plumbing_flags": {
+    "mod57Layer1BExpectationCauchyAndBilateralCumulantClosed": true,
+    "mod58Layer1BCenteredL2TransferAndFullGibbsCancellationClosed": true,
+    "mod59Layer1BAutoIntegrabilityAndWeylTrigExpansionClosed": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "1538a55055c91e378210db238d3e2943a40a88610830207281fa7cc2e5dd1dc3"
+}

@@ -720,6 +720,7 @@ import YangMillsBlueprint.PhysicalMechanism.DerivedDyadicProjectiveCauchyAndNonG
 import YangMillsBlueprint.PhysicalMechanism.Layer1SeamEliminationAndLayer2HorizonAudit
 import YangMillsBlueprint.PhysicalMechanism.ExpectationLevelDyadicCauchyAndBilateralCenteredCumulant
 import YangMillsBlueprint.PhysicalMechanism.CenteredL2VarianceTransferContractionAndFullGibbsComplementCancellation
+import YangMillsBlueprint.PhysicalMechanism.BoundedObservableAutoIntegrabilityAndWeylTrigPolynomialExpansion
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2517,6 +2518,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod58_ym234_gauge_link_update_full_gibbs_l2_transfer_invariance
   , ``YangMillsBlueprint.PhysicalMechanism.mod58_master_centered_l2_transfer_full_gibbs_cancellation_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_centered_l2_transfer_full_gibbs_cancellation_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod59_derived_auto_integrability_of_stencil_boltzmann_and_bounded_observable
+  , ``YangMillsBlueprint.PhysicalMechanism.mod59_su3_weyl_vandermonde_trig_polynomial_constant_six_decomposition
+  , ``YangMillsBlueprint.PhysicalMechanism.mod59_derived_weyl_cartan_torus_normalization_from_zero_mean_harmonics
+  , ``YangMillsBlueprint.PhysicalMechanism.mod59_master_auto_integrability_weyl_trig_expansion_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_bounded_auto_integrability_weyl_trig_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2837,6 +2843,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.Layer1SeamEliminationAndLayer2HorizonAuditCert
   , ``YangMillsBlueprint.PhysicalMechanism.ExpectationLevelDyadicCauchyAndBilateralCenteredCumulantCert
   , ``YangMillsBlueprint.PhysicalMechanism.CenteredL2VarianceTransferContractionAndFullGibbsComplementCancellationCert
+  , ``YangMillsBlueprint.PhysicalMechanism.BoundedObservableAutoIntegrabilityAndWeylTrigPolynomialExpansionCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4939,5 +4946,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod58_ym234_gauge_link_update_full_gibbs_l2_transfer_invariance
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod58_master_centered_l2_transfer_full_gibbs_cancellation_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_centered_l2_transfer_full_gibbs_cancellation_cert_nonempty
+
+-- Module LIX: Automatic Bochner Integrability for Bounded Observables and SU(3) Weyl Vandermonde Trigonometric Polynomial Decomposition
+#check YangMillsBlueprint.PhysicalMechanism.BoundedObservableAutoIntegrabilityAndWeylTrigPolynomialExpansionCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.BoundedObservableAutoIntegrabilityAndWeylTrigPolynomialExpansionCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod59_derived_auto_integrability_of_stencil_boltzmann_and_bounded_observable
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod59_su3_weyl_vandermonde_trig_polynomial_constant_six_decomposition
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod59_derived_weyl_cartan_torus_normalization_from_zero_mean_harmonics
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod59_master_auto_integrability_weyl_trig_expansion_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_bounded_auto_integrability_weyl_trig_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
