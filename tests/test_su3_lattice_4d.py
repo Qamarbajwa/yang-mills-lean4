@@ -122,3 +122,17 @@ def test_polyakov_loop_z3_center_covariance_and_2pp_glueball_channel() -> None:
     op0_b, op2_b = measure_0pp_and_2pp_glueball_time_slices_4d(u_gauged)
     assert float(torch.max(torch.abs(op0_a - op0_b)).item()) < 1e-13
     assert float(torch.max(torch.abs(op2_a - op2_b)).item()) < 1e-13
+
+
+def test_gradient_flow_scale_t0_w0_4d() -> None:
+    from ymmg.su3_lattice_4d import measure_gradient_flow_scale_t0_w0_4d
+
+    torch.manual_seed(424)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    u = cold_start_su3_4d(4, device)
+    for _ in range(8):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=5.6, eps=0.24)
+    flow = measure_gradient_flow_scale_t0_w0_4d(u, dt=0.04, n_steps=15)
+    assert flow["monotone_e_smoothing"] is True
+    assert flow["e_final"] < flow["e_initial"]
+    assert flow["f_max_t2_e"] > 0.0

@@ -1,0 +1,67 @@
+{
+  "probe_id": "probe_424_native_su3_4d_wilson_expect_and_gradient_flow_t0_w0_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DWilsonExpectationBochnerIntegralAndActionMomentsBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 5.7723,
+  "bochner_expectation_sandwich_beta_5_6": {
+    "p_min": 0.677739,
+    "p_mean": 0.717565,
+    "p_max": 0.765308,
+    "p_sq_mean": 0.515678,
+    "bochner_sandwich_holds": true
+  },
+  "luscher_gradient_flow_t0_w0_runs": [
+    {
+      "L": 4,
+      "beta": 5.6,
+      "dt": 0.04,
+      "n_steps": 25,
+      "t_max": 1.0,
+      "e_initial": 0.439694,
+      "e_final": 0.051537,
+      "f_max_t2_e": 0.051537,
+      "w_max_t_dfdt": 0.03515,
+      "t0_est": null,
+      "w0_est": null,
+      "monotone_e_smoothing": true
+    },
+    {
+      "L": 4,
+      "beta": 6.0,
+      "dt": 0.04,
+      "n_steps": 25,
+      "t_max": 1.0,
+      "e_initial": 0.406364,
+      "e_final": 0.045837,
+      "f_max_t2_e": 0.045837,
+      "w_max_t_dfdt": 0.031189,
+      "t0_est": null,
+      "w0_est": null,
+      "monotone_e_smoothing": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "dt": 0.04,
+      "n_steps": 25,
+      "t_max": 1.0,
+      "e_initial": 0.384466,
+      "e_final": 0.042797,
+      "f_max_t2_e": 0.042797,
+      "w_max_t_dfdt": 0.029003,
+      "t0_est": null,
+      "w0_est": null,
+      "monotone_e_smoothing": true
+    }
+  ],
+  "all_monotone_smoothing": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "583b3c53aa7a1d70f956daac7f92df44a7d5a42239d0c75ec3cc592de18a9989"
+}

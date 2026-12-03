@@ -339,3 +339,64 @@ def measure_0pp_and_2pp_glueball_time_slices_4d(u: torch.Tensor) -> Tuple[torch.
     op_0pp = (spatial_planes[(1, 2)] + spatial_planes[(1, 3)] + spatial_planes[(2, 3)]) / 3.0
     op_2pp = spatial_planes[(1, 2)] - spatial_planes[(2, 3)]
     return op_0pp, op_2pp
+
+
+def measure_gradient_flow_scale_t0_w0_4d(
+    u: torch.Tensor,
+    dt: float = 0.04,
+    n_steps: int = 30,
+    target_t0: float = 0.30,
+    target_w0: float = 0.30,
+) -> Dict[str, object]:
+    """
+    Integrates 4D SU(3) Wilson/Luscher gradient flow for n_steps of size dt and tracks:
+      - E(t) = 2 * (1 - <plaquette(t)>)
+      - F(t) = t^2 * E(t)
+      - W(t) = t * d/dt [t^2 * E(t)]  (central/backward finite difference)
+    Linearly interpolates reference flow scales t0 (where F(t0) = target_t0) and
+    w0 = sqrt(t_w) (where W(t_w) = target_w0) when reached within n_steps * dt.
+    """
+    u_cur = u.clone()
+    p0, _ = average_plaquette_and_time_slices(u_cur)
+    t_vals = [0.0]
+    e_vals = [float(2.0 * (1.0 - p0.item()))]
+    f_vals = [0.0]
+
+    for step in range(1, n_steps + 1):
+        u_cur, e_val = luscher_gradient_flow_step_4d(u_cur, dt=dt)
+        t_cur = step * dt
+        t_vals.append(t_cur)
+        e_vals.append(e_val)
+        f_vals.append((t_cur ** 2) * e_val)
+
+    w_vals = [0.0]
+    for i in range(1, len(t_vals)):
+        df_dt = (f_vals[i] - f_vals[i - 1]) / dt
+        w_vals.append(t_vals[i] * df_dt)
+
+    t0_est = None
+    for i in range(1, len(f_vals)):
+        if f_vals[i - 1] < target_t0 <= f_vals[i]:
+            frac = (target_t0 - f_vals[i - 1]) / max(1e-15, f_vals[i] - f_vals[i - 1])
+            t0_est = t_vals[i - 1] + frac * dt
+            break
+
+    w0_sq_est = None
+    for i in range(1, len(w_vals)):
+        if w_vals[i - 1] < target_w0 <= w_vals[i]:
+            frac = (target_w0 - w_vals[i - 1]) / max(1e-15, w_vals[i] - w_vals[i - 1])
+            w0_sq_est = t_vals[i - 1] + frac * dt
+            break
+
+    return {
+        "dt": dt,
+        "n_steps": n_steps,
+        "t_max": round(n_steps * dt, 6),
+        "e_initial": round(e_vals[0], 6),
+        "e_final": round(e_vals[-1], 6),
+        "f_max_t2_e": round(max(f_vals), 6),
+        "w_max_t_dfdt": round(max(w_vals), 6),
+        "t0_est": round(t0_est, 6) if t0_est is not None else None,
+        "w0_est": round(math.sqrt(w0_sq_est), 6) if w0_sq_est is not None else None,
+        "monotone_e_smoothing": all(e_vals[i + 1] < e_vals[i] for i in range(len(e_vals) - 1)),
+    }
