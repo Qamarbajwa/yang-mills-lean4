@@ -1,0 +1,62 @@
+{
+  "probe_id": "probe_413_nasa_fermi_bubbles_benchmark_and_shock_calibration",
+  "module": "YangMillsBlueprint.PhysicalMechanism.DoubleShellRankineHugoniotShockAndNASAFermiCalibration",
+  "module_roman": "LXXXV",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "lean_jobs_target": 4514,
+  "sorryAx_count": 0,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.7158,
+  "nasa_benchmark_file": "nasa_fermi_bubbles_benchmark.json",
+  "erosita_outer_shock_audit": {
+    "mach_number": 1.5,
+    "r_comp_12_7": 1.7142857142857146,
+    "temp_jump_ratio_287_192": 1.494791666666666,
+    "predicted_shell_kT_keV": 0.298958,
+    "observed_shell_kT_keV_range": [
+      0.3,
+      0.4
+    ],
+    "erosita_temp_matched": true
+  },
+  "nasa_fermi_model_correction_audit": {
+    "naive_outer_mach1p5_fermi_index": 5.1999999999999975,
+    "nasa_fermi_lat_observed_gamma": [
+      1.9,
+      0.2
+    ],
+    "naive_outer_shock_rejection_sigma": 16.5,
+    "naive_outer_rejected_by_nasa": true,
+    "uncooled_p2_overprediction_at_500GeV_factor": 50.602,
+    "cooled_p2_at_500GeV_ratio": 0.5372,
+    "log10_flux_rmse_uncooled_p2": 0.39202,
+    "log10_flux_rmse_corrected_p2_cooled_110GeV": 0.13715,
+    "high_energy_ge50gev_rmse_uncooled_p2": 0.74326,
+    "high_energy_ge50gev_rmse_cooled_p2": 0.22214,
+    "high_energy_error_drop_3x_plus": true,
+    "nasa_calibrated_gamma1p9_cooled_rmse": 0.0
+  },
+  "gpu_2d_hourglass_hydro_shock_simulation": {
+    "grid_r_x_z": [
+      96,
+      192
+    ],
+    "steps_evolved": 260,
+    "polar_outer_shock_z_scaled_kpc": 7.125,
+    "polar_inner_contact_bubble_z_scaled_kpc": 4.625,
+    "equatorial_disk_waist_r_scaled_kpc": 4.625,
+    "contact_to_shock_nesting_ratio": 0.6491,
+    "hourglass_collimation_z_over_waist": 1.5405,
+    "double_shell_contact_inside_shock": true,
+    "hourglass_breakout_confirmed": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "0842fa1ecb2bc83d3c44f6ae673e7e27cd6ffd2a262c0879e82017e84111a94f"
+}

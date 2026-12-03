@@ -1,0 +1,36 @@
+{
+  "benchmark_id": "nasa_fermi_bubbles_and_erosita_empirical_benchmark_v1",
+  "purpose": "Published NASA Fermi-LAT & SRG/eROSITA observational data used to audit, falsify, and calibrate theoretical/GPU bubble models",
+  "sources": [
+    "Ackermann et al. (Fermi-LAT Collaboration, ApJ 2014, arXiv:1407.7905)",
+    "Predehl et al. / SRG/eROSITA X-ray Bubbles & Halo CGM Shock Observations"
+  ],
+  "fermi_lat_2014_gamma_ray": {
+    "latitude_extent_deg": 55.0,
+    "height_kpc_min": 8.0,
+    "height_kpc_max": 10.0,
+    "total_vertical_span_kpc": 20.0,
+    "energy_band_gev": [0.1, 500.0],
+    "naive_unbroken_power_law_excluded_sigma": 7.0,
+    "spectral_index_gamma": 1.9,
+    "spectral_index_uncertainty": 0.2,
+    "exponential_cutoff_gev": 110.0,
+    "exponential_cutoff_uncertainty_gev": 50.0,
+    "gamma_luminosity_erg_per_s": 4.4e37,
+    "gamma_luminosity_plus_erg_per_s": 2.4e37,
+    "gamma_luminosity_minus_erg_per_s": 0.9e37
+  },
+  "erosita_outer_x_ray_shell_and_halo": {
+    "outer_extent_kpc": 15.0,
+    "ambient_cgm_kT_keV": 0.2,
+    "shock_heated_shell_kT_keV_range": [0.3, 0.4],
+    "shock_velocity_km_per_s_range": [300.0, 340.0],
+    "outer_shock_mach_number": 1.5,
+    "total_bubble_energy_erg_range": [8.0e55, 2.4e56]
+  },
+  "model_correction_diagnostic_criteria": {
+    "uncooled_power_law_rejected_if_no_e_cut_lt_200_gev": true,
+    "outer_mach_1p5_must_match_cgm_temperature_jump_factor_1p5_to_2": true,
+    "inner_hard_gamma_index_1p9_cannot_come_from_weak_mach_1p5_outer_shock_alone": true
+  }
+}
