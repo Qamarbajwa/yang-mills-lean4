@@ -697,6 +697,7 @@ import YangMillsBlueprint.PhysicalMechanism.SU3WeylVandermondeHaarJacobianAndEig
 import YangMillsBlueprint.PhysicalMechanism.TwoRegimeCharacterPeierlsCrossoverAndPureGaugeNf0SplitBochner
 import YangMillsBlueprint.PhysicalMechanism.TwoCoupled360x360SpheresAndUnifiedFractionMechanismBochner
 import YangMillsBlueprint.PhysicalMechanism.TwoCoupled360x360SpheresBlackGrayWhiteMixingBochner
+import YangMillsBlueprint.PhysicalMechanism.EmberFogMieRayleighScatteringDispersionAndTransportHaloBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2378,6 +2379,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod35_six_canonical_gray_zone_fractions_and_inter_sphere_holonomy
   , ``YangMillsBlueprint.PhysicalMechanism.mod35_master_two_spheres_black_gray_white_bochner_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_two_coupled_360x360_spheres_black_gray_white_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod36_normal_dispersion_phase_velocity_vs_rayleigh_smoke_penetration
+  , ``YangMillsBlueprint.PhysicalMechanism.mod36_forward_mie_scattering_halo_extension_and_albedo_fraction_unity
+  , ``YangMillsBlueprint.PhysicalMechanism.mod36_supersaturated_breath_nucleation_and_clear_air_vs_fog_secondary_halo
+  , ``YangMillsBlueprint.PhysicalMechanism.mod36_master_ember_fog_mie_rayleigh_dispersion_bochner_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_ember_fog_mie_rayleigh_dispersion_and_halo_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2675,6 +2681,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismTwoRegimePeierlsCrossoverAndNf0SplitCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismTwoCoupled360x360SpheresAndUnifiedFractionCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismTwoCoupled360x360SpheresBlackGrayWhiteMixingCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismEmberFogMieRayleighDispersionAndHaloCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4595,5 +4602,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod35_six_canonical_gray_zone_fractions_and_inter_sphere_holonomy
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod35_master_two_spheres_black_gray_white_bochner_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_two_coupled_360x360_spheres_black_gray_white_cert_nonempty
+
+-- Module XXXVI: Ember-in-Fog Radiative Transfer, Normal Dispersion, Rayleigh/Mie & Breath Supersaturation
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod36_normal_dispersion_phase_velocity_vs_rayleigh_smoke_penetration
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod36_forward_mie_scattering_halo_extension_and_albedo_fraction_unity
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod36_supersaturated_breath_nucleation_and_clear_air_vs_fog_secondary_halo
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod36_master_ember_fog_mie_rayleigh_dispersion_bochner_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_ember_fog_mie_rayleigh_dispersion_and_halo_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

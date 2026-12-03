@@ -1,0 +1,41 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.EmberFogMieRayleighScatteringDispersionAndTransportHaloBochner",
+  "n_photons_per_band": 131072,
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_364_ember_fog_mie_rayleigh_monte_carlo_and_dispersion_gpu",
+  "status": "PASS",
+  "theorem1_phase_velocities_m_per_s_blue_green_red": [
+    223892799.1,
+    224563638.95,
+    225238510.89
+  ],
+  "theorem1_rayleigh_smoke_relative_cross_sections_red_green_blue": [
+    0.448738,
+    1.0,
+    1.953424
+  ],
+  "theorem2_monte_carlo_mean_halo_radius_cm_blue_green_red": [
+    1.9185,
+    2.4876,
+    2.9974
+  ],
+  "theorem2_transport_mfp_isotropic_vs_forward_mie_cm": [
+    0.8993,
+    4.0105
+  ],
+  "theorem3_max_gray_zone_breath_supersaturation_kpa": 1.2371,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "untruncated_two_zone_envelope": 9.18727071630709e-06,
+  "visual_plot_paths": [
+    "D:\\Comfy UI\\tubulance\\probe_364_ember_fog_breath_monte_carlo_halo.png",
+    "D:\\Comfy UI\\yang mills and the mass gap\\docs\\probe_364_ember_fog_breath_monte_carlo_halo.png"
+  ]
+}
