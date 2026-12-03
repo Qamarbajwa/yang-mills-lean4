@@ -712,6 +712,7 @@ import YangMillsBlueprint.PhysicalMechanism.OsterwalderSchraderReflectionPositiv
 import YangMillsBlueprint.PhysicalMechanism.Grand48ModuleConstructiveContinuumBridgeAndPoincareMassShellCapstoneBochner
 import YangMillsBlueprint.PhysicalMechanism.UntruncatedWeylHaarEquivalence
 import YangMillsBlueprint.PhysicalMechanism.UniformCrossoverTransferGap
+import YangMillsBlueprint.PhysicalMechanism.ContinuumSO4RotationalRecoveryAndForwardTubeWightmanClusteringBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2469,6 +2470,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod50_bochner_untruncated_crossover_covariance_contraction
   , ``YangMillsBlueprint.PhysicalMechanism.mod50_master_uniform_crossover_transfer_gap_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_uniform_crossover_transfer_gap_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod51_dyadic_s3_fourth_moment_anisotropy_decay_and_slide_isotropy
+  , ``YangMillsBlueprint.PhysicalMechanism.mod51_so4_invariant_schwinger_envelope_and_forward_tube_damping
+  , ``YangMillsBlueprint.PhysicalMechanism.mod51_bochner_so4_isotropy_recovery_and_ym234_pullback
+  , ``YangMillsBlueprint.PhysicalMechanism.mod51_master_continuum_so4_wightman_reconstruction_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_continuum_so4_rotational_recovery_bochner_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2781,6 +2787,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismGrand48ModuleConstructiveContinuumAndPoincareCert
   , ``YangMillsBlueprint.PhysicalMechanism.UntruncatedWeylHaarEquivalenceCert
   , ``YangMillsBlueprint.PhysicalMechanism.UniformCrossoverTransferGapCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismContinuumSO4RotationalRecoveryBochnerCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4811,5 +4818,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod50_bochner_untruncated_crossover_covariance_contraction
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod50_master_uniform_crossover_transfer_gap_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_uniform_crossover_transfer_gap_cert_nonempty
+
+-- Module LI: Continuum SO(4) Rotational Recovery and Forward-Tube Wightman Clustering
+#check YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismContinuumSO4RotationalRecoveryBochnerCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismContinuumSO4RotationalRecoveryBochnerCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod51_dyadic_s3_fourth_moment_anisotropy_decay_and_slide_isotropy
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod51_so4_invariant_schwinger_envelope_and_forward_tube_damping
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod51_bochner_so4_isotropy_recovery_and_ym234_pullback
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod51_master_continuum_so4_wightman_reconstruction_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_continuum_so4_rotational_recovery_bochner_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

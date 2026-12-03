@@ -1,0 +1,67 @@
+{
+  "probe_id": "probe_379_continuum_so4_rotational_recovery_wightman_clustering_gpu",
+  "module": "Module LI (ContinuumSO4RotationalRecoveryAndForwardTubeWightmanClusteringBochner.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "status": "PASS",
+  "metrics": {
+    "max_s3_slide_unit_norm_error": 4.440892098500626e-16,
+    "max_dyadic_quarter_contraction_error": 0.0,
+    "projective_defect_9d0": 8.26856e-05,
+    "projective_defect_upper_bound_1_over_1222": 0.0008183306,
+    "schwinger_radial_envelope_range": [
+      0.0080921854,
+      1.25
+    ],
+    "max_radial_monotonicity_violation": -0.0001717327763738844,
+    "max_poincare_mass_shell_dispersion_error": 1.27675647831893e-15,
+    "max_minkowski_boundary_unitarity_error": 2.220446049250313e-16,
+    "rho_dlr_normalization_error": 2.220446049250313e-16,
+    "all_bochner_so4_sandwich_bounds_hold": true,
+    "dyadic_bochner_recovery_profile": [
+      {
+        "dyadic_level_k": 0,
+        "defect_envelope_Delta4_k": 0.16,
+        "bochner_E_S_k": 0.544288843309,
+        "bochner_E_S_cont": 0.538072745941,
+        "abs_bochner_discrepancy": 0.006216097368584528
+      },
+      {
+        "dyadic_level_k": 2,
+        "defect_envelope_Delta4_k": 0.01,
+        "bochner_E_S_k": 0.538461252026,
+        "bochner_E_S_cont": 0.538072745941,
+        "abs_bochner_discrepancy": 0.000388506085536644
+      },
+      {
+        "dyadic_level_k": 4,
+        "defect_envelope_Delta4_k": 0.000625,
+        "bochner_E_S_k": 0.538097027571,
+        "bochner_E_S_cont": 0.538072745941,
+        "abs_bochner_discrepancy": 2.4281630346068006e-05
+      },
+      {
+        "dyadic_level_k": 6,
+        "defect_envelope_Delta4_k": 3.90625e-05,
+        "bochner_E_S_k": 0.538074263542,
+        "bochner_E_S_cont": 0.538072745941,
+        "abs_bochner_discrepancy": 1.517601896594556e-06
+      },
+      {
+        "dyadic_level_k": 8,
+        "defect_envelope_Delta4_k": 2.44140625e-06,
+        "bochner_E_S_k": 0.538072840791,
+        "bochner_E_S_cont": 0.538072745941,
+        "abs_bochner_discrepancy": 9.485011853715974e-08
+      }
+    ],
+    "elapsed_seconds": 0.2207
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "ade1a52b4965aa00129d3136786abbf7ddb968dc915026c5fa287a05a1a344f6"
+}
