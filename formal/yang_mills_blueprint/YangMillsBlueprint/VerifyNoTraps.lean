@@ -699,6 +699,7 @@ import YangMillsBlueprint.PhysicalMechanism.TwoCoupled360x360SpheresAndUnifiedFr
 import YangMillsBlueprint.PhysicalMechanism.TwoCoupled360x360SpheresBlackGrayWhiteMixingBochner
 import YangMillsBlueprint.PhysicalMechanism.EmberFogMieRayleighScatteringDispersionAndTransportHaloBochner
 import YangMillsBlueprint.PhysicalMechanism.BeyondFlatTorusS4WarpedLapseAndObserverSpeciousPresentBochner
+import YangMillsBlueprint.PhysicalMechanism.OneLoopRadiativeSymanzikAnisotropyAndAsymptoticFreedomDecayBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2390,6 +2391,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod37_observer_specious_present_mctaggart_flow_and_predictive_free_energy
   , ``YangMillsBlueprint.PhysicalMechanism.mod37_master_beyond_torus_observer_boundary_gray_zone_bochner_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_beyond_flat_torus_s4_warped_lapse_and_observer_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod38_asymptotic_freedom_running_coupling_decay_and_beta_growth
+  , ``YangMillsBlueprint.PhysicalMechanism.mod38_tree_symanzik_vs_one_loop_radiative_s3_fourth_moment_envelope
+  , ``YangMillsBlueprint.PhysicalMechanism.mod38_dyadic_scale_step_joint_radiative_and_tree_anisotropy_contraction
+  , ``YangMillsBlueprint.PhysicalMechanism.mod38_master_one_loop_symanzik_asymptotic_freedom_bochner_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_one_loop_radiative_symanzik_and_asymptotic_freedom_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2689,6 +2695,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismTwoCoupled360x360SpheresBlackGrayWhiteMixingCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismEmberFogMieRayleighDispersionAndHaloCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismBeyondFlatTorusS4WarpedLapseAndObserverCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismOneLoopRadiativeSymanzikAnisotropyAndAsymptoticFreedomCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4623,5 +4630,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod37_observer_specious_present_mctaggart_flow_and_predictive_free_energy
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod37_master_beyond_torus_observer_boundary_gray_zone_bochner_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_beyond_flat_torus_s4_warped_lapse_and_observer_cert_nonempty
+
+-- Module XXXVIII: Iteration v2.4 (Closing Premise Crack 5: 1-Loop Radiative Symanzik & Asymptotic Freedom)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod38_asymptotic_freedom_running_coupling_decay_and_beta_growth
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod38_tree_symanzik_vs_one_loop_radiative_s3_fourth_moment_envelope
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod38_dyadic_scale_step_joint_radiative_and_tree_anisotropy_contraction
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod38_master_one_loop_symanzik_asymptotic_freedom_bochner_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_one_loop_radiative_symanzik_and_asymptotic_freedom_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

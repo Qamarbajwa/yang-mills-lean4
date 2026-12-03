@@ -1,0 +1,41 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "dyadic_rg_scales_tested": 16,
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.OneLoopRadiativeSymanzikAnisotropyAndAsymptoticFreedomDecayBochner",
+  "pdf_write_deferred_per_user_directive": true,
+  "premise_crack_5_closed": true,
+  "probe_id": "probe_366_one_loop_radiative_symanzik_anisotropy_and_asymptotic_freedom_gpu",
+  "s3_slide_directions_tested": 129600,
+  "status": "PASS",
+  "theorem1_inverse_beta_K0_to_K15": [
+    6.0,
+    10.345512
+  ],
+  "theorem1_running_coupling_sq_K0_to_K15": [
+    1.0,
+    0.579962
+  ],
+  "theorem2_s3_fourth_moment_min_max": [
+    0.250428,
+    0.643533
+  ],
+  "theorem3_one_loop_radiative_anisotropy_K0_vs_K15": [
+    0.16088318,
+    8.689805323205541e-11
+  ],
+  "theorem3_one_loop_radiative_dyadic_ratio_min_max_below_0_25": [
+    0.238485,
+    0.242999
+  ],
+  "theorem3_tree_dyadic_1_over_16_max_error": 4.163336342344337e-17,
+  "theorem3_tree_order_a4_anisotropy_at_K15": 2.046644093498836e-18,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}
