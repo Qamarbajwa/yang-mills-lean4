@@ -696,6 +696,7 @@ import YangMillsBlueprint.PhysicalMechanism.Unified1D2D3D4DDimensionalLadderAndB
 import YangMillsBlueprint.PhysicalMechanism.SU3WeylVandermondeHaarJacobianAndEigenvalueRepulsionBochner
 import YangMillsBlueprint.PhysicalMechanism.TwoRegimeCharacterPeierlsCrossoverAndPureGaugeNf0SplitBochner
 import YangMillsBlueprint.PhysicalMechanism.TwoCoupled360x360SpheresAndUnifiedFractionMechanismBochner
+import YangMillsBlueprint.PhysicalMechanism.TwoCoupled360x360SpheresBlackGrayWhiteMixingBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2372,6 +2373,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod35_multi_projection_joint_partition_of_unity_and_inter_sphere_holonomy
   , ``YangMillsBlueprint.PhysicalMechanism.mod35_master_two_coupled_360x360_spheres_unified_fraction_bochner_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_two_coupled_360x360_spheres_and_unified_fraction_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod35_black_white_boundary_purity_vs_gray_zone_mixing_and_midpoint_peak
+  , ``YangMillsBlueprint.PhysicalMechanism.mod35_two_coupled_360x360_spheres_gray_zone_friction_and_schur_seam
+  , ``YangMillsBlueprint.PhysicalMechanism.mod35_six_canonical_gray_zone_fractions_and_inter_sphere_holonomy
+  , ``YangMillsBlueprint.PhysicalMechanism.mod35_master_two_spheres_black_gray_white_bochner_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_two_coupled_360x360_spheres_black_gray_white_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2668,6 +2674,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismSU3WeylVandermondeJacobianCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismTwoRegimePeierlsCrossoverAndNf0SplitCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismTwoCoupled360x360SpheresAndUnifiedFractionCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismTwoCoupled360x360SpheresBlackGrayWhiteMixingCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4581,5 +4588,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod35_multi_projection_joint_partition_of_unity_and_inter_sphere_holonomy
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod35_master_two_coupled_360x360_spheres_unified_fraction_bochner_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_two_coupled_360x360_spheres_and_unified_fraction_cert_nonempty
+
+-- Module XXXV-B: Two Coupled 360x360 Spheres, Black/Gray/White Mixing & Midpoint Peak
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod35_black_white_boundary_purity_vs_gray_zone_mixing_and_midpoint_peak
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod35_two_coupled_360x360_spheres_gray_zone_friction_and_schur_seam
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod35_six_canonical_gray_zone_fractions_and_inter_sphere_holonomy
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod35_master_two_spheres_black_gray_white_bochner_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_two_coupled_360x360_spheres_black_gray_white_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

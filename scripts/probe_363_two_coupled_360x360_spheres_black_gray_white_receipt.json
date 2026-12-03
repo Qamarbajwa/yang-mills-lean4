@@ -1,0 +1,38 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.TwoCoupled360x360SpheresBlackGrayWhiteMixingBochner",
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_363_two_coupled_360x360_spheres_black_gray_white_mixing_gpu",
+  "status": "PASS",
+  "theorem1_gray_zone_sos_midpoint_max_error": 2.220446049250313e-16,
+  "theorem1_middle_gray_peak_purity_deficit_and_mi": [
+    0.5,
+    0.5,
+    1.38629436
+  ],
+  "theorem1_pure_black_and_white_mutual_info": [
+    0.0,
+    0.0
+  ],
+  "theorem2_gray_zone_min_frictional_power": 0.108876,
+  "theorem2_pure_black_white_zeroslip_friction": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "theorem2_schur_complement_factorization_max_error": 1.7763568394002505e-15,
+  "theorem3_four_quadrant_fraction_unity_max_error": 2.220446049250313e-16,
+  "theorem3_inter_sphere_holonomy_bridge_trace_max_error": 1.3322676295501878e-15,
+  "theorem3_inter_sphere_holonomy_curvature_mean": 2.273688,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "two_sphere_bipartite_slide_pair_channels": 16796160000,
+  "two_sphere_total_slide_cells": 259200,
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}
