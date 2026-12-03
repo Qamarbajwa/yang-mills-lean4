@@ -1,0 +1,27 @@
+{
+  "abstract_config_wrapper_seam_closed": true,
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.ConcreteWeylHaarDLRRadonNikodymAndTwoZoneSplitBridgeBochner",
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_371_concrete_weyl_haar_dlr_radon_nikodym_and_two_zone_split_gpu",
+  "status": "PASS",
+  "theorem1_derived_radon_nikodym_integral_norm_error": 2.220446049250313e-16,
+  "theorem1_dlr_partition_z_at_beta2_4": 2.084e-05,
+  "theorem1_root_wall_density_max_residual": 0.0,
+  "theorem2_small_and_large_zone_probabilities": [
+    0.99482709,
+    0.00517291
+  ],
+  "theorem2_two_zone_partition_unity_max_error": 0.0,
+  "theorem2_wrapper_free_casimir_expectation_max_error": 4.440892098500626e-16,
+  "theorem3_ym234_stencil_complement_split_max_error": 0.0,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}
