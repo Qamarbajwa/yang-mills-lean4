@@ -139,7 +139,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
     def header_footer(fig, p, tot, title, sub):
         fig.text(0.03, 0.955, title, fontsize=13.0, fontweight="bold", color="#0f172a", va="top")
         fig.text(0.03, 0.922, sub, fontsize=8.8, color="#475569", va="top")
-        fig.text(0.03, 0.018, "YangMillsBlueprint v3.4 (fca74c6 | 4,471 jobs | 0 sorryAx | 44 Modules I-XLIV incl. XXXV-B | Probes 330-372)  |  Author: Qamar Munawer", fontsize=7.8, color="#64748b")
+        fig.text(0.03, 0.018, "YangMillsBlueprint v3.8 (475b8ec | 4,475 jobs | 0 sorryAx | 48 Modules I-XLVIII incl. XXXV-B | Probes 330-376)  |  Author: Qamar Munawer", fontsize=7.8, color="#64748b")
         fig.text(0.97, 0.018, f"Page {p} / {tot}", fontsize=8.0, color="#475569", ha="right")
 
     def render_table(pdf, p_num, tot, title, sub, headers, widths, rows, bg_hdr="#1e293b"):
@@ -171,7 +171,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
     with PdfPages(OUT_PRIMARY) as pdf:
         # Page 1: Live GPU Falsification Dashboard
         fig = plt.figure(figsize=(11, 8.5))
-        header_footer(fig, 1, 8, "1. Live RTX A2000 GPU Premise-Falsification Dashboard (v3.4 — All 8 Seams Closed)", f"Device: {receipt['gpu_name']}  |  Commit fca74c6  |  4,471 lake build jobs PASS  |  0 sorryAx  |  44 Modules I-XLIV (incl. XXXV-B)  |  Probes 330-372.")
+        header_footer(fig, 1, 8, "1. Live RTX A2000 GPU Premise-Falsification Dashboard (v3.8 — 48 Modules & 4-Pillar Continuum Synthesis)", f"Device: {receipt['gpu_name']}  |  Commit 475b8ec  |  4,475 lake build jobs PASS  |  0 sorryAx  |  48 Modules I-XLVIII (incl. XXXV-B)  |  Probes 330-376.")
         ax1 = fig.add_axes([0.07, 0.52, 0.38, 0.32])
         t1 = receipt["test1_weyl_jacobian"]
         ax1.bar(["With |Delta|^2\nE[|Tr|^2]", "No |Delta|^2\nE[|Tr|^2]", "With |Delta|^2\nE[|Tr|^4]", "No |Delta|^2\nE[|Tr|^4]"],
@@ -189,15 +189,15 @@ def render_pdf_from_receipt(receipt: dict) -> None:
         ax3 = fig.add_axes([0.07, 0.10, 0.86, 0.30])
         ax3.axis("off")
         summary_txt = (
-            f"CRACKS 1-6 CLOSED (Mods XXXIII-XL + Probes 361-368 @ ddd97c3..91d67d4): Weyl |Delta|^2, 2-regime crossover (beta_c={receipt['test3_polymer_percolation']['estimated_beta_c']}), N_f=0 split, 1-loop Symanzik, Luscher flow.\n"
-            f"CRACK 7A CLOSED (Mod XLI + Probe 369 @ d9ffc21): Concrete Finset Weyl-Haar DLR stencil/complement cancellation, [exp(-18*beta), 1] floor & 360D -> 352D Gribov quotient.\n"
-            f"CRACK 7B CLOSED (Mod XLII + Probe 370 @ e8dd201): 180x180 3D-slice Schur saddle projection, 45-loop clamped floor 1397728/1315845 > 1 & transfer spectral gap.\n"
-            f"CRACK 8A CLOSED (Mod XLIII + Probe 371 @ 1be0369): Derived Weyl-Haar DLR normalization int rho_dlr = 1, 64*c_norm*exp(18*beta) ceiling & YM234.GaugeField4D wiring.\n"
-            f"CRACK 8B / 44-MODULE CAPSTONE (Mod XLIV + Probe 372 @ fca74c6): Two-zone defect < 1/108846 < 1/1222, Schur Bakry-Emery LSI 1315845/1397728 < 1 & Polchinski RG.\n\n"
-            "STATUS: ALL 8 PREMISE CRACKS/SEAMS CLOSED IN LEAN 4 (4,471 jobs, 0 sorryAx) & GPU VERIFIED (Probes 330-372). TIER 2 LOCK: false / false / false."
+            f"CRACKS 1-8B CLOSED (Mods XXXIII-XLIV + Probes 361-372 @ ddd97c3..fca74c6): Weyl |Delta|^2, 2-regime crossover (beta_c={receipt['test3_polymer_percolation']['estimated_beta_c']}), Gribov 352D, 180x180 Schur LSI, DLR norm=1.\n"
+            f"PILLAR I (Mod XLV + Probe 373 @ a4beec1): Constructive ConcreteWeylHaarDLRBochnerPackage G, Kallen-Lehmann Laplace envelope & 2-state 0++ glueball plateau decay.\n"
+            f"PILLAR II (Mod XLVI + Probe 374 @ 6a96b88): Dyadic projective envelope 9*d_0 < 9/108846 < 1/1222, Markov-Prokhorov tightness < eps_tight & uniform-in-K gap stability.\n"
+            f"PILLAR III (Mod XLVII + Probe 375 @ 1a146bb): OS reflection positivity >= 0, GNS null-ideal quotient, contraction semigroup exp(-tau*H) & Wightman boundary norm=1.\n"
+            f"PILLAR IV / 48-MOD CAPSTONE (Mod XLVIII + Probe 376 @ 475b8ec): Poincare mass-shell E^2 - ||p||^2 = m_phys^2 >= m_gap^2, 4-Pillar Synthesis & Tier 2 Firewall.\n\n"
+            "STATUS: ALL 8 SEAMS CLOSED + 4-PILLAR CONTINUUM SYNTHESIS IN LEAN 4 (4,475 jobs, 0 sorryAx) & GPU (Probes 330-376). TIER 2 LOCK: false / false / false."
         )
         ax3.add_patch(FancyBboxPatch((0.0, 0.05), 1.0, 0.90, boxstyle="round,pad=0.02", facecolor="#f8fafc", edgecolor="#334155"))
-        ax3.text(0.03, 0.85, summary_txt, va="top", ha="left", fontsize=7.9, color="#0f172a", linespacing=1.32)
+        ax3.text(0.03, 0.85, summary_txt, va="top", ha="left", fontsize=7.6, color="#0f172a", linespacing=1.30)
         pdf.savefig(fig)
         plt.close(fig)
 
@@ -233,30 +233,29 @@ def render_pdf_from_receipt(receipt: dict) -> None:
                       ["Matrix (Fin n) (Fin n) C", "V-cycle (AB)(AB)^dag & Stokes", "Abstract Ring/Group in Lean", "0-axiom generality; continuum limit is Tier 2."],
                       ["3x3 Skew K(Lambda)", "Coriolis/Lorentz/LT rotator", "3D cross/dot in Lean; Cayley GPU", "Exact zero work; semiclassical 3D limit."]], "#3730a3")
 
-        render_table(pdf, 6, 8, "4. Iterative Premise Audit (Part 1/2)", "Premise Cracks 1-4: CLOSED IN LEAN 4 (0 sorryAx) & GPU VERIFIED.",
+        render_table(pdf, 6, 8, "4. Iterative Premise Audit (Part 1/2)", "Premise Cracks 1-6: CLOSED IN LEAN 4 (0 sorryAx) & GPU VERIFIED.",
                      ["Premise", "Assumption", "GPU Falsification Result", "Closure Status (Lean 4 + GPU)"], [0.22, 0.23, 0.29, 0.26],
                      [["Crack 1: Weyl Jacobian", "Flat Cartan angles in catch1a", f"Without |Delta|^2, E[|Tr|^4]={t1['without_delta'][1]} vs {t1['with_delta'][1]} (7.5x err).", "CLOSED: Mod XXXIII + Probe 361 (ddd97c3); moments [1.0, 2.0]."],
-                      ["Crack 2: Config Seam", "Abstract Config h_large_bound", "Abstract Config doesn't auto-bind YM234.", "CLOSED: Mod XXXIV + Probe 362 (e6baab9); concrete YM234 bounds."],
-                      ["Crack 3: Polymer Entropy", "1-link 18*beta beats percolation", f"Below beta_c={receipt['test3_polymer_percolation']['estimated_beta_c']}, entropy > Peierls.", "CLOSED: Mod XXXIV + Probe 362 (e6baab9); two-regime crossover."],
-                      ["Crack 4: N_f=0 vs N_f>0", "QCD string breaking vs Clay", f"At T=10, N_f>0 breaks area law at R={receipt['test4_string_breaking']['crossover_R_at_T10']}.", "CLOSED: Mod XXXIV + Probe 362 (e6baab9); pure-gauge N_f=0 split."]], "#059669")
+                      ["Crack 2-4: Config, Entropy, Nf=0", "Abstract Config, percolation, QCD", f"beta_c={receipt['test3_polymer_percolation']['estimated_beta_c']}; Nf>0 breaks at R={receipt['test4_string_breaking']['crossover_R_at_T10']}.", "CLOSED: Mod XXXIV + Probe 362 (e6baab9); concrete YM234 + Nf=0."],
+                      ["Crack 5: 1-Loop Symanzik", "Tree Symanzik vs 1-loop O(g^2 a^2)", f"1-loop O(g^2 a^2)={receipt['test5_symanzik_and_s3_anisotropy']['oneloop_oa2_at_k1']:.4f}; S^3 I_4 in [0.25, 1.0].", "CLOSED: Mod XXXVIII + Probe 366 (1347a6d); sub-1/4x + 1/16x decay."],
+                      ["Crack 6: UV & Dislocations", "Composite a^-4 & rough sectors", "Unflowed s_p > 1/15 fails admissibility; t^2<E(t)> cancels t^-2.", "CLOSED: Mod XXXIX + Probe 367 (167671b, ca824edc); r^2=8t, eps=1/15."]], "#059669")
 
-        render_table(pdf, 7, 8, "4. Iterative Premise Audit (Part 2/2)", "Premise Cracks 5-8B: CLOSED IN LEAN 4 (0 sorryAx) & GPU VERIFIED; Tier 2 Locked.",
-                     ["Premise", "Assumption", "GPU Falsification Result", "Closure Status (Lean 4 + GPU)"], [0.22, 0.23, 0.29, 0.26],
-                     [["Crack 5: 1-Loop Symanzik", "Tree Symanzik vs 1-loop O(g^2 a^2)", f"1-loop O(g^2 a^2)={receipt['test5_symanzik_and_s3_anisotropy']['oneloop_oa2_at_k1']:.4f}; S^3 I_4 in [0.25, 1.0].", "CLOSED: Mod XXXVIII + Probe 366 (1347a6d); sub-1/4x radiative + 1/16x tree."],
-                      ["Crack 6: UV & Dislocations", "Composite a^-4 & rough sectors", "Unflowed s_p > 1/15 fails admissibility; t^2<E(t)> cancels t^-2.", "CLOSED: Mod XXXIX + Probe 367 (167671b, ca824edc); r^2=8t, t_0^2<E>=3/10, eps=1/15."],
-                      ["Crack 7A: Gribov 352D & DLR", "360D flat zero modes & Z_dlr", "8 Cartan zero modes & volume-dependent Z_dlr.", "CLOSED: Mod XLI + Probe 369 (d9ffc21, 975b4288); Finset DLR, [exp(-18b),1], 360->352D."],
-                      ["Crack 7B: 180x180 Schur", "Slice coupling & Hessian floor", "Coupled 360x360 slices degrade unprojected curvature.", "CLOSED: Mod XLII + Probe 370 (e8dd201, 0c60de73); Schur saddle, 1397728/1315845>1, gap."],
-                      ["Crack 8A: Wrapper-Free DLR", "Abstract Config wrapper seam", "Abstract Config wrapper hides Radon-Nikodym norm.", "CLOSED: Mod XLIII + Probe 371 (1be0369, 09cb04d8); int rho_dlr=1, 64c exp(18b), YM234."],
-                      ["Crack 8B: 44-Mod Capstone", "2-zone defect & Polchinski LSI", "Concrete Bochner + multiscale RG variance contraction.", "CLOSED: Mod XLIV + Probe 372 (fca74c6, e74baf49); <1/108846, LSI 1315845/1397728<1."],
-                      ["Premise 9: Tier 2 Lock", "All 3 flags = false", "All 3 continuum Clay horizons remain strictly open.", "LOCKED: SUN3...Tier2HorizonLock false false false (Mod XLIV @ fca74c6)."]], "#059669")
+        render_table(pdf, 7, 8, "4. Iterative Premise Audit (Part 2/2)", "Cracks 7A-8B & Four-Pillar Continuum Synthesis (v3.5-v3.8): VERIFIED; Tier 2 Locked.",
+                     ["Premise / Pillar", "Target / Seam", "GPU & Analytic Verification Result", "Closure Status (Lean 4 + GPU)"], [0.22, 0.23, 0.29, 0.26],
+                     [["Cracks 7A-7B: Gribov & Schur", "360D zero modes & 180x180 slice", "8 Cartan zero modes; 45-loop floor 1397728/1315845 > 1.", "CLOSED: Mods XLI-XLII + Probes 369-370 (d9ffc21..e8dd201)."],
+                      ["Cracks 8A-8B: DLR & Polchinski", "Wrapper seam & 2-zone LSI", "int rho_dlr=1, <1/108846, Schur LSI 1315845/1397728<1.", "CLOSED: Mods XLIII-XLIV + Probes 371-372 (1be0369..fca74c6)."],
+                      ["Pillar I: Kallen-Lehmann", "DLR package & 0++ plateau", "W_spec*exp(-m_uv*t)<=S_2<=W_spec*exp(-m_gap*t).", "VERIFIED: Mod XLV + Probe 373 (a4beec1, 7b8b60c4)."],
+                      ["Pillar II: Dyadic & Prokhorov", "Projective defect & tightness", "9*d_0 < 9/108846 < 1/1222; tail < eps_tight.", "VERIFIED: Mod XLVI + Probe 374 (6a96b88, d7dd4fc8)."],
+                      ["Pillar III: OS RP & Wightman", "OS semigroup & forward tube", "int rho_dlr*F^2>=0; boundary modulus=1 at tau=0.", "VERIFIED: Mod XLVII + Probe 375 (1a146bb, d212b0df)."],
+                      ["Pillar IV & Tier 2 Firewall", "Poincare mass-shell & 3 flags", "E^2-||p||^2 = m_phys^2 >= m_gap^2; Tier 2 flags=false.", "LOCKED: Mod XLVIII + Probe 376 (475b8ec, fbc44899)."]], "#059669")
 
-        render_table(pdf, 8, 8, "5. Modules XL-XLIV & v3.1-v3.4 Capstone Synthesis (91d67d4..fca74c6)", "44 Modules (I-XLIV incl. XXXV-B), All 8 Closed Seams & Conditional Tier 2 Bridge.",
+        render_table(pdf, 8, 8, "5. Four-Pillar Constructive Continuum Suite (Modules XLIV-XLVIII, fca74c6..475b8ec)", "48 Modules (I-XLVIII incl. XXXV-B), All 8 Closed Seams & 4-Pillar Continuum Synthesis.",
                      ["Module / Probe", "Commit", "Core Mathematical & Physical Result", "Verification (Lean 4 + GPU)"], [0.22, 0.11, 0.42, 0.25],
-                     [["Mod XL + Probe 368", "91d67d4", "40-Module Synthesis: unifies Cracks 1-6 (v2.1-v3.0), two 360x360 spheres, S^4/ADM lapse, scaling-window RG cancellation m_lat/a = c_gap/a_0 > 0.", "4,467 jobs PASS, 0 sorryAx; RTX A2000 Probe 368 PASS (4be2b8ea...)."],
-                      ["Mod XLI + Probe 369", "d9ffc21", "Iteration v3.1 (Crack 7A Closed): Concrete Finset Weyl-Haar DLR stencil/complement cancellation, [exp(-18*beta), 1] partition floor, 360D -> 352D Gribov-Zwanziger horizon repulsion.", "4,468 jobs PASS, 0 sorryAx; RTX A2000 Probe 369 PASS (975b4288...)."],
-                      ["Mod XLII + Probe 370", "e8dd201", "Iteration v3.2 (Crack 7B Closed): 180x180 3D-slice Schur completion-of-squares saddle projection, 45-loop clamped floor 1397728/1315845 > 1, reflection-positive transfer spectral gap.", "4,469 jobs PASS, 0 sorryAx; RTX A2000 Probe 370 PASS (0c60de73...)."],
-                      ["Mod XLIII + Probe 371", "1be0369", "Iteration v3.3 (Crack 8A Closed): Derived concrete Weyl-Haar DLR Radon-Nikodym norm int rho_dlr = 1, ceiling 64*c_norm*exp(18*beta), wrapper-free -2*g_s^2 Casimir, YM234.GaugeField4D L G.", "4,470 jobs PASS, 0 sorryAx; RTX A2000 Probe 371 PASS (09cb04d8...)."],
-                      ["Mod XLIV + Probe 372 (Capstone)", "fca74c6", "Iteration v3.4 (Crack 8B Closed): 44-Module Grand Capstone unifying two-zone defect < 1/108846 < 1/1222, Schur Bakry-Emery LSI 1315845/1397728 < 1, Polchinski RG contraction & 8-Crack Ledger.", "4,471 jobs PASS, 0 sorryAx; RTX A2000 Probe 372 PASS (e74baf49...)."]], "#1e40af")
+                     [["Mod XLIV + Probe 372 (44-Cap)", "fca74c6", "44-Module Capstone (Crack 8B Closed): two-zone defect < 1/108846 < 1/1222, Schur Bakry-Emery LSI 1315845/1397728 < 1, Polchinski RG contraction & 8-Crack Ledger.", "4,471 jobs PASS, 0 sorryAx; RTX A2000 Probe 372 PASS (e74baf49...)."],
+                      ["Mod XLV + Probe 373 (Pillar I)", "a4beec1", "Constructive ConcreteWeylHaarDLRBochnerPackage G, Kallen-Lehmann Laplace envelope W_spec*exp(-m_uv*tau) <= S_2(tau) <= W_spec*exp(-m_gap*tau), 2-state 0++ plateau decay.", "4,472 jobs PASS, 0 sorryAx; RTX A2000 Probe 373 PASS (7b8b60c4...)."],
+                      ["Mod XLVI + Probe 374 (Pillar II)", "6a96b88", "Dyadic projective geometric envelope 9*d_0 < 9/108846 < 1/1222, Markov-Prokhorov tightness tail < eps_tight under Luscher flow moments & uniform-in-K gap stability.", "4,473 jobs PASS, 0 sorryAx; RTX A2000 Probe 374 PASS (d7dd4fc8...)."],
+                      ["Mod XLVII + Probe 375 (Pillar III)", "1a146bb", "Osterwalder-Schrader reflection positivity >= 0, GNS null-ideal quotient, contraction semigroup exp(-tau*H) & forward-tube analytic continuation unitary norm=1 at tau=0.", "4,474 jobs PASS, 0 sorryAx; RTX A2000 Probe 375 PASS (d212b0df...)."],
+                      ["Mod XLVIII + Probe 376 (48-Cap)", "475b8ec", "48-Module Constructive Continuum Capstone (Pillar IV): Poincare mass-shell E_rel^2 - ||p||^2 = m_phys^2 >= m_gap^2, 4-Pillar Synthesis, 8 Closed Seams & Tier 2 Firewall.", "4,475 jobs PASS, 0 sorryAx; RTX A2000 Probe 376 PASS (fbc44899...)."]], "#1e40af")
 
     OUT_DOCS.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(OUT_PRIMARY, OUT_DOCS)
