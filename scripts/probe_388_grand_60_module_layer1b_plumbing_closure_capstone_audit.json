@@ -1,0 +1,45 @@
+{
+  "probe_id": "probe_388_grand_60_module_layer1b_plumbing_closure_capstone_audit",
+  "module": "Module LX (Grand60ModuleLayer1BPlumbingClosureAndLayer2FirewallCapstone.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "max_weyl_constant6_trig_decomposition_error": 2.1316282072803006e-14,
+    "derived_weyl_torus_normalization_error": 2.220446049250313e-16,
+    "max_boltzmann_domination_excess": 2.0736978028624402e-21,
+    "max_observable_domination_excess": 1.5314206943841967e-18,
+    "max_full_gibbs_dlr_cancellation_error": 3.5914196963582334e-19,
+    "full_gibbs_adjoint_expectation": -0.0291082329,
+    "all_centered_l2_variance_transfer_bounds_hold": true,
+    "all_expectation_level_dyadic_cauchy_bounds_hold": true,
+    "adjoint_connected_cumulant_S4_conn_negative": -0.4629927532,
+    "fundamental_connected_cumulant_S4_conn_positive": 0.0553472364,
+    "monotone_joint_60_module_squared_l2_defect": true,
+    "joint_squared_l2_defect_sample": [
+      1.6133333333,
+      1.1503268647,
+      0.9179307287,
+      0.7750519924,
+      0.673210302,
+      0.5934012866
+    ],
+    "elapsed_seconds": 0.2346
+  },
+  "epistemic_ledger_flags": {
+    "mod52Tier2SubPremiseAuditLedgerComplete": true,
+    "mod56AllLayer1FormalizationSeamsClosed": true,
+    "mod57Layer1BExpectationCauchyAndBilateralCumulantClosed": true,
+    "mod58Layer1BCenteredL2TransferAndFullGibbsCancellationClosed": true,
+    "mod59Layer1BAutoIntegrabilityAndWeylTrigExpansionClosed": true,
+    "mod60AllLayer1BPlumbingGapsClosed": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "228e25f62627a47266dfbd057d188964e2cbd2f44dc01418823373332f8dff9b"
+}
