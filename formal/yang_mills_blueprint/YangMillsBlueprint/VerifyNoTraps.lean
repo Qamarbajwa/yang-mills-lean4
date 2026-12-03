@@ -706,6 +706,7 @@ import YangMillsBlueprint.PhysicalMechanism.ConcreteWeylHaarDLRStencilAndGribov3
 import YangMillsBlueprint.PhysicalMechanism.Block3DSlice180x180SchurComplementAndReflectionPositiveTransferBochner
 import YangMillsBlueprint.PhysicalMechanism.ConcreteWeylHaarDLRRadonNikodymAndTwoZoneSplitBridgeBochner
 import YangMillsBlueprint.PhysicalMechanism.ConcreteBochnerSpaceInstanceAndMultiscalePolchinskiLSICapstoneBochner
+import YangMillsBlueprint.PhysicalMechanism.ConstructiveWeylHaarDLRBochnerPackageAndKallenLehmannSchwingerBridgeBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2432,6 +2433,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod44_eight_closed_premise_seams_unified_verification_ledger
   , ``YangMillsBlueprint.PhysicalMechanism.mod44_grand_44_module_capstone_bochner_and_epistemic_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_44_module_capstone_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod45_constructive_weyl_haar_dlr_bochner_package_expectation_bounds
+  , ``YangMillsBlueprint.PhysicalMechanism.mod45_kallen_lehmann_spectral_representation_and_schwinger_mass_gap_envelope
+  , ``YangMillsBlueprint.PhysicalMechanism.mod45_effective_mass_excited_state_contamination_decay_and_glueball_plateau
+  , ``YangMillsBlueprint.PhysicalMechanism.mod45_master_constructive_weyl_dlr_kallen_lehmann_bridge_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_constructive_weyl_dlr_and_kallen_lehmann_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2738,6 +2744,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismBlock3DSlice180x180SchurComplementAndTransferCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismConcreteWeylHaarDLRRadonNikodymAndTwoZoneCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismGrand44ModuleCapstoneAndPolchinskiSchurCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismConstructiveWeylDLRPackageAndKallenLehmannCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4721,5 +4728,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod44_eight_closed_premise_seams_unified_verification_ledger
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod44_grand_44_module_capstone_bochner_and_epistemic_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_44_module_capstone_cert_nonempty
+
+-- Module XLV: Iteration v3.5 (Constructive Weyl-Haar DLR Bochner Package & Källén-Lehmann Schwinger Bridge)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod45_constructive_weyl_haar_dlr_bochner_package_expectation_bounds
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod45_kallen_lehmann_spectral_representation_and_schwinger_mass_gap_envelope
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod45_effective_mass_excited_state_contamination_decay_and_glueball_plateau
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod45_master_constructive_weyl_dlr_kallen_lehmann_bridge_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_constructive_weyl_dlr_and_kallen_lehmann_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

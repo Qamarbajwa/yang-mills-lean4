@@ -1,0 +1,30 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.ConstructiveWeylHaarDLRBochnerPackageAndKallenLehmannSchwingerBridgeBochner",
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_373_constructive_weyl_haar_dlr_package_and_kallen_lehmann_bridge_gpu",
+  "status": "PASS",
+  "theorem1_bounded_observables_tested": 256,
+  "theorem1_constructive_package_norm_error": 2.220446049250313e-16,
+  "theorem2_kallen_lehmann_spectral_weight_W_spec": 1.07964992,
+  "theorem2_schwinger_envelope_at_tau1": [
+    0.00145839,
+    0.14069203,
+    0.2017876
+  ],
+  "theorem3_excited_contamination_tau0_05_vs_tau10": [
+    0.433654,
+    0.00027506
+  ],
+  "theorem3_two_state_plateau_ratio_max_error": 2.220446049250313e-16,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "total_physical_mechanism_modules_verified": 45,
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}
