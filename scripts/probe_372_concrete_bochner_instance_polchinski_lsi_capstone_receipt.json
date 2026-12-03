@@ -1,0 +1,36 @@
+{
+  "all_eight_iterative_premise_seams_closed": {
+    "crack1_weyl_vandermonde_haar_jacobian": "CLOSED (Module XXXIII / Probe 361)",
+    "crack2_to_4_two_regime_peierls_and_two_spheres": "CLOSED (Modules XXXIV-XXXV-B / Probes 362-363)",
+    "crack5_one_loop_symanzik_and_asymptotic_freedom": "CLOSED (Module XXXVIII / Probe 366)",
+    "crack6_luscher_gradient_flow_and_topological_lock": "CLOSED (Module XXXIX / Probe 367)",
+    "crack7_gribov_352d_quotient_and_180x180_schur": "CLOSED (Modules XLI-XLII / Probes 369-370)",
+    "crack8_concrete_weyl_dlr_radon_nikodym_bridge": "CLOSED (Modules XLIII-XLIV / Probes 371-372)"
+  },
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.ConcreteBochnerSpaceInstanceAndMultiscalePolchinskiLSICapstoneBochner",
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_372_concrete_bochner_instance_and_polchinski_lsi_capstone_gpu",
+  "status": "PASS",
+  "theorem1_concrete_two_zone_defect_vs_envelope": [
+    8.544063670404422e-06,
+    9.18727071630709e-06
+  ],
+  "theorem1_derived_radon_nikodym_norm_error": 2.220446049250313e-16,
+  "theorem2_180x180_schur_min_eig_and_bakry_emery_lsi_inv": [
+    1.2326557,
+    0.81125654,
+    0.94141707
+  ],
+  "theorem2_polchinski_two_step_variance_max_error": 4.440892098500626e-16,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "total_physical_mechanism_modules_verified": 44,
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}

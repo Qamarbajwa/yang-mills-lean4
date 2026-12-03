@@ -705,6 +705,7 @@ import YangMillsBlueprint.PhysicalMechanism.Grand40ModuleSynthesisAndDirectYM234
 import YangMillsBlueprint.PhysicalMechanism.ConcreteWeylHaarDLRStencilAndGribov352DQuotientBochner
 import YangMillsBlueprint.PhysicalMechanism.Block3DSlice180x180SchurComplementAndReflectionPositiveTransferBochner
 import YangMillsBlueprint.PhysicalMechanism.ConcreteWeylHaarDLRRadonNikodymAndTwoZoneSplitBridgeBochner
+import YangMillsBlueprint.PhysicalMechanism.ConcreteBochnerSpaceInstanceAndMultiscalePolchinskiLSICapstoneBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2426,6 +2427,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod43_concrete_ym234_gauge_field_stencil_action_wiring_and_complement_invariance
   , ``YangMillsBlueprint.PhysicalMechanism.mod43_master_concrete_weyl_haar_dlr_radon_nikodym_bridge_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_concrete_weyl_haar_dlr_radon_nikodym_and_two_zone_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod44_concrete_weyl_haar_dlr_two_zone_defect_and_normalization_bridge
+  , ``YangMillsBlueprint.PhysicalMechanism.mod44_schur_bakry_emery_lsi_constant_and_polchinski_multiscale_rg_contraction
+  , ``YangMillsBlueprint.PhysicalMechanism.mod44_eight_closed_premise_seams_unified_verification_ledger
+  , ``YangMillsBlueprint.PhysicalMechanism.mod44_grand_44_module_capstone_bochner_and_epistemic_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_44_module_capstone_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2731,6 +2737,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismConcreteWeylHaarDLRStencilAndGribov352DCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismBlock3DSlice180x180SchurComplementAndTransferCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismConcreteWeylHaarDLRRadonNikodymAndTwoZoneCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismGrand44ModuleCapstoneAndPolchinskiSchurCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4707,5 +4714,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod43_concrete_ym234_gauge_field_stencil_action_wiring_and_complement_invariance
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod43_master_concrete_weyl_haar_dlr_radon_nikodym_bridge_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_concrete_weyl_haar_dlr_radon_nikodym_and_two_zone_cert_nonempty
+
+-- Module XLIV: Iteration v3.4 (44-Module Grand Capstone: Concrete Weyl-DLR Two-Zone & Polchinski LSI)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod44_concrete_weyl_haar_dlr_two_zone_defect_and_normalization_bridge
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod44_schur_bakry_emery_lsi_constant_and_polchinski_multiscale_rg_contraction
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod44_eight_closed_premise_seams_unified_verification_ledger
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod44_grand_44_module_capstone_bochner_and_epistemic_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_44_module_capstone_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
