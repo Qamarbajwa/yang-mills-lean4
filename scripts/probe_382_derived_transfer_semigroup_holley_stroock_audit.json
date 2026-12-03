@@ -1,0 +1,86 @@
+{
+  "probe_id": "probe_382_derived_transfer_semigroup_holley_stroock_audit",
+  "module": "Module LIV (DerivedTransferSemigroupAndHolleyStroockLSI.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "derived_partition_Z": 0.0044595163,
+    "derived_rho_norm_error": 0.0,
+    "crossover_contraction_rate_gamma": 0.9040418689,
+    "all_single_step_bounds_hold": true,
+    "all_inductive_t_step_bounds_hold": true,
+    "all_bochner_iterated_transfer_bounds_hold": true,
+    "holley_stroock_zero_osc_error": 0.0,
+    "holley_stroock_small_osc_max": 0.0603690164,
+    "holley_stroock_contraction_range": [
+      0.9414170711,
+      0.9448490307
+    ],
+    "min_holley_stroock_damped_schur_floor": 1.0,
+    "semigroup_trajectory_sample": [
+      {
+        "t": 0,
+        "bochner_E_Tt_C0": 1.7140158566,
+        "derived_envelope_bound": 1.7140158566,
+        "max_pointwise_step_excess": -0.005787175030417618,
+        "max_pointwise_inductive_excess": 0.0
+      },
+      {
+        "t": 1,
+        "bochner_E_Tt_C0": 1.4525941442,
+        "derived_envelope_bound": 1.5495420983,
+        "max_pointwise_step_excess": -0.0050225745889420775,
+        "max_pointwise_inductive_excess": -0.005787175030417618
+      },
+      {
+        "t": 2,
+        "bochner_E_Tt_C0": 1.2317649622,
+        "derived_envelope_bound": 1.4008509345,
+        "max_pointwise_step_excess": -0.004358993009351941,
+        "max_pointwise_inductive_excess": -0.010254423119090042
+      },
+      {
+        "t": 3,
+        "bochner_E_Tt_C0": 1.0450521271,
+        "derived_envelope_bound": 1.2664278969,
+        "max_pointwise_step_excess": -0.003783083699227127,
+        "max_pointwise_inductive_excess": -0.013629420850421625
+      },
+      {
+        "t": 4,
+        "bochner_E_Tt_C0": 0.8870553371,
+        "derived_envelope_bound": 1.1449038427,
+        "max_pointwise_step_excess": -0.0032832634153468626,
+        "max_pointwise_inductive_excess": -0.016104650796861797
+      },
+      {
+        "t": 5,
+        "bochner_E_Tt_C0": 0.7532619887,
+        "derived_envelope_bound": 1.0350410097,
+        "max_pointwise_step_excess": -0.0028494792903359517,
+        "max_pointwise_inductive_excess": -0.01784254201971762
+      },
+      {
+        "t": 6,
+        "bochner_E_Tt_C0": 0.6398914914,
+        "derived_envelope_bound": 0.9357204088,
+        "max_pointwise_step_excess": -0.0024730066397050388,
+        "max_pointwise_inductive_excess": -0.018979884323761534
+      }
+    ],
+    "elapsed_seconds": 0.2173
+  },
+  "layer1_seam_flags": {
+    "mod53Layer1DerivedDLRRadonNikodymSeamClosed": true,
+    "mod54Layer1DerivedTransferSemigroupSeamClosed": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "ee2d2a00d6e060285b0ee88760c88c2d6195c1395667f1518d627b429ffedaee"
+}
