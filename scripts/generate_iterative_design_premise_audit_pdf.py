@@ -139,7 +139,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
     def header_footer(fig, p, tot, title, sub):
         fig.text(0.03, 0.955, title, fontsize=13.0, fontweight="bold", color="#0f172a", va="top")
         fig.text(0.03, 0.922, sub, fontsize=8.8, color="#475569", va="top")
-        fig.text(0.03, 0.018, "YangMillsBlueprint v4.7 (db957ec | 4,513 jobs | 0 sorryAx | 84 Modules I-LXXXIV + XXXV-B | Probes 330-412 | QG80+Q21: true | Tier 2: false^3)  |  Author: Qamar Munawer", fontsize=7.0, color="#64748b")
+        fig.text(0.03, 0.018, "YangMillsBlueprint v4.8 (81b61d9 | 4,517 jobs | 0 sorryAx | 88 Modules I-LXXXVIII + XXXV-B | Probes 330-416 | Q21+Q22: true | Tier 2: false^3)  |  Author: Qamar Munawer", fontsize=7.0, color="#64748b")
         fig.text(0.97, 0.018, f"Page {p} / {tot}", fontsize=8.0, color="#475569", ha="right")
 
     def render_table(pdf, p_num, tot, title, sub, headers, widths, rows, bg_hdr="#1e293b"):
@@ -171,7 +171,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
     with PdfPages(OUT_PRIMARY) as pdf:
         # Page 1: Live GPU Falsification Dashboard
         fig = plt.figure(figsize=(11, 8.5))
-        header_footer(fig, 1, 8, "1. Live RTX A2000 GPU Premise-Falsification Dashboard (v4.7 — 84 Modules & Quartet 21 Closure)", f"Device: {receipt['gpu_name']}  |  Commit db957ec  |  4,513 lake build jobs PASS  |  0 sorryAx  |  84 Modules I-LXXXIV (+XXXV-B)  |  Probes 330-412.")
+        header_footer(fig, 1, 8, "1. Live RTX A2000 GPU Premise-Falsification Dashboard (v4.8 — 88 Modules & Quartet 22 Closure)", f"Device: {receipt['gpu_name']}  |  Commit 81b61d9  |  4,517 lake build jobs PASS  |  0 sorryAx  |  88 Modules I-LXXXVIII (+XXXV-B)  |  Probes 330-416.")
         ax1 = fig.add_axes([0.07, 0.53, 0.38, 0.31])
         t1 = receipt["test1_weyl_jacobian"]
         ax1.bar(["With |Delta|^2\nE[|Tr|^2]", "No |Delta|^2\nE[|Tr|^2]", "With |Delta|^2\nE[|Tr|^4]", "No |Delta|^2\nE[|Tr|^4]"],
@@ -199,11 +199,12 @@ def render_pdf_from_receipt(receipt: dict) -> None:
             f"SUPERCRITICAL FLOW (Mods LXIX-LXXII + Probes 397-400 @ 61252e4..24ee892): Schur saddle -25/16 & ZAMO lapse +0.71, 3-reg Herbst OS-0 & 18b/352 DLR (27/88), 4D Bianchi=0 & 7015/7744 OR, 72-Mod Cap.\n"
             f"W2-BARRIER QUARTET (Mods LXXIII-LXXVI + Probes 401-404 @ 5d70720..0bc802f): Z3 vortex 9/2 & toron beta/L^2 (W2.2), KP polymer & mirage Schur 65.45->0 (W2.1), flowed OS3 & UV 4096*t^4 (W2.3), tree OS0', N_V=19 QG & 76-Cap (W2.4).\n"
             f"QG / PROJ / HERON / PLASMA (Mods LXXVII-LXXX + Probes 405-408 @ b7b44ea..64f6410): N_V=19 QG UV & SOT KMS, Hopf R^2+C^2=1 & Schur mirage, IBM Heron 4-Arm (Area<Vol 100q), Plasma 2D Cowling -> 3D Beltrami/BZ -> 4D QGP & 80-Cap.\n"
-            f"QUARTET 21 BAG/ZAMO/STOKES (Mods LXXXI-LXXXIV + Probes 409-412 @ f106874..db957ec): Schur bag floor 0.81->0.0165 QGP, ZAMO 4-media window, MIT-Bag 2*B*A* & Balaban 61/88 RG, SU(3) Stokes & concentric Wilson nesting.\n\n"
-            "STATUS: 84 NUMBERED MODULES (85 incl. XXXV-B) PASS IN LEAN 4 (4,513 jobs, 0 sorryAx) & GPU (Probes 330-412). LAYER 1..QUARTET 21: true | TIER 2 CLAY HORIZON LOCK: false / false / false."
+            f"QUARTET 21 BAG/ZAMO/STOKES (Mods LXXXI-LXXXIV + Probes 409-412 @ f106874..db957ec): Schur bag floor 0.81->0.0165 QGP, ZAMO 4-media window, MIT-Bag 2*B*A* & Balaban 61/88 RG, SU(3) Stokes & concentric Wilson nesting.\n"
+            f"QUARTET 22 NASA MHD/THERMO (Mods LXXXV-LXXXVIII + Probes 413-416 @ 062798b..81b61d9): Mach 1.5 eROSITA 287/192 & Fermi 110 GeV cutoff, Chandra/Planck beta=0.1528 & 99.956% adiabatic, FP [79.98,150.29] GeV & 3.593x X-ray, 9.98e55 erg & 10-level lock.\n\n"
+            "STATUS: 88 NUMBERED MODULES (89 incl. XXXV-B) PASS IN LEAN 4 (4,517 jobs, 0 sorryAx) & GPU (Probes 330-416). LAYER 1..QUARTET 22: true | TIER 2 CLAY HORIZON LOCK: false / false / false."
         )
         ax3.add_patch(FancyBboxPatch((0.0, 0.03), 1.0, 0.94, boxstyle="round,pad=0.02", facecolor="#f8fafc", edgecolor="#334155"))
-        ax3.text(0.025, 0.945, summary_txt, va="top", ha="left", fontsize=5.8, color="#0f172a", linespacing=1.14)
+        ax3.text(0.025, 0.945, summary_txt, va="top", ha="left", fontsize=5.4, color="#0f172a", linespacing=1.10)
         pdf.savefig(fig)
         plt.close(fig)
 
@@ -246,7 +247,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
                       ["Crack 5: 1-Loop Symanzik", "Tree Symanzik vs 1-loop O(g^2 a^2)", f"1-loop O(g^2 a^2)={receipt['test5_symanzik_and_s3_anisotropy']['oneloop_oa2_at_k1']:.4f}; S^3 I_4 in [0.25, 1.0].", "CLOSED: Mod XXXVIII + Probe 366 (1347a6d); sub-1/4x + 1/16x decay."],
                       ["Crack 6: UV & Dislocations", "Composite a^-4 & rough sectors", "Unflowed s_p > 1/15 fails admissibility; t^2<E(t)> cancels t^-2.", "CLOSED: Mod XXXIX + Probe 367 (167671b, ca824edc); r^2=8t, eps=1/15."]], "#059669")
 
-        render_table(pdf, 7, 8, "4. Iterative Premise Audit (Part 2/2)", "Cracks 7A-8B, Pillars, Tier 2 Bridges, Layer-1A/1B/1C, Priority Ladder, Supercritical Flow, W2, QG/Plasma & Quartet 21 (v3.5-v4.7): VERIFIED; Tier 2 Locked.",
+        render_table(pdf, 7, 8, "4. Iterative Premise Audit (Part 2/2)", "Cracks 7A-8B, Pillars, Tier 2 Bridges, Layer-1A/1B/1C, Priority Ladder, Supercritical Flow, W2, QG/Plasma & Quartets 21-22 (v3.5-v4.8): VERIFIED; Tier 2 Locked.",
                      ["Premise / Pillar", "Target / Seam", "GPU & Analytic Verification Result", "Closure Status (Lean 4 + GPU)"], [0.22, 0.23, 0.29, 0.26],
                      [["Cracks 7A-7B: Gribov & Schur", "360D zero modes & 180x180 slice", "8 Cartan zero modes; 45-loop floor 1397728/1315845 > 1.", "CLOSED: Mods XLI-XLII + Probes 369-370 (d9ffc21..e8dd201)."],
                       ["Cracks 8A-8B: DLR & Polchinski", "Wrapper seam & 2-zone LSI", "int rho_dlr=1, <1/108846, Schur LSI 1315845/1397728<1.", "CLOSED: Mods XLIII-XLIV + Probes 371-372 (1be0369..fca74c6)."],
@@ -262,16 +263,18 @@ def render_pdf_from_receipt(receipt: dict) -> None:
                       ["Supercritical Flow (Mods LXIX-LXXII)", "Saddle, ZAMO, 3-reg OS0, Bianchi", "-25/16 & +0.71, C3reg=1.245, Bianchi=0 & 7015/7744 OR.", "PROVED (truex6) / LOCKED (falsex3): Probes 397-400 (24ee892)."],
                       ["W2-Barrier Quartet (Mods LXXIII-LXXVI)", "W2.2 toron, W2.1 KP, W2.3 UV, W2.4 OS0'", "Z3=9/2, mirage 65.45->0, 4096*t^4 UV, tree OS0' & N_V=19.", "PROVED (truex7) / LOCKED (falsex3): Probes 401-404 (0bc802f)."],
                       ["QG / Heron / Plasma (Mods LXXVII-LXXX)", "N_V=19 UV, 3D Hopf, Heron 4-Arm, Plasma", "q(19)=2/11, R^2+C^2=1, Heron 100q Area<Vol, 2D->3D->4D QGP.", "PROVED (truex11) / LOCKED (falsex3): Probes 405-408 (64f6410)."],
-                      ["Quartet 21 (Mods LXXXI-LXXXIV)", "Bag, ZAMO 4-media, MIT-Bag/RG, Stokes", "0.81->0.0165 QGP, 61/88 RG, W(R2)<W(R1), SU(3) Stokes>0.", "PROVED / LOCKED (falsex3): Probes 409-412 (db957ec)."]], "#059669")
+                      ["Quartet 21 (Mods LXXXI-LXXXIV)", "Bag, ZAMO 4-media, MIT-Bag/RG, Stokes", "0.81->0.0165 QGP, 61/88 RG, W(R2)<W(R1), SU(3) Stokes>0.", "PROVED / LOCKED (falsex3): Probes 409-412 (db957ec)."],
+                      ["Quartet 22 (Mods LXXXV-LXXXVIII)", "NASA Fermi/eROSITA/Chandra/IXPE", "Mach 1.5 287/192, beta=0.1528, E_cut [80,150] GeV, 3.593x X-ray.", "PROVED / LOCKED (falsex3): Probes 413-416 (81b61d9)."]], "#059669")
 
-        render_table(pdf, 8, 8, "5. 84-Module QG/Plasma & Quartet 21 Capstones (Mods LXXVII-LXXXIV, b7b44ea..db957ec)", "84 Numbered Modules (+XXXV-B = 85) | All 9 Prior Levels + Quartet 21: true | Tier 2 Lock: false/false/false.",
+        render_table(pdf, 8, 8, "5. 88-Module Quartets 21-22 & NASA MHD Thermo Capstones (Mods LXXVII-LXXXVIII, b7b44ea..81b61d9)", "88 Numbered Modules (+XXXV-B = 89) | All 10 Epistemic Levels (Levels 1-10): true | Tier 2 Lock: false/false/false.",
                      ["Module / Probe", "Commit", "Core Mathematical & Physical Result", "Verification (Lean 4 + GPU)"], [0.22, 0.11, 0.42, 0.25],
                      [["Mods LXIX-LXXVI + Probes 397-404", "61252e4..0bc802f", "Supercritical Flow (ZAMO +0.71, Bianchi=0) & W2-Barrier Quartet (Z3=9/2, KP, 4096*t^4 UV, 76-Cap).", "4,505 jobs PASS; Probes 397-404."],
                       ["Mods LXXVII-LXXX + Probes 405-408", "b7b44ea..64f6410", "Null-Cone N_V=19 UV, Hopf R^2+C^2=1, IBM Heron 4-Arm, Cross-Dim Plasma & 80-Cap (9-level).", "4,509 jobs PASS; Probes 405-408."],
-                      ["Mod LXXXI + Probe 409 (Bag / ZAMO)", "f106874", "Non-tareable Schur bag floor 0.81 -> 0.0165 QGP Debye & 4-domain ZAMO comoving restoration.", "4,510 jobs PASS; Probe 409 (8cb18508...)."],
-                      ["Mod LXXXII + Probe 410 (MIT-Bag / RG)", "a5ef03f", "MIT-Bag square-completion sigma>=2*B*A* (0.3625), Balaban-Schur 61/88 IR floor & ZAMO window.", "4,511 jobs PASS; Probe 410 (007f7ad1...)."],
-                      ["Mod LXXXIII + Probe 411 (Stokes/Nest)", "54766d9", "Concentric Wilson area-law nesting W(R2,T)<W(R1,T), SU(3) Stokes floor vs U(1)=0 & perim split.", "4,512 jobs PASS; Probe 411 (35019355...)."],
-                      ["Mod LXXXIV + Probe 412 (84-Cap / Q21)", "db957ec", "Grand 84-Module Quartet 21 Capstone unifying LXXXI-LXXXIV & all 9 prior levels under Tier 2 lock.", "4,513 jobs PASS; Probe 412 (88692d79...)."]], "#1e40af")
+                      ["Mods LXXXI-LXXXIV + Probes 409-412", "f106874..db957ec", "Quartet 21: Schur bag 0.81->0.0165 QGP, MIT-Bag 0.3625, Balaban 61/88 RG, SU(3) Stokes & nesting.", "4,513 jobs PASS; Probes 409-412."],
+                      ["Mod LXXXV + Probe 413 (Shock/Fermi)", "062798b", "Double-shell Mach 1.5 Rankine-Hugoniot (287/192=0.299 keV), Fermi 16.5 sigma rej. & 2D hourglass.", "4,514 jobs PASS; Probe 413 (0842fa1e...)."],
+                      ["Mod LXXXVI + Probe 414 (MRI/Partition)", "056c30a", "Chandra/Planck beta=0.1528, >=99.956% adiabatic partition (4.4e37/1e41), Sweet-Parker & MRI shear.", "4,515 jobs PASS; Probe 414 (87bc16cc...)."],
+                      ["Mod LXXXVII + Probe 415 (Cooling/X-ray)", "f0119b0", "Planck [5,10] uG Fokker-Planck E_cut [79.98,150.29] GeV (IXPE/XRISM episodic) & 3.593x eROSITA boost.", "4,516 jobs PASS; Probe 415 (576c5844...)."],
+                      ["Mod LXXXVIII + Probe 416 (88-Cap / Q22)", "81b61d9", "Disk-waist collimation (3.873x, rho=15), 9.98e55 erg eROSITA budget & 10-Level Firewall (false^3).", "4,517 jobs PASS; Probe 416 (db647daf...)."]], "#1e40af")
 
     OUT_DOCS.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(OUT_PRIMARY, OUT_DOCS)
