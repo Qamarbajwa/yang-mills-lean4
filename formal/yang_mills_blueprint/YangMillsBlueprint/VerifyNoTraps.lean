@@ -717,6 +717,7 @@ import YangMillsBlueprint.PhysicalMechanism.Tier2SubPremiseBridgeAudit
 import YangMillsBlueprint.PhysicalMechanism.DerivedWeylDLRPartitionAndRadonNikodym
 import YangMillsBlueprint.PhysicalMechanism.DerivedTransferSemigroupAndHolleyStroockLSI
 import YangMillsBlueprint.PhysicalMechanism.DerivedDyadicProjectiveCauchyAndNonGaussianCumulant
+import YangMillsBlueprint.PhysicalMechanism.Layer1SeamEliminationAndLayer2HorizonAudit
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2499,6 +2500,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod55_non_gaussian_connected_four_point_cumulant_witness
   , ``YangMillsBlueprint.PhysicalMechanism.mod55_master_derived_dyadic_cauchy_nongaussian_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_derived_dyadic_cauchy_nongaussian_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod56_end_to_end_derived_dlr_iterated_transfer_bochner_decay
+  , ``YangMillsBlueprint.PhysicalMechanism.mod56_end_to_end_derived_dlr_dyadic_cauchy_and_nongaussian_cumulant
+  , ``YangMillsBlueprint.PhysicalMechanism.mod56_joint_layer1_derived_envelope_contraction_and_holley_stroock
+  , ``YangMillsBlueprint.PhysicalMechanism.mod56_grand_56_module_layer1_seam_closure_vs_layer2_clay_horizon_capstone
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_layer1_seam_elimination_layer2_horizon_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2816,6 +2822,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.DerivedWeylDLRPartitionAndRadonNikodymCert
   , ``YangMillsBlueprint.PhysicalMechanism.DerivedTransferSemigroupAndHolleyStroockLSICert
   , ``YangMillsBlueprint.PhysicalMechanism.DerivedDyadicProjectiveCauchyAndNonGaussianCumulantCert
+  , ``YangMillsBlueprint.PhysicalMechanism.Layer1SeamEliminationAndLayer2HorizonAuditCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4891,5 +4898,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod55_non_gaussian_connected_four_point_cumulant_witness
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod55_master_derived_dyadic_cauchy_nongaussian_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_derived_dyadic_cauchy_nongaussian_cert_nonempty
+
+-- Module LVI: Layer 1 Seam Elimination Capstone and Layer 2 Clay Horizon Epistemic Audit
+#check YangMillsBlueprint.PhysicalMechanism.Layer1SeamEliminationAndLayer2HorizonAuditCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.Layer1SeamEliminationAndLayer2HorizonAuditCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod56_end_to_end_derived_dlr_iterated_transfer_bochner_decay
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod56_end_to_end_derived_dlr_dyadic_cauchy_and_nongaussian_cumulant
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod56_joint_layer1_derived_envelope_contraction_and_holley_stroock
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod56_grand_56_module_layer1_seam_closure_vs_layer2_clay_horizon_capstone
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_layer1_seam_elimination_layer2_horizon_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

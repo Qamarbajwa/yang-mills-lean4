@@ -1,0 +1,48 @@
+{
+  "probe_id": "probe_384_layer1_seam_elimination_layer2_horizon_audit",
+  "module": "Module LVI (Layer1SeamEliminationAndLayer2HorizonAudit.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "stencil_S12_range": [
+      0.0001129483,
+      13.499981153
+    ],
+    "derived_Z_stencil": 0.003571481595,
+    "partition_floor_exp_minus_18beta": 2.26618e-07,
+    "derived_rho_norm_error": 0.0,
+    "chamber_wall_max": 0.0,
+    "all_end_to_end_transfer_bounds_hold": true,
+    "all_end_to_end_dyadic_cauchy_bounds_hold": true,
+    "compact_su3_kurtosis_ratio": 2.3387942703,
+    "connected_four_point_cumulant_S4_conn": -0.4629927532,
+    "monotone_joint_layer1_envelope": true,
+    "holley_stroock_perturbed_rate": 0.9431589469,
+    "holley_stroock_damped_schur_floor": 1.0306446788,
+    "joint_envelope_trajectory_sample": [
+      1.6133333333,
+      1.2004307578,
+      1.0103268647,
+      0.9028735967,
+      0.8304307287,
+      0.7747404542
+    ],
+    "elapsed_seconds": 0.1541
+  },
+  "layer1_seam_flags": {
+    "mod53Layer1DerivedDLRRadonNikodymSeamClosed": true,
+    "mod54Layer1DerivedTransferSemigroupSeamClosed": true,
+    "mod55Layer1DerivedDyadicCauchyAndCumulantSeamClosed": true,
+    "mod56AllLayer1FormalizationSeamsClosed": true,
+    "mod52Tier2SubPremiseAuditLedgerComplete": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "49e8094f499f5e946e05a99d6c2a60014a3f27fca92e37ba33718a1af1d0be57"
+}
