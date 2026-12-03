@@ -1,0 +1,45 @@
+{
+  "probe_id": "probe_415_nasa_kinetic_cooling_and_radiation_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.KineticFermiCoolingCutoffLeptonicHadronicDualAndXRayThermalBalance",
+  "module_roman": "LXXXVII",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "lean_jobs_target": 4516,
+  "sorryAx_count": 0,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.4207,
+  "nasa_benchmark_file": "nasa_fermi_bubbles_benchmark.json",
+  "planck_fermi_cooling_audit": {
+    "e_cut_at_5_uG_gev": 150.29,
+    "e_cut_at_10_uG_gev": 79.982,
+    "nasa_e_cut_window_gev": [
+      60.0,
+      160.0
+    ],
+    "cooling_monotone_tightens_with_B": true,
+    "e_cut_inside_nasa_window": true
+  },
+  "gpu_kinetic_fokker_planck_spectrum": {
+    "energy_bins": 256,
+    "steady_450gev_injection_500_over_10_ratio": 0.01994,
+    "episodic_e2_flux_at_10GeV": 1.154995,
+    "episodic_e2_flux_at_500GeV": 0.0,
+    "episodic_500_over_10_ratio": 0.0,
+    "cutoff_suppression_verified": true
+  },
+  "erosita_bremsstrahlung_shock_boost": {
+    "compression_ratio": 1.714286,
+    "temp_jump_ratio": 1.494792,
+    "xray_surface_emissivity_boost_factor": 3.593,
+    "xray_boost_exceeds_3x": true
+  },
+  "helmholtz_radiative_free_energy_drop": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "576c5844bd77a6ebd3b42103e66c2c673e95bd415ecffc62b2cb15dfd4bc4fec"
+}
