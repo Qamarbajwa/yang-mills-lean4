@@ -1,0 +1,27 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.ConcreteWeylHaarDLRStencilAndGribov352DQuotientBochner",
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_369_concrete_weyl_haar_dlr_stencil_and_gribov_352d_quotient_gpu",
+  "status": "PASS",
+  "theorem1_dlr_complement_cancellation_max_error": 3.3306690738754696e-16,
+  "theorem1_weyl_dlr_local_character_expectation_at_beta2_4": 0.8625303,
+  "theorem1_weyl_root_wall_max_residual": 0.0,
+  "theorem2_block_hessian_total_zero_and_physical_modes": [
+    360,
+    8,
+    352
+  ],
+  "theorem2_gribov_horizon_boltzmann_weight_at_1e_3": 2.9443246132294232e-263,
+  "theorem2_min_physical_352d_eigenvalue": 1.07376654,
+  "theorem3_weyl_dlr_partition_floor_verified_across_64_betas": true,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}

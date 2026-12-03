@@ -702,6 +702,7 @@ import YangMillsBlueprint.PhysicalMechanism.BeyondFlatTorusS4WarpedLapseAndObser
 import YangMillsBlueprint.PhysicalMechanism.OneLoopRadiativeSymanzikAnisotropyAndAsymptoticFreedomDecayBochner
 import YangMillsBlueprint.PhysicalMechanism.LuscherGradientFlowEnergySmoothingAndTopologicalSectorStabilityBochner
 import YangMillsBlueprint.PhysicalMechanism.Grand40ModuleSynthesisAndDirectYM234ConditionalTier2MasterBridgeBochner
+import YangMillsBlueprint.PhysicalMechanism.ConcreteWeylHaarDLRStencilAndGribov352DQuotientBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2408,6 +2409,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod40_scaling_window_rg_cancellation_and_continuum_mass_gap_clustering
   , ``YangMillsBlueprint.PhysicalMechanism.mod40_grand_40_module_bochner_synthesis_and_epistemic_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_40_module_synthesis_and_tier2_bridge_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod41_finset_dlr_stencil_complement_factorization_and_weyl_haar_cancellation
+  , ``YangMillsBlueprint.PhysicalMechanism.mod41_gribov_singer_orbit_quotient_352d_hessian_and_zwanziger_horizon_suppression
+  , ``YangMillsBlueprint.PhysicalMechanism.mod41_weyl_haar_dlr_partition_denominator_trapped_in_exp_minus_18_beta_to_one
+  , ``YangMillsBlueprint.PhysicalMechanism.mod41_master_concrete_weyl_dlr_gribov_352d_bochner_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_concrete_weyl_haar_dlr_and_gribov_352d_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2710,6 +2716,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismOneLoopRadiativeSymanzikAnisotropyAndAsymptoticFreedomCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismLuscherGradientFlowAndTopologicalStabilityCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismGrand40ModuleSynthesisAndConditionalTier2BridgeCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismConcreteWeylHaarDLRStencilAndGribov352DCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4665,5 +4672,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod40_scaling_window_rg_cancellation_and_continuum_mass_gap_clustering
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod40_grand_40_module_bochner_synthesis_and_epistemic_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_40_module_synthesis_and_tier2_bridge_cert_nonempty
+
+-- Module XLI: Iteration v3.1 (Concrete Finset Weyl-Haar DLR Stencil, exp(-18*beta) Floor & Gribov 352D Quotient)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod41_finset_dlr_stencil_complement_factorization_and_weyl_haar_cancellation
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod41_gribov_singer_orbit_quotient_352d_hessian_and_zwanziger_horizon_suppression
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod41_weyl_haar_dlr_partition_denominator_trapped_in_exp_minus_18_beta_to_one
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod41_master_concrete_weyl_dlr_gribov_352d_bochner_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_concrete_weyl_haar_dlr_and_gribov_352d_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
