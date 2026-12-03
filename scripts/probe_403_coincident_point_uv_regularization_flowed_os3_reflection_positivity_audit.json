@@ -1,0 +1,73 @@
+{
+  "probe_id": "probe_403_coincident_point_uv_regularization_flowed_os3_reflection_positivity_audit",
+  "module": "Module LXXV (CoincidentPointUVRegularizationAndFlowedOS3ReflectionPositivity.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "ope_constant_c_ope": 0.0759908877,
+    "max_unflowed_recovery_error": 0.0,
+    "max_coincident_ceiling_error": 0.0,
+    "coincident_flowed_t_0p01": 1855.246283,
+    "coincident_flowed_t_0p002": 1159528.926571,
+    "unflowed_correlator_at_r_0p0625": 326378377.6019,
+    "unflowed_exceeds_1e6_uv_ceiling": true,
+    "os3_4d_hinge_form_at_x0_0": -0.43,
+    "os3_4d_violated_in_diffusion_zone": true,
+    "leakage_suppressed_as_t_flow_shrinks": true,
+    "spatial_slice_os3_restored_value": 0.42,
+    "all_bochner_flowed_bounds_hold": true,
+    "bochner_flowed_profiles_sample": [
+      {
+        "t_flow": 0.01,
+        "bochner_flowed_expectation": 130.91408776005068,
+        "flowed_envelope": 184.2901233083328,
+        "coincident_ceiling": 1855.246282513509
+      },
+      {
+        "t_flow": 0.02,
+        "bochner_flowed_expectation": 22.02550019386753,
+        "flowed_envelope": 31.005694009764255,
+        "coincident_ceiling": 115.95289265709431
+      },
+      {
+        "t_flow": 0.05,
+        "bochner_flowed_expectation": 1.179774195543869,
+        "flowed_envelope": 1.6607894207021787,
+        "coincident_ceiling": 2.968394052021614
+      },
+      {
+        "t_flow": 0.1,
+        "bochner_flowed_expectation": 0.09754599122203003,
+        "flowed_envelope": 0.1373172517803481,
+        "coincident_ceiling": 0.18552462825135088
+      },
+      {
+        "t_flow": 0.25,
+        "bochner_flowed_expectation": 0.0029831151128544894,
+        "flowed_envelope": 0.004199384966104982,
+        "coincident_ceiling": 0.004749430483234583
+      }
+    ],
+    "elapsed_seconds": 0.2296
+  },
+  "epistemic_ledger": {
+    "mod52Tier2SubPremiseAuditLedgerComplete": true,
+    "mod56AllLayer1FormalizationSeamsClosed": true,
+    "mod60AllLayer1BPlumbingGapsClosed": true,
+    "mod64AllLayer1CResidualSeamsClosed": true,
+    "mod68AllPriorityLadderMilestonesProved": true,
+    "mod72AllSupercriticalFlowQuartetMilestonesProved": true,
+    "mod73CenterVortexZ3TwistedFluxAndToronValleyProved": true,
+    "mod74KoteckyPreissPolymerAndQuantumMirageSchurTaringProved": true,
+    "mod75CoincidentPointUVAndFlowedOS3Proved": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "e7d660b0ba6f2bddb969245119c16dffa0537d55e28f0307e1d177a008f11b86"
+}

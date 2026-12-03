@@ -736,6 +736,7 @@ import YangMillsBlueprint.PhysicalMechanism.FourDimBianchiOfBianchiMilnorRicciAn
 import YangMillsBlueprint.PhysicalMechanism.Grand72ModuleSupercriticalFlowAndSevenLevelEpistemicCapstone
 import YangMillsBlueprint.PhysicalMechanism.CenterVortexZ3TwistedFluxAndCartanToronValleyLift
 import YangMillsBlueprint.PhysicalMechanism.KoteckyPreissPolymerClusterConvergenceAndPercolationHorizon
+import YangMillsBlueprint.PhysicalMechanism.CoincidentPointUVRegularizationAndFlowedOS3ReflectionPositivity
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2613,6 +2614,8 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod74_bochner_kotecky_preiss_polymer_tail_suppression
   , ``YangMillsBlueprint.PhysicalMechanism.mod74_grand_74_module_kotecky_preiss_polymer_schur_taring_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_kotecky_preiss_polymer_quantum_mirage_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod75_grand_75_module_coincident_uv_flowed_os3_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_coincident_point_uv_flowed_os3_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2949,6 +2952,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.Grand72ModuleSupercriticalFlowAndSevenLevelEpistemicCapstoneCert
   , ``YangMillsBlueprint.PhysicalMechanism.CenterVortexZ3TwistedFluxAndCartanToronValleyLiftCert
   , ``YangMillsBlueprint.PhysicalMechanism.KoteckyPreissPolymerClusterConvergenceAndPercolationHorizonCert
+  , ``YangMillsBlueprint.PhysicalMechanism.CoincidentPointUVRegularizationAndFlowedOS3ReflectionPositivityCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -5195,5 +5199,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod74_bochner_kotecky_preiss_polymer_tail_suppression
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod74_grand_74_module_kotecky_preiss_polymer_schur_taring_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_kotecky_preiss_polymer_quantum_mirage_cert_nonempty
+
+-- Module LXXV: Coincident-Point UV Regularization vs. Flowed OS3 Reflection Positivity (Barrier W2.3)
+#check YangMillsBlueprint.PhysicalMechanism.CoincidentPointUVRegularizationAndFlowedOS3ReflectionPositivityCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.CoincidentPointUVRegularizationAndFlowedOS3ReflectionPositivityCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod75_coincident_point_uv_regularization_and_unflowed_blowup
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod75_flowed_os3_time_leakage_vs_spatial_slice_os3_restoration
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod75_bochner_flowed_correlator_envelope_and_uv_scaling
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod75_grand_75_module_coincident_uv_flowed_os3_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_coincident_point_uv_flowed_os3_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps
