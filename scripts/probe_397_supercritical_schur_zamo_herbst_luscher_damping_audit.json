@@ -1,0 +1,72 @@
+{
+  "probe_id": "probe_397_supercritical_schur_zamo_herbst_luscher_damping_audit",
+  "module": "Module LXIX (SupercriticalSchurSaddleZAMOLapseAndHerbstLuscherDamping.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "max_kesten_stigum_schur_factorization_error": 8.326672684688674e-17,
+    "subcritical_schur_coercivity_positive": true,
+    "supercritical_schur_saddle_negative": true,
+    "ym291_supercritical_benchmark_minus_25_over_16_error": 4.440892098500626e-16,
+    "lab_frame_lapse_ergosphere_supercritical": -1.495,
+    "comoving_zamo_lapse_ergosphere_positive": 0.71,
+    "zamo_lorentzian_square_split_error": 0.0,
+    "supercritical_delta4_20_shell_sum": 8.059505464097528e+22,
+    "subcritical_delta1_20_shell_sum": 1.3333333333,
+    "dirichlet_delta0_20_shell_sum": 1.0666666667,
+    "luscher_unflowed_margin_negative": -0.01333433,
+    "luscher_flowed_margin_positive": 0.05583971,
+    "luscher_t0_sq_energy_reference_error": 0.0,
+    "herbst_uniform_ceiling": 3.29744254,
+    "single_plaquette_centered_variance_at_beta_5_7": 0.0992958,
+    "all_herbst_bochner_subcell_bounds_hold": true,
+    "subcell_herbst_vs_naive_cap_profiles": [
+      {
+        "m": 2,
+        "m4_plaquettes": 16,
+        "diverging_naive_pointwise_cap": 5.610896,
+        "bochner_measured_exp_abs_moment": 1.16215957,
+        "herbst_uniform_ceiling": 3.29744254
+      },
+      {
+        "m": 4,
+        "m4_plaquettes": 256,
+        "diverging_naive_pointwise_cap": 89.774336,
+        "bochner_measured_exp_abs_moment": 1.16215957,
+        "herbst_uniform_ceiling": 3.29744254
+      },
+      {
+        "m": 6,
+        "m4_plaquettes": 1296,
+        "diverging_naive_pointwise_cap": 454.482576,
+        "bochner_measured_exp_abs_moment": 1.16215957,
+        "herbst_uniform_ceiling": 3.29744254
+      },
+      {
+        "m": 8,
+        "m4_plaquettes": 4096,
+        "diverging_naive_pointwise_cap": 1436.389376,
+        "bochner_measured_exp_abs_moment": 1.16215957,
+        "herbst_uniform_ceiling": 3.29744254
+      }
+    ],
+    "elapsed_seconds": 0.1499
+  },
+  "epistemic_ledger": {
+    "mod52Tier2SubPremiseAuditLedgerComplete": true,
+    "mod56AllLayer1FormalizationSeamsClosed": true,
+    "mod60AllLayer1BPlumbingGapsClosed": true,
+    "mod64AllLayer1CResidualSeamsClosed": true,
+    "mod68AllPriorityLadderMilestonesProved": true,
+    "mod69SupercriticalFlowZAMOHerbstLuscherDampingProved": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "e7009768d900e92b6039eacac1566145d6f3b6edf158a6b96cff087074159b8f"
+}
