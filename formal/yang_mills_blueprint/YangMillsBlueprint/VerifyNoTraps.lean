@@ -701,6 +701,7 @@ import YangMillsBlueprint.PhysicalMechanism.EmberFogMieRayleighScatteringDispers
 import YangMillsBlueprint.PhysicalMechanism.BeyondFlatTorusS4WarpedLapseAndObserverSpeciousPresentBochner
 import YangMillsBlueprint.PhysicalMechanism.OneLoopRadiativeSymanzikAnisotropyAndAsymptoticFreedomDecayBochner
 import YangMillsBlueprint.PhysicalMechanism.LuscherGradientFlowEnergySmoothingAndTopologicalSectorStabilityBochner
+import YangMillsBlueprint.PhysicalMechanism.Grand40ModuleSynthesisAndDirectYM234ConditionalTier2MasterBridgeBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2402,6 +2403,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod39_luscher_admissibility_barrier_and_topological_sector_lock
   , ``YangMillsBlueprint.PhysicalMechanism.mod39_master_luscher_gradient_flow_topological_stability_bochner_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_luscher_gradient_flow_and_topological_stability_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod40_six_closed_premise_cracks_unified_verification_ledger
+  , ``YangMillsBlueprint.PhysicalMechanism.mod40_curved_s4_warped_lapse_ember_mie_and_observer_specious_present_bridge
+  , ``YangMillsBlueprint.PhysicalMechanism.mod40_scaling_window_rg_cancellation_and_continuum_mass_gap_clustering
+  , ``YangMillsBlueprint.PhysicalMechanism.mod40_grand_40_module_bochner_synthesis_and_epistemic_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_40_module_synthesis_and_tier2_bridge_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2703,6 +2709,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismBeyondFlatTorusS4WarpedLapseAndObserverCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismOneLoopRadiativeSymanzikAnisotropyAndAsymptoticFreedomCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismLuscherGradientFlowAndTopologicalStabilityCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismGrand40ModuleSynthesisAndConditionalTier2BridgeCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4651,5 +4658,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod39_luscher_admissibility_barrier_and_topological_sector_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod39_master_luscher_gradient_flow_topological_stability_bochner_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_luscher_gradient_flow_and_topological_stability_cert_nonempty
+
+-- Module XL: 40-Module Capstone (All 6 Closed Premise Cracks, Multi-Physics & Conditional Tier 2 Master Bridge)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod40_six_closed_premise_cracks_unified_verification_ledger
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod40_curved_s4_warped_lapse_ember_mie_and_observer_specious_present_bridge
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod40_scaling_window_rg_cancellation_and_continuum_mass_gap_clustering
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod40_grand_40_module_bochner_synthesis_and_epistemic_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_40_module_synthesis_and_tier2_bridge_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

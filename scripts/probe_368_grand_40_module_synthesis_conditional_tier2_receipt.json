@@ -1,0 +1,36 @@
+{
+  "all_six_premise_cracks_closed": {
+    "crack1_weyl_vandermonde_moments_2_4": [
+      1.0,
+      2.0
+    ],
+    "crack2_to_4_two_sphere_gray_zone_peak_deficit": 0.5,
+    "crack5_s3_fourth_moment_bounds": [
+      0.252569,
+      0.672722
+    ],
+    "crack6_luscher_t0_scale_and_admissibility_margin": [
+      0.3,
+      0.045367
+    ]
+  },
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Grand40ModuleSynthesisAndDirectYM234ConditionalTier2MasterBridgeBochner",
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_368_grand_40_module_synthesis_and_conditional_tier2_master_bridge_gpu",
+  "status": "PASS",
+  "theorem2_s3_ray_isotropy_max_error": 1.0658141036401503e-14,
+  "theorem2_specious_present_29tap_min_fourier_response": 0.01157884,
+  "theorem3_continuum_mass_gap_ratio_c_gap_over_a0": 3.3,
+  "theorem3_scaling_window_rg_cancellation_max_error": 4.440892098500626e-16,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "total_physical_mechanism_modules_verified": 40,
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}
