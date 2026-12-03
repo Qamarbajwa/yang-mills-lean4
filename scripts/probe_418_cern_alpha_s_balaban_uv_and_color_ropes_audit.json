@@ -1,0 +1,51 @@
+{
+  "probe_id": "probe_418_cern_alpha_s_balaban_uv_and_color_ropes_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.QCDRunningCouplingBalabanUVAndColorRopeMITBagCorrection",
+  "module_roman": "XC",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "lean_jobs_target": 4519,
+  "sorryAx_count": 0,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.2071,
+  "cern_benchmark_file": "cern_lhc_qgp_confinement_benchmark.json",
+  "mit_bag_quartic_calibration": {
+    "b_quarter_gev": 0.22,
+    "b_bag_quartic_gev4": 0.00234256,
+    "a_star_gev_minus2": 38.4195,
+    "flux_tube_radius_fm": 0.6901,
+    "sigma_calibrated_gev2": 0.18,
+    "naive_probe410_sigma": 0.3625,
+    "bag_fix_verified": true
+  },
+  "cms_running_coupling_and_balaban_uv": {
+    "lambda_5_gev": 0.08578,
+    "alpha_s_at_100_gev_1loop": 0.11606,
+    "alpha_s_at_1600_gev_1loop": 0.08334,
+    "alpha_s_at_1600_gev_2loop": 0.07504,
+    "balaban_a_uv_at_100_gev": 8.9165,
+    "balaban_a_uv_at_1600_gev": 12.4176,
+    "ir_retained_fraction_at_1600_gev": 0.78257,
+    "asymptotic_freedom_tightens_balaban": true
+  },
+  "alice_color_rope_strangeness": {
+    "rope_casimir_boost_n1_to_n4": [
+      1.0,
+      2.5,
+      4.5,
+      7.0
+    ],
+    "k_single_strange_boost_at_n4": 15.428,
+    "xi_double_strange_boost_at_n4": 238.02,
+    "omega_triple_strange_boost_at_n4": 3672.151,
+    "matches_alice_omega_gt_xi_gt_k_ordering": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "1bc9867d7db254615c7adb286e218aa884bad316f8c697eb4a5d82c6bd898e79"
+}
