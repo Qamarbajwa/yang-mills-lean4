@@ -1,0 +1,41 @@
+{
+  "probe_id": "probe_419_cern_kss_viscosity_qhat_and_su3_odderon_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.QGPPerfectFluidKSSViscosityJetQuenchingAndSU3OdderonTopology",
+  "module_roman": "XCI",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "lean_jobs_target": 4520,
+  "sorryAx_count": 0,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.3082,
+  "cern_benchmark_file": "cern_lhc_qgp_confinement_benchmark.json",
+  "alice_kss_viscosity_audit": {
+    "kss_lower_bound_1_over_4pi": 0.079577,
+    "crossover_t_pc_mev": 156.0,
+    "min_eta_over_s_at_t_pc": 0.085,
+    "all_temps_above_kss_bound": true,
+    "inside_alice_trajectum_0p08_0p12": true
+  },
+  "jetscape_and_cms_oo_quenching": {
+    "qhat_over_t3": 3.0,
+    "qhat_oo_gev2_per_fm": 0.1511,
+    "r_aa_oo_6gev_pred": 0.688,
+    "cms_hin_25_008_obs": 0.69,
+    "path_length_broadening_monotone": true
+  },
+  "totem_odderon_su3_vs_su2_d_abc": {
+    "su2_27_entries_max_abs_d_ijk": 0.0,
+    "su3_512_entries_sum_sq_d_abc": 13.3333333333,
+    "exact_40_over_3": 13.3333333333,
+    "su3_d_338_val": 0.57735027,
+    "odderon_su3_exclusive_verified": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "e387cdfbb307bc6bab6ea0929995bdd1bdc0abd3c241ea2dad57a7b81de2085e"
+}
