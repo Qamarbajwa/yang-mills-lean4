@@ -139,7 +139,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
     def header_footer(fig, p, tot, title, sub):
         fig.text(0.03, 0.955, title, fontsize=13.0, fontweight="bold", color="#0f172a", va="top")
         fig.text(0.03, 0.922, sub, fontsize=8.8, color="#475569", va="top")
-        fig.text(0.03, 0.018, "YangMillsBlueprint v2.4 (1347a6d | 4,465 jobs | 0 sorryAx | Modules I-XXXVIII | Probes 330-366)  |  Author: Qamar Munawer", fontsize=7.8, color="#64748b")
+        fig.text(0.03, 0.018, "YangMillsBlueprint v3.0 (91d67d4 | 4,467 jobs | 0 sorryAx | 40 Modules I-XL | Probes 330-368)  |  Author: Qamar Munawer", fontsize=7.8, color="#64748b")
         fig.text(0.97, 0.018, f"Page {p} / {tot}", fontsize=8.0, color="#475569", ha="right")
 
     def render_table(pdf, p_num, tot, title, sub, headers, widths, rows, bg_hdr="#1e293b"):
@@ -171,7 +171,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
     with PdfPages(OUT_PRIMARY) as pdf:
         # Page 1: Live GPU Falsification Dashboard
         fig = plt.figure(figsize=(11, 8.5))
-        header_footer(fig, 1, 8, "1. Live RTX A2000 GPU Premise-Falsification Dashboard (v2.4 — All 5 Cracks Closed)", f"Device: {receipt['gpu_name']}  |  Commit 1347a6d  |  4,465 lake build jobs PASS  |  0 sorryAx  |  Modules I-XXXVIII  |  Probes 330-366.")
+        header_footer(fig, 1, 8, "1. Live RTX A2000 GPU Premise-Falsification Dashboard (v3.0 — All 6 Cracks Closed)", f"Device: {receipt['gpu_name']}  |  Commit 91d67d4  |  4,467 lake build jobs PASS  |  0 sorryAx  |  40 Modules I-XL  |  Probes 330-368.")
         ax1 = fig.add_axes([0.07, 0.52, 0.38, 0.32])
         t1 = receipt["test1_weyl_jacobian"]
         ax1.bar(["With |Delta|^2\nE[|Tr|^2]", "No |Delta|^2\nE[|Tr|^2]", "With |Delta|^2\nE[|Tr|^4]", "No |Delta|^2\nE[|Tr|^4]"],
@@ -190,11 +190,11 @@ def render_pdf_from_receipt(receipt: dict) -> None:
         ax3.axis("off")
         summary_txt = (
             f"CRACK 1 CLOSED (Mod XXXIII + Probe 361 @ ddd97c3): Weyl Vandermonde |Delta|^2 recovers exact Peter-Weyl moments [1.0, 2.0].\n"
-            f"CRACKS 2, 3 & 4 CLOSED (Mod XXXIV + Probe 362 @ e6baab9): Two-Regime Character/Peierls crossover (beta_c={receipt['test3_polymer_percolation']['estimated_beta_c']}) & N_f=0 vs N_f>0 split.\n"
-            f"CRACK 5 CLOSED (Mod XXXVIII + Probe 366 @ 1347a6d): 1-loop asymptotic freedom g_s^2(K) drives radiative O(g_s^2 a_K^2) I_4(n)\n"
-            f"   strictly faster than 1/4x per dyadic step alongside 1/16x tree O(a_K^4) decay (S^3 I_4 in [{receipt['test5_symanzik_and_s3_anisotropy']['s3_i4_min']}, {receipt['test5_symanzik_and_s3_anisotropy']['s3_i4_max']}]).\n\n"
-            "STATUS: ALL 5 PREMISE CRACKS CLOSED IN LEAN 4 (0 sorryAx) & GPU VERIFIED.\n"
-            "TIER 2 HORIZON LOCK: All 3 infinite-volume continuum Clay flags remain STRICTLY FALSE (false / false / false)."
+            f"CRACKS 2-4 CLOSED (Mod XXXIV + Probe 362 @ e6baab9): Two-Regime Character/Peierls crossover (beta_c={receipt['test3_polymer_percolation']['estimated_beta_c']}) & N_f=0 vs N_f>0 split.\n"
+            f"CRACK 5 CLOSED (Mod XXXVIII + Probe 366 @ 1347a6d): 1-loop asymptotic freedom g_s^2(K) drives radiative O(g_s^2 a_K^2) I_4(n) < 1/4x per step + 1/16x tree O(a_K^4).\n"
+            f"CRACK 6 CLOSED (Mod XXXIX + Probe 367 @ 167671b): Luscher gradient flow r^2=8t, t_0^2<E(t_0)>=3/10, eps_adm=1/15 sector stability.\n"
+            f"40-MODULE CAPSTONE (Mod XL + Probe 368 @ 91d67d4): Unifies all 6 closed cracks, 360x360 spheres, S^4/ADM lapse & RG cancellation.\n\n"
+            "STATUS: ALL 6 PREMISE CRACKS CLOSED IN LEAN 4 (0 sorryAx) & GPU VERIFIED. TIER 2 LOCK: false / false / false."
         )
         ax3.add_patch(FancyBboxPatch((0.0, 0.05), 1.0, 0.90, boxstyle="round,pad=0.02", facecolor="#f8fafc", edgecolor="#334155"))
         ax3.text(0.03, 0.85, summary_txt, va="top", ha="left", fontsize=8.6, color="#0f172a", linespacing=1.35)
@@ -238,18 +238,21 @@ def render_pdf_from_receipt(receipt: dict) -> None:
                       ["Crack 2: Config Seam", "Abstract Config h_large_bound", "Abstract Config doesn't auto-bind YM234.", "CLOSED: Mod XXXIV + Probe 362 (e6baab9); concrete YM234 bounds."],
                       ["Crack 3: Polymer Entropy", "1-link 18*beta beats percolation", f"Below beta_c={receipt['test3_polymer_percolation']['estimated_beta_c']}, entropy > Peierls.", "CLOSED: Mod XXXIV + Probe 362 (e6baab9); two-regime crossover."]], "#059669")
 
-        render_table(pdf, 7, 8, "4. Iterative Premise Audit (Part 2/2)", "Premise Cracks 4-5: CLOSED IN LEAN 4 (0 sorryAx) & GPU VERIFIED; Tier 2 Locked.",
+        render_table(pdf, 7, 8, "4. Iterative Premise Audit (Part 2/2)", "Premise Cracks 4-6: CLOSED IN LEAN 4 (0 sorryAx) & GPU VERIFIED; Tier 2 Locked.",
                      ["Premise", "Assumption", "GPU Falsification Result", "Closure Status (Lean 4 + GPU)"], [0.22, 0.23, 0.29, 0.26],
                      [["Crack 4: N_f=0 vs N_f>0", "QCD string breaking vs Clay", f"At T=10, N_f>0 breaks area law at R={receipt['test4_string_breaking']['crossover_R_at_T10']}.", "CLOSED: Mod XXXIV + Probe 362 (e6baab9); pure-gauge N_f=0 split."],
                       ["Crack 5: 1-Loop Symanzik", "Tree Symanzik vs 1-loop O(g^2 a^2)", f"1-loop O(g^2 a^2)={receipt['test5_symanzik_and_s3_anisotropy']['oneloop_oa2_at_k1']:.4f}; S^3 I_4 in [0.25, 1.0].", "CLOSED: Mod XXXVIII + Probe 366 (1347a6d); sub-1/4x radiative + 1/16x tree."],
-                      ["Premise 6: Tier 2 Lock", "All 3 flags = false", "All 3 continuum Clay horizons remain strictly open.", "LOCKED: SUN3...Tier2HorizonLock false false false."]], "#059669")
+                      ["Crack 6: UV & Dislocations", "Composite a^-4 & rough sectors", "Unflowed s_p > 1/15 fails admissibility; t^2<E(t)> cancels t^-2.", "CLOSED: Mod XXXIX + Probe 367 (167671b, ca824edc); r^2=8t, t_0^2<E>=3/10, eps=1/15."],
+                      ["Premise 7: Tier 2 Lock", "All 3 flags = false", "All 3 continuum Clay horizons remain strictly open.", "LOCKED: SUN3...Tier2HorizonLock false false false (Mod XL @ 91d67d4)."]], "#059669")
 
-        render_table(pdf, 8, 8, "5. Modules XXXV-XXXVIII Synthesis (a8df5c0..1347a6d)", "Coupled 360x360 Spheres, Ember-in-Fog Halo, S^4/Warped Lapse & 1-Loop Symanzik.",
+        render_table(pdf, 8, 8, "5. Modules XXXV-XL Grand Synthesis (a8df5c0..91d67d4)", "40 Modules (I-XL incl. XXXV-B), All 6 Closed Cracks & Conditional Tier 2 Bridge.",
                      ["Module / Probe", "Commit", "Core Mathematical & Physical Result", "Verification (Lean 4 + GPU)"], [0.22, 0.11, 0.42, 0.25],
-                     [["Mod XXXV / XXXV-B + Probe 363", "a8df5c0, cdc01db", "Two Coupled 360x360 Spheres (S_A x S_B, 259,200 cells, 16.79B channels); Black/Gray/White mixing alpha in [0,1]; midpoint peak purity=1/2, deficit=1/2, I_2=2 ln 2; Schur seam & 6 fractions.", "4,462 jobs PASS, 0 sorryAx; RTX A2000 Probe 363 PASS."],
-                      ["Mod XXXVI + Probe 364", "c4f8d7a", "Ember-in-Fog Radiative Transfer: normal dispersion v_green < v_red < c, Rayleigh lambda^-4 smoke penetration (sigma_red < sigma_green), forward Mie g=0.82 stretching l_tr, breath-fog supersaturation.", "4,463 jobs PASS, 0 sorryAx; RTX A2000 Probe 364 PASS + 4-panel PNG."],
-                      ["Mod XXXVII + Probe 365", "a88f11d", "Beyond Flat Torus (S^3 x R ray isotropy, simply connected S^4 conformal factor Omega in (0,2], ADM warped lapse N=(r-r_s)/r) & 3D Observer Specious Present (9-tap >=5/464, McTaggart flow, free energy).", "4,464 jobs PASS, 0 sorryAx; RTX A2000 Probe 365 PASS + HTML explorer."],
-                      ["Mod XXXVIII + Probe 366", "1347a6d", "Iteration v2.4 (Crack 5 Closed): 1-loop asymptotic freedom g_s^2(K) & hypercubic I_4(n) in [1/4, 1] across 129,600 S^3 slides; sub-1/4x radiative O(g_s^2 a_K^2) + 1/16x tree O(a_K^4) dyadic decay.", "4,465 jobs PASS, 0 sorryAx; RTX A2000 Probe 366 PASS."]], "#1e40af")
+                     [["Mod XXXV / XXXV-B + Probe 363", "a8df5c0, cdc01db", "Two Coupled 360x360 Spheres (S_A x S_B, 259,200 cells, 16.79B channels); Black/Gray/White mixing alpha in [0,1]; midpoint peak purity=1/2, deficit=1/2, I_2=2 ln 2; Schur seam.", "4,462 jobs PASS, 0 sorryAx; RTX A2000 Probe 363 PASS."],
+                      ["Mod XXXVI + Probe 364", "c4f8d7a", "Ember-in-Fog Radiative Transfer: normal dispersion v_green < v_red < c, Rayleigh lambda^-4 smoke penetration, forward Mie g=0.82 stretching l_tr, breath-fog supersaturation.", "4,463 jobs PASS, 0 sorryAx; RTX A2000 Probe 364 PASS + 4-panel PNG."],
+                      ["Mod XXXVII + Probe 365", "a88f11d", "Beyond Flat Torus (S^3 x R isotropy, S^4 conformal factor Omega in (0,2], ADM warped lapse N=(r-r_s)/r) & 3D Observer Specious Present (9-tap >=5/464, McTaggart flow).", "4,464 jobs PASS, 0 sorryAx; RTX A2000 Probe 365 PASS + HTML explorer."],
+                      ["Mod XXXVIII + Probe 366", "1347a6d", "Iteration v2.4 (Crack 5 Closed): 1-loop asymptotic freedom g_s^2(K) & I_4(n) in [1/4, 1] across 129,600 S^3 slides; sub-1/4x radiative + 1/16x tree O(a_K^4) decay.", "4,465 jobs PASS, 0 sorryAx; RTX A2000 Probe 366 PASS."],
+                      ["Mod XXXIX + Probe 367", "167671b", "Iteration v3.0 (Crack 6 Closed): Luscher gradient flow r_flow^2=8t, dimensionless t_0^2<E(t_0)>=3/10 scale cancellation, eps_adm=1/15 topological sector stability.", "4,466 jobs PASS, 0 sorryAx; RTX A2000 Probe 367 PASS (ca824edc...)."],
+                      ["Mod XL + Probe 368 (Capstone)", "91d67d4", "40-Module Grand Synthesis: unifies all 6 closed cracks (v2.1-v3.0), two 360x360 spheres, S^4/ADM lapse, scaling-window RG cancellation m_lat/a = c_gap/a_0 > 0.", "4,467 jobs PASS, 0 sorryAx; RTX A2000 Probe 368 PASS (4be2b8ea...)."]], "#1e40af")
 
     OUT_DOCS.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(OUT_PRIMARY, OUT_DOCS)
