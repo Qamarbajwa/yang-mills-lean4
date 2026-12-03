@@ -710,6 +710,7 @@ import YangMillsBlueprint.PhysicalMechanism.ConstructiveWeylHaarDLRBochnerPackag
 import YangMillsBlueprint.PhysicalMechanism.DyadicProjectiveConsistencyAndProkhorovContinuumTightnessEnvelopeBochner
 import YangMillsBlueprint.PhysicalMechanism.OsterwalderSchraderReflectionPositivityAndWightmanSemigroupBridgeBochner
 import YangMillsBlueprint.PhysicalMechanism.Grand48ModuleConstructiveContinuumBridgeAndPoincareMassShellCapstoneBochner
+import YangMillsBlueprint.PhysicalMechanism.UntruncatedWeylHaarEquivalence
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2456,6 +2457,12 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod48_conditional_tier2_horizon_implication_and_honest_epistemic_firewall
   , ``YangMillsBlueprint.PhysicalMechanism.mod48_grand_48_module_capstone_bochner_and_epistemic_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_48_module_constructive_continuum_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod49_untruncated_plaquette_deficiency_and_weyl_wall_zero
+  , ``YangMillsBlueprint.PhysicalMechanism.mod49_peter_weyl_character_truncation_sandwich_and_tail_decay
+  , ``YangMillsBlueprint.PhysicalMechanism.mod49_bochner_integral_untruncated_weyl_dlr_equivalence
+  , ``YangMillsBlueprint.PhysicalMechanism.mod49_ym234_gauge_field_pullback_untruncated_dlr_and_complement_invariance
+  , ``YangMillsBlueprint.PhysicalMechanism.mod49_s3_unit_norm_and_untruncated_weyl_bridge_synthesis
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_untruncated_weyl_haar_equivalence_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2766,6 +2773,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismDyadicProjectiveAndProkhorovTightnessCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismOsterwalderSchraderAndWightmanSemigroupCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismGrand48ModuleConstructiveContinuumAndPoincareCert
+  , ``YangMillsBlueprint.PhysicalMechanism.UntruncatedWeylHaarEquivalenceCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4777,5 +4785,15 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod48_conditional_tier2_horizon_implication_and_honest_epistemic_firewall
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod48_grand_48_module_capstone_bochner_and_epistemic_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_grand_48_module_constructive_continuum_cert_nonempty
+
+-- Module XLIX: Untruncated Weyl-Haar Bochner Integral Equivalence and Peter-Weyl Tail Control
+#check YangMillsBlueprint.PhysicalMechanism.UntruncatedWeylHaarEquivalenceCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.UntruncatedWeylHaarEquivalenceCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod49_untruncated_plaquette_deficiency_and_weyl_wall_zero
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod49_peter_weyl_character_truncation_sandwich_and_tail_decay
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod49_bochner_integral_untruncated_weyl_dlr_equivalence
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod49_ym234_gauge_field_pullback_untruncated_dlr_and_complement_invariance
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod49_s3_unit_norm_and_untruncated_weyl_bridge_synthesis
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_untruncated_weyl_haar_equivalence_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

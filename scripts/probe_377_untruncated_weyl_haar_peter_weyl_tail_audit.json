@@ -1,0 +1,128 @@
+{
+  "probe_id": "probe_377_untruncated_weyl_haar_peter_weyl_tail_audit",
+  "module": "Module XLIX (UntruncatedWeylHaarEquivalence.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64 / complex128",
+  "status": "PASS",
+  "metrics": {
+    "weyl_normalized_measure_integral": 1.0,
+    "max_weyl_vandermonde_sq": 26.99998588,
+    "chamber_wall_vandermonde_max": 0.0,
+    "plaquette_deficiency_range": [
+      2.3531e-06,
+      4.4999996077
+    ],
+    "max_weyl_2d_vs_su3_8d_mc_discrepancy": 0.00023527,
+    "monotone_tail_decay_from_N4": true,
+    "final_N16_weyl_L1_tail_error": 5.729236754569896e-06,
+    "beta_comparisons": [
+      {
+        "beta": 0.5,
+        "weyl_torus_bochner_expectation": 0.23873948,
+        "su3_8d_qr_haar_mc_expectation": 0.23850421,
+        "abs_discrepancy": 0.00023527,
+        "exp_minus_6beta_floor": 0.0497870684
+      },
+      {
+        "beta": 1.5,
+        "weyl_torus_bochner_expectation": 0.02190996,
+        "su3_8d_qr_haar_mc_expectation": 0.02185376,
+        "abs_discrepancy": 5.62e-05,
+        "exp_minus_6beta_floor": 0.0001234098
+      },
+      {
+        "beta": 3.0,
+        "weyl_torus_bochner_expectation": 0.00194673,
+        "su3_8d_qr_haar_mc_expectation": 0.00195359,
+        "abs_discrepancy": 6.85e-06,
+        "exp_minus_6beta_floor": 1.52e-08
+      },
+      {
+        "beta": 6.0,
+        "weyl_torus_bochner_expectation": 0.00013307,
+        "su3_8d_qr_haar_mc_expectation": 0.0001382,
+        "abs_discrepancy": 5.14e-06,
+        "exp_minus_6beta_floor": 0.0
+      }
+    ],
+    "tail_decay_profile": [
+      {
+        "N_cutoff": 0,
+        "weyl_weighted_L1_tail_error": 0.9335586775596574
+      },
+      {
+        "N_cutoff": 1,
+        "weyl_weighted_L1_tail_error": 2.066441322440343
+      },
+      {
+        "N_cutoff": 2,
+        "weyl_weighted_L1_tail_error": 2.6835586775596574
+      },
+      {
+        "N_cutoff": 3,
+        "weyl_weighted_L1_tail_error": 2.524774655773676
+      },
+      {
+        "N_cutoff": 4,
+        "weyl_weighted_L1_tail_error": 1.881475344226324
+      },
+      {
+        "N_cutoff": 5,
+        "weyl_weighted_L1_tail_error": 1.166962155773676
+      },
+      {
+        "N_cutoff": 6,
+        "weyl_weighted_L1_tail_error": 0.6217965247818795
+      },
+      {
+        "N_cutoff": 7,
+        "weyl_weighted_L1_tail_error": 0.2909731924800251
+      },
+      {
+        "N_cutoff": 8,
+        "weyl_weighted_L1_tail_error": 0.1215479276216613
+      },
+      {
+        "N_cutoff": 9,
+        "weyl_weighted_L1_tail_error": 0.04589714719646037
+      },
+      {
+        "N_cutoff": 10,
+        "weyl_weighted_L1_tail_error": 0.015823656684988027
+      },
+      {
+        "N_cutoff": 11,
+        "weyl_weighted_L1_tail_error": 0.005021706944799426
+      },
+      {
+        "N_cutoff": 12,
+        "weyl_weighted_L1_tail_error": 0.001476951120910843
+      },
+      {
+        "N_cutoff": 13,
+        "weyl_weighted_L1_tail_error": 0.00040489717211794564
+      },
+      {
+        "N_cutoff": 14,
+        "weyl_weighted_L1_tail_error": 0.0001039744086398566
+      },
+      {
+        "N_cutoff": 15,
+        "weyl_weighted_L1_tail_error": 2.5117010135372288e-05
+      },
+      {
+        "N_cutoff": 16,
+        "weyl_weighted_L1_tail_error": 5.729236754569896e-06
+      }
+    ],
+    "elapsed_seconds": 45.193
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "04fac799b0b715d9a718a98cc8d0a380fa829ca63c92d6a4503435ec5fba34f3"
+}
