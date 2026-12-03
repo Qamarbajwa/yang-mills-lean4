@@ -1,0 +1,96 @@
+{
+  "probe_id": "probe_398_three_regime_herbst_multipoint_os0_patched_dlr_352_audit",
+  "module": "Module LXX (ThreeRegimeHerbstMultipointOS0AndPatchedDLR352QuotientBridge.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "max_patched_dlr_9_176_reduction_error": 1.1102230246251565e-16,
+    "all_patched_dlr_couplings_in_unit_interval_up_to_beta_19": true,
+    "all_patched_dlr_strictly_improve_18_neighbor_dobrushin": true,
+    "patched_dlr_beta6_coupling_27_88": 0.3068181818,
+    "patched_dlr_beta6_margin_61_88": 0.6931818182,
+    "three_zone_weights_small_collar_large": [
+      0.9719269461,
+      0.0280730343,
+      1.96e-08
+    ],
+    "three_zone_weight_sum_error": 2.220446049250313e-16,
+    "bochner_measured_exp_moment": 1.16215957,
+    "three_regime_herbst_envelope_C3reg": 1.24532956,
+    "single_scale_collar_exp_bound": 1.64872127,
+    "mod69_herbst_uniform_ceiling": 3.29744254,
+    "three_regime_dominance_hierarchy_holds": true,
+    "all_multipoint_os0_ceilings_monotone": true,
+    "all_multipoint_os0_ratios_in_unit_interval": true,
+    "max_multipoint_os0_factorial_ratio": 0.1153683655,
+    "multipoint_os0_profiles_sample": [
+      {
+        "n": 1,
+        "measured_Sn": 0.143671636,
+        "os0_factorial_ceiling_C3reg_n_fact": 1.24533,
+        "os0_factorial_ratio": 0.1153683655
+      },
+      {
+        "n": 2,
+        "measured_Sn": 0.0330986008,
+        "os0_factorial_ceiling_C3reg_n_fact": 3.101691,
+        "os0_factorial_ratio": 0.0106711456
+      },
+      {
+        "n": 3,
+        "measured_Sn": 0.0104393161,
+        "os0_factorial_ceiling_C3reg_n_fact": 11.587884,
+        "os0_factorial_ratio": 0.000900882
+      },
+      {
+        "n": 4,
+        "measured_Sn": 0.0042838269,
+        "os0_factorial_ceiling_C3reg_n_fact": 57.722938,
+        "os0_factorial_ratio": 7.42136e-05
+      },
+      {
+        "n": 5,
+        "measured_Sn": 0.0021858415,
+        "os0_factorial_ceiling_C3reg_n_fact": 359.420408,
+        "os0_factorial_ratio": 6.0816e-06
+      },
+      {
+        "n": 6,
+        "measured_Sn": 0.0013219508,
+        "os0_factorial_ceiling_C3reg_n_fact": 2685.581155,
+        "os0_factorial_ratio": 4.922e-07
+      },
+      {
+        "n": 7,
+        "measured_Sn": 0.0009101945,
+        "os0_factorial_ceiling_C3reg_n_fact": 23411.035212,
+        "os0_factorial_ratio": 3.89e-08
+      },
+      {
+        "n": 8,
+        "measured_Sn": 0.0006935421,
+        "os0_factorial_ceiling_C3reg_n_fact": 233235.633687,
+        "os0_factorial_ratio": 3e-09
+      }
+    ],
+    "elapsed_seconds": 0.1511
+  },
+  "epistemic_ledger": {
+    "mod52Tier2SubPremiseAuditLedgerComplete": true,
+    "mod56AllLayer1FormalizationSeamsClosed": true,
+    "mod60AllLayer1BPlumbingGapsClosed": true,
+    "mod64AllLayer1CResidualSeamsClosed": true,
+    "mod68AllPriorityLadderMilestonesProved": true,
+    "mod69SupercriticalFlowZAMOHerbstLuscherDampingProved": true,
+    "mod70ThreeRegimeHerbstOS0AndPatchedDLR352Proved": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "f6d3b4c8c71faea784897b92f9299245a3d7b3af3fc6fcbb109b68d76ffc8712"
+}

@@ -731,6 +731,7 @@ import YangMillsBlueprint.PhysicalMechanism.FiniteLatticeMaximalTreeGaugeFixingA
 import YangMillsBlueprint.PhysicalMechanism.DobrushinMultiLinkOscillationContractionAndTwoLoopAsymptoticScalingBridge
 import YangMillsBlueprint.PhysicalMechanism.Grand68ModulePriorityLadderAndOSWightmanCapstone
 import YangMillsBlueprint.PhysicalMechanism.SupercriticalSchurSaddleZAMOLapseAndHerbstLuscherDamping
+import YangMillsBlueprint.PhysicalMechanism.ThreeRegimeHerbstMultipointOS0AndPatchedDLR352QuotientBridge
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2583,6 +2584,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod69_herbst_subgaussian_bochner_uniform_moment_ceiling_vs_supercritical_cap
   , ``YangMillsBlueprint.PhysicalMechanism.mod69_master_supercritical_flow_zamo_herbst_luscher_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_supercritical_schur_zamo_herbst_luscher_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod70_patched_dlr_18beta_352_quotient_extension_and_dobrushin_comparison
+  , ``YangMillsBlueprint.PhysicalMechanism.mod70_three_regime_herbst_bochner_decomposition_and_uniform_ceiling
+  , ``YangMillsBlueprint.PhysicalMechanism.mod70_multipoint_os0_analyticity_factorial_growth_and_ratio_bound
+  , ``YangMillsBlueprint.PhysicalMechanism.mod70_grand_70_module_three_regime_herbst_patched_dlr_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_three_regime_herbst_patched_dlr_352_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2914,6 +2920,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.DobrushinMultiLinkOscillationContractionAndTwoLoopAsymptoticScalingBridgeCert
   , ``YangMillsBlueprint.PhysicalMechanism.Grand68ModulePriorityLadderAndOSWightmanCapstoneCert
   , ``YangMillsBlueprint.PhysicalMechanism.SupercriticalSchurSaddleZAMOLapseAndHerbstLuscherDampingCert
+  , ``YangMillsBlueprint.PhysicalMechanism.ThreeRegimeHerbstMultipointOS0AndPatchedDLR352QuotientBridgeCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -5115,5 +5122,14 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod69_herbst_subgaussian_bochner_uniform_moment_ceiling_vs_supercritical_cap
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod69_master_supercritical_flow_zamo_herbst_luscher_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_supercritical_schur_zamo_herbst_luscher_cert_nonempty
+
+-- Module LXX: Three-Regime Herbst Multipoint OS-0 Factorial Analyticity and Patched 18*beta/352 DLR Quotient Bridge
+#check YangMillsBlueprint.PhysicalMechanism.ThreeRegimeHerbstMultipointOS0AndPatchedDLR352QuotientBridgeCert
+#check (inferInstance : Nonempty YangMillsBlueprint.PhysicalMechanism.ThreeRegimeHerbstMultipointOS0AndPatchedDLR352QuotientBridgeCert)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod70_patched_dlr_18beta_352_quotient_extension_and_dobrushin_comparison
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod70_three_regime_herbst_bochner_decomposition_and_uniform_ceiling
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod70_multipoint_os0_analyticity_factorial_growth_and_ratio_bound
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod70_grand_70_module_three_regime_herbst_patched_dlr_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_three_regime_herbst_patched_dlr_352_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

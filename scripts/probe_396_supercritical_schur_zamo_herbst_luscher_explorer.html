@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module LXIX & Probe 397 — Supercritical Schur Saddle, ZAMO Lapse & Herbst-Lüscher Telemetry</title>
+  <style>
+    :root {
+      --bg-0: #06080d;
+      --bg-1: rgba(13, 18, 28, 0.86);
+      --bg-2: rgba(20, 27, 42, 0.72);
+      --border: rgba(56, 189, 248, 0.22);
+      --text-0: #f1f5f9;
+      --text-1: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 15% 10%, #0d1526 0%, var(--bg-0) 65%);
+      color: var(--text-0);
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      padding: 24px;
+      min-height: 100vh;
+    }
+    .header-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header-card h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.4px;
+    }
+    .sub-meta { color: var(--text-1); font-size: 11.5px; margin-top: 4px; }
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid;
+    }
+    .badge-pass { color: var(--emerald); border-color: rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.08); }
+    .badge-lock { color: var(--rose); border-color: rgba(251, 113, 133, 0.4); background: rgba(251, 113, 133, 0.08); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      backdrop-filter: blur(12px);
+    }
+    .card h2 {
+      font-size: 13.5px;
+      color: var(--cyan);
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .slider-group { margin-bottom: 12px; }
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-1);
+      font-size: 11.5px;
+      margin-bottom: 4px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .kpi {
+      background: var(--bg-2);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .kpi .k-label { font-size: 11px; color: var(--text-1); }
+    .kpi .k-val { font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .pos { color: var(--emerald); }
+    .neg { color: var(--rose); }
+    .warn { color: var(--amber); }
+    canvas {
+      width: 100%;
+      height: 190px;
+      background: rgba(6, 8, 13, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 11.5px;
+    }
+    th, td {
+      padding: 6px 8px;
+      text-align: right;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--cyan); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="header-card">
+    <div>
+      <h1>MODULE LXIX &amp; CUDA PROBE 397 — SUPERCRITICAL FLOW &amp; ZAMO LAPSE TELEMETRY</h1>
+      <div class="sub-meta">
+        Authors: Qamar Munawer | Methodology: ai is being used as a tool | Lean 4.35.0 (4,498 jobs PASS, 0 sorryAx) | SHA-256: e7009768...9b8f
+      </div>
+    </div>
+    <div class="badge-row">
+      <span class="badge badge-pass">Layer 1A/1B/1C + Priority Ladder: TRUE (6/6)</span>
+      <span class="badge badge-lock">Tier 2 Clay Horizon Lock: FALSE / FALSE / FALSE</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- Panel 1: Kesten-Stigum Two-Scale Schur Saddle Transition -->
+    <div class="card">
+      <h2>
+        <span>1. Two-Scale Schur / Otto-Reznikoff Saddle Transition</span>
+        <span id="ks-regime-badge" class="badge badge-lock">SUPERCRITICAL SADDLE</span>
+      </h2>
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>Cross-Scale Ratio &radic;&lambda;<sub>KS</sub> = K<sub>k</sub> / &radic;(&gamma;<sub>k</sub>&rho;<sub>next</sub>)</span>
+          <span id="val-sqrt-lks">1.500</span>
+        </div>
+        <input type="range" id="slider-sqrt-lks" min="0.00" max="1.60" step="0.01" value="1.50" />
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="k-label">Kesten-Stigum &lambda;<sub>KS</sub></div>
+          <div class="k-val warn" id="kpi-lks">2.250000</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">Schur Curvature &rho;<sub>eff</sub> = &rho;<sub>next</sub>(1 - &lambda;<sub>KS</sub>)</div>
+          <div class="k-val neg" id="kpi-rho-eff">-1.562500 (-25/16)</div>
+        </div>
+      </div>
+      <canvas id="canvas-schur" width="520" height="190"></canvas>
+    </div>
+
+    <!-- Panel 2: Whirlpool Ergosphere & ZAMO Comoving Lapse Recovery -->
+    <div class="card">
+      <h2>
+        <span>2. Whirlpool Ergosphere vs. Comoving ZAMO Lapse</span>
+        <span id="zamo-badge" class="badge badge-pass">ZAMO LAPSE RECOVERED</span>
+      </h2>
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>Rotational Swirl Coupling K<sub>&phi;</sub> (&gamma;<sub>&phi;</sub> = 1.60)</span>
+          <span id="val-kphi">1.8783</span>
+        </div>
+        <input type="range" id="slider-kphi" min="0.00" max="2.30" step="0.01" value="1.88" />
+      </div>
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>Radial Drain Coupling K<sub>r</sub> (&gamma;<sub>r</sub> = 1.60, Horizon = 1.4142)</span>
+          <span id="val-kr">0.9295</span>
+        </div>
+        <input type="range" id="slider-kr" min="0.00" max="1.55" step="0.01" value="0.93" />
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="k-label">Lab-Frame Lapse -g<sub>tt</sub></div>
+          <div class="k-val neg" id="kpi-lab-lapse">-1.495000</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">Comoving ZAMO Lapse N<sub>ZAMO</sub><sup>2</sup></div>
+          <div class="k-val pos" id="kpi-zamo-lapse">+0.710000</div>
+        </div>
+      </div>
+      <canvas id="canvas-zamo" width="520" height="190"></canvas>
+    </div>
+
+    <!-- Panel 3: Herbst Sub-Gaussian Uniform Ceiling vs. Diverging Sub-Cell Cap -->
+    <div class="card">
+      <h2>
+        <span>3. Herbst Sub-Gaussian Ceiling vs. m<sup>4</sup> Naive Cap (&beta; = 5.70)</span>
+        <span class="badge badge-pass">UNIFORM IN m<sup>4</sup></span>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Sub-Cell m</th>
+            <th>Plaquettes m<sup>4</sup></th>
+            <th>Naive Cap m<sup>4</sup>c<sub>1</sub></th>
+            <th>Bochner E[e<sup>t|O_c|</sup>]</th>
+            <th>Herbst Ceiling</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>m = 2</td>
+            <td>16</td>
+            <td class="warn">5.610896</td>
+            <td class="pos">1.16215957</td>
+            <td class="pos">3.29744254</td>
+          </tr>
+          <tr>
+            <td>m = 4</td>
+            <td>256</td>
+            <td class="warn">89.774336</td>
+            <td class="pos">1.16215957</td>
+            <td class="pos">3.29744254</td>
+          </tr>
+          <tr>
+            <td>m = 6</td>
+            <td>1,296</td>
+            <td class="neg">454.482576</td>
+            <td class="pos">1.16215957</td>
+            <td class="pos">3.29744254</td>
+          </tr>
+          <tr>
+            <td>m = 8</td>
+            <td>4,096</td>
+            <td class="neg">1436.389376</td>
+            <td class="pos">1.16215957</td>
+            <td class="pos">3.29744254</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="k-label">&Delta;=4 Supercritical 20-Shell Sum</div>
+          <div class="k-val neg">8.0595 &times; 10<sup>22</sup></div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">&Delta;=1 / Dirichlet &Delta;<sub>eff</sub>=0 Sums</div>
+          <div class="k-val pos">1.3333 (&le; 4/3) | 1.0667 (&le; 16/15)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 4: Lüscher Gradient-Flow Smoothing & Topological Admissibility -->
+    <div class="card">
+      <h2>
+        <span>4. Lüscher Gradient-Flow Topological Barrier (&epsilon;<sub>adm</sub> = 1/15)</span>
+        <span id="luscher-badge" class="badge badge-pass">ADMISSIBLE SECTOR</span>
+      </h2>
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>Gradient-Flow Time t<sub>flow</sub> (Smoothing Radius r<sub>flow</sub> = &radic;(8t))</span>
+          <span id="val-tflow">0.250</span>
+        </div>
+        <input type="range" id="slider-tflow" min="0.00" max="0.40" step="0.005" value="0.25" />
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="k-label">Flowed Plaquette s(t) = s<sub>0</sub>e<sup>-8t</sup></div>
+          <div class="k-val pos" id="kpi-sflow">0.01082696</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">Lüscher Margin (1/15 - s(t))</div>
+          <div class="k-val pos" id="kpi-luscher-margin">+0.05583971</div>
+        </div>
+      </div>
+      <canvas id="canvas-luscher" width="520" height="190"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const GAMMA_K = 1.60;
+    const RHO_NEXT = 1.25;
+    const K_CRIT = Math.sqrt(GAMMA_K * RHO_NEXT);
+    const EPS_ADM = 1.0 / 15.0;
+    const S_UNFLOWED = 0.080001;
+
+    function updateSchur() {
+      const sqrtLks = parseFloat(document.getElementById("slider-sqrt-lks").value);
+      document.getElementById("val-sqrt-lks").textContent = sqrtLks.toFixed(3);
+      const lks = sqrtLks * sqrtLks;
+      const rhoEff = RHO_NEXT * (1.0 - lks);
+
+      document.getElementById("kpi-lks").textContent = lks.toFixed(6);
+      const rhoEl = document.getElementById("kpi-rho-eff");
+      rhoEl.textContent = (rhoEff >= 0 ? "+" : "") + rhoEff.toFixed(6);
+      rhoEl.className = "k-val " + (rhoEff > 0 ? "pos" : "neg");
+
+      const badge = document.getElementById("ks-regime-badge");
+      if (rhoEff > 0) {
+        badge.textContent = "SUBCRITICAL PD";
+        badge.className = "badge badge-pass";
+      } else {
+        badge.textContent = "SUPERCRITICAL SADDLE";
+        badge.className = "badge badge-lock";
+      }
+
+      const canvas = document.getElementById("canvas-schur");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const padL = 48, padR = 18, padT = 18, padB = 28;
+      const w = canvas.width - padL - padR;
+      const h = canvas.height - padT - padB;
+      const yZero = padT + h * (1.5 / 3.5);
+
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+      ctx.beginPath();
+      ctx.moveTo(padL, yZero);
+      ctx.lineTo(padL + w, yZero);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i <= 160; i++) {
+        const s = i / 100.0;
+        const val = RHO_NEXT * (1.0 - s * s);
+        const x = padL + (s / 1.60) * w;
+        const y = yZero - (val / 3.5) * h;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      const cx = padL + (sqrtLks / 1.60) * w;
+      const cy = yZero - (rhoEff / 3.5) * h;
+      ctx.fillStyle = rhoEff > 0 ? "#34d399" : "#fb7185";
+      ctx.beginPath();
+      ctx.arc(cx, cy, 5, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+
+    function updateZamo() {
+      const kphi = parseFloat(document.getElementById("slider-kphi").value);
+      const kr = parseFloat(document.getElementById("slider-kr").value);
+      document.getElementById("val-kphi").textContent = kphi.toFixed(4);
+      document.getElementById("val-kr").textContent = kr.toFixed(4);
+
+      const zamo = RHO_NEXT - (kr * kr) / GAMMA_K;
+      const lab = zamo - (kphi * kphi) / GAMMA_K;
+
+      const labEl = document.getElementById("kpi-lab-lapse");
+      labEl.textContent = (lab >= 0 ? "+" : "") + lab.toFixed(6);
+      labEl.className = "k-val " + (lab >= 0 ? "pos" : "neg");
+
+      const zamoEl = document.getElementById("kpi-zamo-lapse");
+      zamoEl.textContent = (zamo >= 0 ? "+" : "") + zamo.toFixed(6);
+      zamoEl.className = "k-val " + (zamo > 0 ? "pos" : "neg");
+
+      const badge = document.getElementById("zamo-badge");
+      if (zamo > 0 && lab < 0) {
+        badge.textContent = "ERGOSPHERE ZAMO RECOVERY";
+        badge.className = "badge badge-pass";
+      } else if (zamo > 0) {
+        badge.textContent = "SUBCRITICAL LAB & ZAMO";
+        badge.className = "badge badge-pass";
+      } else {
+        badge.textContent = "SUPER-HORIZON DRAIN";
+        badge.className = "badge badge-lock";
+      }
+
+      const canvas = document.getElementById("canvas-zamo");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const padL = 48, padR = 18, padT = 18, padB = 28;
+      const w = canvas.width - padL - padR;
+      const h = canvas.height - padT - padB;
+      const yZero = padT + h * (1.5 / 4.0);
+
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+      ctx.beginPath();
+      ctx.moveTo(padL, yZero);
+      ctx.lineTo(padL + w, yZero);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#34d399";
+      ctx.lineWidth = 2;
+      const yZamo = yZero - (zamo / 4.0) * h;
+      ctx.beginPath();
+      ctx.moveTo(padL, yZamo);
+      ctx.lineTo(padL + w, yZamo);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#fb7185";
+      ctx.beginPath();
+      for (let i = 0; i <= 230; i++) {
+        const kp = i / 100.0;
+        const lv = zamo - (kp * kp) / GAMMA_K;
+        const x = padL + (kp / 2.30) * w;
+        const y = yZero - (lv / 4.0) * h;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    function updateLuscher() {
+      const tflow = parseFloat(document.getElementById("slider-tflow").value);
+      document.getElementById("val-tflow").textContent = tflow.toFixed(3);
+      const sflow = S_UNFLOWED * Math.exp(-8.0 * tflow);
+      const margin = EPS_ADM - sflow;
+
+      document.getElementById("kpi-sflow").textContent = sflow.toFixed(8);
+      const mEl = document.getElementById("kpi-luscher-margin");
+      mEl.textContent = (margin >= 0 ? "+" : "") + margin.toFixed(8);
+      mEl.className = "k-val " + (margin > 0 ? "pos" : "neg");
+
+      const badge = document.getElementById("luscher-badge");
+      if (margin > 0) {
+        badge.textContent = "ADMISSIBLE SECTOR (> 0)";
+        badge.className = "badge badge-pass";
+      } else {
+        badge.textContent = "ROUGH DISLOCATION (< 0)";
+        badge.className = "badge badge-lock";
+      }
+
+      const canvas = document.getElementById("canvas-luscher");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const padL = 48, padR = 18, padT = 18, padB = 28;
+      const w = canvas.width - padL - padR;
+      const h = canvas.height - padT - padB;
+      const yZero = padT + h * (0.07 / 0.10);
+
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+      ctx.beginPath();
+      ctx.moveTo(padL, yZero);
+      ctx.lineTo(padL + w, yZero);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#a78bfa";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const tf = (i / 200.0) * 0.40;
+        const mg = EPS_ADM - S_UNFLOWED * Math.exp(-8.0 * tf);
+        const x = padL + (tf / 0.40) * w;
+        const y = yZero - (mg / 0.10) * h;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      const cx = padL + (tflow / 0.40) * w;
+      const cy = yZero - (margin / 0.10) * h;
+      ctx.fillStyle = margin > 0 ? "#34d399" : "#fb7185";
+      ctx.beginPath();
+      ctx.arc(cx, cy, 5, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+
+    document.getElementById("slider-sqrt-lks").addEventListener("input", updateSchur);
+    document.getElementById("slider-kphi").addEventListener("input", updateZamo);
+    document.getElementById("slider-kr").addEventListener("input", updateZamo);
+    document.getElementById("slider-tflow").addEventListener("input", updateLuscher);
+
+    updateSchur();
+    updateZamo();
+    updateLuscher();
+  </script>
+</body>
+</html>
