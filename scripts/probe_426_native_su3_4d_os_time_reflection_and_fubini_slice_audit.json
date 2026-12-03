@@ -1,0 +1,60 @@
+{
+  "probe_id": "probe_426_native_su3_4d_os_time_reflection_and_fubini_slice_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DWilsonOSReflectionExpectationAndFubiniSliceBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 8.427,
+  "os_time_reflection_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "max_involution_err": 0.0,
+      "max_action_refl_err": 5.551115123125783e-17,
+      "max_w22_refl_err": 2.7755575615628914e-17,
+      "os_reflection_expect_f1": 0.14448976,
+      "centered_os_reflection_var_f1": 0.0046055229,
+      "diff_os_reflection_expect": 0.15270196,
+      "sum_os_reflection_expect": 0.13974615,
+      "os_connected_cov_12": -0.0024940794,
+      "os_connected_cov_symm_err": 0.0,
+      "verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "max_involution_err": 0.0,
+      "max_action_refl_err": 1.1102230246251565e-16,
+      "max_w22_refl_err": 0.0,
+      "os_reflection_expect_f1": 0.49149596,
+      "centered_os_reflection_var_f1": 0.0006350552,
+      "diff_os_reflection_expect": 0.51692509,
+      "sum_os_reflection_expect": 0.46708724,
+      "os_connected_cov_12": 0.0002457377,
+      "os_connected_cov_symm_err": 0.0,
+      "verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "max_involution_err": 0.0,
+      "max_action_refl_err": 2.220446049250313e-16,
+      "max_w22_refl_err": 1.1102230246251565e-16,
+      "os_reflection_expect_f1": 0.54716526,
+      "centered_os_reflection_var_f1": 0.0007831074,
+      "diff_os_reflection_expect": 0.53704217,
+      "sum_os_reflection_expect": 0.55741706,
+      "os_connected_cov_12": 6.67962e-05,
+      "os_connected_cov_symm_err": 0.0,
+      "verified": true
+    }
+  ],
+  "all_reflection_checks_pass": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "cef77c0669a18761940da567a7562e2a286f65f38a474bafbbfba1b85e2f3a95"
+}

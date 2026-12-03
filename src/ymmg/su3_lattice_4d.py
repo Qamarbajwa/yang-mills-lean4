@@ -435,3 +435,23 @@ def measure_plaquette_dual_topological_density_4d(u: torch.Tensor) -> Tuple[floa
     q_total = float(q_site.sum().item())
     q_sq_mean = float((q_site**2).mean().item())
     return q_total, q_sq_mean
+
+
+def apply_euclidean_time_reflection_4d(u: torch.Tensor) -> torch.Tensor:
+    """
+    Applies the exact 4D Osterwalder-Seiler Euclidean time-reflection involution Theta(U)
+    along the temporal axis (dim 0):
+      - Spatial links (mu = 1, 2, 3): (Theta U)_i(t, x) = U_i((-t) mod L, x)
+      - Temporal links (mu = 0):      (Theta U)_0(t, x) = U_0^dagger((-t - 1) mod L, x)
+    Satisfies Theta(Theta(U)) = U and S_W(Theta(U)) = S_W(U) to machine precision.
+    """
+    L = u.shape[0]
+    t_idx = torch.arange(L, device=u.device)
+    t_refl_spatial = (-t_idx) % L
+    t_refl_temporal = (-t_idx - 1) % L
+
+    u_refl = torch.empty_like(u)
+    u_refl[..., 0, :, :] = u[t_refl_temporal, :, :, :, 0, :, :].conj().transpose(-1, -2)
+    for mu in (1, 2, 3):
+        u_refl[..., mu, :, :] = u[t_refl_spatial, :, :, :, mu, :, :]
+    return u_refl

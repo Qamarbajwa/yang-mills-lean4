@@ -157,3 +157,34 @@ def test_topological_charge_exact_gauge_invariance_and_connected_susceptibility(
     q_cold, qsq_cold = measure_plaquette_dual_topological_density_4d(u_cold)
     assert abs(q_cold) < 1e-15
     assert abs(qsq_cold) < 1e-15
+
+
+def test_euclidean_time_reflection_involution_and_action_invariance_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        apply_euclidean_time_reflection_4d,
+        measure_planar_wilson_loops_4d,
+    )
+
+    torch.manual_seed(808)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    L = 4
+    u = project_to_su3(torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.complex128, device=device))
+
+    u_theta = apply_euclidean_time_reflection_4d(u)
+    u_theta_sq = apply_euclidean_time_reflection_4d(u_theta)
+
+    involution_err = float(torch.max(torch.abs(u_theta_sq - u)).item())
+    assert involution_err < 1e-14
+
+    p_orig, slice_orig = average_plaquette_and_time_slices(u)
+    p_theta, slice_theta = average_plaquette_and_time_slices(u_theta)
+    assert abs(float(p_orig.item()) - float(p_theta.item())) < 1e-13
+
+    loops_orig = measure_planar_wilson_loops_4d(u, max_r=2, max_t=2)
+    loops_theta = measure_planar_wilson_loops_4d(u_theta, max_r=2, max_t=2)
+    for k in [(1, 1), (1, 2), (2, 1), (2, 2)]:
+        assert abs(loops_orig[k] - loops_theta[k]) < 1e-13
+
+    t_refl = (-torch.arange(L, device=device)) % L
+    slice_expected = slice_orig[t_refl]
+    assert float(torch.max(torch.abs(slice_theta - slice_expected)).item()) < 1e-13
