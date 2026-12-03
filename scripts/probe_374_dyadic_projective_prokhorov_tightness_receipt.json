@@ -1,0 +1,26 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.DyadicProjectiveConsistencyAndProkhorovContinuumTightnessEnvelopeBochner",
+  "pdf_write_deferred_per_user_directive": true,
+  "probe_id": "probe_374_dyadic_projective_consistency_and_prokhorov_tightness_gpu",
+  "status": "PASS",
+  "theorem1_base_untruncated_defect_d0": 9.18727071630709e-06,
+  "theorem1_infinite_geometric_envelope_9_d0": 8.268543644676378e-05,
+  "theorem1_nine_layer_threshold_1_over_1222": 0.0008183306055646482,
+  "theorem2_max_flowed_energy_moment_across_16_scales": 0.0531363,
+  "theorem2_max_prokhorov_tail_prob_vs_eps_tight": [
+    0.0,
+    0.025
+  ],
+  "theorem3_schwinger_continuum_gap_sandwich_verified": true,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "total_physical_mechanism_modules_verified": 46,
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}
