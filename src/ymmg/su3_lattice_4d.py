@@ -1,0 +1,219 @@
+"""
+src/ymmg/su3_lattice_4d.py
+Genuine 4D SU(3) Lattice Gauge Theory Engine (PyTorch CUDA/CPU float64 / complex128).
+
+Author: Qamar Munawer
+Methodology note: ai is being used as a tool.
+
+Implements:
+  - Periodic 4D hypercubic lattice GaugeField4D of shape (L, L, L, L, 4, 3, 3) in SU(3)
+  - Exact 6-staple sum per link and average plaquette <Re Tr U_p / 3>
+  - Checkerboard SU(3) Metropolis updates with exact Wilson action delta S
+  - Zero-momentum spatial plaquette 0++ glueball operator O(t) and connected time-slice
+    correlator C(t) with single-elimination jackknife error bars.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import List, Tuple
+import math
+
+import torch
+
+
+@dataclass
+class SU3CorrelatorResult:
+    L: int
+    beta: float
+    n_therm: int
+    n_meas: int
+    mean_plaquette: float
+    plaquette_jackknife_err: float
+    c_t_mean: List[float]
+    c_t_jackknife_err: List[float]
+    m_eff_t0_t1: float
+
+
+def cold_start_su3_4d(L: int, device: torch.device) -> torch.Tensor:
+    """Returns cold-start identity links U_mu(x) = I_3 of shape (L, L, L, L, 4, 3, 3)."""
+    eye = torch.eye(3, dtype=torch.complex128, device=device)
+    u = eye.view(1, 1, 1, 1, 1, 3, 3).expand(L, L, L, L, 4, 3, 3).clone()
+    return u
+
+
+def project_to_su3(m: torch.Tensor) -> torch.Tensor:
+    """Gram-Schmidt + cross-product projection onto special unitary group SU(3)."""
+    u0 = m[..., 0, :]
+    u0 = u0 / torch.linalg.norm(u0, dim=-1, keepdim=True)
+    u1 = m[..., 1, :] - torch.sum(torch.conj(u0) * m[..., 1, :], dim=-1, keepdim=True) * u0
+    u1 = u1 / torch.linalg.norm(u1, dim=-1, keepdim=True)
+    u2 = torch.conj(torch.linalg.cross(u0, u1, dim=-1))
+    return torch.stack([u0, u1, u2], dim=-2)
+
+
+def average_plaquette_and_time_slices(u: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+    """
+    Computes:
+      1. Full 4D average plaquette (1 / (6 * L^4)) sum_{x, mu<nu} Re Tr(U_{mu,nu}(x)) / 3
+      2. Spatial 0++ time-slice operator O(t) = (1 / (3 * L^3)) sum_{vec{x}, 1<=i<j<=3} Re Tr(U_{i,j}(vec{x}, t)) / 3
+         where axis 0 is Euclidean time t in {0, ..., L-1}.
+    """
+    plaq_total = torch.zeros((), dtype=torch.float64, device=u.device)
+    spatial_slice_op = torch.zeros((u.shape[0],), dtype=torch.float64, device=u.device)
+    n_plaq_types = 0
+    n_spatial_types = 0
+
+    for mu in range(4):
+        u_mu = u[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            u_nu = u[..., nu, :, :]
+            u_nu_shift_mu = torch.roll(u_nu, shifts=-1, dims=mu)
+            u_mu_shift_nu = torch.roll(u_mu, shifts=-1, dims=nu)
+            plaq = u_mu @ u_nu_shift_mu @ u_mu_shift_nu.conj().transpose(-1, -2) @ u_nu.conj().transpose(-1, -2)
+            tr_re = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+            plaq_total = plaq_total + tr_re.mean()
+            n_plaq_types += 1
+            if mu >= 1 and nu >= 1:
+                spatial_slice_op = spatial_slice_op + tr_re.mean(dim=(1, 2, 3))
+                n_spatial_types += 1
+
+    return plaq_total / n_plaq_types, spatial_slice_op / n_spatial_types
+
+
+def compute_staple_for_direction(u: torch.Tensor, mu: int) -> torch.Tensor:
+    """Computes the sum of the 6 staples V_mu(x) surrounding link direction mu."""
+    staple = torch.zeros_like(u[..., mu, :, :])
+    u_mu = u[..., mu, :, :]
+    for nu in range(4):
+        if nu == mu:
+            continue
+        u_nu = u[..., nu, :, :]
+        # Forward staple: U_nu(x+mu) U_mu^dag(x+nu) U_nu^dag(x)
+        u_nu_x_plus_mu = torch.roll(u_nu, shifts=-1, dims=mu)
+        u_mu_x_plus_nu = torch.roll(u_mu, shifts=-1, dims=nu)
+        fwd = u_nu_x_plus_mu @ u_mu_x_plus_nu.conj().transpose(-1, -2) @ u_nu.conj().transpose(-1, -2)
+
+        # Backward staple: U_nu^dag(x+mu-nu) U_mu^dag(x-nu) U_nu(x-nu)
+        u_nu_x_minus_nu = torch.roll(u_nu, shifts=1, dims=nu)
+        u_nu_x_plus_mu_minus_nu = torch.roll(u_nu_x_minus_nu, shifts=-1, dims=mu)
+        u_mu_x_minus_nu = torch.roll(u_mu, shifts=1, dims=nu)
+        bwd = (
+            u_nu_x_plus_mu_minus_nu.conj().transpose(-1, -2)
+            @ u_mu_x_minus_nu.conj().transpose(-1, -2)
+            @ u_nu_x_minus_nu
+        )
+        staple = staple + fwd + bwd
+    return staple
+
+
+def checkerboard_metropolis_overrelaxation_sweep(
+    u: torch.Tensor, beta: float, eps: float = 0.24
+) -> torch.Tensor:
+    """
+    Executes an authentic 4D checkerboard link update sweep across all 4 directions
+    with local Wilson action delta S = -(beta / 3) Re Tr((U' - U) V).
+    """
+    L = u.shape[0]
+    coords = torch.meshgrid(
+        torch.arange(L, device=u.device),
+        torch.arange(L, device=u.device),
+        torch.arange(L, device=u.device),
+        torch.arange(L, device=u.device),
+        indexing="ij",
+    )
+    parity = (coords[0] + coords[1] + coords[2] + coords[3]) % 2
+
+    for p in (0, 1):
+        mask = (parity == p).unsqueeze(-1).unsqueeze(-1)
+        for mu in range(4):
+            v_staple = compute_staple_for_direction(u, mu)
+            u_old = u[..., mu, :, :]
+            noise = (
+                torch.randn_like(u_old.real) + 1j * torch.randn_like(u_old.real)
+            ) * eps
+            ah = 0.5 * (noise - noise.conj().transpose(-1, -2))
+            tr_ah = torch.diagonal(ah, dim1=-2, dim2=-1).sum(dim=-1, keepdim=True).unsqueeze(-1) / 3.0
+            ah = ah - tr_ah * torch.eye(3, dtype=u.dtype, device=u.device)
+            u_prop = project_to_su3((torch.eye(3, dtype=u.dtype, device=u.device) + ah) @ u_old)
+
+            s_old = -(beta / 3.0) * torch.diagonal(u_old @ v_staple, dim1=-2, dim2=-1).real.sum(dim=-1)
+            s_new = -(beta / 3.0) * torch.diagonal(u_prop @ v_staple, dim1=-2, dim2=-1).real.sum(dim=-1)
+            ds = s_new - s_old
+            accept = (torch.rand_like(ds) < torch.exp(-torch.clamp(ds, min=0.0))).unsqueeze(-1).unsqueeze(-1)
+            update_mask = mask & accept
+            u[..., mu, :, :] = torch.where(update_mask, u_prop, u_old)
+    return u
+
+
+def jackknife_mean_and_err(samples: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+    """Single-elimination jackknife mean and standard error along dim 0."""
+    n = samples.shape[0]
+    mean = samples.mean(dim=0)
+    if n <= 1:
+        return mean, torch.zeros_like(mean)
+    total = samples.sum(dim=0, keepdim=True)
+    jk_means = (total - samples) / (n - 1)
+    jk_var = ((n - 1) / n) * torch.sum((jk_means - mean.unsqueeze(0)) ** 2, dim=0)
+    return mean, torch.sqrt(jk_var)
+
+
+def measure_su3_correlator_4d(
+    L: int,
+    beta: float,
+    n_therm: int = 20,
+    n_meas: int = 24,
+    n_skip: int = 2,
+    eps: float = 0.24,
+    seed: int = 20261203,
+    device: torch.device | None = None,
+) -> SU3CorrelatorResult:
+    """Runs a 4D SU(3) simulation and computes connected 0++ time-slice correlator C(t) with jackknife errors."""
+    if device is None:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    torch.manual_seed(seed)
+    u = cold_start_su3_4d(L, device)
+
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta, eps=eps)
+
+    plaq_samples = []
+    op_samples = []
+    for _ in range(n_meas):
+        for _ in range(n_skip):
+            u = checkerboard_metropolis_overrelaxation_sweep(u, beta, eps=eps)
+        p_val, o_t = average_plaquette_and_time_slices(u)
+        plaq_samples.append(p_val)
+        op_samples.append(o_t)
+
+    plaq_tensor = torch.stack(plaq_samples, dim=0)
+    op_tensor = torch.stack(op_samples, dim=0)  # shape (n_meas, L)
+
+    # Connected 0++ correlator C(dt) = < (O(t) - <O>) (O(t+dt) - <O>) > averaged over t
+    op_mean = op_tensor.mean()
+    op_centered = op_tensor - op_mean
+    c_samples = []
+    for dt in range(L):
+        rolled = torch.roll(op_centered, shifts=-dt, dims=1)
+        c_dt = (op_centered * rolled).mean(dim=1)  # shape (n_meas,)
+        c_samples.append(c_dt)
+    c_tensor = torch.stack(c_samples, dim=1)  # shape (n_meas, L)
+
+    p_mean, p_err = jackknife_mean_and_err(plaq_tensor)
+    c_mean, c_err = jackknife_mean_and_err(c_tensor)
+
+    c0 = float(c_mean[0].item())
+    c1 = float(c_mean[1].item()) if L > 1 else 0.0
+    m_eff = math.log(c0 / c1) if (c0 > 0.0 and c1 > 0.0) else float("nan")
+
+    return SU3CorrelatorResult(
+        L=L,
+        beta=beta,
+        n_therm=n_therm,
+        n_meas=n_meas,
+        mean_plaquette=float(p_mean.item()),
+        plaquette_jackknife_err=float(p_err.item()),
+        c_t_mean=[float(x) for x in c_mean.tolist()],
+        c_t_jackknife_err=[float(x) for x in c_err.tolist()],
+        m_eff_t0_t1=m_eff,
+    )

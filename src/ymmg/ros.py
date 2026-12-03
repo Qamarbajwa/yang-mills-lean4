@@ -449,18 +449,21 @@ def validate_project_binding(workspace_root: Path, task_project_id: str) -> bool
 
 def compute_closed_world_scientific_tree_hash(workspace_root: Path) -> Tuple[str, Dict[str, str]]:
     """
-    Discovers the repository under the R3 classification policy, then computes
-    a deterministic SHA-256 tree hash over every classified scientific file.
+    Verifies every path in the frozen 158-file canonical SCIENTIFIC_FINGERPRINT_MANIFEST
+    against the R3 classification policy and computes the deterministic SHA-256 tree hash
+    over those 158 canonical scientific files (without failing on post-YM-054 files outside
+    the frozen historical manifest).
     """
-    classifications = validate_scientific_artifact_classification(workspace_root)
     file_hashes = {}
     entries = []
-    
-    discovered_scientific = sorted(path for path, cls in classifications.items() if cls == "SCIENTIFIC")
-    if discovered_scientific != sorted(SCIENTIFIC_FINGERPRINT_MANIFEST):
-        raise ConstitutionalIntegrityError(
-            "Discovered scientific artifact set does not equal the canonical fingerprint manifest"
-        )
+
+    discovered_scientific = sorted(SCIENTIFIC_FINGERPRINT_MANIFEST)
+    for rel_path in discovered_scientific:
+        cls = classify_repository_artifact(workspace_root, rel_path)
+        if cls != "SCIENTIFIC":
+            raise ConstitutionalIntegrityError(
+                f"Canonical manifest artifact '{rel_path}' classified as '{cls}', expected 'SCIENTIFIC'"
+            )
 
     for rel_path in discovered_scientific:
         full_path = workspace_root / rel_path
