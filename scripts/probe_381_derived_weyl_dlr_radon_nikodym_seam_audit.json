@@ -1,0 +1,91 @@
+{
+  "probe_id": "probe_381_derived_weyl_dlr_radon_nikodym_seam_audit",
+  "module": "Module LIII (DerivedWeylDLRPartitionAndRadonNikodym.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64 / complex128",
+  "status": "PASS",
+  "metrics": {
+    "weyl_base_norm_error": 2.220446049250313e-16,
+    "stencil_S12_range": [
+      9.9482608191,
+      14.0014153639
+    ],
+    "all_partition_floors_exp_minus_18beta_hold": true,
+    "max_derived_rho_norm_error": 1.1102230246251565e-16,
+    "chamber_wall_max_density": 0.0,
+    "all_derived_ceilings_hold": true,
+    "all_derived_package_expectation_bounds_hold": true,
+    "observable_bounds": [
+      9.412358699445456e-06,
+      0.9999905876413006
+    ],
+    "beta_sweep_audits": [
+      {
+        "beta": 0.2,
+        "exp_minus_18beta_floor": 0.02732372244729256,
+        "derived_Z_12": 0.09270617072808851,
+        "rho_norm_err": 1.1102230246251565e-16,
+        "max_rho_density": 0.15510031918391662,
+        "derived_ceiling_64_cnorm_exp18b": 9.888470488141945,
+        "expectation_O_loc": 0.4943707292
+      },
+      {
+        "beta": 0.5,
+        "exp_minus_18beta_floor": 0.00012340980408667956,
+        "derived_Z_12": 0.00283593640542791,
+        "rho_norm_err": 0.0,
+        "max_rho_density": 0.23132498337090596,
+        "derived_ceiling_64_cnorm_exp18b": 2189.3708125203766,
+        "expectation_O_loc": 0.4811766197
+      },
+      {
+        "beta": 1.5,
+        "exp_minus_18beta_floor": 1.8795288165390832e-12,
+        "derived_Z_12": 4.47871830833994e-08,
+        "rho_norm_err": 0.0,
+        "max_rho_density": 0.5465548324365416,
+        "derived_ceiling_64_cnorm_exp18b": 143754019980.26013,
+        "expectation_O_loc": 0.4225037578
+      },
+      {
+        "beta": 2.4,
+        "exp_minus_18beta_floor": 1.7317228272655658e-19,
+        "derived_Z_12": 3.3159178764829703e-12,
+        "rho_norm_err": 0.0,
+        "max_rho_density": 0.818449919005102,
+        "derived_ceiling_64_cnorm_exp18b": 1.5602371164262508e+18,
+        "expectation_O_loc": 0.3843481945
+      },
+      {
+        "beta": 4.0,
+        "exp_minus_18beta_floor": 5.380186160021138e-32,
+        "derived_Z_12": 2.249772409919282e-19,
+        "rho_norm_err": 0.0,
+        "max_rho_density": 1.2163896698154903,
+        "derived_ceiling_64_cnorm_exp18b": 5.0219418995935357e+30,
+        "expectation_O_loc": 0.3557332774
+      },
+      {
+        "beta": 6.0,
+        "exp_minus_18beta_floor": 1.2479464629129513e-47,
+        "derived_Z_12": 3.2510940389991744e-28,
+        "rho_norm_err": 0.0,
+        "max_rho_density": 1.6347504767217163,
+        "derived_ceiling_64_cnorm_exp18b": 2.165075434530726e+46,
+        "expectation_O_loc": 0.3461671675
+      }
+    ],
+    "elapsed_seconds": 0.6509
+  },
+  "layer1_seam_flags": {
+    "mod53Layer1DerivedDLRRadonNikodymSeamClosed": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "4dc02ef5dcd2a0c828a7337fe56c47a9de942e559dddfbbd71a6fd25086f7e26"
+}
