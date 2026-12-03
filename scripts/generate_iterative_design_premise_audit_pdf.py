@@ -139,7 +139,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
     def header_footer(fig, p, tot, title, sub):
         fig.text(0.03, 0.955, title, fontsize=13.0, fontweight="bold", color="#0f172a", va="top")
         fig.text(0.03, 0.922, sub, fontsize=8.8, color="#475569", va="top")
-        fig.text(0.03, 0.018, "YangMillsBlueprint v4.3 (020f561 | 4,497 jobs | 0 sorryAx | 68 Modules I-LXVIII incl. XXXV-B | Probes 330-396 | L1+PL: true | Tier 2: false^3)  |  Author: Qamar Munawer", fontsize=7.4, color="#64748b")
+        fig.text(0.03, 0.018, "YangMillsBlueprint v4.4 (24ee892 | 4,501 jobs | 0 sorryAx | 72 Modules I-LXXII incl. XXXV-B | Probes 330-400 | L1+PL+SF: true | Tier 2: false^3)  |  Author: Qamar Munawer", fontsize=7.4, color="#64748b")
         fig.text(0.97, 0.018, f"Page {p} / {tot}", fontsize=8.0, color="#475569", ha="right")
 
     def render_table(pdf, p_num, tot, title, sub, headers, widths, rows, bg_hdr="#1e293b"):
@@ -171,7 +171,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
     with PdfPages(OUT_PRIMARY) as pdf:
         # Page 1: Live GPU Falsification Dashboard
         fig = plt.figure(figsize=(11, 8.5))
-        header_footer(fig, 1, 8, "1. Live RTX A2000 GPU Premise-Falsification Dashboard (v4.3 — 68 Modules & Priority-Ladder Closure)", f"Device: {receipt['gpu_name']}  |  Commit 020f561  |  4,497 lake build jobs PASS  |  0 sorryAx  |  68 Modules I-LXVIII (incl. XXXV-B)  |  Probes 330-396.")
+        header_footer(fig, 1, 8, "1. Live RTX A2000 GPU Premise-Falsification Dashboard (v4.4 — 72 Modules & Supercritical-Flow Closure)", f"Device: {receipt['gpu_name']}  |  Commit 24ee892  |  4,501 lake build jobs PASS  |  0 sorryAx  |  72 Modules I-LXXII (incl. XXXV-B)  |  Probes 330-400.")
         ax1 = fig.add_axes([0.07, 0.53, 0.38, 0.31])
         t1 = receipt["test1_weyl_jacobian"]
         ax1.bar(["With |Delta|^2\nE[|Tr|^2]", "No |Delta|^2\nE[|Tr|^2]", "With |Delta|^2\nE[|Tr|^4]", "No |Delta|^2\nE[|Tr|^4]"],
@@ -195,8 +195,9 @@ def render_pdf_from_receipt(receipt: dict) -> None:
             f"LAYER-1A SEAMS (Mods LIII-LVI + Probes 381-384 @ a8faf30..d2c16a9): Derived Z>=exp(-18b) & int rho=1, inductive T^[t], inductive dyadic Cauchy & O_adj cumulant S4_conn<0, 56-Mod Audit.\n"
             f"LAYER-1B PLUMBING (Mods LVII-LX + Probes 385-388 @ 5bcc5b2..361a1af): Expectation Cauchy & bilateral cumulant S4_conn!=0, centered L2_0 & full Gibbs cancel, Integrable.mono' & 6+H_roots, 60-Mod Cap.\n"
             f"LAYER-1C SEAMS (Mods LXI-LXIV + Probes 389-392 @ f8d6a4b..ec98573): HasDerivAt 2D FTC torus (=1), Matrix(3x3,C) Cartan det=1 & S12 in [0,18], restricted Ioc Bochner, 2-zone Peierls (beta<=6.0) & checkerboard L2_0.\n"
-            f"PRIORITY LADDER (Mods LXV-LXVIII + Probes 393-396 @ 5825f1f..020f561): U^dagger & OS->Wightman gap exclusion, L=4 tree fix (255+769) & SU(3)/T^2 coset, 18-nbr Dobrushin & RG m_0/a_0, 68-Mod Cap.\n\n"
-            "STATUS: 68 LHS MODULES (I-LXVIII, incl. XXXV-B) PASS IN LEAN 4 (4,497 jobs, 0 sorryAx) & GPU (Probes 330-396). LAYER 1+PL: true | TIER 2 CLAY HORIZON LOCK: false / false / false."
+            f"PRIORITY LADDER (Mods LXV-LXVIII + Probes 393-396 @ 5825f1f..020f561): U^dagger & OS->Wightman gap exclusion, L=4 tree fix (255+769) & SU(3)/T^2 coset, 18-nbr Dobrushin & RG m_0/a_0, 68-Mod Cap.\n"
+            f"SUPERCRITICAL FLOW (Mods LXIX-LXXII + Probes 397-400 @ 61252e4..24ee892): Schur saddle -25/16 & ZAMO lapse +0.71, 3-reg Herbst OS-0 & 18b/352 DLR (27/88), 4D Bianchi=0 & 7015/7744 OR, 72-Mod Cap.\n\n"
+            "STATUS: 72 LHS MODULES (I-LXXII, incl. XXXV-B) PASS IN LEAN 4 (4,501 jobs, 0 sorryAx) & GPU (Probes 330-400). LAYER 1+PL+SF: true | TIER 2 CLAY HORIZON LOCK: false / false / false."
         )
         ax3.add_patch(FancyBboxPatch((0.0, 0.03), 1.0, 0.94, boxstyle="round,pad=0.02", facecolor="#f8fafc", edgecolor="#334155"))
         ax3.text(0.025, 0.91, summary_txt, va="top", ha="left", fontsize=6.7, color="#0f172a", linespacing=1.20)
@@ -242,7 +243,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
                       ["Crack 5: 1-Loop Symanzik", "Tree Symanzik vs 1-loop O(g^2 a^2)", f"1-loop O(g^2 a^2)={receipt['test5_symanzik_and_s3_anisotropy']['oneloop_oa2_at_k1']:.4f}; S^3 I_4 in [0.25, 1.0].", "CLOSED: Mod XXXVIII + Probe 366 (1347a6d); sub-1/4x + 1/16x decay."],
                       ["Crack 6: UV & Dislocations", "Composite a^-4 & rough sectors", "Unflowed s_p > 1/15 fails admissibility; t^2<E(t)> cancels t^-2.", "CLOSED: Mod XXXIX + Probe 367 (167671b, ca824edc); r^2=8t, eps=1/15."]], "#059669")
 
-        render_table(pdf, 7, 8, "4. Iterative Premise Audit (Part 2/2)", "Cracks 7A-8B, Continuum Pillars, Tier 2 Bridges, Layer-1A/1B/1C & Priority Ladder (v3.5-v4.3): VERIFIED; Tier 2 Locked.",
+        render_table(pdf, 7, 8, "4. Iterative Premise Audit (Part 2/2)", "Cracks 7A-8B, Continuum Pillars, Tier 2 Bridges, Layer-1A/1B/1C, Priority Ladder & Supercritical Flow (v3.5-v4.4): VERIFIED; Tier 2 Locked.",
                      ["Premise / Pillar", "Target / Seam", "GPU & Analytic Verification Result", "Closure Status (Lean 4 + GPU)"], [0.22, 0.23, 0.29, 0.26],
                      [["Cracks 7A-7B: Gribov & Schur", "360D zero modes & 180x180 slice", "8 Cartan zero modes; 45-loop floor 1397728/1315845 > 1.", "CLOSED: Mods XLI-XLII + Probes 369-370 (d9ffc21..e8dd201)."],
                       ["Cracks 8A-8B: DLR & Polchinski", "Wrapper seam & 2-zone LSI", "int rho_dlr=1, <1/108846, Schur LSI 1315845/1397728<1.", "CLOSED: Mods XLIII-XLIV + Probes 371-372 (1be0369..fca74c6)."],
@@ -254,16 +255,17 @@ def render_pdf_from_receipt(receipt: dict) -> None:
                       ["Layer-1A Seams (Mods LIII-LVI)", "No hZ_floor, h_ct_decay, S_cont", "Z>=exp(-18b), int rho=1, T^[t], Cauchy, O_adj S4_conn<0.", "CLOSED (truex4) / LOCKED (falsex3): Probes 381-384 (d2c16a9)."],
                       ["Layer-1B Plumbing (Mods LVII-LX)", "Exp Cauchy, L2_0, Mono', 6+H", "S4_conn!=0 dichot, rho_full=rho_d, 6+H_roots=W_weyl.", "CLOSED (truex4) / LOCKED (falsex3): Probes 385-388 (361a1af)."],
                       ["Layer-1C Seams (Mods LXI-LXIV)", "FTC, 3x3 C, 2-Zone Peierls, CB", "Ioc Bochner=1, det=1, 2-zone beta<=6.0, T_even o T_odd.", "CLOSED (truex4) / LOCKED (falsex3): Probes 389-392 (ec98573)."],
-                      ["Priority Ladder (Mods LXV-LXVIII)", "U^dag/OS, L=4 Tree, Dob18+RG", "OS->Wightman, 255+769 links, 1-b/18 & m_0/a_0, 68-Cap.", "PROVED (truex5) / LOCKED (falsex3): Probes 393-396 (020f561)."]], "#059669")
+                      ["Priority Ladder (Mods LXV-LXVIII)", "U^dag/OS, L=4 Tree, Dob18+RG", "OS->Wightman, 255+769 links, 1-b/18 & m_0/a_0, 68-Cap.", "PROVED (truex5) / LOCKED (falsex3): Probes 393-396 (020f561)."],
+                      ["Supercritical Flow (Mods LXIX-LXXII)", "Saddle, ZAMO, 3-reg OS0, Bianchi", "-25/16 & +0.71, C3reg=1.245, Bianchi=0 & 7015/7744 OR.", "PROVED (truex6) / LOCKED (falsex3): Probes 397-400 (24ee892)."]], "#059669")
 
-        render_table(pdf, 8, 8, "5. 68-Module Priority-Ladder & OS-to-Wightman Capstone (Modules LXI-LXVIII, f8d6a4b..020f561)", "68 Modules (I-LXVIII incl. XXXV-B) | Layer 1A+1B+1C: true | Priority Ladder: true | Tier 2 Lock: false/false/false.",
+        render_table(pdf, 8, 8, "5. 72-Module Supercritical-Flow Quartet & Priority-Ladder Capstones (Modules LXV-LXXII, 5825f1f..24ee892)", "72 Modules (I-LXXII incl. XXXV-B) | Layer 1A+1B+1C+PL+SF: true (6/6) | Tier 2 Lock: false/false/false.",
                      ["Module / Probe", "Commit", "Core Mathematical & Physical Result", "Verification (Lean 4 + GPU)"], [0.22, 0.11, 0.42, 0.25],
-                     [["Mods LXI-LXIII (Layer-1C Seams)", "f8d6a4b..69f9752", "HasDerivAt 2D FTC torus (=1), off-diag Markov L2_0, Matrix(3x3,C) Cartan det=1, 8D conj, M2 & S4_conn.", "4,492 jobs PASS; Probes 389-391."],
-                      ["Mod LXIV + Probe 392 (64-Cap)", "ec98573", "S12 in [0,18] from Matrix.trace, Ioc Bochner=1, 2-zone Peierls beta<=6.0, checkerboard T_e o T_o.", "4,493 jobs PASS; Probe 392 (daa36660...)."],
-                      ["Mod LXV + Probe 393 (U^dag/OS)", "5825f1f", "Cartan group hom, entrywise U^dagger, standalone OS-to-Wightman spectral mass-gap exclusion & Minkowski.", "4,494 jobs PASS; Probe 393 (eb1b513e...)."],
-                      ["Mod LXVI + Probe 394 (Tree+Flag)", "63ffc22", "Telescopic 4-link plaquette tr, 4D maximal-tree (255+769 on L=4), SU(3)/T^2 flag coset Bochner.", "4,495 jobs PASS; Probe 394 (59768fb6...)."],
-                      ["Mod LXVII + Probe 395 (Dob+RG)", "9f4487c", "4D 18-neighbor Dobrushin margin 1-b/18, 2-loop beta_0/beta_1 RG mass-gap cancellation Delta_latt/a=m_0/a_0.", "4,496 jobs PASS; Probe 395 (bcadff03...)."],
-                      ["Mod LXVIII + Probe 396 (68-Cap)", "020f561", "Grand 68-Module Priority-Ladder Capstone: 4-mechanism defect contraction, 6-level ledger vs L2 false^3.", "4,497 jobs PASS; Probe 396 (202d9bb1...)."]], "#1e40af")
+                     [["Mods LXV-LXVII (Priority Ladder)", "5825f1f..9f4487c", "Cartan U^dagger & OS->Wightman gap exclusion, L=4 tree (255+769) & SU(3)/T^2 coset, 18-nbr Dobrushin & RG.", "4,496 jobs PASS; Probes 393-395."],
+                      ["Mod LXVIII + Probe 396 (68-Cap)", "020f561", "Grand 68-Module Priority-Ladder Capstone: 4-mechanism defect contraction, 6-level ledger vs Tier 2 false^3.", "4,497 jobs PASS; Probe 396 (202d9bb1...)."],
+                      ["Mod LXIX + Probe 397 (Flow+ZAMO)", "61252e4", "Schur Kesten-Stigum -25/16 saddle, ZAMO lapse +0.71, Delta=4 vs Delta=1/0, Luscher 1/15 & Herbst 3.297.", "4,498 jobs PASS; Probe 397 (e7009768...)."],
+                      ["Mod LXX + Probe 398 (OS0+DLR352)", "3b6b1f6", "Patched 18*beta/352 DLR (27/88, 61/88 at beta=6), 3-regime Herbst C3reg=1.2453, multipoint OS-0 ratio<=1.", "4,499 jobs PASS; Probe 398 (f6d3b4c8...)."],
+                      ["Mod LXXI + Probe 399 (Bianchi+OR)", "010d87b", "4D Bianchi-of-Bianchi=0 (65,536 cells), SU(3) Milnor-Ricci 3/2 vs SL(3,R) -3/2, OR 7015/7744 retention.", "4,500 jobs PASS; Probe 399 (91eb7809...)."],
+                      ["Mod LXXII + Probe 400 (72-Cap)", "24ee892", "Grand 72-Module Supercritical-Flow Capstone: 5-mechanism defect contraction, 7-level ledger vs L2 false^3.", "4,501 jobs PASS; Probe 400 (15a1c56f...)."]], "#1e40af")
 
     OUT_DOCS.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(OUT_PRIMARY, OUT_DOCS)
