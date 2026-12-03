@@ -1,0 +1,66 @@
+{
+  "probe_id": "probe_409_schur_bag_confinement_and_universal_comoving_zamo_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.SchurBoundaryBagConfinementAndUniversalComovingZAMODesingularization",
+  "module_roman": "LXXXI",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "lean_jobs_target": 4510,
+  "sorryAx_count": 0,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.1322,
+  "schur_bag_vs_qgp_debye_wall": {
+    "b_flux": 1.35,
+    "a_wall": 2.25,
+    "r_radius": 1.5,
+    "confined_closed_wall_bag_floor_m0": 0.81,
+    "qgp_debye_screened_floor_m4": 0.016530612244897963,
+    "monotone_debye_wall_opening": true
+  },
+  "universal_four_domain_comoving_zamo_desingularization": {
+    "kerr_ergosphere_zamo": {
+      "c_wave": 0.8426149773,
+      "v_flow": 1.4849242405,
+      "mach_or_drag_ratio": 1.7622808524697227,
+      "g_static_tripod_lab": -1.4950000000542223,
+      "g_comoving_zamo_restored": 0.7099999999702795,
+      "shift_identity_error": 0.0,
+      "verified": true
+    },
+    "super_alfvenic_mhd_plasma_jet": {
+      "c_wave": 1.2,
+      "v_flow": 2.15,
+      "mach_or_drag_ratio": 1.7916666666666667,
+      "g_static_tripod_lab": -3.1824999999999997,
+      "g_comoving_zamo_restored": 1.44,
+      "shift_identity_error": 0.0,
+      "verified": true
+    },
+    "optical_oam_vortex_core": {
+      "c_wave": 1.0,
+      "v_flow": 1.75,
+      "mach_or_drag_ratio": 1.75,
+      "g_static_tripod_lab": -2.0625,
+      "g_comoving_zamo_restored": 1.0,
+      "shift_identity_error": 0.0,
+      "verified": true
+    },
+    "acoustic_unruh_sonic_horizon": {
+      "c_wave": 0.343,
+      "v_flow": 0.62,
+      "mach_or_drag_ratio": 1.8075801749271136,
+      "g_static_tripod_lab": -0.266751,
+      "g_comoving_zamo_restored": 0.11764900000000002,
+      "shift_identity_error": 1.3877787807814457e-17,
+      "verified": true
+    }
+  },
+  "all_domains_desingularized": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "8cb18508dd5e565769c7b985e1225f6a11bc74e771f4c6affb9b61b5d5e28a10"
+}
