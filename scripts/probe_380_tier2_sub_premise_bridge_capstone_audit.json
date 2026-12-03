@@ -1,0 +1,131 @@
+{
+  "probe_id": "probe_380_tier2_sub_premise_bridge_capstone_audit",
+  "module": "Module LII (Tier2SubPremiseBridgeAudit.lean)",
+  "authors": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "dtype": "float64",
+  "status": "PASS",
+  "metrics": {
+    "strictly_positive_total_defect": true,
+    "monotone_total_defect_contraction": true,
+    "monotone_observable_tolerance_contraction": true,
+    "rho_dlr_normalization_error": 0.0,
+    "chamber_wall_weyl_max": 0.0,
+    "chamber_wall_schur_max": 0.0,
+    "schur_lsi_reciprocity_error": 1.1102230246251565e-16,
+    "projective_defect_9d0": 8.26856e-05,
+    "projective_defect_upper_bound_1_over_1222": 0.0008183306,
+    "all_three_stage_bochner_triangle_bounds_hold": true,
+    "three_stage_triangle_profile": [
+      {
+        "step_N_k": 0,
+        "eps_pw": 0.45,
+        "eps_so4": 0.16,
+        "combined_tolerance": 0.61,
+        "bochner_E_O_cont": 0.594735776757,
+        "bochner_E_O_pw": 0.589380627915,
+        "abs_discrepancy": 0.005355148842384749
+      },
+      {
+        "step_N_k": 2,
+        "eps_pw": 0.1125,
+        "eps_so4": 0.01,
+        "combined_tolerance": 0.1225,
+        "bochner_E_O_cont": 0.594735776757,
+        "bochner_E_O_pw": 0.592112329161,
+        "abs_discrepancy": 0.0026234475963988757
+      },
+      {
+        "step_N_k": 4,
+        "eps_pw": 0.028125,
+        "eps_so4": 0.000625,
+        "combined_tolerance": 0.02875,
+        "bochner_E_O_cont": 0.594735776757,
+        "bochner_E_O_pw": 0.593999623584,
+        "abs_discrepancy": 0.000736153173212406
+      },
+      {
+        "step_N_k": 6,
+        "eps_pw": 0.00703125,
+        "eps_so4": 3.90625e-05,
+        "combined_tolerance": 0.0070703125,
+        "bochner_E_O_cont": 0.594735776757,
+        "bochner_E_O_pw": 0.594546720259,
+        "abs_discrepancy": 0.00018905649793521384
+      },
+      {
+        "step_N_k": 8,
+        "eps_pw": 0.0017578125,
+        "eps_so4": 2.44140625e-06,
+        "combined_tolerance": 0.00176025390625,
+        "bochner_E_O_cont": 0.594735776757,
+        "bochner_E_O_pw": 0.594688198995,
+        "abs_discrepancy": 4.75777622733764e-05
+      }
+    ],
+    "defect_contraction_trajectory_sample": [
+      {
+        "refinement_step": 0,
+        "peter_weyl_tail_err": 0.45,
+        "crossover_transfer_envelope": 1.0,
+        "dyadic_so4_anisotropy_err": 0.16,
+        "total_three_bridge_defect": 1.61,
+        "combined_observable_tolerance": 0.61
+      },
+      {
+        "refinement_step": 1,
+        "peter_weyl_tail_err": 0.225,
+        "crossover_transfer_envelope": 0.9040418689,
+        "dyadic_so4_anisotropy_err": 0.04,
+        "total_three_bridge_defect": 1.1690418689,
+        "combined_observable_tolerance": 0.265
+      },
+      {
+        "refinement_step": 2,
+        "peter_weyl_tail_err": 0.1125,
+        "crossover_transfer_envelope": 0.817291700724,
+        "dyadic_so4_anisotropy_err": 0.01,
+        "total_three_bridge_defect": 0.939791700724,
+        "combined_observable_tolerance": 0.1225
+      },
+      {
+        "refinement_step": 3,
+        "peter_weyl_tail_err": 0.05625,
+        "crossover_transfer_envelope": 0.738865916558,
+        "dyadic_so4_anisotropy_err": 0.0025,
+        "total_three_bridge_defect": 0.797615916558,
+        "combined_observable_tolerance": 0.05875
+      },
+      {
+        "refinement_step": 4,
+        "peter_weyl_tail_err": 0.028125,
+        "crossover_transfer_envelope": 0.667965724072,
+        "dyadic_so4_anisotropy_err": 0.000625,
+        "total_three_bridge_defect": 0.696715724072,
+        "combined_observable_tolerance": 0.02875
+      },
+      {
+        "refinement_step": 5,
+        "peter_weyl_tail_err": 0.0140625,
+        "crossover_transfer_envelope": 0.603868981551,
+        "dyadic_so4_anisotropy_err": 0.00015625,
+        "total_three_bridge_defect": 0.618087731551,
+        "combined_observable_tolerance": 0.01421875
+      }
+    ],
+    "elapsed_seconds": 0.1429
+  },
+  "sub_premise_bochner_flags": {
+    "mod49UntruncatedWeylTorusBochnerSandwichProved": true,
+    "mod50UniformCrossoverSchurLSIBochnerSandwichProved": true,
+    "mod51ContinuumSO4WightmanClusteringBochnerBridgeProved": true,
+    "mod52Tier2SubPremiseAuditLedgerComplete": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "sha256": "73d36659594d2d8cdb8467d38483db53993f3eee2b6774fe268d571d21c1802d"
+}
