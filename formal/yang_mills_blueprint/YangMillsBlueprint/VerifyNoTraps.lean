@@ -700,6 +700,7 @@ import YangMillsBlueprint.PhysicalMechanism.TwoCoupled360x360SpheresBlackGrayWhi
 import YangMillsBlueprint.PhysicalMechanism.EmberFogMieRayleighScatteringDispersionAndTransportHaloBochner
 import YangMillsBlueprint.PhysicalMechanism.BeyondFlatTorusS4WarpedLapseAndObserverSpeciousPresentBochner
 import YangMillsBlueprint.PhysicalMechanism.OneLoopRadiativeSymanzikAnisotropyAndAsymptoticFreedomDecayBochner
+import YangMillsBlueprint.PhysicalMechanism.LuscherGradientFlowEnergySmoothingAndTopologicalSectorStabilityBochner
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -2396,6 +2397,11 @@ private def auditedTheorems : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.mod38_dyadic_scale_step_joint_radiative_and_tree_anisotropy_contraction
   , ``YangMillsBlueprint.PhysicalMechanism.mod38_master_one_loop_symanzik_asymptotic_freedom_bochner_and_tier2_lock
   , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_one_loop_radiative_symanzik_and_asymptotic_freedom_cert_nonempty
+  , ``YangMillsBlueprint.PhysicalMechanism.mod39_luscher_gradient_flow_uv_damping_and_bps_topological_floor
+  , ``YangMillsBlueprint.PhysicalMechanism.mod39_dimensionless_t2_energy_scale_t0_and_uv_quadratic_cancellation
+  , ``YangMillsBlueprint.PhysicalMechanism.mod39_luscher_admissibility_barrier_and_topological_sector_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.mod39_master_luscher_gradient_flow_topological_stability_bochner_and_tier2_lock
+  , ``YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_luscher_gradient_flow_and_topological_stability_cert_nonempty
   ]
 
 private def requiredNonemptyStructs : List Name :=
@@ -2696,6 +2702,7 @@ private def requiredNonemptyStructs : List Name :=
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismEmberFogMieRayleighDispersionAndHaloCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismBeyondFlatTorusS4WarpedLapseAndObserverCert
   , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismOneLoopRadiativeSymanzikAnisotropyAndAsymptoticFreedomCert
+  , ``YangMillsBlueprint.PhysicalMechanism.YangMillsPhysicalMechanismLuscherGradientFlowAndTopologicalStabilityCert
   ]
 
 private def auditSingleTheorem (declName : Name) : MetaM Unit := do
@@ -4637,5 +4644,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod38_dyadic_scale_step_joint_radiative_and_tree_anisotropy_contraction
 #print axioms YangMillsBlueprint.PhysicalMechanism.mod38_master_one_loop_symanzik_asymptotic_freedom_bochner_and_tier2_lock
 #print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_one_loop_radiative_symanzik_and_asymptotic_freedom_cert_nonempty
+
+-- Module XXXIX: Iteration v3.0 (Closing Premise Crack 6: Luscher Gradient Flow & Topological Sector Stability)
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod39_luscher_gradient_flow_uv_damping_and_bps_topological_floor
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod39_dimensionless_t2_energy_scale_t0_and_uv_quadratic_cancellation
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod39_luscher_admissibility_barrier_and_topological_sector_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.mod39_master_luscher_gradient_flow_topological_stability_bochner_and_tier2_lock
+#print axioms YangMillsBlueprint.PhysicalMechanism.ym_physical_mechanism_luscher_gradient_flow_and_topological_stability_cert_nonempty
 
 end YangMillsBlueprint.VerifyNoTraps

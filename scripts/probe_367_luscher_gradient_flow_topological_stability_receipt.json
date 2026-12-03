@@ -1,0 +1,32 @@
+{
+  "authors": "Qamar Munawer",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "methodology": "ai is being used as a tool",
+  "module": "YangMillsBlueprint.PhysicalMechanism.LuscherGradientFlowEnergySmoothingAndTopologicalSectorStabilityBochner",
+  "n_samples": 65536,
+  "pdf_write_deferred_per_user_directive": true,
+  "premise_crack_6_closed": true,
+  "probe_id": "probe_367_luscher_gradient_flow_energy_smoothing_and_topological_stability_gpu",
+  "status": "PASS",
+  "theorem1_flow_action_t0_max_error": 0.0,
+  "theorem1_smoothing_radius_sq_range": [
+    0.0,
+    16.0
+  ],
+  "theorem2_luscher_reference_scale_t0_and_value": [
+    0.5,
+    0.3
+  ],
+  "theorem2_t2_energy_scale_cancel_max_error": 5.551115123125783e-17,
+  "theorem3_bps_self_dual_sos_max_error": 7.105427357601002e-15,
+  "theorem3_flowed_min_barrier_positive": 0.045383,
+  "theorem3_luscher_threshold_1_over_15": 0.06666667,
+  "theorem3_unflowed_max_barrier_negative": -0.013334,
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "untruncated_two_zone_envelope": 9.18727071630709e-06
+}
