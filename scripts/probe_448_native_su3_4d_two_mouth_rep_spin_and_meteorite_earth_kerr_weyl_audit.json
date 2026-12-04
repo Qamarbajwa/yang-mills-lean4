@@ -1,0 +1,163 @@
+{
+  "probe_id": "probe_448_native_su3_4d_two_mouth_rep_spin_and_meteorite_earth_kerr_weyl_audit",
+  "author": "Qamar Munawer",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DTwoMouthRepresentationSpinCasimirAndCenterTwistBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 11.2356,
+  "part_1_meteorite_vs_earth_4d_metric_null_cone_kerr_weyl": {
+    "meteorite_dimensionless_potential_eps": 1.4852e-24,
+    "earth_dimensionless_potential_eps": 6.961265e-10,
+    "earth_minus_meteorite_clock_slowdown_us_per_day": 60.1453,
+    "earth_3d_spatial_radial_excess_mm": 1.4783,
+    "null_cone_shapiro_index_excess_2eps": 1.392253e-09,
+    "grazing_light_deflection_time_g00_mas": 0.28717,
+    "grazing_light_deflection_space_grr_mas": 0.28717,
+    "grazing_light_deflection_total_4eps_mas": 0.57435,
+    "weyl_electric_tidal_trace_err": 0.0,
+    "kerr_lense_thirring_gpb_precession_mas_yr": 40.962,
+    "kerr_equatorial_light_holonomy_delay_ps": 0.000191,
+    "meteorite_vs_earth_4d_gr_verified": true
+  },
+  "part_2_su3_4d_two_mouth_rep_spin_casimir_and_z3_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "mouth_separation_R": 2,
+      "mean_fundamental_mouth_defect": 0.58862537,
+      "mean_adjoint_mouth_defect": 0.89788936,
+      "empirical_adjoint_over_fund_defect_ratio": 1.5254,
+      "theoretical_casimir_upper_bound_9_over_4": 2.25,
+      "min_casimir_9_4_pointwise_envelope_slack": 0.015284576,
+      "casimir_9_4_mouth_var_dominance_slack": 0.0325324393,
+      "z3_center_vortex_twist_response": {
+        "fundamental_3_z3_twist_max_shift": 0.94670125,
+        "adjoint_8_z3_twist_invariance_err": 2.220446049250313e-16,
+        "adjoint_8_throat_profile_z3_err": 6.505213034913027e-19
+      },
+      "joint_fund_adjoint_throat_schur_partition": {
+        "var_fund_3_mouths": 0.0260259514,
+        "var_adjoint_8_mouths": 0.0027360122,
+        "two_rep_total_trace": 0.0287619637,
+        "var_schur_fund_3_given_throat": 0.022680725,
+        "var_schur_adjoint_8_given_throat": 0.0025764537,
+        "joint_schur_conservation_err": 0.0
+      },
+      "max_temporal_tree_gauge_err": 1.6653345369377348e-15,
+      "phase10b_rep_spin_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "mouth_separation_R": 2,
+      "mean_fundamental_mouth_defect": 0.33458348,
+      "mean_adjoint_mouth_defect": 0.59976856,
+      "empirical_adjoint_over_fund_defect_ratio": 1.792583,
+      "theoretical_casimir_upper_bound_9_over_4": 2.25,
+      "min_casimir_9_4_pointwise_envelope_slack": 0.0025254115,
+      "casimir_9_4_mouth_var_dominance_slack": 0.0303901935,
+      "z3_center_vortex_twist_response": {
+        "fundamental_3_z3_twist_max_shift": 1.26981729,
+        "adjoint_8_z3_twist_invariance_err": 3.3306690738754696e-16,
+        "adjoint_8_throat_profile_z3_err": 2.168404344971009e-19
+      },
+      "joint_fund_adjoint_throat_schur_partition": {
+        "var_fund_3_mouths": 0.0243121548,
+        "var_adjoint_8_mouths": 0.0183685802,
+        "two_rep_total_trace": 0.0426807349,
+        "var_schur_fund_3_given_throat": 0.0234136964,
+        "var_schur_adjoint_8_given_throat": 0.0176760159,
+        "joint_schur_conservation_err": 0.0
+      },
+      "max_temporal_tree_gauge_err": 2.4424906541753444e-15,
+      "phase10b_rep_spin_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "mouth_separation_R": 2,
+      "mean_fundamental_mouth_defect": 0.40788532,
+      "mean_adjoint_mouth_defect": 0.69296214,
+      "empirical_adjoint_over_fund_defect_ratio": 1.698914,
+      "theoretical_casimir_upper_bound_9_over_4": 2.25,
+      "min_casimir_9_4_pointwise_envelope_slack": 0.0004177566,
+      "casimir_9_4_mouth_var_dominance_slack": 0.0370382846,
+      "z3_center_vortex_twist_response": {
+        "fundamental_3_z3_twist_max_shift": 1.28528107,
+        "adjoint_8_z3_twist_invariance_err": 3.885780586188048e-16,
+        "adjoint_8_throat_profile_z3_err": 4.336808689942018e-19
+      },
+      "joint_fund_adjoint_throat_schur_partition": {
+        "var_fund_3_mouths": 0.0296306277,
+        "var_adjoint_8_mouths": 0.0146797551,
+        "two_rep_total_trace": 0.0443103828,
+        "var_schur_fund_3_given_throat": 0.0266119496,
+        "var_schur_adjoint_8_given_throat": 0.0134314575,
+        "joint_schur_conservation_err": 0.0
+      },
+      "max_temporal_tree_gauge_err": 3.552713678800501e-15,
+      "phase10b_rep_spin_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "mouth_separation_R": 3,
+      "mean_fundamental_mouth_defect": 0.4230947,
+      "mean_adjoint_mouth_defect": 0.71183753,
+      "empirical_adjoint_over_fund_defect_ratio": 1.682454,
+      "theoretical_casimir_upper_bound_9_over_4": 2.25,
+      "min_casimir_9_4_pointwise_envelope_slack": 0.0015354563,
+      "casimir_9_4_mouth_var_dominance_slack": 0.0369943584,
+      "z3_center_vortex_twist_response": {
+        "fundamental_3_z3_twist_max_shift": 1.16179264,
+        "adjoint_8_z3_twist_invariance_err": 4.440892098500626e-16,
+        "adjoint_8_throat_profile_z3_err": 4.336808689942018e-19
+      },
+      "joint_fund_adjoint_throat_schur_partition": {
+        "var_fund_3_mouths": 0.0295954867,
+        "var_adjoint_8_mouths": 0.0133349693,
+        "two_rep_total_trace": 0.0429304561,
+        "var_schur_fund_3_given_throat": 0.0275775342,
+        "var_schur_adjoint_8_given_throat": 0.0126422729,
+        "joint_schur_conservation_err": 0.0
+      },
+      "max_temporal_tree_gauge_err": 3.885780586188048e-15,
+      "phase10b_rep_spin_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "mouth_separation_R": 3,
+      "mean_fundamental_mouth_defect": 0.3724498,
+      "mean_adjoint_mouth_defect": 0.64873896,
+      "empirical_adjoint_over_fund_defect_ratio": 1.741816,
+      "theoretical_casimir_upper_bound_9_over_4": 2.25,
+      "min_casimir_9_4_pointwise_envelope_slack": 0.0011320034,
+      "casimir_9_4_mouth_var_dominance_slack": 0.0365932714,
+      "z3_center_vortex_twist_response": {
+        "fundamental_3_z3_twist_max_shift": 1.24095291,
+        "adjoint_8_z3_twist_invariance_err": 4.996003610813204e-16,
+        "adjoint_8_throat_profile_z3_err": 2.168404344971009e-19
+      },
+      "joint_fund_adjoint_throat_schur_partition": {
+        "var_fund_3_mouths": 0.0292746171,
+        "var_adjoint_8_mouths": 0.0172205657,
+        "two_rep_total_trace": 0.0464951829,
+        "var_schur_fund_3_given_throat": 0.0258354169,
+        "var_schur_adjoint_8_given_throat": 0.0153236715,
+        "joint_schur_conservation_err": 0.0
+      },
+      "max_temporal_tree_gauge_err": 5.773159728050814e-15,
+      "phase10b_rep_spin_verified": true
+    }
+  ],
+  "all_phase10b_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "4e9ce09bd7df0632ac0a2aded7d2c8893ed00a5f6c1c2e534bcf5588bf72aae8"
+}
