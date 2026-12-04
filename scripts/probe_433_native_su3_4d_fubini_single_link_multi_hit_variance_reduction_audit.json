@@ -1,0 +1,78 @@
+{
+  "probe_id": "probe_433_native_su3_4d_fubini_single_link_multi_hit_variance_reduction_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DWilsonFubiniSingleLinkConditionalVarianceReductionBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 2.1594,
+  "parisi_multi_hit_fubini_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "n_hits": 10,
+      "mean_raw_link_action": 0.505097,
+      "mean_cond_link_action": 0.47657,
+      "var_raw_single_hit": 0.01150293,
+      "var_cond_multi_hit": 0.00994432,
+      "parisi_variance_reduction_slack": 0.00155861,
+      "conditional_residual_sq_mean": 0.00175801,
+      "variance_reduction_ratio": 0.864503,
+      "parisi_reduction_verified": true,
+      "max_temporal_tree_staple_trace_err": 8.881784197001252e-16,
+      "verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "n_hits": 10,
+      "mean_raw_link_action": 0.773051,
+      "mean_cond_link_action": 0.758409,
+      "var_raw_single_hit": 0.00283073,
+      "var_cond_multi_hit": 0.00232682,
+      "parisi_variance_reduction_slack": 0.00050391,
+      "conditional_residual_sq_mean": 0.00054817,
+      "variance_reduction_ratio": 0.821987,
+      "parisi_reduction_verified": true,
+      "max_temporal_tree_staple_trace_err": 1.4432899320127035e-15,
+      "verified": true
+    },
+    {
+      "L": 4,
+      "beta": 6.0,
+      "n_hits": 10,
+      "mean_raw_link_action": 0.793395,
+      "mean_cond_link_action": 0.77873,
+      "var_raw_single_hit": 0.00281975,
+      "var_cond_multi_hit": 0.002306,
+      "parisi_variance_reduction_slack": 0.00051375,
+      "conditional_residual_sq_mean": 0.00055223,
+      "variance_reduction_ratio": 0.817804,
+      "parisi_reduction_verified": true,
+      "max_temporal_tree_staple_trace_err": 1.2212453270876722e-15,
+      "verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "n_hits": 10,
+      "mean_raw_link_action": 0.798825,
+      "mean_cond_link_action": 0.782042,
+      "var_raw_single_hit": 0.00284061,
+      "var_cond_multi_hit": 0.00233732,
+      "parisi_variance_reduction_slack": 0.00050328,
+      "conditional_residual_sq_mean": 0.00055808,
+      "variance_reduction_ratio": 0.822825,
+      "parisi_reduction_verified": true,
+      "max_temporal_tree_staple_trace_err": 2.7755575615628914e-15,
+      "verified": true
+    }
+  ],
+  "all_parisi_checks_pass": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "3a0767074202b97aee776f6e4fe60672340235ed8ddcfe7ad45ea4b0bb31d7d3"
+}

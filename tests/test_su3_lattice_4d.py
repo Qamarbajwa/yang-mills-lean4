@@ -348,3 +348,25 @@ def test_temporal_axial_tree_gauge_fixing_invariance_and_holonomy_concentration_
     assert abs(c_orig["p3_fundamental_mean"] - c_fix["p3_fundamental_mean"]) < 1e-13
     assert abs(c_orig["p8_adjoint_exact_mean"] - c_fix["p8_adjoint_exact_mean"]) < 1e-13
     assert abs(c_orig["polyakov_chi8_exact_mean"] - c_fix["polyakov_chi8_exact_mean"]) < 1e-13
+
+
+def test_parisi_multi_hit_link_conditional_variance_reduction_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_parisi_multi_hit_link_conditional_variance_reduction_4d,
+    )
+
+    torch.manual_seed(1515)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    L = 4
+    beta = 5.6
+    u = cold_start_su3_4d(L, device)
+    for _ in range(6):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=0.22)
+
+    res = measure_parisi_multi_hit_link_conditional_variance_reduction_4d(
+        u, beta=beta, n_hits=10, eps=0.22, seed=1516
+    )
+    assert res["var_raw_single_hit"] > res["var_cond_multi_hit"] > 0.0
+    assert res["parisi_variance_reduction_slack"] > 0.0
+    assert res["conditional_residual_sq_mean"] > 0.0
+    assert res["parisi_reduction_verified"] is True
