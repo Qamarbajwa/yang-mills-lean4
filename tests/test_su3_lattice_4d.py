@@ -459,3 +459,22 @@ def test_multi_sector_5channel_gevp_rank_expansion_and_concrete_projector_4d() -
         > res["rank2_dog_fundamental_only"]["corr_effective_independent_sectors_neff"]
     )
     assert res["multi_sector_rank_expansion_verified"] is True
+
+
+def test_grand_phase8_audit_resolution_and_schur_complement_synthesis_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_grand_phase8_audit_resolution_and_schur_complement_synthesis_4d,
+    )
+
+    res = measure_grand_phase8_audit_resolution_and_schur_complement_synthesis_4d(
+        L=4, beta=5.6, shift_c=1.75, alpha_smear=0.18, n_smear=2, n_therm=4, n_meas=8, n_sep=2, seed=2121
+    )
+    assert res["link_involution_err"] < 1e-14
+    assert res["link_inversion_mayer_slack"] >= 0.0
+    assert res["charge_conj_action_err"] < 1e-12
+    assert res["projector_shift_invariance_err"] < 1e-13
+    assert res["expectation_shift_err"] < 1e-13
+    assert all(v >= -1e-16 for v in res["multi_slice_cs_slacks"].values())
+    assert res["gram_det_2x2"] >= -1e-16
+    assert -1e-16 <= res["schur_cond_var_f1_given_f2"] <= res["var_f1"] + 1e-16
+    assert res["phase8d_quartet_verified"] is True

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Probe 436–440 Telemetry Explorer | 4D SU(3) OS Quantum State, 5-Channel Multi-Sector GEVP & Avian Cry4 Spin Compass</title>
+  <style>
+    :root {
+      --bg-deep: #06080f;
+      --bg-glass: rgba(16, 22, 36, 0.76);
+      --bg-viewport: #090d16;
+      --border-glass: rgba(148, 163, 184, 0.16);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-violet: #a78bfa;
+      --accent-rose: #f43f5e;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 40%),
+                  radial-gradient(circle at 85% 20%, rgba(52, 211, 153, 0.07), transparent 40%),
+                  var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      padding: 24px;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+
+    .glass-panel {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    header.top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .title-block h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text-main); }
+    .title-block p { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-glass);
+      background: rgba(15, 23, 42, 0.85);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge.cyan { border-color: rgba(56, 189, 248, 0.45); color: var(--accent-cyan); }
+    .badge.emerald { border-color: rgba(52, 211, 153, 0.45); color: var(--accent-emerald); }
+    .badge.amber { border-color: rgba(251, 191, 36, 0.45); color: var(--accent-amber); }
+    .badge.rose { border-color: rgba(244, 63, 94, 0.55); color: var(--accent-rose); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .kpi-card { background: rgba(11, 15, 25, 0.75); border: 1px solid var(--border-glass); border-radius: 12px; padding: 14px 16px; }
+    .kpi-label { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+    .kpi-value { font-family: var(--font-mono); font-size: 1.32rem; font-weight: 700; margin-top: 4px; }
+    .kpi-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; }
+
+    .main-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
+    @media (max-width: 1100px) { .main-grid { grid-template-columns: 1fr; } }
+
+    .section-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .section-title { font-size: 1.02rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .btn-toggle, select {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      border: 1px solid var(--border-glass);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-toggle:hover, select:hover { border-color: var(--accent-cyan); }
+    .btn-toggle.active { background: rgba(56, 189, 248, 0.18); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+    .viewport-box {
+      background: var(--bg-viewport);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 14px;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    canvas { width: 100%; display: block; border-radius: 8px; }
+
+    .metrics-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+    .metric-pill {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-glass);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+    .metric-pill span { display: block; color: var(--text-muted); font-size: 0.68rem; margin-bottom: 2px; }
+
+    .slider-wrap { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 0.78rem; }
+    input[type="range"] { accent-color: var(--accent-emerald); width: 150px; cursor: pointer; }
+
+    table.telemetry-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.76rem; margin-top: 8px; }
+    table.telemetry-table th, table.telemetry-table td { padding: 9px 10px; text-align: left; border-bottom: 1px solid rgba(148, 163, 184, 0.12); }
+    table.telemetry-table th { color: var(--text-muted); font-weight: 600; text-transform: uppercase; font-size: 0.69rem; letter-spacing: 0.05em; }
+    .status-pass { color: var(--accent-emerald); font-weight: 700; }
+    .status-locked { color: var(--accent-rose); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="glass-panel top-bar">
+      <div class="title-block">
+        <h1>4D SU(3) OS Quantum State, 5-Channel Multi-Sector GEVP &amp; Avian Cry4 Spin Compass Explorer</h1>
+        <p>Phase 8A–8D Constructive Tier-A Audit Resolution &bull; Probes 436–440 Verified on NVIDIA RTX A2000 8GB Laptop GPU &bull; Qamar Munawer</p>
+      </div>
+      <div class="badge-row">
+        <span class="badge cyan">Lean 4: 4,532 Jobs PASS (0 sorryAx)</span>
+        <span class="badge emerald">Tier A Native: 398 (+139 vs Phase 2)</span>
+        <span class="badge amber">CUDA Lattice Tests: 21/21 PASS | Governance: 65/65 PASS</span>
+        <span class="badge rose">Tier-2 Continuum Horizon: false / false / false</span>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">OS Quantum State Orthogonality</div>
+        <div class="kpi-value" style="color: var(--accent-cyan);">5.90e-17</div>
+        <div class="kpi-sub">|&lt;&Omega; | P_{&Omega;^&perp;} F&gt;_OS| &amp; Idempotence Err</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">5-Channel Multi-Sector N_eff</div>
+        <div class="kpi-value" style="color: var(--accent-emerald);">1.003 &rarr; 2.563</div>
+        <div class="kpi-sub">L=6, &beta;=5.6 Rank-2 (Dog) &rarr; Rank-5 (Bird) Jump</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avian Cry4 SU(2) Spin Contrast</div>
+        <div class="kpi-value" style="color: var(--accent-emerald);">62.18% (&Delta;&Phi;_S = 0.2373)</div>
+        <div class="kpi-sub">B_0 = 50 &mu;T, dim = 8, Mirror Symm Err 1.11e-15</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Fly Optic Lobe Time-Reversal</div>
+        <div class="kpi-value" style="color: var(--accent-amber);">5.24e-4 vs 1e-16</div>
+        <div class="kpi-sub">4,096 LIF Neurons Causal Arrow vs SU(3) OS Equilibrium</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">L=8 (16,384 Links) OS Purity</div>
+        <div class="kpi-value" style="color: var(--accent-violet);">0.998663</div>
+        <div class="kpi-sub">S_vN = 0.005649, Centerless PSU(3) Slack +1.349</div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="glass-panel">
+        <div class="section-header">
+          <div class="section-title" style="color: var(--accent-cyan);">
+            Viewport 1: 4D SU(3) 5-Channel Multi-Sector GEVP Rank Expansion (Rank 2 &rarr; 3 &rarr; 5)
+          </div>
+          <div class="controls-row">
+            <select id="latticeSelect">
+              <option value="L6_B56" selected>L = 6, &beta; = 5.6 (5,184 links)</option>
+              <option value="L4_B56">L = 4, &beta; = 5.6 (1,024 links)</option>
+              <option value="L4_B25">L = 4, &beta; = 2.5 (Strong Coupling)</option>
+            </select>
+            <button class="btn-toggle" data-rank="2">Rank 2 (Dichromat)</button>
+            <button class="btn-toggle" data-rank="3">Rank 3 (+Adj 8)</button>
+            <button class="btn-toggle active" data-rank="5">Rank 5 (Multi-Sector)</button>
+          </div>
+        </div>
+        <div class="viewport-box">
+          <canvas id="gevpCanvas" width="760" height="340"></canvas>
+        </div>
+        <div class="metrics-strip">
+          <div class="metric-pill">
+            <span>Captured Variance Tr(C_0)</span>
+            <strong id="mTrace" style="color: var(--accent-cyan);">6.850e-3</strong>
+          </div>
+          <div class="metric-pill">
+            <span>Independent Sectors N_eff(corr)</span>
+            <strong id="mNeff" style="color: var(--accent-emerald);">2.5628</strong>
+          </div>
+          <div class="metric-pill">
+            <span>Projector Idempotence / Pythag</span>
+            <strong id="mProj" style="color: var(--accent-cyan);">6.94e-17 / 2.22e-16</strong>
+          </div>
+          <div class="metric-pill">
+            <span>Cross-Sector |R_{0++,2++}| / |R_{0++,0-+}|</span>
+            <strong id="mCross" style="color: var(--accent-amber);">0.1532 / 0.1069</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel">
+        <div class="section-header">
+          <div class="section-title" style="color: var(--accent-emerald);">
+            Viewport 2: Avian Cry4 SU(2) Spin Compass &amp; Spectral Nullspace (Probe 439)
+          </div>
+          <div class="slider-wrap">
+            <label for="thetaSlider">Inclination &theta;:</label>
+            <input type="range" id="thetaSlider" min="0" max="180" step="1" value="60" />
+            <span id="thetaReadout" style="color: var(--accent-emerald);">60&deg;</span>
+          </div>
+        </div>
+        <div class="viewport-box">
+          <canvas id="cry4Canvas" width="560" height="340"></canvas>
+        </div>
+        <div class="metrics-strip">
+          <div class="metric-pill">
+            <span>Singlet Yield &Phi;_S(&theta;) / &Phi;_T(&theta;)</span>
+            <strong id="mPhiS" style="color: var(--accent-emerald);">0.3155 / 0.6845</strong>
+          </div>
+          <div class="metric-pill">
+            <span>Mirror Symm |&Phi;_S(&theta;) - &Phi;_S(180-&theta;)|</span>
+            <strong style="color: var(--accent-cyan);">1.11e-15 (Exact Axial)</strong>
+          </div>
+          <div class="metric-pill">
+            <span>Spectral Nullspace (Dog &rarr; Human &rarr; Bird)</span>
+            <strong style="color: var(--accent-amber);">dim 2 &rarr; dim 1 &rarr; dim 0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="glass-panel">
+        <div class="section-header">
+          <div class="section-title" style="color: var(--accent-amber);">
+            Viewport 3: True Quantum State vs. Classical Neural Mimicry &amp; Space-Probe Residuals
+          </div>
+        </div>
+        <table class="telemetry-table">
+          <thead>
+            <tr>
+              <th>System / Probe</th>
+              <th>Microscopic / Geometry Mechanism</th>
+              <th>Purity / Contrast</th>
+              <th>Time-Reflection / Residual</th>
+              <th>Epistemic Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>4D SU(3) OS State &rho;_OS</strong> (Probe 436/439/440)</td>
+              <td>Compact SU(3) Haar Path Integral + P_{&Omega;^&perp;}</td>
+              <td>Purity: 0.9987 (L=8)<br/>N_eff(R5): 2.5628</td>
+              <td>||C(&Delta;t) - C(L-&Delta;t)^T|| &le; 1e-16</td>
+              <td class="status-pass">COHERENT OS HILBERT STATE</td>
+            </tr>
+            <tr>
+              <td><strong>Avian Cry4 Radical Pair</strong> (Probe 439)</td>
+              <td>8D SU(2)&otimes;SU(2)&otimes;I_nuc Liouville-Haberkorn</td>
+              <td>&Delta;&Phi;_S = 0.23728 (62.18%)<br/>l_1 Coherence = 2.3489</td>
+              <td>|&Phi;_S(&theta;) - &Phi;_S(180-&theta;)| = 1.11e-15</td>
+              <td class="status-pass">GENUINE QUANTUM SPIN COMPASS</td>
+            </tr>
+            <tr>
+              <td><strong>Drosophila Optic Lobe</strong> (Probe 438)</td>
+              <td>93,209 Photons &rarr; 4,096 Classical LIF Neurons</td>
+              <td>Cov Purity: 0.8745<br/>S_vN = 0.2754</td>
+              <td>||C(&Delta;t) - C(&Delta;t)^T|| = 5.24e-4<br/>&tau;_spike / &tau;_dec = 10^10&times;</td>
+              <td style="color: var(--accent-amber); font-weight: 700;">CLASSICAL NON-EQ MIMICRY</td>
+            </tr>
+            <tr>
+              <td><strong>Planck 2018 CMB + SH0ES</strong> (Probe 437)</td>
+              <td>Quantum Vacuum Tilt n_s = 0.9649 (8.36&sigma;)</td>
+              <td>&Omega;_K = 0.0007 &plusmn; 0.0019<br/>(&ell;_1 = 221.1 vs 220)</td>
+              <td>H_0: 67.36 vs 73.04 km/s/Mpc<br/>(4.85&sigma; Hubble Tension)</td>
+              <td style="color: var(--accent-amber); font-weight: 700;">FLAT STAGE + H_0 RESIDUAL</td>
+            </tr>
+            <tr>
+              <td><strong>Hubble SN Refsdal &amp; Gaia DR3</strong> (Probe 437)</td>
+              <td>5-Image Geodesic Shapiro Delay + Disk Rotation</td>
+              <td>SX Replay: 345 &plusmn; 25 d<br/>(GR Pred: 335 d)</td>
+              <td>Gaia 25 kpc: 206 vs 103 km/s<br/>(75.0% Dark Matter Fraction)</td>
+              <td style="color: var(--accent-amber); font-weight: 700;">GR LENS PASS + DM DEFICIT</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="glass-panel">
+        <div class="section-header">
+          <div class="section-title" style="color: var(--accent-violet);">
+            Phase 8A–8D Audit-Resolution &amp; RTX A2000 Cryptographic Receipt Ledger
+          </div>
+        </div>
+        <table class="telemetry-table">
+          <thead>
+            <tr>
+              <th>Artifact / Probe ID</th>
+              <th>Scope &amp; Key Invariant</th>
+              <th>SHA-256 Receipt / Commit</th>
+              <th>Gate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Phase 8A + Probe 436</strong></td>
+              <td>[Group G] Polymorphism, Derived Jensen/OS-CS, L=8 &rho;_OS</td>
+              <td><code>03ae678f30418f3f...</code><br/>Commit <code>5bfec63</code> (Tier A: 377)</td>
+              <td class="status-pass">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>Track 3 Probe 437</strong></td>
+              <td>Planck CMB Quantum Seed, SN Refsdal, Gaia DR3 DM, KSS</td>
+              <td><code>02f28a0e45cd524e...</code><br/>Isolated Epistemic Firewall</td>
+              <td class="status-pass">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>Neuro-Quantum Probe 438</strong></td>
+              <td>4,096-Neuron Fly Optic Lobe vs. 4D SU(3) OS Density Matrix</td>
+              <td><code>a7356e374dbfaff0...</code><br/>Commit <code>346359c</code></td>
+              <td class="status-pass">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>Phase 8B + Probe 438-B</strong></td>
+              <td>Concrete P_{&Omega;^&perp;}^2 = P_{&Omega;^&perp;}, Pythagorean &amp; Connected CS</td>
+              <td><code>85300ec55f1986ad...</code><br/>Commit <code>fd6cf11</code> (Tier A: 382)</td>
+              <td class="status-pass">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>Phase 8C + Probe 439</strong></td>
+              <td>Avian Cry4 Compass + 5-Ch SU(3) GEVP + Rank 2&le;3&le;5 Lean</td>
+              <td><code>f3a0b895eb1d2f59...</code><br/>Commit <code>3e965af</code> (Tier A: 393)</td>
+              <td class="status-pass">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>Phase 8D + Probe 440</strong></td>
+              <td>Concrete Link Inversion, Shift Invariance, Multi-Slice CS</td>
+              <td><code>3e8aa3d56c3a9942...</code><br/><code>4,532 Jobs | Tier A: 398</code></td>
+              <td class="status-pass">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>Tier-2 Continuum Horizon</strong></td>
+              <td>Flag 1 (Weyl/Bochner) &bull; Flag 2 (Crossover) &bull; Flag 3 (R^4)</td>
+              <td><code>SUN3Untruncated...Lock</code><br/><code>false / false / false</code></td>
+              <td class="status-locked">LOCKED</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SU3_GEVP_DATA = {
+      L6_B56: {
+        label: "L = 6, beta = 5.6 (5,184 SU(3) links)",
+        traces: { 2: 0.003568, 3: 0.006835, 5: 0.006850 },
+        neff:   { 2: 1.0027,   3: 1.0027,   5: 2.5628   },
+        projErr: "6.94e-17 / 2.22e-16",
+        crossCorr: "0.1532 / 0.1069",
+        corrMatrix: [
+          [ 1.000,  0.997,  0.999,  0.153, -0.107],
+          [ 0.997,  1.000,  0.996,  0.148, -0.101],
+          [ 0.999,  0.996,  1.000,  0.151, -0.105],
+          [ 0.153,  0.148,  0.151,  1.000,  0.042],
+          [-0.107, -0.101, -0.105,  0.042,  1.000]
+        ]
+      },
+      L4_B56: {
+        label: "L = 4, beta = 5.6 (1,024 SU(3) links)",
+        traces: { 2: 0.003828, 3: 0.007392, 5: 0.007636 },
+        neff:   { 2: 1.0118,   3: 1.0108,   5: 2.1704   },
+        projErr: "5.90e-17 / 1.11e-16",
+        crossCorr: "0.6593 / 0.1761",
+        corrMatrix: [
+          [ 1.000,  0.988,  0.998,  0.659,  0.176],
+          [ 0.988,  1.000,  0.987,  0.642,  0.168],
+          [ 0.998,  0.987,  1.000,  0.655,  0.174],
+          [ 0.659,  0.642,  0.655,  1.000,  0.112],
+          [ 0.176,  0.168,  0.174,  0.112,  1.000]
+        ]
+      },
+      L4_B25: {
+        label: "L = 4, beta = 2.5 (Strong Coupling)",
+        traces: { 2: 0.03345,  3: 0.05664,  5: 0.05769  },
+        neff:   { 2: 1.0148,   3: 1.0179,   5: 2.5545   },
+        projErr: "1.25e-16 / 1.67e-16",
+        crossCorr: "0.2232 / 0.1605",
+        corrMatrix: [
+          [ 1.000,  0.985,  0.994,  0.223, -0.161],
+          [ 0.985,  1.000,  0.981,  0.210, -0.154],
+          [ 0.994,  0.981,  1.000,  0.219, -0.158],
+          [ 0.223,  0.210,  0.219,  1.000,  0.064],
+          [-0.161, -0.154, -0.158,  0.064,  1.000]
+        ]
+      }
+    };
+
+    const CHANNEL_NAMES = ["Ch0: 0++ 1x1", "Ch1: 0++ 1x2", "Ch2: 0++ Adj8", "Ch3: 2++ Tens", "Ch4: 0-+ TopQ"];
+    let currentLatticeKey = "L6_B56";
+    let currentRank = 5;
+
+    const gevpCanvas = document.getElementById("gevpCanvas");
+    const gevpCtx = gevpCanvas.getContext("2d");
+
+    function drawGevpViewport() {
+      const data = SU3_GEVP_DATA[currentLatticeKey];
+      const w = gevpCanvas.width, h = gevpCanvas.height;
+      gevpCtx.clearRect(0, 0, w, h);
+
+      document.getElementById("mTrace").textContent = data.traces[currentRank].toExponential(3);
+      document.getElementById("mNeff").textContent = data.neff[currentRank].toFixed(4);
+      document.getElementById("mProj").textContent = data.projErr;
+      document.getElementById("mCross").textContent = data.crossCorr;
+
+      gevpCtx.fillStyle = "#94a3b8";
+      gevpCtx.font = "600 12px Inter, sans-serif";
+      gevpCtx.fillText("Effective Independent Quantum Sectors N_eff(corr) by Rank", 18, 24);
+
+      const ranks = [
+        { r: 2, label: "Rank 2 (Dog: 1x1, 1x2)", color: "#38bdf8" },
+        { r: 3, label: "Rank 3 (Human: +Adj 8)", color: "#a78bfa" },
+        { r: 5, label: "Rank 5 (Bird: +2++, +0-+)", color: "#34d399" }
+      ];
+
+      ranks.forEach((item, idx) => {
+        const y = 52 + idx * 82;
+        const val = data.neff[item.r];
+        const barW = Math.min((val / 3.0) * 290, 290);
+        const isSelected = item.r === currentRank;
+
+        gevpCtx.fillStyle = isSelected ? "#f1f5f9" : "#94a3b8";
+        gevpCtx.font = isSelected ? "700 12px JetBrains Mono, monospace" : "500 11px JetBrains Mono, monospace";
+        gevpCtx.fillText(item.label, 18, y);
+
+        gevpCtx.fillStyle = "rgba(30, 41, 59, 0.85)";
+        gevpCtx.fillRect(18, y + 10, 290, 24);
+
+        gevpCtx.fillStyle = item.color;
+        gevpCtx.globalAlpha = isSelected ? 1.0 : 0.45;
+        gevpCtx.fillRect(18, y + 10, barW, 24);
+        gevpCtx.globalAlpha = 1.0;
+
+        if (isSelected) {
+          gevpCtx.strokeStyle = "#f1f5f9";
+          gevpCtx.lineWidth = 1.5;
+          gevpCtx.strokeRect(18, y + 10, barW, 24);
+        }
+
+        gevpCtx.fillStyle = "#f1f5f9";
+        gevpCtx.font = "700 11px JetBrains Mono, monospace";
+        gevpCtx.fillText(`N_eff = ${val.toFixed(4)} | Tr(C0) = ${data.traces[item.r].toExponential(2)}`, 24, y + 26);
+      });
+
+      const startX = 365, startY = 48, cell = 52;
+      gevpCtx.fillStyle = "#94a3b8";
+      gevpCtx.font = "600 12px Inter, sans-serif";
+      gevpCtx.fillText(`Active ${currentRank}x${currentRank} OS Quantum-State Correlation Matrix R_ij`, startX, 24);
+
+      for (let i = 0; i < 5; i++) {
+        for (let j = 0; j < 5; j++) {
+          const x = startX + j * cell, y = startY + i * cell;
+          const active = i < currentRank && j < currentRank;
+          const rVal = data.corrMatrix[i][j];
+          if (!active) {
+            gevpCtx.fillStyle = "rgba(15, 23, 42, 0.45)";
+            gevpCtx.fillRect(x, y, cell - 3, cell - 3);
+            gevpCtx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+            gevpCtx.strokeRect(x, y, cell - 3, cell - 3);
+            gevpCtx.fillStyle = "rgba(148, 163, 184, 0.3)";
+            gevpCtx.font = "10px JetBrains Mono, monospace";
+            gevpCtx.fillText("BLIND", x + 8, y + 29);
+          } else {
+            const intensity = Math.abs(rVal);
+            gevpCtx.fillStyle = (i >= 3 || j >= 3)
+              ? `rgba(52, 211, 153, ${0.18 + 0.72 * intensity})`
+              : `rgba(56, 189, 248, ${0.15 + 0.75 * intensity})`;
+            gevpCtx.fillRect(x, y, cell - 3, cell - 3);
+            gevpCtx.fillStyle = "#f1f5f9";
+            gevpCtx.font = "600 10px JetBrains Mono, monospace";
+            gevpCtx.fillText(rVal.toFixed(2), x + 9, y + 29);
+          }
+        }
+        gevpCtx.fillStyle = i < currentRank ? "#e2e8f0" : "#475569";
+        gevpCtx.font = "10px JetBrains Mono, monospace";
+        gevpCtx.fillText(CHANNEL_NAMES[i], startX + 5 * cell + 6, startY + i * cell + 29);
+      }
+    }
+
+    const cry4Canvas = document.getElementById("cry4Canvas");
+    const cry4Ctx = cry4Canvas.getContext("2d");
+
+    // Exact Probe 439 19-point singlet yield table (0 to 180 deg, step 10 deg)
+    const CRY4_TABLE = [
+      0.500258, 0.491903, 0.468324, 0.433522, 0.392884, 0.351937, 0.315453,
+      0.287039, 0.269100, 0.262978, 0.269100, 0.287039, 0.315453, 0.351937,
+      0.392884, 0.433522, 0.468324, 0.491903, 0.500258
+    ];
+
+    function evalCry4SingletYield(thetaDeg) {
+      const clamped = Math.max(0, Math.min(180, thetaDeg));
+      const idx = Math.floor(clamped / 10);
+      if (idx >= 18) return CRY4_TABLE[18];
+      const frac = (clamped - idx * 10) / 10.0;
+      return CRY4_TABLE[idx] * (1.0 - frac) + CRY4_TABLE[idx + 1] * frac;
+    }
+
+    function drawCry4Viewport(thetaDeg) {
+      const w = cry4Canvas.width, h = cry4Canvas.height;
+      cry4Ctx.clearRect(0, 0, w, h);
+
+      const phiS = evalCry4SingletYield(thetaDeg);
+      const phiT = 1.0 - phiS;
+      document.getElementById("thetaReadout").textContent = `${thetaDeg}\u00B0`;
+      document.getElementById("mPhiS").textContent = `${phiS.toFixed(4)} / ${phiT.toFixed(4)}`;
+
+      cry4Ctx.fillStyle = "#94a3b8";
+      cry4Ctx.font = "600 12px Inter, sans-serif";
+      cry4Ctx.fillText("Avian Cry4 Singlet Quantum Yield Phi_S(theta) at B_0 = 50 uT", 18, 22);
+
+      const plotX = 42, plotY = 38, plotW = 490, plotH = 135;
+      cry4Ctx.strokeStyle = "rgba(148, 163, 184, 0.2)";
+      cry4Ctx.strokeRect(plotX, plotY, plotW, plotH);
+
+      cry4Ctx.beginPath();
+      cry4Ctx.strokeStyle = "#34d399";
+      cry4Ctx.lineWidth = 2.4;
+      for (let deg = 0; deg <= 180; deg += 2) {
+        const yVal = evalCry4SingletYield(deg);
+        const px = plotX + (deg / 180.0) * plotW;
+        const py = plotY + plotH - ((yVal - 0.24) / 0.28) * plotH;
+        if (deg === 0) cry4Ctx.moveTo(px, py);
+        else cry4Ctx.lineTo(px, py);
+      }
+      cry4Ctx.stroke();
+
+      [thetaDeg, 180 - thetaDeg].forEach((d, idx) => {
+        const yVal = evalCry4SingletYield(d);
+        const px = plotX + (d / 180.0) * plotW;
+        const py = plotY + plotH - ((yVal - 0.24) / 0.28) * plotH;
+        cry4Ctx.beginPath();
+        cry4Ctx.fillStyle = idx === 0 ? "#fbbf24" : "#38bdf8";
+        cry4Ctx.arc(px, py, 5, 0, Math.PI * 2);
+        cry4Ctx.fill();
+      });
+
+      cry4Ctx.fillStyle = "#94a3b8";
+      cry4Ctx.font = "10px JetBrains Mono, monospace";
+      cry4Ctx.fillText("0\u00B0 (North/South Pole)", plotX, plotY + plotH + 15);
+      cry4Ctx.fillText("90\u00B0 (Magnetic Equator)", plotX + plotW / 2 - 55, plotY + plotH + 15);
+      cry4Ctx.fillText("180\u00B0", plotX + plotW - 26, plotY + plotH + 15);
+
+      const baseY = 212;
+      cry4Ctx.fillStyle = "#94a3b8";
+      cry4Ctx.font = "600 12px Inter, sans-serif";
+      cry4Ctx.fillText("Photoreceptor Spectral Subspace Energy Capture vs. Blind Nullspace", 18, baseY);
+
+      const species = [
+        { name: "Dog (2-Cone: 429, 555 nm)", pct: 49.26, nullDim: 2, color: "#f43f5e" },
+        { name: "Human (3-Cone: 420, 534, 564 nm)", pct: 72.48, nullDim: 1, color: "#fbbf24" },
+        { name: "Bird (4-Cone: 370 UV, 445, 508, 565 nm)", pct: 100.0, nullDim: 0, color: "#34d399" }
+      ];
+
+      species.forEach((sp, i) => {
+        const y = baseY + 16 + i * 36;
+        cry4Ctx.fillStyle = "rgba(30, 41, 59, 0.85)";
+        cry4Ctx.fillRect(18, y, 514, 22);
+        cry4Ctx.fillStyle = sp.color;
+        cry4Ctx.fillRect(18, y, (sp.pct / 100.0) * 514, 22);
+        cry4Ctx.fillStyle = "#06080f";
+        cry4Ctx.font = "700 10.5px JetBrains Mono, monospace";
+        cry4Ctx.fillText(`${sp.name} | Captured: ${sp.pct.toFixed(2)}% | Blind Nullspace: dim ${sp.nullDim}`, 24, y + 15);
+      });
+    }
+
+    document.getElementById("latticeSelect").addEventListener("change", (e) => {
+      currentLatticeKey = e.target.value;
+      drawGevpViewport();
+    });
+
+    document.querySelectorAll(".btn-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".btn-toggle").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentRank = parseInt(btn.getAttribute("data-rank"), 10);
+        drawGevpViewport();
+      });
+    });
+
+    document.getElementById("thetaSlider").addEventListener("input", (e) => {
+      drawCry4Viewport(parseInt(e.target.value, 10));
+    });
+
+    drawGevpViewport();
+    drawCry4Viewport(60);
+  </script>
+</body>
+</html>

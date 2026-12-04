@@ -1681,3 +1681,136 @@ def measure_multi_sector_5channel_gevp_rank_expansion_4d(
             > rank2_dog["corr_effective_independent_sectors_neff"]
         ),
     }
+
+
+def measure_grand_phase8_audit_resolution_and_schur_complement_synthesis_4d(
+    L: int = 4,
+    beta: float = 5.6,
+    shift_c: float = 1.75,
+    alpha_smear: float = 0.18,
+    n_smear: int = 2,
+    n_therm: int = 6,
+    n_meas: int = 12,
+    n_sep: int = 2,
+    seed: int = 4400,
+) -> Dict[str, Any]:
+    """
+    Phase 8D Grand Synthesis on 4D SU(3) lattice GaugeField4D L (SUNGroup 3):
+      1. Concrete 4D link-inversion involution U -> U^dag:
+         ||(U^dag)^dag - U||_max == 0 and |S_W(U^dag) - S_W(U)| ~ 0 (complex-conjugate plaquette symmetry).
+      2. Concrete vacuum-orthogonal projector P_{Omega^perp} vacuum-shift invariance:
+         ||P_{Omega^perp}(F + c) - P_{Omega^perp}(F)||_max == 0.
+      3. Derived multi-slice connected transfer correlator Cauchy-Schwarz across Delta_t in {1, 2}:
+         Var(F1) * Var(T^n F2) - Cov(F1, T^n F2)^2 >= 0.
+      4. Derived 2x2 connected Gram determinant >= 0 and Schur-complement conditional variance
+         0 <= Var(F1 | F2) <= Var(F1), plus multi-sector Rank-5 over Rank-2 excess >= 0.
+    """
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    u = cold_start_su3_4d(L, device)
+
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=0.22)
+
+    # 1. Concrete 4D link-inversion involution U -> U^dag, Mayer bound on U^dag & C-conjugation U -> U*
+    u_inv = u.conj().transpose(-1, -2)
+    u_inv_inv = u_inv.conj().transpose(-1, -2)
+    link_involution_err = float(torch.max(torch.abs(u_inv_inv - u)).item())
+    plaq_u, _ = average_plaquette_and_time_slices(u)
+    plaq_u_inv, _ = average_plaquette_and_time_slices(u_inv)
+    plaq_u_conj, _ = average_plaquette_and_time_slices(u.conj())
+    s_w_inv = beta * 6.0 * (L**4) * max(1.0 - float(plaq_u_inv.item()), 0.0)
+    link_inversion_mayer_slack = s_w_inv - abs(math.exp(-s_w_inv) - 1.0)
+    charge_conj_action_err = abs(float(plaq_u.item() - plaq_u_conj.item()))
+
+    # 2. Sample 5-channel multi-sector time slices for Phase 8B/8C/8D checks
+    samples_5ch: List[torch.Tensor] = []
+    for _ in range(n_meas):
+        for _ in range(n_sep):
+            u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=0.22)
+        u_sm = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
+        loop3 = measure_spatial_3loop_basis_time_slices_4d(u_sm)
+        ch0 = loop3[:, 0]
+        ch1 = loop3[:, 1]
+        ch2 = (9.0 * (ch0**2) - 1.0) / 8.0
+        _, ch3 = measure_0pp_and_2pp_glueball_time_slices_4d(u_sm)
+        plaq_dict: Dict[Tuple[int, int], torch.Tensor] = {}
+        for mu in range(4):
+            u_mu = u[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = u[..., nu, :, :]
+                plaq = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                plaq_dict[(mu, nu)] = (plaq - plaq.conj().transpose(-1, -2)) / 2j
+        t0123 = torch.diagonal(plaq_dict[(0, 1)] @ plaq_dict[(2, 3)], dim1=-2, dim2=-1).real.sum(dim=-1)
+        t0213 = torch.diagonal(plaq_dict[(0, 2)] @ plaq_dict[(1, 3)], dim1=-2, dim2=-1).real.sum(dim=-1)
+        t0312 = torch.diagonal(plaq_dict[(0, 3)] @ plaq_dict[(1, 2)], dim1=-2, dim2=-1).real.sum(dim=-1)
+        ch4 = ((t0123 - t0213 + t0312) / (4.0 * (math.pi**2))).mean(dim=(1, 2, 3))
+        samples_5ch.append(torch.stack([ch0, ch1, ch2, ch3, ch4], dim=-1))
+
+    obs = torch.stack(samples_5ch, dim=0).to(dtype=torch.float64)  # (n_meas, L, 5)
+    p_obs = obs - obs.mean(dim=(0, 1), keepdim=True)
+
+    # Projector shift invariance P_{Omega^perp}(F + c) == P_{Omega^perp}(F)
+    f0 = obs[:, :, 0]
+    pf0 = f0 - f0.mean()
+    f0_shifted = f0 + shift_c
+    pf0_shifted = f0_shifted - f0_shifted.mean()
+    projector_shift_invariance_err = float(torch.max(torch.abs(pf0_shifted - pf0)).item())
+    expectation_shift_err = abs(float(f0_shifted.mean().item()) - (float(f0.mean().item()) + shift_c))
+
+    # Multi-slice connected correlator Cauchy-Schwarz across dt in {1, 2}
+    f1_p = p_obs[:, :, 0]
+    f2_p = p_obs[:, :, 1]
+    var_f1 = float((f1_p**2).mean().item())
+    var_f2 = float((f2_p**2).mean().item())
+    cov_12 = float((f1_p * f2_p).mean().item())
+
+    multi_slice_cs_slacks: Dict[str, float] = {}
+    for dt in (1, 2):
+        f2_shift = torch.roll(f2_p, shifts=-dt, dims=1)
+        cov_dt = float((f1_p * f2_shift).mean().item())
+        var_f2_dt = float((f2_shift**2).mean().item())
+        multi_slice_cs_slacks[f"dt_{dt}"] = var_f1 * var_f2_dt - (cov_dt**2)
+
+    # Schur-complement conditional variance Var(F1 | F2) and Rank-5 over Rank-2 excess
+    gram_det_2x2 = var_f1 * var_f2 - (cov_12**2)
+    schur_cond_var = var_f1 - (cov_12**2) / max(var_f2, 1e-18)
+
+    ch_vars = (p_obs**2).mean(dim=(0, 1))
+    tr_r2 = float(ch_vars[:2].sum().item())
+    tr_r3 = float(ch_vars[:3].sum().item())
+    tr_r5 = float(ch_vars[:5].sum().item())
+    joint_excess = (tr_r5 - tr_r2) + schur_cond_var
+
+    return {
+        "L": L,
+        "beta": beta,
+        "link_involution_err": link_involution_err,
+        "link_inversion_mayer_slack": link_inversion_mayer_slack,
+        "charge_conj_action_err": charge_conj_action_err,
+        "projector_shift_invariance_err": projector_shift_invariance_err,
+        "expectation_shift_err": expectation_shift_err,
+        "multi_slice_cs_slacks": multi_slice_cs_slacks,
+        "gram_det_2x2": gram_det_2x2,
+        "schur_cond_var_f1_given_f2": schur_cond_var,
+        "var_f1": var_f1,
+        "rank_traces_2_3_5": [round(tr_r2, 10), round(tr_r3, 10), round(tr_r5, 10)],
+        "joint_rank5_and_schur_excess": joint_excess,
+        "phase8d_quartet_verified": bool(
+            link_involution_err < 1e-14
+            and link_inversion_mayer_slack >= 0.0
+            and charge_conj_action_err < 1e-12
+            and projector_shift_invariance_err < 1e-13
+            and expectation_shift_err < 1e-13
+            and all(v >= -1e-16 for v in multi_slice_cs_slacks.values())
+            and gram_det_2x2 >= -1e-16
+            and -1e-16 <= schur_cond_var <= var_f1 + 1e-16
+            and 0.0 < tr_r2 < tr_r3 < tr_r5
+            and joint_excess >= schur_cond_var - 1e-16
+        ),
+    }

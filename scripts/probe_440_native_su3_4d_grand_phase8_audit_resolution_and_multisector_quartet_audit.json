@@ -1,0 +1,109 @@
+{
+  "probe_id": "probe_440_native_su3_4d_grand_phase8_audit_resolution_and_multisector_quartet_audit",
+  "author": "Qamar Munawer",
+  "paired_lean_module": "YangMillsBlueprint.PhysicalMechanism.Native4DAuditResolutionQuantumStateAndMultiSectorGrandQuartetCapstone",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_sec": 13.612,
+  "runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "link_involution_err": 0.0,
+      "link_inversion_mayer_slack": 1404.4270724062558,
+      "charge_conj_action_err": 0.0,
+      "projector_shift_invariance_err": 3.3306690738754696e-16,
+      "expectation_shift_err": 0.0,
+      "multi_slice_cs_slacks": {
+        "dt_1": 2.1910939355249766e-05,
+        "dt_2": 3.2854192281106585e-05
+      },
+      "gram_det_2x2": 2.8796657894679476e-06,
+      "schur_cond_var_f1_given_f2": 0.00012482841401051555,
+      "var_f1": 0.012797418529911578,
+      "rank_traces_2_3_5": [
+        0.0358664114,
+        0.0615432442,
+        0.0626844609
+      ],
+      "joint_rank5_and_schur_excess": 0.026942877905216656,
+      "phase8d_quartet_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "link_involution_err": 0.0,
+      "link_inversion_mayer_slack": 1354.3257320661694,
+      "charge_conj_action_err": 0.0,
+      "projector_shift_invariance_err": 2.220446049250313e-16,
+      "expectation_shift_err": 0.0,
+      "multi_slice_cs_slacks": {
+        "dt_1": 4.685613328427698e-07,
+        "dt_2": 5.611940988586612e-07
+      },
+      "gram_det_2x2": 2.1439843176605653e-08,
+      "schur_cond_var_f1_given_f2": 5.079760566395735e-06,
+      "var_f1": 0.0012473591102344296,
+      "rank_traces_2_3_5": [
+        0.0054679996,
+        0.0103198228,
+        0.010461373
+      ],
+      "joint_rank5_and_schur_excess": 0.0049984531450106544,
+      "phase8d_quartet_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "link_involution_err": 0.0,
+      "link_inversion_mayer_slack": 5181.0239473680085,
+      "charge_conj_action_err": 0.0,
+      "projector_shift_invariance_err": 3.3306690738754696e-16,
+      "expectation_shift_err": 0.0,
+      "multi_slice_cs_slacks": {
+        "dt_1": 4.8859874089585164e-08,
+        "dt_2": 7.636147306665273e-08
+      },
+      "gram_det_2x2": 3.919179996339747e-09,
+      "schur_cond_var_f1_given_f2": 1.4106161997610046e-06,
+      "var_f1": 0.0007761505441583653,
+      "rank_traces_2_3_5": [
+        0.0035544966,
+        0.0067520313,
+        0.0067721642
+      ],
+      "joint_rank5_and_schur_excess": 0.0032190782015493304,
+      "phase8d_quartet_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 5.6,
+      "link_involution_err": 0.0,
+      "link_inversion_mayer_slack": 12830.607010471023,
+      "charge_conj_action_err": 0.0,
+      "projector_shift_invariance_err": 4.440892098500626e-16,
+      "expectation_shift_err": 0.0,
+      "multi_slice_cs_slacks": {
+        "dt_1": 1.186385603360054e-08,
+        "dt_2": 1.4665030115591234e-08
+      },
+      "gram_det_2x2": 4.1411465533073957e-10,
+      "schur_cond_var_f1_given_f2": 2.0767726802400476e-07,
+      "var_f1": 0.0005606444496622158,
+      "rank_traces_2_3_5": [
+        0.0025546742,
+        0.0049513629,
+        0.0049636584
+      ],
+      "joint_rank5_and_schur_excess": 0.0024091918573660226,
+      "phase8d_quartet_verified": true
+    }
+  ],
+  "all_runs_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "3e8aa3d56c3a9942d390b1d0017e1a25e37846d752b87e094c30f14246beb8e0"
+}
