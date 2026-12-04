@@ -1,0 +1,134 @@
+{
+  "probe_id": "probe_443_native_su3_4d_door1_weyl_cartan_flag_spin_and_concentric_annulus_schur_audit",
+  "author": "Qamar Munawer",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DWeylCartanFlagAnnulusSchurAndUntruncatedDoor1Bridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 11.2393,
+  "door1_weyl_cartan_flag_and_annulus_runs": [
+    {
+      "L": 4,
+      "links_4d": 1024,
+      "beta": 2.5,
+      "mean_weyl_vandermonde_sq": 1.804817,
+      "max_weyl_vandermonde_bounds_violation": 0.0,
+      "mean_s_full_plaquette_defect": 0.55368835,
+      "mean_s_cartan_eigenangle_defect": 0.10684354,
+      "mean_s_flag_su3_mod_t2_misalignment_defect": 0.44684481,
+      "cartan_free_angle_energy_fraction": 0.192967,
+      "flag_neighbor_spin_energy_fraction": 0.807033,
+      "concentric_annulus_schur_partition": {
+        "var_inner_r_unconditional": 0.0047717428,
+        "var_annulus_R_minus_r": 0.0033694245,
+        "var_explained_by_annulus": 0.0025132559,
+        "var_schur_inner_r_given_annulus": 0.0022584869,
+        "schur_partition_identity_err": 0.0,
+        "trace_2shell_inner_annulus": 0.0081411673,
+        "trace_3shell_inner_annulus_outer": 0.0120332388
+      },
+      "max_temporal_tree_gauge_defect_err": 1.887379141862766e-15,
+      "phase9a_door1_verified": true
+    },
+    {
+      "L": 4,
+      "links_4d": 1024,
+      "beta": 5.6,
+      "mean_weyl_vandermonde_sq": 0.252857,
+      "max_weyl_vandermonde_bounds_violation": 0.0,
+      "mean_s_full_plaquette_defect": 0.26832834,
+      "mean_s_cartan_eigenangle_defect": 0.0566954,
+      "mean_s_flag_su3_mod_t2_misalignment_defect": 0.21163294,
+      "cartan_free_angle_energy_fraction": 0.211291,
+      "flag_neighbor_spin_energy_fraction": 0.788709,
+      "concentric_annulus_schur_partition": {
+        "var_inner_r_unconditional": 0.0007928115,
+        "var_annulus_R_minus_r": 0.0010624973,
+        "var_explained_by_annulus": 0.0004053356,
+        "var_schur_inner_r_given_annulus": 0.0003874759,
+        "schur_partition_identity_err": 0.0,
+        "trace_2shell_inner_annulus": 0.0018553088,
+        "trace_3shell_inner_annulus_outer": 0.0033044205
+      },
+      "max_temporal_tree_gauge_defect_err": 1.9984014443252818e-15,
+      "phase9a_door1_verified": true
+    },
+    {
+      "L": 6,
+      "links_4d": 5184,
+      "beta": 5.6,
+      "mean_weyl_vandermonde_sq": 0.143557,
+      "max_weyl_vandermonde_bounds_violation": 0.0,
+      "mean_s_full_plaquette_defect": 0.23352671,
+      "mean_s_cartan_eigenangle_defect": 0.05311974,
+      "mean_s_flag_su3_mod_t2_misalignment_defect": 0.18040697,
+      "cartan_free_angle_energy_fraction": 0.227468,
+      "flag_neighbor_spin_energy_fraction": 0.772532,
+      "concentric_annulus_schur_partition": {
+        "var_inner_r_unconditional": 0.0011266587,
+        "var_annulus_R_minus_r": 0.0010299795,
+        "var_explained_by_annulus": 0.000821535,
+        "var_schur_inner_r_given_annulus": 0.0003051236,
+        "schur_partition_identity_err": 0.0,
+        "trace_2shell_inner_annulus": 0.0021566382,
+        "trace_3shell_inner_annulus_outer": 0.0031332399
+      },
+      "max_temporal_tree_gauge_defect_err": 3.774758283725532e-15,
+      "phase9a_door1_verified": true
+    },
+    {
+      "L": 8,
+      "links_4d": 16384,
+      "beta": 5.6,
+      "mean_weyl_vandermonde_sq": 0.06635,
+      "max_weyl_vandermonde_bounds_violation": 0.0,
+      "mean_s_full_plaquette_defect": 0.18807429,
+      "mean_s_cartan_eigenangle_defect": 0.05325515,
+      "mean_s_flag_su3_mod_t2_misalignment_defect": 0.13481914,
+      "cartan_free_angle_energy_fraction": 0.28316,
+      "flag_neighbor_spin_energy_fraction": 0.71684,
+      "concentric_annulus_schur_partition": {
+        "var_inner_r_unconditional": 0.001135407,
+        "var_annulus_R_minus_r": 0.0008800234,
+        "var_explained_by_annulus": 0.0006850912,
+        "var_schur_inner_r_given_annulus": 0.0004503158,
+        "schur_partition_identity_err": 0.0,
+        "trace_2shell_inner_annulus": 0.0020154304,
+        "trace_3shell_inner_annulus_outer": 0.0029392103
+      },
+      "max_temporal_tree_gauge_defect_err": 4.9960036108132044e-15,
+      "phase9a_door1_verified": true
+    },
+    {
+      "L": 8,
+      "links_4d": 16384,
+      "beta": 6.0,
+      "mean_weyl_vandermonde_sq": 0.056873,
+      "max_weyl_vandermonde_bounds_violation": 0.0,
+      "mean_s_full_plaquette_defect": 0.17426153,
+      "mean_s_cartan_eigenangle_defect": 0.05439629,
+      "mean_s_flag_su3_mod_t2_misalignment_defect": 0.11986524,
+      "cartan_free_angle_energy_fraction": 0.312153,
+      "flag_neighbor_spin_energy_fraction": 0.687847,
+      "concentric_annulus_schur_partition": {
+        "var_inner_r_unconditional": 0.0009978496,
+        "var_annulus_R_minus_r": 0.000777912,
+        "var_explained_by_annulus": 0.0006209679,
+        "var_schur_inner_r_given_annulus": 0.0003768817,
+        "schur_partition_identity_err": 0.0,
+        "trace_2shell_inner_annulus": 0.0017757616,
+        "trace_3shell_inner_annulus_outer": 0.0026162809
+      },
+      "max_temporal_tree_gauge_defect_err": 4.107825191113079e-15,
+      "phase9a_door1_verified": true
+    }
+  ],
+  "all_phase9a_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "33f0836ea9f5ccf9e0cddf82a8ed955698f14b53c960941cebc0e1d6f7258e8e"
+}

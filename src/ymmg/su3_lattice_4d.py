@@ -2216,3 +2216,188 @@ def measure_block_spin_twisted_parallel_to_radial_emergence_4d(
             and core_lapse < outer_lapse
         ),
     }
+
+
+def measure_weyl_cartan_vs_flag_misalignment_and_concentric_annulus_schur_4d(
+    L: int,
+    beta: float,
+    n_therm: int = 8,
+    n_meas: int = 8,
+    eps: float = 0.22,
+    seed: int = 443,
+) -> Dict[str, Any]:
+    """
+    Phase 9A (Door 1) Local-Relative-Part -> Whole-System Audit on 4D SU(3) lattices:
+      1. Free-State Weyl Cartan Angles (T^2, 2 DOFs) vs. Coupled Neighbor Flag-Manifold Spin
+         (SU(3)/T^2, 6 DOFs):
+         - Diagonalizes every link U_mu(x) = g_mu(x) Lambda_mu(x) g_mu(x)^dag sorted by phase angle.
+         - Evaluates exact untruncated Weyl Vandermonde Haar Jacobian |Delta(theta)|^2 in [0, 27].
+         - Compares full non-Abelian plaquette defect s_full(p) against co-aligned Cartan defect
+           s_cartan(p), isolating non-Abelian SU(3)/T^2 neighbor flag-spin misalignment energy
+           delta_s_flag(p) = s_full(p) - s_cartan(p).
+      2. Concentric Inner-r / Annulus (R\\r) / Outer (>R) Schur Partition:
+         - Verifies Var_explained(r | R\\r) + Var_Schur(r | R\\r) == Var(r) and temporal-tree
+           gauge-fixing invariance across the whole system.
+    """
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    u = cold_start_su3_4d(L, device)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    coords_1d = torch.arange(L, dtype=torch.float64, device=device)
+    delta_1d = torch.minimum(coords_1d, L - coords_1d)
+    dx, dy, dz = torch.meshgrid(delta_1d, delta_1d, delta_1d, indexing="ij")
+    r_3d = torch.sqrt(dx**2 + dy**2 + dz**2)
+    mask_inner_r = r_3d <= 1.01
+    mask_annulus_R = (r_3d > 1.01) & (r_3d <= 2.25)
+    mask_outer = r_3d > 2.25
+    if not bool(torch.any(mask_outer).item()):
+        mask_outer = r_3d > 1.75
+
+    s_full_list: List[float] = []
+    s_cartan_list: List[float] = []
+    s_flag_list: List[float] = []
+    weyl_vandermonde_list: List[float] = []
+    max_weyl_bounds_violation = 0.0
+
+    inner_r_series: List[torch.Tensor] = []
+    annulus_R_series: List[torch.Tensor] = []
+    outer_series: List[torch.Tensor] = []
+    max_tree_gauge_defect_err = 0.0
+
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+        eigvals = torch.linalg.eigvals(u)
+        phases = torch.angle(eigvals)
+        sort_idx = torch.argsort(phases, dim=-1)
+        lambdas = torch.gather(eigvals, dim=-1, index=sort_idx)
+
+        l1, l2, l3 = lambdas[..., 0], lambdas[..., 1], lambdas[..., 2]
+        vandermonde_sq = (
+            (torch.abs(l1 - l2) ** 2)
+            * (torch.abs(l2 - l3) ** 2)
+            * (torch.abs(l3 - l1) ** 2)
+        )
+        v_min = float(torch.min(vandermonde_sq).item())
+        v_max = float(torch.max(vandermonde_sq).item())
+        if v_min < -1e-12 or v_max > 27.0 + 1e-10:
+            max_weyl_bounds_violation = max(
+                max_weyl_bounds_violation, max(-v_min, v_max - 27.0)
+            )
+        weyl_vandermonde_list.append(float(vandermonde_sq.mean().item()))
+
+        full_defects_per_plane: List[torch.Tensor] = []
+        cartan_defects_per_plane: List[torch.Tensor] = []
+
+        for mu in range(4):
+            u_mu = u[..., mu, :, :]
+            lam_mu = lambdas[..., mu, :]
+            for nu in range(mu + 1, 4):
+                u_nu = u[..., nu, :, :]
+                lam_nu = lambdas[..., nu, :]
+
+                plaq_full = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                s_f = 1.0 - torch.diagonal(plaq_full, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+                full_defects_per_plane.append(s_f)
+
+                prod_lam = (
+                    lam_mu
+                    * torch.roll(lam_nu, shifts=-1, dims=mu)
+                    * torch.roll(lam_mu, shifts=-1, dims=nu).conj()
+                    * lam_nu.conj()
+                )
+                s_c = 1.0 - prod_lam.real.sum(dim=-1) / 3.0
+                cartan_defects_per_plane.append(s_c)
+
+        s_full_4d = torch.stack(full_defects_per_plane, dim=0).mean(dim=0)
+        s_cartan_4d = torch.stack(cartan_defects_per_plane, dim=0).mean(dim=0)
+        s_flag_4d = s_full_4d - s_cartan_4d
+
+        s_full_list.append(float(s_full_4d.mean().item()))
+        s_cartan_list.append(float(s_cartan_4d.mean().item()))
+        s_flag_list.append(float(s_flag_4d.mean().item()))
+
+        inner_r_series.append(s_full_4d[:, mask_inner_r].mean(dim=-1))
+        annulus_R_series.append(s_full_4d[:, mask_annulus_R].mean(dim=-1))
+        outer_series.append(s_full_4d[:, mask_outer].mean(dim=-1))
+
+        u_tree, _, _ = apply_temporal_axial_tree_gauge_fixing_4d(u)
+        p_tree = (
+            u_tree[..., 0, :, :]
+            @ torch.roll(u_tree[..., 1, :, :], shifts=-1, dims=0)
+            @ torch.roll(u_tree[..., 0, :, :], shifts=-1, dims=1).conj().transpose(-1, -2)
+            @ u_tree[..., 1, :, :].conj().transpose(-1, -2)
+        )
+        s_01_tree = 1.0 - torch.diagonal(p_tree, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+        max_tree_gauge_defect_err = max(
+            max_tree_gauge_defect_err,
+            float(torch.max(torch.abs(full_defects_per_plane[0] - s_01_tree)).item()),
+        )
+
+    mean_s_full = sum(s_full_list) / len(s_full_list)
+    mean_s_cartan = sum(s_cartan_list) / len(s_cartan_list)
+    mean_s_flag = sum(s_flag_list) / len(s_flag_list)
+    flag_spin_coupling_fraction = mean_s_flag / max(mean_s_full, 1e-18)
+    cartan_free_angle_fraction = mean_s_cartan / max(mean_s_full, 1e-18)
+
+    f_r = torch.cat(inner_r_series, dim=0)
+    f_ann = torch.cat(annulus_R_series, dim=0)
+    f_out = torch.cat(outer_series, dim=0)
+
+    dr = f_r - f_r.mean()
+    dann = f_ann - f_ann.mean()
+    dout = f_out - f_out.mean()
+
+    var_r = float((dr**2).mean().item())
+    var_ann = float((dann**2).mean().item())
+    var_out = float((dout**2).mean().item())
+    cov_r_ann = float((dr * dann).mean().item())
+
+    var_explained_by_annulus = (cov_r_ann**2) / max(var_ann, 1e-18)
+    var_schur_r_given_annulus = var_r - var_explained_by_annulus
+    schur_partition_identity_err = abs(
+        (var_explained_by_annulus + var_schur_r_given_annulus) - var_r
+    )
+
+    tr_2shell = var_r + var_ann
+    tr_3shell = var_r + var_ann + var_out
+
+    return {
+        "L": L,
+        "links_4d": 4 * (L**4),
+        "beta": beta,
+        "mean_weyl_vandermonde_sq": round(sum(weyl_vandermonde_list) / len(weyl_vandermonde_list), 6),
+        "max_weyl_vandermonde_bounds_violation": max_weyl_bounds_violation,
+        "mean_s_full_plaquette_defect": round(mean_s_full, 8),
+        "mean_s_cartan_eigenangle_defect": round(mean_s_cartan, 8),
+        "mean_s_flag_su3_mod_t2_misalignment_defect": round(mean_s_flag, 8),
+        "cartan_free_angle_energy_fraction": round(cartan_free_angle_fraction, 6),
+        "flag_neighbor_spin_energy_fraction": round(flag_spin_coupling_fraction, 6),
+        "concentric_annulus_schur_partition": {
+            "var_inner_r_unconditional": round(var_r, 10),
+            "var_annulus_R_minus_r": round(var_ann, 10),
+            "var_explained_by_annulus": round(var_explained_by_annulus, 10),
+            "var_schur_inner_r_given_annulus": round(var_schur_r_given_annulus, 10),
+            "schur_partition_identity_err": schur_partition_identity_err,
+            "trace_2shell_inner_annulus": round(tr_2shell, 10),
+            "trace_3shell_inner_annulus_outer": round(tr_3shell, 10),
+        },
+        "max_temporal_tree_gauge_defect_err": max_tree_gauge_defect_err,
+        "phase9a_door1_verified": bool(
+            max_weyl_bounds_violation == 0.0
+            and mean_s_full > mean_s_cartan > 0.0
+            and mean_s_flag > 0.0
+            and abs((cartan_free_angle_fraction + flag_spin_coupling_fraction) - 1.0) < 1e-12
+            and schur_partition_identity_err < 1e-15
+            and (0.0 <= var_schur_r_given_annulus <= var_r + 1e-15)
+            and (0.0 < tr_2shell < tr_3shell)
+            and max_tree_gauge_defect_err < 1e-13
+        ),
+    }

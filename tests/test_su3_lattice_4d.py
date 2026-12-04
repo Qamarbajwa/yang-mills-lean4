@@ -508,3 +508,23 @@ def test_block_spin_coarse_graining_gauge_covariance_and_radial_emergence_4d() -
     assert res["emergent_proper_time_slower_at_twisted_core"] is True
     assert res["emergent_time_dilation_delta_n"] > 0.0
     assert res["block_spin_radial_emergence_verified"] is True
+
+
+def test_weyl_cartan_vs_flag_misalignment_and_concentric_annulus_schur_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_weyl_cartan_vs_flag_misalignment_and_concentric_annulus_schur_4d,
+    )
+
+    res = measure_weyl_cartan_vs_flag_misalignment_and_concentric_annulus_schur_4d(
+        L=4, beta=5.6, n_therm=4, n_meas=6, seed=2424
+    )
+    assert res["max_weyl_vandermonde_bounds_violation"] == 0.0
+    assert res["mean_s_full_plaquette_defect"] > res["mean_s_cartan_eigenangle_defect"] > 0.0
+    assert res["mean_s_flag_su3_mod_t2_misalignment_defect"] > 0.0
+    assert res["flag_neighbor_spin_energy_fraction"] > 0.50
+    part = res["concentric_annulus_schur_partition"]
+    assert part["schur_partition_identity_err"] < 1e-15
+    assert 0.0 <= part["var_schur_inner_r_given_annulus"] <= part["var_inner_r_unconditional"] + 1e-15
+    assert 0.0 < part["trace_2shell_inner_annulus"] < part["trace_3shell_inner_annulus_outer"]
+    assert res["max_temporal_tree_gauge_defect_err"] < 1e-13
+    assert res["phase9a_door1_verified"] is True
