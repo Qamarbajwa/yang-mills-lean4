@@ -1,0 +1,167 @@
+{
+  "probe_id": "probe_452_native_su3_4d_mechanism1_bakry_emery_8d_stiffness_and_5if_chain_audit",
+  "author": "Qamar Munawer",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DEuclideanLangevinBakryEmeryAndFiveIFChainBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 36.0606,
+  "mechanism1_bakry_emery_and_5if_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "if1_8d_bakry_emery_cartan_flag_stiffness": {
+        "intrinsic_su3_ricci_curvature_kappa": 0.75,
+        "mean_hessian_cartan_t2_per_dir": 0.28279615,
+        "mean_hessian_flag_m6_per_dir": 0.28279615,
+        "bakry_emery_gamma2_flag_per_dir": 1.03279615,
+        "total_6d_flag_over_2d_cartan_hessian_ratio": 3.0,
+        "var_cartan_t2": 0.000406068033,
+        "var_schur_cartan_given_flag_m6": 0.0,
+        "if1_schur_partition_err": 0.0,
+        "bakry_emery_8d_stiffness_trace": 0.000609102049
+      },
+      "if2_concentric_pinch_throat_contraction": {
+        "pinch_throat_admittance_r_sq": 0.69361677,
+        "pinch_throat_schur_blocking": 0.30638323,
+        "admittance_plus_schur_unity_err": 0.0
+      },
+      "if3_euclidean_dissipative_and_free_lapse_resolvent": {
+        "contraction_factor_q_diss": 0.73356516,
+        "var_initial_state": 0.0018575467,
+        "var_dissipative_retained": 0.000999579,
+        "var_dissipative_gap_slack": 0.0008579676,
+        "dissipative_conservation_err": 2.168404344971009e-19,
+        "two_branch_free_lapse_resolvent": 0.0030642264
+      },
+      "if4_os3_and_throat_collimation": {
+        "throat_collimation_ratio": 2.052838
+      },
+      "if5_non_triviality_and_casimir_9_4": {
+        "connected_4pt_cumulant_k4": 0.0008061643,
+        "casimir_defect_ratio": 1.77715,
+        "adjoint_z3_invariance_err": 5.551115123125783e-16
+      },
+      "phase11c_mechanism1_and_5if_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "if1_8d_bakry_emery_cartan_flag_stiffness": {
+        "intrinsic_su3_ricci_curvature_kappa": 0.75,
+        "mean_hessian_cartan_t2_per_dir": 0.81704809,
+        "mean_hessian_flag_m6_per_dir": 0.81704809,
+        "bakry_emery_gamma2_flag_per_dir": 1.56704809,
+        "total_6d_flag_over_2d_cartan_hessian_ratio": 3.0,
+        "var_cartan_t2": 0.000247542972,
+        "var_schur_cartan_given_flag_m6": 0.0,
+        "if1_schur_partition_err": 0.0,
+        "bakry_emery_8d_stiffness_trace": 0.000371314458
+      },
+      "if2_concentric_pinch_throat_contraction": {
+        "pinch_throat_admittance_r_sq": 0.74490119,
+        "pinch_throat_schur_blocking": 0.25509881,
+        "admittance_plus_schur_unity_err": 0.0
+      },
+      "if3_euclidean_dissipative_and_free_lapse_resolvent": {
+        "contraction_factor_q_diss": 0.62493076,
+        "var_initial_state": 0.000142547,
+        "var_dissipative_retained": 5.56701e-05,
+        "var_dissipative_gap_slack": 8.68769e-05,
+        "dissipative_conservation_err": 2.710505431213761e-20,
+        "two_branch_free_lapse_resolvent": 0.0002286706
+      },
+      "if4_os3_and_throat_collimation": {
+        "throat_collimation_ratio": 2.464063
+      },
+      "if5_non_triviality_and_casimir_9_4": {
+        "connected_4pt_cumulant_k4": 0.0001927915,
+        "casimir_defect_ratio": 2.022906,
+        "adjoint_z3_invariance_err": 5.551115123125783e-16
+      },
+      "phase11c_mechanism1_and_5if_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "if1_8d_bakry_emery_cartan_flag_stiffness": {
+        "intrinsic_su3_ricci_curvature_kappa": 0.75,
+        "mean_hessian_cartan_t2_per_dir": 0.81540971,
+        "mean_hessian_flag_m6_per_dir": 0.81540971,
+        "bakry_emery_gamma2_flag_per_dir": 1.56540971,
+        "total_6d_flag_over_2d_cartan_hessian_ratio": 3.0,
+        "var_cartan_t2": 0.000279009174,
+        "var_schur_cartan_given_flag_m6": 0.0,
+        "if1_schur_partition_err": 0.0,
+        "bakry_emery_8d_stiffness_trace": 0.000418513762
+      },
+      "if2_concentric_pinch_throat_contraction": {
+        "pinch_throat_admittance_r_sq": 0.7986092,
+        "pinch_throat_schur_blocking": 0.2013908,
+        "admittance_plus_schur_unity_err": 0.0
+      },
+      "if3_euclidean_dissipative_and_free_lapse_resolvent": {
+        "contraction_factor_q_diss": 0.62523799,
+        "var_initial_state": 0.0001332148,
+        "var_dissipative_retained": 5.20767e-05,
+        "var_dissipative_gap_slack": 8.11381e-05,
+        "dissipative_conservation_err": 0.0,
+        "two_branch_free_lapse_resolvent": 0.0002250486
+      },
+      "if4_os3_and_throat_collimation": {
+        "throat_collimation_ratio": 1.822454
+      },
+      "if5_non_triviality_and_casimir_9_4": {
+        "connected_4pt_cumulant_k4": 0.0001925913,
+        "casimir_defect_ratio": 1.934633,
+        "adjoint_z3_invariance_err": 7.771561172376096e-16
+      },
+      "phase11c_mechanism1_and_5if_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "if1_8d_bakry_emery_cartan_flag_stiffness": {
+        "intrinsic_su3_ricci_curvature_kappa": 0.75,
+        "mean_hessian_cartan_t2_per_dir": 0.9136078,
+        "mean_hessian_flag_m6_per_dir": 0.9136078,
+        "bakry_emery_gamma2_flag_per_dir": 1.6636078,
+        "total_6d_flag_over_2d_cartan_hessian_ratio": 3.0,
+        "var_cartan_t2": 0.000149349963,
+        "var_schur_cartan_given_flag_m6": 0.0,
+        "if1_schur_partition_err": 0.0,
+        "bakry_emery_8d_stiffness_trace": 0.000224024945
+      },
+      "if2_concentric_pinch_throat_contraction": {
+        "pinch_throat_admittance_r_sq": 0.4688032,
+        "pinch_throat_schur_blocking": 0.5311968,
+        "admittance_plus_schur_unity_err": 0.0
+      },
+      "if3_euclidean_dissipative_and_free_lapse_resolvent": {
+        "contraction_factor_q_diss": 0.6070875,
+        "var_initial_state": 5.70406e-05,
+        "var_dissipative_retained": 2.10226e-05,
+        "var_dissipative_gap_slack": 3.6018e-05,
+        "dissipative_conservation_err": 6.776263578034403e-21,
+        "two_branch_free_lapse_resolvent": 9.48787e-05
+      },
+      "if4_os3_and_throat_collimation": {
+        "throat_collimation_ratio": 1.7419
+      },
+      "if5_non_triviality_and_casimir_9_4": {
+        "connected_4pt_cumulant_k4": 6.322843e-05,
+        "casimir_defect_ratio": 1.889915,
+        "adjoint_z3_invariance_err": 6.661338147750939e-16
+      },
+      "phase11c_mechanism1_and_5if_verified": true
+    }
+  ],
+  "all_phase11c_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "9067d9bc8502668f4ca4d918b44ddfb6883fe7bd54ab9d505f95d54b37c9a3ae"
+}

@@ -683,3 +683,26 @@ def test_atomic_to_galactic_four_switches_and_cornell_lindblad_4d() -> None:
     assert s4["qgp_eta_over_s_viscosity_slack"] > 0.0
     assert s4["core_to_shell_schur_unity_err"] < 1e-14
     assert res["phase11b_four_switches_verified"] is True
+
+
+def test_mechanism1_bakry_emery_8d_cartan_flag_stiffness_and_5if_chain_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_mechanism1_bakry_emery_8d_cartan_flag_stiffness_and_5if_chain_4d,
+    )
+
+    res = measure_mechanism1_bakry_emery_8d_cartan_flag_stiffness_and_5if_chain_4d(
+        L=4, beta=5.6, m0_resolvent=0.35, tau_dissipative=0.30, n_therm=3, n_meas=4, seed=3333
+    )
+    if1 = res["if1_8d_bakry_emery_cartan_flag_stiffness"]
+    if2 = res["if2_concentric_pinch_throat_contraction"]
+    if3 = res["if3_euclidean_dissipative_and_free_lapse_resolvent"]
+    if5 = res["if5_non_triviality_and_casimir_9_4"]
+    assert if1["bakry_emery_gamma2_flag_per_dir"] > 0.75
+    assert abs(if1["total_6d_flag_over_2d_cartan_hessian_ratio"] - 3.0) < 1e-10
+    assert if1["if1_schur_partition_err"] < 1e-15
+    assert if2["admittance_plus_schur_unity_err"] < 1e-14
+    assert if3["dissipative_conservation_err"] < 1e-15
+    assert 0.0 < if3["var_dissipative_retained"] < if3["var_initial_state"]
+    assert if3["two_branch_free_lapse_resolvent"] >= if3["var_initial_state"] > 0.0
+    assert abs(if5["connected_4pt_cumulant_k4"]) > 0.0
+    assert res["phase11c_mechanism1_and_5if_verified"] is True

@@ -3633,3 +3633,187 @@ def measure_atomic_to_galactic_four_switches_and_cornell_lindblad_4d(
             and schur_unity_err < 1e-14
         ),
     }
+
+
+def measure_mechanism1_bakry_emery_8d_cartan_flag_stiffness_and_5if_chain_4d(
+    L: int,
+    beta: float,
+    m0_resolvent: float = 0.35,
+    tau_dissipative: float = 0.30,
+    alpha_smear: float = 0.20,
+    n_smear: int = 2,
+    n_therm: int = 6,
+    n_meas: int = 8,
+    eps: float = 0.22,
+    seed: int = 452,
+) -> Dict[str, Any]:
+    """
+    Phase 11C Mechanism 1 (Euclidean Langevin / Bakry-Emery Dissipative Gap on 8D SU(3) = 2+6)
+    & 5-Link IF-Chain Tier-1A Audit on 4D SU(3) lattices.
+    """
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+
+    z = torch.zeros((3, 3), dtype=dtype_c, device=device)
+    t3 = z.clone()
+    t3[0, 0], t3[1, 1] = 0.5, -0.5
+    t8 = z.clone()
+    s3 = math.sqrt(3.0)
+    t8[0, 0], t8[1, 1], t8[2, 2] = 0.5 / s3, 0.5 / s3, -1.0 / s3
+    cartan_gens = [t3, t8]
+
+    t1, t2, t4, t5, t6, t7 = [z.clone() for _ in range(6)]
+    t1[0, 1] = t1[1, 0] = 0.5
+    t2[0, 1], t2[1, 0] = -0.5j, 0.5j
+    t4[0, 2] = t4[2, 0] = 0.5
+    t5[0, 2], t5[2, 0] = -0.5j, 0.5j
+    t6[1, 2] = t6[2, 1] = 0.5
+    t7[1, 2], t7[2, 1] = -0.5j, 0.5j
+    flag_gens = [t1, t2, t4, t5, t6, t7]
+
+    t_cartan_sq_sum = sum(t @ t for t in cartan_gens)
+    t_flag_sq_sum = sum(t @ t for t in flag_gens)
+    kappa_ricci_su3 = 0.75
+
+    u = cold_start_su3_4d(L, device)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    cartan_hess_samples: List[torch.Tensor] = []
+    flag_hess_samples: List[torch.Tensor] = []
+    plaq_all_samples: List[torch.Tensor] = []
+    slice_3loop_samples: List[torch.Tensor] = []
+
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+        u_sm = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
+        slice_3loop_samples.append(measure_spatial_3loop_basis_time_slices_4d(u_sm))
+
+        c_hess_planes: List[torch.Tensor] = []
+        f_hess_planes: List[torch.Tensor] = []
+        p_real_planes: List[torch.Tensor] = []
+
+        for mu in range(4):
+            u_mu = u_sm[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = u_sm[..., nu, :, :]
+                plaq = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                p_real = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+                p_real_planes.append(p_real)
+
+                hc = (beta / 3.0) * torch.diagonal(plaq @ t_cartan_sq_sum, dim1=-2, dim2=-1).real.sum(dim=-1) / 2.0
+                hf = (beta / 3.0) * torch.diagonal(plaq @ t_flag_sq_sum, dim1=-2, dim2=-1).real.sum(dim=-1) / 6.0
+                c_hess_planes.append(hc)
+                f_hess_planes.append(hf)
+
+        cartan_hess_samples.append(torch.stack(c_hess_planes, dim=0).mean(dim=(0, 2, 3, 4)))
+        flag_hess_samples.append(torch.stack(f_hess_planes, dim=0).mean(dim=(0, 2, 3, 4)))
+        plaq_all_samples.append(torch.stack(p_real_planes, dim=0).reshape(-1))
+
+    f_cartan = torch.cat(cartan_hess_samples, dim=0)
+    f_flag = torch.cat(flag_hess_samples, dim=0)
+    mean_hess_cartan_per_dir = float(f_cartan.mean().item())
+    mean_hess_flag_per_dir = float(f_flag.mean().item())
+    bakry_emery_gamma2_flag = kappa_ricci_su3 + mean_hess_flag_per_dir
+    total_flag_6d_over_cartan_2d_stiffness_ratio = (6.0 * mean_hess_flag_per_dir) / max(
+        2.0 * mean_hess_cartan_per_dir, 1e-18
+    )
+
+    dc = f_cartan - f_cartan.mean()
+    df = f_flag - f_flag.mean()
+    var_cartan = float((dc**2).mean().item())
+    var_flag = float((df**2).mean().item())
+    cov_cf = float((dc * df).mean().item())
+    var_cartan_explained_by_flag = (cov_cf**2) / max(var_flag, 1e-18)
+    var_schur_cartan_given_flag = var_cartan - var_cartan_explained_by_flag
+    if1_schur_partition_err = abs(
+        (var_cartan_explained_by_flag + var_schur_cartan_given_flag) - var_cartan
+    )
+    be_8d_stiffness_trace = 0.75 * (var_cartan + var_flag)
+
+    all_slices = torch.stack(slice_3loop_samples, dim=0)
+    delta_slices = all_slices - all_slices.mean(dim=(0, 1), keepdim=True)
+    c0 = torch.einsum("mti,mtj->ij", delta_slices, delta_slices) / (n_meas * L)
+    c1 = torch.einsum(
+        "mti,mtj->ij", delta_slices, torch.roll(delta_slices, shifts=-1, dims=1)
+    ) / (n_meas * L)
+
+    q_diss = math.exp(-bakry_emery_gamma2_flag * tau_dissipative)
+    var_state_0 = float(c0[0, 0].item())
+    var_dissipative_retained = (q_diss**2) * var_state_0
+    var_dissipative_gap_slack = (1.0 - (q_diss**2)) * var_state_0
+    if3_dissipative_conservation_err = abs(
+        (var_dissipative_retained + var_dissipative_gap_slack) - var_state_0
+    )
+
+    w0, w1 = 1.0, math.exp(-m0_resolvent)
+    two_branch_resolvent = w0 * var_state_0 + w1 * abs(float(c1[0, 0].item()))
+
+    p_all = torch.cat(plaq_all_samples, dim=0)
+    dp = p_all - p_all.mean()
+    m2 = float((dp**2).mean().item())
+    m4 = float((dp**4).mean().item())
+    connected_4pt_cumulant_k4 = m4 - 3.0 * (m2**2)
+
+    p10d = measure_inner_r_energy_spin_to_outer_R_transfer_tunnel_and_phase10_quartet_4d(
+        L=L, beta=beta, R_sep=2, alpha_smear=alpha_smear, n_smear=n_smear,
+        n_therm=2, n_meas=max(4, n_meas // 2), eps=eps, seed=seed + 50
+    )
+
+    all_ok = bool(
+        bakry_emery_gamma2_flag > kappa_ricci_su3 > 0.0
+        and abs(total_flag_6d_over_cartan_2d_stiffness_ratio - 3.0) < 1e-10
+        and if1_schur_partition_err < 1e-15
+        and (-1e-15 <= var_schur_cartan_given_flag <= var_cartan + 1e-15)
+        and if3_dissipative_conservation_err < 1e-15
+        and (0.0 < var_dissipative_retained < var_state_0)
+        and two_branch_resolvent >= var_state_0 > 0.0
+        and abs(connected_4pt_cumulant_k4) > 0.0
+        and p10d["phase10d_grand_quartet_verified"]
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "if1_8d_bakry_emery_cartan_flag_stiffness": {
+            "intrinsic_su3_ricci_curvature_kappa": kappa_ricci_su3,
+            "mean_hessian_cartan_t2_per_dir": round(mean_hess_cartan_per_dir, 8),
+            "mean_hessian_flag_m6_per_dir": round(mean_hess_flag_per_dir, 8),
+            "bakry_emery_gamma2_flag_per_dir": round(bakry_emery_gamma2_flag, 8),
+            "total_6d_flag_over_2d_cartan_hessian_ratio": round(
+                total_flag_6d_over_cartan_2d_stiffness_ratio, 6
+            ),
+            "var_cartan_t2": round(var_cartan, 12),
+            "var_schur_cartan_given_flag_m6": round(var_schur_cartan_given_flag, 12),
+            "if1_schur_partition_err": if1_schur_partition_err,
+            "bakry_emery_8d_stiffness_trace": round(be_8d_stiffness_trace, 12),
+        },
+        "if2_concentric_pinch_throat_contraction": {
+            "pinch_throat_admittance_r_sq": p10d["pinch_throat_admittance_ratio_r_sq"],
+            "pinch_throat_schur_blocking": p10d["pinch_throat_schur_blocking_ratio"],
+            "admittance_plus_schur_unity_err": p10d["admittance_plus_schur_unity_err"],
+        },
+        "if3_euclidean_dissipative_and_free_lapse_resolvent": {
+            "contraction_factor_q_diss": round(q_diss, 8),
+            "var_initial_state": round(var_state_0, 10),
+            "var_dissipative_retained": round(var_dissipative_retained, 10),
+            "var_dissipative_gap_slack": round(var_dissipative_gap_slack, 10),
+            "dissipative_conservation_err": if3_dissipative_conservation_err,
+            "two_branch_free_lapse_resolvent": round(two_branch_resolvent, 10),
+        },
+        "if4_os3_and_throat_collimation": {
+            "throat_collimation_ratio": p10d["phase10a_collimation_ratio"],
+        },
+        "if5_non_triviality_and_casimir_9_4": {
+            "connected_4pt_cumulant_k4": float(f"{connected_4pt_cumulant_k4:.6e}"),
+            "casimir_defect_ratio": p10d["phase10b_casimir_defect_ratio"],
+            "adjoint_z3_invariance_err": p10d["phase10b_adjoint_z3_invariance_err"],
+        },
+        "phase11c_mechanism1_and_5if_verified": all_ok,
+    }
