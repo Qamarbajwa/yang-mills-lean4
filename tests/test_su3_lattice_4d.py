@@ -561,3 +561,24 @@ def test_door3_spatial_flow_os3_preservation_and_continuum_isotropy_4d() -> None
     assert res["projective_scale_step_defects"][-1] < res["projective_scale_step_defects"][0]
     assert res["projective_triangle_slack_2d01_2d12_minus_d02"] >= -1e-15
     assert res["phase9c_door3_verified"] is True
+
+
+def test_grand_phase9_three_door_concentric_gate_audit_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_grand_phase9_three_door_concentric_gate_audit_4d,
+    )
+
+    res = measure_grand_phase9_three_door_concentric_gate_audit_4d(
+        L=4, beta=5.6, alpha_smear=0.22, n_flow_steps=4, n_therm=4, n_meas=6, seed=2727
+    )
+    assert res["door1_verified"] is True
+    assert res["door2_verified"] is True
+    assert res["door3_verified"] is True
+    assert res["door1_flag_neighbor_spin_energy_fraction"] > 0.50
+    assert res["door2_asymptotic_freedom_downward_beta_running"] is True
+    assert res["door2_pure_decimation_beta_eff_coarse"] < res["door2_pure_decimation_beta_eff_fine"]
+    assert res["door3_max_spatial_flow_theta_commutation_err"] < 1e-13
+    assert res["door3_max_os3_reflection_duality_err"] < 1e-15
+    assert res["door3_so3_anisotropy_erased_fraction"] > 0.0
+    assert res["all_three_doors_verified_tier1a"] is True
+    assert res["tier2_clay_horizon_open"] is True

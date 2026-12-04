@@ -2676,3 +2676,78 @@ def measure_door3_spatial_flow_os3_preservation_and_continuum_isotropy_4d(
             and triangle_slack >= -1e-15
         ),
     }
+
+
+def measure_grand_phase9_three_door_concentric_gate_audit_4d(
+    L: int = 6,
+    beta: float = 5.6,
+    alpha_smear: float = 0.22,
+    n_flow_steps: int = 4,
+    n_therm: int = 6,
+    n_meas: int = 6,
+    eps: float = 0.22,
+    seed: int = 4460,
+) -> Dict[str, Any]:
+    """
+    Phase 9D Grand 3-Door Concentric Recursion & Gate Audit Synthesis on 4D SU(3) lattices:
+    Evaluates Door 1 (Weyl T^2 vs. SU(3)/T^2 flag spin + concentric annulus Schur partition),
+    Door 2 (concentric r subset R normalized Schur ratio + 2^4 pure area-decimation beta_eff running),
+    and Door 3 (spatial-only geodesic flow Theta-commutation + OS3 preservation + SO(3) erasure)
+    jointly on the same (L, beta) ensemble scale and verifies all three finite Tier-1A gates
+    while keeping the infinite Tier-2 Clay Horizon strictly OPEN.
+    """
+    door1 = measure_weyl_cartan_vs_flag_misalignment_and_concentric_annulus_schur_4d(
+        L=L, beta=beta, n_therm=n_therm, n_meas=n_meas, eps=eps, seed=seed
+    )
+    door2 = measure_door2_concentric_annulus_recursion_and_crossover_running_4d(
+        L=L, beta=beta, alpha_block=0.50, n_therm=n_therm, n_meas=n_meas, eps=eps, seed=seed + 1
+    )
+    door3 = measure_door3_spatial_flow_os3_preservation_and_continuum_isotropy_4d(
+        L=L,
+        beta=beta,
+        alpha_smear=alpha_smear,
+        n_flow_steps=n_flow_steps,
+        n_therm=n_therm,
+        n_meas=n_meas,
+        eps=eps,
+        seed=seed + 2,
+    )
+
+    beta_eff_fine = float(door2["block_spin_crossover_running"][0]["beta_eff_mf"])
+    beta_eff_coarse = float(door2["block_spin_crossover_running"][1]["beta_eff_mf"])
+    so3_erased_fraction = round(1.0 - float(door3["so3_anisotropy_reduction_ratio"]), 6)
+
+    all_three_doors_verified = bool(
+        door1["phase9a_door1_verified"]
+        and door2["phase9b_door2_verified"]
+        and door3["phase9c_door3_verified"]
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "door1_flag_neighbor_spin_energy_fraction": door1["flag_neighbor_spin_energy_fraction"],
+        "door1_schur_partition_identity_err": door1["concentric_annulus_schur_partition"][
+            "schur_partition_identity_err"
+        ],
+        "door1_max_temporal_tree_gauge_defect_err": door1["max_temporal_tree_gauge_defect_err"],
+        "door1_verified": door1["phase9a_door1_verified"],
+        "door2_r2_plus_schur_conservation_err": door2["r2_plus_schur_conservation_err"],
+        "door2_pure_decimation_beta_eff_fine": beta_eff_fine,
+        "door2_pure_decimation_beta_eff_coarse": beta_eff_coarse,
+        "door2_asymptotic_freedom_downward_beta_running": door2[
+            "asymptotic_freedom_downward_beta_running"
+        ],
+        "door2_max_polar_block_spin_gauge_err": door2["max_polar_block_spin_gauge_err"],
+        "door2_a_m_eff_crossover_gap_proxy": door2["a_m_eff_crossover_gap_proxy"],
+        "door2_verified": door2["phase9b_door2_verified"],
+        "door3_max_spatial_flow_theta_commutation_err": door3[
+            "max_spatial_flow_theta_commutation_err"
+        ],
+        "door3_max_os3_reflection_duality_err": door3["os3_flowed_time_reflection_duality_err"],
+        "door3_so3_anisotropy_erased_fraction": so3_erased_fraction,
+        "door3_projective_triangle_slack": door3["projective_triangle_slack_2d01_2d12_minus_d02"],
+        "door3_verified": door3["phase9c_door3_verified"],
+        "all_three_doors_verified_tier1a": all_three_doors_verified,
+        "tier2_clay_horizon_open": True,
+    }
