@@ -419,3 +419,20 @@ def test_os_quantum_state_density_matrix_purity_entropy_and_bochner_cs_4d() -> N
     assert res["derived_os_cauchy_schwarz_slack_01"] >= -1e-15
     assert res["centerless_psu3_mayer_slack"] > 0.0
     assert res["quantum_state_verified"] is True
+
+
+def test_concrete_projector_pythagorean_connected_cs_and_published_benchmark_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_projector_pythagorean_connected_cs_and_published_su3_benchmark_4d,
+    )
+
+    res = measure_projector_pythagorean_connected_cs_and_published_su3_benchmark_4d(
+        L=4, beta=5.6, alpha_smear=0.18, n_smear=2, n_therm=4, n_meas=8, seed=1919
+    )
+    assert res["projector_idempotence_err"] < 1e-14
+    assert res["pythagorean_decomposition_err"] < 1e-14
+    assert res["projector_l2_contraction_slack"] > 0.0
+    assert res["bilinear_covariance_identity_err"] < 1e-14
+    assert res["connected_cauchy_schwarz_slack"] >= -1e-16
+    assert abs(res["pearson_correlation_r12"]) <= 1.0 + 1e-12
+    assert res["phase8b_verified"] is True

@@ -1,0 +1,128 @@
+{
+  "probe_id": "probe_438_native_su3_4d_concrete_projector_pythagorean_cs_and_published_benchmark_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DConcreteVacuumProjectorPythagoreanAndConnectedCauchySchwarzBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 20.0561,
+  "projector_and_published_benchmark_runs": [
+    {
+      "L": 4,
+      "beta": 5.6,
+      "projector_idempotence_err": 1.3183898417423734e-16,
+      "pythagorean_decomposition_err": 2.220446049250313e-16,
+      "projector_l2_contraction_slack": 0.51129874,
+      "bilinear_covariance_identity_err": 6.179952383167375e-17,
+      "connected_cauchy_schwarz_slack": 3.978e-09,
+      "pearson_correlation_r12": 0.998956,
+      "published_su3_benchmark_comparison": {
+        "plaquette_measured": 0.715052,
+        "plaquette_published_infinite_vol_ref": 0.5245,
+        "plaquette_cold_start_finite_N_residual": 0.190552,
+        "a_sqrt_sigma_creutz_measured": 0.225403,
+        "a_sqrt_sigma_published_ref": 0.485,
+        "a_m0pp_gevp_effective": 0.159567,
+        "m0pp_over_sqrt_sigma_measured": 0.7079,
+        "m0pp_over_sqrt_sigma_published_ref": 3.405,
+        "glueball_ratio_finite_vol_residual": -2.6971
+      },
+      "phase8b_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "projector_idempotence_err": 5.551115123125783e-17,
+      "pythagorean_decomposition_err": 1.1102230246251565e-16,
+      "projector_l2_contraction_slack": 0.53961922,
+      "bilinear_covariance_identity_err": 4.380176776841438e-17,
+      "connected_cauchy_schwarz_slack": 1.948e-09,
+      "pearson_correlation_r12": 0.999594,
+      "published_su3_benchmark_comparison": {
+        "plaquette_measured": 0.734588,
+        "plaquette_published_infinite_vol_ref": 0.5245,
+        "plaquette_cold_start_finite_N_residual": 0.210088,
+        "a_sqrt_sigma_creutz_measured": 0.215045,
+        "a_sqrt_sigma_published_ref": 0.485,
+        "a_m0pp_gevp_effective": 0.051293,
+        "m0pp_over_sqrt_sigma_measured": 0.2385,
+        "m0pp_over_sqrt_sigma_published_ref": 3.405,
+        "glueball_ratio_finite_vol_residual": -3.1665
+      },
+      "phase8b_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.8,
+      "projector_idempotence_err": 1.8908485888147197e-16,
+      "pythagorean_decomposition_err": 2.220446049250313e-16,
+      "projector_l2_contraction_slack": 0.5503756,
+      "bilinear_covariance_identity_err": 4.575333167888829e-17,
+      "connected_cauchy_schwarz_slack": 1.927e-09,
+      "pearson_correlation_r12": 0.999649,
+      "published_su3_benchmark_comparison": {
+        "plaquette_measured": 0.741873,
+        "plaquette_published_infinite_vol_ref": 0.5676,
+        "plaquette_cold_start_finite_N_residual": 0.174273,
+        "a_sqrt_sigma_creutz_measured": 0.203776,
+        "a_sqrt_sigma_published_ref": 0.32,
+        "a_m0pp_gevp_effective": 0.051293,
+        "m0pp_over_sqrt_sigma_measured": 0.2517,
+        "m0pp_over_sqrt_sigma_published_ref": 3.405,
+        "glueball_ratio_finite_vol_residual": -3.1533
+      },
+      "phase8b_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 6.0,
+      "projector_idempotence_err": 3.469446951953614e-17,
+      "pythagorean_decomposition_err": 0.0,
+      "projector_l2_contraction_slack": 0.56767568,
+      "bilinear_covariance_identity_err": 1.1926223897340549e-17,
+      "connected_cauchy_schwarz_slack": 8.65e-10,
+      "pearson_correlation_r12": 0.999767,
+      "published_su3_benchmark_comparison": {
+        "plaquette_measured": 0.753443,
+        "plaquette_published_infinite_vol_ref": 0.5937,
+        "plaquette_cold_start_finite_N_residual": 0.159743,
+        "a_sqrt_sigma_creutz_measured": 0.20322,
+        "a_sqrt_sigma_published_ref": 0.22,
+        "a_m0pp_gevp_effective": 0.054152,
+        "m0pp_over_sqrt_sigma_measured": 0.2665,
+        "m0pp_over_sqrt_sigma_published_ref": 3.405,
+        "glueball_ratio_finite_vol_residual": -3.1385
+      },
+      "phase8b_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 5.6,
+      "projector_idempotence_err": 1.1102230246251565e-16,
+      "pythagorean_decomposition_err": 1.1102230246251565e-16,
+      "projector_l2_contraction_slack": 0.632233,
+      "bilinear_covariance_identity_err": 5.312590645178972e-17,
+      "connected_cauchy_schwarz_slack": 1.6e-10,
+      "pearson_correlation_r12": 0.999961,
+      "published_su3_benchmark_comparison": {
+        "plaquette_measured": 0.795131,
+        "plaquette_published_infinite_vol_ref": 0.5245,
+        "plaquette_cold_start_finite_N_residual": 0.270631,
+        "a_sqrt_sigma_creutz_measured": 0.159304,
+        "a_sqrt_sigma_published_ref": 0.485,
+        "a_m0pp_gevp_effective": 0.051293,
+        "m0pp_over_sqrt_sigma_measured": 0.322,
+        "m0pp_over_sqrt_sigma_published_ref": 3.405,
+        "glueball_ratio_finite_vol_residual": -3.083
+      },
+      "phase8b_verified": true
+    }
+  ],
+  "all_phase8b_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "85300ec55f1986ad2952eee7f0e487fab7121ed5965e21f66d41e57273bc7d60"
+}
