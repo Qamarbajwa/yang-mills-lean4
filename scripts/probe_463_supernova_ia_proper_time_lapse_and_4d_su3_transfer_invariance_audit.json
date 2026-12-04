@@ -1,0 +1,116 @@
+{
+  "probe_id": "probe_463_supernova_ia_proper_time_lapse_and_4d_su3_transfer_invariance_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.SupernovaIaProperTimeLapseRelativityAndTransferInvarianceBridge",
+  "isolated_cross_domain_benchmark": true,
+  "pure_gauge_clay_core_untouched": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 4.1176,
+  "su3_rest_frame_reference": {
+    "L": 6,
+    "beta": 5.6,
+    "delta_m_rest": 0.72,
+    "tau_sn_rest_days": 20.0,
+    "decay_rest": 0.486752256
+  },
+  "sn_ia_redshift_lapse_benchmark": [
+    {
+      "redshift_z": 0.0,
+      "lapse_N_SN": 1.0,
+      "dt_obs_days": 20.0,
+      "delta_m_obs": 0.72,
+      "decay_obs_exp_neg_dm_dt": 0.486752256,
+      "decay_invariance_err": 0.0
+    },
+    {
+      "redshift_z": 0.25,
+      "lapse_N_SN": 0.8,
+      "dt_obs_days": 25.0,
+      "delta_m_obs": 0.576,
+      "decay_obs_exp_neg_dm_dt": 0.486752256,
+      "decay_invariance_err": 0.0
+    },
+    {
+      "redshift_z": 0.5,
+      "lapse_N_SN": 0.666667,
+      "dt_obs_days": 30.0,
+      "delta_m_obs": 0.48,
+      "decay_obs_exp_neg_dm_dt": 0.486752256,
+      "decay_invariance_err": 0.0
+    },
+    {
+      "redshift_z": 1.0,
+      "lapse_N_SN": 0.5,
+      "dt_obs_days": 40.0,
+      "delta_m_obs": 0.36,
+      "decay_obs_exp_neg_dm_dt": 0.486752256,
+      "decay_invariance_err": 0.0
+    },
+    {
+      "redshift_z": 2.0,
+      "lapse_N_SN": 0.333333,
+      "dt_obs_days": 60.0,
+      "delta_m_obs": 0.24,
+      "decay_obs_exp_neg_dm_dt": 0.486752256,
+      "decay_invariance_err": 0.0
+    }
+  ],
+  "three_observer_cocycle": {
+    "z_supernova": 0.0,
+    "z_median": 0.5,
+    "z_earth": 2.0,
+    "N_sn_to_median": 0.666667,
+    "N_median_to_earth": 0.5,
+    "N_sn_to_earth": 0.333333,
+    "cocycle_err": 0.0
+  },
+  "lorentz_4d_interval_invariance": {
+    "tau_proper_invariant": 16.0,
+    "max_interval_err": 8.526512829121202e-14,
+    "boosts": [
+      {
+        "v_over_c": 0.0,
+        "gamma": 1.0,
+        "t_prime": 20.0,
+        "x_prime": 12.0,
+        "interval_s2_prime": 256.0,
+        "interval_invariance_err": 0.0
+      },
+      {
+        "v_over_c": 0.3,
+        "gamma": 1.048285,
+        "t_prime": 17.191871,
+        "x_prime": 6.289709,
+        "interval_s2_prime": 256.0,
+        "interval_invariance_err": 8.526512829121202e-14
+      },
+      {
+        "v_over_c": 0.6,
+        "gamma": 1.25,
+        "t_prime": 16.0,
+        "x_prime": 0.0,
+        "interval_s2_prime": 256.0,
+        "interval_invariance_err": 0.0
+      },
+      {
+        "v_over_c": 0.85,
+        "gamma": 1.898316,
+        "t_prime": 18.603497,
+        "x_prime": -9.49158,
+        "interval_s2_prime": 256.0,
+        "interval_invariance_err": 5.684341886080802e-14
+      }
+    ]
+  },
+  "max_decay_invariance_err": 0.0,
+  "lapse_monotone_pass": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "c5a9c430f33aa09db039ee75d7d57c37fd9f605a469b20b953687423c356234f"
+}
