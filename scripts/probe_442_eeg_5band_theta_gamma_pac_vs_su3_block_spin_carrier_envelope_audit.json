@@ -1,0 +1,52 @@
+{
+  "probe_id": "probe_442_eeg_5band_theta_gamma_pac_vs_su3_block_spin_carrier_envelope_audit",
+  "author": "Qamar Munawer",
+  "epistemic_scope": "MULTI_SCALE_SIGNAL_ARCHITECTURE_BENCHMARK_ISOLATED_FROM_PURE_NF0_CLAY_PROOF",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 3.6597,
+  "part_1_5band_eeg_and_theta_gamma_pac": {
+    "gamma_cycles_per_theta_cycle": 6.6667,
+    "within_4_to_7_working_memory_window": true,
+    "band_variances_delta_theta_alpha_beta_gamma": [
+      0.98,
+      0.66125,
+      0.28125,
+      0.0882,
+      0.068641
+    ],
+    "strict_1_over_f_variance_hierarchy": true,
+    "rank_trace_progression_2_3_5": [
+      1.64125,
+      1.9225,
+      2.079341
+    ],
+    "theta_gamma_pac_correlation": 0.949953,
+    "gamma_env_var_unconditional": 0.03438251,
+    "schur_cond_var_gamma_given_theta": 0.00335538,
+    "pac_variance_explained_fraction": 0.90241,
+    "causal_time_reflection_asymmetry_20ms": 0.134892,
+    "eeg_pac_verified": true
+  },
+  "part_2_su3_4d_l8_to_l4_coarse_to_fine_schur_coupling": {
+    "L_fine": 8,
+    "L_coarse": 4,
+    "coarse_cells_4d": 256,
+    "beta": 5.6,
+    "var_fine_uv_unconditional": 0.0001929344,
+    "var_coarse_ir_carrier": 0.0001444451,
+    "cross_scale_carrier_envelope_corr": 0.999145,
+    "schur_cond_var_fine_given_carrier": 3.296e-07,
+    "polar_block_spin_4_gauge_err": 2.7755575615628914e-17,
+    "euclidean_time_reflection_duality_err": 1.0587911840678754e-22,
+    "su3_cross_scale_verified": true
+  },
+  "strict_quantum_vs_classical_time_reflection_ratio": "> 10^12x divergence",
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "35150ddbc0110e8bf2e6de7dd280d69699cd52b22c87aa224ea3b02a198f39e1"
+}
