@@ -139,7 +139,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
     def header_footer(fig, p, tot, title, sub):
         fig.text(0.03, 0.955, title, fontsize=13.0, fontweight="bold", color="#0f172a", va="top")
         fig.text(0.03, 0.922, sub, fontsize=8.8, color="#475569", va="top")
-        fig.text(0.03, 0.018, "YangMillsBlueprint v5.3 (Phase 7A-7D Gauge-Orbit, Fubini Multi-Hit & Transfer Quartet | 4,528 pure-Nf=0 jobs | 0 sorryAx | 6,164 thms: 372 Tier-A / 621 B / 5,171 C | Probes 330-435 | Tier 2: false^3)  |  Author: Qamar Munawer", fontsize=7.0, color="#64748b")
+        fig.text(0.03, 0.018, "YangMillsBlueprint v5.4 (Phase 8A-8E Quantum State, Multi-Sector GEVP, Radial SO(3)/Lapse & Block-Spin | 4,533 pure-Nf=0 jobs | 0 sorryAx | 6,206 thms: 407 Tier-A / 621 B / 5,178 C | Probes 330-441 | Tier 2: false^3)  |  Author: Qamar Munawer", fontsize=6.6, color="#64748b")
         fig.text(0.97, 0.018, f"Page {p} / {tot}", fontsize=8.0, color="#475569", ha="right")
 
     def render_table(pdf, p_num, tot, title, sub, headers, widths, rows, bg_hdr="#1e293b"):
@@ -171,7 +171,7 @@ def render_pdf_from_receipt(receipt: dict) -> None:
     with PdfPages(OUT_PRIMARY) as pdf:
         # Page 1: Live GPU Falsification Dashboard
         fig = plt.figure(figsize=(11, 8.5))
-        header_footer(fig, 1, 8, "1. Live RTX A2000 GPU Premise-Falsification Dashboard (v5.3 — Phase 7A-7D Gauge-Orbit, Fubini Multi-Hit & Multi-Slice Transfer Quartet)", f"Device: {receipt['gpu_name']}  |  4,528 pure-Nf=0 jobs PASS (0 sorryAx)  |  VerifyNoTraps v2: 372 Tier-A (+113) / 621 B / 5,171 C  |  17/17 CUDA + 65/65 pytest  |  Probes 330-435.")
+        header_footer(fig, 1, 8, "1. Live RTX A2000 GPU Premise-Falsification Dashboard (v5.4 — Phase 8A-8E Quantum State, Multi-Sector GEVP, Radial SO(3)/Lapse & Block-Spin)", f"Device: {receipt['gpu_name']}  |  4,533 pure-Nf=0 jobs PASS (0 sorryAx)  |  VerifyNoTraps v2: 407 Tier-A (+148) / 621 B / 5,178 C  |  23/23 CUDA + 65/65 pytest  |  Probes 330-441.")
         ax1 = fig.add_axes([0.07, 0.53, 0.38, 0.31])
         t1 = receipt["test1_weyl_jacobian"]
         ax1.bar(["With |Delta|^2\nE[|Tr|^2]", "No |Delta|^2\nE[|Tr|^2]", "With |Delta|^2\nE[|Tr|^4]", "No |Delta|^2\nE[|Tr|^4]"],
@@ -205,8 +205,9 @@ def render_pdf_from_receipt(receipt: dict) -> None:
             f"PHASE 1-4 PARADIGM PIVOT & TIER-A QUARTET (46b0475..80a02da + Probes 421-423): VerifyNoTraps v2 AST gate (286 Tier-A [+27]), 65/65 pytest + su3_lattice_4d.py (Luscher flow, Creutz chi(1,1), Polyakov Z3, 0++/2++).\n"
             f"PHASE 5A-5D BOCHNER-INTEGRAL QUARTET (006f169..7981c85 + Probes 424-427): wilsonExpect4D Bochner normalization/linearity/covariance/susceptibility, OS Theta(U) reflection & 3x3 Gram PSD (321 Tier-A [+62], 9/9 CUDA tests).\n"
             f"PHASE 6A-6D TRANSFER-HILBERT, GEVP, GEODESIC SMEARING & ADJOINT QUARTET (b42d278..dbedb38 + Probes 428-431): 3-loop Omega^perp GEVP, Theta-commuting APE smearing & hyperbolic flow, chi_8 Z3-blindness & Casimir 9/4 envelope (347 Tier-A [+88], 13/13 CUDA tests).\n"
-            f"PHASE 7A-7D GAUGE-ORBIT, FUBINI MULTI-HIT & MULTI-SLICE TRANSFER QUARTET (ebe11ca..Phase 7D + Probes 432-435): temporal-tree gauge fixing (U0=I3, 0.0 closing err), Parisi 10-hit Fubini variance reduction (0.765-0.865), multi-dt transfer contraction & Grand Quartet Capstone (372 Tier-A [+113], 17/17 CUDA tests).\n\n"
-            "STATUS: PURE-Nf=0 BLUEPRINT PASS (4,528 jobs, 0 sorryAx, 372 Tier-A) + CrossDomainAnalogs PASS + Probes 330-435 PASS. TIER 2 CLAY HORIZON LOCK: false / false / false."
+            f"PHASE 7A-7D GAUGE-ORBIT, FUBINI MULTI-HIT & MULTI-SLICE TRANSFER QUARTET (ebe11ca..e810bcd + Probes 432-435): temporal-tree fixing (U0=I3), Parisi 10-hit Fubini variance reduction (0.765-0.865), multi-dt transfer (372 Tier-A, 17/17 CUDA).\n"
+            f"PHASE 8A-8E QUANTUM STATE, MULTI-SECTOR GEVP, RADIAL SO(3)/LAPSE & 2^4 BLOCK-SPIN (5bfec63..19b8d82 + Probes 436-441): [Group G] polymorphism, derived Jensen/OS-CS/Schur, concrete P_(Omega^perp)^2=P, 5-ch GEVP (N_eff 1.00->2.56), radial lapse N(r) (8.88e-16) & 2^4 polar block-spin (3.06e-15, 88.7% SO(3) erasure) (407 Tier-A [+148], 23/23 CUDA).\n\n"
+            "STATUS: PURE-Nf=0 BLUEPRINT PASS (4,533 jobs, 0 sorryAx, 407 Tier-A) + CrossDomainAnalogs PASS + Probes 330-441 PASS. TIER 2 CLAY HORIZON LOCK: false / false / false."
         )
         ax3.add_patch(FancyBboxPatch((0.0, 0.03), 1.0, 0.94, boxstyle="round,pad=0.02", facecolor="#f8fafc", edgecolor="#334155"))
         ax3.text(0.025, 0.945, summary_txt, va="top", ha="left", fontsize=5.15, color="#0f172a", linespacing=1.08)
@@ -273,14 +274,14 @@ def render_pdf_from_receipt(receipt: dict) -> None:
                       ["Quartet 23 (Mods LXXXIX-XCII)", "CERN CMS/ALICE/TOTEM/JETSCAPE", "Partitioned to CrossDomainAnalogs.lean; Upsilon, Bag 0.18, Odderon.", "PROVED / LOCKED (falsex3): Probes 417-420 (ea2d1b8)."],
                       ["Phase 1-4 Pivot (Tier-A Quartet)", "VerifyNoTraps v2 & su3_lattice_4d", "6,074 thms (286 Tier-A [+27]), 65/65+5/5 tests, Luscher/Creutz/Z3.", "VERIFIED (4,516 jobs) / LOCKED (falsex3): Probes 421-423 (80a02da)."]], "#059669")
 
-        render_table(pdf, 8, 8, "5. Phase 3A-7D Native Tier-A, Bochner, GEVP & Gauge-Orbit/Transfer Quartet Capstones (46b0475..Phase 7D)", "Pure-Nf=0 Blueprint (4,528 jobs, 372 Tier-A [+113], 621 B) | 17/17 CUDA + 65/65 pytest | Tier 2 Lock: false/false/false.",
+        render_table(pdf, 8, 8, "5. Phase 3A-8E Native Tier-A, Bochner, GEVP, Quantum-State, Radial SO(3)/Lapse & Block-Spin Capstones (46b0475..19b8d82)", "Pure-Nf=0 Blueprint (4,533 jobs, 407 Tier-A [+148], 621 B) | 23/23 CUDA + 65/65 pytest | Tier 2 Lock: false/false/false.",
                      ["Module / Probe", "Commit", "Core Mathematical & Physical Result", "Verification (Lean 4 + GPU)"], [0.22, 0.11, 0.42, 0.25],
                      [["Phase 1-3D + Probes 421-423", "46b0475..80a02da", "VerifyNoTraps v2 AST gate, CrossDomainAnalogs split, Tier-A quartet (259->286), su3_lattice_4d.py.", "4,516 jobs PASS; Probes 421-423 (5/5 CUDA)."],
                       ["Phase 5A-5D + Probes 424-427", "006f169..7981c85", "wilsonExpect4D Bochner moments, connected cov/susc, exact OS Theta(U), 3x3 OS Gram PSD (286->321).", "4,520 jobs PASS; Probes 424-427 (9/9 CUDA)."],
                       ["Phase 6A-6D + Probes 428-431", "b42d278..dbedb38", "3-loop Omega^perp GEVP, APE geodesic smearing, 8D adjoint Z3-blindness & Casimir 9/4 envelope (321->347).", "4,524 jobs PASS; Probes 428-431 (13/13 CUDA)."],
-                      ["Phase 7A + Probe 432 (Tree Fix)", "ebe11ca", "Gauge-orbit Bochner invariance & temporal-axial spanning-tree fixing U0(t<L-1)=I3 (0.0 closing err).", "4,525 jobs PASS (352 Tier-A); Probe 432 (2a839d39)."],
-                      ["Phase 7B + Probe 433 (Multi-Hit)", "204e834", "Fubini single-link conditional expectation & Parisi 10-hit variance reduction (ratio 0.818-0.865).", "4,526 jobs PASS (357 Tier-A); Probe 433 (3a076707)."],
-                      ["Phase 7C-7D + Probes 434-435", "Phase 7C-7D", "Multi-dt transfer contraction C(dt), periodic duality (<=3.5e-18), chained multi-hit+transfer & Grand Cap.", "4,528 jobs PASS (372 Tier-A); Probes 434-435."]], "#1e40af")
+                      ["Phase 7A-7D + Probes 432-435", "ebe11ca..e810bcd", "Temporal-tree fixing (U0=I3), Parisi 10-hit Fubini variance reduction (0.765-0.865), multi-dt transfer (347->372).", "4,528 jobs PASS; Probes 432-435 (17/17 CUDA)."],
+                      ["Phase 8A-8D + Probes 436-440", "5bfec63..1048744", "[Group G] polymorphism, derived Jensen/OS-CS/Schur, P_(Omega^perp)^2=P, 5-ch GEVP (N_eff 1.00->2.56) & Cry4 (372->398).", "4,532 jobs PASS; Probes 436-440 (21/21 CUDA)."],
+                      ["Phase 8E + Probes 440-B & 441", "8ee4ed6..19b8d82", "Radial SO(3) isotropy (96.9% erased), warped lapse N(r) (8.88e-16), Earth GR (1mm->GPS), 2^4 polar block-spin (398->407).", "4,533 jobs PASS (407 Tier-A); 23/23 CUDA."]], "#1e40af")
 
     OUT_DOCS.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(OUT_PRIMARY, OUT_DOCS)
