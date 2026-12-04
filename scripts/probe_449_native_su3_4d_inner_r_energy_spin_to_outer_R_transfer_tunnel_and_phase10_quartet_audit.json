@@ -1,0 +1,116 @@
+{
+  "probe_id": "probe_449_native_su3_4d_inner_r_energy_spin_to_outer_R_transfer_tunnel_and_phase10_quartet_audit",
+  "author": "Qamar Munawer",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DGrandTwoMouthThroatSpinAndTransferTunnelQuartetCapstone",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 22.0129,
+  "part_1_birkhoff_kerr_inner_r_energy_spin_to_outer_R_law": {
+    "enclosed_3d_core_energy_joules": 5.367517e+41,
+    "enclosed_3d_core_spin_J_kg_m2_s": 5.845695e+33,
+    "max_birkhoff_exterior_invariance_err": 0.0,
+    "max_weyl_electric_magnetic_trace_err": 0.0,
+    "outer_R_shell_profiles": [
+      {
+        "R_over_r_core": 1.0,
+        "one_minus_lapse_N_R": 6.961265e-10,
+        "gravity_g_m_s2": 9.820223,
+        "frame_dragging_omega_LT_rad_s": 3.357421e-14,
+        "weyl_electric_pinch_scale_m_inv2": 1.71503e-23,
+        "weyl_magnetic_twist_scale_m_inv2": 7.904764e-21
+      },
+      {
+        "R_over_r_core": 2.0,
+        "one_minus_lapse_N_R": 3.480632e-10,
+        "gravity_g_m_s2": 2.455056,
+        "frame_dragging_omega_LT_rad_s": 4.196777e-15,
+        "weyl_electric_pinch_scale_m_inv2": 2.143788e-24,
+        "weyl_magnetic_twist_scale_m_inv2": 4.940478e-22
+      },
+      {
+        "R_over_r_core": 4.1681,
+        "one_minus_lapse_N_R": 1.67013e-10,
+        "gravity_g_m_s2": 0.565256,
+        "frame_dragging_omega_LT_rad_s": 4.636514e-16,
+        "weyl_electric_pinch_scale_m_inv2": 2.368413e-25,
+        "weyl_magnetic_twist_scale_m_inv2": 2.619006e-23
+      }
+    ],
+    "birkhoff_kerr_exterior_law_verified": true
+  },
+  "part_2_su3_4d_grand_phase10_quartet_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "mouth_separation_R": 2,
+      "pinch_throat_admittance_ratio_r_sq": 0.26455236,
+      "pinch_throat_schur_blocking_ratio": 0.73544764,
+      "admittance_plus_schur_unity_err": 0.0,
+      "transfer_tunnel_corr_c_rR_dt0": 0.001592685,
+      "transfer_tunnel_corr_c_rR_dt1": 0.0016358229,
+      "transfer_tunnel_cauchy_schwarz_dt0_slack": 3.304451e-06,
+      "transfer_tunnel_cauchy_schwarz_dt1_slack": 3.16518e-06,
+      "phase10a_collimation_ratio": 1.83599,
+      "phase10b_casimir_defect_ratio": 1.810008,
+      "phase10b_adjoint_z3_invariance_err": 3.3306690738754696e-16,
+      "phase10d_grand_quartet_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "mouth_separation_R": 2,
+      "pinch_throat_admittance_ratio_r_sq": 0.81158603,
+      "pinch_throat_schur_blocking_ratio": 0.18841397,
+      "admittance_plus_schur_unity_err": 0.0,
+      "transfer_tunnel_corr_c_rR_dt0": 2.85773e-05,
+      "transfer_tunnel_corr_c_rR_dt1": 0.0003327286,
+      "transfer_tunnel_cauchy_schwarz_dt0_slack": 3.22638e-07,
+      "transfer_tunnel_cauchy_schwarz_dt1_slack": 2.12746e-07,
+      "phase10a_collimation_ratio": 2.232615,
+      "phase10b_casimir_defect_ratio": 2.008187,
+      "phase10b_adjoint_z3_invariance_err": 4.440892098500626e-16,
+      "phase10d_grand_quartet_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "mouth_separation_R": 2,
+      "pinch_throat_admittance_ratio_r_sq": 0.46590358,
+      "pinch_throat_schur_blocking_ratio": 0.53409642,
+      "admittance_plus_schur_unity_err": 0.0,
+      "transfer_tunnel_corr_c_rR_dt0": 0.0003020593,
+      "transfer_tunnel_corr_c_rR_dt1": 0.0003090205,
+      "transfer_tunnel_cauchy_schwarz_dt0_slack": 6.1756e-08,
+      "transfer_tunnel_cauchy_schwarz_dt1_slack": 5.7502e-08,
+      "phase10a_collimation_ratio": 1.744099,
+      "phase10b_casimir_defect_ratio": 1.94568,
+      "phase10b_adjoint_z3_invariance_err": 5.551115123125783e-16,
+      "phase10d_grand_quartet_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "mouth_separation_R": 3,
+      "pinch_throat_admittance_ratio_r_sq": 0.49313071,
+      "pinch_throat_schur_blocking_ratio": 0.50686929,
+      "admittance_plus_schur_unity_err": 0.0,
+      "transfer_tunnel_corr_c_rR_dt0": 0.0001729632,
+      "transfer_tunnel_corr_c_rR_dt1": 0.0001789208,
+      "transfer_tunnel_cauchy_schwarz_dt0_slack": 3.854e-08,
+      "transfer_tunnel_cauchy_schwarz_dt1_slack": 3.6444e-08,
+      "phase10a_collimation_ratio": 1.711596,
+      "phase10b_casimir_defect_ratio": 1.888714,
+      "phase10b_adjoint_z3_invariance_err": 5.551115123125783e-16,
+      "phase10d_grand_quartet_verified": true
+    }
+  ],
+  "all_phase10d_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "e03a3fbe2d99b35c6007452e6154bea7b8925f5a92107540ce5afc3b2c33f1c7"
+}

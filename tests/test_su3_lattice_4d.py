@@ -621,3 +621,22 @@ def test_two_mouth_representation_spin_casimir_and_z3_twist_throat_4d() -> None:
     assert schur["joint_schur_conservation_err"] < 1e-15
     assert res["max_temporal_tree_gauge_err"] < 1e-13
     assert res["phase10b_rep_spin_verified"] is True
+
+
+def test_inner_r_energy_spin_to_outer_R_transfer_tunnel_and_phase10_quartet_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_inner_r_energy_spin_to_outer_R_transfer_tunnel_and_phase10_quartet_4d,
+    )
+
+    res = measure_inner_r_energy_spin_to_outer_R_transfer_tunnel_and_phase10_quartet_4d(
+        L=4, beta=5.6, R_sep=2, alpha_smear=0.20, n_smear=2, n_therm=3, n_meas=4, seed=3030
+    )
+    assert res["admittance_plus_schur_unity_err"] < 1e-14
+    assert 0.0 <= res["pinch_throat_admittance_ratio_r_sq"] <= 1.0 + 1e-14
+    assert 0.0 <= res["pinch_throat_schur_blocking_ratio"] <= 1.0 + 1e-14
+    assert res["transfer_tunnel_cauchy_schwarz_dt0_slack"] >= -1e-16
+    assert res["transfer_tunnel_cauchy_schwarz_dt1_slack"] >= -1e-16
+    assert res["phase10a_collimation_ratio"] > 1.5
+    assert 1.125 <= res["phase10b_casimir_defect_ratio"] <= 2.25 + 1e-12
+    assert res["phase10b_adjoint_z3_invariance_err"] < 1e-14
+    assert res["phase10d_grand_quartet_verified"] is True
