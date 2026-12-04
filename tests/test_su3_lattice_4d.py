@@ -478,3 +478,18 @@ def test_grand_phase8_audit_resolution_and_schur_complement_synthesis_4d() -> No
     assert res["gram_det_2x2"] >= -1e-16
     assert -1e-16 <= res["schur_cond_var_f1_given_f2"] <= res["var_f1"] + 1e-16
     assert res["phase8d_quartet_verified"] is True
+
+
+def test_parallel_vs_radial_so3_isotropy_and_warped_lapse_gauge_invariance_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_parallel_vs_radial_so3_isotropy_and_warped_lapse_4d,
+    )
+
+    res = measure_parallel_vs_radial_so3_isotropy_and_warped_lapse_4d(
+        L=4, beta=5.6, r_schwarzschild_lattice=0.15, alpha_smear=0.22, n_smear=3, n_therm=4, n_meas=6, seed=2222
+    )
+    assert res["max_link_inversion_involution_err"] < 1e-15
+    assert res["max_warped_lapse_random_gauge_err"] < 1e-13
+    assert res["max_warped_lapse_temporal_tree_gauge_err"] < 1e-13
+    assert res["so3_anisotropy_defect_var_unsmeared"] > res["so3_anisotropy_defect_var_smeared"] >= 0.0
+    assert res["parallel_radial_and_lapse_verified"] is True

@@ -1,0 +1,105 @@
+{
+  "probe_id": "probe_440_native_su3_4d_parallel_vs_radial_so3_isotropy_earth_time_dilation_and_phase8d_audit",
+  "author": "Qamar Munawer",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DParallelVsRadialSO3IsotropyAndWarpedLapseGaugeBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 13.0609,
+  "part_1_earth_radial_time_dilation_and_cmb_dipole": {
+    "jila_1mm_sr87_df_over_f_gr": 1.0926e-19,
+    "nist_33cm_al_plus_df_over_f_gr": 3.6057e-17,
+    "tokyo_skytree_450m_ns_per_day_gr": 4.2479,
+    "tokyo_skytree_450m_ns_per_day_obs": 4.26,
+    "gps_20184km_gr_radial_us_per_day": 45.7154,
+    "gps_20184km_sr_orbital_us_per_day": -7.215,
+    "gps_20184km_net_us_per_day": 38.5005,
+    "gps_uncorrected_nav_drift_km_per_day": 11.542,
+    "solar_system_cmb_dipole_pred_mK": 3.36212,
+    "solar_system_cmb_dipole_planck_obs_mK": 3.36208,
+    "local_group_cmb_velocity_km_s": 627.0,
+    "earth_radial_and_cmb_benchmarks_verified": true
+  },
+  "part_2_su3_4d_parallel_vs_radial_so3_isotropy_and_warped_lapse_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "lapse_min_at_origin": 0.921954,
+      "lapse_max_at_outer_shell": 0.978978,
+      "max_link_inversion_involution_err": 0.0,
+      "max_warped_lapse_random_gauge_err": 1.7763568394002505e-15,
+      "max_warped_lapse_temporal_tree_gauge_err": 1.7763568394002505e-15,
+      "so3_anisotropy_defect_var_unsmeared": 0.10414791,
+      "so3_anisotropy_defect_var_smeared": 0.0293667,
+      "so3_isotropy_restoration_ratio": 0.281971,
+      "radial_shell_spatial_correlators": {
+        "r_1_000_parallel_axis_100": 0.051812,
+        "r_1_414_diagonal_2d_110": -0.014311,
+        "r_1_732_diagonal_3d_111": -0.037908
+      },
+      "parallel_radial_and_lapse_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "lapse_min_at_origin": 0.921954,
+      "lapse_max_at_outer_shell": 0.978978,
+      "max_link_inversion_involution_err": 0.0,
+      "max_warped_lapse_random_gauge_err": 1.7763568394002505e-15,
+      "max_warped_lapse_temporal_tree_gauge_err": 3.552713678800501e-15,
+      "so3_anisotropy_defect_var_unsmeared": 0.03207622,
+      "so3_anisotropy_defect_var_smeared": 0.00166523,
+      "so3_isotropy_restoration_ratio": 0.051915,
+      "radial_shell_spatial_correlators": {
+        "r_1_000_parallel_axis_100": 0.12822,
+        "r_1_414_diagonal_2d_110": 0.021959,
+        "r_1_732_diagonal_3d_111": 0.029143
+      },
+      "parallel_radial_and_lapse_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "lapse_min_at_origin": 0.921954,
+      "lapse_max_at_outer_shell": 0.985724,
+      "max_link_inversion_involution_err": 0.0,
+      "max_warped_lapse_random_gauge_err": 3.552713678800501e-15,
+      "max_warped_lapse_temporal_tree_gauge_err": 1.7763568394002505e-15,
+      "so3_anisotropy_defect_var_unsmeared": 0.02466311,
+      "so3_anisotropy_defect_var_smeared": 0.00103836,
+      "so3_isotropy_restoration_ratio": 0.042102,
+      "radial_shell_spatial_correlators": {
+        "r_1_000_parallel_axis_100": 0.124579,
+        "r_1_414_diagonal_2d_110": -0.003824,
+        "r_1_732_diagonal_3d_111": -0.028215
+      },
+      "parallel_radial_and_lapse_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 5.6,
+      "lapse_min_at_origin": 0.921954,
+      "lapse_max_at_outer_shell": 0.989228,
+      "max_link_inversion_involution_err": 0.0,
+      "max_warped_lapse_random_gauge_err": 8.881784197001252e-16,
+      "max_warped_lapse_temporal_tree_gauge_err": 2.6645352591003757e-15,
+      "so3_anisotropy_defect_var_unsmeared": 0.01828673,
+      "so3_anisotropy_defect_var_smeared": 0.00056421,
+      "so3_isotropy_restoration_ratio": 0.030853,
+      "radial_shell_spatial_correlators": {
+        "r_1_000_parallel_axis_100": 0.161319,
+        "r_1_414_diagonal_2d_110": 0.036872,
+        "r_1_732_diagonal_3d_111": 0.012251
+      },
+      "parallel_radial_and_lapse_verified": true
+    }
+  ],
+  "all_su3_radial_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "2a147dcdcead9552fe60c65729280244c1ed5e48cac6548e3a3eb7eec9233014"
+}

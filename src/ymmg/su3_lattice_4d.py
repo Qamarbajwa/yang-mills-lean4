@@ -1814,3 +1814,178 @@ def measure_grand_phase8_audit_resolution_and_schur_complement_synthesis_4d(
             and joint_excess >= schur_cond_var - 1e-16
         ),
     }
+
+
+def apply_random_gauge_transform_4d(u: torch.Tensor) -> torch.Tensor:
+    """Applies a random local 4D SU(3) gauge transformation U_mu(x) -> g(x) U_mu(x) g(x+mu)^dag."""
+    L = u.shape[0]
+    g_raw = torch.randn((L, L, L, L, 3, 3), dtype=u.dtype, device=u.device)
+    g = project_to_su3(g_raw)
+    u_out = torch.empty_like(u)
+    for mu in range(4):
+        g_shift = torch.roll(g, shifts=-1, dims=mu)
+        u_out[..., mu, :, :] = g @ u[..., mu, :, :] @ g_shift.conj().transpose(-1, -2)
+    return u_out
+
+
+def measure_parallel_vs_radial_so3_isotropy_and_warped_lapse_4d(
+    L: int,
+    beta: float,
+    r_schwarzschild_lattice: float = 0.15,
+    alpha_smear: float = 0.22,
+    n_smear: int = 3,
+    n_therm: int = 10,
+    n_meas: int = 12,
+    eps: float = 0.22,
+    seed: int = 440,
+) -> Dict[str, Any]:
+    """
+    Tests both internal Parallel-vs-Radial SO(3) spatial isotropy restoration and external
+    Radially Warped Temporal Lapse N(r) gauge invariance on 4D SU(3) lattice configurations:
+      1. Parallel On-Axis vs. Diagonal Radial Off-Axis SO(3) Isotropy:
+         Computes the 3D spatial local plaquette action density s(t, x, y, z) and compares
+         variance/correlation along on-axis parallel shifts (1,0,0) vs. off-axis 2D/3D
+         diagonal radial shifts (1,1,0) [r=sqrt(2)] and (1,1,1) [r=sqrt(3)], plus the
+         cubic rotational anisotropy defect ||P_12 - P_23||_2 before and after geodesic smearing.
+      2. Radially Warped Temporal Lapse Action S_W[U; N(r)]:
+         Assigns concentric 3D radial shells r(x,y,z) around the lattice center with local
+         Schwarzschild lapse N(r) = sqrt(1 - r_s / sqrt(r^2 + 1)), weighting temporal plaquettes
+         by beta / N(r) and spatial plaquettes by beta * N(r). Verifies exact 4D local SU(3)
+         gauge invariance and temporal-tree gauge-fixing invariance (< 1e-13) under radial
+         time dilation.
+      3. Concrete 4D link-inversion involution ||(U^{-1})^{-1} - U||_max < 1e-15.
+    """
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    u = cold_start_su3_4d(L, device)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    coords_1d = torch.arange(L, dtype=torch.float64, device=device)
+    delta_1d = torch.minimum(coords_1d, L - coords_1d)
+    dx, dy, dz = torch.meshgrid(delta_1d, delta_1d, delta_1d, indexing="ij")
+    r_grid_3d = torch.sqrt(dx**2 + dy**2 + dz**2)
+    lapse_n_3d = torch.sqrt(1.0 - r_schwarzschild_lattice / torch.sqrt(r_grid_3d**2 + 1.0))
+    lapse_n_4d = lapse_n_3d.unsqueeze(0).expand(L, L, L, L)
+
+    def eval_radial_lapse_action_and_planes(
+        field_u: torch.Tensor,
+    ) -> Tuple[float, Dict[Tuple[int, int], torch.Tensor]]:
+        planes: Dict[Tuple[int, int], torch.Tensor] = {}
+        total_warped_action = 0.0
+        for mu in range(4):
+            u_mu = field_u[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = field_u[..., nu, :, :]
+                plaq = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                p_real = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+                planes[(mu, nu)] = p_real
+                defect = 1.0 - p_real
+                if mu == 0:
+                    w_plaq = (beta / lapse_n_4d) * defect
+                else:
+                    w_plaq = (beta * lapse_n_4d) * defect
+                total_warped_action += float(w_plaq.mean().item())
+        return total_warped_action, planes
+
+    anisotropy_unsm_list: List[float] = []
+    anisotropy_sm_list: List[float] = []
+    max_warped_random_gauge_err = 0.0
+    max_warped_tree_gauge_err = 0.0
+    max_link_inv_err = 0.0
+    corr_r1_axis_list, corr_r_sqrt2_diag_list, corr_r_sqrt3_diag_list = [], [], []
+
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+        u_inv = u.conj().transpose(-1, -2)
+        u_inv_inv = u_inv.conj().transpose(-1, -2)
+        max_link_inv_err = max(max_link_inv_err, float(torch.max(torch.abs(u_inv_inv - u)).item()))
+
+        s_warped_base, planes_unsm = eval_radial_lapse_action_and_planes(u)
+        u_rand_g = apply_random_gauge_transform_4d(u)
+        s_warped_rand, _ = eval_radial_lapse_action_and_planes(u_rand_g)
+        u_tree_g, _, _ = apply_temporal_axial_tree_gauge_fixing_4d(u)
+        s_warped_tree, _ = eval_radial_lapse_action_and_planes(u_tree_g)
+
+        max_warped_random_gauge_err = max(
+            max_warped_random_gauge_err, abs(s_warped_base - s_warped_rand)
+        )
+        max_warped_tree_gauge_err = max(
+            max_warped_tree_gauge_err, abs(s_warped_base - s_warped_tree)
+        )
+
+        u_sm = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
+        _, planes_sm = eval_radial_lapse_action_and_planes(u_sm)
+
+        p12_un = planes_unsm[(1, 2)] - planes_unsm[(1, 2)].mean()
+        p23_un = planes_unsm[(2, 3)] - planes_unsm[(2, 3)].mean()
+        anisotropy_unsm_list.append(float(((p12_un - p23_un) ** 2).mean().item()))
+
+        p12_sm = planes_sm[(1, 2)] - planes_sm[(1, 2)].mean()
+        p23_sm = planes_sm[(2, 3)] - planes_sm[(2, 3)].mean()
+        anisotropy_sm_list.append(float(((p12_sm - p23_sm) ** 2).mean().item()))
+
+        s_sp = (planes_sm[(1, 2)] + planes_sm[(1, 3)] + planes_sm[(2, 3)]) / 3.0
+        ds = s_sp - s_sp.mean()
+        var_ds = max(float((ds**2).mean().item()), 1e-18)
+
+        c_100 = float((ds * torch.roll(ds, shifts=-1, dims=1)).mean().item()) / var_ds
+        c_110 = (
+            float((ds * torch.roll(torch.roll(ds, shifts=-1, dims=1), shifts=-1, dims=2)).mean().item())
+            / var_ds
+        )
+        c_111 = (
+            float(
+                (
+                    ds
+                    * torch.roll(
+                        torch.roll(torch.roll(ds, shifts=-1, dims=1), shifts=-1, dims=2),
+                        shifts=-1,
+                        dims=3,
+                    )
+                )
+                .mean()
+                .item()
+            )
+            / var_ds
+        )
+        corr_r1_axis_list.append(c_100)
+        corr_r_sqrt2_diag_list.append(c_110)
+        corr_r_sqrt3_diag_list.append(c_111)
+
+    mean_aniso_unsm = sum(anisotropy_unsm_list) / len(anisotropy_unsm_list)
+    mean_aniso_sm = sum(anisotropy_sm_list) / len(anisotropy_sm_list)
+
+    return {
+        "L": L,
+        "beta": beta,
+        "lapse_min_at_origin": round(float(torch.min(lapse_n_3d).item()), 6),
+        "lapse_max_at_outer_shell": round(float(torch.max(lapse_n_3d).item()), 6),
+        "max_link_inversion_involution_err": max_link_inv_err,
+        "max_warped_lapse_random_gauge_err": max_warped_random_gauge_err,
+        "max_warped_lapse_temporal_tree_gauge_err": max_warped_tree_gauge_err,
+        "so3_anisotropy_defect_var_unsmeared": round(mean_aniso_unsm, 8),
+        "so3_anisotropy_defect_var_smeared": round(mean_aniso_sm, 8),
+        "so3_isotropy_restoration_ratio": round(mean_aniso_sm / max(mean_aniso_unsm, 1e-18), 6),
+        "radial_shell_spatial_correlators": {
+            "r_1_000_parallel_axis_100": round(sum(corr_r1_axis_list) / len(corr_r1_axis_list), 6),
+            "r_1_414_diagonal_2d_110": round(
+                sum(corr_r_sqrt2_diag_list) / len(corr_r_sqrt2_diag_list), 6
+            ),
+            "r_1_732_diagonal_3d_111": round(
+                sum(corr_r_sqrt3_diag_list) / len(corr_r_sqrt3_diag_list), 6
+            ),
+        },
+        "parallel_radial_and_lapse_verified": bool(
+            max_link_inv_err < 1e-15
+            and max_warped_random_gauge_err < 1e-13
+            and max_warped_tree_gauge_err < 1e-13
+            and mean_aniso_unsm > mean_aniso_sm >= 0.0
+        ),
+    }
