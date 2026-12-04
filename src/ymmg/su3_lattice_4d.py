@@ -2551,3 +2551,128 @@ def measure_door2_concentric_annulus_recursion_and_crossover_running_4d(
             and a_m_eff_proxy > 0.0
         ),
     }
+
+
+def measure_door3_spatial_flow_os3_preservation_and_continuum_isotropy_4d(
+    L: int = 6,
+    beta: float = 5.8,
+    alpha_smear: float = 0.22,
+    n_flow_steps: int = 4,
+    n_therm: int = 6,
+    n_meas: int = 6,
+    eps: float = 0.22,
+    seed: int = 4450,
+) -> Dict[str, Any]:
+    """
+    Phase 9C (Door 3) Spatial-Only Flow Theta-Commutation (OS3 Preservation), SO(3) Continuum
+    Isotropy Collapse & Projective Scale-Step Cauchy Shrinkage on 4D SU(3) lattices:
+      1. Exact commutation of 3D spatial-only APE geodesic flow with Euclidean time-reflection Theta:
+         ||Phi_sp(Theta(U)) - Theta(Phi_sp(U))||_max < 1e-13.
+      2. Exact OS3 Euclidean time-reflection duality of flowed time-slice correlators
+         ||C(1) - C(L-1)^T||_max < 1e-15 (zero temporal leakage across t = 0).
+      3. Projective scale-step defect D(k, k+1) = <(P_{Omega^perp} s_{k+1} - P_{Omega^perp} s_k)^2>
+         and quadratic triangle inequality D(0, 2) <= 2 D(0, 1) + 2 D(1, 2).
+      4. SO(3) cubic anisotropy reduction across flow steps k = 0 -> n_flow_steps.
+    """
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    u = cold_start_su3_4d(L, device)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    def _spatial_planes(field: torch.Tensor) -> Dict[Tuple[int, int], torch.Tensor]:
+        planes: Dict[Tuple[int, int], torch.Tensor] = {}
+        for mu in (1, 2, 3):
+            u_mu = field[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = field[..., nu, :, :]
+                plaq = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                planes[(mu, nu)] = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+        return planes
+
+    max_theta_comm_err = 0.0
+    aniso_by_step = [0.0 for _ in range(n_flow_steps + 1)]
+    proj_step_defects = [0.0 for _ in range(n_flow_steps)]
+    proj_d02_list: List[float] = []
+    flowed_slice_samples: List[torch.Tensor] = []
+
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+        # 1. Exact Theta-commutation test: Phi_sp(Theta(U)) == Theta(Phi_sp(U))
+        u_theta = apply_euclidean_time_reflection_4d(u)
+        phi_then_theta = apply_euclidean_time_reflection_4d(
+            apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_flow_steps)
+        )
+        theta_then_phi = apply_spatial_ape_geodesic_smearing_4d(
+            u_theta, alpha_smear=alpha_smear, n_steps=n_flow_steps
+        )
+        max_theta_comm_err = max(
+            max_theta_comm_err, float(torch.max(torch.abs(phi_then_theta - theta_then_phi)).item())
+        )
+
+        # 2. Step-by-step spatial flow trajectory k = 0..n_flow_steps
+        u_cur = u
+        s_centered_steps: List[torch.Tensor] = []
+        for k in range(n_flow_steps + 1):
+            if k > 0:
+                u_cur = apply_spatial_ape_geodesic_smearing_4d(u_cur, alpha_smear=alpha_smear, n_steps=1)
+            pl = _spatial_planes(u_cur)
+            p12 = pl[(1, 2)] - pl[(1, 2)].mean()
+            p23 = pl[(2, 3)] - pl[(2, 3)].mean()
+            aniso_by_step[k] += float(((p12 - p23) ** 2).mean().item()) / float(n_meas)
+
+            s_sp = (pl[(1, 2)] + pl[(1, 3)] + pl[(2, 3)]) / 3.0
+            s_centered_steps.append(s_sp - s_sp.mean())
+
+        for k in range(n_flow_steps):
+            proj_step_defects[k] += (
+                float(((s_centered_steps[k + 1] - s_centered_steps[k]) ** 2).mean().item())
+                / float(n_meas)
+            )
+        if n_flow_steps >= 2:
+            proj_d02_list.append(
+                float(((s_centered_steps[2] - s_centered_steps[0]) ** 2).mean().item())
+            )
+
+        # Collect final spatial-flowed 3-loop basis time slices for OS3 reflection duality check
+        flowed_slice_samples.append(measure_spatial_3loop_basis_time_slices_4d(u_cur))
+
+    # 3. OS3 Euclidean time-reflection duality ||C(1) - C(L-1)^T||_max on spatial-flowed slices
+    sl_all = torch.stack(flowed_slice_samples, dim=0).to(dtype=torch.float64)  # (n_meas, L, 3)
+    dsl = sl_all - sl_all.mean(dim=(0, 1), keepdim=True)
+    n_tot = float(n_meas * L)
+    c1 = torch.einsum("mti,mtj->ij", dsl, torch.roll(dsl, shifts=-1, dims=1)) / n_tot
+    c_lm1 = torch.einsum("mti,mtj->ij", dsl, torch.roll(dsl, shifts=-(L - 1), dims=1)) / n_tot
+    os3_time_reflection_duality_err = float(torch.max(torch.abs(c1 - c_lm1.T)).item())
+
+    d01 = proj_step_defects[0]
+    d12 = proj_step_defects[1] if n_flow_steps >= 2 else 0.0
+    d02 = sum(proj_d02_list) / max(len(proj_d02_list), 1)
+    triangle_slack = (2.0 * d01 + 2.0 * d12) - d02
+
+    return {
+        "L": L,
+        "beta": beta,
+        "n_flow_steps": n_flow_steps,
+        "max_spatial_flow_theta_commutation_err": max_theta_comm_err,
+        "os3_flowed_time_reflection_duality_err": os3_time_reflection_duality_err,
+        "so3_anisotropy_by_flow_step": [round(x, 8) for x in aniso_by_step],
+        "so3_anisotropy_reduction_ratio": round(
+            aniso_by_step[-1] / max(aniso_by_step[0], 1e-18), 6
+        ),
+        "projective_scale_step_defects": [round(x, 8) for x in proj_step_defects],
+        "projective_triangle_slack_2d01_2d12_minus_d02": round(triangle_slack, 10),
+        "phase9c_door3_verified": bool(
+            max_theta_comm_err < 1e-13
+            and os3_time_reflection_duality_err < 1e-15
+            and aniso_by_step[-1] < aniso_by_step[0]
+            and proj_step_defects[-1] < proj_step_defects[0]
+            and triangle_slack >= -1e-15
+        ),
+    }

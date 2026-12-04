@@ -1,0 +1,111 @@
+{
+  "probe_id": "probe_445_native_su3_4d_door3_spatial_flow_os3_and_continuum_isotropy_audit",
+  "author": "Qamar Munawer",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DSpatialFlowOS3CommutationAndProjectiveDoor3Bridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 26.6289,
+  "continuum_scaling_runs": [
+    {
+      "L": 6,
+      "beta": 5.6,
+      "n_flow_steps": 4,
+      "max_spatial_flow_theta_commutation_err": 0.0,
+      "os3_flowed_time_reflection_duality_err": 1.0842021724855044e-19,
+      "so3_anisotropy_by_flow_step": [
+        0.01924144,
+        0.00667236,
+        0.00210132,
+        0.00067107,
+        0.00023064
+      ],
+      "so3_anisotropy_reduction_ratio": 0.011987,
+      "projective_scale_step_defects": [
+        0.00081313,
+        0.00031188,
+        9.413e-05,
+        2.68e-05
+      ],
+      "projective_triangle_slack_2d01_2d12_minus_d02": 0.0001611809,
+      "phase9c_door3_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.8,
+      "n_flow_steps": 4,
+      "max_spatial_flow_theta_commutation_err": 0.0,
+      "os3_flowed_time_reflection_duality_err": 5.421010862427522e-20,
+      "so3_anisotropy_by_flow_step": [
+        0.01860396,
+        0.00624149,
+        0.00191317,
+        0.00060156,
+        0.00020597
+      ],
+      "so3_anisotropy_reduction_ratio": 0.011071,
+      "projective_scale_step_defects": [
+        0.00078178,
+        0.00028946,
+        8.478e-05,
+        2.367e-05
+      ],
+      "projective_triangle_slack_2d01_2d12_minus_d02": 0.0001588936,
+      "phase9c_door3_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 6.0,
+      "n_flow_steps": 4,
+      "max_spatial_flow_theta_commutation_err": 0.0,
+      "os3_flowed_time_reflection_duality_err": 2.710505431213761e-20,
+      "so3_anisotropy_by_flow_step": [
+        0.01777111,
+        0.00594741,
+        0.00179347,
+        0.0005467,
+        0.00017966
+      ],
+      "so3_anisotropy_reduction_ratio": 0.01011,
+      "projective_scale_step_defects": [
+        0.00076681,
+        0.00028299,
+        8.237e-05,
+        2.275e-05
+      ],
+      "projective_triangle_slack_2d01_2d12_minus_d02": 0.0001550341,
+      "phase9c_door3_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "n_flow_steps": 4,
+      "max_spatial_flow_theta_commutation_err": 0.0,
+      "os3_flowed_time_reflection_duality_err": 5.421010862427522e-20,
+      "so3_anisotropy_by_flow_step": [
+        0.01455076,
+        0.00441568,
+        0.00124472,
+        0.0003669,
+        0.00011985
+      ],
+      "so3_anisotropy_reduction_ratio": 0.008237,
+      "projective_scale_step_defects": [
+        0.00071389,
+        0.00023126,
+        6.156e-05,
+        1.616e-05
+      ],
+      "projective_triangle_slack_2d01_2d12_minus_d02": 0.0001609704,
+      "phase9c_door3_verified": true
+    }
+  ],
+  "all_phase9c_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "dca74a8c1bb1558e62a1e7d10f6ba56262ba647c574c9d80982d5350f0aeb056"
+}

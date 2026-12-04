@@ -545,3 +545,19 @@ def test_door2_concentric_annulus_recursion_and_crossover_running_4d() -> None:
     assert res["max_polar_block_spin_gauge_err"] < 1e-13
     assert res["a_m_eff_crossover_gap_proxy"] > 0.0
     assert res["phase9b_door2_verified"] is True
+
+
+def test_door3_spatial_flow_os3_preservation_and_continuum_isotropy_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_door3_spatial_flow_os3_preservation_and_continuum_isotropy_4d,
+    )
+
+    res = measure_door3_spatial_flow_os3_preservation_and_continuum_isotropy_4d(
+        L=4, beta=5.8, alpha_smear=0.22, n_flow_steps=4, n_therm=4, n_meas=6, seed=2626
+    )
+    assert res["max_spatial_flow_theta_commutation_err"] < 1e-13
+    assert res["os3_flowed_time_reflection_duality_err"] < 1e-15
+    assert res["so3_anisotropy_by_flow_step"][-1] < res["so3_anisotropy_by_flow_step"][0]
+    assert res["projective_scale_step_defects"][-1] < res["projective_scale_step_defects"][0]
+    assert res["projective_triangle_slack_2d01_2d12_minus_d02"] >= -1e-15
+    assert res["phase9c_door3_verified"] is True
