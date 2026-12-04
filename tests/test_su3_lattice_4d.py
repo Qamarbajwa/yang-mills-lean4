@@ -884,10 +884,10 @@ def test_41_phase13c_weierstrass_chordal_3sector_bch_and_equator_horizon_4d() ->
     w_w = r_weak["weierstrass_3sector_decomposition"]
     eq_s = r_strong["equator_horizon_and_schur_shift"]
     eq_w = r_weak["equator_horizon_and_schur_shift"]
-    assert w_s["weierstrass_3sector_identity_err"] <= 1e-14
-    assert w_w["weierstrass_3sector_identity_err"] <= 1e-14
-    assert w_s["bch_remainder_identity_err"] <= 1e-14
-    assert w_w["bch_remainder_identity_err"] <= 1e-14
+    assert w_s["weierstrass_3sector_rel_beta_err"] <= 1e-14
+    assert w_w["weierstrass_3sector_rel_beta_err"] <= 1e-14
+    assert w_s["bch_remainder_rel_beta_err"] <= 1e-14
+    assert w_w["bch_remainder_rel_beta_err"] <= 1e-14
     assert w_s["pointwise_bch_nonneg_pass"] is True
     assert w_w["pointwise_bch_nonneg_pass"] is True
     assert eq_s["w_star_shift_identity_err"] <= 1e-13

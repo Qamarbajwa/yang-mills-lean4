@@ -135,7 +135,8 @@ def checkerboard_metropolis_overrelaxation_sweep(
             ah = 0.5 * (noise - noise.conj().transpose(-1, -2))
             tr_ah = torch.diagonal(ah, dim1=-2, dim2=-1).sum(dim=-1, keepdim=True).unsqueeze(-1) / 3.0
             ah = ah - tr_ah * torch.eye(3, dtype=u.dtype, device=u.device)
-            u_prop = project_to_su3((torch.eye(3, dtype=u.dtype, device=u.device) + ah) @ u_old)
+            # Exact Haar-symmetric proposal: exp(-A) exp(A) = I preserves detailed balance identically
+            u_prop = torch.linalg.matrix_exp(ah) @ u_old
 
             s_old = -(beta / 3.0) * torch.diagonal(u_old @ v_staple, dim1=-2, dim2=-1).real.sum(dim=-1)
             s_new = -(beta / 3.0) * torch.diagonal(u_prop @ v_staple, dim1=-2, dim2=-1).real.sum(dim=-1)

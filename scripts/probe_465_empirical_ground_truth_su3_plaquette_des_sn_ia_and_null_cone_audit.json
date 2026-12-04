@@ -1,0 +1,169 @@
+{
+  "probe_id": "probe_465_empirical_ground_truth_su3_plaquette_des_sn_ia_and_null_cone_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "pure_gauge_clay_core_untouched": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 78.7044,
+  "su3_published_plaquette_benchmark": {
+    "athenodorou_teper_2020_m0pp_over_sqrt_sigma": "3.405 +/- 0.021 (JHEP 11, 172; arXiv:2007.06422)",
+    "runs": [
+      {
+        "L": 6,
+        "beta": 6.0,
+        "gpu_mean_plaq": 0.594705,
+        "gpu_stderr_plaq": 0.000236,
+        "published_benchmark_plaq": 0.5937,
+        "reference_source": "Boyd/Bali-Schilling/Athenodorou-Teper Wilson SU(3) beta=6.0",
+        "abs_diff": 0.001005,
+        "rel_diff_percent": 0.1693,
+        "within_1p5_pct": true
+      },
+      {
+        "L": 6,
+        "beta": 6.2,
+        "gpu_mean_plaq": 0.613554,
+        "gpu_stderr_plaq": 0.000236,
+        "published_benchmark_plaq": 0.6136,
+        "reference_source": "Boyd/Bali-Schilling/Athenodorou-Teper Wilson SU(3) beta=6.2",
+        "abs_diff": 4.6e-05,
+        "rel_diff_percent": 0.0075,
+        "within_1p5_pct": true
+      }
+    ],
+    "all_within_1p5_pct": true
+  },
+  "des_2024_sn_ia_time_dilation_benchmark": {
+    "citation": "White, Davis & DES Collaboration (2024, MNRAS), 1,504 Type Ia SNe, 0.1 <= z <= 1.2",
+    "b_DES": 1.003,
+    "b_sigma_tot": 0.01118,
+    "z_score_vs_GR_b1": 0.2683,
+    "z_score_vs_no_dilation_b0": 89.71,
+    "max_lapse_pct_diff_z_le_1p2": 0.2363,
+    "redshift_comparison": [
+      {
+        "redshift_z": 0.1,
+        "N_GR_exact": 0.909091,
+        "N_DES_2024": 0.908831,
+        "N_DES_1sigma_band": [
+          0.907863,
+          0.9098
+        ],
+        "pct_diff_GR_vs_DES": 0.0286,
+        "GR_inside_DES_1sigma": true
+      },
+      {
+        "redshift_z": 0.3,
+        "N_GR_exact": 0.769231,
+        "N_DES_2024": 0.768626,
+        "N_DES_1sigma_band": [
+          0.766374,
+          0.770883
+        ],
+        "pct_diff_GR_vs_DES": 0.0787,
+        "GR_inside_DES_1sigma": true
+      },
+      {
+        "redshift_z": 0.5,
+        "N_GR_exact": 0.666667,
+        "N_DES_2024": 0.665856,
+        "N_DES_1sigma_band": [
+          0.662845,
+          0.668882
+        ],
+        "pct_diff_GR_vs_DES": 0.1216,
+        "GR_inside_DES_1sigma": true
+      },
+      {
+        "redshift_z": 0.8,
+        "N_GR_exact": 0.555556,
+        "N_DES_2024": 0.554577,
+        "N_DES_1sigma_band": [
+          0.550944,
+          0.558233
+        ],
+        "pct_diff_GR_vs_DES": 0.1762,
+        "GR_inside_DES_1sigma": true
+      },
+      {
+        "redshift_z": 1.0,
+        "N_GR_exact": 0.5,
+        "N_DES_2024": 0.498961,
+        "N_DES_1sigma_band": [
+          0.49511,
+          0.502843
+        ],
+        "pct_diff_GR_vs_DES": 0.2077,
+        "GR_inside_DES_1sigma": true
+      },
+      {
+        "redshift_z": 1.2,
+        "N_GR_exact": 0.454545,
+        "N_DES_2024": 0.453472,
+        "N_DES_1sigma_band": [
+          0.449492,
+          0.457487
+        ],
+        "pct_diff_GR_vs_DES": 0.2363,
+        "GR_inside_DES_1sigma": true
+      }
+    ],
+    "all_inside_1sigma": true
+  },
+  "null_cone_photon_invariance": {
+    "t_init": 20.0,
+    "x_init": 20.0,
+    "max_abs_s2_prime": 0.0,
+    "boosts": [
+      {
+        "v_over_c": 0.0,
+        "gamma": 1.0,
+        "doppler_factor": 1.0,
+        "t_prime": 20.0,
+        "x_prime": 20.0,
+        "s2_null_prime": 0.0
+      },
+      {
+        "v_over_c": 0.3,
+        "gamma": 1.048285,
+        "doppler_factor": 0.733799,
+        "t_prime": 14.675988,
+        "x_prime": 14.675988,
+        "s2_null_prime": 0.0
+      },
+      {
+        "v_over_c": 0.6,
+        "gamma": 1.25,
+        "doppler_factor": 0.5,
+        "t_prime": 10.0,
+        "x_prime": 10.0,
+        "s2_null_prime": 0.0
+      },
+      {
+        "v_over_c": 0.85,
+        "gamma": 1.898316,
+        "doppler_factor": 0.284747,
+        "t_prime": 5.694948,
+        "x_prime": 5.694948,
+        "s2_null_prime": 0.0
+      },
+      {
+        "v_over_c": 0.99,
+        "gamma": 7.088812,
+        "doppler_factor": 0.070888,
+        "t_prime": 1.417762,
+        "x_prime": 1.417762,
+        "s2_null_prime": 0.0
+      }
+    ],
+    "null_cone_exact_pass": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "a41ae7496e006ca3d57b1d5620e2261764787a2bb413da26725a6d7100d21356"
+}
