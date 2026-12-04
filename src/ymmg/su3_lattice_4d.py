@@ -1068,3 +1068,189 @@ def measure_parisi_multi_hit_link_conditional_variance_reduction_4d(
             and res_sq_mean > 0.0
         ),
     }
+
+
+def measure_multi_dt_transfer_decay_matrix_4d(
+    L: int,
+    beta: float,
+    alpha_smear: float = 0.18,
+    n_smear: int = 2,
+    n_therm: int = 10,
+    n_meas: int = 14,
+    eps: float = 0.22,
+    seed: int = 434,
+) -> Dict[str, Any]:
+    """
+    Computes the multi-slice vacuum-orthogonal (Omega^perp) 3x3 connected time-slice transfer
+    correlation matrices
+      C_{ij}(dt) = < delta O_i(t) * delta O_j((t + dt) mod L) >
+    for all Euclidean time separations dt in {0, 1, ..., L - 1} in the smeared 3-loop spatial
+    basis (1x1, 1x2, 2x2), and verifies:
+      1. Diagonal multi-slice Cauchy-Schwarz / transfer contraction slack:
+         C_{ii}(0) - |C_{ii}(dt)| >= 0 for all dt in {1, ..., L - 1}
+      2. Trace transfer contraction: Tr(C(0)) > |Tr(C(dt))| for all dt in {1, ..., L - 1}
+      3. Periodic Euclidean time-reflection symmetry: ||C(dt) - C(L - dt)^T||_max < 1e-14
+      4. Exact temporal-tree gauge-fixing invariance of C_{ij}(dt) across all dt.
+    """
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    u = cold_start_su3_4d(L, device)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    slices_unfixed: List[torch.Tensor] = []
+    slices_tree_fixed: List[torch.Tensor] = []
+
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+        u_sm = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
+        slices_unfixed.append(measure_spatial_3loop_basis_time_slices_4d(u_sm))
+
+        # Temporal-tree gauge fixing before spatial smearing and 3-loop evaluation
+        u_tree, _, _ = apply_temporal_axial_tree_gauge_fixing_4d(u)
+        u_tree_sm = apply_spatial_ape_geodesic_smearing_4d(
+            u_tree, alpha_smear=alpha_smear, n_steps=n_smear
+        )
+        slices_tree_fixed.append(measure_spatial_3loop_basis_time_slices_4d(u_tree_sm))
+
+    all_un = torch.stack(slices_unfixed, dim=0)     # (n_meas, L, 3)
+    all_fx = torch.stack(slices_tree_fixed, dim=0)  # (n_meas, L, 3)
+
+    delta_un = all_un - all_un.mean(dim=(0, 1), keepdim=True)
+    delta_fx = all_fx - all_fx.mean(dim=(0, 1), keepdim=True)
+
+    c_dt_mats: Dict[int, torch.Tensor] = {}
+    max_tree_gauge_corr_drift = 0.0
+
+    for dt in range(L):
+        shift_un = torch.roll(delta_un, shifts=-dt, dims=1)
+        shift_fx = torch.roll(delta_fx, shifts=-dt, dims=1)
+        c_un = torch.einsum("mti,mtj->ij", delta_un, shift_un) / (n_meas * L)
+        c_fx = torch.einsum("mti,mtj->ij", delta_fx, shift_fx) / (n_meas * L)
+        c_dt_mats[dt] = c_un
+        drift = float(torch.max(torch.abs(c_un - c_fx)).item())
+        max_tree_gauge_corr_drift = max(max_tree_gauge_corr_drift, drift)
+
+    c0 = c_dt_mats[0]
+    diag0 = torch.diagonal(c0)
+    trace0 = float(torch.trace(c0).item())
+
+    dt_summaries: List[Dict[str, Any]] = []
+    min_diag_contraction_slack = float("inf")
+    min_trace_contraction_slack = float("inf")
+    max_time_reflection_symm_err = 0.0
+
+    for dt in range(1, L):
+        c_dt = c_dt_mats[dt]
+        c_refl = c_dt_mats[L - dt].T
+        refl_err = float(torch.max(torch.abs(c_dt - c_refl)).item())
+        max_time_reflection_symm_err = max(max_time_reflection_symm_err, refl_err)
+
+        diag_dt = torch.diagonal(c_dt)
+        slacks = [float((diag0[i] - torch.abs(diag_dt[i])).item()) for i in range(3)]
+        min_diag_contraction_slack = min(min_diag_contraction_slack, min(slacks))
+
+        tr_dt = float(torch.trace(c_dt).item())
+        tr_slack = trace0 - abs(tr_dt)
+        min_trace_contraction_slack = min(min_trace_contraction_slack, tr_slack)
+
+        if dt <= L // 2:
+            dt_summaries.append(
+                {
+                    "dt": dt,
+                    "trace_c_dt": round(tr_dt, 10),
+                    "trace_contraction_slack": round(tr_slack, 10),
+                    "min_channel_contraction_slack": round(min(slacks), 10),
+                    "time_reflection_duality_err": refl_err,
+                }
+            )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "trace_c0": round(trace0, 10),
+        "dt_transfer_profile": dt_summaries,
+        "min_diag_contraction_slack": round(min_diag_contraction_slack, 10),
+        "min_trace_contraction_slack": round(min_trace_contraction_slack, 10),
+        "max_time_reflection_symm_err": max_time_reflection_symm_err,
+        "max_tree_gauge_correlator_drift": max_tree_gauge_corr_drift,
+        "multi_slice_contraction_verified": bool(
+            trace0 > 0.0
+            and min_diag_contraction_slack >= -1e-14
+            and min_trace_contraction_slack > 0.0
+            and max_time_reflection_symm_err < 1e-14
+            and max_tree_gauge_corr_drift < 1e-14
+        ),
+    }
+
+
+def measure_grand_phase7_tree_fubini_multi_slice_synthesis_4d(
+    L: int,
+    beta: float,
+    n_hits: int = 10,
+    alpha_smear: float = 0.18,
+    n_smear: int = 2,
+    n_therm: int = 10,
+    n_meas: int = 12,
+    eps: float = 0.22,
+    seed: int = 435,
+) -> Dict[str, Any]:
+    """
+    Executes the Grand Phase 7A-7D synthesis on 4D SU(3) lattice configurations:
+      1. Phase 7A: Temporal-axial spanning-tree gauge fixing U_0(t < L-1) -> I_3
+      2. Phase 7B: Parisi multi-hit single-link Fubini conditional variance reduction
+      3. Phase 7C: Multi-dt Euclidean time-slice transfer contraction C_{ij}(dt)
+      4. Phase 7D: Chained multi-hit + multi-slice contraction slack and tree-fixed 3-loop
+                   variational GEVP OS Gram invariance.
+    """
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    u = cold_start_su3_4d(L, device)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    # 1. Phase 7A & 7B on thermalized configuration
+    _, _, tree_diag = apply_temporal_axial_tree_gauge_fixing_4d(u)
+    parisi_res = measure_parisi_multi_hit_link_conditional_variance_reduction_4d(
+        u, beta=beta, n_hits=n_hits, eps=eps, seed=seed + 100
+    )
+
+    # 2. Phase 7C & 7D: Multi-dt transfer decay + tree-fixed GEVP OS Gram invariance
+    transfer_res = measure_multi_dt_transfer_decay_matrix_4d(
+        L=L,
+        beta=beta,
+        alpha_smear=alpha_smear,
+        n_smear=n_smear,
+        n_therm=2,
+        n_meas=n_meas,
+        eps=eps,
+        seed=seed + 200,
+    )
+
+    chained_slack = (
+        parisi_res["parisi_variance_reduction_slack"]
+        + transfer_res["min_trace_contraction_slack"]
+    )
+
+    all_ok = bool(
+        tree_diag["max_tree_link_identity_err"] < 1e-13
+        and tree_diag["max_closing_holonomy_err"] < 1e-13
+        and parisi_res["parisi_reduction_verified"]
+        and transfer_res["multi_slice_contraction_verified"]
+        and chained_slack > 0.0
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "max_tree_link_identity_err": tree_diag["max_tree_link_identity_err"],
+        "max_closing_holonomy_err": tree_diag["max_closing_holonomy_err"],
+        "parisi_variance_reduction_slack": parisi_res["parisi_variance_reduction_slack"],
+        "parisi_variance_ratio": parisi_res["variance_reduction_ratio"],
+        "trace_c0": transfer_res["trace_c0"],
+        "min_trace_contraction_slack": transfer_res["min_trace_contraction_slack"],
+        "max_time_reflection_symm_err": transfer_res["max_time_reflection_symm_err"],
+        "max_tree_gauge_correlator_drift": transfer_res["max_tree_gauge_correlator_drift"],
+        "chained_multi_hit_transfer_slack": round(chained_slack, 10),
+        "phase7d_quartet_verified": all_ok,
+    }

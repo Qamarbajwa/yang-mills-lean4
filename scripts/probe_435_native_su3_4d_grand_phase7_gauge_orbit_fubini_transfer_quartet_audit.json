@@ -1,0 +1,74 @@
+{
+  "probe_id": "probe_435_native_su3_4d_grand_phase7_gauge_orbit_fubini_transfer_quartet_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DWilsonGaugeOrbitFubiniTransferGrandQuartetCapstone",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 11.9126,
+  "grand_phase7_quartet_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "max_tree_link_identity_err": 1.2212877367568715e-15,
+      "max_closing_holonomy_err": 0.0,
+      "parisi_variance_reduction_slack": 0.00154674,
+      "parisi_variance_ratio": 0.863165,
+      "trace_c0": 0.0486513133,
+      "min_trace_contraction_slack": 0.0010666516,
+      "max_time_reflection_symm_err": 3.469446951953614e-18,
+      "max_tree_gauge_correlator_drift": 1.0408340855860843e-17,
+      "chained_multi_hit_transfer_slack": 0.0026133916,
+      "phase7d_quartet_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "max_tree_link_identity_err": 1.3323228033813722e-15,
+      "max_closing_holonomy_err": 0.0,
+      "parisi_variance_reduction_slack": 0.00046614,
+      "parisi_variance_ratio": 0.844444,
+      "trace_c0": 0.0098767033,
+      "min_trace_contraction_slack": 0.0005376005,
+      "max_time_reflection_symm_err": 8.673617379884035e-19,
+      "max_tree_gauge_correlator_drift": 4.336808689942018e-18,
+      "chained_multi_hit_transfer_slack": 0.0010037405,
+      "phase7d_quartet_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 6.0,
+      "max_tree_link_identity_err": 1.2222180058750256e-15,
+      "max_closing_holonomy_err": 0.0,
+      "parisi_variance_reduction_slack": 0.00052959,
+      "parisi_variance_ratio": 0.764787,
+      "trace_c0": 0.0088652643,
+      "min_trace_contraction_slack": 0.0004571169,
+      "max_time_reflection_symm_err": 1.734723475976807e-18,
+      "max_tree_gauge_correlator_drift": 5.204170427930421e-18,
+      "chained_multi_hit_transfer_slack": 0.0009867069,
+      "phase7d_quartet_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "max_tree_link_identity_err": 1.998403637889491e-15,
+      "max_closing_holonomy_err": 0.0,
+      "parisi_variance_reduction_slack": 0.00046603,
+      "parisi_variance_ratio": 0.796132,
+      "trace_c0": 0.0056849527,
+      "min_trace_contraction_slack": 5.36913e-05,
+      "max_time_reflection_symm_err": 4.336808689942018e-19,
+      "max_tree_gauge_correlator_drift": 1.734723475976807e-18,
+      "chained_multi_hit_transfer_slack": 0.0005197213,
+      "phase7d_quartet_verified": true
+    }
+  ],
+  "all_phase7d_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "9045b05e18afac3b1cdab2f527406f520960dcc654aa701f4271b64777f8700e"
+}

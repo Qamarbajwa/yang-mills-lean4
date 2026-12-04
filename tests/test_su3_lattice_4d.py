@@ -370,3 +370,33 @@ def test_parisi_multi_hit_link_conditional_variance_reduction_4d() -> None:
     assert res["parisi_variance_reduction_slack"] > 0.0
     assert res["conditional_residual_sq_mean"] > 0.0
     assert res["parisi_reduction_verified"] is True
+
+
+def test_multi_dt_transfer_decay_matrix_contraction_and_tree_invariance_4d() -> None:
+    from ymmg.su3_lattice_4d import measure_multi_dt_transfer_decay_matrix_4d
+
+    res = measure_multi_dt_transfer_decay_matrix_4d(
+        L=4, beta=5.6, alpha_smear=0.18, n_smear=2, n_therm=4, n_meas=8, seed=1616
+    )
+    assert res["trace_c0"] > 0.0
+    assert res["min_diag_contraction_slack"] >= -1e-14
+    assert res["min_trace_contraction_slack"] > 0.0
+    assert res["max_time_reflection_symm_err"] < 1e-14
+    assert res["max_tree_gauge_correlator_drift"] < 1e-14
+    assert res["multi_slice_contraction_verified"] is True
+
+
+def test_grand_phase7_tree_fubini_multi_slice_synthesis_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_grand_phase7_tree_fubini_multi_slice_synthesis_4d,
+    )
+
+    res = measure_grand_phase7_tree_fubini_multi_slice_synthesis_4d(
+        L=4, beta=5.6, n_hits=8, alpha_smear=0.18, n_smear=2, n_therm=4, n_meas=6, seed=1717
+    )
+    assert res["max_tree_link_identity_err"] < 1e-13
+    assert res["max_closing_holonomy_err"] < 1e-13
+    assert res["parisi_variance_reduction_slack"] > 0.0
+    assert res["min_trace_contraction_slack"] > 0.0
+    assert res["chained_multi_hit_transfer_slack"] > 0.0
+    assert res["phase7d_quartet_verified"] is True

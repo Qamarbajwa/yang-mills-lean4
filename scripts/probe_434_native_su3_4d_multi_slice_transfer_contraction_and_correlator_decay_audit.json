@@ -1,0 +1,129 @@
+{
+  "probe_id": "probe_434_native_su3_4d_multi_slice_transfer_contraction_and_correlator_decay_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DWilsonMultiSliceTransferContractionAndCorrelatorDecayBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 14.9448,
+  "multi_slice_transfer_decay_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "trace_c0": 0.0234907298,
+      "dt_transfer_profile": [
+        {
+          "dt": 1,
+          "trace_c_dt": 0.0185800214,
+          "trace_contraction_slack": 0.0049107084,
+          "min_channel_contraction_slack": 0.0009767303,
+          "time_reflection_duality_err": 1.734723475976807e-18
+        },
+        {
+          "dt": 2,
+          "trace_c_dt": 0.0215595076,
+          "trace_contraction_slack": 0.0019312222,
+          "min_channel_contraction_slack": 0.0003089538,
+          "time_reflection_duality_err": 8.673617379884035e-19
+        }
+      ],
+      "min_diag_contraction_slack": 0.0003089538,
+      "min_trace_contraction_slack": 0.0019312222,
+      "max_time_reflection_symm_err": 1.734723475976807e-18,
+      "max_tree_gauge_correlator_drift": 4.336808689942018e-18,
+      "multi_slice_contraction_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "trace_c0": 0.0052793511,
+      "dt_transfer_profile": [
+        {
+          "dt": 1,
+          "trace_c_dt": 0.0044354686,
+          "trace_contraction_slack": 0.0008438825,
+          "min_channel_contraction_slack": 6.67336e-05,
+          "time_reflection_duality_err": 4.336808689942018e-19
+        },
+        {
+          "dt": 2,
+          "trace_c_dt": 0.004331841,
+          "trace_contraction_slack": 0.0009475101,
+          "min_channel_contraction_slack": 9.99658e-05,
+          "time_reflection_duality_err": 1.0842021724855044e-19
+        }
+      ],
+      "min_diag_contraction_slack": 6.67336e-05,
+      "min_trace_contraction_slack": 0.0008438825,
+      "max_time_reflection_symm_err": 4.336808689942018e-19,
+      "max_tree_gauge_correlator_drift": 8.673617379884035e-19,
+      "multi_slice_contraction_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 6.0,
+      "trace_c0": 0.0052888004,
+      "dt_transfer_profile": [
+        {
+          "dt": 1,
+          "trace_c_dt": 0.0048238867,
+          "trace_contraction_slack": 0.0004649137,
+          "min_channel_contraction_slack": 2.86353e-05,
+          "time_reflection_duality_err": 4.336808689942018e-19
+        },
+        {
+          "dt": 2,
+          "trace_c_dt": 0.0050605646,
+          "trace_contraction_slack": 0.0002282358,
+          "min_channel_contraction_slack": 9.2039e-06,
+          "time_reflection_duality_err": 1.0842021724855044e-19
+        }
+      ],
+      "min_diag_contraction_slack": 9.2039e-06,
+      "min_trace_contraction_slack": 0.0002282358,
+      "max_time_reflection_symm_err": 4.336808689942018e-19,
+      "max_tree_gauge_correlator_drift": 2.168404344971009e-18,
+      "multi_slice_contraction_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "trace_c0": 0.0044042171,
+      "dt_transfer_profile": [
+        {
+          "dt": 1,
+          "trace_c_dt": 0.0042519627,
+          "trace_contraction_slack": 0.0001522544,
+          "min_channel_contraction_slack": 5.7453e-06,
+          "time_reflection_duality_err": 4.336808689942018e-19
+        },
+        {
+          "dt": 2,
+          "trace_c_dt": 0.0042278099,
+          "trace_contraction_slack": 0.0001764072,
+          "min_channel_contraction_slack": 7.4909e-06,
+          "time_reflection_duality_err": 8.673617379884035e-19
+        },
+        {
+          "dt": 3,
+          "trace_c_dt": 0.0041890245,
+          "trace_contraction_slack": 0.0002151926,
+          "min_channel_contraction_slack": 9.9896e-06,
+          "time_reflection_duality_err": 0.0
+        }
+      ],
+      "min_diag_contraction_slack": 5.7453e-06,
+      "min_trace_contraction_slack": 0.0001522544,
+      "max_time_reflection_symm_err": 8.673617379884035e-19,
+      "max_tree_gauge_correlator_drift": 2.6020852139652106e-18,
+      "multi_slice_contraction_verified": true
+    }
+  ],
+  "all_transfer_checks_pass": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "0e8b825c7cd3f0f4d6d961fe2fbbbf94d766f47c0d058b67335f32ade1604ce6"
+}
