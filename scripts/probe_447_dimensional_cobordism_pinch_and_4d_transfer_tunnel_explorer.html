@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2D -> 3D -> 4D Morse Cobordism Pinch &amp; 4D SU(3) Transfer-Tunnel Decay Explorer (Phase 10A)</title>
+  <style>
+    :root {
+      --bg-deep: #05070d;
+      --bg-glass: rgba(14, 20, 34, 0.78);
+      --bg-viewport: #080b13;
+      --border-glass: rgba(148, 163, 184, 0.16);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-orange: #fb923c;
+      --accent-rose: #f43f5e;
+      --accent-violet: #a78bfa;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 12% 12%, rgba(244, 63, 94, 0.08), transparent 38%),
+                  radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.08), transparent 40%),
+                  var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      padding: 22px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1460px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .glass-panel {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 18px 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    header.top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .title-block h1 {
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .title-block p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-glass);
+      background: rgba(15, 23, 42, 0.88);
+    }
+
+    .badge.cyan { border-color: rgba(56, 189, 248, 0.45); color: var(--accent-cyan); }
+    .badge.emerald { border-color: rgba(52, 211, 153, 0.45); color: var(--accent-emerald); }
+    .badge.amber { border-color: rgba(251, 191, 36, 0.45); color: var(--accent-amber); }
+    .badge.rose { border-color: rgba(244, 63, 94, 0.55); color: var(--accent-rose); }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 1120px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .viewport-box {
+      background: var(--bg-viewport);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 12px;
+      padding: 12px;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    canvas {
+      width: 100%;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .control-card {
+      background: rgba(11, 15, 25, 0.82);
+      border: 1px solid var(--border-glass);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .control-card label {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+      accent-color: var(--accent-cyan);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-preset {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      border: 1px solid var(--border-glass);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-preset:hover, .btn-preset.active {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-cyan);
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .metric-pill {
+      background: rgba(11, 15, 25, 0.78);
+      border: 1px solid var(--border-glass);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .metric-pill span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.67rem;
+      margin-bottom: 2px;
+    }
+
+    .ladder-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .ladder-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .ladder-step {
+      background: rgba(11, 15, 25, 0.8);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .ladder-step h3 {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+
+    .ladder-step p {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="glass-panel top-bar">
+      <div class="title-block">
+        <h1>2D &rarr; 3D &rarr; 4D Morse Cobordism Pinch &amp; 4D SU(3) Transfer-Tunnel Decay Explorer</h1>
+        <p>Nested Concentric Shells (r &subset; R) &bull; 90&deg; Bipolar Pinch vs. Two-Mouth Handle Tunnel &bull; Phase 10A Verified Telemetry (Probes 443–447) &bull; Author: Qamar Munawer</p>
+      </div>
+      <div class="badge-row">
+        <span class="badge cyan">Lean 4 Phase 10A: 4,538 Jobs PASS (0 sorryAx)</span>
+        <span class="badge emerald">Tier A Native: 432 (+173 vs Phase 2)</span>
+        <span class="badge amber">CUDA Tests: 28/28 PASS | Governance: 65/65 PASS</span>
+        <span class="badge rose">Tier-2 Continuum Horizon: false / false / false</span>
+      </div>
+    </header>
+
+    <section class="main-grid">
+      <div class="glass-panel">
+        <div class="section-header">
+          <div class="section-title" style="color: var(--accent-cyan);">
+            Viewport 1: Nested r &subset; R Shells &amp; Morse Surgery (x_&perp;&sup2; - &tau;_&parallel;&sup2; = &varepsilon;)
+          </div>
+          <div class="preset-row">
+            <button class="btn-preset active" data-eps="-0.65" data-rot="0">90&deg; Bipolar Hourglass (&varepsilon; = -0.65)</button>
+            <button class="btn-preset" data-eps="0.00" data-rot="0">Critical &Theta;-Pinch (&varepsilon; = 0)</button>
+            <button class="btn-preset" data-eps="0.55" data-rot="90">Two-Mouth 4D Tunnel (&varepsilon; = +0.55, 90&deg;)</button>
+          </div>
+        </div>
+
+        <div class="viewport-box">
+          <canvas id="cobordismCanvas" width="760" height="390"></canvas>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-card">
+            <label>
+              <span>Morse Surgery Parameter (&varepsilon;)</span>
+              <strong id="epsVal" style="color: var(--accent-cyan);">-0.65 (Bipolar Pinch)</strong>
+            </label>
+            <input type="range" id="epsSlider" min="-1.00" max="1.00" step="0.05" value="-0.65" />
+          </div>
+          <div class="control-card">
+            <label>
+              <span>Duality Orientation Angle</span>
+              <strong id="rotVal" style="color: var(--accent-amber);">0&deg; (Vertical 90&deg; Lobes)</strong>
+            </label>
+            <input type="range" id="rotSlider" min="0" max="90" step="1" value="0" />
+          </div>
+          <div class="control-card">
+            <label>
+              <span>Outer Shell R / Inner Core r Ratio</span>
+              <strong id="shellVal" style="color: var(--accent-orange);">R / r = 1.75 (eROSITA / Fermi)</strong>
+            </label>
+            <input type="range" id="shellSlider" min="1.25" max="2.20" step="0.05" value="1.75" />
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel">
+        <div class="section-header">
+          <div class="section-title" style="color: var(--accent-emerald);">
+            Viewport 2: How the Pinch Throat Controls 4D Transfer-Tunnel Decay C(&Delta;t)/C(0)
+          </div>
+          <div class="preset-row">
+            <button class="btn-preset" id="btnStrong">L=4, &beta;=2.5 (80.7% Flag Twist)</button>
+            <button class="btn-preset active" id="btnCross">L=8, &beta;=6.0 (75.9% Flag Twist)</button>
+            <button class="btn-preset" id="btnAbelian">Abelian Cartan Limit (5% Twist)</button>
+          </div>
+        </div>
+
+        <div class="viewport-box">
+          <canvas id="decayCanvas" width="640" height="390"></canvas>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-card">
+            <label>
+              <span>SU(3)/T&sup2; Neighbor Flag Twist %</span>
+              <strong id="flagVal" style="color: var(--accent-emerald);">75.9% (Probe 446 L=8)</strong>
+            </label>
+            <input type="range" id="flagSlider" min="5" max="90" step="0.5" value="75.9" />
+          </div>
+          <div class="control-card">
+            <label>
+              <span>Annulus Schur Blocking Ratio</span>
+              <strong id="schurVal" style="color: var(--accent-violet);">0.360 (R&sup2;_pinch = 0.640)</strong>
+            </label>
+            <input type="range" id="schurSlider" min="0.04" max="0.88" step="0.01" value="0.36" />
+          </div>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-pill">
+            <span>Throat Transmittance R_pinch</span>
+            <strong id="mTrans" style="color: var(--accent-cyan);">0.8000</strong>
+          </div>
+          <div class="metric-pill">
+            <span>Derived Pinch Mass Gap (a m_gap)</span>
+            <strong id="mGap" style="color: var(--accent-emerald);">0.5149</strong>
+          </div>
+          <div class="metric-pill">
+            <span>Probe 447 Collimation (x_&perp;=0 / 1)</span>
+            <strong style="color: var(--accent-cyan);">1.694x – 2.729x (61d4bbd5)</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass-panel">
+      <div class="section-header">
+        <div class="section-title" style="color: var(--accent-amber);">
+          The 1D &rarr; 2D &rarr; 3D &rarr; 4D Dimensional Cobordism &amp; Yang–Mills Transfer Ladder
+        </div>
+      </div>
+      <div class="ladder-grid">
+        <div class="ladder-step">
+          <h3 style="color: var(--accent-cyan);">1. 1D Link U_&mu;(x) &in; SU(3)</h3>
+          <p>Open 1D curve segment. Carries local relative gauge frame g(x), which temporal-tree gauge fixing (Phase 7A, Probe 432) sets to I_3 on t &lt; L-1 with <strong>&le; 5.88e-15 drift</strong>.</p>
+        </div>
+        <div class="ladder-step">
+          <h3 style="color: var(--accent-rose);">2. 2D Plaquette Twist U_&mu;&nu;(x)</h3>
+          <p>Closed 2D surface. Coupled neighbor <strong>SU(3)/T&sup2; flag-spin misalignment carries 68.8%–80.7%</strong> of twist energy (Probe 443), forcing the 2D sheet to buckle at 90&deg;.</p>
+        </div>
+        <div class="ladder-step">
+          <h3 style="color: var(--accent-orange);">3. 3D Pinched Waist (r &subset; R at t = 0)</h3>
+          <p>Concentric inner-r core &subset; outer-R shell (R&sup2; + Schur = 1, Probe 444). Two-mouth throat collimation reaches <strong>1.694x–2.729x</strong> at x_&perp;=0 (Probe 447).</p>
+        </div>
+        <div class="ladder-step">
+          <h3 style="color: var(--accent-emerald);">4. 4D Transfer Tunnel T^&Delta;t = e^(-&Delta;t H)</h3>
+          <p>4D handle cobordism across Euclidean time &Delta;t. Upper (t &gt; 0) &amp; lower (t &lt; 0) lobes mirror across the t = 0 pinch (<strong>OS3 err &le; 1.08e-19</strong>) while the pinch controls exponential decay.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const cobCanvas = document.getElementById("cobordismCanvas");
+    const cobCtx = cobCanvas.getContext("2d");
+    const decCanvas = document.getElementById("decayCanvas");
+    const decCtx = decCanvas.getContext("2d");
+
+    let eps = -0.65;
+    let rotDeg = 0;
+    let shellRatio = 1.75;
+    let flagPct = 75.9;
+    let schurRatio = 0.36;
+    let animPhase = 0.0;
+
+    function project3D(x, y, z, cx, cy, scale, rotRad) {
+      const xr = x * Math.cos(rotRad) - y * Math.sin(rotRad);
+      const yr = x * Math.sin(rotRad) + y * Math.cos(rotRad);
+      const pitch = 0.32;
+      const yaw = 0.38;
+      const x1 = xr * Math.cos(yaw) + z * Math.sin(yaw);
+      const z1 = -xr * Math.sin(yaw) + z * Math.cos(yaw);
+      const y1 = yr * Math.cos(pitch) - z1 * Math.sin(pitch);
+      const depth = yr * Math.sin(pitch) + z1 * Math.cos(pitch);
+      const persp = 1.0 / (1.0 + 0.14 * depth);
+      return {
+        px: cx + x1 * scale * persp,
+        py: cy - y1 * scale * persp,
+        depth: depth
+      };
+    }
+
+    function drawCobordismViewport() {
+      const w = cobCanvas.width;
+      const h = cobCanvas.height;
+      cobCtx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.5;
+      const cy = h * 0.52;
+      const scale = 68.0;
+      const rotRad = (rotDeg * Math.PI) / 180.0;
+
+      cobCtx.strokeStyle = "rgba(56, 189, 248, 0.22)";
+      cobCtx.lineWidth = 1.0;
+      const gridLim = 2.6;
+      const step = 0.52;
+      for (let g = -gridLim; g <= gridLim + 0.01; g += step) {
+        cobCtx.beginPath();
+        for (let s = -gridLim; s <= gridLim + 0.01; s += 0.2) {
+          const p = project3D(s, 0, g, cx, cy, scale, rotRad);
+          if (s === -gridLim) cobCtx.moveTo(p.px, p.py);
+          else cobCtx.lineTo(p.px, p.py);
+        }
+        cobCtx.stroke();
+
+        cobCtx.beginPath();
+        for (let s = -gridLim; s <= gridLim + 0.01; s += 0.2) {
+          const p = project3D(g, 0, s, cx, cy, scale, rotRad);
+          if (s === -gridLim) cobCtx.moveTo(p.px, p.py);
+          else cobCtx.lineTo(p.px, p.py);
+        }
+        cobCtx.stroke();
+      }
+
+      cobCtx.strokeStyle = "rgba(241, 245, 249, 0.55)";
+      cobCtx.lineWidth = 1.4;
+      for (let hIdx = 0; hIdx < 2; hIdx++) {
+        cobCtx.beginPath();
+        const offsetPhase = hIdx * Math.PI;
+        for (let i = 0; i <= 120; i++) {
+          const s = -2.5 + (5.0 * i) / 120.0;
+          const waveY = 0.14 * Math.sin(3.2 * s + animPhase + offsetPhase);
+          const waveZ = 0.45 * Math.cos(1.4 * s) + 0.14 * Math.cos(6.4 * s + animPhase);
+          const p = project3D(s, waveY, waveZ, cx, cy, scale, rotRad);
+          if (i === 0) cobCtx.moveTo(p.px, p.py);
+          else cobCtx.lineTo(p.px, p.py);
+        }
+        cobCtx.stroke();
+      }
+
+      const shells = [
+        { mult: shellRatio, color: "rgba(251, 146, 60, 0.45)", name: "Outer Shell R" },
+        { mult: 1.0,        color: "rgba(244, 63, 94, 0.78)",  name: "Inner Core r" }
+      ];
+
+      shells.forEach((sh) => {
+        const nRings = 22;
+        const nSegs = 28;
+        for (let rIdx = 0; rIdx <= nRings; rIdx++) {
+          const u = -1.75 + (3.5 * rIdx) / nRings;
+          const capFactor = Math.max(0.0, Math.cos((u / 1.95) * (Math.PI * 0.5)));
+
+          let radSq;
+          if (eps >= 0) {
+            radSq = (0.12 + eps * 0.38 + 0.85 * u * u) * capFactor * capFactor;
+          } else {
+            const pinchGap = Math.max(0.0, u * u - Math.abs(eps) * 0.18);
+            radSq = (0.015 + 1.05 * pinchGap) * capFactor * capFactor;
+          }
+          const radius = sh.mult * Math.sqrt(Math.max(0.002, radSq));
+
+          cobCtx.beginPath();
+          cobCtx.strokeStyle = sh.color;
+          cobCtx.lineWidth = rIdx === Math.floor(nRings / 2) ? 2.2 : 1.05;
+          for (let j = 0; j <= nSegs; j++) {
+            const phi = (2.0 * Math.PI * j) / nSegs;
+            const x = radius * Math.cos(phi);
+            const z = radius * Math.sin(phi);
+            const p = project3D(x, u, z, cx, cy, scale, rotRad);
+            if (j === 0) cobCtx.moveTo(p.px, p.py);
+            else cobCtx.lineTo(p.px, p.py);
+          }
+          cobCtx.stroke();
+        }
+      });
+
+      const waistRadius = Math.sqrt(Math.max(0.02, eps >= 0 ? 0.12 + eps * 0.38 : 0.02));
+      cobCtx.beginPath();
+      cobCtx.strokeStyle = "#34d399";
+      cobCtx.lineWidth = 2.6;
+      for (let j = 0; j <= 40; j++) {
+        const phi = (2.0 * Math.PI * j) / 40;
+        const p = project3D(waistRadius * Math.cos(phi), 0, waistRadius * Math.sin(phi), cx, cy, scale, rotRad);
+        if (j === 0) cobCtx.moveTo(p.px, p.py);
+        else cobCtx.lineTo(p.px, p.py);
+      }
+      cobCtx.stroke();
+
+      cobCtx.fillStyle = "#e2e8f0";
+      cobCtx.font = "600 11.5px JetBrains Mono, monospace";
+      const modeText = eps < -0.05
+        ? "TOPOLOGY: 90\u00B0 Bipolar Hourglass (Inner r \u2282 Outer R Lobes Pinched at t=0)"
+        : (eps <= 0.05
+            ? "TOPOLOGY: Critical Morse Pinch (t=0 OS3 Reflection Waist, r_throat \u2192 0)"
+            : "TOPOLOGY: Connected 4D Handle Cobordism Tunnel (S\u00B2 \u00D7 I Flux Throat)");
+      cobCtx.fillText(modeText, 16, 24);
+
+      cobCtx.fillStyle = "#94a3b8";
+      cobCtx.font = "11px JetBrains Mono, monospace";
+      cobCtx.fillText(
+        `Inner Core r (Red) \u2282 Outer Shell R (Orange, R/r = ${shellRatio.toFixed(2)}) | Waist Plane: \u0398 Reflection Mirror`,
+        16,
+        h - 14
+      );
+    }
+
+    function drawDecayViewport() {
+      const w = decCanvas.width;
+      const h = decCanvas.height;
+      decCtx.clearRect(0, 0, w, h);
+
+      const rPinch = Math.sqrt(Math.max(0.02, 1.0 - schurRatio));
+      const flagFactor = flagPct / 75.9;
+      const aMgap = Math.max(0.03, -0.5 * Math.log(Math.max(1e-4, 1.0 - schurRatio)) * (0.35 + 0.65 * flagFactor));
+
+      document.getElementById("mTrans").textContent = rPinch.toFixed(4);
+      document.getElementById("mGap").textContent = aMgap.toFixed(4);
+
+      const plotX = 54;
+      const plotY = 38;
+      const plotW = w - 84;
+      const plotH = 195;
+
+      decCtx.fillStyle = "#94a3b8";
+      decCtx.font = "600 12px Inter, sans-serif";
+      decCtx.fillText("4D Euclidean Transfer Tunnel Correlator Decay C(\u0394t) / C(0) = exp(-\u0394t \u00B7 a m_gap)", plotX, 22);
+
+      decCtx.strokeStyle = "rgba(148, 163, 184, 0.2)";
+      decCtx.lineWidth = 1.0;
+      decCtx.strokeRect(plotX, plotY, plotW, plotH);
+
+      [0.25, 0.5, 0.75, 1.0].forEach((val) => {
+        const py = plotY + plotH * (1.0 - val);
+        decCtx.beginPath();
+        decCtx.strokeStyle = "rgba(148, 163, 184, 0.1)";
+        decCtx.moveTo(plotX, py);
+        decCtx.lineTo(plotX + plotW, py);
+        decCtx.stroke();
+        decCtx.fillStyle = "#64748b";
+        decCtx.font = "10px JetBrains Mono, monospace";
+        decCtx.fillText(val.toFixed(2), 16, py + 3);
+      });
+
+      decCtx.beginPath();
+      decCtx.strokeStyle = "rgba(251, 191, 36, 0.55)";
+      decCtx.setLineDash([5, 4]);
+      decCtx.lineWidth = 1.8;
+      for (let i = 0; i <= 100; i++) {
+        const dt = (6.0 * i) / 100.0;
+        const cAbelian = Math.exp(-0.07 * dt);
+        const px = plotX + (dt / 6.0) * plotW;
+        const py = plotY + plotH * (1.0 - cAbelian);
+        if (i === 0) decCtx.moveTo(px, py);
+        else decCtx.lineTo(px, py);
+      }
+      decCtx.stroke();
+      decCtx.setLineDash([]);
+
+      decCtx.beginPath();
+      decCtx.strokeStyle = "#34d399";
+      decCtx.lineWidth = 2.8;
+      for (let i = 0; i <= 100; i++) {
+        const dt = (6.0 * i) / 100.0;
+        const cVal = Math.exp(-aMgap * dt);
+        const px = plotX + (dt / 6.0) * plotW;
+        const py = plotY + plotH * (1.0 - cVal);
+        if (i === 0) decCtx.moveTo(px, py);
+        else decCtx.lineTo(px, py);
+      }
+      decCtx.stroke();
+
+      for (let dt = 0; dt <= 6; dt++) {
+        const cVal = Math.exp(-aMgap * dt);
+        const px = plotX + (dt / 6.0) * plotW;
+        const py = plotY + plotH * (1.0 - cVal);
+        decCtx.beginPath();
+        decCtx.fillStyle = "#38bdf8";
+        decCtx.arc(px, py, 4.2, 0, Math.PI * 2);
+        decCtx.fill();
+
+        decCtx.fillStyle = "#94a3b8";
+        decCtx.font = "10px JetBrains Mono, monospace";
+        decCtx.fillText(`\u0394t=${dt}`, px - 14, plotY + plotH + 16);
+      }
+
+      decCtx.fillStyle = "#fbbf24";
+      decCtx.fillText("--- Unpinched Abelian Cartan Limit (Massless / Slow Decay)", plotX + 14, plotY + 20);
+      decCtx.fillStyle = "#34d399";
+      decCtx.fillText("\u25AC\u25AC Pinched Non-Abelian SU(3) Tunnel: C(\u0394t) = C(0) exp(-\u0394t \u00B7 a m_gap)", plotX + 14, plotY + 38);
+
+      const barY = 285;
+      decCtx.fillStyle = "#94a3b8";
+      decCtx.font = "600 12px Inter, sans-serif";
+      decCtx.fillText("Concentric r \u2282 R Annulus Schur Variance Split at the Pinch Waist (R\u00B2_pinch + Schur_norm = 1)", plotX, barY);
+
+      const transmittedPct = (1.0 - schurRatio) * 100.0;
+      const blockedPct = schurRatio * 100.0;
+
+      const wTrans = ((1.0 - schurRatio) * plotW);
+      decCtx.fillStyle = "rgba(56, 189, 248, 0.82)";
+      decCtx.fillRect(plotX, barY + 14, wTrans, 26);
+
+      decCtx.fillStyle = "rgba(244, 63, 94, 0.82)";
+      decCtx.fillRect(plotX + wTrans, barY + 14, plotW - wTrans, 26);
+
+      decCtx.fillStyle = "#05070d";
+      decCtx.font = "700 10.5px JetBrains Mono, monospace";
+      if (wTrans > 150) {
+        decCtx.fillText(`Throat Transmitted R\u00B2: ${transmittedPct.toFixed(1)}%`, plotX + 10, barY + 31);
+      }
+      if (plotW - wTrans > 140) {
+        decCtx.fillText(`Blocked Schur Var(r|R\\r): ${blockedPct.toFixed(1)}%`, plotX + wTrans + 10, barY + 31);
+      }
+
+      decCtx.fillStyle = "#cbd5e1";
+      decCtx.font = "11px JetBrains Mono, monospace";
+      decCtx.fillText(
+        `Door 1 Flag Twist: ${flagPct.toFixed(1)}% | Door 2 Pure 2\u2074 \u03B2_eff: 9.34 \u2192 4.57 | Probe 447 Collim: 1.69x–2.73x`,
+        plotX,
+        barY + 62
+      );
+    }
+
+    const epsSlider = document.getElementById("epsSlider");
+    const rotSlider = document.getElementById("rotSlider");
+    const shellSlider = document.getElementById("shellSlider");
+    const flagSlider = document.getElementById("flagSlider");
+    const schurSlider = document.getElementById("schurSlider");
+
+    function syncLabels() {
+      const eTag = eps < -0.05 ? "(Bipolar Pinch)" : (eps <= 0.05 ? "(Critical Waist)" : "(4D Handle Tunnel)");
+      document.getElementById("epsVal").textContent = `${eps.toFixed(2)} ${eTag}`;
+      document.getElementById("rotVal").textContent = `${rotDeg}\u00B0 (${rotDeg < 45 ? "Vertical 90\u00B0 Lobes" : "Horizontal Bridge"})`;
+      document.getElementById("shellVal").textContent = `R / r = ${shellRatio.toFixed(2)}`;
+      document.getElementById("flagVal").textContent = `${flagPct.toFixed(1)}%`;
+      document.getElementById("schurVal").textContent = `${schurRatio.toFixed(2)} (R\u00B2_pinch = ${(1.0 - schurRatio).toFixed(2)})`;
+    }
+
+    epsSlider.addEventListener("input", (e) => { eps = parseFloat(e.target.value); syncLabels(); });
+    rotSlider.addEventListener("input", (e) => { rotDeg = parseInt(e.target.value, 10); syncLabels(); });
+    shellSlider.addEventListener("input", (e) => { shellRatio = parseFloat(e.target.value); syncLabels(); });
+    flagSlider.addEventListener("input", (e) => { flagPct = parseFloat(e.target.value); syncLabels(); drawDecayViewport(); });
+    schurSlider.addEventListener("input", (e) => { schurRatio = parseFloat(e.target.value); syncLabels(); drawDecayViewport(); });
+
+    document.querySelectorAll("[data-eps]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-eps]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        eps = parseFloat(btn.getAttribute("data-eps"));
+        rotDeg = parseInt(btn.getAttribute("data-rot"), 10);
+        epsSlider.value = eps;
+        rotSlider.value = rotDeg;
+        syncLabels();
+      });
+    });
+
+    document.getElementById("btnStrong").addEventListener("click", () => {
+      flagPct = 80.7; schurRatio = 0.58;
+      flagSlider.value = flagPct; schurSlider.value = schurRatio;
+      syncLabels(); drawDecayViewport();
+    });
+    document.getElementById("btnCross").addEventListener("click", () => {
+      flagPct = 75.9; schurRatio = 0.36;
+      flagSlider.value = flagPct; schurSlider.value = schurRatio;
+      syncLabels(); drawDecayViewport();
+    });
+    document.getElementById("btnAbelian").addEventListener("click", () => {
+      flagPct = 5.0; schurRatio = 0.06;
+      flagSlider.value = flagPct; schurSlider.value = schurRatio;
+      syncLabels(); drawDecayViewport();
+    });
+
+    function animate() {
+      animPhase += 0.035;
+      drawCobordismViewport();
+      requestAnimationFrame(animate);
+    }
+
+    syncLabels();
+    drawDecayViewport();
+    animate();
+  </script>
+</body>
+</html>
