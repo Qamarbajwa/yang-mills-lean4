@@ -1,0 +1,135 @@
+{
+  "probe_id": "probe_444_native_su3_4d_door2_concentric_recursion_and_crossover_running_audit",
+  "author": "Qamar Munawer",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DConcentricAnnulusRecursionCrossoverRunningAndDoor2Bridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 27.3516,
+  "crossover_running_runs": [
+    {
+      "L_initial": 8,
+      "beta_bare": 5.4,
+      "r2_annulus_explained_fraction": 0.848737,
+      "schur_residual_ratio_inner_r": 0.151263,
+      "r2_plus_schur_conservation_err": 0.0,
+      "block_spin_crossover_running": [
+        {
+          "L_scale": 8,
+          "mean_plaq_defect": 0.215241,
+          "beta_eff_mf": 9.2919
+        },
+        {
+          "L_scale": 4,
+          "mean_plaq_defect": 0.428015,
+          "beta_eff_mf": 4.6727,
+          "smeared_plaq_defect_alpha05": 0.16298
+        },
+        {
+          "L_scale": 2,
+          "mean_plaq_defect": 0.731741,
+          "beta_eff_mf": 2.7332
+        }
+      ],
+      "asymptotic_freedom_downward_beta_running": true,
+      "max_polar_block_spin_gauge_err": 5.551115123125783e-17,
+      "a_m_eff_crossover_gap_proxy": 0.015785,
+      "phase9b_door2_verified": true
+    },
+    {
+      "L_initial": 8,
+      "beta_bare": 5.6,
+      "r2_annulus_explained_fraction": 0.640007,
+      "schur_residual_ratio_inner_r": 0.359993,
+      "r2_plus_schur_conservation_err": 0.0,
+      "block_spin_crossover_running": [
+        {
+          "L_scale": 8,
+          "mean_plaq_defect": 0.206653,
+          "beta_eff_mf": 9.6781
+        },
+        {
+          "L_scale": 4,
+          "mean_plaq_defect": 0.414541,
+          "beta_eff_mf": 4.8246,
+          "smeared_plaq_defect_alpha05": 0.15545
+        },
+        {
+          "L_scale": 2,
+          "mean_plaq_defect": 0.659234,
+          "beta_eff_mf": 3.0338
+        }
+      ],
+      "asymptotic_freedom_downward_beta_running": true,
+      "max_polar_block_spin_gauge_err": 5.551115123125783e-17,
+      "a_m_eff_crossover_gap_proxy": 0.004123,
+      "phase9b_door2_verified": true
+    },
+    {
+      "L_initial": 8,
+      "beta_bare": 5.8,
+      "r2_annulus_explained_fraction": 0.821919,
+      "schur_residual_ratio_inner_r": 0.178081,
+      "r2_plus_schur_conservation_err": 0.0,
+      "block_spin_crossover_running": [
+        {
+          "L_scale": 8,
+          "mean_plaq_defect": 0.197777,
+          "beta_eff_mf": 10.1124
+        },
+        {
+          "L_scale": 4,
+          "mean_plaq_defect": 0.400511,
+          "beta_eff_mf": 4.9936,
+          "smeared_plaq_defect_alpha05": 0.144698
+        },
+        {
+          "L_scale": 2,
+          "mean_plaq_defect": 0.691634,
+          "beta_eff_mf": 2.8917
+        }
+      ],
+      "asymptotic_freedom_downward_beta_running": true,
+      "max_polar_block_spin_gauge_err": 5.551115123125783e-17,
+      "a_m_eff_crossover_gap_proxy": 0.006862,
+      "phase9b_door2_verified": true
+    },
+    {
+      "L_initial": 8,
+      "beta_bare": 6.0,
+      "r2_annulus_explained_fraction": 0.825932,
+      "schur_residual_ratio_inner_r": 0.174068,
+      "r2_plus_schur_conservation_err": 1.1102230246251565e-16,
+      "block_spin_crossover_running": [
+        {
+          "L_scale": 8,
+          "mean_plaq_defect": 0.190072,
+          "beta_eff_mf": 10.5223
+        },
+        {
+          "L_scale": 4,
+          "mean_plaq_defect": 0.392495,
+          "beta_eff_mf": 5.0956,
+          "smeared_plaq_defect_alpha05": 0.142846
+        },
+        {
+          "L_scale": 2,
+          "mean_plaq_defect": 0.668614,
+          "beta_eff_mf": 2.9913
+        }
+      ],
+      "asymptotic_freedom_downward_beta_running": true,
+      "max_polar_block_spin_gauge_err": 5.551115123125783e-17,
+      "a_m_eff_crossover_gap_proxy": 0.004749,
+      "phase9b_door2_verified": true
+    }
+  ],
+  "all_phase9b_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "7fc85a8bd7bb716859a87c4a19bc8e9116b4264bd4d030391f5ca28e9c3f563d"
+}

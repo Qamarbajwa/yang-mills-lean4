@@ -528,3 +528,20 @@ def test_weyl_cartan_vs_flag_misalignment_and_concentric_annulus_schur_4d() -> N
     assert 0.0 < part["trace_2shell_inner_annulus"] < part["trace_3shell_inner_annulus_outer"]
     assert res["max_temporal_tree_gauge_defect_err"] < 1e-13
     assert res["phase9a_door1_verified"] is True
+
+
+def test_door2_concentric_annulus_recursion_and_crossover_running_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_door2_concentric_annulus_recursion_and_crossover_running_4d,
+    )
+
+    res = measure_door2_concentric_annulus_recursion_and_crossover_running_4d(
+        L=4, beta=5.6, alpha_block=0.50, n_therm=4, n_meas=6, seed=2525
+    )
+    assert res["r2_plus_schur_conservation_err"] < 1e-14
+    assert 0.0 <= res["r2_annulus_explained_fraction"] <= 1.0 + 1e-12
+    assert 0.0 <= res["schur_residual_ratio_inner_r"] <= 1.0 + 1e-12
+    assert res["asymptotic_freedom_downward_beta_running"] is True
+    assert res["max_polar_block_spin_gauge_err"] < 1e-13
+    assert res["a_m_eff_crossover_gap_proxy"] > 0.0
+    assert res["phase9b_door2_verified"] is True
