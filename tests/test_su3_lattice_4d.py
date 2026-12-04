@@ -943,3 +943,20 @@ def test_43_phase14a_multistep_iterated_rg_weierstrass_chordal_flow_4d() -> None
     assert [s["L_k"] for s in sw] == [8, 4, 2]
     assert all(0.0 <= s["schur_var_ratio"] < 1.0 for s in sw + ln)
     assert all(s["rho_atlas"] > 0.0 for s in sw + ln)
+
+
+def test_44_phase14b_chart_overlap_and_crossover_neck_volume_scan_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase14b_chart_overlap_and_crossover_neck_volume_scan_4d,
+    )
+
+    res = measure_phase14b_chart_overlap_and_crossover_neck_volume_scan_4d(
+        L=4, beta_grid=(5.2, 5.6, 6.0, 6.4), n_therm=10, n_meas=4, seed=4401
+    )
+    assert res["phase14b_verified"] is True
+    assert res["delta_beta_overlap"] > 0.0
+    assert res["beta_balaban_min"] < res["beta_dobrushin_max"]
+    assert res["rho_neck"] > 0.0
+    for r in res["beta_scan_rows"]:
+        assert 0.0 <= r["schur_var_ratio"] < 1.0
+        assert r["rho_atlas"] > 0.0

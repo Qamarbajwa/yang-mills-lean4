@@ -5705,3 +5705,216 @@ def measure_phase14a_multistep_iterated_rg_weierstrass_chordal_flow_4d(
         "line_1d_flow_alpha000": line1d_flow,
         "phase14a_verified": all_ok,
     }
+
+
+def measure_phase14b_chart_overlap_and_crossover_neck_volume_scan_4d(
+    L: int,
+    beta_grid: Tuple[float, ...] = (5.2, 5.4, 5.6, 5.7, 5.8, 6.0, 6.4),
+    delta_cut: float = 1.15,
+    alpha_smear: float = 0.20,
+    n_smear: int = 2,
+    n_therm: int = 16,
+    n_meas: int = 4,
+    eps: float = 0.24,
+    seed: int = 466,
+) -> Dict[str, Any]:
+    """
+    Phase 14B (Quartet XI, Part 2): Fine Crossover-Neck Scan across `beta_grid` for a fixed
+    lattice size `L` using the repaired exact Haar-symmetric `matrix_exp` Metropolis updater.
+
+    Extracts:
+      - Chart I effective ceiling `beta_dobrushin_max(L)` (largest beta with rho_chart1 >= 0.45 and f_chord >= 0.18),
+      - Chart II effective floor `beta_balaban_min(L)` (smallest beta with f_small >= 0.45, w* > 0, 1 - R^2 <= 0.40),
+      - Overlap window `delta_beta_overlap(L) = beta_dobrushin_max(L) - beta_balaban_min(L) > 0`,
+      - Global crossover-neck minimum `rho_neck(L) = min_beta rho_atlas(L, beta) > 0` and `beta_neck(L)`.
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+    Lh = L // 2
+
+    beta_rows: List[Dict[str, Any]] = []
+    chart1_betas: List[float] = []
+    chart2_betas: List[float] = []
+
+    for idx, beta in enumerate(beta_grid):
+        torch.manual_seed(seed + 100 * idx + L)
+        u = cold_start_su3_4d(L, device)
+        raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        mat = torch.complex(raw_r, raw_i)
+        herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+        tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+        h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+        kick_scale = 0.45 if beta <= 5.5 else (0.35 if beta <= 5.8 else 0.28)
+        u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+        eps_eff = eps if beta <= 5.8 else 0.20
+        for _ in range(n_therm):
+            u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+        raw_plaq_vals: List[float] = []
+        s_raw_blocks_all: List[torch.Tensor] = []
+        s_quad_blocks_all: List[torch.Tensor] = []
+        kw_samples: List[torch.Tensor] = []
+
+        sum_s_w = 0.0
+        sum_s_quad = 0.0
+        sum_s_det = 0.0
+        sum_s_chord = 0.0
+        small_count = 0
+        total_plaqs = 0
+        equator_neg = 0
+        total_eigs = 0
+
+        for _ in range(n_meas):
+            u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+            # Raw unsmeared Wilson plaquette
+            p_avg, _ = average_plaquette_and_time_slices(u)
+            raw_plaq_vals.append(float(p_avg.item()))
+
+            u_sm = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
+            sw_planes: List[torch.Tensor] = []
+            sq_planes: List[torch.Tensor] = []
+
+            for mu in range(4):
+                u_mu = u_sm[..., mu, :, :]
+                for nu in range(mu + 1, 4):
+                    u_nu = u_sm[..., nu, :, :]
+                    plaq = (
+                        u_mu
+                        @ torch.roll(u_nu, shifts=-1, dims=mu)
+                        @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                        @ u_nu.conj().transpose(-1, -2)
+                    )
+                    tr_p = torch.diagonal(plaq, dim1=-2, dim2=-1).sum(dim=-1)
+                    chi3 = tr_p.real / 3.0
+                    im_tr3 = tr_p.imag / 3.0
+                    s_w = beta * (1.0 - chi3)
+
+                    anti = 0.5 * (plaq - plaq.conj().transpose(-1, -2))
+                    tr_anti = torch.diagonal(anti, dim1=-2, dim2=-1).sum(dim=-1)
+                    x_p = anti - (tr_anti / 3.0)[..., None, None] * eye3
+                    norm_x_sq = (x_p.abs() ** 2).sum(dim=(-2, -1))
+                    norm_x = torch.sqrt(torch.clamp(norm_x_sq, min=0.0))
+                    s_quad = (beta / 6.0) * norm_x_sq
+                    s_det = (beta / 2.0) * (im_tr3 ** 2)
+                    herm_p = 0.5 * (plaq + plaq.conj().transpose(-1, -2))
+                    s_chord = (beta / 6.0) * ((eye3 - herm_p).abs() ** 2).sum(dim=(-2, -1))
+
+                    eigs = torch.linalg.eigvals(plaq)
+                    thetas = torch.angle(eigs)
+                    d12 = torch.clamp(1.0 - torch.cos(thetas[..., 0] - thetas[..., 1]), min=1e-6)
+                    d13 = torch.clamp(1.0 - torch.cos(thetas[..., 0] - thetas[..., 2]), min=1e-6)
+                    d23 = torch.clamp(1.0 - torch.cos(thetas[..., 1] - thetas[..., 2]), min=1e-6)
+                    kw_samples.append((0.5 / d12 + 0.5 / d13 + 0.5 / d23).reshape(-1))
+
+                    cos_eigs = torch.linalg.eigvalsh(herm_p)
+                    equator_neg += int((cos_eigs < 0.0).sum().item())
+                    total_eigs += int(cos_eigs.numel())
+
+                    small_count += int((norm_x <= delta_cut).sum().item())
+                    total_plaqs += int(s_w.numel())
+                    sum_s_w += float(s_w.sum().item())
+                    sum_s_quad += float(s_quad.sum().item())
+                    sum_s_det += float(s_det.sum().item())
+                    sum_s_chord += float(s_chord.sum().item())
+
+                    sw_planes.append(s_w)
+                    sq_planes.append(s_quad)
+
+            sw_site = torch.stack(sw_planes, dim=0).sum(dim=0)
+            sq_site = torch.stack(sq_planes, dim=0).sum(dim=0)
+            s_raw_blocks_all.append(
+                sw_site.reshape(Lh, 2, Lh, 2, Lh, 2, Lh, 2)
+                .permute(0, 2, 4, 6, 1, 3, 5, 7)
+                .reshape(Lh**4, 16)
+                .sum(dim=1)
+            )
+            s_quad_blocks_all.append(
+                sq_site.reshape(Lh, 2, Lh, 2, Lh, 2, Lh, 2)
+                .permute(0, 2, 4, 6, 1, 3, 5, 7)
+                .reshape(Lh**4, 16)
+                .sum(dim=1)
+            )
+
+        s_raw = torch.cat(s_raw_blocks_all, dim=0)
+        s_quad_all = torch.cat(s_quad_blocks_all, dim=0)
+        ds = s_raw - s_raw.mean()
+        dq = s_quad_all - s_quad_all.mean()
+        var_s = float((ds**2).mean().item())
+        var_q = float((dq**2).mean().item())
+        cov_sq = float((ds * dq).mean().item())
+        w_star = cov_sq / max(var_q, 1e-18)
+        dv_schur = s_raw - w_star * s_quad_all
+        ddv = dv_schur - dv_schur.mean()
+        var_schur = float((ddv**2).mean().item())
+        schur_var_ratio = var_schur / max(var_s, 1e-18)
+        osc_schur = float((torch.quantile(dv_schur, 0.90) - torch.quantile(dv_schur, 0.10)).item())
+
+        f_quad = sum_s_quad / max(sum_s_w, 1e-18)
+        f_det = sum_s_det / max(sum_s_w, 1e-18)
+        f_chord = sum_s_chord / max(sum_s_w, 1e-18)
+        f_small = small_count / max(total_plaqs, 1)
+        f_equator = equator_neg / max(total_eigs, 1)
+
+        kw_all = torch.cat(kw_samples, dim=0)
+        kappa_weyl_p50 = float(torch.median(kw_all).item())
+        rho_chart1 = kappa_weyl_p50 * f_chord
+        rho_chart2 = kappa_weyl_p50 * math.exp(-2.0 * osc_schur / max(beta, 1e-12))
+        rho_atlas = (1.0 - f_small) * rho_chart1 + f_small * rho_chart2
+
+        in_chart1 = bool(rho_chart1 >= 0.45 and f_chord >= 0.18)
+        in_chart2 = bool(f_small >= 0.45 and w_star > 0.0 and schur_var_ratio <= 0.40)
+        if in_chart1:
+            chart1_betas.append(float(beta))
+        if in_chart2:
+            chart2_betas.append(float(beta))
+
+        beta_rows.append(
+            {
+                "beta": float(beta),
+                "mean_wilson_plaq": round(sum(raw_plaq_vals) / len(raw_plaq_vals), 6),
+                "f_quad": round(f_quad, 6),
+                "f_det": round(f_det, 6),
+                "f_chord": round(f_chord, 6),
+                "f_small": round(f_small, 6),
+                "f_equator": round(f_equator, 6),
+                "w_star": round(w_star, 6),
+                "schur_var_ratio": round(schur_var_ratio, 6),
+                "osc_schur": round(osc_schur, 6),
+                "kappa_weyl_p50": round(kappa_weyl_p50, 6),
+                "rho_chart1": round(rho_chart1, 6),
+                "rho_chart2": round(rho_chart2, 6),
+                "rho_atlas": round(rho_atlas, 6),
+                "in_chart1": in_chart1,
+                "in_chart2": in_chart2,
+            }
+        )
+
+    beta_dob_max = max(chart1_betas) if chart1_betas else -1.0
+    beta_bal_min = min(chart2_betas) if chart2_betas else 1e9
+    delta_beta_overlap = beta_dob_max - beta_bal_min
+
+    neck_row = min(beta_rows, key=lambda r: r["rho_atlas"])
+    rho_neck = float(neck_row["rho_atlas"])
+    beta_neck = float(neck_row["beta"])
+
+    all_sub1 = all(0.0 <= r["schur_var_ratio"] < 1.0 for r in beta_rows)
+    all_pos = all(r["rho_atlas"] > 0.0 for r in beta_rows)
+    overlap_pos = bool(delta_beta_overlap > 0.0)
+    all_ok = bool(all_sub1 and all_pos and overlap_pos and rho_neck > 0.0)
+
+    return {
+        "L": L,
+        "beta_grid": list(beta_grid),
+        "beta_dobrushin_max": beta_dob_max,
+        "beta_balaban_min": beta_bal_min,
+        "delta_beta_overlap": round(delta_beta_overlap, 4),
+        "beta_overlap_midpoint": round(0.5 * (beta_dob_max + beta_bal_min), 4) if overlap_pos else None,
+        "rho_neck": round(rho_neck, 6),
+        "beta_neck": beta_neck,
+        "beta_scan_rows": beta_rows,
+        "phase14b_verified": all_ok,
+    }
