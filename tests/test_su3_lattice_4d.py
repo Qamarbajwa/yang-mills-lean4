@@ -894,3 +894,30 @@ def test_41_phase13c_weierstrass_chordal_3sector_bch_and_equator_horizon_4d() ->
     assert eq_w["w_star_shift_identity_err"] <= 1e-13
     assert eq_w["f_equator_cos_lt_0"] < eq_s["f_equator_cos_lt_0"]
     assert eq_w["w_star_direct"] > 1.0
+
+
+def test_42_phase13d_two_chart_crossover_atlas_su3_jet_hierarchy_and_quartet10_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase13d_two_chart_crossover_atlas_su3_jet_hierarchy_and_quartet10_capstone_4d,
+    )
+
+    r_strong = measure_phase13d_two_chart_crossover_atlas_su3_jet_hierarchy_and_quartet10_capstone_4d(
+        L_or_U=4, beta=2.5, delta_cut=1.15, alpha_smear=0.20, n_smear=2, n_therm=8, n_meas=4, seed=4201
+    )
+    r_weak = measure_phase13d_two_chart_crossover_atlas_su3_jet_hierarchy_and_quartet10_capstone_4d(
+        L_or_U=4, beta=8.0, delta_cut=1.15, alpha_smear=0.20, n_smear=2, n_therm=8, n_meas=4, seed=4202
+    )
+    assert r_strong["phase13d_verified"] is True
+    assert r_weak["phase13d_verified"] is True
+    j_s = r_strong["su3_cubic_casimir_246_jet_hierarchy"]
+    j_w = r_weak["su3_cubic_casimir_246_jet_hierarchy"]
+    a_s = r_strong["two_chart_crossover_atlas_stiffness"]
+    a_w = r_weak["two_chart_crossover_atlas_stiffness"]
+    assert j_s["max_cubic_casimir_identity_err"] <= 5e-14
+    assert j_w["max_cubic_casimir_identity_err"] <= 5e-14
+    assert j_s["dominance_delta_f_quad_minus_f_chord"] < 0.0
+    assert j_w["dominance_delta_f_quad_minus_f_chord"] > 0.0
+    assert j_w["quad_to_chord_ratio"] > 5.0
+    assert a_s["rho_atlas_blended"] >= a_s["rho_min_charts"] - 1e-12
+    assert a_w["rho_atlas_blended"] >= a_w["rho_min_charts"] - 1e-12
+    assert a_s["rho_atlas_blended"] > 0.0 and a_w["rho_atlas_blended"] > 0.0

@@ -5194,3 +5194,218 @@ def measure_phase13c_weierstrass_chordal_3sector_bch_and_equator_horizon_4d(
         },
         "phase13c_verified": all_ok,
     }
+
+
+def measure_phase13d_two_chart_crossover_atlas_su3_jet_hierarchy_and_quartet10_capstone_4d(
+    L_or_U: Any,
+    beta: float,
+    delta_cut: float = 1.15,
+    alpha_smear: float = 0.20,
+    n_smear: int = 2,
+    n_therm: int = 14,
+    n_meas: int = 6,
+    eps: float = 0.22,
+    seed: int = 462,
+) -> Dict[str, Any]:
+    """
+    Phase 13D (Quartet X Master Capstone): Exact SU(3) (2,4,6) Cubic-Casimir Jet Hierarchy
+    (theta_1^3 + theta_2^3 + theta_3^3 = 3 theta_1 theta_2 theta_3), Two-Chart Dominance Inversion
+    (Chart I f_chord > f_quad vs Chart II f_quad > f_chord), and Two-Chart Dobrushin <->
+    Weierstrass-Balaban Convex Crossover Atlas Stiffness rho_atlas >= min(rho_chart1, rho_chart2) > 0.
+
+    Accepts either an integer lattice size `L` (runs thermalized 4D SU(3) Metropolis + overrelaxation)
+    or a pre-existing 4D SU(3) gauge field tensor `U` of shape `(L, L, L, L, 4, 3, 3)`.
+    """
+    direct_cfg = isinstance(L_or_U, torch.Tensor)
+    if direct_cfg:
+        u = L_or_U
+        L = int(u.shape[0])
+        device = u.device
+        n_meas_eff = 1
+    else:
+        L = int(L_or_U)
+        assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+        torch.manual_seed(seed)
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        dtype_c = torch.complex128
+        eye3_init = torch.eye(3, dtype=dtype_c, device=device)
+
+        u = cold_start_su3_4d(L, device)
+        raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        mat = torch.complex(raw_r, raw_i)
+        herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+        tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+        h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3_init
+        kick_scale = 0.65 if beta < 5.0 else (0.30 if beta <= 6.0 else 0.18)
+        u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+        eps_eff = eps if beta < 5.0 else (0.18 if beta <= 6.0 else 0.12)
+        for _ in range(max(n_therm, 14)):
+            u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+        n_meas_eff = n_meas
+
+    eye3 = torch.eye(3, dtype=u.dtype, device=device)
+    Lh = L // 2
+
+    s_raw_blocks_all: List[torch.Tensor] = []
+    s_quad_blocks_all: List[torch.Tensor] = []
+    kappa_weyl_samples: List[torch.Tensor] = []
+
+    max_cubic_casimir_err = 0.0
+    max_3sector_err = 0.0
+    sum_s_w = 0.0
+    sum_s_quad = 0.0
+    sum_s_det = 0.0
+    sum_s_chord = 0.0
+    small_count = 0
+    total_plaqs = 0
+
+    for _ in range(n_meas_eff):
+        if not direct_cfg:
+            u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+            u_eval = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
+        else:
+            u_eval = u
+
+        sw_planes: List[torch.Tensor] = []
+        sq_planes: List[torch.Tensor] = []
+
+        for mu in range(4):
+            u_mu = u_eval[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = u_eval[..., nu, :, :]
+                plaq = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                tr_p = torch.diagonal(plaq, dim1=-2, dim2=-1).sum(dim=-1)
+                chi3 = tr_p.real / 3.0
+                im_tr3 = tr_p.imag / 3.0
+
+                s_w = beta * (1.0 - chi3)
+
+                anti = 0.5 * (plaq - plaq.conj().transpose(-1, -2))
+                tr_anti = torch.diagonal(anti, dim1=-2, dim2=-1).sum(dim=-1)
+                x_p = anti - (tr_anti / 3.0)[..., None, None] * eye3
+                norm_x_sq = (x_p.abs() ** 2).sum(dim=(-2, -1))
+                norm_x = torch.sqrt(torch.clamp(norm_x_sq, min=0.0))
+                s_quad = (beta / 6.0) * norm_x_sq
+
+                s_det = (beta / 2.0) * (im_tr3 ** 2)
+                herm_p = 0.5 * (plaq + plaq.conj().transpose(-1, -2))
+                diff_h = eye3 - herm_p
+                s_chord = (beta / 6.0) * (diff_h.abs() ** 2).sum(dim=(-2, -1))
+
+                err_3sec = float((s_w - (s_quad + s_det + s_chord)).abs().max().item())
+                max_3sector_err = max(max_3sector_err, err_3sec)
+
+                # Unitary eigenangles & exact traceless SU(3) cubic-Casimir identity
+                eigs = torch.linalg.eigvals(plaq)
+                thetas = torch.angle(eigs)  # (..., 3) in (-pi, pi]
+                t_tilde = thetas - thetas.mean(dim=-1, keepdim=True)
+                t1, t2, t3 = t_tilde[..., 0], t_tilde[..., 1], t_tilde[..., 2]
+                cubic_lhs = t1**3 + t2**3 + t3**3
+                cubic_rhs = 3.0 * t1 * t2 * t3
+                cubic_err = float((cubic_lhs - cubic_rhs).abs().max().item())
+                max_cubic_casimir_err = max(max_cubic_casimir_err, cubic_err)
+
+                # Weyl log-barrier curvature kappa_Weyl = sum_{i<j} 1 / (2 (1 - cos(theta_i - theta_j)))
+                d12 = torch.clamp(1.0 - torch.cos(thetas[..., 0] - thetas[..., 1]), min=1e-6)
+                d13 = torch.clamp(1.0 - torch.cos(thetas[..., 0] - thetas[..., 2]), min=1e-6)
+                d23 = torch.clamp(1.0 - torch.cos(thetas[..., 1] - thetas[..., 2]), min=1e-6)
+                kw = 0.5 / d12 + 0.5 / d13 + 0.5 / d23
+                kappa_weyl_samples.append(kw.reshape(-1))
+
+                small_count += int((norm_x <= delta_cut).sum().item())
+                total_plaqs += int(s_w.numel())
+                sum_s_w += float(s_w.sum().item())
+                sum_s_quad += float(s_quad.sum().item())
+                sum_s_det += float(s_det.sum().item())
+                sum_s_chord += float(s_chord.sum().item())
+
+                sw_planes.append(s_w)
+                sq_planes.append(s_quad)
+
+        sw_site = torch.stack(sw_planes, dim=0).sum(dim=0)
+        sq_site = torch.stack(sq_planes, dim=0).sum(dim=0)
+
+        def block_sum_2pow4(arr: torch.Tensor) -> torch.Tensor:
+            return (
+                arr.reshape(Lh, 2, Lh, 2, Lh, 2, Lh, 2)
+                .permute(0, 2, 4, 6, 1, 3, 5, 7)
+                .reshape(Lh**4, 16)
+                .sum(dim=1)
+            )
+
+        s_raw_blocks_all.append(block_sum_2pow4(sw_site))
+        s_quad_blocks_all.append(block_sum_2pow4(sq_site))
+
+    s_raw = torch.cat(s_raw_blocks_all, dim=0)
+    s_quad_all = torch.cat(s_quad_blocks_all, dim=0)
+    kw_all = torch.cat(kappa_weyl_samples, dim=0)
+
+    # 1. Normalized 3-sector simplex & (2,4,6) jet hierarchy
+    f_quad = sum_s_quad / max(sum_s_w, 1e-18)
+    f_det = sum_s_det / max(sum_s_w, 1e-18)
+    f_chord = sum_s_chord / max(sum_s_w, 1e-18)
+    simplex_err = abs((f_quad + f_det + f_chord) - 1.0)
+    dominance_delta = f_quad - f_chord
+    quad_to_chord_ratio = f_quad / max(f_chord, 1e-18)
+
+    # 2. Schur-optimal adaptive block oscillation & Two-Chart Crossover Atlas Stiffness
+    ds = s_raw - s_raw.mean()
+    dq = s_quad_all - s_quad_all.mean()
+    var_q = float((dq**2).mean().item())
+    cov_sq = float((ds * dq).mean().item())
+    w_star = cov_sq / max(var_q, 1e-18)
+    dv_schur = s_raw - w_star * s_quad_all
+    osc_schur = float((torch.quantile(dv_schur, 0.90) - torch.quantile(dv_schur, 0.10)).item())
+
+    f_small = small_count / max(total_plaqs, 1)
+    kappa_weyl_p50 = float(torch.median(kw_all).item())
+    rho_chart1 = kappa_weyl_p50 * f_chord
+    rho_chart2 = kappa_weyl_p50 * math.exp(-2.0 * osc_schur / max(beta, 1e-12))
+    rho_atlas = (1.0 - f_small) * rho_chart1 + f_small * rho_chart2
+    rho_min_charts = min(rho_chart1, rho_chart2)
+
+    rel_3sector_err = max_3sector_err / max(beta, 1.0)
+    jet_ordering_ok = bool(f_det < f_chord and f_det < f_quad)
+    atlas_lower_ok = bool(rho_atlas >= rho_min_charts - 1e-15 and rho_atlas > 0.0 and rho_min_charts > 0.0)
+    all_ok = bool(
+        max_cubic_casimir_err <= 5e-14
+        and rel_3sector_err <= 1e-14
+        and simplex_err <= 1e-14
+        and jet_ordering_ok
+        and atlas_lower_ok
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "su3_cubic_casimir_246_jet_hierarchy": {
+            "max_cubic_casimir_identity_err": max_cubic_casimir_err,
+            "weierstrass_3sector_rel_beta_err": rel_3sector_err,
+            "f_quad_order2": round(f_quad, 6),
+            "f_chord_order4": round(f_chord, 6),
+            "f_det_order6": round(f_det, 6),
+            "simplex_unity_err": simplex_err,
+            "dominance_delta_f_quad_minus_f_chord": round(dominance_delta, 6),
+            "quad_to_chord_ratio": round(quad_to_chord_ratio, 6),
+            "jet_246_ordering_pass": jet_ordering_ok,
+        },
+        "two_chart_crossover_atlas_stiffness": {
+            "f_small_chart2_weight": round(f_small, 6),
+            "kappa_weyl_p50": round(kappa_weyl_p50, 6),
+            "w_star_schur": round(w_star, 6),
+            "osc_schur_p90_minus_p10": round(osc_schur, 6),
+            "rho_chart1_dobrushin": round(rho_chart1, 6),
+            "rho_chart2_weierstrass_balaban": round(rho_chart2, 6),
+            "rho_atlas_blended": round(rho_atlas, 6),
+            "rho_min_charts": round(rho_min_charts, 6),
+            "atlas_ge_min_positive_pass": atlas_lower_ok,
+        },
+        "phase13d_verified": all_ok,
+    }

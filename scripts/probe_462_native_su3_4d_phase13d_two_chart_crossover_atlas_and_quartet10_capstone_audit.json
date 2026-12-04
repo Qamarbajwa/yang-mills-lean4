@@ -1,0 +1,178 @@
+{
+  "probe_id": "probe_462_native_su3_4d_phase13d_two_chart_crossover_atlas_and_quartet10_capstone_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DTwoChartDobrushinBalabanCrossoverAtlasAndQuartetXCapstoneBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 19.5051,
+  "phase13d_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "su3_cubic_casimir_246_jet_hierarchy": {
+        "max_cubic_casimir_identity_err": 1.5987211554602254e-14,
+        "weierstrass_3sector_rel_beta_err": 1.0658141036401502e-15,
+        "f_quad_order2": 0.357821,
+        "f_chord_order4": 0.62419,
+        "f_det_order6": 0.017989,
+        "simplex_unity_err": 2.220446049250313e-16,
+        "dominance_delta_f_quad_minus_f_chord": -0.26637,
+        "quad_to_chord_ratio": 0.573255,
+        "jet_246_ordering_pass": true
+      },
+      "two_chart_crossover_atlas_stiffness": {
+        "f_small_chart2_weight": 0.236111,
+        "kappa_weyl_p50": 1.558665,
+        "w_star_schur": -1.731933,
+        "osc_schur_p90_minus_p10": 17.780557,
+        "rho_chart1_dobrushin": 0.972904,
+        "rho_chart2_weierstrass_balaban": 1e-06,
+        "rho_atlas_blended": 0.743191,
+        "rho_min_charts": 1e-06,
+        "atlas_ge_min_positive_pass": true
+      },
+      "phase13d_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "su3_cubic_casimir_246_jet_hierarchy": {
+        "max_cubic_casimir_identity_err": 8.43769498715119e-15,
+        "weierstrass_3sector_rel_beta_err": 9.912705577010327e-16,
+        "f_quad_order2": 0.740261,
+        "f_chord_order4": 0.257276,
+        "f_det_order6": 0.002462,
+        "simplex_unity_err": 6.661338147750939e-16,
+        "dominance_delta_f_quad_minus_f_chord": 0.482985,
+        "quad_to_chord_ratio": 2.877298,
+        "jet_246_ordering_pass": true
+      },
+      "two_chart_crossover_atlas_stiffness": {
+        "f_small_chart2_weight": 0.65332,
+        "kappa_weyl_p50": 5.079163,
+        "w_star_schur": 1.984998,
+        "osc_schur_p90_minus_p10": 8.678471,
+        "rho_chart1_dobrushin": 1.306749,
+        "rho_chart2_weierstrass_balaban": 0.228937,
+        "rho_atlas_blended": 0.602593,
+        "rho_min_charts": 0.228937,
+        "atlas_ge_min_positive_pass": true
+      },
+      "phase13d_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "su3_cubic_casimir_246_jet_hierarchy": {
+        "max_cubic_casimir_identity_err": 7.105427357601002e-15,
+        "weierstrass_3sector_rel_beta_err": 1.1102230246251565e-15,
+        "f_quad_order2": 0.734951,
+        "f_chord_order4": 0.262452,
+        "f_det_order6": 0.002597,
+        "simplex_unity_err": 8.881784197001252e-16,
+        "dominance_delta_f_quad_minus_f_chord": 0.472499,
+        "quad_to_chord_ratio": 2.800327,
+        "jet_246_ordering_pass": true
+      },
+      "two_chart_crossover_atlas_stiffness": {
+        "f_small_chart2_weight": 0.634945,
+        "kappa_weyl_p50": 4.878034,
+        "w_star_schur": 1.87495,
+        "osc_schur_p90_minus_p10": 7.979428,
+        "rho_chart1_dobrushin": 1.280249,
+        "rho_chart2_weierstrass_balaban": 0.282224,
+        "rho_atlas_blended": 0.646558,
+        "rho_min_charts": 0.282224,
+        "atlas_ge_min_positive_pass": true
+      },
+      "phase13d_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "su3_cubic_casimir_246_jet_hierarchy": {
+        "max_cubic_casimir_identity_err": 7.105427357601002e-15,
+        "weierstrass_3sector_rel_beta_err": 1.1472304587793285e-15,
+        "f_quad_order2": 0.746018,
+        "f_chord_order4": 0.251649,
+        "f_det_order6": 0.002333,
+        "simplex_unity_err": 8.881784197001252e-16,
+        "dominance_delta_f_quad_minus_f_chord": 0.494369,
+        "quad_to_chord_ratio": 2.964519,
+        "jet_246_ordering_pass": true
+      },
+      "two_chart_crossover_atlas_stiffness": {
+        "f_small_chart2_weight": 0.660634,
+        "kappa_weyl_p50": 5.067091,
+        "w_star_schur": 1.857182,
+        "osc_schur_p90_minus_p10": 7.573075,
+        "rho_chart1_dobrushin": 1.275128,
+        "rho_chart2_weierstrass_balaban": 0.405923,
+        "rho_atlas_blended": 0.700901,
+        "rho_min_charts": 0.405923,
+        "atlas_ge_min_positive_pass": true
+      },
+      "phase13d_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 8.0,
+      "su3_cubic_casimir_246_jet_hierarchy": {
+        "max_cubic_casimir_identity_err": 2.220446049250313e-15,
+        "weierstrass_3sector_rel_beta_err": 1.1657341758564144e-15,
+        "f_quad_order2": 0.853241,
+        "f_chord_order4": 0.146004,
+        "f_det_order6": 0.000754,
+        "simplex_unity_err": 1.1102230246251565e-15,
+        "dominance_delta_f_quad_minus_f_chord": 0.707237,
+        "quad_to_chord_ratio": 5.843941,
+        "jet_246_ordering_pass": true
+      },
+      "two_chart_crossover_atlas_stiffness": {
+        "f_small_chart2_weight": 0.919037,
+        "kappa_weyl_p50": 9.711611,
+        "w_star_schur": 1.389055,
+        "osc_schur_p90_minus_p10": 2.7116,
+        "rho_chart1_dobrushin": 1.417938,
+        "rho_chart2_weierstrass_balaban": 4.93041,
+        "rho_atlas_blended": 4.646029,
+        "rho_min_charts": 1.417938,
+        "atlas_ge_min_positive_pass": true
+      },
+      "phase13d_verified": true
+    }
+  ],
+  "quad_to_chord_ratio_progression": [
+    0.573255,
+    2.877298,
+    2.800327,
+    2.964519,
+    5.843941
+  ],
+  "dominance_delta_progression": [
+    -0.26637,
+    0.482985,
+    0.472499,
+    0.494369,
+    0.707237
+  ],
+  "rho_atlas_progression": [
+    0.743191,
+    0.602593,
+    0.646558,
+    0.700901,
+    4.646029
+  ],
+  "dominance_inversion_pass": true,
+  "uniform_positive_atlas_pass": true,
+  "all_phase13d_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "acc3d20bd6a44897b4dae77b061730aec6f75ca5614bc2099ca126650f327f1f"
+}
