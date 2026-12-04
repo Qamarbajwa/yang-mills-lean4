@@ -308,3 +308,43 @@ def test_joint_smeared_fund_adjoint_gevp_and_casimir_94_envelope_4d() -> None:
     assert res["max_casimir_94_identity_err"] < 1e-15
     assert res["mixed_action_geodesic_drop"] > 0.0
     assert res["phase6d_verified"] is True
+
+
+def test_temporal_axial_tree_gauge_fixing_invariance_and_holonomy_concentration_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        apply_temporal_axial_tree_gauge_fixing_4d,
+        measure_fundamental_and_adjoint_characters_4d,
+        measure_planar_wilson_loops_4d,
+        measure_plaquette_dual_topological_density_4d,
+        measure_spatial_3loop_basis_time_slices_4d,
+    )
+
+    torch.manual_seed(1414)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    L = 4
+    u = project_to_su3(torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.complex128, device=device))
+
+    u_fixed, _, diag = apply_temporal_axial_tree_gauge_fixing_4d(u)
+    assert diag["max_tree_link_identity_err"] < 1e-13
+    assert diag["max_closing_holonomy_err"] < 1e-13
+
+    # Verify exact invariance of all physical observables under temporal-tree gauge fixing
+    w_orig = measure_planar_wilson_loops_4d(u, max_r=2, max_t=2)
+    w_fix = measure_planar_wilson_loops_4d(u_fixed, max_r=2, max_t=2)
+    for k in [(1, 1), (1, 2), (2, 1), (2, 2)]:
+        assert abs(w_orig[k] - w_fix[k]) < 1e-13
+
+    b_orig = measure_spatial_3loop_basis_time_slices_4d(u)
+    b_fix = measure_spatial_3loop_basis_time_slices_4d(u_fixed)
+    assert float(torch.max(torch.abs(b_orig - b_fix)).item()) < 1e-13
+
+    q_orig, qsq_orig = measure_plaquette_dual_topological_density_4d(u)
+    q_fix, qsq_fix = measure_plaquette_dual_topological_density_4d(u_fixed)
+    assert abs(q_orig - q_fix) < 1e-12
+    assert abs(qsq_orig - qsq_fix) < 1e-13
+
+    c_orig = measure_fundamental_and_adjoint_characters_4d(u)
+    c_fix = measure_fundamental_and_adjoint_characters_4d(u_fixed)
+    assert abs(c_orig["p3_fundamental_mean"] - c_fix["p3_fundamental_mean"]) < 1e-13
+    assert abs(c_orig["p8_adjoint_exact_mean"] - c_fix["p8_adjoint_exact_mean"]) < 1e-13
+    assert abs(c_orig["polyakov_chi8_exact_mean"] - c_fix["polyakov_chi8_exact_mean"]) < 1e-13

@@ -923,3 +923,60 @@ def measure_joint_smeared_fund_adjoint_gevp_and_casimir_94_4d(
             and mixed_action_drop > 0.0
         ),
     }
+
+
+def apply_temporal_axial_tree_gauge_fixing_4d(
+    u: torch.Tensor,
+) -> Tuple[torch.Tensor, torch.Tensor, Dict[str, Any]]:
+    """
+    Constructs and applies the exact 4D temporal-axial spanning-tree gauge transformation
+    g_tree[U](t, vec{x}) in SU(3):
+      - g_tree(0, vec{x}) = I_3
+      - g_tree(t, vec{x}) = g_tree(t-1, vec{x}) @ U_0(t-1, vec{x})  for t = 1, ..., L-1
+    Under U'_mu(x) = g_tree(x) @ U_mu(x) @ g_tree^dag(x + hat{mu}):
+      1. All temporal links on slices t = 0, ..., L-2 become identically I_3:
+         ||U'_0(t, vec{x}) - I_3||_max < 1e-14
+      2. The closing temporal link on slice t = L-1 equals the exact site Polyakov holonomy:
+         U'_0(L-1, vec{x}) == prod_{t=0}^{L-1} U_0(t, vec{x})
+      3. All 4D Wilson loops, plaquettes, topological density, and adjoint characters remain
+         strictly invariant.
+    Returns (u_fixed, g_tree, diagnostics).
+    """
+    L = u.shape[0]
+    eye = torch.eye(3, dtype=u.dtype, device=u.device)
+    g_tree = torch.empty((L, L, L, L, 3, 3), dtype=u.dtype, device=u.device)
+    g_tree[0] = eye.view(1, 1, 1, 3, 3).expand(L, L, L, 3, 3).clone()
+
+    for t_idx in range(1, L):
+        g_tree[t_idx] = g_tree[t_idx - 1] @ u[t_idx - 1, :, :, :, 0, :, :]
+
+    u_fixed = torch.empty_like(u)
+    for mu in range(4):
+        g_shift = torch.roll(g_tree, shifts=-1, dims=mu)
+        u_fixed[..., mu, :, :] = (
+            g_tree @ u[..., mu, :, :] @ g_shift.conj().transpose(-1, -2)
+        )
+
+    # Diagnostic 1: Max deviation from I_3 on tree temporal links t = 0..L-2
+    eye_tree = eye.view(1, 1, 1, 1, 3, 3).expand(L - 1, L, L, L, 3, 3)
+    max_tree_id_err = float(
+        torch.max(torch.abs(u_fixed[: L - 1, :, :, :, 0, :, :] - eye_tree)).item()
+    )
+
+    # Diagnostic 2: Closing temporal link at t = L-1 vs. site-by-site Polyakov holonomy product
+    poly_site = g_tree[L - 1] @ u[L - 1, :, :, :, 0, :, :]
+    max_closing_holonomy_err = float(
+        torch.max(torch.abs(u_fixed[L - 1, :, :, :, 0, :, :] - poly_site)).item()
+    )
+
+    return (
+        u_fixed,
+        g_tree,
+        {
+            "L": L,
+            "tree_temporal_links_fixed_to_identity": (L - 1) * (L**3),
+            "closing_holonomy_links": L**3,
+            "max_tree_link_identity_err": max_tree_id_err,
+            "max_closing_holonomy_err": max_closing_holonomy_err,
+        },
+    )
