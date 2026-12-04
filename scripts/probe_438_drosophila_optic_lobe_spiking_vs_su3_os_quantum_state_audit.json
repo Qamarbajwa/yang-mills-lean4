@@ -1,0 +1,124 @@
+{
+  "probe_id": "probe_438_drosophila_optic_lobe_spiking_vs_su3_os_quantum_state_audit",
+  "epistemic_scope": "CROSS_DOMAIN_NEUROSCIENCE_VS_SU3_BENCHMARK_ISOLATED_FROM_PURE_NF0_CLAY_PROOF",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 4.0907,
+  "drosophila_optic_lobe_4096_neuron_run": {
+    "n_neurons_total": 4096,
+    "layer_sizes": {
+      "photoreceptors": 256,
+      "lamina": 1024,
+      "medulla": 1536,
+      "lobula": 1280
+    },
+    "sim_duration_ms": 1000.0,
+    "total_rhodopsin_quantum_photons_absorbed": 93209,
+    "mean_firing_prob_per_step": [
+      0.271763,
+      0.254359,
+      0.240804
+    ],
+    "trace_c0": 0.01563147,
+    "rho_fly_populations": [
+      0.01156084,
+      0.05499751,
+      0.93344165
+    ],
+    "fly_covariance_purity_tr_rho_sq": 0.87447169,
+    "fly_von_neumann_entropy_s_vn": 0.27537385,
+    "lag_transfer_profile": [
+      {
+        "lag_steps": 1,
+        "lag_ms": 0.5,
+        "trace_c_lag": 0.00775488,
+        "trace_contraction_slack": 0.00787659,
+        "causal_time_asymmetry_norm": 0.00039425
+      },
+      {
+        "lag_steps": 2,
+        "lag_ms": 1.0,
+        "trace_c_lag": 0.00610689,
+        "trace_contraction_slack": 0.00952458,
+        "causal_time_asymmetry_norm": 0.00052412
+      },
+      {
+        "lag_steps": 3,
+        "lag_ms": 1.5,
+        "trace_c_lag": 0.00829216,
+        "trace_contraction_slack": 0.00733932,
+        "causal_time_asymmetry_norm": 0.00025963
+      },
+      {
+        "lag_steps": 4,
+        "lag_ms": 2.0,
+        "trace_c_lag": 0.00809611,
+        "trace_contraction_slack": 0.00753536,
+        "causal_time_asymmetry_norm": 0.00019214
+      }
+    ],
+    "trace_decay_mimicry_holds": true,
+    "max_causal_time_asymmetry": 0.00052412,
+    "breaks_euclidean_time_reflection_symmetry": true,
+    "physical_timescale_audit": {
+      "tau_rhodopsin_quantum_snap_s": 2e-13,
+      "tau_neural_thermal_decoherence_300k_s": 1e-13,
+      "tau_action_potential_s": 0.001,
+      "log10_spike_over_decoherence_ratio": 10.0,
+      "macroscopic_quantum_coherence_excluded": true
+    }
+  },
+  "su3_4d_os_quantum_state_reference": {
+    "L": 4,
+    "sites_4d": 256,
+    "links_4d": 1024,
+    "beta": 5.6,
+    "vacuum_orthogonality_err": 1.249000902703301e-16,
+    "rho_os_trace_err": 2.220446049250313e-16,
+    "rho_os_populations": [
+      0.00028588,
+      0.00371381,
+      0.99600031
+    ],
+    "quantum_purity_tr_rho_sq": 0.9920305,
+    "von_neumann_entropy_s_vn": 0.02710579,
+    "dominant_state_overlaps_z_i": [
+      0.01905009,
+      0.03596726,
+      0.05450608
+    ],
+    "derived_bochner_jensen_slack": 0.0009629813,
+    "derived_os_cauchy_schwarz_slack_01": 2.66e-09,
+    "derived_os_cauchy_schwarz_slack_12": 5.6133e-08,
+    "centerless_psu3_mayer_slack": 1.87195788,
+    "quantum_state_verified": true
+  },
+  "side_by_side_comparison": {
+    "shared_mathematical_mimicry": {
+      "both_have_psd_density_matrix_rho": true,
+      "fly_purity_vs_su3_purity": [
+        0.87447169,
+        0.9920305
+      ],
+      "fly_entropy_vs_su3_entropy": [
+        0.27537385,
+        0.02710579
+      ],
+      "both_exhibit_multi_lag_trace_contraction": true
+    },
+    "strict_physical_divergences": {
+      "fly_breaks_time_reflection_symmetry_causally": true,
+      "fly_max_causal_asymmetry": 0.00052412,
+      "su3_euclidean_time_reflection_err_reference": "<= 1e-16 (exact equilibrium detailed balance)",
+      "fly_decoherence_gap_orders_of_magnitude": 10.0,
+      "verdict": "Rhodopsin photon absorption is genuinely quantum (200 fs), whereas the 4,096-neuron optic-lobe spiking network is classical non-equilibrium physics (10^10x slower than 300 K decoherence) that mathematically mimics PSD density-matrix purity/entropy and lag decay while strictly breaking Euclidean time-reflection symmetry."
+    }
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "a7356e374dbfaff0289c0e3f44718abf167698f485ebd6eab81b0986c3044f57"
+}
