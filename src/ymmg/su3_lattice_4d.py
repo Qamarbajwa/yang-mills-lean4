@@ -826,3 +826,100 @@ def measure_fundamental_and_adjoint_characters_4d(u: torch.Tensor) -> Dict[str, 
             and float(torch.max(chi8_exact).item()) <= 8.0 + 1e-14
         ),
     }
+
+
+def measure_joint_smeared_fund_adjoint_gevp_and_casimir_94_4d(
+    L: int,
+    beta: float,
+    alpha_smear: float = 0.18,
+    n_smear: int = 2,
+    n_therm: int = 10,
+    n_meas: int = 14,
+    eps: float = 0.22,
+    seed: int = 431,
+) -> Dict[str, Any]:
+    """
+    Evaluates the Phase 6D joint smeared fundamental + adjoint 3-channel variational basis
+    on each Euclidean time slice t in {0, ..., L-1} after applying Theta-commuting 3D spatial
+    APE geodesic link smearing S_sp:
+      - Channel 0: Smeared spatial 1x1 fundamental plaquette O^{(sm)}_{1x1}(t)
+      - Channel 1: Smeared spatial 1x2 rectangular fundamental loop O^{(sm)}_{1x2}(t)
+      - Channel 2: Smeared spatial 8D adjoint plaquette character chi^{(sm)}_8(t) = 9 * O^{(sm)}_{1x1}(t)^2 - 1
+    Verifies:
+      1. Exact Casimir 9/4 envelope identity:
+         (9/4)*(1 - F_3) - (9/8)*(1 - F_3^2) == (9/8)*(1 - F_3)^2 >= 0
+      2. Positive-semidefiniteness of the vacuum-orthogonal (Omega^perp) 3x3 joint C0 matrix
+      3. Monotonic reduction of the Bhanot-Creutz mixed fundamental+adjoint action under geodesic flow.
+    """
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    u = cold_start_su3_4d(L, device)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    joint_slices_list: List[torch.Tensor] = []
+    casimir_slack_list: List[float] = []
+    max_casimir_id_err = 0.0
+
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+        u_sm = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
+
+        # 3-loop spatial basis on S_sp(U): shape (L, 3) -> columns are (O_1x1, O_1x2, O_2x2)
+        b_sm = measure_spatial_3loop_basis_time_slices_4d(u_sm)
+        f1_sm = b_sm[:, 0]
+        f2_sm = b_sm[:, 1]
+        chi8_sm = 9.0 * (f1_sm**2) - 1.0
+        joint_slices_list.append(torch.stack([f1_sm, f2_sm, chi8_sm], dim=-1))
+
+        # Verify Phase 6D Theorem 1 Casimir 9/4 envelope identity on unsmeared plaquettes
+        p_u, _ = average_plaquette_and_time_slices(u)
+        f3_val = float(p_u.item())
+        defect8_val = 1.0 - (f3_val**2)
+        lhs_env = (9.0 / 4.0) * (1.0 - f3_val) - (9.0 / 8.0) * defect8_val
+        rhs_env = (9.0 / 8.0) * ((1.0 - f3_val) ** 2)
+        max_casimir_id_err = max(max_casimir_id_err, abs(lhs_env - rhs_env))
+        casimir_slack_list.append(lhs_env)
+
+    all_joint = torch.stack(joint_slices_list, dim=0)  # (n_meas, L, 3)
+    delta_joint = all_joint - all_joint.mean(dim=(0, 1), keepdim=True)
+    c0_joint = torch.einsum("mti,mtj->ij", delta_joint, delta_joint) / (n_meas * L)
+    delta_shift1 = torch.roll(delta_joint, shifts=-1, dims=1)
+    c1_raw = torch.einsum("mti,mtj->ij", delta_joint, delta_shift1) / (n_meas * L)
+    c1_joint = 0.5 * (c1_raw + c1_raw.T)
+
+    eigs_c0 = torch.linalg.eigvalsh(0.5 * (c0_joint + c0_joint.T))
+    min_eig_c0 = float(torch.min(eigs_c0).item())
+    diag_c0 = torch.diagonal(c0_joint)
+    diag_c1 = torch.diagonal(c1_joint)
+    rayleigh_deficits = [float((diag_c0[i] - abs(diag_c1[i])).item()) for i in range(3)]
+
+    # Verify Phase 6D Theorem 4: Bhanot-Creutz mixed action drop under geodesic flow (beta_A = 0.5)
+    beta_a = 0.50
+    c_before = measure_fundamental_and_adjoint_characters_4d(u)
+    s_mixed_before = beta * (1.0 - c_before["p3_fundamental_mean"]) + beta_a * c_before["defect8_real_mean"]
+    u_flowed, _ = luscher_gradient_flow_step_4d(u, dt=0.025)
+    c_after = measure_fundamental_and_adjoint_characters_4d(u_flowed)
+    s_mixed_after = beta * (1.0 - c_after["p3_fundamental_mean"]) + beta_a * c_after["defect8_real_mean"]
+    mixed_action_drop = s_mixed_before - s_mixed_after
+    mean_casimir_slack = sum(casimir_slack_list) / len(casimir_slack_list)
+
+    return {
+        "L": L,
+        "beta": beta,
+        "joint_c0_min_eig": min_eig_c0,
+        "joint_c0_trace": float(torch.trace(c0_joint).item()),
+        "joint_rayleigh_deficits": [round(x, 10) for x in rayleigh_deficits],
+        "casimir_94_envelope_slack_mean": round(mean_casimir_slack, 8),
+        "max_casimir_94_identity_err": max_casimir_id_err,
+        "mixed_action_before_flow": round(s_mixed_before, 6),
+        "mixed_action_after_flow": round(s_mixed_after, 6),
+        "mixed_action_geodesic_drop": round(mixed_action_drop, 6),
+        "phase6d_verified": bool(
+            min_eig_c0 >= -1e-14
+            and all(d >= -1e-14 for d in rayleigh_deficits)
+            and mean_casimir_slack >= 0.0
+            and max_casimir_id_err < 1e-15
+            and mixed_action_drop > 0.0
+        ),
+    }

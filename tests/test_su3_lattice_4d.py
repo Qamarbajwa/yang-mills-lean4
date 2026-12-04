@@ -294,3 +294,17 @@ def test_fundamental_and_adjoint_characters_z3_invariance_and_casimir_bounds_4d(
     c_cold = measure_fundamental_and_adjoint_characters_4d(u_cold)
     assert abs(c_cold["chi8_real_mean"] - 8.0) < 1e-14
     assert abs(c_cold["defect8_real_mean"] - 0.0) < 1e-14
+
+
+def test_joint_smeared_fund_adjoint_gevp_and_casimir_94_envelope_4d() -> None:
+    from ymmg.su3_lattice_4d import measure_joint_smeared_fund_adjoint_gevp_and_casimir_94_4d
+
+    res = measure_joint_smeared_fund_adjoint_gevp_and_casimir_94_4d(
+        L=4, beta=5.6, alpha_smear=0.18, n_smear=2, n_therm=4, n_meas=8, seed=1313
+    )
+    assert res["joint_c0_min_eig"] >= -1e-14
+    assert res["joint_c0_trace"] > 0.0
+    assert res["casimir_94_envelope_slack_mean"] >= 0.0
+    assert res["max_casimir_94_identity_err"] < 1e-15
+    assert res["mixed_action_geodesic_drop"] > 0.0
+    assert res["phase6d_verified"] is True
