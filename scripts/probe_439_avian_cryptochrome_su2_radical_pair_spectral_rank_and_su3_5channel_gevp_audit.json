@@ -1,0 +1,318 @@
+{
+  "probe_id": "Probe 439",
+  "author": "Qamar Munawer",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_sec": 6.69,
+  "epistemic_boundary": {
+    "tier_1a_status": "verified-finite",
+    "tier_2_clay_horizon": "STRICTLY OPEN (4D continuum Yang-Mills mass gap remains unsolved)",
+    "isolation": "Isolated in scripts/; pure-Nf=0 YangMillsBlueprint.lean & EndStatement.lean untouched"
+  },
+  "part1_avian_cryptochrome4_su2_radical_pair_compass": {
+    "hilbert_space": "C^2_{e1} (x) C^2_{e2} (x) C^2_{nuc} (dim = 8, complex128)",
+    "geomagnetic_field_uT": 50.0,
+    "hyperfine_A_zz_MHz": 14.0,
+    "recombination_rate_k_s_inv": 1000000.0,
+    "angles_deg": [
+      0.0,
+      10.0,
+      20.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      90.0,
+      100.0,
+      110.0,
+      120.0,
+      130.0,
+      140.0,
+      150.0,
+      160.0,
+      170.0,
+      180.0
+    ],
+    "singlet_yield_phi_s": [
+      0.500258,
+      0.491903,
+      0.468324,
+      0.433522,
+      0.392884,
+      0.351937,
+      0.315453,
+      0.287039,
+      0.2691,
+      0.262978,
+      0.2691,
+      0.287039,
+      0.315453,
+      0.351937,
+      0.392884,
+      0.433522,
+      0.468324,
+      0.491903,
+      0.500258
+    ],
+    "phi_s_min": 0.262978,
+    "phi_s_max": 0.500258,
+    "compass_yield_contrast_delta_phi_s": 0.23728,
+    "compass_relative_contrast_pct": 62.1773,
+    "inclination_compass_symmetry_err": 1.1102230246251565e-15,
+    "max_unitarity_sum_err": 1.5543122344752192e-15,
+    "surviving_state_purity_at_1us": 0.5,
+    "mean_l1_quantum_coherence_at_1us": 2.348895,
+    "incoherent_classical_contrast": 0.0,
+    "quantum_compass_verified": true
+  },
+  "part2_dog_human_bird_spectral_rank_projection": {
+    "wavelength_grid_nm": [
+      320.0,
+      700.0,
+      381
+    ],
+    "dog_rank2": {
+      "species": "Dog (Dichromat: 429, 555 nm)",
+      "opsin_rank": 2,
+      "captured_v4_energy_fraction": 0.492624,
+      "blind_nullspace_dim_in_v4": 2,
+      "uv_370nm_blind_residual_norm": 0.881413
+    },
+    "human_rank3": {
+      "species": "Human (Trichromat: 420, 534, 564 nm)",
+      "opsin_rank": 3,
+      "captured_v4_energy_fraction": 0.724753,
+      "blind_nullspace_dim_in_v4": 1,
+      "uv_370nm_blind_residual_norm": 0.810572
+    },
+    "bird_rank4": {
+      "species": "Bird (Tetrachromat: 370 UV, 445, 508, 565 nm)",
+      "opsin_rank": 4,
+      "captured_v4_energy_fraction": 1.0,
+      "blind_nullspace_dim_in_v4": 0,
+      "uv_370nm_blind_residual_norm": 0.0
+    },
+    "spectral_rank_monotonicity_verified": true
+  },
+  "part3_su3_4d_5channel_multi_sector_gevp_rank_expansion": {
+    "runs": [
+      {
+        "L": 4,
+        "beta": 2.5,
+        "channel_labels": [
+          "Ch0: 0++ Fund 1x1",
+          "Ch1: 0++ Fund 1x2",
+          "Ch2: 0++ Adjoint-8",
+          "Ch3: 2++ Tensor E",
+          "Ch4: 0-+ Dual-Plaquette Topology q(t)"
+        ],
+        "projector_idempotence_err": 1.249000902703301e-16,
+        "pythagorean_decomposition_err": 1.6653345369377348e-16,
+        "connected_cs_min_slack": 0.0,
+        "rank2_dog_fundamental_only": {
+          "rank": 2,
+          "channels": [
+            0,
+            1
+          ],
+          "total_connected_variance_tr_c0": 0.0334490649,
+          "raw_purity_tr_rho_sq": 0.996248,
+          "raw_von_neumann_entropy": 0.013674,
+          "raw_effective_rank_neff": 1.0138,
+          "corr_purity_tr_rho_sq": 0.995909,
+          "corr_von_neumann_entropy": 0.014734,
+          "corr_effective_independent_sectors_neff": 1.0148,
+          "gevp_max_abs_eigenvalue": 0.974625,
+          "gevp_a_m_eff": 0.025703
+        },
+        "rank3_human_plus_adjoint8": {
+          "rank": 3,
+          "channels": [
+            0,
+            1,
+            2
+          ],
+          "total_connected_variance_tr_c0": 0.0566353071,
+          "raw_purity_tr_rho_sq": 0.995875,
+          "raw_von_neumann_entropy": 0.016258,
+          "raw_effective_rank_neff": 1.0164,
+          "corr_purity_tr_rho_sq": 0.995424,
+          "corr_von_neumann_entropy": 0.017709,
+          "corr_effective_independent_sectors_neff": 1.0179,
+          "gevp_max_abs_eigenvalue": 0.977991,
+          "gevp_a_m_eff": 0.022255
+        },
+        "rank5_bird_multi_sector": {
+          "rank": 5,
+          "channels": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "total_connected_variance_tr_c0": 0.0576885778,
+          "raw_purity_tr_rho_sq": 0.961534,
+          "raw_von_neumann_entropy": 0.103948,
+          "raw_effective_rank_neff": 1.1095,
+          "corr_purity_tr_rho_sq": 0.45353,
+          "corr_von_neumann_entropy": 0.937874,
+          "corr_effective_independent_sectors_neff": 2.5545,
+          "gevp_max_abs_eigenvalue": 0.979168,
+          "gevp_a_m_eff": 0.021052
+        },
+        "blind_variance_recovered_rank2_to_rank5": 0.0242395129,
+        "neff_gain_rank2_to_rank5": 1.5397,
+        "max_abs_cross_corr_0pp_vs_2pp": 0.2232,
+        "max_abs_cross_corr_0pp_vs_topology": 0.1605,
+        "multi_sector_rank_expansion_verified": true
+      },
+      {
+        "L": 4,
+        "beta": 5.6,
+        "channel_labels": [
+          "Ch0: 0++ Fund 1x1",
+          "Ch1: 0++ Fund 1x2",
+          "Ch2: 0++ Adjoint-8",
+          "Ch3: 2++ Tensor E",
+          "Ch4: 0-+ Dual-Plaquette Topology q(t)"
+        ],
+        "projector_idempotence_err": 5.898059818321144e-17,
+        "pythagorean_decomposition_err": 1.1102230246251565e-16,
+        "connected_cs_min_slack": 0.0,
+        "rank2_dog_fundamental_only": {
+          "rank": 2,
+          "channels": [
+            0,
+            1
+          ],
+          "total_connected_variance_tr_c0": 0.0038279049,
+          "raw_purity_tr_rho_sq": 0.997711,
+          "raw_von_neumann_entropy": 0.008905,
+          "raw_effective_rank_neff": 1.0089,
+          "corr_purity_tr_rho_sq": 0.996851,
+          "corr_von_neumann_entropy": 0.011751,
+          "corr_effective_independent_sectors_neff": 1.0118,
+          "gevp_max_abs_eigenvalue": 0.970094,
+          "gevp_a_m_eff": 0.030362
+        },
+        "rank3_human_plus_adjoint8": {
+          "rank": 3,
+          "channels": [
+            0,
+            1,
+            2
+          ],
+          "total_connected_variance_tr_c0": 0.0073924016,
+          "raw_purity_tr_rho_sq": 0.997078,
+          "raw_von_neumann_entropy": 0.011133,
+          "raw_effective_rank_neff": 1.0112,
+          "corr_purity_tr_rho_sq": 0.997215,
+          "corr_von_neumann_entropy": 0.010743,
+          "corr_effective_independent_sectors_neff": 1.0108,
+          "gevp_max_abs_eigenvalue": 0.971337,
+          "gevp_a_m_eff": 0.029082
+        },
+        "rank5_bird_multi_sector": {
+          "rank": 5,
+          "channels": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "total_connected_variance_tr_c0": 0.0076357395,
+          "raw_purity_tr_rho_sq": 0.961111,
+          "raw_von_neumann_entropy": 0.10525,
+          "raw_effective_rank_neff": 1.111,
+          "corr_purity_tr_rho_sq": 0.558596,
+          "corr_von_neumann_entropy": 0.77491,
+          "corr_effective_independent_sectors_neff": 2.1704,
+          "gevp_max_abs_eigenvalue": 0.974354,
+          "gevp_a_m_eff": 0.02598
+        },
+        "blind_variance_recovered_rank2_to_rank5": 0.0038078346,
+        "neff_gain_rank2_to_rank5": 1.1586,
+        "max_abs_cross_corr_0pp_vs_2pp": 0.6593,
+        "max_abs_cross_corr_0pp_vs_topology": 0.1761,
+        "multi_sector_rank_expansion_verified": true
+      },
+      {
+        "L": 6,
+        "beta": 5.6,
+        "channel_labels": [
+          "Ch0: 0++ Fund 1x1",
+          "Ch1: 0++ Fund 1x2",
+          "Ch2: 0++ Adjoint-8",
+          "Ch3: 2++ Tensor E",
+          "Ch4: 0-+ Dual-Plaquette Topology q(t)"
+        ],
+        "projector_idempotence_err": 6.938893903907228e-17,
+        "pythagorean_decomposition_err": 2.220446049250313e-16,
+        "connected_cs_min_slack": 0.0,
+        "rank2_dog_fundamental_only": {
+          "rank": 2,
+          "channels": [
+            0,
+            1
+          ],
+          "total_connected_variance_tr_c0": 0.0035683396,
+          "raw_purity_tr_rho_sq": 0.999593,
+          "raw_von_neumann_entropy": 0.001932,
+          "raw_effective_rank_neff": 1.0019,
+          "corr_purity_tr_rho_sq": 0.999413,
+          "corr_von_neumann_entropy": 0.002683,
+          "corr_effective_independent_sectors_neff": 1.0027,
+          "gevp_max_abs_eigenvalue": 0.992554,
+          "gevp_a_m_eff": 0.007474
+        },
+        "rank3_human_plus_adjoint8": {
+          "rank": 3,
+          "channels": [
+            0,
+            1,
+            2
+          ],
+          "total_connected_variance_tr_c0": 0.0068349688,
+          "raw_purity_tr_rho_sq": 0.999405,
+          "raw_von_neumann_entropy": 0.002779,
+          "raw_effective_rank_neff": 1.0028,
+          "corr_purity_tr_rho_sq": 0.999433,
+          "corr_von_neumann_entropy": 0.002698,
+          "corr_effective_independent_sectors_neff": 1.0027,
+          "gevp_max_abs_eigenvalue": 0.995118,
+          "gevp_a_m_eff": 0.004894
+        },
+        "rank5_bird_multi_sector": {
+          "rank": 5,
+          "channels": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "total_connected_variance_tr_c0": 0.00684982,
+          "raw_purity_tr_rho_sq": 0.995168,
+          "raw_von_neumann_entropy": 0.018634,
+          "raw_effective_rank_neff": 1.0188,
+          "corr_purity_tr_rho_sq": 0.447518,
+          "corr_von_neumann_entropy": 0.941093,
+          "corr_effective_independent_sectors_neff": 2.5628,
+          "gevp_max_abs_eigenvalue": 0.995394,
+          "gevp_a_m_eff": 0.004617
+        },
+        "blind_variance_recovered_rank2_to_rank5": 0.0032814804,
+        "neff_gain_rank2_to_rank5": 1.5601,
+        "max_abs_cross_corr_0pp_vs_2pp": 0.1532,
+        "max_abs_cross_corr_0pp_vs_topology": 0.1069,
+        "multi_sector_rank_expansion_verified": true
+      }
+    ],
+    "all_runs_verified": true
+  },
+  "overall_status": "PASS",
+  "sha256_receipt": "f3a0b895eb1d2f59c902110f5d69e6172e711e1ffe617110097a8376a731baa5"
+}

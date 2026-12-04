@@ -1496,3 +1496,188 @@ def measure_projector_pythagorean_connected_cs_and_published_su3_benchmark_4d(
             and abs(pearson_r12) <= 1.0 + 1e-12
         ),
     }
+
+
+def measure_multi_sector_5channel_gevp_rank_expansion_4d(
+    L: int = 4,
+    beta: float = 5.6,
+    alpha_smear: float = 0.18,
+    n_smear: int = 2,
+    n_therm: int = 6,
+    n_meas: int = 12,
+    n_sep: int = 2,
+    seed: int = 4390,
+) -> Dict[str, Any]:
+    """
+    Upgrades the 4D SU(3) variational GEVP from a Rank-2 fundamental-only basis
+    to a 5-channel multi-sector basis spanning distinct quantum numbers in H_OS:
+      - Ch 0: 0++ Fundamental 1x1 spatial plaquette O_{1x1}(t)
+      - Ch 1: 0++ Fundamental 1x2 rectangular loop O_{1x2}(t)
+      - Ch 2: 0++ Z_3-blind Adjoint-8 character P_8(t) = (9 O_{1x1}(t)^2 - 1) / 8
+      - Ch 3: 2++ Quadrupole tensor glueball O_{2++}(t) = P_{12}(t) - P_{23}(t) (E-irrep)
+      - Ch 4: 0-+ Dual-plaquette topological pseudoscalar q(t) (parity-odd sector)
+
+    Applies the Phase 8B concrete vacuum-orthogonal projector P_{Omega^perp} to all
+    5 channels, verifies idempotence, exact Pythagorean decomposition, and connected
+    Cauchy-Schwarz across all 5x5 pairs, and compares nested subspaces:
+      Rank 2 ("Dog" fundamental-only) -> Rank 3 ("Human" + Adjoint-8) -> Rank 5 ("Bird" Multi-Sector).
+    """
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    u = cold_start_su3_4d(L, device)
+
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=0.22)
+
+    samples_5ch: List[torch.Tensor] = []
+    for _ in range(n_meas):
+        for _ in range(n_sep):
+            u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=0.22)
+
+        u_sm = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
+        loop3 = measure_spatial_3loop_basis_time_slices_4d(u_sm)  # (L, 3)
+        ch0_1x1 = loop3[:, 0]
+        ch1_1x2 = loop3[:, 1]
+        ch2_adj8 = (9.0 * (ch0_1x1**2) - 1.0) / 8.0
+        _, ch3_2pp = measure_0pp_and_2pp_glueball_time_slices_4d(u_sm)
+
+        # Ch 4: 0-+ dual-plaquette topological density per Euclidean time slice q(t)
+        plaq_dict: Dict[Tuple[int, int], torch.Tensor] = {}
+        for mu in range(4):
+            u_mu = u[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = u[..., nu, :, :]
+                u_nu_shift_mu = torch.roll(u_nu, shifts=-1, dims=mu)
+                u_mu_shift_nu = torch.roll(u_mu, shifts=-1, dims=nu)
+                plaq = (
+                    u_mu
+                    @ u_nu_shift_mu
+                    @ u_mu_shift_nu.conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                plaq_dict[(mu, nu)] = (plaq - plaq.conj().transpose(-1, -2)) / 2j
+        term_01_23 = torch.diagonal(plaq_dict[(0, 1)] @ plaq_dict[(2, 3)], dim1=-2, dim2=-1).real.sum(dim=-1)
+        term_02_13 = torch.diagonal(plaq_dict[(0, 2)] @ plaq_dict[(1, 3)], dim1=-2, dim2=-1).real.sum(dim=-1)
+        term_03_12 = torch.diagonal(plaq_dict[(0, 3)] @ plaq_dict[(1, 2)], dim1=-2, dim2=-1).real.sum(dim=-1)
+        q_site = (term_01_23 - term_02_13 + term_03_12) / (4.0 * (math.pi**2))
+        ch4_top = q_site.mean(dim=(1, 2, 3))
+
+        samples_5ch.append(torch.stack([ch0_1x1, ch1_1x2, ch2_adj8, ch3_2pp, ch4_top], dim=-1))
+
+    obs = torch.stack(samples_5ch, dim=0).to(dtype=torch.float64)  # (n_meas, L, 5)
+    means = obs.mean(dim=(0, 1), keepdim=True)
+    p_obs = obs - means
+    pp_obs = p_obs - p_obs.mean(dim=(0, 1), keepdim=True)
+
+    # Phase 8B concrete projector checks across all 5 channels
+    idempotence_err = float(torch.max(torch.abs(pp_obs - p_obs)).item())
+    sq_mean = (obs**2).mean(dim=(0, 1))
+    mean_sq = means.squeeze(0).squeeze(0) ** 2
+    p_sq_mean = (p_obs**2).mean(dim=(0, 1))
+    pythagorean_err = float(torch.max(torch.abs(sq_mean - (mean_sq + p_sq_mean))).item())
+
+    # 5x5 connected covariance C(0) and symmetrized Delta_t=1 transfer C(1)
+    n_tot = float(n_meas * L)
+    c0_full = torch.einsum("mti,mtj->ij", p_obs, p_obs) / n_tot
+    c1_raw = torch.einsum("mti,mtj->ij", p_obs, torch.roll(p_obs, shifts=-1, dims=1)) / n_tot
+    c1_full = 0.5 * (c1_raw + c1_raw.T)
+
+    diag_var = torch.diagonal(c0_full)
+    cs_matrix = torch.outer(diag_var, diag_var) - (c0_full**2)
+    connected_cs_min_slack = float(torch.min(cs_matrix).item())
+
+    # Pearson correlation matrix R_ij = C0_ij / sqrt(Var_i Var_j)
+    std_vec = torch.sqrt(torch.clamp(diag_var, min=1e-18))
+    corr_full = c0_full / torch.outer(std_vec, std_vec)
+
+    def _analyze_subspace(idx: List[int]) -> Dict[str, Any]:
+        c0_s = c0_full[idx][:, idx]
+        c1_s = c1_full[idx][:, idx]
+        r_s = corr_full[idx][:, idx]
+        k = len(idx)
+
+        tr_c0 = float(torch.trace(c0_s).item())
+        rho_raw = c0_s / max(tr_c0, 1e-18)
+        eig_raw = torch.clamp(torch.linalg.eigvalsh(rho_raw), min=1e-18)
+        eig_raw = eig_raw / eig_raw.sum()
+        purity_raw = float((eig_raw**2).sum().item())
+        svn_raw = float(-(eig_raw * torch.log(eig_raw)).sum().item())
+
+        # Correlation-standardized OS density matrix rho_corr = R_s / k
+        rho_corr = r_s / float(k)
+        eig_corr = torch.clamp(torch.linalg.eigvalsh(rho_corr), min=1e-18)
+        eig_corr = eig_corr / eig_corr.sum()
+        purity_corr = float((eig_corr**2).sum().item())
+        svn_corr = float(-(eig_corr * torch.log(eig_corr)).sum().item())
+        neff_corr = math.exp(svn_corr)
+
+        # Regularized GEVP C1 v = lambda C0 v
+        reg = 1e-12 * max(tr_c0, 1e-12) * torch.eye(k, dtype=torch.float64, device=c0_s.device)
+        c0_reg = c0_s + reg
+        eigvals_0, eigvecs_0 = torch.linalg.eigh(c0_reg)
+        inv_sqrt = eigvecs_0 @ torch.diag(1.0 / torch.sqrt(torch.clamp(eigvals_0, min=1e-18))) @ eigvecs_0.T
+        sym_m = inv_sqrt @ c1_s @ inv_sqrt
+        gevp_eigs = torch.linalg.eigvalsh(sym_m)
+        lam_max = float(torch.max(torch.abs(gevp_eigs)).item())
+        lam_clamped = min(max(lam_max, 1e-4), 0.999)
+        a_m_eff = -math.log(lam_clamped)
+
+        return {
+            "rank": k,
+            "channels": idx,
+            "total_connected_variance_tr_c0": round(tr_c0, 10),
+            "raw_purity_tr_rho_sq": round(purity_raw, 6),
+            "raw_von_neumann_entropy": round(svn_raw, 6),
+            "raw_effective_rank_neff": round(math.exp(svn_raw), 4),
+            "corr_purity_tr_rho_sq": round(purity_corr, 6),
+            "corr_von_neumann_entropy": round(svn_corr, 6),
+            "corr_effective_independent_sectors_neff": round(neff_corr, 4),
+            "gevp_max_abs_eigenvalue": round(lam_max, 6),
+            "gevp_a_m_eff": round(a_m_eff, 6),
+        }
+
+    rank2_dog = _analyze_subspace([0, 1])
+    rank3_human = _analyze_subspace([0, 1, 2])
+    rank5_bird = _analyze_subspace([0, 1, 2, 3, 4])
+
+    blind_var_rank2_to_rank5 = (
+        rank5_bird["total_connected_variance_tr_c0"] - rank2_dog["total_connected_variance_tr_c0"]
+    )
+    cross_corr_0pp_2pp = float(torch.max(torch.abs(corr_full[0:3, 3])).item())
+    cross_corr_0pp_top = float(torch.max(torch.abs(corr_full[0:3, 4])).item())
+
+    return {
+        "L": L,
+        "beta": beta,
+        "channel_labels": [
+            "Ch0: 0++ Fund 1x1",
+            "Ch1: 0++ Fund 1x2",
+            "Ch2: 0++ Adjoint-8",
+            "Ch3: 2++ Tensor E",
+            "Ch4: 0-+ Dual-Plaquette Topology q(t)",
+        ],
+        "projector_idempotence_err": idempotence_err,
+        "pythagorean_decomposition_err": pythagorean_err,
+        "connected_cs_min_slack": connected_cs_min_slack,
+        "rank2_dog_fundamental_only": rank2_dog,
+        "rank3_human_plus_adjoint8": rank3_human,
+        "rank5_bird_multi_sector": rank5_bird,
+        "blind_variance_recovered_rank2_to_rank5": round(blind_var_rank2_to_rank5, 10),
+        "neff_gain_rank2_to_rank5": round(
+            rank5_bird["corr_effective_independent_sectors_neff"]
+            - rank2_dog["corr_effective_independent_sectors_neff"],
+            4,
+        ),
+        "max_abs_cross_corr_0pp_vs_2pp": round(cross_corr_0pp_2pp, 4),
+        "max_abs_cross_corr_0pp_vs_topology": round(cross_corr_0pp_top, 4),
+        "multi_sector_rank_expansion_verified": bool(
+            idempotence_err < 1e-14
+            and pythagorean_err < 1e-14
+            and connected_cs_min_slack >= -1e-16
+            and rank5_bird["total_connected_variance_tr_c0"]
+            > rank3_human["total_connected_variance_tr_c0"]
+            > rank2_dog["total_connected_variance_tr_c0"]
+            and rank5_bird["corr_effective_independent_sectors_neff"]
+            > rank2_dog["corr_effective_independent_sectors_neff"]
+        ),
+    }

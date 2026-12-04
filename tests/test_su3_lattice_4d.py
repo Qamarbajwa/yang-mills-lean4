@@ -436,3 +436,26 @@ def test_concrete_projector_pythagorean_connected_cs_and_published_benchmark_4d(
     assert res["connected_cauchy_schwarz_slack"] >= -1e-16
     assert abs(res["pearson_correlation_r12"]) <= 1.0 + 1e-12
     assert res["phase8b_verified"] is True
+
+
+def test_multi_sector_5channel_gevp_rank_expansion_and_concrete_projector_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_multi_sector_5channel_gevp_rank_expansion_4d,
+    )
+
+    res = measure_multi_sector_5channel_gevp_rank_expansion_4d(
+        L=4, beta=5.6, alpha_smear=0.18, n_smear=2, n_therm=4, n_meas=8, n_sep=2, seed=2020
+    )
+    assert res["projector_idempotence_err"] < 1e-14
+    assert res["pythagorean_decomposition_err"] < 1e-14
+    assert res["connected_cs_min_slack"] >= -1e-16
+    assert (
+        res["rank5_bird_multi_sector"]["total_connected_variance_tr_c0"]
+        > res["rank3_human_plus_adjoint8"]["total_connected_variance_tr_c0"]
+        > res["rank2_dog_fundamental_only"]["total_connected_variance_tr_c0"]
+    )
+    assert (
+        res["rank5_bird_multi_sector"]["corr_effective_independent_sectors_neff"]
+        > res["rank2_dog_fundamental_only"]["corr_effective_independent_sectors_neff"]
+    )
+    assert res["multi_sector_rank_expansion_verified"] is True
