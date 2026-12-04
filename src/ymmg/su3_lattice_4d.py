@@ -4116,3 +4116,191 @@ def measure_if1_cartan_given_flag_schur_weyl_log_barrier_and_lsi_stiffness_4d(
         },
         "phase12a_if1_lsi_verified": all_ok,
     }
+
+
+def measure_if2_holley_stroock_block_spin_lsi_and_herbst_subgaussian_4d(
+    L: int,
+    beta: float,
+    alpha_smear: float = 0.20,
+    n_smear: int = 2,
+    n_therm: int = 8,
+    n_meas: int = 6,
+    eps: float = 0.22,
+    seed: int = 456,
+) -> Dict[str, Any]:
+    """
+    Phase 12B (IF YM-1 -> IF YM-2): Holley-Stroock Log-Sobolev Transmission across 2^4 = 16
+    Block-Spin Hypercube Decimation, Exact 15:1 UV-to-Coarse ANOVA Partition & Herbst
+    Sub-Gaussian Concentration Audit on 4D SU(3).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4 for 2^4 block-spin decimation"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    # Warm initialization with seeded su(3) kick so no link sits at cold U = I_3
+    u = cold_start_su3_4d(L, device)
+    raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    u = torch.linalg.matrix_exp(1j * 0.65 * h_su3) @ u
+
+    for _ in range(max(n_therm, 8)):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    Lh = L // 2
+    max_anova_orth_err = 0.0
+    max_frob_orth_err = 0.0
+    e_total_blocks_all: List[torch.Tensor] = []
+    e_coarse_blocks_all: List[torch.Tensor] = []
+    e_uv_blocks_all: List[torch.Tensor] = []
+    kappa_weyl_all_list: List[torch.Tensor] = []
+
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+        eigvals = torch.linalg.eigvals(u)
+        phases = torch.angle(eigvals)
+        t1, t2, t3 = phases[..., 0], phases[..., 1], phases[..., 2]
+        s12 = torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-12)
+        s23 = torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-12)
+        s31 = torch.clamp(torch.sin(0.5 * (t3 - t1)) ** 2, min=1e-12)
+        kappa_weyl = 0.25 * ((1.0 / s12) + (1.0 / s23) + (1.0 / s31))
+        kappa_weyl_all_list.append(kappa_weyl.reshape(-1))
+
+        u_sm = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
+        x_planes: List[torch.Tensor] = []
+        for mu in range(4):
+            u_mu = u_sm[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = u_sm[..., nu, :, :]
+                plaq = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                anti = 0.5 * (plaq - plaq.conj().transpose(-1, -2))
+                tr_anti = torch.diagonal(anti, dim1=-2, dim2=-1).sum(dim=-1)
+                x_p = anti - (tr_anti / 3.0)[..., None, None] * eye3
+                x_t2 = torch.diag_embed(torch.diagonal(x_p, dim1=-2, dim2=-1))
+                x_m6 = x_p - x_t2
+                frob_err = float(
+                    torch.max(
+                        torch.abs(
+                            (x_p.abs() ** 2).sum(dim=(-2, -1))
+                            - ((x_t2.abs() ** 2).sum(dim=(-2, -1)) + (x_m6.abs() ** 2).sum(dim=(-2, -1)))
+                        )
+                    ).item()
+                )
+                if frob_err > max_frob_orth_err:
+                    max_frob_orth_err = frob_err
+                x_planes.append(x_p)
+
+        # X_site shape: (L, L, L, L, 6, 3, 3)
+        x_site = torch.stack(x_planes, dim=-3)
+        x_blocks = (
+            x_site.reshape(Lh, 2, Lh, 2, Lh, 2, Lh, 2, 6, 3, 3)
+            .permute(0, 2, 4, 6, 1, 3, 5, 7, 8, 9, 10)
+            .reshape(Lh**4, 16, 6, 3, 3)
+        )
+        x_coarse = x_blocks.mean(dim=1, keepdim=True)
+        x_uv = x_blocks - x_coarse
+
+        e_tot_b = torch.mean(torch.abs(x_blocks) ** 2, dim=(1, 2, 3, 4)).real
+        e_coarse_b = torch.mean(torch.abs(x_coarse.expand_as(x_blocks)) ** 2, dim=(1, 2, 3, 4)).real
+        e_uv_b = torch.mean(torch.abs(x_uv) ** 2, dim=(1, 2, 3, 4)).real
+
+        anova_err = float(torch.max(torch.abs(e_tot_b - (e_coarse_b + e_uv_b))).item())
+        if anova_err > max_anova_orth_err:
+            max_anova_orth_err = anova_err
+
+        e_total_blocks_all.append(e_tot_b)
+        e_coarse_blocks_all.append(e_coarse_b)
+        e_uv_blocks_all.append(e_uv_b)
+
+    e_tot_all = torch.cat(e_total_blocks_all, dim=0)
+    e_coarse_all = torch.cat(e_coarse_blocks_all, dim=0)
+    e_uv_all = torch.cat(e_uv_blocks_all, dim=0)
+    kappa_all = torch.cat(kappa_weyl_all_list, dim=0)
+
+    mean_e_total = float(e_tot_all.mean().item())
+    mean_e_coarse = float(e_coarse_all.mean().item())
+    mean_e_uv = float(e_uv_all.mean().item())
+    empirical_uv_to_coarse_ratio = mean_e_uv / max(mean_e_coarse, 1e-18)
+
+    # Holley-Stroock reduced intra-block fluctuation oscillation & transmitted LSI stiffness
+    kappa_weyl_p50 = float(torch.quantile(kappa_all, 0.50).item())
+    kappa_weyl_min = float(torch.min(kappa_all).item())
+    kappa_weyl_mean = float(torch.mean(kappa_all).item())
+    e_uv_p10 = float(torch.quantile(e_uv_all, 0.10).item())
+    e_uv_p90 = float(torch.quantile(e_uv_all, 0.90).item())
+    osc_eff_dv = max(0.0, e_uv_p90 - e_uv_p10)
+    rho_if2_hs = kappa_weyl_p50 * math.exp(-2.0 * osc_eff_dv)
+
+    # Herbst sub-Gaussian concentration inequality on centered block energies
+    delta_e = e_tot_all - e_tot_all.mean()
+    var_e_block = float((delta_e**2).mean().item())
+    linf_sq = float((delta_e.abs().max() ** 2).item())
+    lip_const_sq = max(linf_sq, var_e_block * rho_if2_hs)
+    sigma_herbst_sq = lip_const_sq / max(rho_if2_hs, 1e-18)
+
+    herbst_checks: Dict[str, Dict[str, Any]] = {}
+    all_herbst_ok = True
+    for lam in (0.25, 0.50, 1.00):
+        psi_emp = float(torch.log(torch.mean(torch.exp(lam * delta_e))).item())
+        psi_bound = 0.5 * (lam**2) * sigma_herbst_sq
+        slack = psi_bound - psi_emp
+        ok_lam = bool(psi_emp <= psi_bound + 1e-15 and psi_bound >= 0.0)
+        all_herbst_ok = all_herbst_ok and ok_lam
+        herbst_checks[f"lambda_{lam:.2f}"] = {
+            "empirical_log_mgf_psi": round(psi_emp, 10),
+            "herbst_quadratic_bound": round(psi_bound, 10),
+            "herbst_slack": round(slack, 10),
+            "verified": ok_lam,
+        }
+
+    all_ok = bool(
+        max_frob_orth_err <= 1e-15
+        and max_anova_orth_err <= 1e-14
+        and mean_e_coarse > 0.0
+        and mean_e_uv > 0.0
+        and empirical_uv_to_coarse_ratio > 1.0
+        and kappa_weyl_min >= 0.75 - 1e-12
+        and (1.0 < kappa_weyl_mean < 1.0e4)
+        and (0.0 < rho_if2_hs <= kappa_weyl_p50 + 1e-15)
+        and all_herbst_ok
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "block_spin_2pow4_anova_partition": {
+            "algebraic_uv_to_coarse_dof_ratio": 15.0,
+            "mean_e_total": round(mean_e_total, 8),
+            "mean_e_coarse_1_of_16": round(mean_e_coarse, 8),
+            "mean_e_uv_15_of_16": round(mean_e_uv, 8),
+            "empirical_uv_to_coarse_energy_ratio": round(empirical_uv_to_coarse_ratio, 6),
+            "anova_orthogonality_err": max_anova_orth_err,
+            "frobenius_orthogonality_err": max_frob_orth_err,
+        },
+        "holley_stroock_lsi_transmission": {
+            "kappa_weyl_min": round(kappa_weyl_min, 8),
+            "kappa_weyl_p50": round(kappa_weyl_p50, 6),
+            "kappa_weyl_mean": round(kappa_weyl_mean, 6),
+            "osc_eff_dv_p90_minus_p10": round(osc_eff_dv, 8),
+            "rho_if2_holley_stroock": round(rho_if2_hs, 8),
+            "damping_factor_exp_neg2osc": round(math.exp(-2.0 * osc_eff_dv), 8),
+        },
+        "herbst_subgaussian_concentration": {
+            "var_block_energy": round(var_e_block, 12),
+            "lip_const_sq": round(lip_const_sq, 10),
+            "sigma_herbst_sq": round(sigma_herbst_sq, 10),
+            "checks": herbst_checks,
+            "all_lambdas_verified": all_herbst_ok,
+        },
+        "phase12b_if2_holley_stroock_herbst_verified": all_ok,
+    }

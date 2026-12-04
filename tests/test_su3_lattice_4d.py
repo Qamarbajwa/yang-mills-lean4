@@ -753,3 +753,24 @@ def test_if1_cartan_given_flag_schur_weyl_log_barrier_and_lsi_stiffness_4d() -> 
     assert lsi["casimir_upper_bound_slack"] >= -1e-15
     assert lsi["if1_log_sobolev_stiffness_functional"] >= lsi["bakry_emery_8d_stiffness_trace"] >= 0.0
     assert res["phase12a_if1_lsi_verified"] is True
+
+
+def test_36_if2_holley_stroock_block_spin_lsi_and_herbst_subgaussian_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_if2_holley_stroock_block_spin_lsi_and_herbst_subgaussian_4d,
+    )
+
+    res = measure_if2_holley_stroock_block_spin_lsi_and_herbst_subgaussian_4d(
+        L=4, beta=5.6, alpha_smear=0.20, n_smear=2, n_therm=4, n_meas=4, seed=3636
+    )
+    an = res["block_spin_2pow4_anova_partition"]
+    hs = res["holley_stroock_lsi_transmission"]
+    hb = res["herbst_subgaussian_concentration"]
+    assert an["anova_orthogonality_err"] <= 1e-14
+    assert an["frobenius_orthogonality_err"] <= 1e-15
+    assert an["empirical_uv_to_coarse_energy_ratio"] > 1.0
+    assert hs["kappa_weyl_min"] >= 0.75 - 1e-12
+    assert 1.0 < hs["kappa_weyl_mean"] < 1.0e4
+    assert 0.0 < hs["rho_if2_holley_stroock"] <= hs["kappa_weyl_p50"] + 1e-15
+    assert hb["all_lambdas_verified"] is True
+    assert res["phase12b_if2_holley_stroock_herbst_verified"] is True

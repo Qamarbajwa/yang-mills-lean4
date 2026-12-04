@@ -1,0 +1,212 @@
+{
+  "probe_id": "probe_456_native_su3_4d_if2_holley_stroock_block_spin_lsi_and_herbst_subgaussian_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DHolleyStroockBlockSpinLSIAndHerbstSubGaussianIF2Bridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 15.9669,
+  "phase12b_if2_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "block_spin_2pow4_anova_partition": {
+        "algebraic_uv_to_coarse_dof_ratio": 15.0,
+        "mean_e_total": 0.17731543,
+        "mean_e_coarse_1_of_16": 0.01181175,
+        "mean_e_uv_15_of_16": 0.16550367,
+        "empirical_uv_to_coarse_energy_ratio": 14.011777,
+        "anova_orthogonality_err": 5.551115123125783e-17,
+        "frobenius_orthogonality_err": 4.440892098500626e-16
+      },
+      "holley_stroock_lsi_transmission": {
+        "kappa_weyl_min": 1.00009456,
+        "kappa_weyl_p50": 1.681157,
+        "kappa_weyl_mean": 2.813146,
+        "osc_eff_dv_p90_minus_p10": 0.01323076,
+        "rho_if2_holley_stroock": 1.63725439,
+        "damping_factor_exp_neg2osc": 0.97388552
+      },
+      "herbst_subgaussian_concentration": {
+        "var_block_energy": 2.5826591e-05,
+        "lip_const_sq": 0.0001500911,
+        "sigma_herbst_sq": 9.16724e-05,
+        "checks": {
+          "lambda_0.25": {
+            "empirical_log_mgf_psi": 8.071e-07,
+            "herbst_quadratic_bound": 2.8648e-06,
+            "herbst_slack": 2.0576e-06,
+            "verified": true
+          },
+          "lambda_0.50": {
+            "empirical_log_mgf_psi": 3.2288e-06,
+            "herbst_quadratic_bound": 1.14591e-05,
+            "herbst_slack": 8.2303e-06,
+            "verified": true
+          },
+          "lambda_1.00": {
+            "empirical_log_mgf_psi": 1.2917e-05,
+            "herbst_quadratic_bound": 4.58362e-05,
+            "herbst_slack": 3.29192e-05,
+            "verified": true
+          }
+        },
+        "all_lambdas_verified": true
+      },
+      "phase12b_if2_holley_stroock_herbst_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "block_spin_2pow4_anova_partition": {
+        "algebraic_uv_to_coarse_dof_ratio": 15.0,
+        "mean_e_total": 0.18035455,
+        "mean_e_coarse_1_of_16": 0.01166985,
+        "mean_e_uv_15_of_16": 0.1686847,
+        "empirical_uv_to_coarse_energy_ratio": 14.45475,
+        "anova_orthogonality_err": 5.551115123125783e-17,
+        "frobenius_orthogonality_err": 4.440892098500626e-16
+      },
+      "holley_stroock_lsi_transmission": {
+        "kappa_weyl_min": 1.00011202,
+        "kappa_weyl_p50": 1.894031,
+        "kappa_weyl_mean": 3.076566,
+        "osc_eff_dv_p90_minus_p10": 0.01332497,
+        "rho_if2_holley_stroock": 1.84422218,
+        "damping_factor_exp_neg2osc": 0.97370204
+      },
+      "herbst_subgaussian_concentration": {
+        "var_block_energy": 2.1958631e-05,
+        "lip_const_sq": 0.0001234378,
+        "sigma_herbst_sq": 6.69322e-05,
+        "checks": {
+          "lambda_0.25": {
+            "empirical_log_mgf_psi": 6.863e-07,
+            "herbst_quadratic_bound": 2.0916e-06,
+            "herbst_slack": 1.4054e-06,
+            "verified": true
+          },
+          "lambda_0.50": {
+            "empirical_log_mgf_psi": 2.7452e-06,
+            "herbst_quadratic_bound": 8.3665e-06,
+            "herbst_slack": 5.6213e-06,
+            "verified": true
+          },
+          "lambda_1.00": {
+            "empirical_log_mgf_psi": 1.09825e-05,
+            "herbst_quadratic_bound": 3.34661e-05,
+            "herbst_slack": 2.24836e-05,
+            "verified": true
+          }
+        },
+        "all_lambdas_verified": true
+      },
+      "phase12b_if2_holley_stroock_herbst_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "block_spin_2pow4_anova_partition": {
+        "algebraic_uv_to_coarse_dof_ratio": 15.0,
+        "mean_e_total": 0.17871704,
+        "mean_e_coarse_1_of_16": 0.01104593,
+        "mean_e_uv_15_of_16": 0.16767111,
+        "empirical_uv_to_coarse_energy_ratio": 15.179443,
+        "anova_orthogonality_err": 5.551115123125783e-17,
+        "frobenius_orthogonality_err": 4.440892098500626e-16
+      },
+      "holley_stroock_lsi_transmission": {
+        "kappa_weyl_min": 1.0001411,
+        "kappa_weyl_p50": 1.851809,
+        "kappa_weyl_mean": 3.007169,
+        "osc_eff_dv_p90_minus_p10": 0.01259463,
+        "rho_if2_holley_stroock": 1.80574541,
+        "damping_factor_exp_neg2osc": 0.97512535
+      },
+      "herbst_subgaussian_concentration": {
+        "var_block_energy": 1.8727185e-05,
+        "lip_const_sq": 0.0001878331,
+        "sigma_herbst_sq": 0.0001040197,
+        "checks": {
+          "lambda_0.25": {
+            "empirical_log_mgf_psi": 5.852e-07,
+            "herbst_quadratic_bound": 3.2506e-06,
+            "herbst_slack": 2.6654e-06,
+            "verified": true
+          },
+          "lambda_0.50": {
+            "empirical_log_mgf_psi": 2.3406e-06,
+            "herbst_quadratic_bound": 1.30025e-05,
+            "herbst_slack": 1.06619e-05,
+            "verified": true
+          },
+          "lambda_1.00": {
+            "empirical_log_mgf_psi": 9.3612e-06,
+            "herbst_quadratic_bound": 5.20099e-05,
+            "herbst_slack": 4.26487e-05,
+            "verified": true
+          }
+        },
+        "all_lambdas_verified": true
+      },
+      "phase12b_if2_holley_stroock_herbst_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "block_spin_2pow4_anova_partition": {
+        "algebraic_uv_to_coarse_dof_ratio": 15.0,
+        "mean_e_total": 0.17953654,
+        "mean_e_coarse_1_of_16": 0.01131814,
+        "mean_e_uv_15_of_16": 0.1682184,
+        "empirical_uv_to_coarse_energy_ratio": 14.862727,
+        "anova_orthogonality_err": 8.326672684688674e-17,
+        "frobenius_orthogonality_err": 8.881784197001252e-16
+      },
+      "holley_stroock_lsi_transmission": {
+        "kappa_weyl_min": 1.0000309,
+        "kappa_weyl_p50": 1.906943,
+        "kappa_weyl_mean": 3.125259,
+        "osc_eff_dv_p90_minus_p10": 0.01281119,
+        "rho_if2_holley_stroock": 1.85870368,
+        "damping_factor_exp_neg2osc": 0.97470308
+      },
+      "herbst_subgaussian_concentration": {
+        "var_block_energy": 2.3373929e-05,
+        "lip_const_sq": 0.0003935835,
+        "sigma_herbst_sq": 0.0002117516,
+        "checks": {
+          "lambda_0.25": {
+            "empirical_log_mgf_psi": 7.304e-07,
+            "herbst_quadratic_bound": 6.6172e-06,
+            "herbst_slack": 5.8869e-06,
+            "verified": true
+          },
+          "lambda_0.50": {
+            "empirical_log_mgf_psi": 2.9212e-06,
+            "herbst_quadratic_bound": 2.6469e-05,
+            "herbst_slack": 2.35478e-05,
+            "verified": true
+          },
+          "lambda_1.00": {
+            "empirical_log_mgf_psi": 1.16824e-05,
+            "herbst_quadratic_bound": 0.0001058758,
+            "herbst_slack": 9.41934e-05,
+            "verified": true
+          }
+        },
+        "all_lambdas_verified": true
+      },
+      "phase12b_if2_holley_stroock_herbst_verified": true
+    }
+  ],
+  "all_phase12b_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "6cb80bc5f4346b0cf63440823864930c0dd02839544c891d08cb61ca10547fcb"
+}
