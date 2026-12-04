@@ -1,0 +1,245 @@
+{
+  "probe_id": "probe_457_native_su3_4d_if3_exponential_correlator_decay_transfer_gap_and_cluster_expansion_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DExponentialCorrelatorDecayTransferGapAndClusterExpansionIF3Bridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 37.1459,
+  "phase12c_if3_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "coupled_if2_rho_holley_stroock": 1.62754799,
+      "so4_connected_correlators": {
+        "total": {
+          "c_conn_0": 0.0322198683,
+          "g_norm_by_lag": [
+            1.0,
+            -0.02837771,
+            0.02008579
+          ],
+          "g0_normalization_err": 0.0,
+          "q_transfer_lag1": 0.02837771,
+          "m_eff_lag1": 3.562151
+        },
+        "cartan_t2": {
+          "c_conn_0": 0.0203269858,
+          "g_norm_by_lag": [
+            1.0,
+            -0.02148389,
+            0.04674042
+          ],
+          "g0_normalization_err": 0.0,
+          "q_transfer_lag1": 0.02148389,
+          "m_eff_lag1": 3.840452
+        },
+        "flag_m6": {
+          "c_conn_0": 0.0353626928,
+          "g_norm_by_lag": [
+            1.0,
+            -0.02539373,
+            0.052295
+          ],
+          "g0_normalization_err": 0.0,
+          "q_transfer_lag1": 0.02539373,
+          "m_eff_lag1": 3.673253
+        }
+      },
+      "rothaus_simon_transfer_gap": {
+        "q_transfer_total_lag1": 0.02837771,
+        "m_eff_total_lag1": 3.562151,
+        "delta_m_if3_envelope": 3.562151,
+        "transfer_variance_partition_err": 0.0
+      },
+      "kotecky_preiss_cluster_expansion": {
+        "polymer_activity_eta_kp": 0.0283777185,
+        "truncated_sum_s8": 0.02920653332792607,
+        "analytical_infinite_envelope_s_inf": 0.029206533327938353,
+        "tail_s_inf_minus_s8": 1.2281842209915794e-14,
+        "kp_resummation_identity_err": 0.0
+      },
+      "phase12c_if3_correlator_transfer_cluster_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "coupled_if2_rho_holley_stroock": 1.87453574,
+      "so4_connected_correlators": {
+        "total": {
+          "c_conn_0": 0.0283824067,
+          "g_norm_by_lag": [
+            1.0,
+            -0.02175829,
+            -0.06945027
+          ],
+          "g0_normalization_err": 0.0,
+          "q_transfer_lag1": 0.02175829,
+          "m_eff_lag1": 3.82776
+        },
+        "cartan_t2": {
+          "c_conn_0": 0.0173819259,
+          "g_norm_by_lag": [
+            1.0,
+            -0.01533986,
+            0.01699086
+          ],
+          "g0_normalization_err": 0.0,
+          "q_transfer_lag1": 0.01533986,
+          "m_eff_lag1": 4.1773
+        },
+        "flag_m6": {
+          "c_conn_0": 0.0329504286,
+          "g_norm_by_lag": [
+            1.0,
+            -0.01115914,
+            -0.04472644
+          ],
+          "g0_normalization_err": 0.0,
+          "q_transfer_lag1": 0.01115914,
+          "m_eff_lag1": 4.495496
+        }
+      },
+      "rothaus_simon_transfer_gap": {
+        "q_transfer_total_lag1": 0.02175829,
+        "m_eff_total_lag1": 3.82776,
+        "delta_m_if3_envelope": 3.82776,
+        "transfer_variance_partition_err": 0.0
+      },
+      "kotecky_preiss_cluster_expansion": {
+        "polymer_activity_eta_kp": 0.0217582997,
+        "truncated_sum_s8": 0.022242253287091715,
+        "analytical_infinite_envelope_s_inf": 0.022242253287092832,
+        "tail_s_inf_minus_s8": 1.1171619185290638e-15,
+        "kp_resummation_identity_err": 0.0
+      },
+      "phase12c_if3_correlator_transfer_cluster_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "coupled_if2_rho_holley_stroock": 1.78947187,
+      "so4_connected_correlators": {
+        "total": {
+          "c_conn_0": 0.0281659633,
+          "g_norm_by_lag": [
+            1.0,
+            6.18e-06,
+            0.00326625,
+            -0.00519331
+          ],
+          "g0_normalization_err": 0.0,
+          "q_transfer_lag1": 6.18e-06,
+          "m_eff_lag1": 11.994333
+        },
+        "cartan_t2": {
+          "c_conn_0": 0.0193110341,
+          "g_norm_by_lag": [
+            1.0,
+            -0.01167565,
+            0.00607252,
+            -0.00138587
+          ],
+          "g0_normalization_err": 0.0,
+          "q_transfer_lag1": 0.01167565,
+          "m_eff_lag1": 4.45025
+        },
+        "flag_m6": {
+          "c_conn_0": 0.0334420378,
+          "g_norm_by_lag": [
+            1.0,
+            0.01282326,
+            -0.01811308,
+            -0.01335035
+          ],
+          "g0_normalization_err": 0.0,
+          "q_transfer_lag1": 0.01282326,
+          "m_eff_lag1": 4.356495
+        }
+      },
+      "rothaus_simon_transfer_gap": {
+        "q_transfer_total_lag1": 6.18e-06,
+        "m_eff_total_lag1": 11.994333,
+        "delta_m_if3_envelope": 11.994333,
+        "transfer_variance_partition_err": 0.0
+      },
+      "kotecky_preiss_cluster_expansion": {
+        "polymer_activity_eta_kp": 6.1791e-06,
+        "truncated_sum_s8": 6.179168633606193e-06,
+        "analytical_infinite_envelope_s_inf": 6.179168633606194e-06,
+        "tail_s_inf_minus_s8": 8.470329472543003e-22,
+        "kp_resummation_identity_err": 8.470329472543003e-22
+      },
+      "phase12c_if3_correlator_transfer_cluster_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "coupled_if2_rho_holley_stroock": 1.83385436,
+      "so4_connected_correlators": {
+        "total": {
+          "c_conn_0": 0.0288569244,
+          "g_norm_by_lag": [
+            1.0,
+            0.01571644,
+            -0.00240768,
+            -0.00149304,
+            -0.01622902
+          ],
+          "g0_normalization_err": 0.0,
+          "q_transfer_lag1": 0.01571644,
+          "m_eff_lag1": 4.153048
+        },
+        "cartan_t2": {
+          "c_conn_0": 0.0191456674,
+          "g_norm_by_lag": [
+            1.0,
+            0.0014435,
+            -0.00515968,
+            -0.00150313,
+            -0.00815126
+          ],
+          "g0_normalization_err": 0.0,
+          "q_transfer_lag1": 0.0014435,
+          "m_eff_lag1": 6.540686
+        },
+        "flag_m6": {
+          "c_conn_0": 0.0344263609,
+          "g_norm_by_lag": [
+            1.0,
+            0.0011759,
+            0.00203231,
+            0.00132228,
+            -0.00968898
+          ],
+          "g0_normalization_err": 0.0,
+          "q_transfer_lag1": 0.0011759,
+          "m_eff_lag1": 6.745725
+        }
+      },
+      "rothaus_simon_transfer_gap": {
+        "q_transfer_total_lag1": 0.01571644,
+        "m_eff_total_lag1": 4.153048,
+        "delta_m_if3_envelope": 4.153048,
+        "transfer_variance_partition_err": 0.0
+      },
+      "kotecky_preiss_cluster_expansion": {
+        "polymer_activity_eta_kp": 0.0157164397,
+        "truncated_sum_s8": 0.015967390222733125,
+        "analytical_infinite_envelope_s_inf": 0.015967390222733184,
+        "tail_s_inf_minus_s8": 5.898059818321144e-17,
+        "kp_resummation_identity_err": 0.0
+      },
+      "phase12c_if3_correlator_transfer_cluster_verified": true
+    }
+  ],
+  "all_phase12c_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "5c56232db566cb84184fe6c6ad6020160dab28d301133f7ee1c45b21cd9dc2b2"
+}

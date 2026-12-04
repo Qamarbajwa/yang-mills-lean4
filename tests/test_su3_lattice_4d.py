@@ -774,3 +774,24 @@ def test_36_if2_holley_stroock_block_spin_lsi_and_herbst_subgaussian_4d() -> Non
     assert 0.0 < hs["rho_if2_holley_stroock"] <= hs["kappa_weyl_p50"] + 1e-15
     assert hb["all_lambdas_verified"] is True
     assert res["phase12b_if2_holley_stroock_herbst_verified"] is True
+
+
+def test_37_if3_exponential_correlator_decay_transfer_gap_and_cluster_expansion_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_if3_exponential_correlator_decay_transfer_gap_and_cluster_expansion_4d,
+    )
+
+    res = measure_if3_exponential_correlator_decay_transfer_gap_and_cluster_expansion_4d(
+        L=4, beta=5.6, alpha_smear=0.20, n_smear=2, n_therm=4, n_meas=4, seed=3737
+    )
+    rs = res["rothaus_simon_transfer_gap"]
+    kp = res["kotecky_preiss_cluster_expansion"]
+    tot = res["so4_connected_correlators"]["total"]
+    assert tot["g0_normalization_err"] < 1e-15
+    assert 0.0 < rs["q_transfer_total_lag1"] < 1.0
+    assert rs["delta_m_if3_envelope"] >= res["coupled_if2_rho_holley_stroock"] > 0.0
+    assert rs["transfer_variance_partition_err"] <= 1e-15
+    assert 0.0 < kp["polymer_activity_eta_kp"] < 1.0
+    assert 0.0 < kp["truncated_sum_s8"] < kp["analytical_infinite_envelope_s_inf"]
+    assert kp["kp_resummation_identity_err"] <= 1e-15
+    assert res["phase12c_if3_correlator_transfer_cluster_verified"] is True
