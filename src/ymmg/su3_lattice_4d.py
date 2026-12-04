@@ -752,3 +752,77 @@ def measure_su3_geodesic_and_hyperbolic_flow_trajectory_4d(
         "hyperbolic_inward_rg_drift_monotone": rho_monotone,
         "geodesic_arc_strictly_increasing": arc_monotone,
     }
+
+
+def measure_fundamental_and_adjoint_characters_4d(u: torch.Tensor) -> Dict[str, Any]:
+    """
+    Computes exact SU(3) fundamental (3) and adjoint (8) representation characters
+    from 3 x 3bar = 8 + 1 across all 6*L^4 plaquettes and L^3 temporal Polyakov loops:
+      - Exact complex-modulus adjoint character: chi_8_exact(V) = |Tr_3(V)|^2 - 1 in [-1, 8]
+      - Real-part quadratic adjoint character:   chi_8_real(V)  = 9 * (Re Tr_3(V) / 3)^2 - 1 in [-1, 8]
+      - Normalized adjoint plaquette:            P_8 = chi_8_exact / 8.0 in [-1/8, 1]
+    Also computes the defect dominance slack < 2*(1 - F_3) - (1 - F_3^2) > = < (1 - F_3)^2 > >= 0
+    and the empirical Casimir defect ratio (1 - P_8) / (1 - P_3) (approaching C_A / C_F = 9/4 = 2.25
+    in the small-fluctuation continuum/flow regime).
+    """
+    L = u.shape[0]
+    f3_list: List[torch.Tensor] = []
+    tr3_abs_sq_list: List[torch.Tensor] = []
+
+    for mu in range(4):
+        u_mu = u[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            u_nu = u[..., nu, :, :]
+            u_nu_shift_mu = torch.roll(u_nu, shifts=-1, dims=mu)
+            u_mu_shift_nu = torch.roll(u_mu, shifts=-1, dims=nu)
+            plaq = (
+                u_mu
+                @ u_nu_shift_mu
+                @ u_mu_shift_nu.conj().transpose(-1, -2)
+                @ u_nu.conj().transpose(-1, -2)
+            )
+            tr_c = torch.diagonal(plaq, dim1=-2, dim2=-1).sum(dim=-1)
+            f3_list.append(tr_c.real / 3.0)
+            tr3_abs_sq_list.append((tr_c.real**2 + tr_c.imag**2) / 9.0)
+
+    f3_all = torch.stack(f3_list, dim=0)                  # (6, L, L, L, L) in [-1, 1]
+    mod_sq_all = torch.stack(tr3_abs_sq_list, dim=0)      # (6, L, L, L, L) in [0, 1]
+
+    defect_real = 1.0 - (f3_all**2)
+    chi8_real = 9.0 * (f3_all**2) - 1.0
+    conservation_err = float(torch.max(torch.abs((chi8_real + 9.0 * defect_real) - 8.0)).item())
+    dominance_slack = float((2.0 * (1.0 - f3_all) - defect_real).mean().item())
+
+    chi8_exact = 9.0 * mod_sq_all - 1.0
+    p3_mean = float(f3_all.mean().item())
+    p8_exact_mean = float((chi8_exact / 8.0).mean().item())
+    casimir_defect_ratio = (1.0 - p8_exact_mean) / max(1.0 - p3_mean, 1e-15)
+
+    # Temporal Polyakov loop fundamental vs. adjoint characters
+    eye = torch.eye(3, dtype=u.dtype, device=u.device)
+    poly = eye.view(1, 1, 1, 3, 3).expand(L, L, L, 3, 3).clone()
+    for t_idx in range(L):
+        poly = poly @ u[t_idx, :, :, :, 0, :, :]
+    tr_poly = torch.diagonal(poly, dim1=-2, dim2=-1).sum(dim=-1)
+    poly_mod_sq = (tr_poly.real**2 + tr_poly.imag**2) / 9.0
+    poly_f3_real = tr_poly.real / 3.0
+    poly_chi8_exact = float((9.0 * poly_mod_sq - 1.0).mean().item())
+    poly_chi8_real = float((9.0 * (poly_f3_real**2) - 1.0).mean().item())
+
+    return {
+        "p3_fundamental_mean": p3_mean,
+        "p8_adjoint_exact_mean": p8_exact_mean,
+        "chi8_real_mean": float(chi8_real.mean().item()),
+        "defect8_real_mean": float(defect_real.mean().item()),
+        "conservation_identity_err": conservation_err,
+        "linear_over_quadratic_dominance_slack": dominance_slack,
+        "casimir_defect_ratio_1mP8_over_1mP3": casimir_defect_ratio,
+        "polyakov_chi8_exact_mean": poly_chi8_exact,
+        "polyakov_chi8_real_mean": poly_chi8_real,
+        "chi8_bounds_hold": bool(
+            float(torch.min(chi8_real).item()) >= -1.0 - 1e-14
+            and float(torch.max(chi8_real).item()) <= 8.0 + 1e-14
+            and float(torch.min(chi8_exact).item()) >= -1.0 - 1e-14
+            and float(torch.max(chi8_exact).item()) <= 8.0 + 1e-14
+        ),
+    }

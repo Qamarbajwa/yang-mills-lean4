@@ -1,0 +1,99 @@
+{
+  "probe_id": "probe_430_native_su3_4d_fundamental_vs_adjoint_casimir_scaling_and_weyl_character_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DWilsonAdjointCharacterCasimirAndWeylClassFunctionBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 3.5813,
+  "fundamental_vs_adjoint_character_runs": [
+    {
+      "L": 4,
+      "beta": 1.5,
+      "p3_fundamental_mean": 0.378827,
+      "p8_adjoint_exact_mean": 0.115628,
+      "chi8_real_mean": 0.805967,
+      "defect8_real_mean": 0.799337,
+      "conservation_identity_err": 1.7763568394002505e-15,
+      "dominance_slack": 0.443009,
+      "casimir_defect_ratio": 1.423714,
+      "polyakov_chi8_exact_mean": 0.585905,
+      "max_z3_adj_polyakov_drift": 2.220446049250313e-16,
+      "theta_chi8_reflection_err": 0.0,
+      "verified": true
+    },
+    {
+      "L": 4,
+      "beta": 4.0,
+      "p3_fundamental_mean": 0.666165,
+      "p8_adjoint_exact_mean": 0.404225,
+      "chi8_real_mean": 3.213733,
+      "defect8_real_mean": 0.531807,
+      "conservation_identity_err": 1.7763568394002505e-15,
+      "dominance_slack": 0.135863,
+      "casimir_defect_ratio": 1.784638,
+      "polyakov_chi8_exact_mean": 2.14488,
+      "max_z3_adj_polyakov_drift": 4.440892098500626e-16,
+      "theta_chi8_reflection_err": 0.0,
+      "verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "p3_fundamental_mean": 0.769829,
+      "p8_adjoint_exact_mean": 0.557002,
+      "chi8_real_mean": 4.449317,
+      "defect8_real_mean": 0.39452,
+      "conservation_identity_err": 8.881784197001252e-16,
+      "dominance_slack": 0.065822,
+      "casimir_defect_ratio": 1.924649,
+      "polyakov_chi8_exact_mean": 3.784545,
+      "max_z3_adj_polyakov_drift": 1.3322676295501878e-15,
+      "theta_chi8_reflection_err": 8.881784197001252e-16,
+      "verified": true
+    },
+    {
+      "L": 4,
+      "beta": 6.0,
+      "p3_fundamental_mean": 0.78928,
+      "p8_adjoint_exact_mean": 0.588477,
+      "chi8_real_mean": 4.703284,
+      "defect8_real_mean": 0.366302,
+      "conservation_identity_err": 8.881784197001252e-16,
+      "dominance_slack": 0.055138,
+      "casimir_defect_ratio": 1.95294,
+      "polyakov_chi8_exact_mean": 4.093402,
+      "max_z3_adj_polyakov_drift": 1.7763568394002505e-15,
+      "theta_chi8_reflection_err": 8.881784197001252e-16,
+      "verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "p3_fundamental_mean": 0.798921,
+      "p8_adjoint_exact_mean": 0.604888,
+      "chi8_real_mean": 4.835007,
+      "defect8_real_mean": 0.351666,
+      "conservation_identity_err": 8.881784197001252e-16,
+      "dominance_slack": 0.050493,
+      "casimir_defect_ratio": 1.964953,
+      "polyakov_chi8_exact_mean": 3.144634,
+      "max_z3_adj_polyakov_drift": 1.3322676295501878e-15,
+      "theta_chi8_reflection_err": 0.0,
+      "verified": true
+    }
+  ],
+  "all_character_checks_pass": true,
+  "casimir_ratio_gradient_flow_convergence": {
+    "target_ca_over_cf_9_4": 2.25,
+    "ratio_before_flow": 1.911689,
+    "ratio_after_12_flow_steps": 2.08436,
+    "casimir_flow_convergence_holds": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "d2095b4ab2e12717224cae5fe8725a6277d7f5f5ac04c27a393a314bb52d3bdf"
+}

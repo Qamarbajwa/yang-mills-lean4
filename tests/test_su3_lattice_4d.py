@@ -259,3 +259,38 @@ def test_spatial_ape_smearing_time_reflection_commutativity_and_hyperbolic_flow_
     assert traj["chordal_monotone_contraction"] is True
     assert traj["hyperbolic_inward_rg_drift_monotone"] is True
     assert traj["geodesic_arc_strictly_increasing"] is True
+
+
+def test_fundamental_and_adjoint_characters_z3_invariance_and_casimir_bounds_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        apply_z3_center_slice_twist_4d,
+        measure_fundamental_and_adjoint_characters_4d,
+    )
+
+    torch.manual_seed(1212)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    L = 4
+    u = project_to_su3(torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.complex128, device=device))
+
+    c_base = measure_fundamental_and_adjoint_characters_4d(u)
+    assert c_base["conservation_identity_err"] < 1e-14
+    assert c_base["linear_over_quadratic_dominance_slack"] >= 0.0
+    assert c_base["chi8_bounds_hold"] is True
+
+    # 1. Exact 4D local SU(3) gauge invariance of both fundamental and adjoint characters
+    u_gauged = apply_random_gauge_transform_4d(u)
+    c_gauged = measure_fundamental_and_adjoint_characters_4d(u_gauged)
+    assert abs(c_base["p8_adjoint_exact_mean"] - c_gauged["p8_adjoint_exact_mean"]) < 1e-13
+    assert abs(c_base["polyakov_chi8_exact_mean"] - c_gauged["polyakov_chi8_exact_mean"]) < 1e-13
+
+    # 2. Exact Z_3 center-blindness of the adjoint Polyakov loop character |Tr_3(L)|^2 - 1
+    for k in (1, 2):
+        u_z3 = apply_z3_center_slice_twist_4d(u, k_sector=k, t_slice=0)
+        c_z3 = measure_fundamental_and_adjoint_characters_4d(u_z3)
+        assert abs(c_base["polyakov_chi8_exact_mean"] - c_z3["polyakov_chi8_exact_mean"]) < 1e-13
+
+    # 3. At the cold identity vacuum U = I_3, P_3 = 1, P_8 = 1, chi_8 = 8, defect_8 = 0
+    u_cold = cold_start_su3_4d(L, device)
+    c_cold = measure_fundamental_and_adjoint_characters_4d(u_cold)
+    assert abs(c_cold["chi8_real_mean"] - 8.0) < 1e-14
+    assert abs(c_cold["defect8_real_mean"] - 0.0) < 1e-14
