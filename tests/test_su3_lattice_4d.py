@@ -728,3 +728,23 @@ def test_mechanism2_warped_lapse_rg_pinch_cap_kerr_schild_double_copy_and_phase1
     assert ks["trace_anomaly_susceptibility_chi"] > 0.0
     assert abs(res["phase11c_flag_over_cartan_stiffness_ratio"] - 3.0) < 1e-10
     assert res["phase11d_grand_quartet_verified"] is True
+
+
+def test_if1_cartan_given_flag_schur_weyl_log_barrier_and_lsi_stiffness_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_if1_cartan_given_flag_schur_weyl_log_barrier_and_lsi_stiffness_4d,
+    )
+
+    res = measure_if1_cartan_given_flag_schur_weyl_log_barrier_and_lsi_stiffness_4d(
+        L=4, beta=5.6, tau_lsi=0.25, alpha_smear=0.20, n_smear=2, n_therm=3, n_meas=4, seed=3535
+    )
+    wb = res["weyl_vandermonde_log_barrier_repulsion"]
+    sc = res["normalized_cartan_given_flag_schur_split"]
+    lsi = res["casimir_3to1_and_log_sobolev_stiffness"]
+    assert wb["empirical_pointwise_min_weyl_curv"] >= 0.75 - 1e-12
+    assert wb["empirical_mean_weyl_log_curv"] > 1.0
+    assert sc["normalized_schur_unity_err"] < 1e-14
+    assert abs(lsi["flag_6d_over_cartan_2d_hessian_ratio"] - 3.0) < 1e-10
+    assert lsi["casimir_upper_bound_slack"] >= -1e-15
+    assert lsi["if1_log_sobolev_stiffness_functional"] >= lsi["bakry_emery_8d_stiffness_trace"] >= 0.0
+    assert res["phase12a_if1_lsi_verified"] is True

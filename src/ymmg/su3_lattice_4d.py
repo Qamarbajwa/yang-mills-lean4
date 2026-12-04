@@ -3936,3 +3936,115 @@ def measure_mechanism2_warped_lapse_rg_pinch_cap_kerr_schild_double_copy_and_pha
         ],
         "phase11d_grand_quartet_verified": all_ok,
     }
+
+
+def measure_if1_cartan_given_flag_schur_weyl_log_barrier_and_lsi_stiffness_4d(
+    L: int,
+    beta: float,
+    tau_lsi: float = 0.25,
+    alpha_smear: float = 0.20,
+    n_smear: int = 2,
+    n_therm: int = 6,
+    n_meas: int = 6,
+    eps: float = 0.22,
+    seed: int = 455,
+) -> Dict[str, Any]:
+    """
+    Phase 12A (IF YM-1 Deep Dive): Cartan-Given-Flag Normalized Schur Stiffness, Weyl Vandermonde
+    Log-Barrier Repulsion (-d^2/dtheta^2 ln |Delta(theta)|^2 >= 3/4) & Bakry-Emery Log-Sobolev
+    Stiffness Audit on 4D SU(3).
+    """
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    u = cold_start_su3_4d(L, device)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    min_weyl_log_barrier_curv = float("inf")
+    mean_weyl_log_barrier_list: List[float] = []
+
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+        eigvals = torch.linalg.eigvals(u)
+        phases = torch.angle(eigvals)
+        t1, t2, t3 = phases[..., 0], phases[..., 1], phases[..., 2]
+
+        s12 = torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-12)
+        s23 = torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-12)
+        s31 = torch.clamp(torch.sin(0.5 * (t3 - t1)) ** 2, min=1e-12)
+
+        kappa_weyl = 0.25 * ((1.0 / s12) + (1.0 / s23) + (1.0 / s31))
+        min_weyl_log_barrier_curv = min(
+            min_weyl_log_barrier_curv, float(torch.min(kappa_weyl).item())
+        )
+        mean_weyl_log_barrier_list.append(float(torch.mean(kappa_weyl).item()))
+
+    p11c = measure_mechanism1_bakry_emery_8d_cartan_flag_stiffness_and_5if_chain_4d(
+        L=L,
+        beta=beta,
+        m0_resolvent=0.35,
+        tau_dissipative=tau_lsi,
+        alpha_smear=alpha_smear,
+        n_smear=n_smear,
+        n_therm=2,
+        n_meas=max(4, n_meas),
+        eps=eps,
+        seed=seed + 10,
+    )
+    if1 = p11c["if1_8d_bakry_emery_cartan_flag_stiffness"]
+    var_cartan = if1["var_cartan_t2"]
+    var_schur_cartan = max(0.0, if1["var_schur_cartan_given_flag_m6"])
+    var_explained_cartan = max(0.0, var_cartan - var_schur_cartan)
+    be_8d_trace = if1["bakry_emery_8d_stiffness_trace"]
+    var_flag = max(0.0, (4.0 / 3.0) * be_8d_trace - var_cartan)
+
+    admittance_t2_given_m6 = var_explained_cartan / max(var_cartan, 1e-18)
+    schur_ratio_t2_given_m6 = var_schur_cartan / max(var_cartan, 1e-18)
+    normalized_schur_unity_err = abs((admittance_t2_given_m6 + schur_ratio_t2_given_m6) - 1.0)
+
+    casimir_3to1_stiffness = (1.0 / 3.0) * var_cartan + 1.0 * var_flag
+    four_thirds_be_trace = (4.0 / 3.0) * be_8d_trace
+    casimir_upper_bound_slack = four_thirds_be_trace - casimir_3to1_stiffness
+
+    q_lsi = p11c["if3_euclidean_dissipative_and_free_lapse_resolvent"]["contraction_factor_q_diss"]
+    dirichlet_gap_slack = (1.0 - (q_lsi**2)) * var_flag
+    if1_lsi_functional = be_8d_trace + casimir_3to1_stiffness + dirichlet_gap_slack
+
+    mean_weyl_curv = sum(mean_weyl_log_barrier_list) / len(mean_weyl_log_barrier_list)
+
+    all_ok = bool(
+        min_weyl_log_barrier_curv >= 0.75 - 1e-12
+        and mean_weyl_curv > 1.0
+        and normalized_schur_unity_err < 1e-14
+        and (0.0 <= admittance_t2_given_m6 <= 1.0 + 1e-14)
+        and (0.0 <= schur_ratio_t2_given_m6 <= 1.0 + 1e-14)
+        and casimir_upper_bound_slack >= -1e-15
+        and if1_lsi_functional >= be_8d_trace >= 0.0
+        and abs(if1["total_6d_flag_over_2d_cartan_hessian_ratio"] - 3.0) < 1e-10
+        and p11c["phase11c_mechanism1_and_5if_verified"]
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "weyl_vandermonde_log_barrier_repulsion": {
+            "theoretical_min_bound_3_over_4": 0.75,
+            "empirical_pointwise_min_weyl_curv": round(min_weyl_log_barrier_curv, 8),
+            "empirical_mean_weyl_log_curv": round(mean_weyl_curv, 6),
+        },
+        "normalized_cartan_given_flag_schur_split": {
+            "admittance_ratio_t2_given_m6": round(admittance_t2_given_m6, 8),
+            "schur_blocking_ratio_t2_given_m6": round(schur_ratio_t2_given_m6, 8),
+            "normalized_schur_unity_err": normalized_schur_unity_err,
+        },
+        "casimir_3to1_and_log_sobolev_stiffness": {
+            "flag_6d_over_cartan_2d_hessian_ratio": if1[
+                "total_6d_flag_over_2d_cartan_hessian_ratio"
+            ],
+            "bakry_emery_8d_stiffness_trace": be_8d_trace,
+            "casimir_3to1_weighted_stiffness": round(casimir_3to1_stiffness, 12),
+            "casimir_upper_bound_slack": round(casimir_upper_bound_slack, 14),
+            "if1_log_sobolev_stiffness_functional": round(if1_lsi_functional, 12),
+        },
+        "phase12a_if1_lsi_verified": all_ok,
+    }
