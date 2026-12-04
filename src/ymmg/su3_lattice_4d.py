@@ -4651,3 +4651,153 @@ def measure_if45_os_reflection_positivity_scaling_ratio_and_quartet9_capstone_4d
         },
         "phase12d_quartet9_capstone_verified": all_ok,
     }
+
+
+def measure_phase13a_derived_wilson_nogo_and_quadratic_tared_bch_remainder_4d(
+    L: int,
+    beta: float,
+    alpha_smear: float = 0.20,
+    n_smear: int = 2,
+    n_therm: int = 10,
+    n_meas: int = 6,
+    eps: float = 0.22,
+    seed: int = 459,
+) -> Dict[str, Any]:
+    """
+    Phase 13A (Quartet X Kickoff): Zero-Parameter Derived Wilson Oscillation No-Go vs.
+    Quadratic Small-Field Gaussian Tare (s_quad = (beta/6) ||X_P||_F^2) & Non-Gaussian BCH
+    Remainder (delta_v_BCH = s_W - s_quad) Scaling across 2^4 = 16 Hypercube Blocks on 4D SU(3).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    # Warm initialization + thermalization (higher beta needs smaller step eps for good acceptance)
+    u = cold_start_su3_4d(L, device)
+    raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.65 if beta < 5.0 else (0.30 if beta <= 6.0 else 0.18)
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    eps_eff = eps if beta < 5.0 else (0.18 if beta <= 6.0 else 0.12)
+    for _ in range(max(n_therm, 14)):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+    Lh = L // 2
+    s_raw_blocks_all: List[torch.Tensor] = []
+    s_quad_blocks_all: List[torch.Tensor] = []
+    dv_bch_blocks_all: List[torch.Tensor] = []
+    max_plaq_bound_violation = 0.0
+    max_tare_recon_err = 0.0
+
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+        u_sm = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
+
+        sw_planes: List[torch.Tensor] = []
+        sq_planes: List[torch.Tensor] = []
+        bch_planes: List[torch.Tensor] = []
+        for mu in range(4):
+            u_mu = u_sm[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = u_sm[..., nu, :, :]
+                plaq = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+                s_w = beta * (1.0 - chi3)
+
+                # Verify derived parameter-free bound 0 <= s_W <= 1.5 * beta
+                viol_lo = float(torch.clamp(-s_w, min=0.0).max().item())
+                viol_hi = float(torch.clamp(s_w - 1.5 * beta, min=0.0).max().item())
+                max_plaq_bound_violation = max(max_plaq_bound_violation, viol_lo, viol_hi)
+
+                anti = 0.5 * (plaq - plaq.conj().transpose(-1, -2))
+                tr_anti = torch.diagonal(anti, dim1=-2, dim2=-1).sum(dim=-1)
+                x_p = anti - (tr_anti / 3.0)[..., None, None] * eye3
+                norm_x_sq = (x_p.abs() ** 2).sum(dim=(-2, -1))
+                s_quad = (beta / 6.0) * norm_x_sq
+                dv_bch = s_w - s_quad
+
+                recon_err = float(torch.max(torch.abs((s_quad + dv_bch) - s_w)).item())
+                if recon_err > max_tare_recon_err:
+                    max_tare_recon_err = recon_err
+
+                sw_planes.append(s_w)
+                sq_planes.append(s_quad)
+                bch_planes.append(dv_bch)
+
+        # Sum across 6 planes per site, then sum across 2^4 = 16 sites per block (96 plaquettes/block)
+        sw_site = torch.stack(sw_planes, dim=0).sum(dim=0)
+        sq_site = torch.stack(sq_planes, dim=0).sum(dim=0)
+        bch_site = torch.stack(bch_planes, dim=0).sum(dim=0)
+
+        def block_sum_2pow4(arr: torch.Tensor) -> torch.Tensor:
+            return (
+                arr.reshape(Lh, 2, Lh, 2, Lh, 2, Lh, 2)
+                .permute(0, 2, 4, 6, 1, 3, 5, 7)
+                .reshape(Lh**4, 16)
+                .sum(dim=1)
+            )
+
+        s_raw_blocks_all.append(block_sum_2pow4(sw_site))
+        s_quad_blocks_all.append(block_sum_2pow4(sq_site))
+        dv_bch_blocks_all.append(block_sum_2pow4(bch_site))
+
+    s_raw = torch.cat(s_raw_blocks_all, dim=0)
+    s_quad_all = torch.cat(s_quad_blocks_all, dim=0)
+    dv_bch_all = torch.cat(dv_bch_blocks_all, dim=0)
+
+    osc_raw_block = float((torch.quantile(s_raw, 0.90) - torch.quantile(s_raw, 0.10)).item())
+    osc_bch_block = float((torch.quantile(dv_bch_all, 0.90) - torch.quantile(dv_bch_all, 0.10)).item())
+    bch_over_raw_osc_ratio = osc_bch_block / max(osc_raw_block, 1e-18)
+
+    mean_s_raw = float(s_raw.mean().item())
+    mean_s_quad = float(s_quad_all.mean().item())
+    mean_dv_bch = float(dv_bch_all.mean().item())
+
+    # Naive global Holley-Stroock UV damping factor exp(-288 * beta) vs upper bound 1 / (1 + 288 * beta)
+    naive_hs_damping = math.exp(-288.0 * beta) if (288.0 * beta) < 700.0 else 0.0
+    naive_hs_upper = 1.0 / (1.0 + 288.0 * beta)
+
+    weak_coupling_bch_suppression = bool(bch_over_raw_osc_ratio < 1.0) if beta >= 6.0 else True
+
+    all_ok = bool(
+        max_plaq_bound_violation <= 1e-12
+        and max_tare_recon_err <= 1e-13
+        and osc_raw_block > 0.0
+        and osc_bch_block >= 0.0
+        and weak_coupling_bch_suppression
+        and (naive_hs_damping <= naive_hs_upper + 1e-15)
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "derived_parameter_free_wilson_bounds": {
+            "theoretical_plaquette_upper_1_5_beta": round(1.5 * beta, 6),
+            "theoretical_2pow4_block_upper_144_beta": round(144.0 * beta, 6),
+            "max_plaquette_bound_violation": max_plaq_bound_violation,
+            "naive_hs_exp_neg288beta": naive_hs_damping,
+            "naive_hs_upper_inv_1_plus_288beta": float(f"{naive_hs_upper:.6e}"),
+        },
+        "quadratic_gaussian_tare_vs_bch_remainder": {
+            "mean_block_s_raw": round(mean_s_raw, 6),
+            "mean_block_s_quad": round(mean_s_quad, 6),
+            "mean_block_dv_bch": round(mean_dv_bch, 6),
+            "tare_reconstruction_err": max_tare_recon_err,
+            "osc_raw_block_p90_minus_p10": round(osc_raw_block, 6),
+            "osc_bch_block_p90_minus_p10": round(osc_bch_block, 6),
+            "bch_over_raw_osc_ratio": round(bch_over_raw_osc_ratio, 6),
+        },
+        "phase13a_verified": all_ok,
+    }

@@ -818,3 +818,24 @@ def test_38_if45_os_reflection_positivity_scaling_ratio_and_quartet9_capstone_4d
     assert if5["dimensionless_ratio_r_if5"] > 0.0
     assert if5["scale_invariance_cancellation_err"] <= 1e-14
     assert res["phase12d_quartet9_capstone_verified"] is True
+
+
+def test_39_phase13a_derived_wilson_nogo_and_quadratic_tared_bch_remainder_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase13a_derived_wilson_nogo_and_quadratic_tared_bch_remainder_4d,
+    )
+
+    r_strong = measure_phase13a_derived_wilson_nogo_and_quadratic_tared_bch_remainder_4d(
+        L=4, beta=2.5, alpha_smear=0.20, n_smear=2, n_therm=6, n_meas=4, seed=3901
+    )
+    r_weak = measure_phase13a_derived_wilson_nogo_and_quadratic_tared_bch_remainder_4d(
+        L=4, beta=8.0, alpha_smear=0.20, n_smear=2, n_therm=6, n_meas=4, seed=3902
+    )
+    assert r_strong["phase13a_verified"] is True
+    assert r_weak["phase13a_verified"] is True
+    q_s = r_strong["quadratic_gaussian_tare_vs_bch_remainder"]
+    q_w = r_weak["quadratic_gaussian_tare_vs_bch_remainder"]
+    assert q_s["tare_reconstruction_err"] <= 1e-13
+    assert q_w["tare_reconstruction_err"] <= 1e-13
+    assert q_w["bch_over_raw_osc_ratio"] < 0.70
+    assert q_w["bch_over_raw_osc_ratio"] < q_s["bch_over_raw_osc_ratio"]

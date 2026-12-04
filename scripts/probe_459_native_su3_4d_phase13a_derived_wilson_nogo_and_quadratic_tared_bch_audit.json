@@ -1,0 +1,132 @@
+{
+  "probe_id": "probe_459_native_su3_4d_phase13a_derived_wilson_nogo_and_quadratic_tared_bch_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DDerivedWilsonOscillationNoGoAndQuadraticTaredBCHRemainderBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 48.6617,
+  "phase13a_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "derived_parameter_free_wilson_bounds": {
+        "theoretical_plaquette_upper_1_5_beta": 3.75,
+        "theoretical_2pow4_block_upper_144_beta": 360.0,
+        "max_plaquette_bound_violation": 0.0,
+        "naive_hs_exp_neg288beta": 0.0,
+        "naive_hs_upper_inv_1_plus_288beta": 0.001386963
+      },
+      "quadratic_gaussian_tare_vs_bch_remainder": {
+        "mean_block_s_raw": 176.137083,
+        "mean_block_s_quad": 64.183288,
+        "mean_block_dv_bch": 111.953795,
+        "tare_reconstruction_err": 4.440892098500626e-16,
+        "osc_raw_block_p90_minus_p10": 13.036222,
+        "osc_bch_block_p90_minus_p10": 15.704658,
+        "bch_over_raw_osc_ratio": 1.204694
+      },
+      "phase13a_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "derived_parameter_free_wilson_bounds": {
+        "theoretical_plaquette_upper_1_5_beta": 8.4,
+        "theoretical_2pow4_block_upper_144_beta": 806.4,
+        "max_plaquette_bound_violation": 0.0,
+        "naive_hs_exp_neg288beta": 0.0,
+        "naive_hs_upper_inv_1_plus_288beta": 0.0006196555
+      },
+      "quadratic_gaussian_tare_vs_bch_remainder": {
+        "mean_block_s_raw": 137.929717,
+        "mean_block_s_quad": 100.829693,
+        "mean_block_dv_bch": 37.100024,
+        "tare_reconstruction_err": 4.440892098500626e-16,
+        "osc_raw_block_p90_minus_p10": 26.488105,
+        "osc_bch_block_p90_minus_p10": 13.489202,
+        "bch_over_raw_osc_ratio": 0.509255
+      },
+      "phase13a_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "derived_parameter_free_wilson_bounds": {
+        "theoretical_plaquette_upper_1_5_beta": 8.4,
+        "theoretical_2pow4_block_upper_144_beta": 806.4,
+        "max_plaquette_bound_violation": 0.0,
+        "naive_hs_exp_neg288beta": 0.0,
+        "naive_hs_upper_inv_1_plus_288beta": 0.0006196555
+      },
+      "quadratic_gaussian_tare_vs_bch_remainder": {
+        "mean_block_s_raw": 137.806054,
+        "mean_block_s_quad": 101.046183,
+        "mean_block_dv_bch": 36.759871,
+        "tare_reconstruction_err": 8.881784197001252e-16,
+        "osc_raw_block_p90_minus_p10": 25.370586,
+        "osc_bch_block_p90_minus_p10": 13.282467,
+        "bch_over_raw_osc_ratio": 0.523538
+      },
+      "phase13a_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "derived_parameter_free_wilson_bounds": {
+        "theoretical_plaquette_upper_1_5_beta": 9.0,
+        "theoretical_2pow4_block_upper_144_beta": 864.0,
+        "max_plaquette_bound_violation": 0.0,
+        "naive_hs_exp_neg288beta": 0.0,
+        "naive_hs_upper_inv_1_plus_288beta": 0.000578369
+      },
+      "quadratic_gaussian_tare_vs_bch_remainder": {
+        "mean_block_s_raw": 137.852592,
+        "mean_block_s_quad": 103.446268,
+        "mean_block_dv_bch": 34.406324,
+        "tare_reconstruction_err": 8.881784197001252e-16,
+        "osc_raw_block_p90_minus_p10": 27.04268,
+        "osc_bch_block_p90_minus_p10": 14.835974,
+        "bch_over_raw_osc_ratio": 0.548613
+      },
+      "phase13a_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 8.0,
+      "derived_parameter_free_wilson_bounds": {
+        "theoretical_plaquette_upper_1_5_beta": 12.0,
+        "theoretical_2pow4_block_upper_144_beta": 1152.0,
+        "max_plaquette_bound_violation": 0.0,
+        "naive_hs_exp_neg288beta": 0.0,
+        "naive_hs_upper_inv_1_plus_288beta": 0.0004338395
+      },
+      "quadratic_gaussian_tare_vs_bch_remainder": {
+        "mean_block_s_raw": 103.185392,
+        "mean_block_s_quad": 87.934658,
+        "mean_block_dv_bch": 15.250734,
+        "tare_reconstruction_err": 0.0,
+        "osc_raw_block_p90_minus_p10": 18.61339,
+        "osc_bch_block_p90_minus_p10": 6.215622,
+        "bch_over_raw_osc_ratio": 0.333933
+      },
+      "phase13a_verified": true
+    }
+  ],
+  "bch_over_raw_contraction_2p5_to_8p0": [
+    1.204694,
+    0.509255,
+    0.548613,
+    0.333933
+  ],
+  "monotone_weak_contraction": true,
+  "all_phase13a_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "d1c21fb4a9319358efa89f3622d2b791cbd479b5bf83ed9e6c8650b37835b3b5"
+}

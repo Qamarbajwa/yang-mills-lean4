@@ -1,0 +1,176 @@
+{
+  "probe_id": "probe_goldbach_spectral_taring_midpoint_reflection_and_minor_arc_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.4944,
+  "epistemic_tier": "Tier 1A (verified-finite up to 2N = 1,000,000; Binary Goldbach strictly OPEN)",
+  "fft_convolution_audit": {
+    "two_n_max": 1000000,
+    "even_integers_checked": 499999,
+    "min_weighted_R2": 0.480453,
+    "zero_goldbach_violations": true
+  },
+  "primorial_schur_variance_collapse": {
+    "ladder": [
+      {
+        "p_k": 2,
+        "primorial_P_k": 2,
+        "r2_explained": 0.0,
+        "schur_residual": 1.0,
+        "r2_plus_schur_unity_err": 0.0
+      },
+      {
+        "p_k": 3,
+        "primorial_P_k": 6,
+        "r2_explained": 0.81894235,
+        "schur_residual": 0.18105765,
+        "r2_plus_schur_unity_err": 0.0
+      },
+      {
+        "p_k": 5,
+        "primorial_P_k": 30,
+        "r2_explained": 0.94383472,
+        "schur_residual": 0.05616528,
+        "r2_plus_schur_unity_err": 0.0
+      },
+      {
+        "p_k": 7,
+        "primorial_P_k": 210,
+        "r2_explained": 0.9811936,
+        "schur_residual": 0.0188064,
+        "r2_plus_schur_unity_err": 0.0
+      },
+      {
+        "p_k": 11,
+        "primorial_P_k": 2310,
+        "r2_explained": 0.98931177,
+        "schur_residual": 0.01068823,
+        "r2_plus_schur_unity_err": 0.0
+      },
+      {
+        "p_k": 13,
+        "primorial_P_k": 30030,
+        "r2_explained": 0.99396537,
+        "schur_residual": 0.00603463,
+        "r2_plus_schur_unity_err": 0.0
+      },
+      {
+        "p_k": 17,
+        "primorial_P_k": 510510,
+        "r2_explained": 0.99592223,
+        "schur_residual": 0.00407777,
+        "r2_plus_schur_unity_err": 0.0
+      }
+    ],
+    "monotone_schur_collapse": true,
+    "p7_schur_lt_005": true
+  },
+  "minor_arc_cancellation_and_fejer_smoothing": {
+    "dyadic_shells": [
+      {
+        "shell": "[4096, 8192)",
+        "N_mid": 3072.0,
+        "rms_delta_minor": 0.05496984
+      },
+      {
+        "shell": "[8192, 16384)",
+        "N_mid": 6144.0,
+        "rms_delta_minor": 0.04165615
+      },
+      {
+        "shell": "[16384, 32768)",
+        "N_mid": 12288.0,
+        "rms_delta_minor": 0.0318331
+      },
+      {
+        "shell": "[32768, 65536)",
+        "N_mid": 24576.0,
+        "rms_delta_minor": 0.02448256
+      },
+      {
+        "shell": "[65536, 131072)",
+        "N_mid": 49152.0,
+        "rms_delta_minor": 0.01885729
+      },
+      {
+        "shell": "[131072, 262144)",
+        "N_mid": 98304.0,
+        "rms_delta_minor": 0.01416835
+      },
+      {
+        "shell": "[262144, 524288)",
+        "N_mid": 196608.0,
+        "rms_delta_minor": 0.01089226
+      }
+    ],
+    "fitted_cancellation_exponent_alpha": 0.388326,
+    "fejer_windows": [
+      {
+        "H": 1,
+        "var_delta_minor_H": 9.892405743573721e-05,
+        "ratio_over_H1": 1.0,
+        "H_times_ratio": 1.0
+      },
+      {
+        "H": 2,
+        "var_delta_minor_H": 4.8274563918084326e-05,
+        "ratio_over_H1": 0.487996,
+        "H_times_ratio": 0.976
+      },
+      {
+        "H": 4,
+        "var_delta_minor_H": 2.4108126990612626e-05,
+        "ratio_over_H1": 0.243703,
+        "H_times_ratio": 0.9748
+      },
+      {
+        "H": 8,
+        "var_delta_minor_H": 1.2523309577395711e-05,
+        "ratio_over_H1": 0.126595,
+        "H_times_ratio": 1.0128
+      },
+      {
+        "H": 16,
+        "var_delta_minor_H": 6.9193506912699995e-06,
+        "ratio_over_H1": 0.069946,
+        "H_times_ratio": 1.1191
+      },
+      {
+        "H": 32,
+        "var_delta_minor_H": 4.167216357141071e-06,
+        "ratio_over_H1": 0.042125,
+        "H_times_ratio": 1.348
+      }
+    ],
+    "fejer_monotone_damping": true
+  },
+  "midpoint_reflection_and_dmin_herbst_tail": {
+    "reflection_gram_lambda_min": 7.9779245140515584,
+    "reflection_gram_psd": true,
+    "dmin_sample_size": 20455,
+    "mean_scaled_dmin": 0.513934,
+    "max_scaled_dmin": 5.730273,
+    "herbst_tail_checks": {
+      "lambda_0.10": {
+        "empirical_log_mgf": 0.00155093,
+        "herbst_quadratic_bound": 0.03401274,
+        "verified": true
+      },
+      "lambda_0.25": {
+        "empirical_log_mgf": 0.01035561,
+        "herbst_quadratic_bound": 0.21257962,
+        "verified": true
+      },
+      "lambda_0.50": {
+        "empirical_log_mgf": 0.04687668,
+        "herbst_quadratic_bound": 0.85031848,
+        "verified": true
+      }
+    },
+    "all_herbst_ok": true
+  },
+  "status": "PASS",
+  "sha256_receipt": "bbe85b09f93bbb98ca001e973cd3138a9f8bf1288b1b4d85d6b959bd1eb4f855"
+}
