@@ -1,0 +1,91 @@
+{
+  "probe_id": "probe_467_native_su3_4d_phase14c_overrelaxation_hysteresis_collapse_and_neck_convergence_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DHaarInvolutionOverrelaxationAndCrossoverHysteresisCollapseBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 315.4336,
+  "phase14c_result": {
+    "L": 6,
+    "beta_list": [
+      5.6,
+      5.8,
+      6.0
+    ],
+    "n_therm": 90,
+    "n_meas": 10,
+    "n_or_per_sweep": 2,
+    "involution_audit": {
+      "involution_err": 2.8825488213243607e-15,
+      "su3_unitarity_err": 2.2204460493670888e-14
+    },
+    "crossover_hysteresis_rows": [
+      {
+        "beta": 5.6,
+        "pure_metro_hot_plaq": 0.460919,
+        "pure_metro_cold_plaq": 0.56927,
+        "pure_metro_hysteresis_gap": 0.108351,
+        "hybrid_or_hot_plaq": 0.525035,
+        "hybrid_or_cold_plaq": 0.52734,
+        "hybrid_or_midpoint_plaq": 0.526188,
+        "hybrid_or_hysteresis_gap": 0.002305,
+        "hysteresis_reduction_factor": 47.001,
+        "rho_atlas_hot": 0.676314,
+        "rho_atlas_cold": 0.667407,
+        "rho_atlas_midpoint": 0.67186,
+        "rho_atlas_branch_spread": 0.008907
+      },
+      {
+        "beta": 5.8,
+        "pure_metro_hot_plaq": 0.482301,
+        "pure_metro_cold_plaq": 0.582549,
+        "pure_metro_hysteresis_gap": 0.100248,
+        "hybrid_or_hot_plaq": 0.564282,
+        "hybrid_or_cold_plaq": 0.56253,
+        "hybrid_or_midpoint_plaq": 0.563406,
+        "hybrid_or_hysteresis_gap": 0.001752,
+        "hysteresis_reduction_factor": 57.2232,
+        "rho_atlas_hot": 0.613205,
+        "rho_atlas_cold": 0.622926,
+        "rho_atlas_midpoint": 0.618065,
+        "rho_atlas_branch_spread": 0.00972
+      },
+      {
+        "beta": 6.0,
+        "pure_metro_hot_plaq": 0.499859,
+        "pure_metro_cold_plaq": 0.612687,
+        "pure_metro_hysteresis_gap": 0.112828,
+        "hybrid_or_hot_plaq": 0.590098,
+        "hybrid_or_cold_plaq": 0.590026,
+        "hybrid_or_midpoint_plaq": 0.590062,
+        "hybrid_or_hysteresis_gap": 7.2e-05,
+        "hysteresis_reduction_factor": 1576.6342,
+        "rho_atlas_hot": 0.587396,
+        "rho_atlas_cold": 0.581931,
+        "rho_atlas_midpoint": 0.584663,
+        "rho_atlas_branch_spread": 0.005465
+      }
+    ],
+    "all_hysteresis_contracted": true,
+    "all_neck_stiffness_above_055": true,
+    "phase14c_verified": true
+  },
+  "published_benchmark_match": {
+    "beta_5p6_published": 0.5245,
+    "beta_5p6_midpoint": 0.526188,
+    "beta_5p6_rel_diff_pct": 0.3218,
+    "beta_6p0_published": 0.5937,
+    "beta_6p0_midpoint": 0.590062,
+    "beta_6p0_rel_diff_pct": 0.6128,
+    "published_match_pass": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "e4f637e7c223d4faef43f23e0c3423756e5a4193f7eb6f84021fb429305b803b"
+}

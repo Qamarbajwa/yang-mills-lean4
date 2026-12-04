@@ -5918,3 +5918,204 @@ def measure_phase14b_chart_overlap_and_crossover_neck_volume_scan_4d(
         "beta_scan_rows": beta_rows,
         "phase14b_verified": all_ok,
     }
+
+
+def _project_polar_su3_4d(w: torch.Tensor) -> torch.Tensor:
+    """Exact fast GPU-native SU(3) projection via Gram-Schmidt + conjugate cross product (zero cuSOLVER)."""
+    return project_to_su3(w)
+
+
+def unitary_staple_reflection_overrelaxation_sweep_4d(
+    u: torch.Tensor,
+    beta: float,
+) -> Tuple[torch.Tensor, float, float]:
+    """
+    Phase 14C (Quartet XI, Part 3): Exact Haar-involution unitary staple-reflection overrelaxation sweep.
+    For each checkerboard sublattice and direction mu:
+      - Computes 6-staple sum V_staple, projects V_0 = P_SU(3)(V_staple^dag) in SU(3),
+      - Forms exact Haar-measure-preserving involution U' = V_0 U^dag V_0 in SU(3),
+      - Accepts U' with exact Metropolis probability min(1, exp(-Delta S_local)).
+    Returns (updated_u, max_involution_err, max_unitarity_err).
+    """
+    L = u.shape[0]
+    device = u.device
+    eye3 = torch.eye(3, dtype=u.dtype, device=device)
+    coords = torch.meshgrid(
+        torch.arange(L, device=device),
+        torch.arange(L, device=device),
+        torch.arange(L, device=device),
+        torch.arange(L, device=device),
+        indexing="ij",
+    )
+    parity = (coords[0] + coords[1] + coords[2] + coords[3]) % 2
+    max_inv_err = 0.0
+    max_unit_err = 0.0
+
+    for p in (0, 1):
+        mask_sites = parity == p
+        for mu in range(4):
+            v_staple = compute_staple_for_direction(u, mu)
+            u_old = u[..., mu, :, :]
+            v_act = v_staple[mask_sites]
+            u_act = u_old[mask_sites]
+            v0 = _project_polar_su3_4d(v_act.conj().transpose(-1, -2))
+            u_prop = v0 @ u_act.conj().transpose(-1, -2) @ v0
+
+            if p == 0 and mu == 0:
+                u_double = v0 @ u_prop.conj().transpose(-1, -2) @ v0
+                max_inv_err = max(max_inv_err, float((u_double - u_act).abs().max().item()))
+                max_unit_err = max(
+                    max_unit_err,
+                    float(((u_prop.conj().transpose(-1, -2) @ u_prop) - eye3).abs().max().item()),
+                )
+
+            ds = -(beta / 3.0) * torch.diagonal((u_prop - u_act) @ v_act, dim1=-2, dim2=-1).real.sum(dim=-1)
+            accept = (torch.rand_like(ds) < torch.exp(-torch.clamp(ds, min=0.0))).unsqueeze(-1).unsqueeze(-1)
+            u_new_act = torch.where(accept, u_prop, u_act)
+            u_slice = u[..., mu, :, :].clone()
+            u_slice[mask_sites] = u_new_act
+            u[..., mu, :, :] = u_slice
+
+    return u, max_inv_err, max_unit_err
+
+
+def hybrid_metropolis_overrelaxation_sweep_4d(
+    u: torch.Tensor,
+    beta: float,
+    eps: float = 0.28,
+    n_or: int = 2,
+) -> Tuple[torch.Tensor, float, float]:
+    """Pairs 1 exact Haar-symmetric matrix_exp Metropolis sweep with `n_or` unitary reflection OR sweeps."""
+    u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+    max_inv = 0.0
+    max_unit = 0.0
+    for _ in range(n_or):
+        u, inv_e, unit_e = unitary_staple_reflection_overrelaxation_sweep_4d(u, beta=beta)
+        max_inv = max(max_inv, inv_e)
+        max_unit = max(max_unit, unit_e)
+    return u, max_inv, max_unit
+
+
+def measure_phase14c_haar_involution_overrelaxation_hysteresis_collapse_4d(
+    L: int = 6,
+    beta_list: Tuple[float, ...] = (5.6, 5.8, 6.0),
+    n_therm: int = 60,
+    n_meas: int = 12,
+    eps: float = 0.28,
+    n_or: int = 2,
+    alpha_smear: float = 0.20,
+    n_smear: int = 2,
+    delta_cut: float = 1.15,
+    seed: int = 467,
+) -> Dict[str, Any]:
+    """
+    Phase 14C (Quartet XI, Part 3): Compares Pure Single-Hit `matrix_exp` Metropolis vs.
+    Hybrid `matrix_exp` + Exact Haar-Involution Unitary Staple-Reflection Overrelaxation
+    from independent Hot (Haar random) and Cold (I_3) starts across `beta_list` on 4D SU(3).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    def make_start(mode: str, s: int) -> torch.Tensor:
+        torch.manual_seed(s)
+        if mode == "cold":
+            return cold_start_su3_4d(L, device)
+        raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        return _project_polar_su3_4d(torch.complex(raw_r, raw_i))
+
+    def eval_rho_atlas(u_cfg: torch.Tensor, beta: float) -> float:
+        u_sm = apply_spatial_ape_geodesic_smearing_4d(u_cfg, alpha_smear=alpha_smear, n_steps=n_smear)
+        snap = _measure_single_rg_scale_snapshot_4d(u_sm, beta=beta, delta_cut=delta_cut)
+        return float(snap["rho_atlas"])
+
+    max_involution_err = 0.0
+    max_unitarity_err = 0.0
+    rows: List[Dict[str, Any]] = []
+
+    for idx, beta in enumerate(beta_list):
+        # 1. Pure Single-Hit Metropolis from Hot & Cold starts
+        pure_plaqs: Dict[str, float] = {}
+        for mode in ("hot", "cold"):
+            u = make_start(mode, seed + 100 * idx + (0 if mode == "hot" else 1))
+            for _ in range(n_therm):
+                u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+            vals = []
+            for _ in range(n_meas):
+                u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+                p_avg, _ = average_plaquette_and_time_slices(u)
+                vals.append(float(p_avg.item()))
+            pure_plaqs[mode] = sum(vals) / len(vals)
+
+        # 2. Hybrid matrix_exp + Unitary Reflection Overrelaxation from Hot & Cold starts
+        hyb_plaqs: Dict[str, float] = {}
+        hyb_rhos: Dict[str, float] = {}
+        for mode in ("hot", "cold"):
+            u = make_start(mode, seed + 100 * idx + (10 if mode == "hot" else 11))
+            for _ in range(n_therm):
+                u, inv_e, unit_e = hybrid_metropolis_overrelaxation_sweep_4d(u, beta=beta, eps=eps, n_or=n_or)
+                max_involution_err = max(max_involution_err, inv_e)
+                max_unitarity_err = max(max_unitarity_err, unit_e)
+            vals = []
+            rhos = []
+            for m in range(n_meas):
+                u, inv_e, unit_e = hybrid_metropolis_overrelaxation_sweep_4d(u, beta=beta, eps=eps, n_or=n_or)
+                max_involution_err = max(max_involution_err, inv_e)
+                max_unitarity_err = max(max_unitarity_err, unit_e)
+                p_avg, _ = average_plaquette_and_time_slices(u)
+                vals.append(float(p_avg.item()))
+                if m % 3 == 0:
+                    rhos.append(eval_rho_atlas(u, beta))
+            hyb_plaqs[mode] = sum(vals) / len(vals)
+            hyb_rhos[mode] = sum(rhos) / len(rhos)
+
+        pure_hyst = abs(pure_plaqs["cold"] - pure_plaqs["hot"])
+        hyb_hyst = abs(hyb_plaqs["cold"] - hyb_plaqs["hot"])
+        hyb_mid = 0.5 * (hyb_plaqs["cold"] + hyb_plaqs["hot"])
+        rho_mid = 0.5 * (hyb_rhos["cold"] + hyb_rhos["hot"])
+        rho_spread = abs(hyb_rhos["cold"] - hyb_rhos["hot"])
+
+        rows.append(
+            {
+                "beta": float(beta),
+                "pure_metro_hot_plaq": round(pure_plaqs["hot"], 6),
+                "pure_metro_cold_plaq": round(pure_plaqs["cold"], 6),
+                "pure_metro_hysteresis_gap": round(pure_hyst, 6),
+                "hybrid_or_hot_plaq": round(hyb_plaqs["hot"], 6),
+                "hybrid_or_cold_plaq": round(hyb_plaqs["cold"], 6),
+                "hybrid_or_midpoint_plaq": round(hyb_mid, 6),
+                "hybrid_or_hysteresis_gap": round(hyb_hyst, 6),
+                "hysteresis_reduction_factor": round(pure_hyst / max(hyb_hyst, 1e-12), 4),
+                "rho_atlas_hot": round(hyb_rhos["hot"], 6),
+                "rho_atlas_cold": round(hyb_rhos["cold"], 6),
+                "rho_atlas_midpoint": round(rho_mid, 6),
+                "rho_atlas_branch_spread": round(rho_spread, 6),
+            }
+        )
+
+    all_reduced = all(r["hybrid_or_hysteresis_gap"] < r["pure_metro_hysteresis_gap"] for r in rows)
+    all_rho_pos = all(r["rho_atlas_midpoint"] > 0.55 for r in rows)
+    all_ok = bool(
+        max_involution_err <= 1e-13
+        and max_unitarity_err <= 1e-12
+        and all_reduced
+        and all_rho_pos
+    )
+
+    return {
+        "L": L,
+        "beta_list": list(beta_list),
+        "n_therm": n_therm,
+        "n_meas": n_meas,
+        "n_or_per_sweep": n_or,
+        "involution_audit": {
+            "involution_err": max_involution_err,
+            "su3_unitarity_err": max_unitarity_err,
+        },
+        "crossover_hysteresis_rows": rows,
+        "all_hysteresis_contracted": all_reduced,
+        "all_neck_stiffness_above_055": all_rho_pos,
+        "phase14c_verified": all_ok,
+    }

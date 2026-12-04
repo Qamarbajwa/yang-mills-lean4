@@ -960,3 +960,19 @@ def test_44_phase14b_chart_overlap_and_crossover_neck_volume_scan_4d() -> None:
     for r in res["beta_scan_rows"]:
         assert 0.0 <= r["schur_var_ratio"] < 1.0
         assert r["rho_atlas"] > 0.0
+
+
+def test_45_phase14c_haar_involution_overrelaxation_hysteresis_collapse_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase14c_haar_involution_overrelaxation_hysteresis_collapse_4d,
+    )
+
+    res = measure_phase14c_haar_involution_overrelaxation_hysteresis_collapse_4d(
+        L=4, beta_list=(5.6, 6.0), n_therm=20, n_meas=6, eps=0.28, n_or=2, seed=4501
+    )
+    assert res["phase14c_verified"] is True
+    aud = res["involution_audit"]
+    assert aud["involution_err"] <= 1e-13
+    assert aud["su3_unitarity_err"] <= 1e-12
+    assert res["all_hysteresis_contracted"] is True
+    assert res["all_neck_stiffness_above_055"] is True
