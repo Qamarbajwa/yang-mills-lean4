@@ -1,0 +1,227 @@
+{
+  "probe_id": "probe_453_native_su3_4d_ym_qg_if_chain_duality_vacuum_tare_and_bakry_emery_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "epistemic_tier": "Tier 1A (verified-finite)",
+  "tier2_open_horizon_lock": {
+    "infinite_volume_continuum_ym_mass_gap_solved": false,
+    "full_quantum_gravity_solved": false,
+    "hypothesis_4_1_frechet_haar_equivalence_solved": false
+  },
+  "part1_ym_vs_qg_if_chain_mirror_duality_and_vacuum_tare": {
+    "if_qg2_ym2_uv_ir_mirror_running_duality": {
+      "scales_k": [
+        0,
+        1,
+        2
+      ],
+      "ym_beta_eff": [
+        9.34,
+        4.57,
+        2.99
+      ],
+      "ym_g_sq_eff": [
+        0.642398,
+        1.31291,
+        2.006689
+      ],
+      "ym_g_sq_ir_over_uv_ratio": 3.123746,
+      "ym_monotone_increasing": true,
+      "qg_eps_grav": [
+        0.08,
+        0.04,
+        0.02
+      ],
+      "qg_e_weyl": [
+        0.08,
+        0.01,
+        0.00125
+      ],
+      "qg_weyl_ir_over_uv_ratio": 0.015625,
+      "qg_monotone_decreasing": true,
+      "exact_weyl_8_minus_2_err": 0.0
+    },
+    "if_qg6_ym1_uv_vacuum_energy_tare": {
+      "c_uv_shift": 100000000.0,
+      "tare_abs_max_err": 1.9080287183559363e-08,
+      "tare_rel_err_over_c_uv": 1.9080287183559363e-16,
+      "chi_anom_raw": 20.56240614,
+      "chi_anom_shifted": 20.56240614,
+      "chi_anom_rel_err": 3.0614571105709954e-10
+    },
+    "if_qg3_unitary_page_curve": {
+      "n_qubits": 100,
+      "page_start_bits": 0,
+      "page_peak_bits": 50,
+      "page_end_bits": 0,
+      "unitary_return_zero": true
+    },
+    "if_qg4_jacobson_hawking_first_law": {
+      "test_masses": [
+        1.0,
+        10.0,
+        4300000.0
+      ],
+      "t_hawking_times_ds_dm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_err_from_unity": 0.0
+    },
+    "part1_ym_qg_mirror_duality_and_tare_verified": true
+  },
+  "part2_native_4d_su3_mechanism1_8d_bakry_emery_and_5if_chain": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "if1_8d_bakry_emery_cartan_flag_stiffness": {
+        "intrinsic_su3_ricci_curvature_kappa": 0.75,
+        "mean_hessian_cartan_t2_per_dir": 0.27256418,
+        "mean_hessian_flag_m6_per_dir": 0.27256418,
+        "bakry_emery_gamma2_flag_per_dir": 1.02256418,
+        "total_6d_flag_over_2d_cartan_hessian_ratio": 3.0,
+        "var_cartan_t2": 0.000498821336,
+        "var_schur_cartan_given_flag_m6": 0.0,
+        "if1_schur_partition_err": 0.0,
+        "bakry_emery_8d_stiffness_trace": 0.000748232003
+      },
+      "if2_concentric_pinch_throat_contraction": {
+        "pinch_throat_admittance_r_sq": 0.19661294,
+        "pinch_throat_schur_blocking": 0.80338706,
+        "admittance_plus_schur_unity_err": 0.0
+      },
+      "if3_euclidean_dissipative_and_free_lapse_resolvent": {
+        "contraction_factor_q_diss": 0.73582037,
+        "var_initial_state": 0.0025272373,
+        "var_dissipative_retained": 0.0013683262,
+        "var_dissipative_gap_slack": 0.0011589111,
+        "dissipative_conservation_err": 0.0,
+        "two_branch_free_lapse_resolvent": 0.0041555282
+      },
+      "if4_os3_and_throat_collimation": {
+        "throat_collimation_ratio": 1.846751
+      },
+      "if5_non_triviality_and_casimir_9_4": {
+        "connected_4pt_cumulant_k4": 0.0009265047,
+        "casimir_defect_ratio": 1.789579,
+        "adjoint_z3_invariance_err": 3.3306690738754696e-16
+      },
+      "phase11c_mechanism1_and_5if_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "if1_8d_bakry_emery_cartan_flag_stiffness": {
+        "intrinsic_su3_ricci_curvature_kappa": 0.75,
+        "mean_hessian_cartan_t2_per_dir": 0.80632699,
+        "mean_hessian_flag_m6_per_dir": 0.80632699,
+        "bakry_emery_gamma2_flag_per_dir": 1.55632699,
+        "total_6d_flag_over_2d_cartan_hessian_ratio": 3.0,
+        "var_cartan_t2": 0.000399361566,
+        "var_schur_cartan_given_flag_m6": -0.0,
+        "if1_schur_partition_err": 0.0,
+        "bakry_emery_8d_stiffness_trace": 0.000599042349
+      },
+      "if2_concentric_pinch_throat_contraction": {
+        "pinch_throat_admittance_r_sq": 0.83134428,
+        "pinch_throat_schur_blocking": 0.16865572,
+        "admittance_plus_schur_unity_err": 0.0
+      },
+      "if3_euclidean_dissipative_and_free_lapse_resolvent": {
+        "contraction_factor_q_diss": 0.62694397,
+        "var_initial_state": 0.0002443454,
+        "var_dissipative_retained": 9.60421e-05,
+        "var_dissipative_gap_slack": 0.0001483033,
+        "dissipative_conservation_err": 0.0,
+        "two_branch_free_lapse_resolvent": 0.0004108907
+      },
+      "if4_os3_and_throat_collimation": {
+        "throat_collimation_ratio": 1.752134
+      },
+      "if5_non_triviality_and_casimir_9_4": {
+        "connected_4pt_cumulant_k4": 0.0001981392,
+        "casimir_defect_ratio": 2.010538,
+        "adjoint_z3_invariance_err": 5.551115123125783e-16
+      },
+      "phase11c_mechanism1_and_5if_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "if1_8d_bakry_emery_cartan_flag_stiffness": {
+        "intrinsic_su3_ricci_curvature_kappa": 0.75,
+        "mean_hessian_cartan_t2_per_dir": 0.80653415,
+        "mean_hessian_flag_m6_per_dir": 0.80653415,
+        "bakry_emery_gamma2_flag_per_dir": 1.55653415,
+        "total_6d_flag_over_2d_cartan_hessian_ratio": 3.0,
+        "var_cartan_t2": 0.000396673521,
+        "var_schur_cartan_given_flag_m6": 0.0,
+        "if1_schur_partition_err": 0.0,
+        "bakry_emery_8d_stiffness_trace": 0.000595010282
+      },
+      "if2_concentric_pinch_throat_contraction": {
+        "pinch_throat_admittance_r_sq": 0.72614067,
+        "pinch_throat_schur_blocking": 0.27385933,
+        "admittance_plus_schur_unity_err": 0.0
+      },
+      "if3_euclidean_dissipative_and_free_lapse_resolvent": {
+        "contraction_factor_q_diss": 0.62690501,
+        "var_initial_state": 0.0002022303,
+        "var_dissipative_retained": 7.94785e-05,
+        "var_dissipative_gap_slack": 0.0001227518,
+        "dissipative_conservation_err": 2.710505431213761e-20,
+        "two_branch_free_lapse_resolvent": 0.0003416428
+      },
+      "if4_os3_and_throat_collimation": {
+        "throat_collimation_ratio": 1.827539
+      },
+      "if5_non_triviality_and_casimir_9_4": {
+        "connected_4pt_cumulant_k4": 0.0001967714,
+        "casimir_defect_ratio": 1.93474,
+        "adjoint_z3_invariance_err": 5.551115123125783e-16
+      },
+      "phase11c_mechanism1_and_5if_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "if1_8d_bakry_emery_cartan_flag_stiffness": {
+        "intrinsic_su3_ricci_curvature_kappa": 0.75,
+        "mean_hessian_cartan_t2_per_dir": 0.876039,
+        "mean_hessian_flag_m6_per_dir": 0.876039,
+        "bakry_emery_gamma2_flag_per_dir": 1.626039,
+        "total_6d_flag_over_2d_cartan_hessian_ratio": 3.0,
+        "var_cartan_t2": 0.000371185708,
+        "var_schur_cartan_given_flag_m6": -0.0,
+        "if1_schur_partition_err": 0.0,
+        "bakry_emery_8d_stiffness_trace": 0.000556778562
+      },
+      "if2_concentric_pinch_throat_contraction": {
+        "pinch_throat_admittance_r_sq": 0.54691879,
+        "pinch_throat_schur_blocking": 0.45308121,
+        "admittance_plus_schur_unity_err": 0.0
+      },
+      "if3_euclidean_dissipative_and_free_lapse_resolvent": {
+        "contraction_factor_q_diss": 0.61396847,
+        "var_initial_state": 0.0001689487,
+        "var_dissipative_retained": 6.36865e-05,
+        "var_dissipative_gap_slack": 0.0001052623,
+        "dissipative_conservation_err": 0.0,
+        "two_branch_free_lapse_resolvent": 0.0002867388
+      },
+      "if4_os3_and_throat_collimation": {
+        "throat_collimation_ratio": 1.711032
+      },
+      "if5_non_triviality_and_casimir_9_4": {
+        "connected_4pt_cumulant_k4": 0.0001599862,
+        "casimir_defect_ratio": 1.887457,
+        "adjoint_z3_invariance_err": 6.661338147750939e-16
+      },
+      "phase11c_mechanism1_and_5if_verified": true
+    }
+  ],
+  "all_verified": true,
+  "sha256_receipt": "f62248b752bb4d23aeffb6089f53855c886539a0f8db19e2da759ed299527f22"
+}
