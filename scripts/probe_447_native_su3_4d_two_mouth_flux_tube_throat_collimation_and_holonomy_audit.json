@@ -1,0 +1,174 @@
+{
+  "probe_id": "probe_447_native_su3_4d_two_mouth_flux_tube_throat_collimation_and_holonomy_audit",
+  "author": "Qamar Munawer",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DTwoMouthFluxTubeThroatTransverseProfileAndHolonomyBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 23.2562,
+  "two_mouth_flux_tube_throat_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "mouth_separation_R": 2,
+      "transverse_throat_variance_profile": {
+        "x_perp_0_throat_axis_var": 0.0159143028,
+        "x_perp_1_off_axis_ring_var": 0.0058309369,
+        "x_perp_sqrt2_diag_ring_var": 0.0054773999,
+        "throat_over_off_axis_collimation_ratio": 2.729287,
+        "transverse_width_sq_w_perp_sq": 0.616609
+      },
+      "two_mouth_connected_correlators": {
+        "cov_mouths_throat_x_perp_0": -0.0045713921,
+        "cov_mouths_off_axis_x_perp_1": -0.0023202443,
+        "cov_mouths_diag_x_perp_sqrt2": -0.0022670212
+      },
+      "two_mouth_schur_partition": {
+        "var_mouths_unconditional": 0.0221773678,
+        "var_transmitted_by_throat": 0.001313134864,
+        "var_schur_mouths_given_throat": 0.0208642329,
+        "schur_partition_identity_err": 0.0
+      },
+      "arc_throat_holonomy_and_luescher_string": {
+        "creutz_string_tension_chi22": 0.109924,
+        "luescher_quantum_string_term_R1": -0.261799,
+        "luescher_quantum_string_term_R2": -0.1309
+      },
+      "throat_transverse_collimation_defect_var": 0.0149987476,
+      "max_temporal_tree_gauge_throat_err": 1.887379141862766e-15,
+      "phase10a_two_mouth_throat_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "mouth_separation_R": 2,
+      "transverse_throat_variance_profile": {
+        "x_perp_0_throat_axis_var": 0.0040694961,
+        "x_perp_1_off_axis_ring_var": 0.0015130293,
+        "x_perp_sqrt2_diag_ring_var": 0.0014945768,
+        "throat_over_off_axis_collimation_ratio": 2.689635,
+        "transverse_width_sq_w_perp_sq": 0.636162
+      },
+      "two_mouth_connected_correlators": {
+        "cov_mouths_throat_x_perp_0": -0.0015567434,
+        "cov_mouths_off_axis_x_perp_1": -0.0012283469,
+        "cov_mouths_diag_x_perp_sqrt2": -0.0016629809
+      },
+      "two_mouth_schur_partition": {
+        "var_mouths_unconditional": 0.024519457,
+        "var_transmitted_by_throat": 0.000595516005,
+        "var_schur_mouths_given_throat": 0.023923941,
+        "schur_partition_identity_err": 0.0
+      },
+      "arc_throat_holonomy_and_luescher_string": {
+        "creutz_string_tension_chi22": 0.044207,
+        "luescher_quantum_string_term_R1": -0.261799,
+        "luescher_quantum_string_term_R2": -0.1309
+      },
+      "throat_transverse_collimation_defect_var": 0.0038392294,
+      "max_temporal_tree_gauge_throat_err": 2.9976021664879227e-15,
+      "phase10a_two_mouth_throat_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "mouth_separation_R": 2,
+      "transverse_throat_variance_profile": {
+        "x_perp_0_throat_axis_var": 0.0023420462,
+        "x_perp_1_off_axis_ring_var": 0.0012177403,
+        "x_perp_sqrt2_diag_ring_var": 0.0012453468,
+        "throat_over_off_axis_collimation_ratio": 1.923272,
+        "transverse_width_sq_w_perp_sq": 0.771765
+      },
+      "two_mouth_connected_correlators": {
+        "cov_mouths_throat_x_perp_0": -0.0027084031,
+        "cov_mouths_off_axis_x_perp_1": -0.0020138174,
+        "cov_mouths_diag_x_perp_sqrt2": -0.0020212976
+      },
+      "two_mouth_schur_partition": {
+        "var_mouths_unconditional": 0.0296041905,
+        "var_transmitted_by_throat": 0.003132067697,
+        "var_schur_mouths_given_throat": 0.0264721228,
+        "schur_partition_identity_err": 0.0
+      },
+      "arc_throat_holonomy_and_luescher_string": {
+        "creutz_string_tension_chi22": 0.039134,
+        "luescher_quantum_string_term_R1": -0.261799,
+        "luescher_quantum_string_term_R2": -0.1309
+      },
+      "throat_transverse_collimation_defect_var": 0.0017403368,
+      "max_temporal_tree_gauge_throat_err": 3.774758283725532e-15,
+      "phase10a_two_mouth_throat_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "mouth_separation_R": 3,
+      "transverse_throat_variance_profile": {
+        "x_perp_0_throat_axis_var": 0.0026416931,
+        "x_perp_1_off_axis_ring_var": 0.0012753809,
+        "x_perp_sqrt2_diag_ring_var": 0.0012682614,
+        "throat_over_off_axis_collimation_ratio": 2.071297,
+        "transverse_width_sq_w_perp_sq": 0.735132
+      },
+      "two_mouth_connected_correlators": {
+        "cov_mouths_throat_x_perp_0": -0.0022174932,
+        "cov_mouths_off_axis_x_perp_1": -0.0018315313,
+        "cov_mouths_diag_x_perp_sqrt2": -0.0020326657
+      },
+      "two_mouth_schur_partition": {
+        "var_mouths_unconditional": 0.0287208065,
+        "var_transmitted_by_throat": 0.001861410765,
+        "var_schur_mouths_given_throat": 0.0268593957,
+        "schur_partition_identity_err": 0.0
+      },
+      "arc_throat_holonomy_and_luescher_string": {
+        "creutz_string_tension_chi22": 0.038398,
+        "luescher_quantum_string_term_R1": -0.261799,
+        "luescher_quantum_string_term_R2": -0.1309
+      },
+      "throat_transverse_collimation_defect_var": 0.0021665509,
+      "max_temporal_tree_gauge_throat_err": 3.9968028886505635e-15,
+      "phase10a_two_mouth_throat_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "mouth_separation_R": 3,
+      "transverse_throat_variance_profile": {
+        "x_perp_0_throat_axis_var": 0.0013352297,
+        "x_perp_1_off_axis_ring_var": 0.0007882283,
+        "x_perp_sqrt2_diag_ring_var": 0.0007769432,
+        "throat_over_off_axis_collimation_ratio": 1.693963,
+        "transverse_width_sq_w_perp_sq": 0.807514
+      },
+      "two_mouth_connected_correlators": {
+        "cov_mouths_throat_x_perp_0": -0.0021821305,
+        "cov_mouths_off_axis_x_perp_1": -0.0020785236,
+        "cov_mouths_diag_x_perp_sqrt2": -0.002112375
+      },
+      "two_mouth_schur_partition": {
+        "var_mouths_unconditional": 0.0313201831,
+        "var_transmitted_by_throat": 0.003566197944,
+        "var_schur_mouths_given_throat": 0.0277539852,
+        "schur_partition_identity_err": 0.0
+      },
+      "arc_throat_holonomy_and_luescher_string": {
+        "creutz_string_tension_chi22": 0.022834,
+        "luescher_quantum_string_term_R1": -0.261799,
+        "luescher_quantum_string_term_R2": -0.1309
+      },
+      "throat_transverse_collimation_defect_var": 0.0008473484,
+      "max_temporal_tree_gauge_throat_err": 5.88418203051333e-15,
+      "phase10a_two_mouth_throat_verified": true
+    }
+  ],
+  "all_phase10a_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "61d4bbd53b2e639a2dd362244955c62650cfaf682fe1e27c0fc6bd1fe4322ea2"
+}

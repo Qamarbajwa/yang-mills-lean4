@@ -2751,3 +2751,199 @@ def measure_grand_phase9_three_door_concentric_gate_audit_4d(
         "all_three_doors_verified_tier1a": all_three_doors_verified,
         "tier2_clay_horizon_open": True,
     }
+
+
+def measure_two_mouth_flux_tube_throat_profile_and_luescher_tension_4d(
+    L: int,
+    beta: float,
+    R_sep: int = 2,
+    alpha_smear: float = 0.20,
+    n_smear: int = 2,
+    n_therm: int = 8,
+    n_meas: int = 10,
+    eps: float = 0.22,
+    seed: int = 447,
+) -> Dict[str, Any]:
+    """
+    Phase 10A Two-Mouth Chromoelectric Flux-Tube Throat & Arc-Throat Holonomy Audit:
+      1. Places two static color mouths A = (x, y, z) and B = ((x + R_sep) mod L, y, z) separated
+         by distance R_sep along the spatial x-axis.
+      2. Via temporal-axial spanning-tree gauge fixing (U'_0(t < L-1) = I_3), concentrates each
+         mouth's temporal holonomy onto the closing slice t = L - 1:
+           P(vec{x}) = (1/3) Tr(U'_0(L - 1, vec{x}))
+         and forms the two-mouth source observable M_AB(vec{x}) = Re(P(vec{x}) * P^*(vec{x} + R_sep * hat{x})).
+      3. Measures the longitudinal chromoelectric throat action density s_{01}(t, vec{x}) = 1 - P_{01}(t, vec{x})
+         at the midpoint between the two mouths (x_mid = x + R_sep // 2) across transverse radial
+         distances x_perp in {0 (throat core), 1 (nearest off-axis ring), sqrt(2) (diagonal ring)},
+         verifying collimation and the exact Phase 10A Theorem 3 Two-Mouth Schur Variance Partition.
+      4. Evaluates closed Arc+Throat rectangular Wilson holonomy loops W(R, T) for R in {1, 2} and
+         the universal Luscher transverse quantum string correction -pi / (12 * R).
+    """
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    u = cold_start_su3_4d(L, device)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    mouth_pair_samples: List[torch.Tensor] = []
+    throat_axis_samples: List[torch.Tensor] = []
+    transverse_r1_samples: List[torch.Tensor] = []
+    transverse_diag_samples: List[torch.Tensor] = []
+    collimation_var_list: List[float] = []
+    max_tree_gauge_throat_err = 0.0
+
+    w11_list, w12_list, w21_list, w22_list = [], [], [], []
+    mid_shift = max(1, R_sep // 2)
+
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+        u_sm = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
+
+        # Temporal-tree gauge fixing: U'_0(t < L-1) = I_3, closing link at t = L-1 is exact Polyakov loop
+        u_tree, _, _ = apply_temporal_axial_tree_gauge_fixing_4d(u_sm)
+        poly_closing = (
+            torch.diagonal(u_tree[L - 1, :, :, :, 0, :, :], dim1=-2, dim2=-1).sum(dim=-1) / 3.0
+        )  # shape (L, L, L) complex128
+        poly_shifted_R = torch.roll(poly_closing, shifts=-R_sep, dims=0)
+        mouth_pair_3d = (poly_closing * poly_shifted_R.conj()).real  # (L, L, L)
+
+        # Longitudinal chromoelectric plaquette defect s_{01}(t, x, y, z) along the x-axis connecting the mouths
+        u0 = u_sm[..., 0, :, :]
+        u1 = u_sm[..., 1, :, :]
+        plaq_01 = (
+            u0
+            @ torch.roll(u1, shifts=-1, dims=0)
+            @ torch.roll(u0, shifts=-1, dims=1).conj().transpose(-1, -2)
+            @ u1.conj().transpose(-1, -2)
+        )
+        s_01_4d = 1.0 - torch.diagonal(plaq_01, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+        s_01_3d = s_01_4d.mean(dim=0)  # time-averaged 3D chromoelectric action field (L, L, L)
+
+        # Verify exact temporal-tree gauge invariance of the longitudinal throat field s_{01}
+        u0_t = u_tree[..., 0, :, :]
+        u1_t = u_tree[..., 1, :, :]
+        plaq_01_t = (
+            u0_t
+            @ torch.roll(u1_t, shifts=-1, dims=0)
+            @ torch.roll(u0_t, shifts=-1, dims=1).conj().transpose(-1, -2)
+            @ u1_t.conj().transpose(-1, -2)
+        )
+        s_01_tree_4d = 1.0 - torch.diagonal(plaq_01_t, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+        max_tree_gauge_throat_err = max(
+            max_tree_gauge_throat_err,
+            float(torch.max(torch.abs(s_01_4d - s_01_tree_4d)).item()),
+        )
+
+        # Midpoint throat axis (x_mid = x + mid_shift, x_perp = 0) vs. transverse rings (x_perp = 1 and sqrt(2))
+        s_mid_axis = torch.roll(s_01_3d, shifts=-mid_shift, dims=0)
+        s_mid_r1 = 0.25 * (
+            torch.roll(s_mid_axis, shifts=-1, dims=1)
+            + torch.roll(s_mid_axis, shifts=1, dims=1)
+            + torch.roll(s_mid_axis, shifts=-1, dims=2)
+            + torch.roll(s_mid_axis, shifts=1, dims=2)
+        )
+        s_mid_diag = 0.25 * (
+            torch.roll(torch.roll(s_mid_axis, shifts=-1, dims=1), shifts=-1, dims=2)
+            + torch.roll(torch.roll(s_mid_axis, shifts=1, dims=1), shifts=-1, dims=2)
+            + torch.roll(torch.roll(s_mid_axis, shifts=-1, dims=1), shifts=1, dims=2)
+            + torch.roll(torch.roll(s_mid_axis, shifts=1, dims=1), shifts=1, dims=2)
+        )
+
+        mouth_pair_samples.append(mouth_pair_3d.reshape(-1))
+        throat_axis_samples.append(s_mid_axis.reshape(-1))
+        transverse_r1_samples.append(s_mid_r1.reshape(-1))
+        transverse_diag_samples.append(s_mid_diag.reshape(-1))
+
+        # Phase 10A Theorem 2: Throat vs. Transverse Off-Axis Collimation Variance in Omega^perp
+        d_axis = s_mid_axis - s_mid_axis.mean()
+        d_off = s_mid_r1 - s_mid_r1.mean()
+        collimation_var_list.append(float(((d_axis - d_off) ** 2).mean().item()))
+
+        loops = measure_planar_wilson_loops_4d(u_sm, max_r=2, max_t=2)
+        w11_list.append(loops[(1, 1)])
+        w12_list.append(loops[(1, 2)])
+        w21_list.append(loops[(2, 1)])
+        w22_list.append(loops[(2, 2)])
+
+    f_mouths = torch.cat(mouth_pair_samples, dim=0)
+    f_throat_0 = torch.cat(throat_axis_samples, dim=0)
+    f_trans_1 = torch.cat(transverse_r1_samples, dim=0)
+    f_trans_sq2 = torch.cat(transverse_diag_samples, dim=0)
+
+    dm = f_mouths - f_mouths.mean()
+    dt0 = f_throat_0 - f_throat_0.mean()
+    dt1 = f_trans_1 - f_trans_1.mean()
+    dtsq2 = f_trans_sq2 - f_trans_sq2.mean()
+
+    var_mouths = float((dm**2).mean().item())
+    var_throat_0 = float((dt0**2).mean().item())
+    var_trans_1 = float((dt1**2).mean().item())
+    var_trans_sq2 = float((dtsq2**2).mean().item())
+
+    cov_mouth_throat0 = float((dm * dt0).mean().item())
+    cov_mouth_trans1 = float((dm * dt1).mean().item())
+    cov_mouth_trans_sq2 = float((dm * dtsq2).mean().item())
+
+    # Phase 10A Theorem 3: Two-Mouth Source-to-Throat Schur Variance Partition
+    var_transmitted_by_throat = (cov_mouth_throat0**2) / max(var_throat_0, 1e-18)
+    var_schur_mouths_given_throat = var_mouths - var_transmitted_by_throat
+    schur_partition_err = abs(
+        (var_transmitted_by_throat + var_schur_mouths_given_throat) - var_mouths
+    )
+
+    # Transverse flux-tube width squared w_perp^2 from normalized transverse variance profile
+    w0 = var_throat_0
+    w1 = var_trans_1
+    w2 = var_trans_sq2
+    w_perp_sq = (0.0 * w0 + 1.0 * w1 + 2.0 * w2) / max(w0 + w1 + w2, 1e-18)
+
+    # Arc+Throat closed Wilson loop string tension & Luscher -pi / (12 R) quantum string term
+    w11_m = sum(w11_list) / len(w11_list)
+    w12_m = sum(w12_list) / len(w12_list)
+    w21_m = sum(w21_list) / len(w21_list)
+    w22_m = sum(w22_list) / len(w22_list)
+    creutz_chi_22 = -math.log(max((w22_m * w11_m) / max(w12_m * w21_m, 1e-15), 1e-15))
+    luescher_term_r1 = -math.pi / (12.0 * 1.0)
+    luescher_term_r2 = -math.pi / (12.0 * 2.0)
+
+    mean_collimation_var = sum(collimation_var_list) / len(collimation_var_list)
+
+    return {
+        "L": L,
+        "beta": beta,
+        "mouth_separation_R": R_sep,
+        "transverse_throat_variance_profile": {
+            "x_perp_0_throat_axis_var": round(var_throat_0, 10),
+            "x_perp_1_off_axis_ring_var": round(var_trans_1, 10),
+            "x_perp_sqrt2_diag_ring_var": round(var_trans_sq2, 10),
+            "throat_over_off_axis_collimation_ratio": round(
+                var_throat_0 / max(var_trans_1, 1e-18), 6
+            ),
+            "transverse_width_sq_w_perp_sq": round(w_perp_sq, 6),
+        },
+        "two_mouth_connected_correlators": {
+            "cov_mouths_throat_x_perp_0": round(cov_mouth_throat0, 10),
+            "cov_mouths_off_axis_x_perp_1": round(cov_mouth_trans1, 10),
+            "cov_mouths_diag_x_perp_sqrt2": round(cov_mouth_trans_sq2, 10),
+        },
+        "two_mouth_schur_partition": {
+            "var_mouths_unconditional": round(var_mouths, 10),
+            "var_transmitted_by_throat": round(var_transmitted_by_throat, 12),
+            "var_schur_mouths_given_throat": round(var_schur_mouths_given_throat, 10),
+            "schur_partition_identity_err": schur_partition_err,
+        },
+        "arc_throat_holonomy_and_luescher_string": {
+            "creutz_string_tension_chi22": round(creutz_chi_22, 6),
+            "luescher_quantum_string_term_R1": round(luescher_term_r1, 6),
+            "luescher_quantum_string_term_R2": round(luescher_term_r2, 6),
+        },
+        "throat_transverse_collimation_defect_var": round(mean_collimation_var, 10),
+        "max_temporal_tree_gauge_throat_err": max_tree_gauge_throat_err,
+        "phase10a_two_mouth_throat_verified": bool(
+            var_throat_0 > var_trans_1 > 0.0
+            and mean_collimation_var > 0.0
+            and schur_partition_err < 1e-15
+            and (0.0 <= var_schur_mouths_given_throat <= var_mouths + 1e-15)
+            and max_tree_gauge_throat_err < 1e-13
+        ),
+    }

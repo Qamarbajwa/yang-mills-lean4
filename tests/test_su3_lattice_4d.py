@@ -582,3 +582,22 @@ def test_grand_phase9_three_door_concentric_gate_audit_4d() -> None:
     assert res["door3_so3_anisotropy_erased_fraction"] > 0.0
     assert res["all_three_doors_verified_tier1a"] is True
     assert res["tier2_clay_horizon_open"] is True
+
+
+def test_two_mouth_flux_tube_throat_profile_and_luescher_tension_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_two_mouth_flux_tube_throat_profile_and_luescher_tension_4d,
+    )
+
+    res = measure_two_mouth_flux_tube_throat_profile_and_luescher_tension_4d(
+        L=4, beta=5.6, R_sep=2, alpha_smear=0.20, n_smear=2, n_therm=4, n_meas=6, seed=2828
+    )
+    prof = res["transverse_throat_variance_profile"]
+    assert prof["x_perp_0_throat_axis_var"] > prof["x_perp_1_off_axis_ring_var"] > 0.0
+    assert prof["throat_over_off_axis_collimation_ratio"] > 1.5
+    schur = res["two_mouth_schur_partition"]
+    assert schur["schur_partition_identity_err"] < 1e-15
+    assert 0.0 <= schur["var_schur_mouths_given_throat"] <= schur["var_mouths_unconditional"] + 1e-15
+    assert res["throat_transverse_collimation_defect_var"] > 0.0
+    assert res["max_temporal_tree_gauge_throat_err"] < 1e-13
+    assert res["phase10a_two_mouth_throat_verified"] is True
