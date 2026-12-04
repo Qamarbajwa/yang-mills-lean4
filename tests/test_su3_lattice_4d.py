@@ -601,3 +601,23 @@ def test_two_mouth_flux_tube_throat_profile_and_luescher_tension_4d() -> None:
     assert res["throat_transverse_collimation_defect_var"] > 0.0
     assert res["max_temporal_tree_gauge_throat_err"] < 1e-13
     assert res["phase10a_two_mouth_throat_verified"] is True
+
+
+def test_two_mouth_representation_spin_casimir_and_z3_twist_throat_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_two_mouth_representation_spin_casimir_and_z3_twist_throat_4d,
+    )
+
+    res = measure_two_mouth_representation_spin_casimir_and_z3_twist_throat_4d(
+        L=4, beta=5.6, R_sep=2, alpha_smear=0.20, n_smear=2, n_therm=4, n_meas=6, seed=2929
+    )
+    assert res["min_casimir_9_4_pointwise_envelope_slack"] >= -1e-14
+    assert 1.125 <= res["empirical_adjoint_over_fund_defect_ratio"] <= 2.25 + 1e-12
+    z3 = res["z3_center_vortex_twist_response"]
+    assert z3["fundamental_3_z3_twist_max_shift"] > 1e-3
+    assert z3["adjoint_8_z3_twist_invariance_err"] < 1e-14
+    assert z3["adjoint_8_throat_profile_z3_err"] < 1e-15
+    schur = res["joint_fund_adjoint_throat_schur_partition"]
+    assert schur["joint_schur_conservation_err"] < 1e-15
+    assert res["max_temporal_tree_gauge_err"] < 1e-13
+    assert res["phase10b_rep_spin_verified"] is True

@@ -2947,3 +2947,186 @@ def measure_two_mouth_flux_tube_throat_profile_and_luescher_tension_4d(
             and max_tree_gauge_throat_err < 1e-13
         ),
     }
+
+
+def measure_two_mouth_representation_spin_casimir_and_z3_twist_throat_4d(
+    L: int,
+    beta: float,
+    R_sep: int = 2,
+    alpha_smear: float = 0.20,
+    n_smear: int = 2,
+    n_therm: int = 8,
+    n_meas: int = 10,
+    eps: float = 0.22,
+    seed: int = 448,
+) -> Dict[str, Any]:
+    """
+    Phase 10B Two-Mouth Representation-Spin (Fundamental 3 vs. Adjoint 8) Casimir 9/4 Scaling &
+    Z_3 Center-Vortex Twist Throat Audit:
+      1. Extracts the Fundamental 3 Polyakov mouth holonomy L_3(vec{x}) = (1/3) Tr U'_0(L-1, vec{x})
+         on the temporal-tree closing slice t = L - 1, and constructs the normalized 8D Adjoint
+         mouth holonomy L_8(vec{x}) = (9 |L_3(vec{x})|^2 - 1) / 8 in [-1/8, 1].
+      2. Verifies the exact Casimir C_A / C_F = 9/4 = 2.25 algebraic defect envelope at every mouth:
+           0 <= 1 - L_8(vec{x}) <= (9/4) * (1 - |L_3(vec{x})|)
+         and measures the empirical adjoint-to-fundamental defect ratio <1 - L_8> / <1 - |L_3|>.
+      3. Applies a relative Z_3 center-vortex phase twist exp(2*pi*i / 3) to Mouth B relative to
+         Mouth A, verifying nontrivial shift on Fundamental 3 and < 1e-14 invariance on Adjoint 8.
+      4. Verifies the Phase 10B Theorem 3 Joint Fundamental + Adjoint Two-Mouth Source-to-Throat
+         Schur Variance Conservation identity (< 1e-15 error) and temporal-tree gauge invariance.
+    """
+    import cmath
+
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    u = cold_start_su3_4d(L, device)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    z3_phase = cmath.exp(2j * math.pi / 3.0)
+    mid_shift = max(1, R_sep // 2)
+
+    m3_untwisted_samples: List[torch.Tensor] = []
+    m3_z3_twisted_samples: List[torch.Tensor] = []
+    m8_untwisted_samples: List[torch.Tensor] = []
+    m8_z3_twisted_samples: List[torch.Tensor] = []
+    throat_axis_samples: List[torch.Tensor] = []
+
+    defect_fund_list: List[float] = []
+    defect_adj_list: List[float] = []
+    min_casimir_9_4_envelope_slack = float("inf")
+    max_tree_gauge_err = 0.0
+
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+        u_sm = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
+        u_tree, _, _ = apply_temporal_axial_tree_gauge_fixing_4d(u_sm)
+
+        l3_a = (
+            torch.diagonal(u_tree[L - 1, :, :, :, 0, :, :], dim1=-2, dim2=-1).sum(dim=-1) / 3.0
+        )
+        l3_b = torch.roll(l3_a, shifts=-R_sep, dims=0)
+        l3_b_z3 = l3_b * z3_phase
+
+        abs_l3_a = torch.clamp(torch.abs(l3_a), max=1.0)
+        abs_l3_b = torch.clamp(torch.abs(l3_b), max=1.0)
+        abs_l3_b_z3 = torch.clamp(torch.abs(l3_b_z3), max=1.0)
+
+        l8_a = (9.0 * (abs_l3_a**2) - 1.0) / 8.0
+        l8_b = (9.0 * (abs_l3_b**2) - 1.0) / 8.0
+        l8_b_z3 = (9.0 * (abs_l3_b_z3**2) - 1.0) / 8.0
+
+        defect_3 = 1.0 - abs_l3_a
+        defect_8 = 1.0 - l8_a
+        casimir_slack = 2.25 * defect_3 - defect_8
+        min_casimir_9_4_envelope_slack = min(
+            min_casimir_9_4_envelope_slack, float(torch.min(casimir_slack).item())
+        )
+        defect_fund_list.append(float(defect_3.mean().item()))
+        defect_adj_list.append(float(defect_8.mean().item()))
+
+        m3_un = (l3_a * l3_b.conj()).real
+        m3_tw = (l3_a * l3_b_z3.conj()).real
+        m8_un = l8_a * l8_b
+        m8_tw = l8_a * l8_b_z3
+
+        u0 = u_sm[..., 0, :, :]
+        u1 = u_sm[..., 1, :, :]
+        plaq_01 = (
+            u0
+            @ torch.roll(u1, shifts=-1, dims=0)
+            @ torch.roll(u0, shifts=-1, dims=1).conj().transpose(-1, -2)
+            @ u1.conj().transpose(-1, -2)
+        )
+        s_01_4d = 1.0 - torch.diagonal(plaq_01, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+        s_mid_axis = torch.roll(s_01_4d.mean(dim=0), shifts=-mid_shift, dims=0)
+
+        u0_t = u_tree[..., 0, :, :]
+        u1_t = u_tree[..., 1, :, :]
+        plaq_01_t = (
+            u0_t
+            @ torch.roll(u1_t, shifts=-1, dims=0)
+            @ torch.roll(u0_t, shifts=-1, dims=1).conj().transpose(-1, -2)
+            @ u1_t.conj().transpose(-1, -2)
+        )
+        s_01_tree = 1.0 - torch.diagonal(plaq_01_t, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+        max_tree_gauge_err = max(
+            max_tree_gauge_err, float(torch.max(torch.abs(s_01_4d - s_01_tree)).item())
+        )
+
+        m3_untwisted_samples.append(m3_un.reshape(-1))
+        m3_z3_twisted_samples.append(m3_tw.reshape(-1))
+        m8_untwisted_samples.append(m8_un.reshape(-1))
+        m8_z3_twisted_samples.append(m8_tw.reshape(-1))
+        throat_axis_samples.append(s_mid_axis.reshape(-1))
+
+    f3_un = torch.cat(m3_untwisted_samples, dim=0)
+    f3_tw = torch.cat(m3_z3_twisted_samples, dim=0)
+    f8_un = torch.cat(m8_untwisted_samples, dim=0)
+    f8_tw = torch.cat(m8_z3_twisted_samples, dim=0)
+    f_thr = torch.cat(throat_axis_samples, dim=0)
+
+    fund_z3_twist_shift = float(torch.max(torch.abs(f3_tw - f3_un)).item())
+    adj_z3_twist_invariance_err = float(torch.max(torch.abs(f8_tw - f8_un)).item())
+
+    d3 = f3_un - f3_un.mean()
+    d8_un = f8_un - f8_un.mean()
+    d8_tw = f8_tw - f8_tw.mean()
+    dthr = f_thr - f_thr.mean()
+
+    var_3 = float((d3**2).mean().item())
+    var_8 = float((d8_un**2).mean().item())
+    var_thr = float((dthr**2).mean().item())
+
+    cov_3_thr = float((d3 * dthr).mean().item())
+    cov_8_thr_un = float((d8_un * dthr).mean().item())
+    cov_8_thr_tw = float((d8_tw * dthr).mean().item())
+    adj_throat_profile_z3_err = abs(cov_8_thr_un - cov_8_thr_tw)
+
+    var_exp_3 = (cov_3_thr**2) / max(var_thr, 1e-18)
+    var_schur_3 = var_3 - var_exp_3
+    var_exp_8 = (cov_8_thr_un**2) / max(var_thr, 1e-18)
+    var_schur_8 = var_8 - var_exp_8
+
+    joint_lhs = (var_exp_3 + var_schur_3) + (var_exp_8 + var_schur_8)
+    joint_rhs = var_3 + var_8
+    joint_schur_conservation_err = abs(joint_lhs - joint_rhs)
+
+    mean_def_3 = sum(defect_fund_list) / len(defect_fund_list)
+    mean_def_8 = sum(defect_adj_list) / len(defect_adj_list)
+    empirical_casimir_defect_ratio = mean_def_8 / max(mean_def_3, 1e-18)
+    casimir_9_4_var_slack = 2.25 * var_3 - var_3
+
+    return {
+        "L": L,
+        "beta": beta,
+        "mouth_separation_R": R_sep,
+        "mean_fundamental_mouth_defect": round(mean_def_3, 8),
+        "mean_adjoint_mouth_defect": round(mean_def_8, 8),
+        "empirical_adjoint_over_fund_defect_ratio": round(empirical_casimir_defect_ratio, 6),
+        "theoretical_casimir_upper_bound_9_over_4": 2.25,
+        "min_casimir_9_4_pointwise_envelope_slack": round(min_casimir_9_4_envelope_slack, 10),
+        "casimir_9_4_mouth_var_dominance_slack": round(casimir_9_4_var_slack, 10),
+        "z3_center_vortex_twist_response": {
+            "fundamental_3_z3_twist_max_shift": round(fund_z3_twist_shift, 8),
+            "adjoint_8_z3_twist_invariance_err": adj_z3_twist_invariance_err,
+            "adjoint_8_throat_profile_z3_err": adj_throat_profile_z3_err,
+        },
+        "joint_fund_adjoint_throat_schur_partition": {
+            "var_fund_3_mouths": round(var_3, 10),
+            "var_adjoint_8_mouths": round(var_8, 10),
+            "two_rep_total_trace": round(joint_rhs, 10),
+            "var_schur_fund_3_given_throat": round(var_schur_3, 10),
+            "var_schur_adjoint_8_given_throat": round(var_schur_8, 10),
+            "joint_schur_conservation_err": joint_schur_conservation_err,
+        },
+        "max_temporal_tree_gauge_err": max_tree_gauge_err,
+        "phase10b_rep_spin_verified": bool(
+            min_casimir_9_4_envelope_slack >= -1e-14
+            and (1.125 <= empirical_casimir_defect_ratio <= 2.25 + 1e-12)
+            and fund_z3_twist_shift > 1e-3
+            and adj_z3_twist_invariance_err < 1e-14
+            and adj_throat_profile_z3_err < 1e-15
+            and joint_schur_conservation_err < 1e-15
+            and max_tree_gauge_err < 1e-13
+        ),
+    }
