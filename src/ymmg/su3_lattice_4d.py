@@ -5409,3 +5409,298 @@ def measure_phase13d_two_chart_crossover_atlas_su3_jet_hierarchy_and_quartet10_c
         },
         "phase13d_verified": all_ok,
     }
+
+
+def covariant_su3_block_spin_step_4d(
+    u: torch.Tensor,
+    alpha_block: float = 0.35,
+) -> torch.Tensor:
+    """
+    Phase 14A (Quartet XI, Part 1): Exact endpoint-covariant 2^4 block-spin decimation step
+    mapping a 4D SU(3) lattice of shape `(L, L, L, L, 4, 3, 3)` (even `L >= 2`) to
+    `(L//2, L//2, L//2, L//2, 4, 3, 3)`.
+
+    Sums the central 2-link line `U_mu(2x) U_mu(2x+mu)` with `alpha_block` times the 6 transverse
+    length-4 dogleg staples (`+/- nu`, `nu != mu`) and projects back onto SU(3) via unitary SVD
+    polar projection + det=1 phase normalization.
+    """
+    L = int(u.shape[0])
+    assert L % 2 == 0 and L >= 2, "L must be an even integer >= 2"
+    Lh = L // 2
+    coarse_links: List[torch.Tensor] = []
+
+    for mu in range(4):
+        u_mu = u[..., mu, :, :]
+        line_2 = u_mu @ torch.roll(u_mu, shifts=-1, dims=mu)
+        v = line_2
+        if alpha_block != 0.0:
+            staple_sum = torch.zeros_like(line_2)
+            for nu in range(4):
+                if nu == mu:
+                    continue
+                u_nu = u[..., nu, :, :]
+                # +nu length-4 dogleg staple: x -> x+nu -> x+nu+2mu -> x+2mu
+                s_plus = (
+                    u_nu
+                    @ torch.roll(line_2, shifts=-1, dims=nu)
+                    @ torch.roll(u_nu, shifts=-2, dims=mu).conj().transpose(-1, -2)
+                )
+                # -nu length-4 dogleg staple: x -> x-nu -> x-nu+2mu -> x+2mu
+                u_nu_shift_p = torch.roll(u_nu, shifts=1, dims=nu)
+                s_minus = (
+                    u_nu_shift_p.conj().transpose(-1, -2)
+                    @ torch.roll(line_2, shifts=1, dims=nu)
+                    @ torch.roll(u_nu_shift_p, shifts=-2, dims=mu)
+                )
+                staple_sum = staple_sum + s_plus + s_minus
+            v = line_2 + alpha_block * staple_sum
+
+        v_even = v[0::2, 0::2, 0::2, 0::2, :, :]
+        u_svd, _, vh_svd = torch.linalg.svd(v_even)
+        w = u_svd @ vh_svd
+        det_w = torch.linalg.det(w)
+        phase = torch.angle(det_w) / 3.0
+        w_su3 = w * torch.exp(-1j * phase)[..., None, None]
+        coarse_links.append(w_su3)
+
+    return torch.stack(coarse_links, dim=4).reshape(Lh, Lh, Lh, Lh, 4, 3, 3)
+
+
+def _measure_single_rg_scale_snapshot_4d(
+    u: torch.Tensor,
+    beta: float,
+    delta_cut: float = 1.15,
+) -> Dict[str, Any]:
+    """Helper measuring Phase 13B/13C/13D observables on a single 4D SU(3) configuration at any even L >= 2."""
+    L = int(u.shape[0])
+    device = u.device
+    eye3 = torch.eye(3, dtype=u.dtype, device=device)
+
+    sw_planes: List[torch.Tensor] = []
+    sq_planes: List[torch.Tensor] = []
+    kw_samples: List[torch.Tensor] = []
+
+    sum_s_w = 0.0
+    sum_s_quad = 0.0
+    sum_s_det = 0.0
+    sum_s_chord = 0.0
+    max_3sector_err = 0.0
+    small_count = 0
+    total_plaqs = 0
+    equator_neg = 0
+    total_eigs = 0
+
+    for mu in range(4):
+        u_mu = u[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            u_nu = u[..., nu, :, :]
+            plaq = (
+                u_mu
+                @ torch.roll(u_nu, shifts=-1, dims=mu)
+                @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ u_nu.conj().transpose(-1, -2)
+            )
+            tr_p = torch.diagonal(plaq, dim1=-2, dim2=-1).sum(dim=-1)
+            chi3 = tr_p.real / 3.0
+            im_tr3 = tr_p.imag / 3.0
+            s_w = beta * (1.0 - chi3)
+
+            anti = 0.5 * (plaq - plaq.conj().transpose(-1, -2))
+            tr_anti = torch.diagonal(anti, dim1=-2, dim2=-1).sum(dim=-1)
+            x_p = anti - (tr_anti / 3.0)[..., None, None] * eye3
+            norm_x_sq = (x_p.abs() ** 2).sum(dim=(-2, -1))
+            norm_x = torch.sqrt(torch.clamp(norm_x_sq, min=0.0))
+            s_quad = (beta / 6.0) * norm_x_sq
+
+            s_det = (beta / 2.0) * (im_tr3 ** 2)
+            herm_p = 0.5 * (plaq + plaq.conj().transpose(-1, -2))
+            s_chord = (beta / 6.0) * ((eye3 - herm_p).abs() ** 2).sum(dim=(-2, -1))
+
+            err_3sec = float((s_w - (s_quad + s_det + s_chord)).abs().max().item())
+            max_3sector_err = max(max_3sector_err, err_3sec)
+
+            eigs = torch.linalg.eigvals(plaq)
+            thetas = torch.angle(eigs)
+            d12 = torch.clamp(1.0 - torch.cos(thetas[..., 0] - thetas[..., 1]), min=1e-6)
+            d13 = torch.clamp(1.0 - torch.cos(thetas[..., 0] - thetas[..., 2]), min=1e-6)
+            d23 = torch.clamp(1.0 - torch.cos(thetas[..., 1] - thetas[..., 2]), min=1e-6)
+            kw_samples.append((0.5 / d12 + 0.5 / d13 + 0.5 / d23).reshape(-1))
+
+            cos_eigs = torch.linalg.eigvalsh(herm_p)
+            equator_neg += int((cos_eigs < 0.0).sum().item())
+            total_eigs += int(cos_eigs.numel())
+
+            small_count += int((norm_x <= delta_cut).sum().item())
+            total_plaqs += int(s_w.numel())
+            sum_s_w += float(s_w.sum().item())
+            sum_s_quad += float(s_quad.sum().item())
+            sum_s_det += float(s_det.sum().item())
+            sum_s_chord += float(s_chord.sum().item())
+
+            sw_planes.append(s_w)
+            sq_planes.append(s_quad)
+
+    sw_site = torch.stack(sw_planes, dim=0).sum(dim=0)
+    sq_site = torch.stack(sq_planes, dim=0).sum(dim=0)
+
+    if L >= 4:
+        Lh = L // 2
+        s_raw = (
+            sw_site.reshape(Lh, 2, Lh, 2, Lh, 2, Lh, 2)
+            .permute(0, 2, 4, 6, 1, 3, 5, 7)
+            .reshape(Lh**4, 16)
+            .sum(dim=1)
+        )
+        s_quad_v = (
+            sq_site.reshape(Lh, 2, Lh, 2, Lh, 2, Lh, 2)
+            .permute(0, 2, 4, 6, 1, 3, 5, 7)
+            .reshape(Lh**4, 16)
+            .sum(dim=1)
+        )
+    else:
+        # At L=2 (16 sites), evaluate Schur statistics across the 16 site-action observables
+        s_raw = sw_site.reshape(-1)
+        s_quad_v = sq_site.reshape(-1)
+
+    ds = s_raw - s_raw.mean()
+    dq = s_quad_v - s_quad_v.mean()
+    var_s = float((ds**2).mean().item())
+    var_q = float((dq**2).mean().item())
+    cov_sq = float((ds * dq).mean().item())
+    w_star = cov_sq / max(var_q, 1e-18)
+    dv_schur = s_raw - w_star * s_quad_v
+    ddv = dv_schur - dv_schur.mean()
+    var_schur = float((ddv**2).mean().item())
+    schur_ratio = var_schur / max(var_s, 1e-18)
+    osc_schur = float((torch.quantile(dv_schur, 0.90) - torch.quantile(dv_schur, 0.10)).item())
+
+    f_quad = sum_s_quad / max(sum_s_w, 1e-18)
+    f_det = sum_s_det / max(sum_s_w, 1e-18)
+    f_chord = sum_s_chord / max(sum_s_w, 1e-18)
+    f_small = small_count / max(total_plaqs, 1)
+    f_large = 1.0 - f_small
+    f_equator = equator_neg / max(total_eigs, 1)
+
+    kw_all = torch.cat(kw_samples, dim=0)
+    kappa_weyl_p50 = float(torch.median(kw_all).item())
+    rho_chart1 = kappa_weyl_p50 * f_chord
+    rho_chart2 = kappa_weyl_p50 * math.exp(-2.0 * osc_schur / max(beta, 1e-12))
+    rho_atlas = (1.0 - f_small) * rho_chart1 + f_small * rho_chart2
+
+    return {
+        "L_k": L,
+        "osc_schur": round(osc_schur, 6),
+        "schur_var_ratio": round(schur_ratio, 6),
+        "w_star": round(w_star, 6),
+        "f_quad": round(f_quad, 6),
+        "f_det": round(f_det, 6),
+        "f_chord": round(f_chord, 6),
+        "f_large": round(f_large, 6),
+        "f_equator": round(f_equator, 6),
+        "rho_atlas": round(rho_atlas, 6),
+        "weierstrass_3sector_rel_beta_err": max_3sector_err / max(beta, 1.0),
+    }
+
+
+def measure_phase14a_multistep_iterated_rg_weierstrass_chordal_flow_4d(
+    L0: int,
+    beta: float,
+    alpha_swendsen: float = 0.35,
+    delta_cut: float = 1.15,
+    n_therm: int = 12,
+    eps: float = 0.22,
+    seed: int = 464,
+) -> Dict[str, Any]:
+    """
+    Phase 14A (Quartet XI, Part 1): Multi-Step Iterated 2^4 Block-Spin RG Flow across
+    k = 0 -> 1 -> 2 (for L0 = 8) or k = 0 -> 1 -> 2 -> 3 (for L0 = 16), comparing:
+      - Branch A: 4D transverse-averaged Swendsen blocking (alpha_block = 0.35)
+      - Branch B: Pure 1D line decimation (alpha_block = 0.0)
+    Plus exact SU(3) unitarity and 4D gauge-covariance verification of the blocking operator.
+    """
+    assert L0 in (4, 8, 16), "L0 must be a power of 2 in {4, 8, 16}"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    u = cold_start_su3_4d(L0, device)
+    raw_r = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.65 if beta < 5.0 else (0.30 if beta <= 6.0 else 0.18)
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    eps_eff = eps if beta < 5.0 else (0.18 if beta <= 6.0 else 0.12)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+    # Verify exact SU(3) unitarity & 4D gauge covariance of covariant_su3_block_spin_step_4d
+    g_r = torch.randn((L0, L0, L0, L0, 3, 3), dtype=torch.float64, device=device)
+    g_i = torch.randn((L0, L0, L0, L0, 3, 3), dtype=torch.float64, device=device)
+    g_m = torch.complex(g_r, g_i)
+    g_h = 0.5 * (g_m + g_m.conj().transpose(-1, -2))
+    g_tr = torch.diagonal(g_h, dim1=-2, dim2=-1).sum(dim=-1)
+    g_su3 = torch.linalg.matrix_exp(1j * 0.4 * (g_h - (g_tr / 3.0)[..., None, None] * eye3))
+    u_g = torch.empty_like(u)
+    for mu in range(4):
+        u_g[..., mu, :, :] = g_su3 @ u[..., mu, :, :] @ torch.roll(g_su3, shifts=-1, dims=mu).conj().transpose(-1, -2)
+
+    b_u = covariant_su3_block_spin_step_4d(u, alpha_block=alpha_swendsen)
+    b_ug = covariant_su3_block_spin_step_4d(u_g, alpha_block=alpha_swendsen)
+    g_even = g_su3[0::2, 0::2, 0::2, 0::2, :, :]
+    max_cov_err = 0.0
+    for mu in range(4):
+        expected = g_even @ b_u[..., mu, :, :] @ torch.roll(g_even, shifts=-1, dims=mu).conj().transpose(-1, -2)
+        max_cov_err = max(max_cov_err, float((b_ug[..., mu, :, :] - expected).abs().max().item()))
+
+    unitarity_err = float(((b_u.conj().transpose(-1, -2) @ b_u) - eye3).abs().max().item())
+    det_err = float((torch.linalg.det(b_u) - 1.0).abs().max().item())
+
+    # Run multi-step RG flow for both branches
+    def run_branch(alpha_b: float) -> List[Dict[str, Any]]:
+        steps: List[Dict[str, Any]] = []
+        u_cur = u
+        k = 0
+        while True:
+            snap = _measure_single_rg_scale_snapshot_4d(u_cur, beta=beta, delta_cut=delta_cut)
+            snap["rg_step_k"] = k
+            steps.append(snap)
+            if int(u_cur.shape[0]) <= 2:
+                break
+            u_cur = covariant_su3_block_spin_step_4d(u_cur, alpha_block=alpha_b)
+            k += 1
+        return steps
+
+    swendsen_flow = run_branch(alpha_swendsen)
+    line1d_flow = run_branch(0.0)
+
+    all_schur_sub1 = all(0.0 <= s["schur_var_ratio"] < 1.0 for s in swendsen_flow + line1d_flow)
+    all_atlas_pos = all(s["rho_atlas"] > 0.0 for s in swendsen_flow + line1d_flow)
+    all_3sec_exact = all(s["weierstrass_3sector_rel_beta_err"] <= 1e-14 for s in swendsen_flow + line1d_flow)
+
+    all_ok = bool(
+        unitarity_err <= 1e-14
+        and det_err <= 1e-14
+        and max_cov_err <= 1e-13
+        and all_schur_sub1
+        and all_atlas_pos
+        and all_3sec_exact
+    )
+
+    return {
+        "L0": L0,
+        "beta": beta,
+        "num_rg_steps": len(swendsen_flow) - 1,
+        "blocking_operator_audit": {
+            "su3_unitarity_err": unitarity_err,
+            "su3_det_err": det_err,
+            "blocked_gauge_invariance_err": max_cov_err,
+        },
+        "swendsen_4d_flow_alpha035": swendsen_flow,
+        "line_1d_flow_alpha000": line1d_flow,
+        "phase14a_verified": all_ok,
+    }

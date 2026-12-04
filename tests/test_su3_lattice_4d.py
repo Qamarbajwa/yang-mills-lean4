@@ -921,3 +921,25 @@ def test_42_phase13d_two_chart_crossover_atlas_su3_jet_hierarchy_and_quartet10_c
     assert a_s["rho_atlas_blended"] >= a_s["rho_min_charts"] - 1e-12
     assert a_w["rho_atlas_blended"] >= a_w["rho_min_charts"] - 1e-12
     assert a_s["rho_atlas_blended"] > 0.0 and a_w["rho_atlas_blended"] > 0.0
+
+
+def test_43_phase14a_multistep_iterated_rg_weierstrass_chordal_flow_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase14a_multistep_iterated_rg_weierstrass_chordal_flow_4d,
+    )
+
+    res = measure_phase14a_multistep_iterated_rg_weierstrass_chordal_flow_4d(
+        L0=8, beta=6.0, alpha_swendsen=0.35, delta_cut=1.15, n_therm=6, seed=4301
+    )
+    assert res["phase14a_verified"] is True
+    assert res["num_rg_steps"] == 2
+    aud = res["blocking_operator_audit"]
+    assert aud["su3_unitarity_err"] <= 1e-14
+    assert aud["su3_det_err"] <= 1e-14
+    assert aud["blocked_gauge_invariance_err"] <= 1e-13
+    sw = res["swendsen_4d_flow_alpha035"]
+    ln = res["line_1d_flow_alpha000"]
+    assert len(sw) == 3 and len(ln) == 3
+    assert [s["L_k"] for s in sw] == [8, 4, 2]
+    assert all(0.0 <= s["schur_var_ratio"] < 1.0 for s in sw + ln)
+    assert all(s["rho_atlas"] > 0.0 for s in sw + ln)

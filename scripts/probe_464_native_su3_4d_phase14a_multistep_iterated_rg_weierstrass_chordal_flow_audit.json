@@ -1,0 +1,572 @@
+{
+  "probe_id": "probe_464_native_su3_4d_phase14a_multistep_iterated_rg_weierstrass_chordal_flow_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DMultiStepIteratedBlockSpinRGRecurrenceAndWeierstrassChordalFlowBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 139.8947,
+  "phase14a_runs": [
+    {
+      "L0": 8,
+      "beta": 2.5,
+      "num_rg_steps": 2,
+      "blocking_operator_audit": {
+        "su3_unitarity_err": 5.551161598573644e-15,
+        "su3_det_err": 5.551245104449879e-15,
+        "blocked_gauge_invariance_err": 4.224139645982228e-15
+      },
+      "swendsen_4d_flow_alpha035": [
+        {
+          "L_k": 8,
+          "osc_schur": 13.011944,
+          "schur_var_ratio": 0.608977,
+          "w_star": -2.21785,
+          "f_quad": 0.308133,
+          "f_det": 0.020452,
+          "f_chord": 0.671415,
+          "f_large": 0.746785,
+          "f_equator": 0.456923,
+          "rho_atlas": 0.701696,
+          "weierstrass_3sector_rel_beta_err": 1.0658141036401502e-15,
+          "rg_step_k": 0
+        },
+        {
+          "L_k": 4,
+          "osc_schur": 6.588911,
+          "schur_var_ratio": 0.221024,
+          "w_star": -2.479993,
+          "f_quad": 0.250617,
+          "f_det": 0.024859,
+          "f_chord": 0.724524,
+          "f_large": 0.632161,
+          "f_equator": 0.538628,
+          "rho_atlas": 0.614627,
+          "weierstrass_3sector_rel_beta_err": 4.263256414560601e-15,
+          "rg_step_k": 1
+        },
+        {
+          "L_k": 2,
+          "osc_schur": 2.303744,
+          "schur_var_ratio": 0.305876,
+          "w_star": -2.585222,
+          "f_quad": 0.259557,
+          "f_det": 0.022156,
+          "f_chord": 0.718287,
+          "f_large": 0.614583,
+          "f_equator": 0.534722,
+          "rho_atlas": 0.665921,
+          "weierstrass_3sector_rel_beta_err": 2.842170943040401e-15,
+          "rg_step_k": 2
+        }
+      ],
+      "line_1d_flow_alpha000": [
+        {
+          "L_k": 8,
+          "osc_schur": 13.011944,
+          "schur_var_ratio": 0.608977,
+          "w_star": -2.21785,
+          "f_quad": 0.308133,
+          "f_det": 0.020452,
+          "f_chord": 0.671415,
+          "f_large": 0.746785,
+          "f_equator": 0.456923,
+          "rho_atlas": 0.701696,
+          "weierstrass_3sector_rel_beta_err": 1.0658141036401502e-15,
+          "rg_step_k": 0
+        },
+        {
+          "L_k": 4,
+          "osc_schur": 4.399773,
+          "schur_var_ratio": 0.137632,
+          "w_star": -2.638939,
+          "f_quad": 0.222855,
+          "f_det": 0.027676,
+          "f_chord": 0.749469,
+          "f_large": 0.548828,
+          "f_equator": 0.565104,
+          "rho_atlas": 0.570322,
+          "weierstrass_3sector_rel_beta_err": 2.4868995751603505e-15,
+          "rg_step_k": 1
+        },
+        {
+          "L_k": 2,
+          "osc_schur": 1.374658,
+          "schur_var_ratio": 0.197163,
+          "w_star": -1.809878,
+          "f_quad": 0.234638,
+          "f_det": 0.029867,
+          "f_chord": 0.735495,
+          "f_large": 0.65625,
+          "f_equator": 0.565972,
+          "rho_atlas": 0.7818,
+          "weierstrass_3sector_rel_beta_err": 2.3092638912203257e-15,
+          "rg_step_k": 2
+        }
+      ],
+      "phase14a_verified": true
+    },
+    {
+      "L0": 8,
+      "beta": 5.6,
+      "num_rg_steps": 2,
+      "blocking_operator_audit": {
+        "su3_unitarity_err": 4.884984373711897e-15,
+        "su3_det_err": 5.55112183895768e-15,
+        "blocked_gauge_invariance_err": 3.58724037616909e-15
+      },
+      "swendsen_4d_flow_alpha035": [
+        {
+          "L_k": 8,
+          "osc_schur": 10.94732,
+          "schur_var_ratio": 0.126036,
+          "w_star": 2.421649,
+          "f_quad": 0.65667,
+          "f_det": 0.004081,
+          "f_chord": 0.33925,
+          "f_large": 0.693237,
+          "f_equator": 0.049452,
+          "rho_atlas": 0.699808,
+          "weierstrass_3sector_rel_beta_err": 8.723180907769088e-16,
+          "rg_step_k": 0
+        },
+        {
+          "L_k": 4,
+          "osc_schur": 3.316158,
+          "schur_var_ratio": 0.036112,
+          "w_star": 2.067716,
+          "f_quad": 0.734102,
+          "f_det": 0.00233,
+          "f_chord": 0.263568,
+          "f_large": 0.457682,
+          "f_equator": 0.012587,
+          "rho_atlas": 1.098416,
+          "weierstrass_3sector_rel_beta_err": 4.044383875420213e-15,
+          "rg_step_k": 1
+        },
+        {
+          "L_k": 2,
+          "osc_schur": 0.169757,
+          "schur_var_ratio": 0.004881,
+          "w_star": 1.30529,
+          "f_quad": 0.857808,
+          "f_det": 0.00062,
+          "f_chord": 0.141572,
+          "f_large": 0.052083,
+          "f_equator": 0.0,
+          "rho_atlas": 5.529687,
+          "weierstrass_3sector_rel_beta_err": 2.299747693866396e-15,
+          "rg_step_k": 2
+        }
+      ],
+      "line_1d_flow_alpha000": [
+        {
+          "L_k": 8,
+          "osc_schur": 10.94732,
+          "schur_var_ratio": 0.126036,
+          "w_star": 2.421649,
+          "f_quad": 0.65667,
+          "f_det": 0.004081,
+          "f_chord": 0.33925,
+          "f_large": 0.693237,
+          "f_equator": 0.049452,
+          "rho_atlas": 0.699808,
+          "weierstrass_3sector_rel_beta_err": 8.723180907769088e-16,
+          "rg_step_k": 0
+        },
+        {
+          "L_k": 4,
+          "osc_schur": 28.852242,
+          "schur_var_ratio": 0.988988,
+          "w_star": -0.548416,
+          "f_quad": 0.39843,
+          "f_det": 0.014673,
+          "f_chord": 0.586896,
+          "f_large": 0.873047,
+          "f_equator": 0.350477,
+          "rho_atlas": 0.784558,
+          "weierstrass_3sector_rel_beta_err": 2.061842760018148e-15,
+          "rg_step_k": 1
+        },
+        {
+          "L_k": 2,
+          "osc_schur": 4.071452,
+          "schur_var_ratio": 0.289847,
+          "w_star": -3.156543,
+          "f_quad": 0.259108,
+          "f_det": 0.028615,
+          "f_chord": 0.712277,
+          "f_large": 0.645833,
+          "f_equator": 0.520833,
+          "rho_atlas": 0.725991,
+          "weierstrass_3sector_rel_beta_err": 2.696255916946809e-15,
+          "rg_step_k": 2
+        }
+      ],
+      "phase14a_verified": true
+    },
+    {
+      "L0": 8,
+      "beta": 8.0,
+      "num_rg_steps": 2,
+      "blocking_operator_audit": {
+        "su3_unitarity_err": 5.551115749806506e-15,
+        "su3_det_err": 5.107097128471771e-15,
+        "blocked_gauge_invariance_err": 4.085258685332183e-15
+      },
+      "swendsen_4d_flow_alpha035": [
+        {
+          "L_k": 8,
+          "osc_schur": 3.557607,
+          "schur_var_ratio": 0.019974,
+          "w_star": 1.585379,
+          "f_quad": 0.803463,
+          "f_det": 0.001274,
+          "f_chord": 0.195263,
+          "f_large": 0.237467,
+          "f_equator": 0.001058,
+          "rho_atlas": 1.862791,
+          "weierstrass_3sector_rel_beta_err": 9.71445146547012e-16,
+          "rg_step_k": 0
+        },
+        {
+          "L_k": 4,
+          "osc_schur": 0.796887,
+          "schur_var_ratio": 0.003292,
+          "w_star": 1.250067,
+          "f_quad": 0.895509,
+          "f_det": 0.000334,
+          "f_chord": 0.104157,
+          "f_large": 0.011719,
+          "f_equator": 0.0,
+          "rho_atlas": 8.464135,
+          "weierstrass_3sector_rel_beta_err": 3.941291737419306e-15,
+          "rg_step_k": 1
+        },
+        {
+          "L_k": 2,
+          "osc_schur": 0.013266,
+          "schur_var_ratio": 0.000184,
+          "w_star": 1.086697,
+          "f_quad": 0.95715,
+          "f_det": 7.5e-05,
+          "f_chord": 0.042776,
+          "f_large": 0.0,
+          "f_equator": 0.0,
+          "rho_atlas": 23.98082,
+          "weierstrass_3sector_rel_beta_err": 2.949029909160572e-15,
+          "rg_step_k": 2
+        }
+      ],
+      "line_1d_flow_alpha000": [
+        {
+          "L_k": 8,
+          "osc_schur": 3.557607,
+          "schur_var_ratio": 0.019974,
+          "w_star": 1.585379,
+          "f_quad": 0.803463,
+          "f_det": 0.001274,
+          "f_chord": 0.195263,
+          "f_large": 0.237467,
+          "f_equator": 0.001058,
+          "rho_atlas": 1.862791,
+          "weierstrass_3sector_rel_beta_err": 9.71445146547012e-16,
+          "rg_step_k": 0
+        },
+        {
+          "L_k": 4,
+          "osc_schur": 21.615383,
+          "schur_var_ratio": 0.153843,
+          "w_star": 2.858197,
+          "f_quad": 0.598717,
+          "f_det": 0.006009,
+          "f_chord": 0.395274,
+          "f_large": 0.807292,
+          "f_equator": 0.097222,
+          "rho_atlas": 0.766461,
+          "weierstrass_3sector_rel_beta_err": 2.55351295663786e-15,
+          "rg_step_k": 1
+        },
+        {
+          "L_k": 2,
+          "osc_schur": 15.420704,
+          "schur_var_ratio": 0.983654,
+          "w_star": -0.739948,
+          "f_quad": 0.395686,
+          "f_det": 0.015093,
+          "f_chord": 0.589221,
+          "f_large": 0.875,
+          "f_equator": 0.368056,
+          "rho_atlas": 0.736196,
+          "weierstrass_3sector_rel_beta_err": 1.9984014443252818e-15,
+          "rg_step_k": 2
+        }
+      ],
+      "phase14a_verified": true
+    },
+    {
+      "L0": 16,
+      "beta": 6.0,
+      "num_rg_steps": 3,
+      "blocking_operator_audit": {
+        "su3_unitarity_err": 6.883382773278333e-15,
+        "su3_det_err": 6.439635711191414e-15,
+        "blocked_gauge_invariance_err": 4.3298823060451055e-15
+      },
+      "swendsen_4d_flow_alpha035": [
+        {
+          "L_k": 16,
+          "osc_schur": 11.624471,
+          "schur_var_ratio": 0.133733,
+          "w_star": 2.407469,
+          "f_quad": 0.669084,
+          "f_det": 0.003804,
+          "f_chord": 0.327112,
+          "f_large": 0.65876,
+          "f_equator": 0.041431,
+          "rho_atlas": 0.672263,
+          "weierstrass_3sector_rel_beta_err": 1.1842378929335002e-15,
+          "rg_step_k": 0
+        },
+        {
+          "L_k": 8,
+          "osc_schur": 4.011864,
+          "schur_var_ratio": 0.033367,
+          "w_star": 1.744258,
+          "f_quad": 0.774488,
+          "f_det": 0.0017,
+          "f_chord": 0.223812,
+          "f_large": 0.336141,
+          "f_equator": 0.003879,
+          "rho_atlas": 1.148202,
+          "weierstrass_3sector_rel_beta_err": 5.551115123125783e-15,
+          "rg_step_k": 1
+        },
+        {
+          "L_k": 4,
+          "osc_schur": 0.770151,
+          "schur_var_ratio": 0.003362,
+          "w_star": 1.302791,
+          "f_quad": 0.871871,
+          "f_det": 0.000517,
+          "f_chord": 0.127612,
+          "f_large": 0.03776,
+          "f_equator": 0.0,
+          "rho_atlas": 5.990591,
+          "weierstrass_3sector_rel_beta_err": 3.92278802034222e-15,
+          "rg_step_k": 2
+        },
+        {
+          "L_k": 2,
+          "osc_schur": 0.027042,
+          "schur_var_ratio": 0.001184,
+          "w_star": 1.100808,
+          "f_quad": 0.950877,
+          "f_det": 8.4e-05,
+          "f_chord": 0.049039,
+          "f_large": 0.0,
+          "f_equator": 0.0,
+          "rho_atlas": 21.513989,
+          "weierstrass_3sector_rel_beta_err": 2.7570538444858053e-15,
+          "rg_step_k": 3
+        }
+      ],
+      "line_1d_flow_alpha000": [
+        {
+          "L_k": 16,
+          "osc_schur": 11.624471,
+          "schur_var_ratio": 0.133733,
+          "w_star": 2.407469,
+          "f_quad": 0.669084,
+          "f_det": 0.003804,
+          "f_chord": 0.327112,
+          "f_large": 0.65876,
+          "f_equator": 0.041431,
+          "rho_atlas": 0.672263,
+          "weierstrass_3sector_rel_beta_err": 1.1842378929335002e-15,
+          "rg_step_k": 0
+        },
+        {
+          "L_k": 8,
+          "osc_schur": 43.139262,
+          "schur_var_ratio": 0.923573,
+          "w_star": -1.524029,
+          "f_quad": 0.425892,
+          "f_det": 0.012703,
+          "f_chord": 0.561405,
+          "f_large": 0.893066,
+          "f_equator": 0.318807,
+          "rho_atlas": 0.793204,
+          "weierstrass_3sector_rel_beta_err": 3.552713678800501e-15,
+          "rg_step_k": 1
+        },
+        {
+          "L_k": 4,
+          "osc_schur": 20.935198,
+          "schur_var_ratio": 0.317821,
+          "w_star": -2.35999,
+          "f_quad": 0.269951,
+          "f_det": 0.024197,
+          "f_chord": 0.705851,
+          "f_large": 0.68099,
+          "f_equator": 0.517578,
+          "rho_atlas": 0.652725,
+          "weierstrass_3sector_rel_beta_err": 2.5905203907920318e-15,
+          "rg_step_k": 2
+        },
+        {
+          "L_k": 2,
+          "osc_schur": 3.616831,
+          "schur_var_ratio": 0.492445,
+          "w_star": -1.603351,
+          "f_quad": 0.23277,
+          "f_det": 0.025273,
+          "f_chord": 0.741957,
+          "f_large": 0.645833,
+          "f_equator": 0.555556,
+          "rho_atlas": 0.814176,
+          "weierstrass_3sector_rel_beta_err": 1.7763568394002505e-15,
+          "rg_step_k": 3
+        }
+      ],
+      "phase14a_verified": true
+    },
+    {
+      "L0": 16,
+      "beta": 8.0,
+      "num_rg_steps": 3,
+      "blocking_operator_audit": {
+        "su3_unitarity_err": 6.883411544146031e-15,
+        "su3_det_err": 6.883383878385347e-15,
+        "blocked_gauge_invariance_err": 4.5193032509710784e-15
+      },
+      "swendsen_4d_flow_alpha035": [
+        {
+          "L_k": 16,
+          "osc_schur": 3.243758,
+          "schur_var_ratio": 0.019084,
+          "w_star": 1.541597,
+          "f_quad": 0.814836,
+          "f_det": 0.001096,
+          "f_chord": 0.184069,
+          "f_large": 0.197184,
+          "f_equator": 0.000514,
+          "rho_atlas": 2.164428,
+          "weierstrass_3sector_rel_beta_err": 1.1102230246251565e-15,
+          "rg_step_k": 0
+        },
+        {
+          "L_k": 8,
+          "osc_schur": 0.582873,
+          "schur_var_ratio": 0.002616,
+          "w_star": 1.202553,
+          "f_quad": 0.913466,
+          "f_det": 0.000235,
+          "f_chord": 0.086299,
+          "f_large": 0.001831,
+          "f_equator": 0.0,
+          "rho_atlas": 10.377996,
+          "weierstrass_3sector_rel_beta_err": 4.98212582300539e-15,
+          "rg_step_k": 1
+        },
+        {
+          "L_k": 4,
+          "osc_schur": 0.075865,
+          "schur_var_ratio": 0.000194,
+          "w_star": 1.072817,
+          "f_quad": 0.960878,
+          "f_det": 4.5e-05,
+          "f_chord": 0.039076,
+          "f_large": 0.0,
+          "f_equator": 0.0,
+          "rho_atlas": 26.600734,
+          "weierstrass_3sector_rel_beta_err": 4.08006961549745e-15,
+          "rg_step_k": 2
+        },
+        {
+          "L_k": 2,
+          "osc_schur": 0.004322,
+          "schur_var_ratio": 0.000227,
+          "w_star": 1.02812,
+          "f_quad": 0.984716,
+          "f_det": 1.2e-05,
+          "f_chord": 0.015272,
+          "f_large": 0.0,
+          "f_equator": 0.0,
+          "rho_atlas": 75.032753,
+          "weierstrass_3sector_rel_beta_err": 3.264749581788351e-15,
+          "rg_step_k": 3
+        }
+      ],
+      "line_1d_flow_alpha000": [
+        {
+          "L_k": 16,
+          "osc_schur": 3.243758,
+          "schur_var_ratio": 0.019084,
+          "w_star": 1.541597,
+          "f_quad": 0.814836,
+          "f_det": 0.001096,
+          "f_chord": 0.184069,
+          "f_large": 0.197184,
+          "f_equator": 0.000514,
+          "rho_atlas": 2.164428,
+          "weierstrass_3sector_rel_beta_err": 1.1102230246251565e-15,
+          "rg_step_k": 0
+        },
+        {
+          "L_k": 8,
+          "osc_schur": 18.17071,
+          "schur_var_ratio": 0.166318,
+          "w_star": 2.621691,
+          "f_quad": 0.635639,
+          "f_det": 0.004622,
+          "f_chord": 0.359739,
+          "f_large": 0.759521,
+          "f_equator": 0.064548,
+          "rho_atlas": 0.719288,
+          "weierstrass_3sector_rel_beta_err": 2.7755575615628914e-15,
+          "rg_step_k": 1
+        },
+        {
+          "L_k": 4,
+          "osc_schur": 71.761643,
+          "schur_var_ratio": 0.81986,
+          "w_star": -3.551362,
+          "f_quad": 0.43489,
+          "f_det": 0.013108,
+          "f_chord": 0.552002,
+          "f_large": 0.895833,
+          "f_equator": 0.311415,
+          "rho_atlas": 0.810408,
+          "weierstrass_3sector_rel_beta_err": 2.55351295663786e-15,
+          "rg_step_k": 2
+        },
+        {
+          "L_k": 2,
+          "osc_schur": 8.968972,
+          "schur_var_ratio": 0.303406,
+          "w_star": -2.759064,
+          "f_quad": 0.279732,
+          "f_det": 0.021811,
+          "f_chord": 0.698457,
+          "f_large": 0.625,
+          "f_equator": 0.517361,
+          "rho_atlas": 0.621444,
+          "weierstrass_3sector_rel_beta_err": 1.7763568394002505e-15,
+          "rg_step_k": 3
+        }
+      ],
+      "phase14a_verified": true
+    }
+  ],
+  "swendsen_beats_1d_at_weak": true,
+  "all_phase14a_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "ec4030a29cd91b67d2365a925b6ca90bf9de651cc7302793308b8a1fb7104212"
+}
