@@ -1989,3 +1989,230 @@ def measure_parallel_vs_radial_so3_isotropy_and_warped_lapse_4d(
             and mean_aniso_unsm > mean_aniso_sm >= 0.0
         ),
     }
+
+
+def project_to_su3_polar(m: torch.Tensor) -> torch.Tensor:
+    """
+    Bi-equivariant polar SVD projection onto SU(3):
+      M = U Sigma V^dag -> W = U V^dag in U(3) -> W * exp(-i * arg(det W) / 3) in SU(3).
+    Strictly satisfies P(g_1 M g_2^dag) = g_1 P(M) g_2^dag for all g_1, g_2 in SU(3).
+    """
+    u_svd, _, vh_svd = torch.linalg.svd(m)
+    w = u_svd @ vh_svd
+    det_w = torch.linalg.det(w)
+    phase = torch.angle(det_w) / 3.0
+    corr = torch.exp(-1j * phase).unsqueeze(-1).unsqueeze(-1)
+    return w * corr
+
+
+def block_spin_coarse_grain_2x2x2x2_su3_4d(
+    u: torch.Tensor,
+    alpha_block: float = 0.50,
+) -> torch.Tensor:
+    """
+    Exact gauge-covariant 4D Swendsen/Balaban 2^4-cell block-spin coarse-graining (L -> L/2).
+    Merges 2x2x2x2 = 16 fine parallel lattice units into 1 coarse unit while preserving exact
+    local SU(3) gauge covariance:
+      V_mu(g . U)(X) == g(2X) V_mu(U)(X) g(2X + 2 mu)^dag
+    by summing the direct 2-step fine path U_mu(2X) U_mu(2X+mu) with all 6 transverse
+    1-step-detour 2-length staples and projecting back onto SU(3).
+    """
+    L = u.shape[0]
+    if L % 2 != 0 or L < 2:
+        raise ValueError(f"block_spin_coarse_grain_2x2x2x2_su3_4d requires even L >= 2, got L={L}")
+    Lc = L // 2
+    v_coarse = torch.empty((Lc, Lc, Lc, Lc, 4, 3, 3), dtype=u.dtype, device=u.device)
+
+    for mu in range(4):
+        u_mu = u[..., mu, :, :]
+        u_mu_next = torch.roll(u_mu, shifts=-1, dims=mu)
+        direct_2step = u_mu @ u_mu_next  # path 2X -> 2X + 2*mu at all fine sites
+
+        staple_sum = torch.zeros_like(direct_2step)
+        for nu in range(4):
+            if nu == mu:
+                continue
+            u_nu = u[..., nu, :, :]
+            # +nu detour: U_nu(x) * direct_2step(x + nu) * U_nu(x + 2*mu)^dag
+            dir_plus_nu = torch.roll(direct_2step, shifts=-1, dims=nu)
+            u_nu_plus_2mu = torch.roll(u_nu, shifts=-2, dims=mu)
+            staple_plus = u_nu @ dir_plus_nu @ u_nu_plus_2mu.conj().transpose(-1, -2)
+
+            # -nu detour: U_nu(x - nu)^dag * direct_2step(x - nu) * U_nu(x - nu + 2*mu)
+            u_nu_minus_nu = torch.roll(u_nu, shifts=1, dims=nu)
+            dir_minus_nu = torch.roll(direct_2step, shifts=1, dims=nu)
+            u_nu_minus_nu_plus_2mu = torch.roll(u_nu_minus_nu, shifts=-2, dims=mu)
+            staple_minus = (
+                u_nu_minus_nu.conj().transpose(-1, -2) @ dir_minus_nu @ u_nu_minus_nu_plus_2mu
+            )
+            staple_sum = staple_sum + staple_plus + staple_minus
+
+        combined = (1.0 - alpha_block) * direct_2step + (alpha_block / 6.0) * staple_sum
+        # Subsample even sites 2X in all 4 dimensions and apply bi-equivariant polar SU(3) projection
+        subsampled = combined[0::2, 0::2, 0::2, 0::2, :, :]
+        v_coarse[..., mu, :, :] = project_to_su3_polar(subsampled)
+
+    return v_coarse
+
+
+def measure_block_spin_twisted_parallel_to_radial_emergence_4d(
+    L: int = 8,
+    beta: float = 5.6,
+    alpha_block: float = 0.50,
+    n_therm: int = 6,
+    eps: float = 0.22,
+    seed: int = 4410,
+) -> Dict[str, Any]:
+    """
+    Tests how merging 2^4 = 16 twisted parallel space-time units into 1 coarse unit
+    (L=8 -> L=4 -> L=2) transforms fine parallel grid twists into emergent radial properties:
+      1. Exact 4D SU(3) gauge covariance of the 2^4 block-spin coarse-graining map (< 1e-13).
+      2. Scale-by-scale (L=8 -> L=4 -> L=2) evolution of twist energy density <1 - P> and
+         SO(3) cubic rotational anisotropy defect Var(P_12 - P_23).
+      3. Localized central twist injection -> emergent radial potential Phi_eff(r) (solving the
+         3D discrete Poisson equation -Delta Phi_eff = kappa * (rho_E - <rho_E>)) and emergent
+         radial proper-time lapse N_eff(r) = sqrt(1 + 2 Phi_eff(r)), verifying that proper time
+         runs slower at the twisted core than on the outer radial shell (N_eff(core) < N_eff(outer)).
+    """
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    u = cold_start_su3_4d(L, device)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    # 1. Exact gauge covariance test of the 2^4 block-spin map U -> V on L -> L/2
+    g_raw = torch.randn((L, L, L, L, 3, 3), dtype=u.dtype, device=u.device)
+    g_fine = project_to_su3(g_raw)
+    u_g = torch.empty_like(u)
+    for mu in range(4):
+        u_g[..., mu, :, :] = (
+            g_fine @ u[..., mu, :, :] @ torch.roll(g_fine, shifts=-1, dims=mu).conj().transpose(-1, -2)
+        )
+    v_base = block_spin_coarse_grain_2x2x2x2_su3_4d(u, alpha_block=alpha_block)
+    v_from_ug = block_spin_coarse_grain_2x2x2x2_su3_4d(u_g, alpha_block=alpha_block)
+    g_coarse = g_fine[0::2, 0::2, 0::2, 0::2, :, :]
+    v_expected = torch.empty_like(v_base)
+    for mu in range(4):
+        v_expected[..., mu, :, :] = (
+            g_coarse
+            @ v_base[..., mu, :, :]
+            @ torch.roll(g_coarse, shifts=-1, dims=mu).conj().transpose(-1, -2)
+        )
+    block_spin_gauge_covariance_err = float(torch.max(torch.abs(v_from_ug - v_expected)).item())
+
+    # Helper to compute twist energy density & SO(3) cubic anisotropy at any scale
+    def _scale_metrics(field: torch.Tensor) -> Dict[str, Any]:
+        Lk = field.shape[0]
+        p_all: Dict[Tuple[int, int], torch.Tensor] = {}
+        for mu in range(4):
+            u_mu = field[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = field[..., nu, :, :]
+                plaq = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                p_all[(mu, nu)] = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+        mean_plaq = float(sum(float(v.mean().item()) for v in p_all.values()) / 6.0)
+        twist_energy = 1.0 - mean_plaq
+        p12 = p_all[(1, 2)] - p_all[(1, 2)].mean()
+        p23 = p_all[(2, 3)] - p_all[(2, 3)].mean()
+        so3_aniso_var = float(((p12 - p23) ** 2).mean().item())
+        return {
+            "L_scale": Lk,
+            "n_cells_4d": Lk**4,
+            "n_links_4d": 4 * (Lk**4),
+            "mean_plaquette": round(mean_plaq, 6),
+            "twist_energy_density_1_minus_p": round(twist_energy, 6),
+            "so3_cubic_anisotropy_var": round(so3_aniso_var, 8),
+        }
+
+    # 2. Multi-scale cascade L=8 -> L=4 -> L=2
+    u_s0 = u
+    u_s1 = v_base
+    u_s2 = block_spin_coarse_grain_2x2x2x2_su3_4d(u_s1, alpha_block=alpha_block)
+    scale_cascade = [_scale_metrics(u_s0), _scale_metrics(u_s1), _scale_metrics(u_s2)]
+
+    # 3. Localized central Z_3 / SU(3) twist core -> emergent radial potential & proper-time lapse
+    u_twisted = u.clone()
+    # Inject a localized SU(3) twist in a 2x2x2 spatial core around (0,0,0) across all time slices
+    theta_twist = 2.0 * math.pi / 3.0
+    z3_phase = complex(math.cos(theta_twist), math.sin(theta_twist))
+    z3_mat = z3_phase * torch.eye(3, dtype=u.dtype, device=u.device)
+    u_twisted[:, 0:2, 0:2, 0:2, 1, :, :] = u_twisted[:, 0:2, 0:2, 0:2, 1, :, :] @ z3_mat
+
+    # Compute 3D time-averaged twist energy density rho_E(x, y, z) on the L=8 lattice
+    rho_e_4d = torch.zeros((L, L, L, L), dtype=torch.float64, device=device)
+    for mu in range(4):
+        u_mu = u_twisted[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            u_nu = u_twisted[..., nu, :, :]
+            plaq = (
+                u_mu
+                @ torch.roll(u_nu, shifts=-1, dims=mu)
+                @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ u_nu.conj().transpose(-1, -2)
+            )
+            p_re = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+            rho_e_4d = rho_e_4d + (1.0 - p_re) / 6.0
+    rho_3d = rho_e_4d.mean(dim=0)  # (L, L, L)
+    src_3d = rho_3d - rho_3d.mean()
+
+    # Solve discrete 3D Poisson equation -Delta_3D Phi = -kappa * src_3d via 3D FFT
+    # (negative sign so positive twist energy creates a negative gravitational potential well Phi < 0)
+    k_1d = 2.0 * math.pi * torch.fft.fftfreq(L, device=device, dtype=torch.float64)
+    kx, ky, kz = torch.meshgrid(k_1d, k_1d, k_1d, indexing="ij")
+    lap_eig = 2.0 * (1.0 - torch.cos(kx)) + 2.0 * (1.0 - torch.cos(ky)) + 2.0 * (1.0 - torch.cos(kz))
+    src_hat = torch.fft.fftn(src_3d)
+    kappa = 0.08
+    phi_hat = torch.where(lap_eig > 1e-12, -kappa * src_hat / torch.clamp(lap_eig, min=1e-12), torch.zeros_like(src_hat))
+    phi_3d = torch.fft.ifftn(phi_hat).real
+    # Shift so outer boundary approaches Phi = 0, core has Phi < 0
+    phi_3d = phi_3d - torch.max(phi_3d)
+    lapse_eff_3d = torch.sqrt(torch.clamp(1.0 + 2.0 * phi_3d, min=0.1))
+
+    # Radial shell profile around the twisted core center (0.5, 0.5, 0.5)
+    coords = torch.arange(L, dtype=torch.float64, device=device)
+    d_min = torch.minimum(coords, L - coords)
+    dx, dy, dz = torch.meshgrid(d_min, d_min, d_min, indexing="ij")
+    r_3d = torch.sqrt(dx**2 + dy**2 + dz**2)
+
+    radial_shells: List[Dict[str, Any]] = []
+    shell_edges = [(0.0, 1.05), (1.05, 2.05), (2.05, 3.05), (3.05, 10.0)]
+    for r_lo, r_hi in shell_edges:
+        mask = (r_3d >= r_lo) & (r_3d < r_hi)
+        if int(mask.sum().item()) > 0:
+            radial_shells.append(
+                {
+                    "r_bin": f"[{r_lo:.1f}, {min(r_hi, L/2):.1f})",
+                    "n_sites": int(mask.sum().item()),
+                    "mean_twist_density_rho_e": round(float(rho_3d[mask].mean().item()), 6),
+                    "mean_emergent_phi_eff": round(float(phi_3d[mask].mean().item()), 6),
+                    "mean_emergent_lapse_n_eff": round(float(lapse_eff_3d[mask].mean().item()), 6),
+                }
+            )
+
+    core_lapse = radial_shells[0]["mean_emergent_lapse_n_eff"]
+    outer_lapse = radial_shells[-1]["mean_emergent_lapse_n_eff"]
+    core_rho = radial_shells[0]["mean_twist_density_rho_e"]
+    outer_rho = radial_shells[-1]["mean_twist_density_rho_e"]
+
+    return {
+        "L_initial": L,
+        "beta": beta,
+        "alpha_block": alpha_block,
+        "block_spin_gauge_covariance_err": block_spin_gauge_covariance_err,
+        "scale_cascade_L8_L4_L2": scale_cascade,
+        "emergent_radial_shells_from_twisted_core": radial_shells,
+        "core_twist_density_gt_outer": bool(core_rho > outer_rho),
+        "emergent_proper_time_slower_at_twisted_core": bool(core_lapse < outer_lapse),
+        "emergent_time_dilation_delta_n": round(outer_lapse - core_lapse, 6),
+        "block_spin_radial_emergence_verified": bool(
+            block_spin_gauge_covariance_err < 1e-13
+            and scale_cascade[1]["so3_cubic_anisotropy_var"] < scale_cascade[0]["so3_cubic_anisotropy_var"]
+            and core_rho > outer_rho
+            and core_lapse < outer_lapse
+        ),
+    }

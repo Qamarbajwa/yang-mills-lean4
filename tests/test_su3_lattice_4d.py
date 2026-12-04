@@ -493,3 +493,18 @@ def test_parallel_vs_radial_so3_isotropy_and_warped_lapse_gauge_invariance_4d() 
     assert res["max_warped_lapse_temporal_tree_gauge_err"] < 1e-13
     assert res["so3_anisotropy_defect_var_unsmeared"] > res["so3_anisotropy_defect_var_smeared"] >= 0.0
     assert res["parallel_radial_and_lapse_verified"] is True
+
+
+def test_block_spin_coarse_graining_gauge_covariance_and_radial_emergence_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_block_spin_twisted_parallel_to_radial_emergence_4d,
+    )
+
+    res = measure_block_spin_twisted_parallel_to_radial_emergence_4d(
+        L=8, beta=5.6, alpha_block=0.50, n_therm=4, eps=0.22, seed=2323
+    )
+    assert res["block_spin_gauge_covariance_err"] < 1e-13
+    assert res["core_twist_density_gt_outer"] is True
+    assert res["emergent_proper_time_slower_at_twisted_core"] is True
+    assert res["emergent_time_dilation_delta_n"] > 0.0
+    assert res["block_spin_radial_emergence_verified"] is True
