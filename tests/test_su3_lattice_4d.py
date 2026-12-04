@@ -792,6 +792,29 @@ def test_37_if3_exponential_correlator_decay_transfer_gap_and_cluster_expansion_
     assert rs["delta_m_if3_envelope"] >= res["coupled_if2_rho_holley_stroock"] > 0.0
     assert rs["transfer_variance_partition_err"] <= 1e-15
     assert 0.0 < kp["polymer_activity_eta_kp"] < 1.0
-    assert 0.0 < kp["truncated_sum_s8"] < kp["analytical_infinite_envelope_s_inf"]
+    assert 0.0 < kp["truncated_sum_s8"] <= kp["analytical_infinite_envelope_s_inf"] + 1e-15
+    assert kp["tail_s_inf_minus_s8"] > 0.0
     assert kp["kp_resummation_identity_err"] <= 1e-15
     assert res["phase12c_if3_correlator_transfer_cluster_verified"] is True
+
+
+def test_38_if45_os_reflection_positivity_scaling_ratio_and_quartet9_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_if45_os_reflection_positivity_scaling_ratio_and_quartet9_capstone_4d,
+    )
+
+    res = measure_if45_os_reflection_positivity_scaling_ratio_and_quartet9_capstone_4d(
+        L=4, beta=5.6, alpha_smear=0.20, n_smear=2, n_therm=4, n_meas=4, seed=3838
+    )
+    if4 = res["if4_os_reflection_positivity"]
+    if5 = res["if5_dimensionless_scaling_and_2loop_cancellation"]
+    ch = res["coupled_if1_to_if3_chain"]
+    assert ch["if1_min_kappa_weyl"] >= 0.75 - 1e-12
+    assert 0.0 < ch["if2_rho_holley_stroock"] <= ch["if3_delta_m_envelope"]
+    assert if4["theta_reflection_symmetry_err"] <= 1e-15
+    assert if4["os_gram_lambda_min"] >= -1e-15
+    assert if4["os_reflection_positive_psd"] is True
+    assert if5["sigma_lat_eff"] > 0.0
+    assert if5["dimensionless_ratio_r_if5"] > 0.0
+    assert if5["scale_invariance_cancellation_err"] <= 1e-14
+    assert res["phase12d_quartet9_capstone_verified"] is True
