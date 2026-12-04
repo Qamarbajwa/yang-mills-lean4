@@ -1,0 +1,148 @@
+{
+  "probe_id": "probe_454_native_su3_4d_mechanism2_warped_lapse_rg_pinch_cap_double_copy_and_phase11_quartet_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DWarpedLapseScaleSpaceIRPinchCapAndDoubleCopyQuartetCapstone",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 43.8556,
+  "grand_phase11_quartet_runs": [
+    {
+      "L": 4,
+      "beta": 5.6,
+      "mechanism2_warped_lapse_scale_space_rg_pinch_cap": {
+        "beta_eff_uv_z0": 10.2576,
+        "beta_eff_ir_z1": 4.6452,
+        "scale_space_rg_lapse_ratio_N_RG": 0.452854,
+        "ym_g_eff_sq_uv_to_ir": [
+          0.584932,
+          1.291656
+        ],
+        "qg_dimensionless_weyl_curv_uv_to_ir": [
+          1.0,
+          0.125
+        ],
+        "ir_pinch_cap_schur_blocking_ratio": 0.223453,
+        "ir_pinch_cap_r_sq_plus_schur_unity_err": 0.0
+      },
+      "kerr_schild_double_copy_and_trace_anomaly": {
+        "null_vector_k_norm_err": 3.3306690738754696e-16,
+        "kerr_schild_exact_inverse_err": 9.843077093694141e-17,
+        "kerr_schild_det_minus_one_err": 0.0,
+        "single_copy_state_var": 0.0001408242,
+        "double_copy_quadratic_var_sq": 1.983146e-08,
+        "su3_1loop_beta_b0": 0.06965831,
+        "trace_anomaly_susceptibility_chi": 0.036051,
+        "if_qg6_vacuum_tare_invariance_err": 6.705519473015897e-11
+      },
+      "phase11c_bakry_emery_gamma2_flag": 1.611262,
+      "phase11c_flag_over_cartan_stiffness_ratio": 3.0,
+      "phase11d_grand_quartet_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "mechanism2_warped_lapse_scale_space_rg_pinch_cap": {
+        "beta_eff_uv_z0": 10.1998,
+        "beta_eff_ir_z1": 5.0533,
+        "scale_space_rg_lapse_ratio_N_RG": 0.495431,
+        "ym_g_eff_sq_uv_to_ir": [
+          0.588247,
+          1.187343
+        ],
+        "qg_dimensionless_weyl_curv_uv_to_ir": [
+          1.0,
+          0.125
+        ],
+        "ir_pinch_cap_schur_blocking_ratio": 0.466447,
+        "ir_pinch_cap_r_sq_plus_schur_unity_err": 0.0
+      },
+      "kerr_schild_double_copy_and_trace_anomaly": {
+        "null_vector_k_norm_err": 3.3306690738754696e-16,
+        "kerr_schild_exact_inverse_err": 9.843077093694141e-17,
+        "kerr_schild_det_minus_one_err": 0.0,
+        "single_copy_state_var": 0.0001197026,
+        "double_copy_quadratic_var_sq": 1.432871e-08,
+        "su3_1loop_beta_b0": 0.06965831,
+        "trace_anomaly_susceptibility_chi": 0.155135,
+        "if_qg6_vacuum_tare_invariance_err": 6.705519473015897e-11
+      },
+      "phase11c_bakry_emery_gamma2_flag": 1.61285247,
+      "phase11c_flag_over_cartan_stiffness_ratio": 3.0,
+      "phase11d_grand_quartet_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 6.0,
+      "mechanism2_warped_lapse_scale_space_rg_pinch_cap": {
+        "beta_eff_uv_z0": 11.2074,
+        "beta_eff_ir_z1": 5.2778,
+        "scale_space_rg_lapse_ratio_N_RG": 0.470921,
+        "ym_g_eff_sq_uv_to_ir": [
+          0.535361,
+          1.136837
+        ],
+        "qg_dimensionless_weyl_curv_uv_to_ir": [
+          1.0,
+          0.125
+        ],
+        "ir_pinch_cap_schur_blocking_ratio": 0.3077,
+        "ir_pinch_cap_r_sq_plus_schur_unity_err": 0.0
+      },
+      "kerr_schild_double_copy_and_trace_anomaly": {
+        "null_vector_k_norm_err": 3.3306690738754696e-16,
+        "kerr_schild_exact_inverse_err": 9.843077093694141e-17,
+        "kerr_schild_det_minus_one_err": 0.0,
+        "single_copy_state_var": 0.000100376,
+        "double_copy_quadratic_var_sq": 1.007534e-08,
+        "su3_1loop_beta_b0": 0.06965831,
+        "trace_anomaly_susceptibility_chi": 0.130087,
+        "if_qg6_vacuum_tare_invariance_err": 6.705519473015897e-11
+      },
+      "phase11c_bakry_emery_gamma2_flag": 1.68204914,
+      "phase11c_flag_over_cartan_stiffness_ratio": 3.0,
+      "phase11d_grand_quartet_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "mechanism2_warped_lapse_scale_space_rg_pinch_cap": {
+        "beta_eff_uv_z0": 12.7721,
+        "beta_eff_ir_z1": 6.0447,
+        "scale_space_rg_lapse_ratio_N_RG": 0.473274,
+        "ym_g_eff_sq_uv_to_ir": [
+          0.469774,
+          0.992605
+        ],
+        "qg_dimensionless_weyl_curv_uv_to_ir": [
+          1.0,
+          0.125
+        ],
+        "ir_pinch_cap_schur_blocking_ratio": 0.269808,
+        "ir_pinch_cap_r_sq_plus_schur_unity_err": 0.0
+      },
+      "kerr_schild_double_copy_and_trace_anomaly": {
+        "null_vector_k_norm_err": 3.3306690738754696e-16,
+        "kerr_schild_exact_inverse_err": 9.843077093694141e-17,
+        "kerr_schild_det_minus_one_err": 0.0,
+        "single_copy_state_var": 6.49616e-05,
+        "double_copy_quadratic_var_sq": 4.220009e-09,
+        "su3_1loop_beta_b0": 0.06965831,
+        "trace_anomaly_susceptibility_chi": 0.266083,
+        "if_qg6_vacuum_tare_invariance_err": 6.705519473015897e-11
+      },
+      "phase11c_bakry_emery_gamma2_flag": 1.68789086,
+      "phase11c_flag_over_cartan_stiffness_ratio": 3.0,
+      "phase11d_grand_quartet_verified": true
+    }
+  ],
+  "all_phase11d_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "3a8f6176406e609704d2dae1580bcf3b0f9bf9f254d7b96a3ca5a709671d1d07"
+}

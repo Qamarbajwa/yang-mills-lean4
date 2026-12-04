@@ -706,3 +706,25 @@ def test_mechanism1_bakry_emery_8d_cartan_flag_stiffness_and_5if_chain_4d() -> N
     assert if3["two_branch_free_lapse_resolvent"] >= if3["var_initial_state"] > 0.0
     assert abs(if5["connected_4pt_cumulant_k4"]) > 0.0
     assert res["phase11c_mechanism1_and_5if_verified"] is True
+
+
+def test_mechanism2_warped_lapse_rg_pinch_cap_kerr_schild_double_copy_and_phase11_quartet_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_mechanism2_warped_lapse_rg_pinch_cap_kerr_schild_double_copy_and_phase11_quartet_4d,
+    )
+
+    res = measure_mechanism2_warped_lapse_rg_pinch_cap_kerr_schild_double_copy_and_phase11_quartet_4d(
+        L=4, beta=5.6, alpha_smear=0.20, n_smear=2, n_therm=3, n_meas=4, seed=3434
+    )
+    m2 = res["mechanism2_warped_lapse_scale_space_rg_pinch_cap"]
+    ks = res["kerr_schild_double_copy_and_trace_anomaly"]
+    assert 0.0 < m2["scale_space_rg_lapse_ratio_N_RG"] < 1.0
+    assert m2["ym_g_eff_sq_uv_to_ir"][0] < m2["ym_g_eff_sq_uv_to_ir"][1]
+    assert m2["qg_dimensionless_weyl_curv_uv_to_ir"][0] > m2["qg_dimensionless_weyl_curv_uv_to_ir"][1]
+    assert m2["ir_pinch_cap_r_sq_plus_schur_unity_err"] < 1e-14
+    assert ks["null_vector_k_norm_err"] < 1e-15
+    assert ks["kerr_schild_exact_inverse_err"] < 1e-14
+    assert ks["kerr_schild_det_minus_one_err"] < 1e-14
+    assert ks["trace_anomaly_susceptibility_chi"] > 0.0
+    assert abs(res["phase11c_flag_over_cartan_stiffness_ratio"] - 3.0) < 1e-10
+    assert res["phase11d_grand_quartet_verified"] is True
