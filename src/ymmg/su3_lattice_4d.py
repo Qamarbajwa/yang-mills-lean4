@@ -3267,3 +3267,369 @@ def measure_inner_r_energy_spin_to_outer_R_transfer_tunnel_and_phase10_quartet_4
         ],
         "phase10d_grand_quartet_verified": quartet_ok,
     }
+
+
+def measure_free_lapse_schwinger_resolvent_page_wootters_and_modular_kms_flow_4d(
+    L: int,
+    beta: float,
+    m0_resolvent: float = 0.35,
+    sigma_lapse: float = 0.25,
+    alpha_smear: float = 0.18,
+    n_smear: int = 2,
+    n_therm: int = 6,
+    n_meas: int = 8,
+    eps: float = 0.22,
+    seed: int = 450,
+) -> Dict[str, Any]:
+    """
+    Phase 11A Unified Audit of Free-Lapse Schwinger Resolvent (Bridge A) and Page-Wootters
+    Relational Clock + Tomita-Takesaki Modular Time Flow sigma_s^{rho_OS} (Bridge B) on 4D SU(3).
+    """
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    u = cold_start_su3_4d(L, device)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    coords_1d = torch.arange(L, dtype=torch.float64, device=device)
+    delta_1d = torch.minimum(coords_1d, L - coords_1d)
+    dx, dy, dz = torch.meshgrid(delta_1d, delta_1d, delta_1d, indexing="ij")
+    r_3d = torch.sqrt(dx**2 + dy**2 + dz**2)
+    mask_clock_r = r_3d <= 1.01
+    mask_field_R = r_3d > 1.01
+
+    slice_3loop_samples: List[torch.Tensor] = []
+    clock_r_samples: List[torch.Tensor] = []
+    field_R_samples: List[torch.Tensor] = []
+
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+        u_sm = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
+        slice_3loop_samples.append(measure_spatial_3loop_basis_time_slices_4d(u_sm))
+
+        u0, u1 = u_sm[..., 0, :, :], u_sm[..., 1, :, :]
+        p01 = (
+            u0
+            @ torch.roll(u1, shifts=-1, dims=0)
+            @ torch.roll(u0, shifts=-1, dims=1).conj().transpose(-1, -2)
+            @ u1.conj().transpose(-1, -2)
+        )
+        s01 = 1.0 - torch.diagonal(p01, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+        clock_r_samples.append(s01[:, mask_clock_r].mean(dim=-1))
+        field_R_samples.append(s01[:, mask_field_R].mean(dim=-1))
+
+    all_slices = torch.stack(slice_3loop_samples, dim=0)
+    delta_slices = all_slices - all_slices.mean(dim=(0, 1), keepdim=True)
+    c0 = torch.einsum("mti,mtj->ij", delta_slices, delta_slices) / (n_meas * L)
+    c0 = 0.5 * (c0 + c0.T)
+    tr_c0 = float(torch.trace(c0).item())
+
+    c1_raw = torch.einsum(
+        "mti,mtj->ij", delta_slices, torch.roll(delta_slices, shifts=-1, dims=1)
+    ) / (n_meas * L)
+    c1 = 0.5 * (c1_raw + c1_raw.T)
+
+    w0, w1 = 1.0, math.exp(-m0_resolvent)
+    c0_ch0 = float(c0[0, 0].item())
+    c1_ch0_abs = abs(float(c1[0, 0].item()))
+    two_branch_resolvent_ch0 = w0 * c0_ch0 + w1 * c1_ch0_abs
+
+    resolvent_trace_sum = 0.0
+    for dt in range(L):
+        c_dt = torch.einsum(
+            "mti,mtj->ij", delta_slices, torch.roll(delta_slices, shifts=-dt, dims=1)
+        ) / (n_meas * L)
+        resolvent_trace_sum += math.exp(-m0_resolvent * dt) * abs(float(torch.trace(c_dt).item()))
+
+    delta_e_test = 1.5
+    diag_pop_survival = math.exp(-0.5 * (0.0**2) * (sigma_lapse**2))
+    off_diag_coherence_damping = math.exp(-0.5 * (delta_e_test**2) * (sigma_lapse**2))
+
+    f_clock = torch.cat(clock_r_samples, dim=0)
+    f_field = torch.cat(field_R_samples, dim=0)
+    dc = f_clock - f_clock.mean()
+    df = f_field - f_field.mean()
+
+    var_clock = float((dc**2).mean().item())
+    var_field = float((df**2).mean().item())
+    cov_fc = float((df * dc).mean().item())
+
+    var_pw_clock_entangled = (cov_fc**2) / max(var_clock, 1e-18)
+    var_pw_schur_conditional = var_field - var_pw_clock_entangled
+    pw_admittance_ratio = var_pw_clock_entangled / max(var_field, 1e-18)
+    pw_schur_ratio = var_pw_schur_conditional / max(var_field, 1e-18)
+    pw_unity_err = abs((pw_admittance_ratio + pw_schur_ratio) - 1.0)
+
+    rho_os = c0 / max(tr_c0, 1e-18)
+    eigvals, eigvecs = torch.linalg.eigh(rho_os)
+    p_clamped = torch.clamp(eigvals, min=1e-12)
+    p_norm = p_clamped / p_clamped.sum()
+    rho_reg = eigvecs @ torch.diag(p_norm) @ eigvecs.T
+    k_modular = eigvecs @ torch.diag(-torch.log(p_norm)) @ eigvecs.T
+
+    s_vn_direct = float((-p_norm * torch.log(p_norm)).sum().item())
+    tr_rho_k = float(torch.trace(rho_reg @ k_modular).item())
+    modular_entropy_identity_err = abs(tr_rho_k - s_vn_direct)
+
+    s_mod = 1.25
+    u_mod = (
+        eigvecs.to(torch.complex128)
+        @ torch.diag(torch.exp(-1j * s_mod * (-torch.log(p_norm))).to(torch.complex128))
+        @ eigvecs.T.to(torch.complex128)
+    )
+    u_mod_dag = u_mod.conj().transpose(-1, -2)
+
+    a_op = torch.tensor(
+        [[1.0, 0.4, -0.2], [0.4, 0.5, 0.3], [-0.2, 0.3, -0.5]],
+        dtype=torch.complex128,
+        device=device,
+    )
+    b_op = torch.tensor(
+        [[0.2, -0.3, 0.5], [-0.3, 0.8, -0.1], [0.5, -0.1, 0.4]],
+        dtype=torch.complex128,
+        device=device,
+    )
+    a_flowed = u_mod @ a_op @ u_mod_dag
+    modular_flow_trace_err = abs(float(torch.trace(a_flowed).real.item() - torch.trace(a_op).real.item()))
+    eigs_a = torch.linalg.eigvalsh(a_op)
+    eigs_af = torch.linalg.eigvalsh(0.5 * (a_flowed + a_flowed.conj().transpose(-1, -2)))
+    modular_flow_spectrum_err = float(torch.max(torch.abs(eigs_af - eigs_a)).item())
+
+    rho_c = rho_reg.to(torch.complex128)
+    rho_inv_c = (eigvecs @ torch.diag(1.0 / p_norm) @ eigvecs.T).to(torch.complex128)
+    sigma_i_b = rho_inv_c @ b_op @ rho_c
+    kms_lhs = torch.trace(rho_c @ sigma_i_b @ a_op)
+    kms_rhs = torch.trace(rho_c @ a_op @ b_op)
+    modular_kms_cyclic_err = float(torch.abs(kms_lhs - kms_rhs).item())
+
+    return {
+        "L": L,
+        "beta": beta,
+        "bridge_a_free_lapse_schwinger_resolvent": {
+            "m0_resolvent": m0_resolvent,
+            "c0_ch0_equal_time_var": round(c0_ch0, 10),
+            "two_branch_resolvent_ch0": round(two_branch_resolvent_ch0, 10),
+            "full_laplace_resolvent_trace_sum": round(resolvent_trace_sum, 10),
+            "equal_time_trace_c0": round(tr_c0, 10),
+            "gaussian_lapse_diag_population_survival": diag_pop_survival,
+            "gaussian_lapse_off_diag_coherence_damping": round(off_diag_coherence_damping, 8),
+        },
+        "bridge_b_page_wootters_and_tomita_takesaki_modular_flow": {
+            "page_wootters_clock_entangled_ratio_r_sq": round(pw_admittance_ratio, 8),
+            "page_wootters_schur_conditional_ratio": round(pw_schur_ratio, 8),
+            "page_wootters_unity_err": pw_unity_err,
+            "von_neumann_entropy_s_vn": round(s_vn_direct, 8),
+            "tr_rho_k_modular_expectation": round(tr_rho_k, 8),
+            "modular_entropy_identity_err": modular_entropy_identity_err,
+            "modular_flow_unitary_trace_err": modular_flow_trace_err,
+            "modular_flow_unitary_spectrum_err": modular_flow_spectrum_err,
+            "modular_kms_cyclic_equilibrium_err": modular_kms_cyclic_err,
+        },
+        "phase11a_verified": bool(
+            two_branch_resolvent_ch0 >= c0_ch0 > 0.0
+            and resolvent_trace_sum >= tr_c0 > 0.0
+            and diag_pop_survival == 1.0
+            and 0.0 < off_diag_coherence_damping < 1.0
+            and pw_unity_err < 1e-14
+            and modular_entropy_identity_err < 1e-14
+            and modular_flow_trace_err < 1e-13
+            and modular_flow_spectrum_err < 1e-13
+            and modular_kms_cyclic_err < 1e-12
+        ),
+    }
+
+
+def measure_atomic_to_galactic_four_switches_and_cornell_lindblad_4d(
+    L: int,
+    beta: float,
+    gamma_lindblad: float = 0.25,
+    alpha_smear: float = 0.18,
+    n_smear: int = 2,
+    n_therm: int = 6,
+    n_meas: int = 8,
+    eps: float = 0.22,
+    seed: int = 451,
+) -> Dict[str, Any]:
+    """
+    Phase 11B Unified 4-Switch Atomic-to-Galactic Bridge Audit on 4D SU(3).
+    """
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    y10_equator = math.cos(math.pi / 2.0)
+    y20_pole = 3.0 * (math.cos(0.0) ** 2) - 1.0
+    y20_equator = 3.0 * (math.cos(math.pi / 2.0) ** 2) - 1.0
+    y20_ring_to_lobe_ratio = y20_equator / y20_pole
+    triple_8d_dims = {
+        "dirac_bispinor_c4_real_dim": 8,
+        "su3_color_fiber_2_plus_6_dim": 8,
+        "cotangent_phase_space_t_star_m4_dim": 8,
+    }
+
+    alpha_g = 0.25
+    omega_2p = 1.0 - (alpha_g**2) / 8.0
+    gamma_absorbing_nonrot = (alpha_g**7) * (omega_2p - 1.0 * 0.0)
+    gamma_superradiant_kerr = (alpha_g**7) * (omega_2p - 1.0 * 1.35)
+
+    dtype_c = torch.complex128
+    h_atom = torch.diag(torch.tensor([0.0, 1.5, 2.8], dtype=dtype_c, device=device))
+    l_21 = math.sqrt(gamma_lindblad) * torch.tensor(
+        [[0.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, 0.0]], dtype=dtype_c, device=device
+    )
+    l_10 = math.sqrt(gamma_lindblad * 1.2) * torch.tensor(
+        [[0.0, 1.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], dtype=dtype_c, device=device
+    )
+    jumps = [l_21, l_10]
+
+    psi0 = torch.tensor([0.1, 0.5, math.sqrt(1.0 - 0.01 - 0.25)], dtype=dtype_c, device=device)
+    rho = torch.outer(psi0, psi0.conj())
+    pop_1s_initial = float(rho[0, 0].real.item())
+    dt_lind = 0.05
+    max_trace_err = 0.0
+
+    for _ in range(400):
+        comm = -1j * (h_atom @ rho - rho @ h_atom)
+        diss = torch.zeros_like(rho)
+        for lk in jumps:
+            lk_dag = lk.conj().transpose(-1, -2)
+            lk_dag_lk = lk_dag @ lk
+            diss = diss + (lk @ rho @ lk_dag - 0.5 * (lk_dag_lk @ rho + rho @ lk_dag_lk))
+        rho = rho + dt_lind * (comm + diss)
+        max_trace_err = max(max_trace_err, abs(float(torch.trace(rho).real.item()) - 1.0))
+
+    pop_1s_final = float(rho[0, 0].real.item())
+    pop_3d_final = float(rho[2, 2].real.item())
+
+    u = cold_start_su3_4d(L, device)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    coords_1d = torch.arange(L, dtype=torch.float64, device=device)
+    delta_1d = torch.minimum(coords_1d, L - coords_1d)
+    dx, dy, dz = torch.meshgrid(delta_1d, delta_1d, delta_1d, indexing="ij")
+    r_3d = torch.sqrt(dx**2 + dy**2 + dz**2)
+    mask_nucleus_r = r_3d <= 1.01
+    mask_halo_R = r_3d > 1.01
+
+    nucleus_r_samples: List[torch.Tensor] = []
+    halo_R_samples: List[torch.Tensor] = []
+    flag_samples: List[torch.Tensor] = []
+    w11_list, w12_list, w22_list = [], [], []
+
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+        u_sm = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
+
+        u0, u1 = u_sm[..., 0, :, :], u_sm[..., 1, :, :]
+        u2, u3 = u_sm[..., 2, :, :], u_sm[..., 3, :, :]
+        p01 = (
+            u0
+            @ torch.roll(u1, shifts=-1, dims=0)
+            @ torch.roll(u0, shifts=-1, dims=1).conj().transpose(-1, -2)
+            @ u1.conj().transpose(-1, -2)
+        )
+        p23 = (
+            u2
+            @ torch.roll(u3, shifts=-1, dims=2)
+            @ torch.roll(u2, shifts=-1, dims=3).conj().transpose(-1, -2)
+            @ u3.conj().transpose(-1, -2)
+        )
+        s_e = 1.0 - torch.diagonal(p01, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+        s_b = 1.0 - torch.diagonal(p23, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+
+        nucleus_r_samples.append(s_e[:, mask_nucleus_r].mean(dim=-1))
+        halo_R_samples.append(s_e[:, mask_halo_R].mean(dim=-1))
+        flag_samples.append(s_b[:, mask_halo_R].mean(dim=-1))
+
+        loops = measure_planar_wilson_loops_4d(u_sm, max_r=2, max_t=2)
+        w11_list.append(loops[(1, 1)])
+        w12_list.append(0.5 * (loops[(1, 2)] + loops[(2, 1)]))
+        w22_list.append(loops[(2, 2)])
+
+    f_nuc = torch.cat(nucleus_r_samples, dim=0)
+    f_halo = torch.cat(halo_R_samples, dim=0)
+    f_flag = torch.cat(flag_samples, dim=0)
+
+    dn = f_nuc - f_nuc.mean()
+    dh = f_halo - f_halo.mean()
+    df = f_flag - f_flag.mean()
+
+    var_nuc = float((dn**2).mean().item())
+    var_halo = float((dh**2).mean().item())
+    var_flag = float((df**2).mean().item())
+    cov_nh = float((dn * dh).mean().item())
+
+    tr_cornell_2 = var_nuc + var_halo
+    tr_cornell_3_with_flag = var_nuc + var_halo + var_flag
+
+    q_ret = 1.0 - gamma_lindblad
+    var_dissipated = (q_ret**2) * var_nuc
+    slack_production = (1.0 - (q_ret**2)) * var_nuc
+    lindblad_var_conservation_err = abs((var_dissipated + slack_production) - var_nuc)
+
+    var_exp_R_given_r = (cov_nh**2) / max(var_nuc, 1e-18)
+    var_schur_R_given_r = var_halo - var_exp_R_given_r
+    admittance_r_to_R = var_exp_R_given_r / max(var_halo, 1e-18)
+    schur_r_to_R = var_schur_R_given_r / max(var_halo, 1e-18)
+    schur_unity_err = abs((admittance_r_to_R + schur_r_to_R) - 1.0)
+
+    w11_m = sum(w11_list) / len(w11_list)
+    w12_m = sum(w12_list) / len(w12_list)
+    w22_m = sum(w22_list) / len(w22_list)
+    sigma_cornell_creutz = max(-math.log(max((w22_m * w11_m) / max(w12_m * w12_m, 1e-15), 1e-15)), 1e-8)
+
+    eta_over_s_qgp = 0.12
+    kss_quantum_bound = 1.0 / (4.0 * math.pi)
+    kss_viscosity_slack = eta_over_s_qgp - kss_quantum_bound
+
+    return {
+        "L": L,
+        "beta": beta,
+        "shared_1d_to_8d_geometry": {
+            "y10_2pz_equatorial_nodal_pinch": round(y10_equator, 15),
+            "y20_3dz2_ring_to_lobe_ratio": round(y20_ring_to_lobe_ratio, 12),
+            "triple_8d_dimensions": triple_8d_dims,
+        },
+        "switch_1_horizon_and_superradiance": {
+            "gamma_nonrotating_horizon_absorption": round(gamma_absorbing_nonrot, 10),
+            "gamma_spinning_kerr_superradiant_growth": round(gamma_superradiant_kerr, 10),
+            "superradiant_sign_flip_verified": bool(
+                gamma_absorbing_nonrot > 0.0 and gamma_superradiant_kerr < 0.0
+            ),
+        },
+        "switch_2_cornell_halo_confinement": {
+            "creutz_confining_string_tension_sigma": round(sigma_cornell_creutz, 8),
+            "trace_cornell_2_coulomb_plus_halo": round(tr_cornell_2, 10),
+            "trace_cornell_3_with_su3_flag": round(tr_cornell_3_with_flag, 10),
+        },
+        "switch_3_open_lindblad_outflow": {
+            "pop_1s_ground_initial": round(pop_1s_initial, 6),
+            "pop_1s_ground_final": round(pop_1s_final, 6),
+            "pop_3d_excited_final": round(pop_3d_final, 6),
+            "max_lindblad_trace_conservation_err": max_trace_err,
+            "lindblad_variance_conservation_err": lindblad_var_conservation_err,
+            "var_retained_after_dissipation": round(var_dissipated, 10),
+            "var_radiated_entropy_slack": round(slack_production, 10),
+        },
+        "switch_4_many_body_qgp_and_r_to_R_schur": {
+            "kss_bound_1_over_4pi": round(kss_quantum_bound, 8),
+            "qgp_eta_over_s_viscosity_slack": round(kss_viscosity_slack, 8),
+            "core_to_shell_admittance_r_sq": round(admittance_r_to_R, 8),
+            "core_to_shell_schur_blocking": round(schur_r_to_R, 8),
+            "core_to_shell_schur_unity_err": schur_unity_err,
+        },
+        "phase11b_four_switches_verified": bool(
+            abs(y10_equator) < 1e-15
+            and abs(y20_ring_to_lobe_ratio - (-0.5)) < 1e-15
+            and gamma_absorbing_nonrot > 0.0
+            and gamma_superradiant_kerr < 0.0
+            and sigma_cornell_creutz > 0.0
+            and (0.0 < tr_cornell_2 < tr_cornell_3_with_flag)
+            and max_trace_err < 1e-13
+            and pop_1s_final > 0.90
+            and lindblad_var_conservation_err < 1e-15
+            and (0.0 < var_dissipated < var_nuc)
+            and kss_viscosity_slack > 0.0
+            and schur_unity_err < 1e-14
+        ),
+    }

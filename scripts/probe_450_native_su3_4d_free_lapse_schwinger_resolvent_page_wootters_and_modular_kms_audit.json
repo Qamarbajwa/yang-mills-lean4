@@ -1,0 +1,130 @@
+{
+  "probe_id": "probe_450_native_su3_4d_free_lapse_schwinger_resolvent_page_wootters_and_modular_kms_audit",
+  "author": "Qamar Munawer",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DFreeLapseSchwingerResolventAndModularTimeFlowBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 24.4865,
+  "part_1_8d_cotangent_liouville_and_kerr_tolman_shell_conservation": {
+    "cotangent_bundle_dim": 8,
+    "killing_invariants_dim": 2,
+    "transverse_phase_space_dim": 6,
+    "e_loc_inner_r": 14.41102356,
+    "e_loc_outer_R": 12.97138652,
+    "kerr_tolman_shell_invariant_err": 0.0,
+    "liouville_8d_volume_cancellation_err": 0.0,
+    "liouville_8d_divergence": 0.0,
+    "liouville_8d_verified": true
+  },
+  "part_2_su3_4d_free_lapse_page_wootters_and_modular_kms_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "bridge_a_free_lapse_schwinger_resolvent": {
+        "m0_resolvent": 0.35,
+        "c0_ch0_equal_time_var": 0.002909952,
+        "two_branch_resolvent_ch0": 0.0048573107,
+        "full_laplace_resolvent_trace_sum": 0.0496298839,
+        "equal_time_trace_c0": 0.0200859847,
+        "gaussian_lapse_diag_population_survival": 1.0,
+        "gaussian_lapse_off_diag_coherence_damping": 0.93210249
+      },
+      "bridge_b_page_wootters_and_tomita_takesaki_modular_flow": {
+        "page_wootters_clock_entangled_ratio_r_sq": 0.52343957,
+        "page_wootters_schur_conditional_ratio": 0.47656043,
+        "page_wootters_unity_err": 0.0,
+        "von_neumann_entropy_s_vn": 0.0401158,
+        "tr_rho_k_modular_expectation": 0.0401158,
+        "modular_entropy_identity_err": 1.3877787807814457e-17,
+        "modular_flow_unitary_trace_err": 1.2212453270876722e-15,
+        "modular_flow_unitary_spectrum_err": 1.1102230246251565e-15,
+        "modular_kms_cyclic_equilibrium_err": 2.7505775435088253e-14
+      },
+      "phase11a_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "bridge_a_free_lapse_schwinger_resolvent": {
+        "m0_resolvent": 0.35,
+        "c0_ch0_equal_time_var": 0.0002861777,
+        "two_branch_resolvent_ch0": 0.000468246,
+        "full_laplace_resolvent_trace_sum": 0.0079205455,
+        "equal_time_trace_c0": 0.0033491448,
+        "gaussian_lapse_diag_population_survival": 1.0,
+        "gaussian_lapse_off_diag_coherence_damping": 0.93210249
+      },
+      "bridge_b_page_wootters_and_tomita_takesaki_modular_flow": {
+        "page_wootters_clock_entangled_ratio_r_sq": 0.30331845,
+        "page_wootters_schur_conditional_ratio": 0.69668155,
+        "page_wootters_unity_err": 0.0,
+        "von_neumann_entropy_s_vn": 0.04220616,
+        "tr_rho_k_modular_expectation": 0.04220616,
+        "modular_entropy_identity_err": 3.191891195797325e-16,
+        "modular_flow_unitary_trace_err": 0.0,
+        "modular_flow_unitary_spectrum_err": 4.440892098500626e-16,
+        "modular_kms_cyclic_equilibrium_err": 7.083222897108499e-14
+      },
+      "phase11a_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "bridge_a_free_lapse_schwinger_resolvent": {
+        "m0_resolvent": 0.35,
+        "c0_ch0_equal_time_var": 0.0002854375,
+        "two_branch_resolvent_ch0": 0.0004818693,
+        "full_laplace_resolvent_trace_sum": 0.0110999538,
+        "equal_time_trace_c0": 0.0038349039,
+        "gaussian_lapse_diag_population_survival": 1.0,
+        "gaussian_lapse_off_diag_coherence_damping": 0.93210249
+      },
+      "bridge_b_page_wootters_and_tomita_takesaki_modular_flow": {
+        "page_wootters_clock_entangled_ratio_r_sq": 0.29227615,
+        "page_wootters_schur_conditional_ratio": 0.70772385,
+        "page_wootters_unity_err": 0.0,
+        "von_neumann_entropy_s_vn": 0.0117462,
+        "tr_rho_k_modular_expectation": 0.0117462,
+        "modular_entropy_identity_err": 2.0296264668928643e-16,
+        "modular_flow_unitary_trace_err": 0.0,
+        "modular_flow_unitary_spectrum_err": 6.106226635438361e-16,
+        "modular_kms_cyclic_equilibrium_err": 1.0465239785872882e-13
+      },
+      "phase11a_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "bridge_a_free_lapse_schwinger_resolvent": {
+        "m0_resolvent": 0.35,
+        "c0_ch0_equal_time_var": 0.000146128,
+        "two_branch_resolvent_ch0": 0.0002481888,
+        "full_laplace_resolvent_trace_sum": 0.0069544746,
+        "equal_time_trace_c0": 0.0022067795,
+        "gaussian_lapse_diag_population_survival": 1.0,
+        "gaussian_lapse_off_diag_coherence_damping": 0.93210249
+      },
+      "bridge_b_page_wootters_and_tomita_takesaki_modular_flow": {
+        "page_wootters_clock_entangled_ratio_r_sq": 0.34102218,
+        "page_wootters_schur_conditional_ratio": 0.65897782,
+        "page_wootters_unity_err": 1.1102230246251565e-16,
+        "von_neumann_entropy_s_vn": 0.00342614,
+        "tr_rho_k_modular_expectation": 0.00342614,
+        "modular_entropy_identity_err": 1.8041124150158794e-16,
+        "modular_flow_unitary_trace_err": 8.881784197001252e-16,
+        "modular_flow_unitary_spectrum_err": 1.5543122344752192e-15,
+        "modular_kms_cyclic_equilibrium_err": 1.9319268407258505e-13
+      },
+      "phase11a_verified": true
+    }
+  ],
+  "all_phase11a_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "53adbefd01020b261d1b2ba0cbf7bddb07f1425f5c336b0047f6afa990a9dd8d"
+}

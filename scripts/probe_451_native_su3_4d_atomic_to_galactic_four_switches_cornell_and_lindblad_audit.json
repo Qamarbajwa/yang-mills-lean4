@@ -1,0 +1,179 @@
+{
+  "probe_id": "probe_451_native_su3_4d_atomic_to_galactic_four_switches_cornell_and_lindblad_audit",
+  "author": "Qamar Munawer",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DAtomicCornellConfinementAndLindbladModularDissipationBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 23.9535,
+  "atomic_to_galactic_four_switch_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "shared_1d_to_8d_geometry": {
+        "y10_2pz_equatorial_nodal_pinch": 0.0,
+        "y20_3dz2_ring_to_lobe_ratio": -0.5,
+        "triple_8d_dimensions": {
+          "dirac_bispinor_c4_real_dim": 8,
+          "su3_color_fiber_2_plus_6_dim": 8,
+          "cotangent_phase_space_t_star_m4_dim": 8
+        }
+      },
+      "switch_1_horizon_and_superradiance": {
+        "gamma_nonrotating_horizon_absorption": 6.05583e-05,
+        "gamma_spinning_kerr_superradiant_growth": -2.18391e-05,
+        "superradiant_sign_flip_verified": true
+      },
+      "switch_2_cornell_halo_confinement": {
+        "creutz_confining_string_tension_sigma": 0.09611324,
+        "trace_cornell_2_coulomb_plus_halo": 0.0098685551,
+        "trace_cornell_3_with_su3_flag": 0.0122086144
+      },
+      "switch_3_open_lindblad_outflow": {
+        "pop_1s_ground_initial": 0.01,
+        "pop_1s_ground_final": 0.979183,
+        "pop_3d_excited_final": 0.004831,
+        "max_lindblad_trace_conservation_err": 6.661338147750939e-16,
+        "lindblad_variance_conservation_err": 0.0,
+        "var_retained_after_dissipation": 0.0037032574,
+        "var_radiated_entropy_slack": 0.0028803113
+      },
+      "switch_4_many_body_qgp_and_r_to_R_schur": {
+        "kss_bound_1_over_4pi": 0.07957747,
+        "qgp_eta_over_s_viscosity_slack": 0.04042253,
+        "core_to_shell_admittance_r_sq": 0.03224214,
+        "core_to_shell_schur_blocking": 0.96775786,
+        "core_to_shell_schur_unity_err": 1.1102230246251565e-16
+      },
+      "phase11b_four_switches_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "shared_1d_to_8d_geometry": {
+        "y10_2pz_equatorial_nodal_pinch": 0.0,
+        "y20_3dz2_ring_to_lobe_ratio": -0.5,
+        "triple_8d_dimensions": {
+          "dirac_bispinor_c4_real_dim": 8,
+          "su3_color_fiber_2_plus_6_dim": 8,
+          "cotangent_phase_space_t_star_m4_dim": 8
+        }
+      },
+      "switch_1_horizon_and_superradiance": {
+        "gamma_nonrotating_horizon_absorption": 6.05583e-05,
+        "gamma_spinning_kerr_superradiant_growth": -2.18391e-05,
+        "superradiant_sign_flip_verified": true
+      },
+      "switch_2_cornell_halo_confinement": {
+        "creutz_confining_string_tension_sigma": 0.03246939,
+        "trace_cornell_2_coulomb_plus_halo": 0.0041235564,
+        "trace_cornell_3_with_su3_flag": 0.0043658469
+      },
+      "switch_3_open_lindblad_outflow": {
+        "pop_1s_ground_initial": 0.01,
+        "pop_1s_ground_final": 0.979183,
+        "pop_3d_excited_final": 0.004831,
+        "max_lindblad_trace_conservation_err": 6.661338147750939e-16,
+        "lindblad_variance_conservation_err": 0.0,
+        "var_retained_after_dissipation": 0.0017252318,
+        "var_radiated_entropy_slack": 0.001341847
+      },
+      "switch_4_many_body_qgp_and_r_to_R_schur": {
+        "kss_bound_1_over_4pi": 0.07957747,
+        "qgp_eta_over_s_viscosity_slack": 0.04042253,
+        "core_to_shell_admittance_r_sq": 0.57857926,
+        "core_to_shell_schur_blocking": 0.42142074,
+        "core_to_shell_schur_unity_err": 0.0
+      },
+      "phase11b_four_switches_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "shared_1d_to_8d_geometry": {
+        "y10_2pz_equatorial_nodal_pinch": 0.0,
+        "y20_3dz2_ring_to_lobe_ratio": -0.5,
+        "triple_8d_dimensions": {
+          "dirac_bispinor_c4_real_dim": 8,
+          "su3_color_fiber_2_plus_6_dim": 8,
+          "cotangent_phase_space_t_star_m4_dim": 8
+        }
+      },
+      "switch_1_horizon_and_superradiance": {
+        "gamma_nonrotating_horizon_absorption": 6.05583e-05,
+        "gamma_spinning_kerr_superradiant_growth": -2.18391e-05,
+        "superradiant_sign_flip_verified": true
+      },
+      "switch_2_cornell_halo_confinement": {
+        "creutz_confining_string_tension_sigma": 0.03792482,
+        "trace_cornell_2_coulomb_plus_halo": 0.0041696761,
+        "trace_cornell_3_with_su3_flag": 0.0044015405
+      },
+      "switch_3_open_lindblad_outflow": {
+        "pop_1s_ground_initial": 0.01,
+        "pop_1s_ground_final": 0.979183,
+        "pop_3d_excited_final": 0.004831,
+        "max_lindblad_trace_conservation_err": 6.661338147750939e-16,
+        "lindblad_variance_conservation_err": 0.0,
+        "var_retained_after_dissipation": 0.0018439123,
+        "var_radiated_entropy_slack": 0.001434154
+      },
+      "switch_4_many_body_qgp_and_r_to_R_schur": {
+        "kss_bound_1_over_4pi": 0.07957747,
+        "qgp_eta_over_s_viscosity_slack": 0.04042253,
+        "core_to_shell_admittance_r_sq": 0.19579771,
+        "core_to_shell_schur_blocking": 0.80420229,
+        "core_to_shell_schur_unity_err": 0.0
+      },
+      "phase11b_four_switches_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "shared_1d_to_8d_geometry": {
+        "y10_2pz_equatorial_nodal_pinch": 0.0,
+        "y20_3dz2_ring_to_lobe_ratio": -0.5,
+        "triple_8d_dimensions": {
+          "dirac_bispinor_c4_real_dim": 8,
+          "su3_color_fiber_2_plus_6_dim": 8,
+          "cotangent_phase_space_t_star_m4_dim": 8
+        }
+      },
+      "switch_1_horizon_and_superradiance": {
+        "gamma_nonrotating_horizon_absorption": 6.05583e-05,
+        "gamma_spinning_kerr_superradiant_growth": -2.18391e-05,
+        "superradiant_sign_flip_verified": true
+      },
+      "switch_2_cornell_halo_confinement": {
+        "creutz_confining_string_tension_sigma": 0.02285451,
+        "trace_cornell_2_coulomb_plus_halo": 0.0016571693,
+        "trace_cornell_3_with_su3_flag": 0.0018183221
+      },
+      "switch_3_open_lindblad_outflow": {
+        "pop_1s_ground_initial": 0.01,
+        "pop_1s_ground_final": 0.979183,
+        "pop_3d_excited_final": 0.004831,
+        "max_lindblad_trace_conservation_err": 6.661338147750939e-16,
+        "lindblad_variance_conservation_err": 0.0,
+        "var_retained_after_dissipation": 0.000582463,
+        "var_radiated_entropy_slack": 0.0004530268
+      },
+      "switch_4_many_body_qgp_and_r_to_R_schur": {
+        "kss_bound_1_over_4pi": 0.07957747,
+        "qgp_eta_over_s_viscosity_slack": 0.04042253,
+        "core_to_shell_admittance_r_sq": 0.50132138,
+        "core_to_shell_schur_blocking": 0.49867862,
+        "core_to_shell_schur_unity_err": 0.0
+      },
+      "phase11b_four_switches_verified": true
+    }
+  ],
+  "all_phase11b_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "6672f9152c1820528f77ea81f316fe60b93d7f07753d41910bb2e626855a3984"
+}

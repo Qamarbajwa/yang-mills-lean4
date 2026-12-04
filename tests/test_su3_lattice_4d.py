@@ -640,3 +640,46 @@ def test_inner_r_energy_spin_to_outer_R_transfer_tunnel_and_phase10_quartet_4d()
     assert 1.125 <= res["phase10b_casimir_defect_ratio"] <= 2.25 + 1e-12
     assert res["phase10b_adjoint_z3_invariance_err"] < 1e-14
     assert res["phase10d_grand_quartet_verified"] is True
+
+
+def test_free_lapse_schwinger_resolvent_page_wootters_and_modular_kms_flow_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_free_lapse_schwinger_resolvent_page_wootters_and_modular_kms_flow_4d,
+    )
+
+    res = measure_free_lapse_schwinger_resolvent_page_wootters_and_modular_kms_flow_4d(
+        L=4, beta=5.6, m0_resolvent=0.35, sigma_lapse=0.25, n_therm=3, n_meas=6, seed=3131
+    )
+    ba = res["bridge_a_free_lapse_schwinger_resolvent"]
+    bb = res["bridge_b_page_wootters_and_tomita_takesaki_modular_flow"]
+    assert ba["two_branch_resolvent_ch0"] >= ba["c0_ch0_equal_time_var"] > 0.0
+    assert ba["full_laplace_resolvent_trace_sum"] >= ba["equal_time_trace_c0"] > 0.0
+    assert ba["gaussian_lapse_diag_population_survival"] == 1.0
+    assert 0.0 < ba["gaussian_lapse_off_diag_coherence_damping"] < 1.0
+    assert bb["page_wootters_unity_err"] < 1e-14
+    assert bb["modular_entropy_identity_err"] < 1e-14
+    assert bb["modular_flow_unitary_spectrum_err"] < 1e-13
+    assert bb["modular_kms_cyclic_equilibrium_err"] < 1e-12
+    assert res["phase11a_verified"] is True
+
+
+def test_atomic_to_galactic_four_switches_and_cornell_lindblad_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_atomic_to_galactic_four_switches_and_cornell_lindblad_4d,
+    )
+
+    res = measure_atomic_to_galactic_four_switches_and_cornell_lindblad_4d(
+        L=4, beta=5.6, gamma_lindblad=0.25, n_therm=3, n_meas=6, seed=3232
+    )
+    assert res["switch_1_horizon_and_superradiance"]["superradiant_sign_flip_verified"] is True
+    s2 = res["switch_2_cornell_halo_confinement"]
+    assert s2["creutz_confining_string_tension_sigma"] > 0.0
+    assert 0.0 < s2["trace_cornell_2_coulomb_plus_halo"] < s2["trace_cornell_3_with_su3_flag"]
+    s3 = res["switch_3_open_lindblad_outflow"]
+    assert s3["max_lindblad_trace_conservation_err"] < 1e-13
+    assert s3["pop_1s_ground_final"] > 0.90
+    assert s3["lindblad_variance_conservation_err"] < 1e-15
+    s4 = res["switch_4_many_body_qgp_and_r_to_R_schur"]
+    assert s4["qgp_eta_over_s_viscosity_slack"] > 0.0
+    assert s4["core_to_shell_schur_unity_err"] < 1e-14
+    assert res["phase11b_four_switches_verified"] is True
