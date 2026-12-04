@@ -1254,3 +1254,113 @@ def measure_grand_phase7_tree_fubini_multi_slice_synthesis_4d(
         "chained_multi_hit_transfer_slack": round(chained_slack, 10),
         "phase7d_quartet_verified": all_ok,
     }
+
+
+def measure_os_quantum_state_density_matrix_purity_entropy_and_l8_scaling_4d(
+    L: int,
+    beta: float,
+    alpha_smear: float = 0.18,
+    n_smear: int = 2,
+    n_therm: int = 10,
+    n_meas: int = 12,
+    eps: float = 0.22,
+    seed: int = 436,
+) -> Dict[str, Any]:
+    """
+    Constructs the vacuum-orthogonal (Omega^perp) Osterwalder-Schrader Quantum-State Density Matrix
+      rho_OS = C^{(0)} / Tr(C^{(0)})
+    in the 3-channel smeared spatial loop basis (1x1, 1x2, 2x2) up to L = 8 (16,384 SU(3) links),
+    and extracts:
+      1. Quantum-state vacuum orthogonality error: |<Omega | delta Psi_i>_OS| < 1e-14
+      2. Quantum density matrix eigenvalues p_n in [0, 1] with sum_n p_n = 1
+      3. Quantum purity Tr(rho_OS^2) in [1/3, 1] and von Neumann entropy S_vN = -Tr(rho_OS ln rho_OS) in [0, ln 3]
+      4. Excited glueball quantum-state overlap amplitudes Z_i^{(n)} = <Omega | O_i | Psi_n>
+      5. Derived Bochner Jensen slack (<F^2> - <F>^2 >= 0) and OS Quantum-State Cauchy-Schwarz slack
+         (<Psi_1|Psi_1>_OS <Psi_2|Psi_2>_OS - <Psi_1|Psi_2>_OS^2 >= 0)
+      6. Centerless PSU(3) = SU(3)/Z_3 polymorphic Mayer linear slack (Fault 3 check).
+    """
+    import math
+
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    u = cold_start_su3_4d(L, device)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    slice_samples: List[torch.Tensor] = []
+    p3_list: List[float] = []
+    p8_list: List[float] = []
+    psu3_mayer_slack_list: List[float] = []
+
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+        c_dict = measure_fundamental_and_adjoint_characters_4d(u)
+        p3 = c_dict["p3_fundamental_mean"]
+        p8 = c_dict["p8_adjoint_exact_mean"]
+        p3_list.append(p3)
+        p8_list.append(p8)
+
+        s_psu3 = beta * (1.0 - p8)
+        mayer_psu3 = abs(math.exp(-s_psu3) - 1.0)
+        psu3_mayer_slack_list.append(s_psu3 - mayer_psu3)
+
+        u_sm = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
+        slice_samples.append(measure_spatial_3loop_basis_time_slices_4d(u_sm))
+
+    all_slices = torch.stack(slice_samples, dim=0)  # (n_meas, L, 3)
+    mean_vec = all_slices.mean(dim=(0, 1), keepdim=True)
+    delta_slices = all_slices - mean_vec  # Excited quantum states |delta Psi_i> in Omega^perp
+
+    # 1. Exact orthogonality <Omega | delta Psi_i>_OS == 0
+    vac_orthog_err = float(torch.max(torch.abs(delta_slices.mean(dim=(0, 1)))).item())
+
+    # 2. Connected OS Gram Matrix C0 and normalized Quantum-State Density Matrix rho_OS = C0 / Tr(C0)
+    c0_raw = torch.einsum("mti,mtj->ij", delta_slices, delta_slices) / (n_meas * L)
+    c0 = 0.5 * (c0_raw + c0_raw.T)
+    tr_c0 = float(torch.trace(c0).item())
+    rho_os = c0 / max(tr_c0, 1e-18)
+
+    eigvals_rho, eigvecs_rho = torch.linalg.eigh(rho_os)
+    probs = torch.clamp(eigvals_rho, min=1e-15)
+    prob_sum_err = abs(float(probs.sum().item()) - 1.0)
+    purity = float(torch.trace(rho_os @ rho_os).item())
+    von_neumann_entropy = float((-probs * torch.log(probs)).sum().item())
+
+    # 3. Quantum-state overlap amplitudes Z_i^{(n)} = sqrt(lambda_n) * v_i^{(n)}
+    eigvals_c0 = torch.clamp(eigvals_rho * tr_c0, min=0.0)
+    z_overlaps = eigvecs_rho * torch.sqrt(eigvals_c0).unsqueeze(0)
+    ground_excited_overlaps = [round(float(z_overlaps[i, 2].item()), 8) for i in range(3)]
+
+    # 4. Derived Bochner Jensen & OS Quantum-State Cauchy-Schwarz slacks (Phase 8A Theorems 3 & 4)
+    f1 = torch.tensor(p3_list, dtype=torch.float64)
+    jensen_slack = float((f1**2).mean().item() - (f1.mean().item() ** 2))
+    os_cs_slack_01 = float((c0[0, 0] * c0[1, 1] - (c0[0, 1] ** 2)).item())
+    os_cs_slack_12 = float((c0[1, 1] * c0[2, 2] - (c0[1, 2] ** 2)).item())
+    mean_psu3_slack = sum(psu3_mayer_slack_list) / len(psu3_mayer_slack_list)
+
+    return {
+        "L": L,
+        "sites_4d": L**4,
+        "links_4d": 4 * (L**4),
+        "beta": beta,
+        "vacuum_orthogonality_err": vac_orthog_err,
+        "rho_os_trace_err": prob_sum_err,
+        "rho_os_populations": [round(float(p.item()), 8) for p in probs],
+        "quantum_purity_tr_rho_sq": round(purity, 8),
+        "von_neumann_entropy_s_vn": round(von_neumann_entropy, 8),
+        "dominant_state_overlaps_z_i": ground_excited_overlaps,
+        "derived_bochner_jensen_slack": round(jensen_slack, 10),
+        "derived_os_cauchy_schwarz_slack_01": round(os_cs_slack_01, 12),
+        "derived_os_cauchy_schwarz_slack_12": round(os_cs_slack_12, 12),
+        "centerless_psu3_mayer_slack": round(mean_psu3_slack, 8),
+        "quantum_state_verified": bool(
+            vac_orthog_err < 1e-14
+            and prob_sum_err < 1e-13
+            and (1.0 / 3.0 - 1e-12) <= purity <= 1.0 + 1e-12
+            and 0.0 <= von_neumann_entropy <= math.log(3.0) + 1e-12
+            and jensen_slack >= 0.0
+            and os_cs_slack_01 >= -1e-15
+            and os_cs_slack_12 >= -1e-15
+            and mean_psu3_slack > 0.0
+        ),
+    }

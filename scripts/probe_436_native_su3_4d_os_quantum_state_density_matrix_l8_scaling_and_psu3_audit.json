@@ -1,0 +1,118 @@
+{
+  "probe_id": "probe_436_native_su3_4d_os_quantum_state_density_matrix_l8_scaling_and_psu3_audit",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DCompactGroupPolymorphicBochnerJensenAndCauchySchwarzBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 14.5245,
+  "os_quantum_state_l4_l6_l8_runs": [
+    {
+      "L": 4,
+      "sites_4d": 256,
+      "links_4d": 1024,
+      "beta": 2.5,
+      "vacuum_orthogonality_err": 1.2258712563569435e-16,
+      "rho_os_trace_err": 2.220446049250313e-16,
+      "rho_os_populations": [
+        0.00119126,
+        0.00833058,
+        0.99047816
+      ],
+      "quantum_purity_tr_rho_sq": 0.98111781,
+      "von_neumann_entropy_s_vn": 0.05738212,
+      "dominant_state_overlaps_z_i": [
+        0.05624927,
+        0.07725286,
+        0.07817117
+      ],
+      "derived_bochner_jensen_slack": 0.0023997742,
+      "derived_os_cauchy_schwarz_slack_01": 2.41927e-07,
+      "derived_os_cauchy_schwarz_slack_12": 9.90129e-07,
+      "centerless_psu3_mayer_slack": 1.2782691,
+      "quantum_state_verified": true
+    },
+    {
+      "L": 4,
+      "sites_4d": 256,
+      "links_4d": 1024,
+      "beta": 5.6,
+      "vacuum_orthogonality_err": 8.326672684688674e-17,
+      "rho_os_trace_err": 2.220446049250313e-16,
+      "rho_os_populations": [
+        0.00025328,
+        0.00735337,
+        0.99239335
+      ],
+      "quantum_purity_tr_rho_sq": 0.9848987,
+      "von_neumann_entropy_s_vn": 0.04579921,
+      "dominant_state_overlaps_z_i": [
+        0.01749861,
+        0.03354986,
+        0.05349776
+      ],
+      "derived_bochner_jensen_slack": 0.0008112943,
+      "derived_os_cauchy_schwarz_slack_01": 4.824e-09,
+      "derived_os_cauchy_schwarz_slack_12": 7.8791e-08,
+      "centerless_psu3_mayer_slack": 2.0874179,
+      "quantum_state_verified": true
+    },
+    {
+      "L": 6,
+      "sites_4d": 1296,
+      "links_4d": 5184,
+      "beta": 5.6,
+      "vacuum_orthogonality_err": 1.7208456881689927e-16,
+      "rho_os_trace_err": 1.1102230246251565e-16,
+      "rho_os_populations": [
+        9.167e-05,
+        0.00192167,
+        0.99798666
+      ],
+      "quantum_purity_tr_rho_sq": 0.99598107,
+      "von_neumann_entropy_s_vn": 0.01488281,
+      "dominant_state_overlaps_z_i": [
+        0.01641497,
+        0.03088027,
+        0.04944517
+      ],
+      "derived_bochner_jensen_slack": 0.0008908674,
+      "derived_os_cauchy_schwarz_slack_01": 8.43e-10,
+      "derived_os_cauchy_schwarz_slack_12": 1.5851e-08,
+      "centerless_psu3_mayer_slack": 1.84553117,
+      "quantum_state_verified": true
+    },
+    {
+      "L": 8,
+      "sites_4d": 4096,
+      "links_4d": 16384,
+      "beta": 5.6,
+      "vacuum_orthogonality_err": 1.9197606467476664e-16,
+      "rho_os_trace_err": 3.3306690738754696e-16,
+      "rho_os_populations": [
+        2.046e-05,
+        0.00064834,
+        0.9993312
+      ],
+      "quantum_purity_tr_rho_sq": 0.99866327,
+      "von_neumann_entropy_s_vn": 0.00564901,
+      "dominant_state_overlaps_z_i": [
+        0.01313063,
+        0.0247981,
+        0.04056892
+      ],
+      "derived_bochner_jensen_slack": 0.0007798377,
+      "derived_os_cauchy_schwarz_slack_01": 1.03e-10,
+      "derived_os_cauchy_schwarz_slack_12": 2.325e-09,
+      "centerless_psu3_mayer_slack": 1.34942411,
+      "quantum_state_verified": true
+    }
+  ],
+  "all_phase8a_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "03ae678f30418f3f04675b22adc23c0f82b453ab832758359fa897b1a085a0bd"
+}

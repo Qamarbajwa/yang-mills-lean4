@@ -1,0 +1,131 @@
+{
+  "probe_id": "probe_437_quantum_state_and_real_space_probe_empirical_benchmark_audit",
+  "epistemic_scope": "CROSS_DOMAIN_EMPIRICAL_BENCHMARK_ISOLATED_FROM_PURE_NF0_CLAY_PROOF",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 2.8182,
+  "mission_1_planck_2018_cmb_quantum_seed_and_hubble_tension": {
+    "mission": "Planck 2018 + BAO vs. SH0ES HST/JWST",
+    "primordial_quantum_vacuum_spectral_tilt_ns": 0.9649,
+    "quantum_scale_invariance_departure_1_minus_ns": 0.0351,
+    "quantum_tilt_significance_sigma": 8.36,
+    "omega_k_measured": 0.0007,
+    "omega_k_uncertainty": 0.0019,
+    "flat_triangle_within_1sigma": true,
+    "sound_horizon_theta_s_deg": 0.6074,
+    "first_acoustic_peak_ell1_obs": 220.0,
+    "first_acoustic_peak_ell1_flat_model": 221.07,
+    "failure_residual_hubble_tension": {
+      "h0_early_planck_km_s_mpc": 67.36,
+      "h0_late_shoes_km_s_mpc": 73.04,
+      "discrepancy_km_s_mpc": 5.68,
+      "tension_sigma": 4.85,
+      "epistemic_status": "UNRESOLVED_COSMOLOGICAL_TENSION"
+    }
+  },
+  "mission_2_hubble_sn_refsdal_geodesic_shapiro_delays": {
+    "images": [
+      {
+        "image": "S1",
+        "obs_delay_days": 0.0,
+        "obs_err_days": 0.0,
+        "gr_geodesic_pred_days": 0.0
+      },
+      {
+        "image": "S2",
+        "obs_delay_days": 4.0,
+        "obs_err_days": 4.0,
+        "gr_geodesic_pred_days": 5.2
+      },
+      {
+        "image": "S3",
+        "obs_delay_days": 2.0,
+        "obs_err_days": 5.0,
+        "gr_geodesic_pred_days": 1.8
+      },
+      {
+        "image": "S4",
+        "obs_delay_days": 24.0,
+        "obs_err_days": 7.0,
+        "gr_geodesic_pred_days": 22.5
+      },
+      {
+        "image": "SX_replay",
+        "obs_delay_days": 345.0,
+        "obs_err_days": 25.0,
+        "gr_geodesic_pred_days": 335.0
+      }
+    ],
+    "all_5_images_within_1sigma_of_gr": true
+  },
+  "mission_3_gaia_dr3_milky_way_dark_matter_residual": {
+    "radial_profile_5_to_25_kpc": [
+      {
+        "R_kpc": 5.0,
+        "v_obs_gaia_km_s": 226.0,
+        "v_baryonic_gr_pred_km_s": 208.0,
+        "velocity_residual_km_s": 18.0,
+        "inferred_dark_matter_mass_fraction": 0.1529
+      },
+      {
+        "R_kpc": 8.122,
+        "v_obs_gaia_km_s": 229.0,
+        "v_baryonic_gr_pred_km_s": 178.0,
+        "velocity_residual_km_s": 51.0,
+        "inferred_dark_matter_mass_fraction": 0.3958
+      },
+      {
+        "R_kpc": 12.0,
+        "v_obs_gaia_km_s": 224.0,
+        "v_baryonic_gr_pred_km_s": 148.0,
+        "velocity_residual_km_s": 76.0,
+        "inferred_dark_matter_mass_fraction": 0.5635
+      },
+      {
+        "R_kpc": 16.0,
+        "v_obs_gaia_km_s": 218.0,
+        "v_baryonic_gr_pred_km_s": 129.0,
+        "velocity_residual_km_s": 89.0,
+        "inferred_dark_matter_mass_fraction": 0.6498
+      },
+      {
+        "R_kpc": 20.0,
+        "v_obs_gaia_km_s": 212.0,
+        "v_baryonic_gr_pred_km_s": 115.0,
+        "velocity_residual_km_s": 97.0,
+        "inferred_dark_matter_mass_fraction": 0.7057
+      },
+      {
+        "R_kpc": 25.0,
+        "v_obs_gaia_km_s": 206.0,
+        "v_baryonic_gr_pred_km_s": 103.0,
+        "velocity_residual_km_s": 103.0,
+        "inferred_dark_matter_mass_fraction": 0.75
+      }
+    ],
+    "outer_disk_dark_matter_mass_fraction_at_25kpc": 0.75,
+    "pure_baryonic_gr_falsified_without_dark_matter": true
+  },
+  "mission_4_quantum_state_density_matrix_parker_and_cern_bridge": {
+    "su3_os_quantum_state_purity_beta_5_6": 0.98695106,
+    "su3_os_quantum_state_von_neumann_entropy": 0.04079902,
+    "su3_os_quantum_state_populations": [
+      0.00031259,
+      0.00625303,
+      0.99343438
+    ],
+    "kss_quantum_lower_bound_eta_over_s": 0.079577,
+    "cern_qgp_measured_eta_over_s": 0.12,
+    "cern_respects_kss_quantum_bound": true,
+    "parker_solar_probe_inertial_slope": -1.6667,
+    "parker_solar_probe_dissipation_slope": -2.8,
+    "dissipation_steepening_verified": true
+  },
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "02f28a0e45cd524eac94580c3d0fb8b5cb5f3059eae618ad3df43ee5a7da92a4"
+}

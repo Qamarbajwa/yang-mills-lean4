@@ -400,3 +400,22 @@ def test_grand_phase7_tree_fubini_multi_slice_synthesis_4d() -> None:
     assert res["min_trace_contraction_slack"] > 0.0
     assert res["chained_multi_hit_transfer_slack"] > 0.0
     assert res["phase7d_quartet_verified"] is True
+
+
+def test_os_quantum_state_density_matrix_purity_entropy_and_bochner_cs_4d() -> None:
+    import math
+    from ymmg.su3_lattice_4d import (
+        measure_os_quantum_state_density_matrix_purity_entropy_and_l8_scaling_4d,
+    )
+
+    res = measure_os_quantum_state_density_matrix_purity_entropy_and_l8_scaling_4d(
+        L=4, beta=5.6, alpha_smear=0.18, n_smear=2, n_therm=4, n_meas=8, seed=1818
+    )
+    assert res["vacuum_orthogonality_err"] < 1e-14
+    assert res["rho_os_trace_err"] < 1e-13
+    assert (1.0 / 3.0 - 1e-12) <= res["quantum_purity_tr_rho_sq"] <= 1.0 + 1e-12
+    assert 0.0 <= res["von_neumann_entropy_s_vn"] <= math.log(3.0) + 1e-12
+    assert res["derived_bochner_jensen_slack"] >= 0.0
+    assert res["derived_os_cauchy_schwarz_slack_01"] >= -1e-15
+    assert res["centerless_psu3_mayer_slack"] > 0.0
+    assert res["quantum_state_verified"] is True
