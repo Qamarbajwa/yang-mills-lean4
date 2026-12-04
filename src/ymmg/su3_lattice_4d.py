@@ -4955,3 +4955,242 @@ def measure_phase13b_balaban_small_large_field_peierls_and_schur_crossover_tare_
         },
         "phase13b_verified": all_ok,
     }
+
+
+def measure_phase13c_weierstrass_chordal_3sector_bch_and_equator_horizon_4d(
+    L_or_U: Any,
+    beta: float,
+    alpha_smear: float = 0.20,
+    n_smear: int = 2,
+    n_therm: int = 14,
+    n_meas: int = 6,
+    eps: float = 0.22,
+    seed: int = 461,
+) -> Dict[str, Any]:
+    """
+    Phase 13C (Quartet X, Part 3): Exact 3-Sector Weierstrass-Chordal Decomposition
+    (s_W = s_quad + s_det + s_chord), Pointwise Non-Negative BCH Remainder (delta_v_BCH = s_det + s_chord >= 0),
+    Schur-Weight Shift Law (w* = 1 + Cov(delta_V_BCH, S_quad) / Var(S_quad)), and
+    Equator Horizon Turning-Point Fraction f_equator(beta) = P(cos theta_a < 0) on 4D SU(3).
+
+    Accepts either an integer lattice size `L` (runs thermalized 4D SU(3) Metropolis + overrelaxation)
+    or a pre-existing 4D SU(3) gauge field tensor `U` of shape `(L, L, L, L, 4, 3, 3)`.
+    """
+    direct_cfg = isinstance(L_or_U, torch.Tensor)
+    if direct_cfg:
+        u = L_or_U
+        L = int(u.shape[0])
+        device = u.device
+        n_meas_eff = 1
+    else:
+        L = int(L_or_U)
+        assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+        torch.manual_seed(seed)
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        dtype_c = torch.complex128
+        eye3_init = torch.eye(3, dtype=dtype_c, device=device)
+
+        u = cold_start_su3_4d(L, device)
+        raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        mat = torch.complex(raw_r, raw_i)
+        herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+        tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+        h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3_init
+        kick_scale = 0.65 if beta < 5.0 else (0.30 if beta <= 6.0 else 0.18)
+        u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+        eps_eff = eps if beta < 5.0 else (0.18 if beta <= 6.0 else 0.12)
+        for _ in range(max(n_therm, 14)):
+            u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+        n_meas_eff = n_meas
+
+    eye3 = torch.eye(3, dtype=u.dtype, device=device)
+    Lh = L // 2
+
+    s_raw_blocks_all: List[torch.Tensor] = []
+    s_quad_blocks_all: List[torch.Tensor] = []
+    s_det_blocks_all: List[torch.Tensor] = []
+    s_chord_blocks_all: List[torch.Tensor] = []
+
+    max_3sector_err = 0.0
+    max_bch_err = 0.0
+    min_bch_val = float("inf")
+    max_bch_minus_sw = -float("inf")
+    max_sw_val = -float("inf")
+
+    sum_s_w = 0.0
+    sum_s_quad = 0.0
+    sum_s_det = 0.0
+    sum_s_chord = 0.0
+    total_plaqs = 0
+
+    equator_neg_eigs = 0
+    total_eigs = 0
+
+    for _ in range(n_meas_eff):
+        if not direct_cfg:
+            u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+            u_eval = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
+        else:
+            u_eval = u
+
+        sw_planes: List[torch.Tensor] = []
+        sq_planes: List[torch.Tensor] = []
+        sd_planes: List[torch.Tensor] = []
+        sc_planes: List[torch.Tensor] = []
+
+        for mu in range(4):
+            u_mu = u_eval[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = u_eval[..., nu, :, :]
+                plaq = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                tr_p = torch.diagonal(plaq, dim1=-2, dim2=-1).sum(dim=-1)
+                chi3 = tr_p.real / 3.0
+                im_tr3 = tr_p.imag / 3.0
+
+                # Exact Wilson action
+                s_w = beta * (1.0 - chi3)
+
+                # Sector 1: 8D traceless su(3) quadratic tangent
+                anti = 0.5 * (plaq - plaq.conj().transpose(-1, -2))
+                tr_anti = torch.diagonal(anti, dim1=-2, dim2=-1).sum(dim=-1)
+                x_p = anti - (tr_anti / 3.0)[..., None, None] * eye3
+                norm_x_sq = (x_p.abs() ** 2).sum(dim=(-2, -1))
+                s_quad = (beta / 6.0) * norm_x_sq
+
+                # Sector 2: 1D cubic determinant / Z3 center-harmonic mode
+                s_det = (beta / 2.0) * (im_tr3 ** 2)
+
+                # Sector 3: Compact quartic chordal curvature
+                herm_p = 0.5 * (plaq + plaq.conj().transpose(-1, -2))
+                diff_h = eye3 - herm_p
+                s_chord = (beta / 6.0) * (diff_h.abs() ** 2).sum(dim=(-2, -1))
+
+                # Pointwise exact identity & non-negativity checks
+                dv_bch = s_w - s_quad
+                s_sum = s_quad + s_det + s_chord
+                err_3sec = float((s_w - s_sum).abs().max().item())
+                err_bch = float((dv_bch - (s_det + s_chord)).abs().max().item())
+                max_3sector_err = max(max_3sector_err, err_3sec)
+                max_bch_err = max(max_bch_err, err_bch)
+                min_bch_val = min(min_bch_val, float(dv_bch.min().item()))
+                max_bch_minus_sw = max(max_bch_minus_sw, float((dv_bch - s_w).max().item()))
+                max_sw_val = max(max_sw_val, float(s_w.max().item()))
+
+                sum_s_w += float(s_w.sum().item())
+                sum_s_quad += float(s_quad.sum().item())
+                sum_s_det += float(s_det.sum().item())
+                sum_s_chord += float(s_chord.sum().item())
+                total_plaqs += int(s_w.numel())
+
+                # Exact Hermitian eigenvalues cos(theta_a) in [-1, 1] for Equator Horizon fraction
+                cos_eigs = torch.linalg.eigvalsh(herm_p)
+                equator_neg_eigs += int((cos_eigs < 0.0).sum().item())
+                total_eigs += int(cos_eigs.numel())
+
+                sw_planes.append(s_w)
+                sq_planes.append(s_quad)
+                sd_planes.append(s_det)
+                sc_planes.append(s_chord)
+
+        sw_site = torch.stack(sw_planes, dim=0).sum(dim=0)
+        sq_site = torch.stack(sq_planes, dim=0).sum(dim=0)
+        sd_site = torch.stack(sd_planes, dim=0).sum(dim=0)
+        sc_site = torch.stack(sc_planes, dim=0).sum(dim=0)
+
+        def block_sum_2pow4(arr: torch.Tensor) -> torch.Tensor:
+            return (
+                arr.reshape(Lh, 2, Lh, 2, Lh, 2, Lh, 2)
+                .permute(0, 2, 4, 6, 1, 3, 5, 7)
+                .reshape(Lh**4, 16)
+                .sum(dim=1)
+            )
+
+        s_raw_blocks_all.append(block_sum_2pow4(sw_site))
+        s_quad_blocks_all.append(block_sum_2pow4(sq_site))
+        s_det_blocks_all.append(block_sum_2pow4(sd_site))
+        s_chord_blocks_all.append(block_sum_2pow4(sc_site))
+
+    s_raw = torch.cat(s_raw_blocks_all, dim=0)
+    s_quad_all = torch.cat(s_quad_blocks_all, dim=0)
+    s_det_all = torch.cat(s_det_blocks_all, dim=0)
+    s_chord_all = torch.cat(s_chord_blocks_all, dim=0)
+    s_bch_all = s_det_all + s_chord_all
+
+    # Schur-weight shift law across 2^4 blocks: w* = 1 + Cov(S_det + S_chord, S_quad) / Var(S_quad)
+    ds = s_raw - s_raw.mean()
+    dq = s_quad_all - s_quad_all.mean()
+    dbch = s_bch_all - s_bch_all.mean()
+    ddet = s_det_all - s_det_all.mean()
+    dchord = s_chord_all - s_chord_all.mean()
+
+    var_s = float((ds**2).mean().item())
+    var_q = float((dq**2).mean().item())
+    cov_sq = float((ds * dq).mean().item())
+    cov_bch_q = float((dbch * dq).mean().item())
+    cov_det_q = float((ddet * dq).mean().item())
+    cov_chord_q = float((dchord * dq).mean().item())
+
+    w_star_direct = cov_sq / max(var_q, 1e-18)
+    w_star_shifted = 1.0 + cov_bch_q / max(var_q, 1e-18)
+    w_star_shift_err = abs(w_star_direct - w_star_shifted)
+
+    mean_s_w = sum_s_w / max(total_plaqs, 1)
+    mean_s_quad = sum_s_quad / max(total_plaqs, 1)
+    mean_s_det = sum_s_det / max(total_plaqs, 1)
+    mean_s_chord = sum_s_chord / max(total_plaqs, 1)
+    f_equator = equator_neg_eigs / max(total_eigs, 1)
+
+    rel_3sector_err = max_3sector_err / max(beta, 1.0)
+    rel_bch_err = max_bch_err / max(beta, 1.0)
+    pointwise_bch_nonneg_pass = bool(
+        min_bch_val >= -1e-13
+        and max_bch_minus_sw <= 1e-13
+        and max_sw_val <= 1.5 * beta + 1e-12
+    )
+    all_ok = bool(
+        rel_3sector_err <= 1e-14
+        and rel_bch_err <= 1e-14
+        and pointwise_bch_nonneg_pass
+        and w_star_shift_err <= 1e-13
+        and (0.0 <= f_equator <= 1.0)
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "weierstrass_3sector_decomposition": {
+            "mean_s_w_plaq": round(mean_s_w, 6),
+            "mean_s_quad_plaq": round(mean_s_quad, 6),
+            "mean_s_det_plaq": round(mean_s_det, 6),
+            "mean_s_chord_plaq": round(mean_s_chord, 6),
+            "frac_quad": round(mean_s_quad / max(mean_s_w, 1e-18), 6),
+            "frac_det": round(mean_s_det / max(mean_s_w, 1e-18), 6),
+            "frac_chord": round(mean_s_chord / max(mean_s_w, 1e-18), 6),
+            "weierstrass_3sector_identity_err": max_3sector_err,
+            "weierstrass_3sector_rel_beta_err": rel_3sector_err,
+            "bch_remainder_identity_err": max_bch_err,
+            "bch_remainder_rel_beta_err": rel_bch_err,
+            "min_pointwise_dv_bch": min_bch_val,
+            "max_pointwise_s_w": round(max_sw_val, 6),
+            "pointwise_bch_nonneg_pass": pointwise_bch_nonneg_pass,
+        },
+        "equator_horizon_and_schur_shift": {
+            "f_equator_cos_lt_0": round(f_equator, 6),
+            "w_star_direct": round(w_star_direct, 6),
+            "w_star_from_bch_shift": round(w_star_shifted, 6),
+            "w_star_shift_identity_err": w_star_shift_err,
+            "cov_bch_q_over_var_q": round(cov_bch_q / max(var_q, 1e-18), 6),
+            "cov_det_q_over_var_q": round(cov_det_q / max(var_q, 1e-18), 6),
+            "cov_chord_q_over_var_q": round(cov_chord_q / max(var_q, 1e-18), 6),
+            "var_s_raw_block": round(var_s, 8),
+            "var_s_quad_block": round(var_q, 8),
+        },
+        "phase13c_verified": all_ok,
+    }

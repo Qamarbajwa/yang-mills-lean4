@@ -1,0 +1,196 @@
+{
+  "probe_id": "probe_461_native_su3_4d_phase13c_weierstrass_chordal_3sector_bch_and_equator_horizon_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DWeierstrassChordalDecompositionNonNegativeBCHRemainderAndEquatorHorizonBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 19.7941,
+  "phase13c_runs": [
+    {
+      "L": 4,
+      "beta": 2.5,
+      "weierstrass_3sector_decomposition": {
+        "mean_s_w_plaq": 1.829175,
+        "mean_s_quad_plaq": 0.666795,
+        "mean_s_det_plaq": 0.030351,
+        "mean_s_chord_plaq": 1.132029,
+        "frac_quad": 0.364533,
+        "frac_det": 0.016592,
+        "frac_chord": 0.618874,
+        "weierstrass_3sector_identity_err": 3.1086244689504383e-15,
+        "weierstrass_3sector_rel_beta_err": 1.2434497875801752e-15,
+        "bch_remainder_identity_err": 2.6645352591003757e-15,
+        "bch_remainder_rel_beta_err": 1.0658141036401502e-15,
+        "min_pointwise_dv_bch": 0.0008722489567388955,
+        "max_pointwise_s_w": 3.491408,
+        "pointwise_bch_nonneg_pass": true
+      },
+      "equator_horizon_and_schur_shift": {
+        "f_equator_cos_lt_0": 0.355071,
+        "w_star_direct": -2.534125,
+        "w_star_from_bch_shift": -2.534125,
+        "w_star_shift_identity_err": 4.440892098500626e-16,
+        "cov_bch_q_over_var_q": -3.534125,
+        "cov_det_q_over_var_q": -0.195506,
+        "cov_chord_q_over_var_q": -3.338619,
+        "var_s_raw_block": 78.23473022,
+        "var_s_quad_block": 2.3638178
+      },
+      "phase13c_verified": true
+    },
+    {
+      "L": 4,
+      "beta": 5.6,
+      "weierstrass_3sector_decomposition": {
+        "mean_s_w_plaq": 1.457759,
+        "mean_s_quad_plaq": 1.064492,
+        "mean_s_det_plaq": 0.003697,
+        "mean_s_chord_plaq": 0.389569,
+        "frac_quad": 0.730225,
+        "frac_det": 0.002536,
+        "frac_chord": 0.267239,
+        "weierstrass_3sector_identity_err": 6.38378239159465e-15,
+        "weierstrass_3sector_rel_beta_err": 1.1399611413561877e-15,
+        "bch_remainder_identity_err": 6.3976601794024646e-15,
+        "bch_remainder_rel_beta_err": 1.1424393177504403e-15,
+        "min_pointwise_dv_bch": 0.00029051654076803907,
+        "max_pointwise_s_w": 6.179871,
+        "pointwise_bch_nonneg_pass": true
+      },
+      "equator_horizon_and_schur_shift": {
+        "f_equator_cos_lt_0": 0.016782,
+        "w_star_direct": 1.774952,
+        "w_star_from_bch_shift": 1.774952,
+        "w_star_shift_identity_err": 6.661338147750939e-16,
+        "cov_bch_q_over_var_q": 0.774952,
+        "cov_det_q_over_var_q": 0.01168,
+        "cov_chord_q_over_var_q": 0.763272,
+        "var_s_raw_block": 52.66769516,
+        "var_s_quad_block": 13.80364713
+      },
+      "phase13c_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "weierstrass_3sector_decomposition": {
+        "mean_s_w_plaq": 1.422445,
+        "mean_s_quad_plaq": 1.046204,
+        "mean_s_det_plaq": 0.003657,
+        "mean_s_chord_plaq": 0.372584,
+        "frac_quad": 0.735497,
+        "frac_det": 0.002571,
+        "frac_chord": 0.261932,
+        "weierstrass_3sector_identity_err": 5.828670879282072e-15,
+        "weierstrass_3sector_rel_beta_err": 1.0408340855860843e-15,
+        "bch_remainder_identity_err": 5.821731985378165e-15,
+        "bch_remainder_rel_beta_err": 1.039594997388958e-15,
+        "min_pointwise_dv_bch": 0.00019059920228281513,
+        "max_pointwise_s_w": 6.37785,
+        "pointwise_bch_nonneg_pass": true
+      },
+      "equator_horizon_and_schur_shift": {
+        "f_equator_cos_lt_0": 0.015546,
+        "w_star_direct": 1.898712,
+        "w_star_from_bch_shift": 1.898712,
+        "w_star_shift_identity_err": 2.220446049250313e-16,
+        "cov_bch_q_over_var_q": 0.898712,
+        "cov_det_q_over_var_q": 0.012776,
+        "cov_chord_q_over_var_q": 0.885936,
+        "var_s_raw_block": 124.14772618,
+        "var_s_quad_block": 31.74004902
+      },
+      "phase13c_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "weierstrass_3sector_decomposition": {
+        "mean_s_w_plaq": 1.434661,
+        "mean_s_quad_plaq": 1.075169,
+        "mean_s_det_plaq": 0.003283,
+        "mean_s_chord_plaq": 0.35621,
+        "frac_quad": 0.749424,
+        "frac_det": 0.002288,
+        "frac_chord": 0.248288,
+        "weierstrass_3sector_identity_err": 7.16093850883226e-15,
+        "weierstrass_3sector_rel_beta_err": 1.1934897514720433e-15,
+        "bch_remainder_identity_err": 7.129713486264677e-15,
+        "bch_remainder_rel_beta_err": 1.1882855810441129e-15,
+        "min_pointwise_dv_bch": 0.00011726180247068063,
+        "max_pointwise_s_w": 7.005011,
+        "pointwise_bch_nonneg_pass": true
+      },
+      "equator_horizon_and_schur_shift": {
+        "f_equator_cos_lt_0": 0.011963,
+        "w_star_direct": 1.865697,
+        "w_star_from_bch_shift": 1.865697,
+        "w_star_shift_identity_err": 2.220446049250313e-16,
+        "cov_bch_q_over_var_q": 0.865697,
+        "cov_det_q_over_var_q": 0.010557,
+        "cov_chord_q_over_var_q": 0.85514,
+        "var_s_raw_block": 112.39808911,
+        "var_s_quad_block": 29.87534194
+      },
+      "phase13c_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 8.0,
+      "weierstrass_3sector_decomposition": {
+        "mean_s_w_plaq": 1.068948,
+        "mean_s_quad_plaq": 0.912082,
+        "mean_s_det_plaq": 0.000807,
+        "mean_s_chord_plaq": 0.15606,
+        "frac_quad": 0.853252,
+        "frac_det": 0.000755,
+        "frac_chord": 0.145994,
+        "weierstrass_3sector_identity_err": 1.0658141036401503e-14,
+        "weierstrass_3sector_rel_beta_err": 1.3322676295501878e-15,
+        "bch_remainder_identity_err": 1.061650767297806e-14,
+        "bch_remainder_rel_beta_err": 1.3270634591222574e-15,
+        "min_pointwise_dv_bch": 2.4882488236979e-05,
+        "max_pointwise_s_w": 6.123025,
+        "pointwise_bch_nonneg_pass": true
+      },
+      "equator_horizon_and_schur_shift": {
+        "f_equator_cos_lt_0": 0.000217,
+        "w_star_direct": 1.404821,
+        "w_star_from_bch_shift": 1.404821,
+        "w_star_shift_identity_err": 2.220446049250313e-16,
+        "cov_bch_q_over_var_q": 0.404821,
+        "cov_det_q_over_var_q": 0.002925,
+        "cov_chord_q_over_var_q": 0.401896,
+        "var_s_raw_block": 61.56874698,
+        "var_s_quad_block": 30.59939127
+      },
+      "phase13c_verified": true
+    }
+  ],
+  "f_equator_progression": [
+    0.355071,
+    0.016782,
+    0.015546,
+    0.011963,
+    0.000217
+  ],
+  "w_star_progression": [
+    -2.534125,
+    1.774952,
+    1.898712,
+    1.865697,
+    1.404821
+  ],
+  "f_equator_monotone_decay": true,
+  "w_equator_sign_flip_and_convergence": true,
+  "all_phase13c_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "6536f80a624efda7faf70de177f70e9dac0ea8dabf54ccf105d742f49313250c"
+}

@@ -865,3 +865,32 @@ def test_40_phase13b_balaban_small_large_field_peierls_and_schur_crossover_tare_
     assert bp_s["peierls_partition_unity_err"] <= 1e-15
     assert bp_w["peierls_partition_unity_err"] <= 1e-15
     assert bp_w["f_large_field_peierls"] < bp_s["f_large_field_peierls"]
+
+
+def test_41_phase13c_weierstrass_chordal_3sector_bch_and_equator_horizon_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase13c_weierstrass_chordal_3sector_bch_and_equator_horizon_4d,
+    )
+
+    r_strong = measure_phase13c_weierstrass_chordal_3sector_bch_and_equator_horizon_4d(
+        L_or_U=4, beta=2.5, alpha_smear=0.20, n_smear=2, n_therm=8, n_meas=4, seed=4101
+    )
+    r_weak = measure_phase13c_weierstrass_chordal_3sector_bch_and_equator_horizon_4d(
+        L_or_U=4, beta=8.0, alpha_smear=0.20, n_smear=2, n_therm=8, n_meas=4, seed=4102
+    )
+    assert r_strong["phase13c_verified"] is True
+    assert r_weak["phase13c_verified"] is True
+    w_s = r_strong["weierstrass_3sector_decomposition"]
+    w_w = r_weak["weierstrass_3sector_decomposition"]
+    eq_s = r_strong["equator_horizon_and_schur_shift"]
+    eq_w = r_weak["equator_horizon_and_schur_shift"]
+    assert w_s["weierstrass_3sector_identity_err"] <= 1e-14
+    assert w_w["weierstrass_3sector_identity_err"] <= 1e-14
+    assert w_s["bch_remainder_identity_err"] <= 1e-14
+    assert w_w["bch_remainder_identity_err"] <= 1e-14
+    assert w_s["pointwise_bch_nonneg_pass"] is True
+    assert w_w["pointwise_bch_nonneg_pass"] is True
+    assert eq_s["w_star_shift_identity_err"] <= 1e-13
+    assert eq_w["w_star_shift_identity_err"] <= 1e-13
+    assert eq_w["f_equator_cos_lt_0"] < eq_s["f_equator_cos_lt_0"]
+    assert eq_w["w_star_direct"] > 1.0
