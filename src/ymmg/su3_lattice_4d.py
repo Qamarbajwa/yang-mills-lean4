@@ -3680,18 +3680,22 @@ def measure_mechanism1_bakry_emery_8d_cartan_flag_stiffness_and_5if_chain_4d(
     for _ in range(n_therm):
         u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
 
-    cartan_hess_samples: List[torch.Tensor] = []
-    flag_hess_samples: List[torch.Tensor] = []
+    cartan_energy_samples: List[torch.Tensor] = []
+    flag_energy_samples: List[torch.Tensor] = []
+    cartan_hess_means: List[float] = []
+    flag_hess_means: List[float] = []
+    max_frob_orth_err = 0.0
     plaq_all_samples: List[torch.Tensor] = []
     slice_3loop_samples: List[torch.Tensor] = []
 
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
     for _ in range(n_meas):
         u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
         u_sm = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
         slice_3loop_samples.append(measure_spatial_3loop_basis_time_slices_4d(u_sm))
 
-        c_hess_planes: List[torch.Tensor] = []
-        f_hess_planes: List[torch.Tensor] = []
+        c_energy_planes: List[torch.Tensor] = []
+        f_energy_planes: List[torch.Tensor] = []
         p_real_planes: List[torch.Tensor] = []
 
         for mu in range(4):
@@ -3707,22 +3711,44 @@ def measure_mechanism1_bakry_emery_8d_cartan_flag_stiffness_and_5if_chain_4d(
                 p_real = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
                 p_real_planes.append(p_real)
 
-                hc = (beta / 3.0) * torch.diagonal(plaq @ t_cartan_sq_sum, dim1=-2, dim2=-1).real.sum(dim=-1) / 2.0
-                hf = (beta / 3.0) * torch.diagonal(plaq @ t_flag_sq_sum, dim1=-2, dim2=-1).real.sum(dim=-1) / 6.0
-                c_hess_planes.append(hc)
-                f_hess_planes.append(hf)
+                # Exact algebraic Casimir Wilson action Hessian (per-direction)
+                hc_alg = (beta / 3.0) * torch.diagonal(plaq @ t_cartan_sq_sum, dim1=-2, dim2=-1).real.sum(dim=-1) / 2.0
+                hf_alg = (beta / 3.0) * torch.diagonal(plaq @ t_flag_sq_sum, dim1=-2, dim2=-1).real.sum(dim=-1) / 6.0
+                cartan_hess_means.append(float(hc_alg.mean().item()))
+                flag_hess_means.append(float(hf_alg.mean().item()))
 
-        cartan_hess_samples.append(torch.stack(c_hess_planes, dim=0).mean(dim=(0, 2, 3, 4)))
-        flag_hess_samples.append(torch.stack(f_hess_planes, dim=0).mean(dim=(0, 2, 3, 4)))
+                # True orthogonal Lie-algebra projection X_P = X_{t^2} + X_{m^6}
+                anti = 0.5 * (plaq - plaq.conj().transpose(-1, -2))
+                tr_anti = torch.diagonal(anti, dim1=-2, dim2=-1).sum(dim=-1)
+                x_p = anti - (tr_anti / 3.0)[..., None, None] * eye3
+                x_t2 = torch.diag_embed(torch.diagonal(x_p, dim1=-2, dim2=-1))
+                x_m6 = x_p - x_t2
+
+                norm_p_sq = (x_p.abs() ** 2).sum(dim=(-2, -1))
+                norm_t2_sq = (x_t2.abs() ** 2).sum(dim=(-2, -1))
+                norm_m6_sq = (x_m6.abs() ** 2).sum(dim=(-2, -1))
+                frob_err = float(torch.max(torch.abs(norm_p_sq - (norm_t2_sq + norm_m6_sq))).item())
+                if frob_err > max_frob_orth_err:
+                    max_frob_orth_err = frob_err
+
+                c_energy_planes.append(norm_t2_sq)
+                f_energy_planes.append(norm_m6_sq)
+
+        # Site-averaged orthogonal energies f_{t^2}(x), f_{m^6}(x) across all L^4 sites
+        cartan_energy_samples.append(torch.stack(c_energy_planes, dim=0).mean(dim=0).reshape(-1))
+        flag_energy_samples.append(torch.stack(f_energy_planes, dim=0).mean(dim=0).reshape(-1))
         plaq_all_samples.append(torch.stack(p_real_planes, dim=0).reshape(-1))
 
-    f_cartan = torch.cat(cartan_hess_samples, dim=0)
-    f_flag = torch.cat(flag_hess_samples, dim=0)
-    mean_hess_cartan_per_dir = float(f_cartan.mean().item())
-    mean_hess_flag_per_dir = float(f_flag.mean().item())
+    f_cartan = torch.cat(cartan_energy_samples, dim=0)
+    f_flag = torch.cat(flag_energy_samples, dim=0)
+    mean_hess_cartan_per_dir = sum(cartan_hess_means) / len(cartan_hess_means)
+    mean_hess_flag_per_dir = sum(flag_hess_means) / len(flag_hess_means)
     bakry_emery_gamma2_flag = kappa_ricci_su3 + mean_hess_flag_per_dir
-    total_flag_6d_over_cartan_2d_stiffness_ratio = (6.0 * mean_hess_flag_per_dir) / max(
+    exact_algebraic_casimir_ratio = (6.0 * mean_hess_flag_per_dir) / max(
         2.0 * mean_hess_cartan_per_dir, 1e-18
+    )
+    empirical_mc_flag_to_cartan_ratio = float(f_flag.mean().item()) / max(
+        float(f_cartan.mean().item()), 1e-18
     )
 
     dc = f_cartan - f_cartan.mean()
@@ -3732,6 +3758,11 @@ def measure_mechanism1_bakry_emery_8d_cartan_flag_stiffness_and_5if_chain_4d(
     cov_cf = float((dc * df).mean().item())
     var_cartan_explained_by_flag = (cov_cf**2) / max(var_flag, 1e-18)
     var_schur_cartan_given_flag = var_cartan - var_cartan_explained_by_flag
+    r2_cartan_given_flag = var_cartan_explained_by_flag / max(var_cartan, 1e-18)
+    schur_blocking_ratio_cartan_given_flag = 1.0 - r2_cartan_given_flag
+    normalized_schur_unity_err = abs(
+        (r2_cartan_given_flag + schur_blocking_ratio_cartan_given_flag) - 1.0
+    )
     if1_schur_partition_err = abs(
         (var_cartan_explained_by_flag + var_schur_cartan_given_flag) - var_cartan
     )
@@ -3768,9 +3799,14 @@ def measure_mechanism1_bakry_emery_8d_cartan_flag_stiffness_and_5if_chain_4d(
 
     all_ok = bool(
         bakry_emery_gamma2_flag > kappa_ricci_su3 > 0.0
-        and abs(total_flag_6d_over_cartan_2d_stiffness_ratio - 3.0) < 1e-10
+        and abs(exact_algebraic_casimir_ratio - 3.0) < 1e-10
+        and max_frob_orth_err <= 1e-15
+        and empirical_mc_flag_to_cartan_ratio > 0.0
+        and (0.0 <= r2_cartan_given_flag < 0.99)
+        and (schur_blocking_ratio_cartan_given_flag > 0.01)
+        and normalized_schur_unity_err < 1e-15
         and if1_schur_partition_err < 1e-15
-        and (-1e-15 <= var_schur_cartan_given_flag <= var_cartan + 1e-15)
+        and (0.0 < var_schur_cartan_given_flag <= var_cartan + 1e-15)
         and if3_dissipative_conservation_err < 1e-15
         and (0.0 < var_dissipative_retained < var_state_0)
         and two_branch_resolvent >= var_state_0 > 0.0
@@ -3786,11 +3822,21 @@ def measure_mechanism1_bakry_emery_8d_cartan_flag_stiffness_and_5if_chain_4d(
             "mean_hessian_cartan_t2_per_dir": round(mean_hess_cartan_per_dir, 8),
             "mean_hessian_flag_m6_per_dir": round(mean_hess_flag_per_dir, 8),
             "bakry_emery_gamma2_flag_per_dir": round(bakry_emery_gamma2_flag, 8),
+            "exact_algebraic_casimir_ratio": round(exact_algebraic_casimir_ratio, 6),
             "total_6d_flag_over_2d_cartan_hessian_ratio": round(
-                total_flag_6d_over_cartan_2d_stiffness_ratio, 6
+                exact_algebraic_casimir_ratio, 6
             ),
+            "empirical_mc_flag_to_cartan_ratio": round(
+                empirical_mc_flag_to_cartan_ratio, 6
+            ),
+            "frobenius_orthogonality_err": max_frob_orth_err,
             "var_cartan_t2": round(var_cartan, 12),
             "var_schur_cartan_given_flag_m6": round(var_schur_cartan_given_flag, 12),
+            "r2_cartan_given_flag": round(r2_cartan_given_flag, 8),
+            "schur_blocking_ratio_cartan_given_flag": round(
+                schur_blocking_ratio_cartan_given_flag, 8
+            ),
+            "normalized_schur_unity_err": normalized_schur_unity_err,
             "if1_schur_partition_err": if1_schur_partition_err,
             "bakry_emery_8d_stiffness_trace": round(be_8d_stiffness_trace, 12),
         },
@@ -3956,12 +4002,22 @@ def measure_if1_cartan_given_flag_schur_weyl_log_barrier_and_lsi_stiffness_4d(
     """
     torch.manual_seed(seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    # Warm initialization: seeded non-identity su(3) kick so no link starts at the cold U = I_3 root wall
     u = cold_start_su3_4d(L, device)
-    for _ in range(n_therm):
+    raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    eye3 = torch.eye(3, dtype=torch.complex128, device=device)
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    u = torch.linalg.matrix_exp(1j * 0.65 * h_su3) @ u
+
+    for _ in range(max(n_therm, 8)):
         u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
 
-    min_weyl_log_barrier_curv = float("inf")
-    mean_weyl_log_barrier_list: List[float] = []
+    kappa_samples_list: List[torch.Tensor] = []
 
     for _ in range(n_meas):
         u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
@@ -3974,10 +4030,14 @@ def measure_if1_cartan_given_flag_schur_weyl_log_barrier_and_lsi_stiffness_4d(
         s31 = torch.clamp(torch.sin(0.5 * (t3 - t1)) ** 2, min=1e-12)
 
         kappa_weyl = 0.25 * ((1.0 / s12) + (1.0 / s23) + (1.0 / s31))
-        min_weyl_log_barrier_curv = min(
-            min_weyl_log_barrier_curv, float(torch.min(kappa_weyl).item())
-        )
-        mean_weyl_log_barrier_list.append(float(torch.mean(kappa_weyl).item()))
+        kappa_samples_list.append(kappa_weyl.reshape(-1))
+
+    kappa_all = torch.cat(kappa_samples_list, dim=0)
+    min_weyl_log_barrier_curv = float(torch.min(kappa_all).item())
+    p10_weyl_curv = float(torch.quantile(kappa_all, 0.10).item())
+    median_p50_weyl_curv = float(torch.quantile(kappa_all, 0.50).item())
+    p90_weyl_curv = float(torch.quantile(kappa_all, 0.90).item())
+    mean_weyl_curv = float(torch.mean(kappa_all).item())
 
     p11c = measure_mechanism1_bakry_emery_8d_cartan_flag_stiffness_and_5if_chain_4d(
         L=L,
@@ -3993,14 +4053,13 @@ def measure_if1_cartan_given_flag_schur_weyl_log_barrier_and_lsi_stiffness_4d(
     )
     if1 = p11c["if1_8d_bakry_emery_cartan_flag_stiffness"]
     var_cartan = if1["var_cartan_t2"]
-    var_schur_cartan = max(0.0, if1["var_schur_cartan_given_flag_m6"])
-    var_explained_cartan = max(0.0, var_cartan - var_schur_cartan)
+    var_schur_cartan = if1["var_schur_cartan_given_flag_m6"]
     be_8d_trace = if1["bakry_emery_8d_stiffness_trace"]
     var_flag = max(0.0, (4.0 / 3.0) * be_8d_trace - var_cartan)
 
-    admittance_t2_given_m6 = var_explained_cartan / max(var_cartan, 1e-18)
-    schur_ratio_t2_given_m6 = var_schur_cartan / max(var_cartan, 1e-18)
-    normalized_schur_unity_err = abs((admittance_t2_given_m6 + schur_ratio_t2_given_m6) - 1.0)
+    admittance_t2_given_m6 = if1["r2_cartan_given_flag"]
+    schur_ratio_t2_given_m6 = if1["schur_blocking_ratio_cartan_given_flag"]
+    normalized_schur_unity_err = if1["normalized_schur_unity_err"]
 
     casimir_3to1_stiffness = (1.0 / 3.0) * var_cartan + 1.0 * var_flag
     four_thirds_be_trace = (4.0 / 3.0) * be_8d_trace
@@ -4010,17 +4069,18 @@ def measure_if1_cartan_given_flag_schur_weyl_log_barrier_and_lsi_stiffness_4d(
     dirichlet_gap_slack = (1.0 - (q_lsi**2)) * var_flag
     if1_lsi_functional = be_8d_trace + casimir_3to1_stiffness + dirichlet_gap_slack
 
-    mean_weyl_curv = sum(mean_weyl_log_barrier_list) / len(mean_weyl_log_barrier_list)
-
     all_ok = bool(
         min_weyl_log_barrier_curv >= 0.75 - 1e-12
-        and mean_weyl_curv > 1.0
+        and (1.0 < mean_weyl_curv < 1.0e4)
+        and (0.75 <= p10_weyl_curv <= median_p50_weyl_curv <= p90_weyl_curv)
+        and if1["frobenius_orthogonality_err"] <= 1e-15
         and normalized_schur_unity_err < 1e-14
-        and (0.0 <= admittance_t2_given_m6 <= 1.0 + 1e-14)
-        and (0.0 <= schur_ratio_t2_given_m6 <= 1.0 + 1e-14)
+        and (0.0 <= admittance_t2_given_m6 < 0.99)
+        and (schur_ratio_t2_given_m6 > 0.01)
         and casimir_upper_bound_slack >= -1e-15
         and if1_lsi_functional >= be_8d_trace >= 0.0
-        and abs(if1["total_6d_flag_over_2d_cartan_hessian_ratio"] - 3.0) < 1e-10
+        and abs(if1["exact_algebraic_casimir_ratio"] - 3.0) < 1e-10
+        and if1["empirical_mc_flag_to_cartan_ratio"] > 0.0
         and p11c["phase11c_mechanism1_and_5if_verified"]
     )
 
@@ -4029,15 +4089,23 @@ def measure_if1_cartan_given_flag_schur_weyl_log_barrier_and_lsi_stiffness_4d(
         "beta": beta,
         "weyl_vandermonde_log_barrier_repulsion": {
             "theoretical_min_bound_3_over_4": 0.75,
+            "min_kappa_weyl": round(min_weyl_log_barrier_curv, 8),
             "empirical_pointwise_min_weyl_curv": round(min_weyl_log_barrier_curv, 8),
+            "p10_kappa_weyl": round(p10_weyl_curv, 6),
+            "median_p50_kappa_weyl": round(median_p50_weyl_curv, 6),
+            "p90_kappa_weyl": round(p90_weyl_curv, 6),
+            "mean_kappa_weyl": round(mean_weyl_curv, 6),
             "empirical_mean_weyl_log_curv": round(mean_weyl_curv, 6),
         },
         "normalized_cartan_given_flag_schur_split": {
+            "frobenius_orthogonality_err": if1["frobenius_orthogonality_err"],
             "admittance_ratio_t2_given_m6": round(admittance_t2_given_m6, 8),
             "schur_blocking_ratio_t2_given_m6": round(schur_ratio_t2_given_m6, 8),
             "normalized_schur_unity_err": normalized_schur_unity_err,
         },
         "casimir_3to1_and_log_sobolev_stiffness": {
+            "exact_algebraic_casimir_ratio": if1["exact_algebraic_casimir_ratio"],
+            "empirical_mc_flag_to_cartan_ratio": if1["empirical_mc_flag_to_cartan_ratio"],
             "flag_6d_over_cartan_2d_hessian_ratio": if1[
                 "total_6d_flag_over_2d_cartan_hessian_ratio"
             ],

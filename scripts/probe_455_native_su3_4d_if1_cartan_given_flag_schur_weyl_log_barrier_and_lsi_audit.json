@@ -6,27 +6,35 @@
   "imports_src_ymmg_su3_lattice_4d": true,
   "device": "cuda",
   "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
-  "elapsed_seconds": 35.9904,
+  "elapsed_seconds": 57.209,
   "phase12a_if1_runs": [
     {
       "L": 4,
       "beta": 2.5,
       "weyl_vandermonde_log_barrier_repulsion": {
         "theoretical_min_bound_3_over_4": 0.75,
-        "empirical_pointwise_min_weyl_curv": 1.1006979,
-        "empirical_mean_weyl_log_curv": 1464843761.616512
+        "min_kappa_weyl": 1.00064009,
+        "empirical_pointwise_min_weyl_curv": 1.00064009,
+        "p10_kappa_weyl": 1.093503,
+        "median_p50_kappa_weyl": 1.667157,
+        "p90_kappa_weyl": 4.125035,
+        "mean_kappa_weyl": 2.537169,
+        "empirical_mean_weyl_log_curv": 2.537169
       },
       "normalized_cartan_given_flag_schur_split": {
-        "admittance_ratio_t2_given_m6": 1.0,
-        "schur_blocking_ratio_t2_given_m6": 0.0,
+        "frobenius_orthogonality_err": 4.440892098500626e-16,
+        "admittance_ratio_t2_given_m6": 0.02012515,
+        "schur_blocking_ratio_t2_given_m6": 0.97987485,
         "normalized_schur_unity_err": 0.0
       },
       "casimir_3to1_and_log_sobolev_stiffness": {
+        "exact_algebraic_casimir_ratio": 3.0,
+        "empirical_mc_flag_to_cartan_ratio": 3.008643,
         "flag_6d_over_cartan_2d_hessian_ratio": 3.0,
-        "bakry_emery_8d_stiffness_trace": 0.000536618335,
-        "casimir_3to1_weighted_stiffness": 0.000476994075,
-        "casimir_upper_bound_slack": 0.000238497038,
-        "if1_log_sobolev_stiffness_functional": 0.00116375432
+        "bakry_emery_8d_stiffness_trace": 0.036608428939,
+        "casimir_3to1_weighted_stiffness": 0.041378329455,
+        "casimir_upper_bound_slack": 0.00743290913,
+        "if1_log_sobolev_stiffness_functional": 0.093793036719
       },
       "phase12a_if1_lsi_verified": true
     },
@@ -35,20 +43,28 @@
       "beta": 5.6,
       "weyl_vandermonde_log_barrier_repulsion": {
         "theoretical_min_bound_3_over_4": 0.75,
-        "empirical_pointwise_min_weyl_curv": 2.42592855,
-        "empirical_mean_weyl_log_curv": 70166015647.96207
+        "min_kappa_weyl": 1.0000932,
+        "empirical_pointwise_min_weyl_curv": 1.0000932,
+        "p10_kappa_weyl": 1.139203,
+        "median_p50_kappa_weyl": 1.842423,
+        "p90_kappa_weyl": 4.624258,
+        "mean_kappa_weyl": 2.758759,
+        "empirical_mean_weyl_log_curv": 2.758759
       },
       "normalized_cartan_given_flag_schur_split": {
-        "admittance_ratio_t2_given_m6": 1.0,
-        "schur_blocking_ratio_t2_given_m6": 0.0,
+        "frobenius_orthogonality_err": 4.440892098500626e-16,
+        "admittance_ratio_t2_given_m6": 0.16207674,
+        "schur_blocking_ratio_t2_given_m6": 0.83792326,
         "normalized_schur_unity_err": 0.0
       },
       "casimir_3to1_and_log_sobolev_stiffness": {
+        "exact_algebraic_casimir_ratio": 3.0,
+        "empirical_mc_flag_to_cartan_ratio": 3.031045,
         "flag_6d_over_cartan_2d_hessian_ratio": 3.0,
-        "bakry_emery_8d_stiffness_trace": 0.000403733444,
-        "casimir_3to1_weighted_stiffness": 0.000358874173,
-        "casimir_upper_bound_slack": 0.000179437086,
-        "if1_log_sobolev_stiffness_functional": 0.000911789556
+        "bakry_emery_8d_stiffness_trace": 0.012206509206,
+        "casimir_3to1_weighted_stiffness": 0.014145556419,
+        "casimir_upper_bound_slack": 0.00212978918933,
+        "if1_log_sobolev_stiffness_functional": 0.033602140606
       },
       "phase12a_if1_lsi_verified": true
     },
@@ -57,20 +73,28 @@
       "beta": 5.6,
       "weyl_vandermonde_log_barrier_repulsion": {
         "theoretical_min_bound_3_over_4": 0.75,
-        "empirical_pointwise_min_weyl_curv": 2.18745467,
-        "empirical_mean_weyl_log_curv": 69212962988.15536
+        "min_kappa_weyl": 1.00028519,
+        "empirical_pointwise_min_weyl_curv": 1.00028519,
+        "p10_kappa_weyl": 1.137673,
+        "median_p50_kappa_weyl": 1.850256,
+        "p90_kappa_weyl": 4.781679,
+        "mean_kappa_weyl": 2.991981,
+        "empirical_mean_weyl_log_curv": 2.991981
       },
       "normalized_cartan_given_flag_schur_split": {
-        "admittance_ratio_t2_given_m6": 1.0,
-        "schur_blocking_ratio_t2_given_m6": 0.0,
+        "frobenius_orthogonality_err": 4.440892098500626e-16,
+        "admittance_ratio_t2_given_m6": 0.10160667,
+        "schur_blocking_ratio_t2_given_m6": 0.89839333,
         "normalized_schur_unity_err": 0.0
       },
       "casimir_3to1_and_log_sobolev_stiffness": {
+        "exact_algebraic_casimir_ratio": 3.0,
+        "empirical_mc_flag_to_cartan_ratio": 3.056933,
         "flag_6d_over_cartan_2d_hessian_ratio": 3.0,
-        "bakry_emery_8d_stiffness_trace": 0.000498798766,
-        "casimir_3to1_weighted_stiffness": 0.000443376681,
-        "casimir_upper_bound_slack": 0.00022168834,
-        "if1_log_sobolev_stiffness_functional": 0.001126184973
+        "bakry_emery_8d_stiffness_trace": 0.01385467343,
+        "casimir_3to1_weighted_stiffness": 0.01604116921,
+        "casimir_upper_bound_slack": 0.00243172869667,
+        "if1_log_sobolev_stiffness_functional": 0.038099543708
       },
       "phase12a_if1_lsi_verified": true
     },
@@ -79,20 +103,28 @@
       "beta": 6.0,
       "weyl_vandermonde_log_barrier_repulsion": {
         "theoretical_min_bound_3_over_4": 0.75,
-        "empirical_pointwise_min_weyl_curv": 2.69740242,
-        "empirical_mean_weyl_log_curv": 138633728054.4306
+        "min_kappa_weyl": 1.00000106,
+        "empirical_pointwise_min_weyl_curv": 1.00000106,
+        "p10_kappa_weyl": 1.150199,
+        "median_p50_kappa_weyl": 1.889987,
+        "p90_kappa_weyl": 5.014514,
+        "mean_kappa_weyl": 3.250457,
+        "empirical_mean_weyl_log_curv": 3.250457
       },
       "normalized_cartan_given_flag_schur_split": {
-        "admittance_ratio_t2_given_m6": 1.0,
-        "schur_blocking_ratio_t2_given_m6": 0.0,
+        "frobenius_orthogonality_err": 4.440892098500626e-16,
+        "admittance_ratio_t2_given_m6": 0.09183548,
+        "schur_blocking_ratio_t2_given_m6": 0.90816452,
         "normalized_schur_unity_err": 0.0
       },
       "casimir_3to1_and_log_sobolev_stiffness": {
+        "exact_algebraic_casimir_ratio": 3.0,
+        "empirical_mc_flag_to_cartan_ratio": 2.990583,
         "flag_6d_over_cartan_2d_hessian_ratio": 3.0,
-        "bakry_emery_8d_stiffness_trace": 0.000300744573,
-        "casimir_3to1_weighted_stiffness": 0.000267328509,
-        "casimir_upper_bound_slack": 0.00013366425467,
-        "if1_log_sobolev_stiffness_functional": 0.000682353896
+        "bakry_emery_8d_stiffness_trace": 0.010307326518,
+        "casimir_3to1_weighted_stiffness": 0.012008731775,
+        "casimir_upper_bound_slack": 0.00173437024867,
+        "if1_log_sobolev_stiffness_functional": 0.028666621854
       },
       "phase12a_if1_lsi_verified": true
     }
@@ -104,5 +136,5 @@
     "phaseCContinuumR4WightmanMassGapReconstructionProved": false
   },
   "status": "PASS",
-  "sha256_receipt": "0bb80cd32876cb20d9639de64ff462cd9b4979b904e918fc445cdf440a5d7975"
+  "sha256_receipt": "a840b7cfe4a29de7e1ad8c7325bd86503572a9bcc9be96d9d410536ef5abda9b"
 }

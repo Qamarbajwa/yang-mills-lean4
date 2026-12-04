@@ -65,10 +65,10 @@ def run_probe_455() -> Dict[str, Any]:
         lsi = res["casimir_3to1_and_log_sobolev_stiffness"]
         print(
             f"[Probe 455] L={L} beta={beta:.1f} | "
-            f"min_kappa_Weyl={wb['empirical_pointwise_min_weyl_curv']:.4f} (>=0.75) | "
-            f"mean_kappa_Weyl={wb['empirical_mean_weyl_log_curv']:.2f} | "
-            f"Schur_err={sc['normalized_schur_unity_err']:.2e} | "
-            f"6D/2D={lsi['flag_6d_over_cartan_2d_hessian_ratio']:.4f}x | "
+            f"min_kW={wb['min_kappa_weyl']:.4f} p50={wb['median_p50_kappa_weyl']:.2f} mean={wb['mean_kappa_weyl']:.2f} | "
+            f"emp6D/2D={lsi['empirical_mc_flag_to_cartan_ratio']:.4f}x | "
+            f"R2={sc['admittance_ratio_t2_given_m6']:.4f} Schur={sc['schur_blocking_ratio_t2_given_m6']:.4f} | "
+            f"frob_err={sc['frobenius_orthogonality_err']:.2e} | "
             f"PASS={res['phase12a_if1_lsi_verified']}"
         )
         runs.append(res)

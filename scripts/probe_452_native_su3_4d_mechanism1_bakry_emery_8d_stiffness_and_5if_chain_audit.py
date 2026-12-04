@@ -67,9 +67,10 @@ def run_probe_452() -> Dict[str, Any]:
         if5 = res["if5_non_triviality_and_casimir_9_4"]
         print(
             f"[L={L}, beta={beta:.1f}] BE_gamma2={if1['bakry_emery_gamma2_flag_per_dir']:.4f} | "
-            f"6D/2D={if1['total_6d_flag_over_2d_cartan_hessian_ratio']:.4f}x | "
-            f"q_diss={if3['contraction_factor_q_diss']:.4f} | "
-            f"k4={if5['connected_4pt_cumulant_k4']:.2e} | "
+            f"alg6D/2D={if1['exact_algebraic_casimir_ratio']:.4f}x | "
+            f"emp6D/2D={if1['empirical_mc_flag_to_cartan_ratio']:.4f}x | "
+            f"R2={if1['r2_cartan_given_flag']:.4f} | Schur={if1['schur_blocking_ratio_cartan_given_flag']:.4f} | "
+            f"frob_err={if1['frobenius_orthogonality_err']:.2e} | "
             f"PASS={res['phase11c_mechanism1_and_5if_verified']}"
         )
 

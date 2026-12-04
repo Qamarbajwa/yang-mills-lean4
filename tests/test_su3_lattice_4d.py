@@ -741,10 +741,15 @@ def test_if1_cartan_given_flag_schur_weyl_log_barrier_and_lsi_stiffness_4d() -> 
     wb = res["weyl_vandermonde_log_barrier_repulsion"]
     sc = res["normalized_cartan_given_flag_schur_split"]
     lsi = res["casimir_3to1_and_log_sobolev_stiffness"]
-    assert wb["empirical_pointwise_min_weyl_curv"] >= 0.75 - 1e-12
-    assert wb["empirical_mean_weyl_log_curv"] > 1.0
+    assert wb["min_kappa_weyl"] >= 0.75 - 1e-12
+    assert 1.0 < wb["mean_kappa_weyl"] < 1.0e4
+    assert 0.75 <= wb["p10_kappa_weyl"] <= wb["median_p50_kappa_weyl"] <= wb["p90_kappa_weyl"]
+    assert sc["frobenius_orthogonality_err"] <= 1e-15
     assert sc["normalized_schur_unity_err"] < 1e-14
-    assert abs(lsi["flag_6d_over_cartan_2d_hessian_ratio"] - 3.0) < 1e-10
+    assert 0.0 <= sc["admittance_ratio_t2_given_m6"] < 0.99
+    assert sc["schur_blocking_ratio_t2_given_m6"] > 0.01
+    assert abs(lsi["exact_algebraic_casimir_ratio"] - 3.0) < 1e-10
+    assert lsi["empirical_mc_flag_to_cartan_ratio"] > 0.0
     assert lsi["casimir_upper_bound_slack"] >= -1e-15
     assert lsi["if1_log_sobolev_stiffness_functional"] >= lsi["bakry_emery_8d_stiffness_trace"] >= 0.0
     assert res["phase12a_if1_lsi_verified"] is True
