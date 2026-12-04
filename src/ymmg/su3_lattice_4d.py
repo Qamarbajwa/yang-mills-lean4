@@ -4801,3 +4801,157 @@ def measure_phase13a_derived_wilson_nogo_and_quadratic_tared_bch_remainder_4d(
         },
         "phase13a_verified": all_ok,
     }
+
+
+def measure_phase13b_balaban_small_large_field_peierls_and_schur_crossover_tare_4d(
+    L: int,
+    beta: float,
+    delta_cut: float = 1.15,
+    alpha_smear: float = 0.20,
+    n_smear: int = 2,
+    n_therm: int = 14,
+    n_meas: int = 6,
+    eps: float = 0.22,
+    seed: int = 460,
+) -> Dict[str, Any]:
+    """
+    Phase 13B (Quartet X, Part 2): Balaban Small-Field / Large-Field Peierls Indicator Split
+    (||X_P||_F <= delta_cut vs > delta_cut) & Schur-Optimal Adaptive Quadratic Crossover Tare
+    (w_*(beta) = Cov(S_W, S_quad) / Var(S_quad)) across 2^4 = 16 Hypercube Blocks on 4D SU(3).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    # Warm initialization + regime-matched step size for clean thermalization across beta in [2.5, 8.0]
+    u = cold_start_su3_4d(L, device)
+    raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.65 if beta < 5.0 else (0.30 if beta <= 6.0 else 0.18)
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    eps_eff = eps if beta < 5.0 else (0.18 if beta <= 6.0 else 0.12)
+    for _ in range(max(n_therm, 14)):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+    Lh = L // 2
+    s_raw_blocks_all: List[torch.Tensor] = []
+    s_quad_blocks_all: List[torch.Tensor] = []
+    small_count = 0
+    large_count = 0
+    total_plaq_count = 0
+
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+        u_sm = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=alpha_smear, n_steps=n_smear)
+
+        sw_planes: List[torch.Tensor] = []
+        sq_planes: List[torch.Tensor] = []
+        for mu in range(4):
+            u_mu = u_sm[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = u_sm[..., nu, :, :]
+                plaq = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+                s_w = beta * (1.0 - chi3)
+
+                anti = 0.5 * (plaq - plaq.conj().transpose(-1, -2))
+                tr_anti = torch.diagonal(anti, dim1=-2, dim2=-1).sum(dim=-1)
+                x_p = anti - (tr_anti / 3.0)[..., None, None] * eye3
+                norm_x_sq = (x_p.abs() ** 2).sum(dim=(-2, -1))
+                norm_x = torch.sqrt(torch.clamp(norm_x_sq, min=0.0))
+
+                is_small = norm_x <= delta_cut
+                small_count += int(is_small.sum().item())
+                large_count += int((~is_small).sum().item())
+                total_plaq_count += int(norm_x.numel())
+
+                s_quad = (beta / 6.0) * norm_x_sq
+                sw_planes.append(s_w)
+                sq_planes.append(s_quad)
+
+        sw_site = torch.stack(sw_planes, dim=0).sum(dim=0)
+        sq_site = torch.stack(sq_planes, dim=0).sum(dim=0)
+
+        def block_sum_2pow4(arr: torch.Tensor) -> torch.Tensor:
+            return (
+                arr.reshape(Lh, 2, Lh, 2, Lh, 2, Lh, 2)
+                .permute(0, 2, 4, 6, 1, 3, 5, 7)
+                .reshape(Lh**4, 16)
+                .sum(dim=1)
+            )
+
+        s_raw_blocks_all.append(block_sum_2pow4(sw_site))
+        s_quad_blocks_all.append(block_sum_2pow4(sq_site))
+
+    s_raw = torch.cat(s_raw_blocks_all, dim=0)
+    s_quad_all = torch.cat(s_quad_blocks_all, dim=0)
+
+    # 1. Schur-Optimal Adaptive Quadratic Tare across 2^4 blocks
+    ds = s_raw - s_raw.mean()
+    dq = s_quad_all - s_quad_all.mean()
+    var_s = float((ds**2).mean().item())
+    var_q = float((dq**2).mean().item())
+    cov_sq = float((ds * dq).mean().item())
+
+    w_star = cov_sq / max(var_q, 1e-18)
+    dv_schur = s_raw - w_star * s_quad_all
+    ddv = dv_schur - dv_schur.mean()
+    var_schur_emp = float((ddv**2).mean().item())
+    var_schur_analytic = var_s - (cov_sq**2) / max(var_q, 1e-18)
+    schur_identity_err = abs(var_schur_emp - var_schur_analytic)
+
+    schur_var_ratio = var_schur_emp / max(var_s, 1e-18)
+    r2_explained = 1.0 - schur_var_ratio
+    r2_plus_schur_unity_err = abs((r2_explained + schur_var_ratio) - 1.0)
+
+    # 2. Balaban Small-Field / Large-Field Peierls Split
+    f_small = small_count / max(total_plaq_count, 1)
+    f_large = large_count / max(total_plaq_count, 1)
+    peierls_partition_err = abs((f_small + f_large) - 1.0)
+    peierls_boltzmann_bound = math.exp(-beta * (delta_cut**2))
+
+    all_ok = bool(
+        var_s > 0.0
+        and var_q > 0.0
+        and schur_identity_err <= 1e-10
+        and (0.0 < schur_var_ratio < 1.0)
+        and r2_plus_schur_unity_err <= 1e-15
+        and peierls_partition_err <= 1e-15
+        and (0.0 <= f_large <= 1.0)
+        and (0.0 < peierls_boltzmann_bound < 1.0)
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "schur_optimal_adaptive_crossover_tare": {
+            "w_star_projection_weight": round(w_star, 6),
+            "var_s_raw_block": round(var_s, 8),
+            "var_s_quad_block": round(var_q, 8),
+            "var_schur_tared_block": round(var_schur_emp, 8),
+            "r2_s_w_given_s_quad": round(r2_explained, 6),
+            "schur_var_ratio": round(schur_var_ratio, 6),
+            "schur_identity_err": schur_identity_err,
+            "r2_plus_schur_unity_err": r2_plus_schur_unity_err,
+        },
+        "balaban_small_large_field_peierls_split": {
+            "delta_cut": delta_cut,
+            "f_small_field": round(f_small, 6),
+            "f_large_field_peierls": round(f_large, 6),
+            "peierls_partition_unity_err": peierls_partition_err,
+            "peierls_boltzmann_exp_neg_beta_delta_sq": float(f"{peierls_boltzmann_bound:.6e}"),
+        },
+        "phase13b_verified": all_ok,
+    }

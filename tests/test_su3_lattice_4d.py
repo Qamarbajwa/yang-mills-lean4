@@ -839,3 +839,29 @@ def test_39_phase13a_derived_wilson_nogo_and_quadratic_tared_bch_remainder_4d() 
     assert q_w["tare_reconstruction_err"] <= 1e-13
     assert q_w["bch_over_raw_osc_ratio"] < 0.70
     assert q_w["bch_over_raw_osc_ratio"] < q_s["bch_over_raw_osc_ratio"]
+
+
+def test_40_phase13b_balaban_small_large_field_peierls_and_schur_crossover_tare_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase13b_balaban_small_large_field_peierls_and_schur_crossover_tare_4d,
+    )
+
+    r_strong = measure_phase13b_balaban_small_large_field_peierls_and_schur_crossover_tare_4d(
+        L=4, beta=2.5, delta_cut=1.15, alpha_smear=0.20, n_smear=2, n_therm=8, n_meas=4, seed=4001
+    )
+    r_weak = measure_phase13b_balaban_small_large_field_peierls_and_schur_crossover_tare_4d(
+        L=4, beta=8.0, delta_cut=1.15, alpha_smear=0.20, n_smear=2, n_therm=8, n_meas=4, seed=4002
+    )
+    assert r_strong["phase13b_verified"] is True
+    assert r_weak["phase13b_verified"] is True
+    sc_s = r_strong["schur_optimal_adaptive_crossover_tare"]
+    sc_w = r_weak["schur_optimal_adaptive_crossover_tare"]
+    bp_s = r_strong["balaban_small_large_field_peierls_split"]
+    bp_w = r_weak["balaban_small_large_field_peierls_split"]
+    assert 0.0 < sc_s["schur_var_ratio"] < 1.0
+    assert 0.0 < sc_w["schur_var_ratio"] < 1.0
+    assert sc_w["schur_var_ratio"] < sc_s["schur_var_ratio"]
+    assert sc_w["w_star_projection_weight"] > sc_s["w_star_projection_weight"]
+    assert bp_s["peierls_partition_unity_err"] <= 1e-15
+    assert bp_w["peierls_partition_unity_err"] <= 1e-15
+    assert bp_w["f_large_field_peierls"] < bp_s["f_large_field_peierls"]
