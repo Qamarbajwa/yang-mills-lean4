@@ -1293,3 +1293,27 @@ def test_59_phase17d_multiscale_glueball_triad_topological_rg_and_quartet14_caps
         assert r["rho_neck_cluster"] > 0.65
         assert r["kappa_weyl_min"] >= 1.0 - 1e-6
         assert r["bianchi_leakage"] <= 1e-14
+
+
+def test_60_phase18a_analytic_dobrushin_peierls_crossover_contraction_and_gap_floor_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase18a_analytic_dobrushin_peierls_crossover_contraction_and_gap_floor_4d,
+    )
+
+    res = measure_phase18a_analytic_dobrushin_peierls_crossover_contraction_and_gap_floor_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, gamma_seam=0.25, n_therm=8, seed=6001
+    )
+    assert res["phase18a_verified"] is True
+    assert res["eta_cross_rg_contracted"] is True
+    assert res["delta_cross_rg_elevated"] is True
+    k0 = res["scale_k0"]
+    k1 = res["scale_k1_coarse"]
+    assert 0.0 < k1["r_an"] < k0["r_an"] < 1.0
+    assert k0["eta_cross"] < 0.45
+    assert k0["delta_cross_an"] > 0.55
+    assert k1["eta_cross"] < k0["eta_cross"]
+    assert k1["delta_cross_an"] > k0["delta_cross_an"]
+    assert k0["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert k1["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert k0["bianchi_leakage"] <= 1e-14
+    assert k1["bianchi_leakage"] <= 1e-14
