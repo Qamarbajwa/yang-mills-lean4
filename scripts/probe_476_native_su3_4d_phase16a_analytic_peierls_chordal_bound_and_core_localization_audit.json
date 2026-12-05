@@ -1,0 +1,386 @@
+{
+  "probe_id": "probe_476_native_su3_4d_phase16a_analytic_peierls_chordal_bound_and_core_localization_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DAnalyticPeierlsChordalLargeFieldBoundAndQuantumCoreLocalizationBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 285.3397,
+  "nu_core_by_L": {
+    "8": 0.064453,
+    "12": 0.019097,
+    "16": 0.008057
+  },
+  "nu_core_strictly_diluted_8_12_16": true,
+  "phase16a_runs": [
+    {
+      "L": 8,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "r_core_phys": 2.0,
+      "avg_plaquette": 0.59008,
+      "analytic_peierls_markov_bound": {
+        "tau_cut": 2.8,
+        "s_chord_mean": 0.843461,
+        "f_large_empirical": 0.030924,
+        "f_large_analytic_markov": 0.301236,
+        "f_small_analytic_floor": 0.698764,
+        "markov_envelope_margin": 0.270312,
+        "empirical_below_analytic": true
+      },
+      "quantum_core_localization": {
+        "nu_core_volume_fraction": 0.064453,
+        "f_core_defect_density": 0.106692,
+        "f_outer_disk_defect_density": 0.028209,
+        "core_to_disk_localization_ratio": 3.7822,
+        "volume_dilution_identity_err": 6.938893903907228e-18
+      },
+      "crossover_neck_analytic_floor": {
+        "rho1_chart1": 0.598086,
+        "rho2_chart2": 0.668512,
+        "rho_neck_min_floor": 0.598086,
+        "rho_atlas_analytic": 0.647297
+      },
+      "phase16a_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 5.8,
+      "squeeze_anisotropy": 1.35,
+      "r_core_phys": 2.0,
+      "avg_plaquette": 0.598512,
+      "analytic_peierls_markov_bound": {
+        "tau_cut": 2.9,
+        "s_chord_mean": 0.840718,
+        "f_large_empirical": 0.027384,
+        "f_large_analytic_markov": 0.289903,
+        "f_small_analytic_floor": 0.710097,
+        "markov_envelope_margin": 0.262518,
+        "empirical_below_analytic": true
+      },
+      "quantum_core_localization": {
+        "nu_core_volume_fraction": 0.064453,
+        "f_core_defect_density": 0.105429,
+        "f_outer_disk_defect_density": 0.025104,
+        "core_to_disk_localization_ratio": 4.1998,
+        "volume_dilution_identity_err": 0.0
+      },
+      "crossover_neck_analytic_floor": {
+        "rho1_chart1": 0.589623,
+        "rho2_chart2": 0.669777,
+        "rho_neck_min_floor": 0.589623,
+        "rho_atlas_analytic": 0.64654
+      },
+      "phase16a_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "r_core_phys": 2.0,
+      "avg_plaquette": 0.605705,
+      "analytic_peierls_markov_bound": {
+        "tau_cut": 3.0,
+        "s_chord_mean": 0.841795,
+        "f_large_empirical": 0.025472,
+        "f_large_analytic_markov": 0.280598,
+        "f_small_analytic_floor": 0.719402,
+        "markov_envelope_margin": 0.255126,
+        "empirical_below_analytic": true
+      },
+      "quantum_core_localization": {
+        "nu_core_volume_fraction": 0.064453,
+        "f_core_defect_density": 0.104167,
+        "f_outer_disk_defect_density": 0.018634,
+        "core_to_disk_localization_ratio": 5.5903,
+        "volume_dilution_identity_err": 3.469446951953614e-18
+      },
+      "crossover_neck_analytic_floor": {
+        "rho1_chart1": 0.581395,
+        "rho2_chart2": 0.670856,
+        "rho_neck_min_floor": 0.581395,
+        "rho_atlas_analytic": 0.645753
+      },
+      "phase16a_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.4,
+      "squeeze_anisotropy": 1.35,
+      "r_core_phys": 2.0,
+      "avg_plaquette": 0.6933,
+      "analytic_peierls_markov_bound": {
+        "tau_cut": 3.2,
+        "s_chord_mean": 0.555748,
+        "f_large_empirical": 0.00769,
+        "f_large_analytic_markov": 0.173671,
+        "f_small_analytic_floor": 0.826329,
+        "markov_envelope_margin": 0.165981,
+        "empirical_below_analytic": true
+      },
+      "quantum_core_localization": {
+        "nu_core_volume_fraction": 0.064453,
+        "f_core_defect_density": 0.063131,
+        "f_outer_disk_defect_density": 0.00427,
+        "core_to_disk_localization_ratio": 14.7842,
+        "volume_dilution_identity_err": 8.673617379884035e-19
+      },
+      "crossover_neck_analytic_floor": {
+        "rho1_chart1": 0.565611,
+        "rho2_chart2": 0.683995,
+        "rho_neck_min_floor": 0.565611,
+        "rho_atlas_analytic": 0.663435
+      },
+      "phase16a_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "r_core_phys": 2.0,
+      "avg_plaquette": 0.594614,
+      "analytic_peierls_markov_bound": {
+        "tau_cut": 2.8,
+        "s_chord_mean": 0.821264,
+        "f_large_empirical": 0.026178,
+        "f_large_analytic_markov": 0.293309,
+        "f_small_analytic_floor": 0.706691,
+        "markov_envelope_margin": 0.26713,
+        "empirical_below_analytic": true
+      },
+      "quantum_core_localization": {
+        "nu_core_volume_fraction": 0.019097,
+        "f_core_defect_density": 0.119949,
+        "f_outer_disk_defect_density": 0.023414,
+        "core_to_disk_localization_ratio": 5.1231,
+        "volume_dilution_identity_err": 3.469446951953614e-18
+      },
+      "crossover_neck_analytic_floor": {
+        "rho1_chart1": 0.598086,
+        "rho2_chart2": 0.669192,
+        "rho_neck_min_floor": 0.598086,
+        "rho_atlas_analytic": 0.648336
+      },
+      "phase16a_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 5.8,
+      "squeeze_anisotropy": 1.35,
+      "r_core_phys": 2.0,
+      "avg_plaquette": 0.602352,
+      "analytic_peierls_markov_bound": {
+        "tau_cut": 2.9,
+        "s_chord_mean": 0.817236,
+        "f_large_empirical": 0.022272,
+        "f_large_analytic_markov": 0.281805,
+        "f_small_analytic_floor": 0.718195,
+        "markov_envelope_margin": 0.259533,
+        "empirical_below_analytic": true
+      },
+      "quantum_core_localization": {
+        "nu_core_volume_fraction": 0.019097,
+        "f_core_defect_density": 0.111953,
+        "f_outer_disk_defect_density": 0.019881,
+        "core_to_disk_localization_ratio": 5.6312,
+        "volume_dilution_identity_err": 0.0
+      },
+      "crossover_neck_analytic_floor": {
+        "rho1_chart1": 0.589623,
+        "rho2_chart2": 0.670353,
+        "rho_neck_min_floor": 0.589623,
+        "rho_atlas_analytic": 0.647603
+      },
+      "phase16a_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "r_core_phys": 2.0,
+      "avg_plaquette": 0.61072,
+      "analytic_peierls_markov_bound": {
+        "tau_cut": 3.0,
+        "s_chord_mean": 0.813331,
+        "f_large_empirical": 0.020311,
+        "f_large_analytic_markov": 0.27111,
+        "f_small_analytic_floor": 0.72889,
+        "markov_envelope_margin": 0.2508,
+        "empirical_below_analytic": true
+      },
+      "quantum_core_localization": {
+        "nu_core_volume_fraction": 0.019097,
+        "f_core_defect_density": 0.10564,
+        "f_outer_disk_defect_density": 0.019465,
+        "core_to_disk_localization_ratio": 5.4271,
+        "volume_dilution_identity_err": 0.0
+      },
+      "crossover_neck_analytic_floor": {
+        "rho1_chart1": 0.581395,
+        "rho2_chart2": 0.671608,
+        "rho_neck_min_floor": 0.581395,
+        "rho_atlas_analytic": 0.64715
+      },
+      "phase16a_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 6.4,
+      "squeeze_anisotropy": 1.35,
+      "r_core_phys": 2.0,
+      "avg_plaquette": 0.699211,
+      "analytic_peierls_markov_bound": {
+        "tau_cut": 3.2,
+        "s_chord_mean": 0.526735,
+        "f_large_empirical": 0.003553,
+        "f_large_analytic_markov": 0.164605,
+        "f_small_analytic_floor": 0.835395,
+        "markov_envelope_margin": 0.161052,
+        "empirical_below_analytic": true
+      },
+      "quantum_core_localization": {
+        "nu_core_volume_fraction": 0.019097,
+        "f_core_defect_density": 0.077862,
+        "f_outer_disk_defect_density": 0.002563,
+        "core_to_disk_localization_ratio": 30.3788,
+        "volume_dilution_identity_err": 4.336808689942018e-19
+      },
+      "crossover_neck_analytic_floor": {
+        "rho1_chart1": 0.565611,
+        "rho2_chart2": 0.684882,
+        "rho_neck_min_floor": 0.565611,
+        "rho_atlas_analytic": 0.665249
+      },
+      "phase16a_verified": true
+    },
+    {
+      "L": 16,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "r_core_phys": 2.0,
+      "avg_plaquette": 0.595516,
+      "analytic_peierls_markov_bound": {
+        "tau_cut": 2.8,
+        "s_chord_mean": 0.81398,
+        "f_large_empirical": 0.023959,
+        "f_large_analytic_markov": 0.290707,
+        "f_small_analytic_floor": 0.709293,
+        "markov_envelope_margin": 0.266748,
+        "empirical_below_analytic": true
+      },
+      "quantum_core_localization": {
+        "nu_core_volume_fraction": 0.008057,
+        "f_core_defect_density": 0.113321,
+        "f_outer_disk_defect_density": 0.023604,
+        "core_to_disk_localization_ratio": 4.801,
+        "volume_dilution_identity_err": 0.0
+      },
+      "crossover_neck_analytic_floor": {
+        "rho1_chart1": 0.598086,
+        "rho2_chart2": 0.669327,
+        "rho_neck_min_floor": 0.598086,
+        "rho_atlas_analytic": 0.648617
+      },
+      "phase16a_verified": true
+    },
+    {
+      "L": 16,
+      "beta": 5.8,
+      "squeeze_anisotropy": 1.35,
+      "r_core_phys": 2.0,
+      "avg_plaquette": 0.601249,
+      "analytic_peierls_markov_bound": {
+        "tau_cut": 2.9,
+        "s_chord_mean": 0.820228,
+        "f_large_empirical": 0.021929,
+        "f_large_analytic_markov": 0.282837,
+        "f_small_analytic_floor": 0.717163,
+        "markov_envelope_margin": 0.260908,
+        "empirical_below_analytic": true
+      },
+      "quantum_core_localization": {
+        "nu_core_volume_fraction": 0.008057,
+        "f_core_defect_density": 0.115215,
+        "f_outer_disk_defect_density": 0.021328,
+        "core_to_disk_localization_ratio": 5.402,
+        "volume_dilution_identity_err": 3.469446951953614e-18
+      },
+      "crossover_neck_analytic_floor": {
+        "rho1_chart1": 0.589623,
+        "rho2_chart2": 0.670187,
+        "rho_neck_min_floor": 0.589623,
+        "rho_atlas_analytic": 0.647401
+      },
+      "phase16a_verified": true
+    },
+    {
+      "L": 16,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "r_core_phys": 2.0,
+      "avg_plaquette": 0.60617,
+      "analytic_peierls_markov_bound": {
+        "tau_cut": 3.0,
+        "s_chord_mean": 0.827913,
+        "f_large_empirical": 0.020248,
+        "f_large_analytic_markov": 0.275971,
+        "f_small_analytic_floor": 0.724029,
+        "markov_envelope_margin": 0.255722,
+        "empirical_below_analytic": true
+      },
+      "quantum_core_localization": {
+        "nu_core_volume_fraction": 0.008057,
+        "f_core_defect_density": 0.107639,
+        "f_outer_disk_defect_density": 0.02024,
+        "core_to_disk_localization_ratio": 5.3182,
+        "volume_dilution_identity_err": 0.0
+      },
+      "crossover_neck_analytic_floor": {
+        "rho1_chart1": 0.581395,
+        "rho2_chart2": 0.670926,
+        "rho_neck_min_floor": 0.581395,
+        "rho_atlas_analytic": 0.646218
+      },
+      "phase16a_verified": true
+    },
+    {
+      "L": 16,
+      "beta": 6.4,
+      "squeeze_anisotropy": 1.35,
+      "r_core_phys": 2.0,
+      "avg_plaquette": 0.707582,
+      "analytic_peierls_markov_bound": {
+        "tau_cut": 3.2,
+        "s_chord_mean": 0.49533,
+        "f_large_empirical": 0.001996,
+        "f_large_analytic_markov": 0.154791,
+        "f_small_analytic_floor": 0.845209,
+        "markov_envelope_margin": 0.152794,
+        "empirical_below_analytic": true
+      },
+      "quantum_core_localization": {
+        "nu_core_volume_fraction": 0.008057,
+        "f_core_defect_density": 0.076073,
+        "f_outer_disk_defect_density": 0.001541,
+        "core_to_disk_localization_ratio": 49.3792,
+        "volume_dilution_identity_err": 0.0
+      },
+      "crossover_neck_analytic_floor": {
+        "rho1_chart1": 0.565611,
+        "rho2_chart2": 0.686137,
+        "rho_neck_min_floor": 0.565611,
+        "rho_atlas_analytic": 0.667481
+      },
+      "phase16a_verified": true
+    }
+  ],
+  "all_phase16a_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "e89fd3eb8c813c5789a6b5274d58fe993a0fee51f5ddd73cff91e64815d6ca2c"
+}

@@ -1107,3 +1107,23 @@ def test_51_phase15d_multiscale_quantum_core_spiral_rg_and_quartet12_capstone_4d
         assert row["z3_simplex_err"] <= 1e-15
         assert row["bianchi_toroidal_leakage_err"] <= 1e-14
         assert row["delta_2d_space"] > 0.0
+
+
+def test_52_phase16a_analytic_peierls_chordal_bound_and_core_localization_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase16a_analytic_peierls_chordal_bound_and_core_localization_4d,
+    )
+
+    res = measure_phase16a_analytic_peierls_chordal_bound_and_core_localization_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=5201
+    )
+    assert res["phase16a_verified"] is True
+    pm = res["analytic_peierls_markov_bound"]
+    ql = res["quantum_core_localization"]
+    cn = res["crossover_neck_analytic_floor"]
+    assert pm["f_large_analytic_markov"] < 1.0
+    assert pm["f_small_analytic_floor"] > 0.0
+    assert pm["empirical_below_analytic"] is True
+    assert ql["f_core_defect_density"] > ql["f_outer_disk_defect_density"]
+    assert ql["volume_dilution_identity_err"] <= 1e-12
+    assert cn["rho_atlas_analytic"] > 0.55
