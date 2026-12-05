@@ -1,0 +1,185 @@
+{
+  "probe_id": "probe_477_native_su3_4d_phase16b_two_core_spiral_interference_flux_ribbon_and_luscher_wobble_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DTwoCoreSpiralInterferenceFluxRibbonAndLuscherWobbleBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 71.5323,
+  "phase16b_runs": [
+    {
+      "L": 8,
+      "beta": 2.5,
+      "squeeze_anisotropy": 1.35,
+      "flux_ribbon_confinement": {
+        "v_by_R": {
+          "2": 0.786872,
+          "3": 1.28571,
+          "4": 1.763468
+        },
+        "ribbon_to_offaxis_squeeze_by_R": {
+          "2": 1.112097,
+          "3": 1.085146,
+          "4": 1.072953
+        },
+        "min_ribbon_to_offaxis_squeeze_ratio": 1.072953,
+        "sigma_ribbon": 0.456677,
+        "c_luscher_eff": 0.252966
+      },
+      "transverse_two_mode_wobble": {
+        "w_perp_z_vertical": 0.688311,
+        "w_perp_plane_spiral": 0.311689,
+        "transverse_wobble_unity_err": 0.0
+      },
+      "two_core_interference_and_torus": {
+        "e_spiral_phase_locked": 0.1568,
+        "e_spiral_frustrated": 0.0,
+        "constructive_binding_margin_4ab": 0.1568,
+        "kappa_weyl_min_both_cores": 1.000835,
+        "bianchi_toroidal_leakage_err": 1.734723475976807e-18
+      },
+      "phase16b_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "flux_ribbon_confinement": {
+        "v_by_R": {
+          "2": 4.161413,
+          "3": 6.455885,
+          "4": 8.707604
+        },
+        "ribbon_to_offaxis_squeeze_by_R": {
+          "2": 1.493501,
+          "3": 1.322407,
+          "4": 1.328677
+        },
+        "min_ribbon_to_offaxis_squeeze_ratio": 1.322407,
+        "sigma_ribbon": 2.208966,
+        "c_luscher_eff": 0.513037
+      },
+      "transverse_two_mode_wobble": {
+        "w_perp_z_vertical": 0.549055,
+        "w_perp_plane_spiral": 0.450945,
+        "transverse_wobble_unity_err": 0.0
+      },
+      "two_core_interference_and_torus": {
+        "e_spiral_phase_locked": 0.1568,
+        "e_spiral_frustrated": 0.0,
+        "constructive_binding_margin_4ab": 0.1568,
+        "kappa_weyl_min_both_cores": 1.000938,
+        "bianchi_toroidal_leakage_err": 3.469446951953614e-18
+      },
+      "phase16b_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "flux_ribbon_confinement": {
+        "v_by_R": {
+          "2": 5.70485,
+          "3": 8.790149,
+          "4": 11.828873
+        },
+        "ribbon_to_offaxis_squeeze_by_R": {
+          "2": 1.621692,
+          "3": 1.43216,
+          "4": 1.488016
+        },
+        "min_ribbon_to_offaxis_squeeze_ratio": 1.43216,
+        "sigma_ribbon": 2.992149,
+        "c_luscher_eff": 0.558896
+      },
+      "transverse_two_mode_wobble": {
+        "w_perp_z_vertical": 0.320643,
+        "w_perp_plane_spiral": 0.679357,
+        "transverse_wobble_unity_err": 0.0
+      },
+      "two_core_interference_and_torus": {
+        "e_spiral_phase_locked": 0.1568,
+        "e_spiral_frustrated": 0.0,
+        "constructive_binding_margin_4ab": 0.1568,
+        "kappa_weyl_min_both_cores": 1.000826,
+        "bianchi_toroidal_leakage_err": 6.938893903907228e-18
+      },
+      "phase16b_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "flux_ribbon_confinement": {
+        "v_by_R": {
+          "2": 4.428745,
+          "3": 6.848799,
+          "4": 9.227717
+        },
+        "ribbon_to_offaxis_squeeze_by_R": {
+          "2": 1.486299,
+          "3": 1.374282,
+          "4": 1.421942
+        },
+        "min_ribbon_to_offaxis_squeeze_ratio": 1.374282,
+        "sigma_ribbon": 2.337782,
+        "c_luscher_eff": 0.493636
+      },
+      "transverse_two_mode_wobble": {
+        "w_perp_z_vertical": 0.524993,
+        "w_perp_plane_spiral": 0.475007,
+        "transverse_wobble_unity_err": 0.0
+      },
+      "two_core_interference_and_torus": {
+        "e_spiral_phase_locked": 0.1568,
+        "e_spiral_frustrated": 0.0,
+        "constructive_binding_margin_4ab": 0.1568,
+        "kappa_weyl_min_both_cores": 1.000254,
+        "bianchi_toroidal_leakage_err": 4.625929269271485e-18
+      },
+      "phase16b_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "flux_ribbon_confinement": {
+        "v_by_R": {
+          "2": 4.253761,
+          "3": 6.588187,
+          "4": 8.881104
+        },
+        "ribbon_to_offaxis_squeeze_by_R": {
+          "2": 1.468219,
+          "3": 1.299971,
+          "4": 1.446925
+        },
+        "min_ribbon_to_offaxis_squeeze_ratio": 1.299971,
+        "sigma_ribbon": 2.251408,
+        "c_luscher_eff": 0.498108
+      },
+      "transverse_two_mode_wobble": {
+        "w_perp_z_vertical": 0.651975,
+        "w_perp_plane_spiral": 0.348025,
+        "transverse_wobble_unity_err": 0.0
+      },
+      "two_core_interference_and_torus": {
+        "e_spiral_phase_locked": 0.1568,
+        "e_spiral_frustrated": 0.0,
+        "constructive_binding_margin_4ab": 0.1568,
+        "kappa_weyl_min_both_cores": 1.000645,
+        "bianchi_toroidal_leakage_err": 6.853228547068867e-18
+      },
+      "phase16b_verified": true
+    }
+  ],
+  "all_phase16b_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "63c2e07251236720100afacb19a01c71b7519bb1f49fe4dd67b5333cbfb27bf2"
+}

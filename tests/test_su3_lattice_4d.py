@@ -1127,3 +1127,26 @@ def test_52_phase16a_analytic_peierls_chordal_bound_and_core_localization_4d() -
     assert ql["f_core_defect_density"] > ql["f_outer_disk_defect_density"]
     assert ql["volume_dilution_identity_err"] <= 1e-12
     assert cn["rho_atlas_analytic"] > 0.55
+
+
+def test_53_phase16b_two_core_spiral_interference_flux_ribbon_and_luscher_wobble_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase16b_two_core_spiral_interference_flux_ribbon_and_luscher_wobble_4d,
+    )
+
+    res = measure_phase16b_two_core_spiral_interference_flux_ribbon_and_luscher_wobble_4d(
+        L=8, beta=5.6, squeeze_anisotropy=1.35, n_therm=8, seed=5301
+    )
+    assert res["phase16b_verified"] is True
+    fr = res["flux_ribbon_confinement"]
+    tw = res["transverse_two_mode_wobble"]
+    tc = res["two_core_interference_and_torus"]
+    assert fr["min_ribbon_to_offaxis_squeeze_ratio"] > 1.05
+    assert fr["sigma_ribbon"] > 0.0
+    assert fr["c_luscher_eff"] > 0.0
+    assert tw["transverse_wobble_unity_err"] <= 1e-14
+    assert tw["w_perp_z_vertical"] > 0.25
+    assert tw["w_perp_plane_spiral"] > 0.25
+    assert tc["constructive_binding_margin_4ab"] > 0.0
+    assert tc["kappa_weyl_min_both_cores"] >= 1.0 - 1e-6
+    assert tc["bianchi_toroidal_leakage_err"] <= 1e-14

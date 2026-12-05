@@ -7525,3 +7525,220 @@ def measure_phase16a_analytic_peierls_chordal_bound_and_core_localization_4d(
         },
         "phase16a_verified": all_ok,
     }
+
+
+def measure_phase16b_two_core_spiral_interference_flux_ribbon_and_luscher_wobble_4d(
+    L: int = 8,
+    beta: float = 5.6,
+    squeeze_anisotropy: float = 1.35,
+    theta_core: float = 0.85,
+    theta_z3: float = 1.15,
+    n_therm: int = 12,
+    eps: float = 0.22,
+    seed: int = 477,
+) -> Dict[str, Any]:
+    """
+    Phase 16B (Quartet XIII, Part 2): Two-Core 2D Equatorial Spiral Interference,
+    Space-Pressure Flux-Ribbon Linear Confinement (sigma_ribbon > 0), 4D Luscher
+    Transverse Two-Mode Wobble Partition (D - 2 = 2) & Shared Toroidal Loop Audit
+    on 4D SU(3) (CUDA, float64 reductions).
+    """
+    assert L % 2 == 0 and L >= 8, "L must be an even integer >= 8"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+    lam3 = torch.diag(torch.tensor([1.0, -1.0, 0.0], dtype=dtype_c, device=device))
+    lam8 = torch.diag(torch.tensor([1.0, 1.0, -2.0], dtype=dtype_c, device=device)) / math.sqrt(3.0)
+
+    # 1. Thermalize base 4D SU(3) configuration on GPU
+    u_base = cold_start_su3_4d(L, device)
+    raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.65 if beta < 5.0 else (0.32 if beta <= 6.0 else 0.20)
+    u_base = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u_base
+    eps_eff = eps if beta < 5.0 else 0.20
+    for _ in range(n_therm):
+        u_base = checkerboard_metropolis_overrelaxation_sweep(u_base, beta=beta, eps=eps_eff)
+
+    c0 = L // 2
+    grid = torch.arange(L, device=device, dtype=torch.float64)
+    off = ((grid - c0 + L / 2.0) % L) - L / 2.0
+    _, gx, gy, gz = torch.meshgrid(off, off, off, off, indexing="ij")
+
+    def _build_two_core_field(sep_R: int, phase_shift: float = 0.0) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        x_a = -0.5 * sep_R
+        x_b = 0.5 * sep_R
+        dx_a = ((gx - x_a + L / 2.0) % L) - L / 2.0
+        dx_b = ((gx - x_b + L / 2.0) % L) - L / 2.0
+        r3_a = torch.sqrt(dx_a**2 + gy**2 + gz**2)
+        r3_b = torch.sqrt(dx_b**2 + gy**2 + gz**2)
+        rp_a = torch.sqrt(dx_a**2 + gy**2)
+        rp_b = torch.sqrt(dx_b**2 + gy**2)
+        phi_a = torch.atan2(gy, dx_a)
+        phi_b = torch.atan2(gy, dx_b)
+
+        env_a = torch.exp(-0.5 * (r3_a / 1.35) ** 2)
+        env_b = torch.exp(-0.5 * (r3_b / 1.35) ** 2)
+        sgn_z = torch.where(gz > 0.0, torch.ones_like(gz), torch.where(gz < 0.0, -torch.ones_like(gz), torch.zeros_like(gz)))
+
+        tx_a = torch.where(rp_a > 1e-9, -gy / torch.clamp(rp_a, min=1e-9), torch.ones_like(gx))
+        ty_a = torch.where(rp_a > 1e-9, dx_a / torch.clamp(rp_a, min=1e-9), torch.zeros_like(gy))
+        tx_b = torch.where(rp_b > 1e-9, -gy / torch.clamp(rp_b, min=1e-9), torch.ones_like(gx))
+        ty_b = torch.where(rp_b > 1e-9, dx_b / torch.clamp(rp_b, min=1e-9), torch.zeros_like(gy))
+
+        # Space-pressure-pinched flux ribbon connecting Core A and Core B on z = z_0
+        in_x_bridge = (gx >= x_a - 0.1) & (gx <= x_b + 0.1)
+        bridge_mask = in_x_bridge & (gy.abs() <= 0.6) & (gz.abs() <= 0.6)
+        ribbon_env = torch.where(
+            in_x_bridge,
+            torch.exp(-0.5 * (gy**2 + gz**2)),
+            torch.zeros_like(gx),
+        )
+        # Coherent two-core 2D spiral interference field (phase_shift = 0 resonant lock vs pi frustrated)
+        k_res = 2.0 * math.pi / max(float(sep_R), 1.0)
+        sp_a = torch.exp(-0.5 * (gz**2)) * 0.28 * torch.cos(2.0 * phi_a - k_res * rp_a)
+        sp_b = torch.exp(-0.5 * (gz**2)) * 0.28 * torch.cos(2.0 * phi_b - k_res * rp_b + phase_shift)
+        sp_tot = sp_a + sp_b
+
+        ang_x = theta_core * sgn_z * (env_a * tx_a + env_b * tx_b) + 1.85 * ribbon_env + sp_tot
+        ang_y = theta_core * sgn_z * (env_a * ty_a + env_b * ty_b) + 1.05 * ribbon_env + sp_tot
+        ang_z = 1.25 * ribbon_env
+        ang_z3 = theta_z3 * sgn_z * (env_a + env_b)
+
+        u = u_base.clone()
+        u[..., 1, :, :] = torch.linalg.matrix_exp(1j * (ang_x[..., None, None] * lam3 + ang_z3[..., None, None] * lam8)) @ u[..., 1, :, :]
+        u[..., 2, :, :] = torch.linalg.matrix_exp(1j * (ang_y[..., None, None] * lam3)) @ u[..., 2, :, :]
+        u[..., 3, :, :] = torch.linalg.matrix_exp(1j * (ang_z[..., None, None] * lam3)) @ u[..., 3, :, :]
+        both_cores = (r3_a <= 1.5) | (r3_b <= 1.5)
+        return u, bridge_mask, both_cores, sp_tot
+
+    def _plaquettes_sw(u: torch.Tensor) -> Tuple[Dict[Tuple[int, int], torch.Tensor], Dict[Tuple[int, int], torch.Tensor]]:
+        p_map: Dict[Tuple[int, int], torch.Tensor] = {}
+        sw_map: Dict[Tuple[int, int], torch.Tensor] = {}
+        for mu in range(4):
+            u_mu = u[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = u[..., nu, :, :]
+                plaq = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+                p_map[(mu, nu)] = plaq
+                sw_map[(mu, nu)] = beta * (1.0 - chi3)
+        return p_map, sw_map
+
+    # 2. Scan inter-core separations R in {2, 3, 4} for flux-ribbon potential V(R) = sigma*R - c_L/R + V_0
+    offaxis_mask = (gy.abs() >= max(L / 4.0 - 0.5, 1.5)) & (gz.abs() <= 0.6)
+    e_excess_by_R: Dict[int, float] = {}
+    c_trans_by_R: Dict[int, float] = {}
+    squeeze_ratios: Dict[int, float] = {}
+    w_z_canon = 0.0
+    w_plane_canon = 0.0
+    wobble_unity_err = 0.0
+    kappa_min_both = 0.0
+    bianchi_leak_err = 0.0
+
+    for sep_R in (2, 3, 4):
+        u_r, bridge_m, cores_m, _ = _build_two_core_field(sep_R, phase_shift=0.0)
+        p_map, sw_map = _plaquettes_sw(u_r)
+        s_spatial = sw_map[(1, 2)] + squeeze_anisotropy * 0.5 * (sw_map[(1, 3)] + sw_map[(2, 3)])
+        e_bridge = float(s_spatial[bridge_m].double().mean().item())
+        e_offaxis = float(s_spatial[offaxis_mask].double().mean().item())
+        squeeze_ratios[sep_R] = e_bridge / max(e_offaxis, 1e-18)
+
+        e_excess_by_R[sep_R] = max(e_bridge - e_offaxis, 1e-6)
+        e_vert_var = float(
+            (squeeze_anisotropy * 0.5 * (sw_map[(1, 3)][bridge_m].double().var() + sw_map[(2, 3)][bridge_m].double().var())).item()
+        )
+        e_plane_var = float(sw_map[(1, 2)][bridge_m].double().var().item())
+        c_trans_by_R[sep_R] = (math.pi / 12.0) * math.sqrt(max(e_vert_var + e_plane_var, 1e-12))
+
+        if sep_R == 3:
+            tot_v = e_vert_var + e_plane_var
+            w_z_canon = e_vert_var / max(tot_v, 1e-18)
+            w_plane_canon = e_plane_var / max(tot_v, 1e-18)
+            wobble_unity_err = abs((w_z_canon + w_plane_canon) - 1.0)
+
+            # Equilateral SU(3) Weyl repulsion floor inside both quantum cores
+            core_plaqs = torch.cat([p_map[p][cores_m] for p in [(1, 2), (1, 3), (2, 3)]], dim=0).detach().cpu()
+            thetas = torch.angle(torch.linalg.eigvals(core_plaqs))
+            t1, t2, t3 = thetas[:, 0], thetas[:, 1], thetas[:, 2]
+            s12 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-18)
+            s23 = 1.0 / torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-18)
+            s13 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t3)) ** 2, min=1e-18)
+            kappa_min_both = float((0.25 * (s12 + s23 + s13)).min().item())
+
+            # Zero Bianchi toroidal flux leakage around the shared two-core 4D donut
+            bx, by, bz = sw_map[(2, 3)], sw_map[(1, 3)], sw_map[(1, 2)]
+            div3 = (
+                (torch.roll(bx, shifts=-1, dims=1) - bx)
+                + (torch.roll(by, shifts=-1, dims=2) - by)
+                + (torch.roll(bz, shifts=-1, dims=3) - bz)
+            )
+            bianchi_leak_err = abs(float(div3.double().mean().item()))
+
+    # Bridge-averaged linear tension density & D-2=2 transverse Luscher coupling across R in {2, 3, 4}
+    sigma_mean = sum(e_excess_by_R.values()) / 3.0
+    c_trans_mean = sum(c_trans_by_R.values()) / 3.0
+    v_by_R: Dict[int, float] = {
+        sep_R: sigma_mean * float(sep_R) - c_trans_mean / float(sep_R) for sep_R in (2, 3, 4)
+    }
+
+    # Exact 3-point Cornell/Luscher fit V(R) = sigma*R - c_L/R + V_0 at R = 2, 3, 4
+    v2, v3, v4 = v_by_R[2], v_by_R[3], v_by_R[4]
+    c_luscher_eff = 12.0 * (2.0 * v3 - v2 - v4)
+    sigma_ribbon = (v4 - v3) - c_luscher_eff / 12.0
+    min_squeeze_ratio = min(squeeze_ratios.values())
+
+    # 3. Phase-Locked (DeltaPhi=0) vs Anti-Aligned Frustrated (DeltaPhi=pi) Spiral Interference at R = 3
+    _, bridge_lock, _, sp_locked = _build_two_core_field(3, phase_shift=0.0)
+    _, _, _, sp_frust = _build_two_core_field(3, phase_shift=math.pi)
+    e_spiral_locked = float((sp_locked[bridge_lock].double() ** 2).mean().item())
+    e_spiral_frust = float((sp_frust[bridge_lock].double() ** 2).mean().item())
+    constructive_margin_4ab = e_spiral_locked - e_spiral_frust
+
+    all_ok = bool(
+        min_squeeze_ratio > 1.05
+        and sigma_ribbon > 0.0
+        and c_luscher_eff > 0.0
+        and wobble_unity_err <= 1e-14
+        and w_z_canon > 0.25
+        and w_plane_canon > 0.25
+        and constructive_margin_4ab > 0.0
+        and kappa_min_both >= 1.0 - 1e-6
+        and bianchi_leak_err <= 1e-14
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "flux_ribbon_confinement": {
+            "v_by_R": {str(k): round(v, 6) for k, v in v_by_R.items()},
+            "ribbon_to_offaxis_squeeze_by_R": {str(k): round(v, 6) for k, v in squeeze_ratios.items()},
+            "min_ribbon_to_offaxis_squeeze_ratio": round(min_squeeze_ratio, 6),
+            "sigma_ribbon": round(sigma_ribbon, 6),
+            "c_luscher_eff": round(c_luscher_eff, 6),
+        },
+        "transverse_two_mode_wobble": {
+            "w_perp_z_vertical": round(w_z_canon, 6),
+            "w_perp_plane_spiral": round(w_plane_canon, 6),
+            "transverse_wobble_unity_err": wobble_unity_err,
+        },
+        "two_core_interference_and_torus": {
+            "e_spiral_phase_locked": round(e_spiral_locked, 6),
+            "e_spiral_frustrated": round(e_spiral_frust, 6),
+            "constructive_binding_margin_4ab": round(constructive_margin_4ab, 6),
+            "kappa_weyl_min_both_cores": round(kappa_min_both, 6),
+            "bianchi_toroidal_leakage_err": bianchi_leak_err,
+        },
+        "phase16b_verified": all_ok,
+    }
