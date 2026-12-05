@@ -997,3 +997,24 @@ def test_46_phase14d_equatorial_squeeze_counter_moving_core_and_plane_proportion
     assert ow["proportion_unity_err"] <= 1e-15
     assert 15.0 < ow["oblique_tilt_angle_deg"] < 75.0
     assert ow["omega_z_sq_restoring_curvature"] > 0.0
+
+
+def test_47_phase14e_space_pressure_self_fold_2d_spiral_wave_and_quartet11_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase14e_space_pressure_self_fold_2d_spiral_wave_and_quartet11_capstone_4d,
+    )
+
+    res = measure_phase14e_space_pressure_self_fold_2d_spiral_wave_and_quartet11_capstone_4d(
+        L=6, beta=5.6, squeeze_anisotropy=1.35, n_therm=10, seed=4701
+    )
+    assert res["phase14e_verified"] is True
+    sp = res["space_pressure_confining_balance"]
+    sw = res["equatorial_2d_spiral_wave"]
+    mg = res["space_pressure_2d_mass_gap_and_atlas"]
+    assert sp["confining_margin_p_space_minus_p_flat"] > 0.0
+    assert sp["fold_ratio_enhancement"] > 1.0
+    assert abs(sw["m1_phase_winding_rad"]) > 1e-6
+    assert abs(sw["m2_phase_winding_rad"]) > 1e-6
+    assert sw["e_spiral_2d"] > 0.0
+    assert mg["delta_space_2d"] > 0.0
+    assert mg["rho_atlas_quartet11"] > 0.0

@@ -1,0 +1,170 @@
+{
+  "probe_id": "probe_469_native_su3_4d_phase14e_space_pressure_self_fold_2d_spiral_and_quartet11_capstone_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DSpacePressureSelfFoldBuckling2DSpiralWaveAndQuartetXICapstoneBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 26.5503,
+  "phase14e_runs": [
+    {
+      "L": 6,
+      "beta": 2.5,
+      "squeeze_anisotropy": 1.35,
+      "space_pressure_confining_balance": {
+        "p_space_ambient": 7.764175,
+        "p_flat_core": 2.042454,
+        "p_fold_core": 4.258165,
+        "confining_margin_p_space_minus_p_flat": 5.721721,
+        "fold_to_flat_core": 2.084828,
+        "fold_to_flat_outer_disk": 2.036452,
+        "fold_ratio_enhancement": 1.023755
+      },
+      "equatorial_2d_spiral_wave": {
+        "m1_wobble_amp_in": 0.125987,
+        "m1_wobble_amp_out": 0.026962,
+        "m1_phase_winding_rad": -2.867639,
+        "m2_spiral_amp_in": 0.052524,
+        "m2_spiral_amp_out": 0.061513,
+        "m2_phase_winding_rad": -1.422806,
+        "e_spiral_2d": 0.02314224
+      },
+      "space_pressure_2d_mass_gap_and_atlas": {
+        "g2d_0": 0.517793,
+        "g2d_1": -0.049234,
+        "delta_space_2d": 2.352983,
+        "rho_atlas_quartet11": 0.726445
+      },
+      "phase14e_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "space_pressure_confining_balance": {
+        "p_space_ambient": 8.296266,
+        "p_flat_core": 4.61971,
+        "p_fold_core": 3.557744,
+        "confining_margin_p_space_minus_p_flat": 3.676557,
+        "fold_to_flat_core": 0.770123,
+        "fold_to_flat_outer_disk": 0.557027,
+        "fold_ratio_enhancement": 1.382561
+      },
+      "equatorial_2d_spiral_wave": {
+        "m1_wobble_amp_in": 0.077051,
+        "m1_wobble_amp_out": 0.035547,
+        "m1_phase_winding_rad": -2.261407,
+        "m2_spiral_amp_in": 0.124231,
+        "m2_spiral_amp_out": 0.030868,
+        "m2_phase_winding_rad": -3.133279,
+        "e_spiral_2d": 0.0235865
+      },
+      "space_pressure_2d_mass_gap_and_atlas": {
+        "g2d_0": 0.8476,
+        "g2d_1": -0.002749,
+        "delta_space_2d": 5.731241,
+        "rho_atlas_quartet11": 0.571126
+      },
+      "phase14e_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "space_pressure_confining_balance": {
+        "p_space_ambient": 8.416524,
+        "p_flat_core": 4.600121,
+        "p_fold_core": 3.351897,
+        "confining_margin_p_space_minus_p_flat": 3.816403,
+        "fold_to_flat_core": 0.728654,
+        "fold_to_flat_outer_disk": 0.577274,
+        "fold_ratio_enhancement": 1.262234
+      },
+      "equatorial_2d_spiral_wave": {
+        "m1_wobble_amp_in": 0.035038,
+        "m1_wobble_amp_out": 0.044223,
+        "m1_phase_winding_rad": -2.240101,
+        "m2_spiral_amp_in": 0.106805,
+        "m2_spiral_amp_out": 0.120699,
+        "m2_phase_winding_rad": -1.267078,
+        "e_spiral_2d": 0.02915881
+      },
+      "space_pressure_2d_mass_gap_and_atlas": {
+        "g2d_0": 1.231093,
+        "g2d_1": 0.008543,
+        "delta_space_2d": 4.970538,
+        "rho_atlas_quartet11": 0.570986
+      },
+      "phase14e_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "space_pressure_confining_balance": {
+        "p_space_ambient": 8.596117,
+        "p_flat_core": 4.889678,
+        "p_fold_core": 3.546827,
+        "confining_margin_p_space_minus_p_flat": 3.706438,
+        "fold_to_flat_core": 0.72537,
+        "fold_to_flat_outer_disk": 0.532729,
+        "fold_ratio_enhancement": 1.361611
+      },
+      "equatorial_2d_spiral_wave": {
+        "m1_wobble_amp_in": 0.074225,
+        "m1_wobble_amp_out": 0.023924,
+        "m1_phase_winding_rad": 1.072235,
+        "m2_spiral_amp_in": 0.086504,
+        "m2_spiral_amp_out": 0.043976,
+        "m2_phase_winding_rad": 0.473605,
+        "e_spiral_2d": 0.01549849
+      },
+      "space_pressure_2d_mass_gap_and_atlas": {
+        "g2d_0": 1.15405,
+        "g2d_1": -0.04436,
+        "delta_space_2d": 3.258689,
+        "rho_atlas_quartet11": 0.574895
+      },
+      "phase14e_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 8.0,
+      "squeeze_anisotropy": 1.35,
+      "space_pressure_confining_balance": {
+        "p_space_ambient": 6.970899,
+        "p_flat_core": 5.302805,
+        "p_fold_core": 2.635181,
+        "confining_margin_p_space_minus_p_flat": 1.668095,
+        "fold_to_flat_core": 0.496941,
+        "fold_to_flat_outer_disk": 0.273245,
+        "fold_ratio_enhancement": 1.818662
+      },
+      "equatorial_2d_spiral_wave": {
+        "m1_wobble_amp_in": 0.091759,
+        "m1_wobble_amp_out": 0.032726,
+        "m1_phase_winding_rad": -0.48127,
+        "m2_spiral_amp_in": 0.179613,
+        "m2_spiral_amp_out": 0.013338,
+        "m2_phase_winding_rad": 0.988205,
+        "e_spiral_2d": 0.04192926
+      },
+      "space_pressure_2d_mass_gap_and_atlas": {
+        "g2d_0": 0.860317,
+        "g2d_1": 0.025572,
+        "delta_space_2d": 3.515814,
+        "rho_atlas_quartet11": 0.632663
+      },
+      "phase14e_verified": true
+    }
+  ],
+  "all_phase14e_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "eed95db30e749864f2ef931f3fc795f743a553218a21b0a093a6add153c8b94a"
+}
