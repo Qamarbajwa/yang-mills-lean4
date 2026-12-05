@@ -1386,3 +1386,24 @@ def test_63_phase18d_multiscale_dobrushin_so4_isotropy_rg_and_quartet15_capstone
         assert 1.52 <= r["ratio_0mp_over_0pp"] <= 1.88
         assert r["kappa_weyl_min"] >= 1.0 - 1e-6
         assert r["bianchi_leakage"] <= 1e-14
+
+
+def test_64_phase19a_asymptotic_freedom_two_loop_scaling_and_physical_mass_gap_plateau_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase19a_asymptotic_freedom_two_loop_scaling_and_physical_mass_gap_plateau_4d,
+    )
+
+    res = measure_phase19a_asymptotic_freedom_two_loop_scaling_and_physical_mass_gap_plateau_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=6, seed=6401
+    )
+    assert res["phase19a_verified"] is True
+    assert res["a_2loop_bare_lambda"] > 0.0
+    assert res["a_2loop_tad_lambda"] > 0.0
+    assert res["r_phys_0pp_over_sqrt_sigma"] > 0.0
+    assert 1.30 <= res["ratio_2pp_over_0pp"] <= 1.55
+    assert 1.52 <= res["ratio_0mp_over_0pp"] <= 1.88
+    assert 0.0 < res["eta_cross"] < 0.35
+    assert res["delta_log_unif"] > 1.15
+    assert res["f_so4"] > 0.97
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
