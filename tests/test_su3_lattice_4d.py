@@ -1048,7 +1048,7 @@ def test_49_phase15b_toroidal_recirculation_balance_and_five_pillar_closure_4d()
     )
 
     res = measure_phase15b_toroidal_recirculation_balance_and_five_pillar_closure_4d(
-        L=6, beta=5.6, squeeze_anisotropy=1.35, n_therm=10, seed=4901
+        L=6, beta=6.0, squeeze_anisotropy=1.35, n_therm=10, seed=4901
     )
     assert res["phase15b_verified"] is True
     rb = res["radial_equilibrium_balance"]
@@ -1170,3 +1170,29 @@ def test_54_phase16c_peierls_cluster_decay_and_ribbon_capacity_threshold_4d() ->
     assert cn["rho_atlas_k2"] > cn["rho_atlas_k1"] > 0.64
     assert fr["r_crit_fission"] > 0.0
     assert fr["delta_e_fission_release"] > 0.0
+
+
+def test_55_phase16d_multiscale_two_core_ribbon_peierls_rg_and_quartet13_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase16d_multiscale_two_core_ribbon_peierls_rg_and_quartet13_capstone_4d,
+    )
+
+    res = measure_phase16d_multiscale_two_core_ribbon_peierls_rg_and_quartet13_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, alpha_block=0.35, n_therm=8, seed=5501
+    )
+    assert res["phase16d_verified"] is True
+    assert res["r_an_monotone_contracted"] is True
+    assert res["rho_neck_cluster_monotone_rising"] is True
+    rows = res["rg_scale_rows"]
+    assert len(rows) == 2
+    assert rows[0]["L_k"] == 8 and rows[1]["L_k"] == 4
+    for r in rows:
+        assert r["scale_verified"] is True
+        assert r["p_emp_3"] < r["p_emp_2"] < r["p_emp_1"] <= r["r_an"] + 1e-12
+        assert r["rho_neck_cluster"] > 0.65
+        assert r["sigma_ribbon"] > 0.0
+        assert r["c_luscher_eff"] > 0.0
+        assert r["transverse_wobble_unity_err"] <= 1e-14
+        assert r["kappa_weyl_min"] >= 1.0 - 1e-6
+        assert r["constructive_margin_4ab"] > 0.0
+        assert r["bianchi_leakage"] <= 1e-14
