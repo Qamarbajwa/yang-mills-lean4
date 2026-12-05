@@ -1,0 +1,238 @@
+{
+  "probe_id": "Probe 483",
+  "phase": "Phase 17C (Quartet XIV, Part 3)",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 185.828,
+  "all_passed": true,
+  "tier2_clay_horizon_lock": {
+    "clay_continuum_mass_gap_proved": false,
+    "hypothesis_4_1_frechet_haar_equivalence_proved": false,
+    "open_horizon_status": "OPEN_AND_UNSOLVED"
+  },
+  "results": [
+    {
+      "L": 8,
+      "beta": 2.5,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.270097,
+      "topological_chiral_susceptibility": {
+        "chi_top_global": 0.016238,
+        "chi_top_core": 0.021557,
+        "chi_top_disk": 0.016089,
+        "core_to_disk_chiral_susceptibility_ratio": 1.339831,
+        "q_up_hemisphere": 0.004886,
+        "q_dn_hemisphere": -0.004886,
+        "opposite_chiral_hemispheres": true
+      },
+      "glueball_to_string_tension_triad": {
+        "sqrt_sigma_eff": 1.010677,
+        "m_0pp": 1.069849,
+        "m_2pp": 1.502054,
+        "m_0mp": 1.77492,
+        "m0_over_sqrt_sigma": 1.058547,
+        "m2_over_sqrt_sigma": 1.486186,
+        "m0m_over_sqrt_sigma": 1.75617,
+        "delta_m_sq_chiral": 0.894176,
+        "chiral_split_over_m0_sq": 0.781228,
+        "w_0pp_share": 0.174716,
+        "w_2pp_share": 0.344396,
+        "w_0mp_share": 0.480889,
+        "mass_sq_simplex_err": 0.0
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.000067,
+        "bianchi_leakage": 3.469446951953614e-18,
+        "r_an_peierls": 0.906091,
+        "rho_neck_cluster": 0.672089
+      },
+      "phase17c_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.728303,
+      "topological_chiral_susceptibility": {
+        "chi_top_global": 0.000674,
+        "chi_top_core": 0.004954,
+        "chi_top_disk": 0.000411,
+        "core_to_disk_chiral_susceptibility_ratio": 12.05726,
+        "q_up_hemisphere": 0.011203,
+        "q_dn_hemisphere": -0.011203,
+        "opposite_chiral_hemispheres": true
+      },
+      "glueball_to_string_tension_triad": {
+        "sqrt_sigma_eff": 0.534119,
+        "m_0pp": 1.014627,
+        "m_2pp": 1.458264,
+        "m_0mp": 1.828374,
+        "m0_over_sqrt_sigma": 1.899626,
+        "m2_over_sqrt_sigma": 2.73022,
+        "m0m_over_sqrt_sigma": 3.423157,
+        "delta_m_sq_chiral": 1.21642,
+        "chiral_split_over_m0_sq": 1.181601,
+        "w_0pp_share": 0.158405,
+        "w_2pp_share": 0.327212,
+        "w_0mp_share": 0.514383,
+        "mass_sq_simplex_err": 0.0
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.003861,
+        "bianchi_leakage": 0.0,
+        "r_an_peierls": 0.156279,
+        "rho_neck_cluster": 0.686243
+      },
+      "phase17c_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.746788,
+      "topological_chiral_susceptibility": {
+        "chi_top_global": 0.000662,
+        "chi_top_core": 0.005189,
+        "chi_top_disk": 0.000307,
+        "core_to_disk_chiral_susceptibility_ratio": 16.923002,
+        "q_up_hemisphere": 0.023287,
+        "q_dn_hemisphere": -0.023287,
+        "opposite_chiral_hemispheres": true
+      },
+      "glueball_to_string_tension_triad": {
+        "sqrt_sigma_eff": 0.510658,
+        "m_0pp": 1.057941,
+        "m_2pp": 1.54814,
+        "m_0mp": 1.87117,
+        "m0_over_sqrt_sigma": 2.07172,
+        "m2_over_sqrt_sigma": 3.031656,
+        "m0m_over_sqrt_sigma": 3.664231,
+        "delta_m_sq_chiral": 1.104538,
+        "chiral_split_over_m0_sq": 0.986865,
+        "w_0pp_share": 0.159498,
+        "w_2pp_share": 0.341549,
+        "w_0mp_share": 0.498953,
+        "mass_sq_simplex_err": 0.0
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.01189,
+        "bianchi_leakage": 6.938893903907228e-18,
+        "r_an_peierls": 0.137254,
+        "rho_neck_cluster": 0.689531
+      },
+      "phase17c_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.74557,
+      "topological_chiral_susceptibility": {
+        "chi_top_global": 0.000396,
+        "chi_top_core": 0.005648,
+        "chi_top_disk": 0.000272,
+        "core_to_disk_chiral_susceptibility_ratio": 20.771489,
+        "q_up_hemisphere": 0.022823,
+        "q_dn_hemisphere": -0.022823,
+        "opposite_chiral_hemispheres": true
+      },
+      "glueball_to_string_tension_triad": {
+        "sqrt_sigma_eff": 0.50549,
+        "m_0pp": 1.007045,
+        "m_2pp": 1.506246,
+        "m_0mp": 1.82441,
+        "m0_over_sqrt_sigma": 1.992215,
+        "m2_over_sqrt_sigma": 2.979775,
+        "m0m_over_sqrt_sigma": 3.609192,
+        "delta_m_sq_chiral": 1.059696,
+        "chiral_split_over_m0_sq": 1.044921,
+        "w_0pp_share": 0.153393,
+        "w_2pp_share": 0.343162,
+        "w_0mp_share": 0.503445,
+        "mass_sq_simplex_err": 0.0
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.001893,
+        "bianchi_leakage": 2.05596856412066e-18,
+        "r_an_peierls": 0.13945,
+        "rho_neck_cluster": 0.689394
+      },
+      "phase17c_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.759143,
+      "topological_chiral_susceptibility": {
+        "chi_top_global": 0.000324,
+        "chi_top_core": 0.004615,
+        "chi_top_disk": 0.000226,
+        "core_to_disk_chiral_susceptibility_ratio": 20.386274,
+        "q_up_hemisphere": 0.014783,
+        "q_dn_hemisphere": -0.014783,
+        "opposite_chiral_hemispheres": true
+      },
+      "glueball_to_string_tension_triad": {
+        "sqrt_sigma_eff": 0.487472,
+        "m_0pp": 1.023629,
+        "m_2pp": 1.374354,
+        "m_0mp": 1.803835,
+        "m0_over_sqrt_sigma": 2.099873,
+        "m2_over_sqrt_sigma": 2.819351,
+        "m0m_over_sqrt_sigma": 3.700387,
+        "delta_m_sq_chiral": 1.36497,
+        "chiral_split_over_m0_sq": 1.302679,
+        "w_0pp_share": 0.169262,
+        "w_2pp_share": 0.305121,
+        "w_0mp_share": 0.525616,
+        "mass_sq_simplex_err": 0.0
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.001143,
+        "bianchi_leakage": 0.0,
+        "r_an_peierls": 0.12596,
+        "rho_neck_cluster": 0.691748
+      },
+      "phase17c_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 6.4,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.825108,
+      "topological_chiral_susceptibility": {
+        "chi_top_global": 0.000158,
+        "chi_top_core": 0.005292,
+        "chi_top_disk": 4.9e-05,
+        "core_to_disk_chiral_susceptibility_ratio": 108.487836,
+        "q_up_hemisphere": 0.024321,
+        "q_dn_hemisphere": -0.024321,
+        "opposite_chiral_hemispheres": true
+      },
+      "glueball_to_string_tension_triad": {
+        "sqrt_sigma_eff": 0.397583,
+        "m_0pp": 1.023697,
+        "m_2pp": 1.539429,
+        "m_0mp": 1.789422,
+        "m0_over_sqrt_sigma": 2.574803,
+        "m2_over_sqrt_sigma": 3.871974,
+        "m0m_over_sqrt_sigma": 4.500754,
+        "delta_m_sq_chiral": 0.832187,
+        "chiral_split_over_m0_sq": 0.794105,
+        "w_0pp_share": 0.158306,
+        "w_2pp_share": 0.357992,
+        "w_0mp_share": 0.483703,
+        "mass_sq_simplex_err": 0.0
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.000392,
+        "bianchi_leakage": 2.741291418827547e-18,
+        "r_an_peierls": 0.069486,
+        "rho_neck_cluster": 0.703072
+      },
+      "phase17c_verified": true
+    }
+  ]
+}

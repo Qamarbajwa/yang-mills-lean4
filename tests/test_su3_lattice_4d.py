@@ -1242,3 +1242,26 @@ def test_57_phase17b_glueball_three_sector_0pp_2pp_0mp_chiral_mass_triad_4d() ->
     assert fp["kappa_weyl_min"] >= 1.0 - 1e-6
     assert fp["bianchi_leakage"] <= 1e-14
     assert fp["rho_neck_cluster"] > 0.65
+
+
+def test_58_phase17c_glueball_string_tension_ratio_and_topological_chiral_susceptibility_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase17c_glueball_string_tension_ratio_and_topological_chiral_susceptibility_4d,
+    )
+
+    res = measure_phase17c_glueball_string_tension_ratio_and_topological_chiral_susceptibility_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=8, seed=5801
+    )
+    assert res["phase17c_verified"] is True
+    tc = res["topological_chiral_susceptibility"]
+    gs = res["glueball_to_string_tension_triad"]
+    fp = res["five_pillar_invariants"]
+    assert tc["chi_top_global"] > 0.0
+    assert tc["opposite_chiral_hemispheres"] is True
+    assert tc["core_to_disk_chiral_susceptibility_ratio"] > 1.20
+    assert 0.0 < gs["m0_over_sqrt_sigma"] < gs["m2_over_sqrt_sigma"] < gs["m0m_over_sqrt_sigma"]
+    assert 0.70 <= gs["chiral_split_over_m0_sq"] <= 1.45
+    assert gs["mass_sq_simplex_err"] <= 1e-15
+    assert fp["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert fp["bianchi_leakage"] <= 1e-14
+    assert fp["rho_neck_cluster"] > 0.65
