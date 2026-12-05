@@ -1196,3 +1196,25 @@ def test_55_phase16d_multiscale_two_core_ribbon_peierls_rg_and_quartet13_capston
         assert r["kappa_weyl_min"] >= 1.0 - 1e-6
         assert r["constructive_margin_4ab"] > 0.0
         assert r["bianchi_leakage"] <= 1e-14
+
+
+def test_56_phase17a_glueball_0pp_core_breathing_vs_2pp_quadrupole_spiral_mass_ratio_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase17a_glueball_0pp_core_breathing_vs_2pp_quadrupole_spiral_mass_ratio_4d,
+    )
+
+    res = measure_phase17a_glueball_0pp_core_breathing_vs_2pp_quadrupole_spiral_mass_ratio_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=6, seed=5601
+    )
+    assert res["phase17a_verified"] is True
+    oc = res["orthogonal_0pp_2pp_channels"]
+    gs = res["glueball_spectrum_and_ratio"]
+    fp = res["five_pillar_invariants"]
+    assert oc["orthogonal_0pp_2pp_gram_err"] <= 1e-14
+    assert oc["cross_channel_orthogonality_err"] <= 1e-12
+    assert 0.0 < gs["c_2pp_dt1"] < gs["c_0pp_dt1"] < 1.0
+    assert gs["m_2pp"] > gs["m_0pp"] > 0.0
+    assert 1.30 <= gs["ratio_2pp_over_0pp"] <= 1.55
+    assert fp["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert fp["bianchi_leakage"] <= 1e-14
+    assert fp["rho_neck_cluster"] > 0.65

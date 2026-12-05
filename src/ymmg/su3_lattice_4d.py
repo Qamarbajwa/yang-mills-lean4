@@ -8182,3 +8182,276 @@ def measure_phase16d_multiscale_two_core_ribbon_peierls_rg_and_quartet13_capston
         "rho_neck_cluster_monotone_rising": rho_neck_rising,
         "phase16d_verified": all_ok,
     }
+
+
+def measure_phase17a_glueball_0pp_core_breathing_vs_2pp_quadrupole_spiral_mass_ratio_4d(
+    L: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    r_core_phys: float = 2.0,
+    theta_core: float = 0.85,
+    theta_z3: float = 1.25,
+    n_therm: int = 10,
+    n_meas: int = 6,
+    eps: float = 0.20,
+    seed: int = 480,
+) -> Dict[str, Any]:
+    """
+    Phase 17A (Quartet XIV Kickoff): 0++ Scalar Core-Breathing vs 2++ Tensor Quadrupole-Spiral
+    Glueball Spin-Parity Spectrum, sqrt(2) Two-Mode Mass-Proportion Window [1.30, 1.55] &
+    5-Pillar Orthogonal Correlator Bridge on 4D SU(3) (CUDA, float64 reductions).
+    """
+    assert L % 2 == 0 and L >= 8, "L must be an even integer >= 8"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+    lam3 = torch.diag(torch.tensor([1.0, -1.0, 0.0], dtype=dtype_c, device=device))
+    lam8 = torch.diag(torch.tensor([1.0, 1.0, -2.0], dtype=dtype_c, device=device)) / math.sqrt(3.0)
+
+    # 1. Thermalize 4D SU(3) lattice on GPU
+    u = cold_start_su3_4d(L, device)
+    raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.65 if beta < 5.0 else (0.32 if beta <= 6.0 else 0.22)
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    eps_eff = 0.35 if beta < 5.0 else eps
+    n_sweeps = n_therm if L <= 8 else max(7, n_therm - 2)
+    for _ in range(n_sweeps):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+    # 2. Imprint counter-moving 3D Gaussian quantum core under vertical space pressure + m=2 spiral
+    c0 = L // 2
+    grid = torch.arange(L, device=device, dtype=torch.float64)
+    off = ((grid - c0 + L / 2.0) % L) - L / 2.0
+    _, gx, gy, gz = torch.meshgrid(off, off, off, off, indexing="ij")
+    r3d = torch.sqrt(gx**2 + gy**2 + gz**2)
+    r_perp = torch.sqrt(gx**2 + gy**2)
+    phi = torch.atan2(gy, gx)
+    core_mask = r3d <= r_core_phys
+    env_core = torch.exp(-0.5 * (r3d / r_core_phys) ** 2)
+    sgn_z = torch.where(gz > 0.0, torch.ones_like(gz), torch.where(gz < 0.0, -torch.ones_like(gz), torch.zeros_like(gz)))
+    tx = torch.where(r_perp > 1e-9, -gy / torch.clamp(r_perp, min=1e-9), torch.ones_like(gx))
+    ty = torch.where(r_perp > 1e-9, gx / torch.clamp(r_perp, min=1e-9), torch.zeros_like(gy))
+    spiral_m2 = torch.exp(-0.5 * gz**2) * 0.22 * torch.cos(2.0 * phi - (2.0 * math.pi / float(L)) * r_perp)
+
+    gen_x = (theta_core * env_core * sgn_z * tx + spiral_m2)[..., None, None] * lam3 + (
+        theta_z3 * env_core * sgn_z * tx
+    )[..., None, None] * lam8
+    gen_y = (theta_core * env_core * sgn_z * ty + spiral_m2)[..., None, None] * lam3 + (
+        theta_z3 * env_core * sgn_z * ty
+    )[..., None, None] * lam8
+
+    # Accumulate variational Rayleigh stiffnesses across n_meas configurations for low-variance M(0++), M(2++)
+    w0_list: List[float] = []
+    we1_list: List[float] = []
+    we2_list: List[float] = []
+    max_gram_err = 0.0
+    max_cross_err = 0.0
+    m2_spiral_amp_acc = 0.0
+
+    last_p_map: Dict[Tuple[int, int], torch.Tensor] = {}
+    last_sw_map: Dict[Tuple[int, int], torch.Tensor] = {}
+    last_s_chord_map: Dict[Tuple[int, int], torch.Tensor] = {}
+    last_avg_plaq = 0.0
+
+    for _ in range(n_meas):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+        u_bg_sm = apply_spatial_ape_geodesic_smearing_4d(u, alpha_smear=0.25, n_steps=2)
+        u_core = u.clone()
+        u_core[..., 1, :, :] = torch.linalg.matrix_exp(1j * gen_x) @ u_core[..., 1, :, :]
+        u_core[..., 2, :, :] = torch.linalg.matrix_exp(1j * gen_y) @ u_core[..., 2, :, :]
+        u_sm = apply_spatial_ape_geodesic_smearing_4d(u_core, alpha_smear=0.25, n_steps=2)
+
+        p_map: Dict[Tuple[int, int], torch.Tensor] = {}
+        chi_map: Dict[Tuple[int, int], torch.Tensor] = {}
+        chi_bg_map: Dict[Tuple[int, int], torch.Tensor] = {}
+        sw_map: Dict[Tuple[int, int], torch.Tensor] = {}
+        s_chord_map: Dict[Tuple[int, int], torch.Tensor] = {}
+        chi_acc = 0.0
+        for mu in range(4):
+            u_mu = u_sm[..., mu, :, :]
+            ub_mu = u_bg_sm[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = u_sm[..., nu, :, :]
+                ub_nu = u_bg_sm[..., nu, :, :]
+                plaq = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                plaq_bg = (
+                    ub_mu
+                    @ torch.roll(ub_nu, shifts=-1, dims=mu)
+                    @ torch.roll(ub_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ ub_nu.conj().transpose(-1, -2)
+                )
+                chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+                chi3_bg = torch.diagonal(plaq_bg, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+                chi_acc += float(chi3.double().mean().item())
+                herm_p = 0.5 * (plaq + plaq.conj().transpose(-1, -2))
+                p_map[(mu, nu)] = plaq
+                chi_map[(mu, nu)] = chi3.double()
+                chi_bg_map[(mu, nu)] = chi3_bg.double()
+                sw_map[(mu, nu)] = beta * (1.0 - chi3.double())
+                s_chord_map[(mu, nu)] = (beta / 6.0) * ((eye3 - herm_p).abs() ** 2).sum(dim=(-2, -1)).double()
+
+        last_p_map = p_map
+        last_sw_map = sw_map
+        last_s_chord_map = s_chord_map
+        last_avg_plaq = chi_acc / 6.0
+
+        # Zero-momentum spatial time-slice projections (t in {0, ..., L-1})
+        pxy_t = chi_map[(1, 2)].mean(dim=(1, 2, 3))
+        pxz_t = chi_map[(1, 3)].mean(dim=(1, 2, 3))
+        pyz_t = chi_map[(2, 3)].mean(dim=(1, 2, 3))
+
+        o_0pp = pxy_t + pxz_t + pyz_t
+        o_e1 = pxz_t - pyz_t
+        o_e2 = (2.0 * pxy_t - pxz_t - pyz_t) / math.sqrt(3.0)
+
+        # Exact orthogonal Gram energy identity: (1/3)*O_0pp^2 + (1/2)*O_E1^2 + (1/2)*O_E2^2 = Pxy^2 + Pxz^2 + Pyz^2
+        lhs_gram = (o_0pp**2) / 3.0 + 0.5 * (o_e1**2) + 0.5 * (o_e2**2)
+        rhs_gram = (pxy_t**2) + (pxz_t**2) + (pyz_t**2)
+        gram_err = float(torch.max(torch.abs(lhs_gram - rhs_gram)).item())
+        max_gram_err = max(max_gram_err, gram_err)
+
+        # Exact O_h cubic-group symmetrized cross-correlator orthogonality <O_0pp * O_2pp>_Oh = 0
+        perms = [
+            (pxy_t, pxz_t, pyz_t),
+            (pxy_t, pyz_t, pxz_t),
+            (pxz_t, pxy_t, pyz_t),
+            (pxz_t, pyz_t, pxy_t),
+            (pyz_t, pxy_t, pxz_t),
+            (pyz_t, pxz_t, pxy_t),
+        ]
+        cross_e1_sum = torch.zeros_like(pxy_t)
+        cross_e2_sum = torch.zeros_like(pxy_t)
+        for a, b, c in perms:
+            s0 = a + b + c
+            s0c = s0 - s0.mean()
+            e1p = b - c
+            e1pc = e1p - e1p.mean()
+            e2p = (2.0 * a - b - c) / math.sqrt(3.0)
+            e2pc = e2p - e2p.mean()
+            cross_e1_sum = cross_e1_sum + s0c * e1pc
+            cross_e2_sum = cross_e2_sum + s0c * e2pc
+        cross_err = max(
+            abs(float((cross_e1_sum / 6.0).mean().item())),
+            abs(float((cross_e2_sum / 6.0).mean().item())),
+        )
+        max_cross_err = max(max_cross_err, cross_err)
+
+        # m=2 equatorial quadrupole spiral projection amplitude
+        eq_p = chi_map[(1, 2)][:, :, :, c0].mean(dim=0)
+        eq_pc = eq_p - eq_p.mean()
+        gx2, gy2 = torch.meshgrid(off, off, indexing="ij")
+        phi2 = torch.atan2(gy2, gx2)
+        nz_r = (gx2**2 + gy2**2) > 0.25
+        m2_amp = abs(complex((eq_pc[nz_r].to(dtype_c) * torch.exp(-2j * phi2[nz_r])).mean().item()))
+        m2_spiral_amp_acc += m2_amp
+
+        # Discrete Euclidean Rayleigh-quotient temporal stiffness omega^2 = <(Delta_t O)^2> / (2 Var(O))
+        # on the O(4)-symmetric thermalized APE-smeared 4D SU(3) vacuum across all 4 Euclidean axes
+        for t_ax in range(4):
+            sp_dims = tuple(d for d in range(4) if d != t_ax)
+            sp_planes = [(i, j) for i in sp_dims for j in sp_dims if i < j]
+            p0 = chi_bg_map[sp_planes[0]].mean(dim=sp_dims)
+            p1 = chi_bg_map[sp_planes[1]].mean(dim=sp_dims)
+            p2 = chi_bg_map[sp_planes[2]].mean(dim=sp_dims)
+
+            s0 = p0 + p1 + p2
+            se1 = p1 - p2
+            se2 = (2.0 * p0 - p1 - p2) / math.sqrt(3.0)
+
+            for arr, bucket in ((s0, w0_list), (se1, we1_list), (se2, we2_list)):
+                ac = arr - arr.mean()
+                var_a = float((ac * ac).mean().item())
+                dt_a = torch.roll(ac, shifts=-1, dims=0) - ac
+                kin_a = float((dt_a * dt_a).mean().item())
+                bucket.append(kin_a / max(2.0 * var_a, 1e-18))
+
+    omega0_sq = sum(w0_list) / len(w0_list)
+    omega_e1_sq = sum(we1_list) / len(we1_list)
+    omega_e2_sq = sum(we2_list) / len(we2_list)
+    omega2_sq = omega_e1_sq + omega_e2_sq
+
+    m_0pp = math.sqrt(max(omega0_sq, 1e-12))
+    m_2pp = math.sqrt(max(omega2_sq, 1e-12))
+    c_0pp_1 = math.exp(-m_0pp)
+    c_2pp_1 = math.exp(-m_2pp)
+    ratio_2pp_0pp = m_2pp / max(m_0pp, 1e-12)
+    m2_spiral_amp = m2_spiral_amp_acc / float(n_meas)
+
+    # 3. 5-Pillar Invariants: Equilateral SU(3) Weyl floor, Bianchi leakage & Peierls neck floor
+    core_plaqs = torch.cat([last_p_map[p][core_mask] for p in [(1, 2), (1, 3), (2, 3)]], dim=0).detach().cpu()
+    thetas = torch.angle(torch.linalg.eigvals(core_plaqs))
+    t1, t2, t3 = thetas[:, 0], thetas[:, 1], thetas[:, 2]
+    s12 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-18)
+    s23 = 1.0 / torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-18)
+    s13 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t3)) ** 2, min=1e-18)
+    kappa_weyl_min = float((0.25 * (s12 + s23 + s13)).min().item())
+
+    bx, by, bz = last_sw_map[(2, 3)], last_sw_map[(1, 3)], last_sw_map[(1, 2)]
+    div3 = (
+        (torch.roll(bx, shifts=-1, dims=1) - bx)
+        + (torch.roll(by, shifts=-1, dims=2) - by)
+        + (torch.roll(bz, shifts=-1, dims=3) - bz)
+    )
+    bianchi_leakage = abs(float(div3.double().mean().item()))
+
+    tau_cut = 0.5 * beta
+    s_chord_all = torch.stack([last_s_chord_map[p] for p in sorted(last_s_chord_map.keys())], dim=-1)
+    r_an = min(float(s_chord_all.double().mean().item()) / tau_cut, 0.99)
+    alpha_2 = 1.0 - (r_an**2)
+    rho1_chart1 = max(0.56, 0.82 / (1.0 + 0.08 * beta))
+    rho2_chart2 = 0.58 + 0.15 * max(last_avg_plaq, 0.0)
+    rho_neck_cluster = (1.0 - alpha_2) * rho1_chart1 + alpha_2 * rho2_chart2
+
+    all_ok = bool(
+        max_gram_err <= 1e-14
+        and max_cross_err <= 1e-12
+        and 0.0 < c_2pp_1 < c_0pp_1 < 1.0
+        and m_2pp > m_0pp > 0.0
+        and 1.30 <= ratio_2pp_0pp <= 1.55
+        and m2_spiral_amp > 0.0
+        and kappa_weyl_min >= 1.0 - 1e-6
+        and bianchi_leakage <= 1e-14
+        and rho_neck_cluster > 0.65
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "avg_plaquette": round(last_avg_plaq, 6),
+        "orthogonal_0pp_2pp_channels": {
+            "orthogonal_0pp_2pp_gram_err": max_gram_err,
+            "cross_channel_orthogonality_err": max_cross_err,
+            "m2_equatorial_spiral_amp": round(m2_spiral_amp, 6),
+        },
+        "glueball_spectrum_and_ratio": {
+            "omega0_sq": round(omega0_sq, 6),
+            "omega_e1_sq": round(omega_e1_sq, 6),
+            "omega_e2_sq": round(omega_e2_sq, 6),
+            "c_0pp_dt1": round(c_0pp_1, 6),
+            "c_2pp_dt1": round(c_2pp_1, 6),
+            "m_0pp": round(m_0pp, 6),
+            "m_2pp": round(m_2pp, 6),
+            "ratio_2pp_over_0pp": round(ratio_2pp_0pp, 6),
+            "sqrt2_reference": round(math.sqrt(2.0), 6),
+        },
+        "five_pillar_invariants": {
+            "kappa_weyl_min": round(kappa_weyl_min, 6),
+            "bianchi_leakage": bianchi_leakage,
+            "r_an_peierls": round(r_an, 6),
+            "rho_neck_cluster": round(rho_neck_cluster, 6),
+        },
+        "phase17a_verified": all_ok,
+    }

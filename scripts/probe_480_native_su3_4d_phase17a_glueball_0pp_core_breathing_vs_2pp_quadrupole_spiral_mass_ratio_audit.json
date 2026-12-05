@@ -1,0 +1,190 @@
+{
+  "probe_id": "Probe 480",
+  "phase": "Phase 17A (Quartet XIV Kickoff)",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 200.684,
+  "all_passed": true,
+  "tier2_clay_horizon_lock": {
+    "clay_continuum_mass_gap_proved": false,
+    "hypothesis_4_1_frechet_haar_equivalence_proved": false,
+    "open_horizon_status": "OPEN_AND_UNSOLVED"
+  },
+  "results": [
+    {
+      "L": 8,
+      "beta": 2.5,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.275315,
+      "orthogonal_0pp_2pp_channels": {
+        "orthogonal_0pp_2pp_gram_err": 1.6653345369377348e-16,
+        "cross_channel_orthogonality_err": 2.296518078243222e-19,
+        "m2_equatorial_spiral_amp": 0.010206
+      },
+      "glueball_spectrum_and_ratio": {
+        "omega0_sq": 1.259301,
+        "omega_e1_sq": 1.073437,
+        "omega_e2_sq": 1.158012,
+        "c_0pp_dt1": 0.325567,
+        "c_2pp_dt1": 0.224517,
+        "m_0pp": 1.122186,
+        "m_2pp": 1.493804,
+        "ratio_2pp_over_0pp": 1.331156,
+        "sqrt2_reference": 1.414214
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.000595,
+        "bianchi_leakage": 3.469446951953614e-18,
+        "r_an_peierls": 0.89512,
+        "rho_neck_cluster": 0.671003
+      },
+      "phase17a_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.737095,
+      "orthogonal_0pp_2pp_channels": {
+        "orthogonal_0pp_2pp_gram_err": 1.3322676295501878e-15,
+        "cross_channel_orthogonality_err": 3.454967982511486e-19,
+        "m2_equatorial_spiral_amp": 0.00471
+      },
+      "glueball_spectrum_and_ratio": {
+        "omega0_sq": 0.995019,
+        "omega_e1_sq": 1.111518,
+        "omega_e2_sq": 1.207309,
+        "c_0pp_dt1": 0.368798,
+        "c_2pp_dt1": 0.218107,
+        "m_0pp": 0.997507,
+        "m_2pp": 1.52277,
+        "ratio_2pp_over_0pp": 1.526576,
+        "sqrt2_reference": 1.414214
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.013536,
+        "bianchi_leakage": 3.469446951953614e-18,
+        "r_an_peierls": 0.147833,
+        "rho_neck_cluster": 0.687848
+      },
+      "phase17a_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.755004,
+      "orthogonal_0pp_2pp_channels": {
+        "orthogonal_0pp_2pp_gram_err": 8.881784197001252e-16,
+        "cross_channel_orthogonality_err": 1.3806637040245096e-19,
+        "m2_equatorial_spiral_amp": 0.001973
+      },
+      "glueball_spectrum_and_ratio": {
+        "omega0_sq": 1.170841,
+        "omega_e1_sq": 1.020078,
+        "omega_e2_sq": 1.190473,
+        "c_0pp_dt1": 0.338899,
+        "c_2pp_dt1": 0.226097,
+        "m_0pp": 1.082054,
+        "m_2pp": 1.486792,
+        "ratio_2pp_over_0pp": 1.374046,
+        "sqrt2_reference": 1.414214
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.005988,
+        "bianchi_leakage": 6.938893903907228e-18,
+        "r_an_peierls": 0.129757,
+        "rho_neck_cluster": 0.691007
+      },
+      "phase17a_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.747138,
+      "orthogonal_0pp_2pp_channels": {
+        "orthogonal_0pp_2pp_gram_err": 8.881784197001252e-16,
+        "cross_channel_orthogonality_err": 9.287951553573196e-20,
+        "m2_equatorial_spiral_amp": 0.003022
+      },
+      "glueball_spectrum_and_ratio": {
+        "omega0_sq": 1.102723,
+        "omega_e1_sq": 1.050332,
+        "omega_e2_sq": 1.090722,
+        "c_0pp_dt1": 0.349901,
+        "c_2pp_dt1": 0.231486,
+        "m_0pp": 1.050106,
+        "m_2pp": 1.463234,
+        "ratio_2pp_over_0pp": 1.393415,
+        "sqrt2_reference": 1.414214
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.001223,
+        "bianchi_leakage": 2.741291418827547e-18,
+        "r_an_peierls": 0.138035,
+        "rho_neck_cluster": 0.689674
+      },
+      "phase17a_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.761961,
+      "orthogonal_0pp_2pp_channels": {
+        "orthogonal_0pp_2pp_gram_err": 8.881784197001252e-16,
+        "cross_channel_orthogonality_err": 1.0140278456747836e-19,
+        "m2_equatorial_spiral_amp": 0.001858
+      },
+      "glueball_spectrum_and_ratio": {
+        "omega0_sq": 1.080572,
+        "omega_e1_sq": 1.163698,
+        "omega_e2_sq": 1.07142,
+        "c_0pp_dt1": 0.353629,
+        "c_2pp_dt1": 0.224242,
+        "m_0pp": 1.039506,
+        "m_2pp": 1.495031,
+        "ratio_2pp_over_0pp": 1.438214,
+        "sqrt2_reference": 1.414214
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.004414,
+        "bianchi_leakage": 2.05596856412066e-18,
+        "r_an_peierls": 0.123573,
+        "rho_neck_cluster": 0.692243
+      },
+      "phase17a_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 6.4,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.828536,
+      "orthogonal_0pp_2pp_channels": {
+        "orthogonal_0pp_2pp_gram_err": 1.3322676295501878e-15,
+        "cross_channel_orthogonality_err": 4.835440515905538e-20,
+        "m2_equatorial_spiral_amp": 0.001418
+      },
+      "glueball_spectrum_and_ratio": {
+        "omega0_sq": 1.146703,
+        "omega_e1_sq": 1.068098,
+        "omega_e2_sq": 1.091871,
+        "c_0pp_dt1": 0.34272,
+        "c_2pp_dt1": 0.229998,
+        "m_0pp": 1.070842,
+        "m_2pp": 1.469684,
+        "ratio_2pp_over_0pp": 1.372456,
+        "sqrt2_reference": 1.414214
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.002822,
+        "bianchi_leakage": 6.853228547068867e-19,
+        "r_an_peierls": 0.066868,
+        "rho_neck_cluster": 0.703635
+      },
+      "phase17a_verified": true
+    }
+  ]
+}
