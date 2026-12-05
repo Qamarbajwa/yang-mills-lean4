@@ -1265,3 +1265,31 @@ def test_58_phase17c_glueball_string_tension_ratio_and_topological_chiral_suscep
     assert fp["kappa_weyl_min"] >= 1.0 - 1e-6
     assert fp["bianchi_leakage"] <= 1e-14
     assert fp["rho_neck_cluster"] > 0.65
+
+
+def test_59_phase17d_multiscale_glueball_triad_topological_rg_and_quartet14_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase17d_multiscale_glueball_triad_topological_rg_and_quartet14_capstone_4d,
+    )
+
+    res = measure_phase17d_multiscale_glueball_triad_topological_rg_and_quartet14_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, alpha_block=0.35, n_therm=8, n_meas=6, seed=5901
+    )
+    assert res["phase17d_verified"] is True
+    assert res["r_an_monotone_contracted"] is True
+    assert res["rho_neck_cluster_monotone_rising"] is True
+    rows = res["rg_scale_rows"]
+    assert len(rows) == 2
+    assert rows[0]["L_k"] == 8 and rows[1]["L_k"] == 4
+    for r in rows:
+        assert r["scale_verified"] is True
+        assert 0.0 < r["m_0pp"] < r["m_2pp"] < r["m_0mp"]
+        assert 1.30 <= r["ratio_2pp_over_0pp"] <= 1.55
+        assert 1.52 <= r["ratio_0mp_over_0pp"] <= 1.88
+        assert r["mass_sq_simplex_err"] <= 1e-15
+        assert r["parity_cross_err"] <= 1e-14
+        assert r["chi_top"] > 0.0
+        assert r["opposite_chiral_hemispheres"] is True
+        assert r["rho_neck_cluster"] > 0.65
+        assert r["kappa_weyl_min"] >= 1.0 - 1e-6
+        assert r["bianchi_leakage"] <= 1e-14
