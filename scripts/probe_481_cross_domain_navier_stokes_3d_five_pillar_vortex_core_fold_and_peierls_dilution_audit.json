@@ -1,0 +1,63 @@
+{
+  "probe_id": "Probe 481",
+  "module": "Cross-Domain Module XCVI (3D Navier-Stokes 5-Pillar Vortex Core Transfer)",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 0.294,
+  "volume_dilution_16_over_32": 8.0,
+  "volume_dilution_8x_err": 0.0,
+  "all_passed": true,
+  "tier2_clay_horizon_lock": {
+    "clay_continuum_mass_gap_proved": false,
+    "clay_3d_navier_stokes_regularity_proved": false,
+    "open_horizon_status": "OPEN_AND_UNSOLVED"
+  },
+  "results": [
+    {
+      "L": 16,
+      "r_core": 2.5,
+      "solenoidal_div_err": 7.792126250246077e-18,
+      "theta_tilt_deg": 43.5854,
+      "kappa_visc_min": 1.0,
+      "nu_core": 0.019775390625,
+      "r_an_peierls_enstrophy": 0.036715,
+      "p_emp_1": 0.010498,
+      "p_emp_2": 0.00472,
+      "p_emp_3": 0.002767,
+      "r_bal_over_r_core": 1.717486,
+      "sqrt3_reference": 1.732051,
+      "passed": true
+    },
+    {
+      "L": 24,
+      "r_core": 2.5,
+      "solenoidal_div_err": 3.975076851286772e-18,
+      "theta_tilt_deg": 43.652,
+      "kappa_visc_min": 1.0,
+      "nu_core": 0.005859375,
+      "r_an_peierls_enstrophy": 0.010868,
+      "p_emp_1": 0.003111,
+      "p_emp_2": 0.001399,
+      "p_emp_3": 0.00082,
+      "r_bal_over_r_core": 1.732009,
+      "sqrt3_reference": 1.732051,
+      "passed": true
+    },
+    {
+      "L": 32,
+      "r_core": 2.5,
+      "solenoidal_div_err": 4.211665645188456e-18,
+      "theta_tilt_deg": 43.6851,
+      "kappa_visc_min": 1.0,
+      "nu_core": 0.002471923828125,
+      "r_an_peierls_enstrophy": 0.00459,
+      "p_emp_1": 0.001312,
+      "p_emp_2": 0.00059,
+      "p_emp_3": 0.000346,
+      "r_bal_over_r_core": 1.732051,
+      "sqrt3_reference": 1.732051,
+      "passed": true
+    }
+  ]
+}
