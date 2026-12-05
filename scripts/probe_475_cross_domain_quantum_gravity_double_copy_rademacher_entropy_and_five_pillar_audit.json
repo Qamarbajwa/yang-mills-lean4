@@ -1,0 +1,47 @@
+{
+  "probe_id": "probe_475_cross_domain_quantum_gravity_double_copy_rademacher_entropy_and_five_pillar_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.ModuleXCVQuantumGravityDoubleCopyBekensteinHawkingAndFivePillarBridge",
+  "cross_domain_isolated": true,
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 12.1362,
+  "rademacher_black_hole_saddle": {
+    "s_bekenstein_hawking_4pi": 12.5663706,
+    "s_micro_ln_196884": 12.19037,
+    "n_exact_monster": 196884,
+    "n_rademacher_k1": 196550.665132,
+    "rademacher_k1_rel_err": 0.0016930520910116275,
+    "n_rademacher_k1_to_24": 196884.267665,
+    "rademacher_k24_rel_err": 1.3595058156418042e-06,
+    "f_nonperturbative_core": 0.998476,
+    "f_perturbative_graviton": 0.001524
+  },
+  "hawking_page_modular_balance": {
+    "max_modular_self_dual_err": 7.51061353991705e-15,
+    "self_dual_horizon_y": 1.0
+  },
+  "su3_4d_double_copy_gpu": {
+    "L": 8,
+    "beta": 6.0,
+    "double_copy_trace_share": 0.260398,
+    "double_copy_antisym_share": 0.239602,
+    "double_copy_spin2_share": 0.5,
+    "double_copy_partition_err": 2.7022499352660684e-16,
+    "c1_wobble_amp": 0.0917,
+    "c2_spin2_quadrupole_amp": 0.037958,
+    "m1_to_m2_phase_lock_cos": 0.274239,
+    "kappa_weyl_core_min": 1.001246,
+    "delta_space_2d": 2.811536
+  },
+  "all_probe475_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "ecc3c472a2632bf9cd7df90ea9a937ad59ce77b8f07db55c26bed20d9c0ddfad"
+}
