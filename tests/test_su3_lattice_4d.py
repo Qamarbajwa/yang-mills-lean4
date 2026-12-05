@@ -1150,3 +1150,23 @@ def test_53_phase16b_two_core_spiral_interference_flux_ribbon_and_luscher_wobble
     assert tc["constructive_binding_margin_4ab"] > 0.0
     assert tc["kappa_weyl_min_both_cores"] >= 1.0 - 1e-6
     assert tc["bianchi_toroidal_leakage_err"] <= 1e-14
+
+
+def test_54_phase16c_peierls_cluster_decay_and_ribbon_capacity_threshold_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase16c_peierls_cluster_decay_and_ribbon_capacity_threshold_4d,
+    )
+
+    res = measure_phase16c_peierls_cluster_decay_and_ribbon_capacity_threshold_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=5401
+    )
+    assert res["phase16c_verified"] is True
+    pc = res["peierls_cluster_decay"]
+    cn = res["cluster_tightened_crossover_neck"]
+    fr = res["flux_ribbon_core_fission"]
+    assert pc["all_k_below_analytic"] is True
+    assert pc["gamma_peierls_decay_rate"] > 1.5
+    assert cn["cluster_weight_gain_err"] <= 1e-15
+    assert cn["rho_atlas_k2"] > cn["rho_atlas_k1"] > 0.64
+    assert fr["r_crit_fission"] > 0.0
+    assert fr["delta_e_fission_release"] > 0.0

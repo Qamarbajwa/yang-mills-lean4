@@ -1,0 +1,218 @@
+{
+  "probe_id": "probe_478_native_su3_4d_phase16c_peierls_cluster_decay_and_ribbon_capacity_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DPeierlsExponentialClusterDecayAndFluxRibbonCapacityThresholdBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 143.4857,
+  "phase16c_runs": [
+    {
+      "L": 8,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.588488,
+      "peierls_cluster_decay": {
+        "r_analytic": 0.301774,
+        "r_an_sq": 0.091067,
+        "r_an_cube": 0.027482,
+        "p_emp_k1": 0.029744,
+        "p_emp_k2": 0.002248,
+        "p_emp_k3": 0.00059,
+        "gamma_peierls_decay_rate": 2.582545,
+        "all_k_below_analytic": true
+      },
+      "cluster_tightened_crossover_neck": {
+        "alpha_1": 0.698226,
+        "alpha_2": 0.908933,
+        "cluster_weight_gain": 0.210706,
+        "cluster_weight_gain_err": 2.7755575615628914e-17,
+        "rho_atlas_k1": 0.647093,
+        "rho_atlas_k2": 0.661881,
+        "neck_stiffness_lift": 0.014789
+      },
+      "flux_ribbon_core_fission": {
+        "e_core_fold": 4.287923,
+        "sigma_ribbon": 0.823586,
+        "r_crit_fission": 10.412818,
+        "r_super_test": 12.412818,
+        "delta_e_fission_release": 1.647171
+      },
+      "phase16c_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.603478,
+      "peierls_cluster_decay": {
+        "r_analytic": 0.281259,
+        "r_an_sq": 0.079107,
+        "r_an_cube": 0.022249,
+        "p_emp_k1": 0.023926,
+        "p_emp_k2": 0.001353,
+        "p_emp_k3": 0.000275,
+        "gamma_peierls_decay_rate": 2.872672,
+        "all_k_below_analytic": true
+      },
+      "cluster_tightened_crossover_neck": {
+        "alpha_1": 0.718741,
+        "alpha_2": 0.920893,
+        "cluster_weight_gain": 0.202152,
+        "cluster_weight_gain_err": 2.7755575615628914e-17,
+        "rho_atlas_k1": 0.645454,
+        "rho_atlas_k2": 0.663471,
+        "neck_stiffness_lift": 0.018017
+      },
+      "flux_ribbon_core_fission": {
+        "e_core_fold": 4.060035,
+        "sigma_ribbon": 0.733566,
+        "r_crit_fission": 11.069303,
+        "r_super_test": 13.069303,
+        "delta_e_fission_release": 1.467133
+      },
+      "phase16c_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.595171,
+      "peierls_cluster_decay": {
+        "r_analytic": 0.291668,
+        "r_an_sq": 0.08507,
+        "r_an_cube": 0.024812,
+        "p_emp_k1": 0.025318,
+        "p_emp_k2": 0.001019,
+        "p_emp_k3": 0.000123,
+        "gamma_peierls_decay_rate": 3.212941,
+        "all_k_below_analytic": true
+      },
+      "cluster_tightened_crossover_neck": {
+        "alpha_1": 0.708332,
+        "alpha_2": 0.91493,
+        "cluster_weight_gain": 0.206598,
+        "cluster_weight_gain_err": 1.1102230246251565e-16,
+        "rho_atlas_k1": 0.648512,
+        "rho_atlas_k2": 0.66322,
+        "neck_stiffness_lift": 0.014708
+      },
+      "flux_ribbon_core_fission": {
+        "e_core_fold": 4.051868,
+        "sigma_ribbon": 0.837269,
+        "r_crit_fission": 9.678772,
+        "r_super_test": 11.678772,
+        "delta_e_fission_release": 1.674538
+      },
+      "phase16c_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.608718,
+      "peierls_cluster_decay": {
+        "r_analytic": 0.273122,
+        "r_an_sq": 0.074596,
+        "r_an_cube": 0.020374,
+        "p_emp_k1": 0.019756,
+        "p_emp_k2": 0.000731,
+        "p_emp_k3": 0.000109,
+        "gamma_peierls_decay_rate": 3.296244,
+        "all_k_below_analytic": true
+      },
+      "cluster_tightened_crossover_neck": {
+        "alpha_1": 0.726878,
+        "alpha_2": 0.925404,
+        "cluster_weight_gain": 0.198526,
+        "cluster_weight_gain_err": 2.7755575615628914e-17,
+        "rho_atlas_k1": 0.646751,
+        "rho_atlas_k2": 0.664601,
+        "neck_stiffness_lift": 0.01785
+      },
+      "flux_ribbon_core_fission": {
+        "e_core_fold": 4.076821,
+        "sigma_ribbon": 0.757847,
+        "r_crit_fission": 10.75895,
+        "r_super_test": 12.75895,
+        "delta_e_fission_release": 1.515695
+      },
+      "phase16c_verified": true
+    },
+    {
+      "L": 16,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.606517,
+      "peierls_cluster_decay": {
+        "r_analytic": 0.275505,
+        "r_an_sq": 0.075903,
+        "r_an_cube": 0.020912,
+        "p_emp_k1": 0.019897,
+        "p_emp_k2": 0.000624,
+        "p_emp_k3": 7.1e-05,
+        "gamma_peierls_decay_rate": 3.461654,
+        "all_k_below_analytic": true
+      },
+      "cluster_tightened_crossover_neck": {
+        "alpha_1": 0.724495,
+        "alpha_2": 0.924097,
+        "cluster_weight_gain": 0.199602,
+        "cluster_weight_gain_err": 2.7755575615628914e-17,
+        "rho_atlas_k1": 0.646297,
+        "rho_atlas_k2": 0.664178,
+        "neck_stiffness_lift": 0.017881
+      },
+      "flux_ribbon_core_fission": {
+        "e_core_fold": 4.142943,
+        "sigma_ribbon": 0.956308,
+        "r_crit_fission": 8.664454,
+        "r_super_test": 10.664454,
+        "delta_e_fission_release": 1.912616
+      },
+      "phase16c_verified": true
+    },
+    {
+      "L": 16,
+      "beta": 6.4,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.708014,
+      "peierls_cluster_decay": {
+        "r_analytic": 0.154083,
+        "r_an_sq": 0.023742,
+        "r_an_cube": 0.003658,
+        "p_emp_k1": 0.001615,
+        "p_emp_k2": 9.9e-05,
+        "p_emp_k3": 4.9e-05,
+        "gamma_peierls_decay_rate": 2.790063,
+        "all_k_below_analytic": true
+      },
+      "cluster_tightened_crossover_neck": {
+        "alpha_1": 0.845917,
+        "alpha_2": 0.976258,
+        "cluster_weight_gain": 0.130342,
+        "cluster_weight_gain_err": 0.0,
+        "rho_atlas_k1": 0.667621,
+        "rho_atlas_k2": 0.683339,
+        "neck_stiffness_lift": 0.015718
+      },
+      "flux_ribbon_core_fission": {
+        "e_core_fold": 3.382702,
+        "sigma_ribbon": 1.137387,
+        "r_crit_fission": 5.948201,
+        "r_super_test": 7.948201,
+        "delta_e_fission_release": 2.274773
+      },
+      "phase16c_verified": true
+    }
+  ],
+  "all_phase16c_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "9d04af1af263fdb50451a94aa8dd33537688a1e4503b19481b9f028145c66881"
+}
