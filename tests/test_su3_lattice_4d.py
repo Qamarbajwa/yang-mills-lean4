@@ -1335,3 +1335,21 @@ def test_61_phase18b_volume_uniform_k_step_dobrushin_contraction_and_log_gap_4d(
     assert res["delta_log_unif"] > 1.15
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_62_phase18c_so4_rotational_invariance_restoration_and_diagonal_isotropy_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase18c_so4_rotational_invariance_restoration_and_diagonal_isotropy_4d,
+    )
+
+    res = measure_phase18c_so4_rotational_invariance_restoration_and_diagonal_isotropy_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=6, seed=6201
+    )
+    assert res["phase18c_verified"] is True
+    assert 0.0 <= res["delta_so4_k1"] < res["delta_so4_k0"] < 0.08
+    assert res["f_so4_k1"] > res["f_so4_k0"] > 0.92
+    assert res["err_45deg_radial_invariance"] <= 1e-14
+    assert 1.30 <= res["ratio_2pp_over_0pp"] <= 1.55
+    assert 1.52 <= res["ratio_0mp_over_0pp"] <= 1.88
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
