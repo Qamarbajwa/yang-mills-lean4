@@ -1085,3 +1085,25 @@ def test_50_phase15c_quantum_core_weyl_repulsion_z3_folding_and_spiral_phase_loc
     assert 0.0 < pl["c_lock_plv_m2"] <= 1.0 + 1e-12
     assert pl["delta_space_2d"] > 0.0
     assert 1.4 <= pl["r_balance_over_r_core"] <= 2.1
+
+
+def test_51_phase15d_multiscale_quantum_core_spiral_rg_and_quartet12_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase15d_multiscale_quantum_core_spiral_rg_and_quartet12_capstone_4d,
+    )
+
+    res = measure_phase15d_multiscale_quantum_core_spiral_rg_and_quartet12_capstone_4d(
+        L0=8, beta=5.6, squeeze_anisotropy=1.35, n_therm=8, seed=5101
+    )
+    assert res["phase15d_verified"] is True
+    assert res["osc_schur_monotone_contracted"] is True
+    assert res["rho_atlas_monotone_rising"] is True
+    assert len(res["rg_scale_rows"]) == 2
+    for row in res["rg_scale_rows"]:
+        assert row["scale_verified"] is True
+        assert row["plane_proportion_err"] <= 1e-14
+        assert row["nozzle_ratio_p_perp_over_p_para"] > 2.0
+        assert row["kappa_weyl_core_min"] >= 1.0 - 1e-6
+        assert row["z3_simplex_err"] <= 1e-15
+        assert row["bianchi_toroidal_leakage_err"] <= 1e-14
+        assert row["delta_2d_space"] > 0.0

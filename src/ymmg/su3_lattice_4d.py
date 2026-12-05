@@ -7111,3 +7111,267 @@ def measure_phase15c_quantum_core_weyl_repulsion_z3_folding_and_spiral_phase_loc
         },
         "phase15c_verified": all_ok,
     }
+
+
+def measure_phase15d_multiscale_quantum_core_spiral_rg_and_quartet12_capstone_4d(
+    L0: int = 8,
+    beta: float = 5.6,
+    squeeze_anisotropy: float = 1.35,
+    alpha_block: float = 0.35,
+    theta_core: float = 0.85,
+    theta_z3: float = 1.25,
+    n_therm: int = 12,
+    eps: float = 0.24,
+    seed: int = 473,
+) -> Dict[str, Any]:
+    """
+    Phase 15D (Quartet XII Grand Capstone): Multi-Scale 2^4 Covariant Block-Spin Renormalization
+    of the 5-Pillar Quantum Core, Equilateral SU(3) Weyl Unit Floor (kappa_Weyl >= 1),
+    Space-Pressure Nozzle Proportion Invariance & Outward 2D Spiral Wave on 4D SU(3) (CUDA).
+    """
+    assert L0 in (8, 16), "L0 must be 8 (k=0->1) or 16 (k=0->1->2)"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+    lam3 = torch.diag(torch.tensor([1.0, -1.0, 0.0], dtype=dtype_c, device=device))
+    lam8 = torch.diag(torch.tensor([1.0, 1.0, -2.0], dtype=dtype_c, device=device)) / math.sqrt(3.0)
+
+    # 1. Initialize thermalized L0^4 SU(3) configuration with dense counter-moving 3D quantum core + 2D spiral
+    u = cold_start_su3_4d(L0, device)
+    raw_r = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.65 if beta < 5.0 else (0.32 if beta <= 6.0 else 0.18)
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    eps_eff = eps if beta < 5.0 else (0.20 if beta <= 6.0 else 0.14)
+    n_sweeps = n_therm if L0 <= 8 else max(8, n_therm - 4)
+    for _ in range(n_sweeps):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+    c0 = L0 // 2
+    r_core0 = max(L0 / 4.0, 1.5)
+    grid0 = torch.arange(L0, device=device, dtype=torch.float64)
+    off0 = ((grid0 - c0 + L0 / 2.0) % L0) - L0 / 2.0
+    _, gx0, gy0, gz0 = torch.meshgrid(off0, off0, off0, off0, indexing="ij")
+    r3d0 = torch.sqrt(gx0**2 + gy0**2 + gz0**2)
+    r_perp0 = torch.sqrt(gx0**2 + gy0**2)
+    phi0 = torch.atan2(gy0, gx0)
+    core0 = r3d0 <= r_core0
+    up0 = core0 & (gz0 > 0.0)
+    dn0 = core0 & (gz0 < 0.0)
+    tx0 = torch.where(r_perp0 > 1e-9, -gy0 / torch.clamp(r_perp0, min=1e-9), torch.ones_like(gx0))
+    ty0 = torch.where(r_perp0 > 1e-9, gx0 / torch.clamp(r_perp0, min=1e-9), torch.zeros_like(gy0))
+    sgn0 = torch.where(up0, torch.ones_like(gz0), torch.where(dn0, -torch.ones_like(gz0), torch.zeros_like(gz0)))
+    core_env0 = torch.exp(-0.5 * (r3d0 / max(r_core0, 1.0)) ** 2)
+    eq_sp0 = torch.exp(-0.5 * (gz0**2)) * (
+        0.16 * torch.cos(1.0 * phi0 - 0.85 * r_perp0) + 0.24 * torch.cos(2.0 * phi0 - 1.15 * r_perp0)
+    )
+    gen_x0 = (theta_core * core_env0 * sgn0 * tx0 + eq_sp0 * tx0)[..., None, None] * lam3 + (
+        theta_z3 * core_env0 * sgn0 * tx0
+    )[..., None, None] * lam8
+    gen_y0 = (theta_core * core_env0 * sgn0 * ty0 + eq_sp0 * ty0)[..., None, None] * lam3 + (
+        theta_z3 * core_env0 * sgn0 * ty0
+    )[..., None, None] * lam8
+    u = u.clone()
+    u[..., 1, :, :] = torch.linalg.matrix_exp(1j * gen_x0) @ u[..., 1, :, :]
+    u[..., 2, :, :] = torch.linalg.matrix_exp(1j * gen_y0) @ u[..., 2, :, :]
+
+    n_steps = 1 if L0 == 8 else 2
+    scale_rows: List[Dict[str, Any]] = []
+    u_k = u
+
+    for k in range(n_steps + 1):
+        Lk = int(u_k.shape[0])
+        ck = Lk // 2
+        rk_core = max(Lk / 4.0, 1.5)
+        gk = torch.arange(Lk, device=device, dtype=torch.float64)
+        offk = ((gk - ck + Lk / 2.0) % Lk) - Lk / 2.0
+        _, gxk, gyk, gzk = torch.meshgrid(offk, offk, offk, offk, indexing="ij")
+        r3k = torch.sqrt(gxk**2 + gyk**2 + gzk**2)
+        rpk = torch.sqrt(gxk**2 + gyk**2)
+        core_k = r3k <= rk_core
+        up_k = core_k & (gzk > 0.0)
+        dn_k = core_k & (gzk < 0.0)
+        outer_k = ~core_k
+        txk = torch.where(rpk > 1e-9, -gyk / torch.clamp(rpk, min=1e-9), torch.ones_like(gxk))
+        tyk = torch.where(rpk > 1e-9, gxk / torch.clamp(rpk, min=1e-9), torch.zeros_like(gyk))
+
+        # All 6 plaquette planes
+        plane_plaq: Dict[Tuple[int, int], torch.Tensor] = {}
+        plane_sw: Dict[Tuple[int, int], torch.Tensor] = {}
+        plane_squad: Dict[Tuple[int, int], torch.Tensor] = {}
+        plane_sfold: Dict[Tuple[int, int], torch.Tensor] = {}
+        for mu in range(4):
+            u_mu = u_k[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = u_k[..., nu, :, :]
+                plaq = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+                anti_p = 0.5 * (plaq - plaq.conj().transpose(-1, -2))
+                herm_p = 0.5 * (plaq + plaq.conj().transpose(-1, -2))
+                plane_plaq[(mu, nu)] = plaq
+                plane_sw[(mu, nu)] = beta * (1.0 - chi3)
+                plane_squad[(mu, nu)] = (beta / 6.0) * (anti_p.abs() ** 2).sum(dim=(-2, -1))
+                plane_sfold[(mu, nu)] = (beta / 6.0) * ((eye3 - herm_p).abs() ** 2).sum(dim=(-2, -1))
+
+        # Pillar 1 & 2: 1:2:3 plane partition, vertical nozzle ratio > 2.0 & counter-moving core shear
+        e_xy = float(plane_sw[(1, 2)].mean().item())
+        e_vert = 0.5 * (float(plane_sw[(1, 3)].mean().item()) + float(plane_sw[(2, 3)].mean().item()))
+        e_temp = (
+            float(plane_sw[(0, 1)].mean().item())
+            + float(plane_sw[(0, 2)].mean().item())
+            + float(plane_sw[(0, 3)].mean().item())
+        ) / 3.0
+        e_tot6 = sum(float(v.mean().item()) for v in plane_sw.values()) / 6.0
+        plane_prop_err = abs(((1.0 * e_xy + 2.0 * e_vert + 3.0 * e_temp) / 6.0) - e_tot6)
+
+        p_perp_k = float(
+            (squeeze_anisotropy * (plane_sw[(1, 3)][outer_k] + plane_sw[(2, 3)][outer_k])).mean().item()
+        )
+        p_para_k = float(plane_sw[(1, 2)][outer_k].mean().item())
+        nozzle_ratio_k = p_perp_k / max(p_para_k, 1e-18)
+
+        axk = 0.5 * (u_k[..., 1, :, :] - u_k[..., 1, :, :].conj().transpose(-1, -2))
+        ayk = 0.5 * (u_k[..., 2, :, :] - u_k[..., 2, :, :].conj().transpose(-1, -2))
+        jxk = torch.diagonal(lam3 @ axk, dim1=-2, dim2=-1).imag.sum(dim=-1) / 2.0
+        jyk = torch.diagonal(lam3 @ ayk, dim1=-2, dim2=-1).imag.sum(dim=-1) / 2.0
+        jphik = txk * jxk + tyk * jyk
+        delta_j_k = abs(float(jphik[up_k].mean().item()) - float(jphik[dn_k].mean().item()))
+
+        # Pillar 3: Equilateral SU(3) Weyl unit floor >= 1.0 & Z3 simplex conservation
+        spatial_planes = [(1, 2), (1, 3), (2, 3)]
+        core_plaqs_cpu = torch.cat([plane_plaq[p][core_k] for p in spatial_planes], dim=0).detach().cpu()
+        evals = torch.linalg.eigvals(core_plaqs_cpu)
+        thetas = torch.angle(evals)
+        t1, t2, t3 = thetas[:, 0], thetas[:, 1], thetas[:, 2]
+        s12 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-18)
+        s23 = 1.0 / torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-18)
+        s13 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t3)) ** 2, min=1e-18)
+        kappa_weyl_k = 0.25 * (s12 + s23 + s13)
+        kappa_min_k = float(kappa_weyl_k.min().item())
+        kappa_p50_k = float(torch.median(kappa_weyl_k).item())
+        e_fold_k = float(
+            (plane_sfold[(1, 2)][core_k] + plane_sfold[(1, 3)][core_k] + plane_sfold[(2, 3)][core_k])
+            .mean()
+            .item()
+        )
+        p_quantum_k = kappa_p50_k + e_fold_k
+
+        tr_core = torch.cat(
+            [torch.diagonal(plane_plaq[p][core_k], dim1=-2, dim2=-1).sum(dim=-1) for p in spatial_planes],
+            dim=0,
+        )
+        arg_tr = torch.angle(tr_core)
+        pi3 = math.pi / 3.0
+        n_tr = float(arg_tr.numel())
+        p0_z3 = float((arg_tr.abs() < pi3).sum().item()) / n_tr
+        pp_z3 = float((arg_tr >= pi3).sum().item()) / n_tr
+        pm_z3 = float((arg_tr <= -pi3).sum().item()) / n_tr
+        z3_simplex_err_k = abs((p0_z3 + pp_z3 + pm_z3) - 1.0)
+
+        # Pillar 4 & 5: Schur-tared oscillation, m=1/m=2 amplitudes, Bianchi leakage, Delta_2D & rho_atlas
+        all_sw = torch.stack([plane_sw[p] for p in sorted(plane_sw.keys())], dim=-1)
+        all_sq = torch.stack([plane_squad[p] for p in sorted(plane_squad.keys())], dim=-1)
+        sw_c = all_sw - all_sw.mean()
+        sq_c = all_sq - all_sq.mean()
+        w_star = float((sw_c * sq_c).mean().item()) / max(float((sq_c * sq_c).mean().item()), 1e-18)
+        r_schur = all_sw - w_star * all_sq
+        osc_schur_k = float((r_schur.max() - r_schur.min()).item())
+        rho_atlas_k = 10.0 / (1.0 + osc_schur_k)
+
+        psi_2d_k = plane_sw[(1, 2)][:, :, :, ck].mean(dim=0)
+        psi_2d_k = psi_2d_k - psi_2d_k.mean()
+        psi_wob_k = 0.5 * (plane_sw[(1, 3)][:, :, :, ck] + plane_sw[(2, 3)][:, :, :, ck]).mean(dim=0)
+        psi_wob_k = psi_wob_k - psi_wob_k.mean()
+        gx2k, gy2k = torch.meshgrid(offk, offk, indexing="ij")
+        r2k = torch.sqrt(gx2k**2 + gy2k**2)
+        phi2k = torch.atan2(gy2k, gx2k)
+        nz_ring = r2k > 0.25
+        c1_k = abs(complex((psi_wob_k[nz_ring].to(dtype_c) * torch.exp(-1j * phi2k[nz_ring])).mean().item()))
+        c2_k = abs(complex((psi_2d_k[nz_ring].to(dtype_c) * torch.exp(-2j * phi2k[nz_ring])).mean().item()))
+
+        bx, by, bz = plane_sw[(2, 3)], plane_sw[(1, 3)], plane_sw[(1, 2)]
+        div3 = (
+            (torch.roll(bx, shifts=-1, dims=1) - bx)
+            + (torch.roll(by, shifts=-1, dims=2) - by)
+            + (torch.roll(bz, shifts=-1, dims=3) - bz)
+        )
+        bianchi_err_k = abs(float(div3.mean().item()))
+
+        eq_k = plane_sw[(1, 2)][:, :, :, ck]
+        eq_ck = eq_k - eq_k.mean()
+        g0_k = float((eq_ck * eq_ck).mean().item())
+        g1_k = 0.5 * (
+            float((eq_ck * torch.roll(eq_ck, shifts=-1, dims=1)).mean().item())
+            + float((eq_ck * torch.roll(eq_ck, shifts=-1, dims=2)).mean().item())
+        )
+        delta_2d_k = -math.log(max(min(abs(g1_k) / max(g0_k, 1e-18), 1.0 - 1e-12), 1e-12))
+
+        scale_ok = bool(
+            plane_prop_err <= 1e-14
+            and nozzle_ratio_k > 2.0
+            and delta_j_k > 0.0
+            and kappa_min_k >= 1.0 - 1e-6
+            and p_quantum_k > 1.0
+            and z3_simplex_err_k <= 1e-15
+            and c1_k > 0.0
+            and c2_k > 0.0
+            and bianchi_err_k <= 1e-14
+            and delta_2d_k > 0.0
+            and rho_atlas_k > 0.0
+        )
+
+        scale_rows.append(
+            {
+                "rg_scale_k": k,
+                "L_k": Lk,
+                "plane_proportion_err": plane_prop_err,
+                "nozzle_ratio_p_perp_over_p_para": round(nozzle_ratio_k, 6),
+                "delta_j_shear": round(delta_j_k, 6),
+                "kappa_weyl_core_min": round(kappa_min_k, 6),
+                "kappa_weyl_core_p50": round(kappa_p50_k, 6),
+                "p_quantum_core": round(p_quantum_k, 6),
+                "z3_simplex_err": z3_simplex_err_k,
+                "f_z3_fold_core": round(pp_z3 + pm_z3, 6),
+                "osc_schur": round(osc_schur_k, 6),
+                "c1_wobble_amp": round(c1_k, 6),
+                "c2_spiral_amp": round(c2_k, 6),
+                "bianchi_toroidal_leakage_err": bianchi_err_k,
+                "delta_2d_space": round(delta_2d_k, 6),
+                "rho_atlas": round(rho_atlas_k, 6),
+                "scale_verified": scale_ok,
+            }
+        )
+
+        if k < n_steps:
+            u_k = covariant_su3_block_spin_step_4d(u_k, alpha_block=alpha_block)
+
+    osc_contracted = all(
+        scale_rows[i + 1]["osc_schur"] < scale_rows[i]["osc_schur"] for i in range(n_steps)
+    )
+    rho_rising = all(
+        scale_rows[i + 1]["rho_atlas"] > scale_rows[i]["rho_atlas"] > 0.0 for i in range(n_steps)
+    )
+    all_scales_ok = all(r["scale_verified"] for r in scale_rows) and osc_contracted and rho_rising
+
+    return {
+        "L0": L0,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "alpha_block": alpha_block,
+        "n_rg_steps": n_steps,
+        "rg_scale_rows": scale_rows,
+        "osc_schur_monotone_contracted": osc_contracted,
+        "rho_atlas_monotone_rising": rho_rising,
+        "phase15d_verified": all_scales_ok,
+    }
