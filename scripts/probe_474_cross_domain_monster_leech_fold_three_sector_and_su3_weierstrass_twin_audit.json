@@ -1,0 +1,92 @@
+{
+  "probe_id": "probe_474_cross_domain_monster_leech_fold_three_sector_and_su3_weierstrass_twin_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.ModuleXCIVMonsterLeechOrbifoldThreeSectorMassGapBridge",
+  "cross_domain_isolated": true,
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 12.2096,
+  "monster_leech_orbifold": {
+    "n_quad_flat_modes": 300,
+    "n_chord_leech_pairs": 98280,
+    "n_spinor_twisted_core": 98304,
+    "n_total_excited_c1": 196884,
+    "mckay_griess_identity_ok": true,
+    "weight1_drift_cancellation": 0,
+    "constant_744_tare_cancellation": 0,
+    "spectral_gap_delta_monster": 2,
+    "f_quad_monster": 0.001524,
+    "f_chord_monster": 0.499177,
+    "f_spinor_monster": 0.499299,
+    "monster_simplex_err": 0.0,
+    "folded_plus_spinor_to_quad_ratio": 655.28
+  },
+  "modular_inversion_audit": {
+    "max_modular_inversion_rel_err": 7.51061353991705e-15,
+    "rows": [
+      {
+        "y": 0.5,
+        "inv_y": 2.0,
+        "J_iy": 286752.0,
+        "J_i_over_y": 286752.0,
+        "rel_inversion_err": 7.510613539916994e-15
+      },
+      {
+        "y": 0.75,
+        "inv_y": 1.333333,
+        "J_iy": 4394.898474,
+        "J_i_over_y": 4394.898474,
+        "rel_inversion_err": 2.6902626289072923e-15
+      },
+      {
+        "y": 1.0,
+        "inv_y": 1.0,
+        "J_iy": 984.0,
+        "J_i_over_y": 984.0,
+        "rel_inversion_err": 0.0
+      },
+      {
+        "y": 1.25,
+        "inv_y": 0.8,
+        "J_iy": 2655.69167,
+        "J_i_over_y": 2655.69167,
+        "rel_inversion_err": 5.1370498623379945e-15
+      },
+      {
+        "y": 1.5,
+        "inv_y": 0.666667,
+        "J_iy": 12407.676683,
+        "J_i_over_y": 12407.676683,
+        "rel_inversion_err": 1.7592232131879408e-15
+      },
+      {
+        "y": 2.0,
+        "inv_y": 0.5,
+        "J_iy": 286752.0,
+        "J_i_over_y": 286752.0,
+        "rel_inversion_err": 7.51061353991705e-15
+      }
+    ]
+  },
+  "su3_4d_quantum_core_twin": {
+    "L": 8,
+    "beta": 6.0,
+    "f_quad_su3": 0.583445,
+    "f_chord_su3": 0.305396,
+    "f_det_su3": 0.111159,
+    "su3_simplex_err": 0.0,
+    "kappa_weyl_core_min": 1.000401,
+    "f_z3_fold_core": 0.117424,
+    "delta_space_2d": 4.020115
+  },
+  "all_probe474_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "3d3570e62f224b535f568b5b1ccda73f98802805963c54e581f47552ff4d6208"
+}
