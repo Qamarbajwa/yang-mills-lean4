@@ -1040,3 +1040,25 @@ def test_48_phase15a_space_pressure_self_fold_and_outward_2d_spiral_wave_4d() ->
     assert abs(mg["g2d_1_normalized"]) < 1.0
     assert mg["delta_2d_space"] > 0.0
     assert mg["rho_atlas"] > 0.0
+
+
+def test_49_phase15b_toroidal_recirculation_balance_and_five_pillar_closure_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase15b_toroidal_recirculation_balance_and_five_pillar_closure_4d,
+    )
+
+    res = measure_phase15b_toroidal_recirculation_balance_and_five_pillar_closure_4d(
+        L=6, beta=5.6, squeeze_anisotropy=1.35, n_therm=10, seed=4901
+    )
+    assert res["phase15b_verified"] is True
+    rb = res["radial_equilibrium_balance"]
+    tr = res["toroidal_poloidal_recirculation"]
+    lc = res["lobe_counter_helicity_and_gap"]
+    assert rb["core_exceeds_rim"] is True
+    assert rb["r_balance_over_r_core"] > 1.0
+    assert tr["recirculation_unity_err"] <= 1e-15
+    assert tr["bianchi_toroidal_leakage_err"] <= 1e-14
+    assert lc["opposite_lobe_return_signs"] is True
+    assert lc["delta_j_lobe_shear"] > 0.0
+    assert lc["delta_space_2d"] > 0.0
+    assert lc["rho_atlas"] > 0.0

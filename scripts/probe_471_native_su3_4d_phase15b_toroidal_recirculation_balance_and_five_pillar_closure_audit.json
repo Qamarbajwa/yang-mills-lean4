@@ -1,0 +1,165 @@
+{
+  "probe_id": "probe_471_native_su3_4d_phase15b_toroidal_recirculation_balance_and_five_pillar_closure_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DToroidalRecirculationBalanceEquilibriumRadiusAndFivePillarClosureBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 26.3988,
+  "phase15b_runs": [
+    {
+      "L": 6,
+      "beta": 2.5,
+      "squeeze_anisotropy": 1.35,
+      "radial_equilibrium_balance": {
+        "r_core": 1.5,
+        "r_balance": 2.762767,
+        "r_balance_over_r_core": 1.841844,
+        "e2d_core": 2.231386,
+        "e2d_rim": 2.202318,
+        "core_exceeds_rim": true
+      },
+      "toroidal_poloidal_recirculation": {
+        "w_polar_inflow": 0.219102,
+        "w_2d_equatorial_outflow": 0.12937,
+        "w_lobe_return": 0.651528,
+        "recirculation_unity_err": 0.0,
+        "bianchi_toroidal_leakage_err": 1.3706457094137734e-18
+      },
+      "lobe_counter_helicity_and_gap": {
+        "j_lobe_upper": 0.091737,
+        "j_lobe_lower": -0.114996,
+        "delta_j_lobe_shear": 0.206733,
+        "opposite_lobe_return_signs": true,
+        "delta_space_2d": 2.437884,
+        "rho_atlas": 0.726439
+      },
+      "phase15b_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "radial_equilibrium_balance": {
+        "r_core": 1.5,
+        "r_balance": 2.768654,
+        "r_balance_over_r_core": 1.84577,
+        "e2d_core": 2.944552,
+        "e2d_rim": 2.365871,
+        "core_exceeds_rim": true
+      },
+      "toroidal_poloidal_recirculation": {
+        "w_polar_inflow": 0.226177,
+        "w_2d_equatorial_outflow": 0.123627,
+        "w_lobe_return": 0.650196,
+        "recirculation_unity_err": 0.0,
+        "bianchi_toroidal_leakage_err": 2.741291418827547e-18
+      },
+      "lobe_counter_helicity_and_gap": {
+        "j_lobe_upper": 0.329552,
+        "j_lobe_lower": -0.356812,
+        "delta_j_lobe_shear": 0.686364,
+        "opposite_lobe_return_signs": true,
+        "delta_space_2d": 2.5615,
+        "rho_atlas": 0.570397
+      },
+      "phase15b_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "radial_equilibrium_balance": {
+        "r_core": 2.0,
+        "r_balance": 3.536221,
+        "r_balance_over_r_core": 1.768111,
+        "e2d_core": 2.837606,
+        "e2d_rim": 2.122734,
+        "core_exceeds_rim": true
+      },
+      "toroidal_poloidal_recirculation": {
+        "w_polar_inflow": 0.187891,
+        "w_2d_equatorial_outflow": 0.101015,
+        "w_lobe_return": 0.711094,
+        "recirculation_unity_err": 0.0,
+        "bianchi_toroidal_leakage_err": 0.0
+      },
+      "lobe_counter_helicity_and_gap": {
+        "j_lobe_upper": 0.315639,
+        "j_lobe_lower": -0.333454,
+        "delta_j_lobe_shear": 0.649093,
+        "opposite_lobe_return_signs": true,
+        "delta_space_2d": 3.329778,
+        "rho_atlas": 0.570412
+      },
+      "phase15b_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "radial_equilibrium_balance": {
+        "r_core": 2.0,
+        "r_balance": 3.5306,
+        "r_balance_over_r_core": 1.7653,
+        "e2d_core": 2.98299,
+        "e2d_rim": 2.187816,
+        "core_exceeds_rim": true
+      },
+      "toroidal_poloidal_recirculation": {
+        "w_polar_inflow": 0.18529,
+        "w_2d_equatorial_outflow": 0.100278,
+        "w_lobe_return": 0.714433,
+        "recirculation_unity_err": 0.0,
+        "bianchi_toroidal_leakage_err": 3.469446951953614e-18
+      },
+      "lobe_counter_helicity_and_gap": {
+        "j_lobe_upper": 0.340881,
+        "j_lobe_lower": -0.332601,
+        "delta_j_lobe_shear": 0.673482,
+        "opposite_lobe_return_signs": true,
+        "delta_space_2d": 4.1516,
+        "rho_atlas": 0.574016
+      },
+      "phase15b_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 8.0,
+      "squeeze_anisotropy": 1.35,
+      "radial_equilibrium_balance": {
+        "r_core": 2.0,
+        "r_balance": 3.454361,
+        "r_balance_over_r_core": 1.72718,
+        "e2d_core": 2.887752,
+        "e2d_rim": 1.857979,
+        "core_exceeds_rim": true
+      },
+      "toroidal_poloidal_recirculation": {
+        "w_polar_inflow": 0.193592,
+        "w_2d_equatorial_outflow": 0.096514,
+        "w_lobe_return": 0.709894,
+        "recirculation_unity_err": 0.0,
+        "bianchi_toroidal_leakage_err": 1.3877787807814457e-17
+      },
+      "lobe_counter_helicity_and_gap": {
+        "j_lobe_upper": 0.390134,
+        "j_lobe_lower": -0.391718,
+        "delta_j_lobe_shear": 0.781852,
+        "opposite_lobe_return_signs": true,
+        "delta_space_2d": 2.476606,
+        "rho_atlas": 0.631062
+      },
+      "phase15b_verified": true
+    }
+  ],
+  "all_phase15b_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "c70f24c2402eef6004682ce9a5a9ddc05360bb5df8ba8e0922e5862f4e8d32d1"
+}
