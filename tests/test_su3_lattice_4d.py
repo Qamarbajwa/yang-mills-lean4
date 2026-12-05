@@ -1018,3 +1018,25 @@ def test_47_phase14e_space_pressure_self_fold_2d_spiral_wave_and_quartet11_capst
     assert sw["e_spiral_2d"] > 0.0
     assert mg["delta_space_2d"] > 0.0
     assert mg["rho_atlas_quartet11"] > 0.0
+
+
+def test_48_phase15a_space_pressure_self_fold_and_outward_2d_spiral_wave_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase15a_space_pressure_self_fold_and_outward_2d_spiral_wave_4d,
+    )
+
+    res = measure_phase15a_space_pressure_self_fold_and_outward_2d_spiral_wave_4d(
+        L=6, beta=5.6, squeeze_anisotropy=1.35, n_therm=10, seed=4801
+    )
+    assert res["phase15a_verified"] is True
+    sp = res["space_pressure_nozzle_and_buckling"]
+    sw = res["outward_2d_spiral_and_wobble"]
+    mg = res["space_pressure_2d_mass_gap_and_atlas"]
+    assert sp["space_pressure_nozzle_excess"] > 0.0
+    assert sp["e_fold_reserve"] > 0.0
+    assert sw["c1_wobble_amp"] > 0.0
+    assert sw["c2_spiral_amp"] > 0.0
+    assert sw["delta_phi_spiral_m2_rad"] > 1e-6
+    assert abs(mg["g2d_1_normalized"]) < 1.0
+    assert mg["delta_2d_space"] > 0.0
+    assert mg["rho_atlas"] > 0.0

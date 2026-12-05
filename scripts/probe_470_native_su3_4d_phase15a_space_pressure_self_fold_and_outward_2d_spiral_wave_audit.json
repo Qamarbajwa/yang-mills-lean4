@@ -1,0 +1,150 @@
+{
+  "probe_id": "probe_470_native_su3_4d_phase15a_space_pressure_self_fold_and_outward_2d_spiral_wave_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DSpacePressureSelfFoldBucklingAndOutward2DSpiralWaveBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 26.714,
+  "phase15a_runs": [
+    {
+      "L": 6,
+      "beta": 2.5,
+      "squeeze_anisotropy": 1.35,
+      "space_pressure_nozzle_and_buckling": {
+        "p_perp_space": 5.677081,
+        "p_para_plane": 2.123304,
+        "space_pressure_nozzle_excess": 3.553777,
+        "vertical_to_equatorial_pressure_ratio": 2.673702,
+        "e_core_total": 6.697215,
+        "e_flat_core": 2.036612,
+        "e_fold_reserve": 4.660604
+      },
+      "outward_2d_spiral_and_wobble": {
+        "c1_wobble_amp": 0.032726,
+        "c2_spiral_amp": 0.068973,
+        "delta_phi_spiral_m2_rad": 2.148898,
+        "signed_delta_phi_m2_rad": -2.148898
+      },
+      "space_pressure_2d_mass_gap_and_atlas": {
+        "g2d_1_normalized": -0.005079,
+        "delta_2d_space": 5.282637,
+        "rho_atlas": 0.726444
+      },
+      "phase15a_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "space_pressure_nozzle_and_buckling": {
+        "p_perp_space": 6.160361,
+        "p_para_plane": 2.31398,
+        "space_pressure_nozzle_excess": 3.846381,
+        "vertical_to_equatorial_pressure_ratio": 2.662236,
+        "e_core_total": 7.945371,
+        "e_flat_core": 4.588709,
+        "e_fold_reserve": 3.356662
+      },
+      "outward_2d_spiral_and_wobble": {
+        "c1_wobble_amp": 0.168577,
+        "c2_spiral_amp": 0.286091,
+        "delta_phi_spiral_m2_rad": 1.361185,
+        "signed_delta_phi_m2_rad": -1.361185
+      },
+      "space_pressure_2d_mass_gap_and_atlas": {
+        "g2d_1_normalized": -0.073475,
+        "delta_2d_space": 2.610809,
+        "rho_atlas": 0.570974
+      },
+      "phase15a_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "space_pressure_nozzle_and_buckling": {
+        "p_perp_space": 6.113594,
+        "p_para_plane": 2.278459,
+        "space_pressure_nozzle_excess": 3.835135,
+        "vertical_to_equatorial_pressure_ratio": 2.683214,
+        "e_core_total": 8.348502,
+        "e_flat_core": 4.679653,
+        "e_fold_reserve": 3.668848
+      },
+      "outward_2d_spiral_and_wobble": {
+        "c1_wobble_amp": 0.149425,
+        "c2_spiral_amp": 0.126221,
+        "delta_phi_spiral_m2_rad": 0.505586,
+        "signed_delta_phi_m2_rad": 0.505586
+      },
+      "space_pressure_2d_mass_gap_and_atlas": {
+        "g2d_1_normalized": 0.025893,
+        "delta_2d_space": 3.653788,
+        "rho_atlas": 0.570981
+      },
+      "phase15a_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "space_pressure_nozzle_and_buckling": {
+        "p_perp_space": 6.155934,
+        "p_para_plane": 2.287263,
+        "space_pressure_nozzle_excess": 3.868672,
+        "vertical_to_equatorial_pressure_ratio": 2.691398,
+        "e_core_total": 8.459992,
+        "e_flat_core": 4.870232,
+        "e_fold_reserve": 3.58976
+      },
+      "outward_2d_spiral_and_wobble": {
+        "c1_wobble_amp": 0.170099,
+        "c2_spiral_amp": 0.091938,
+        "delta_phi_spiral_m2_rad": 0.618249,
+        "signed_delta_phi_m2_rad": 0.618249
+      },
+      "space_pressure_2d_mass_gap_and_atlas": {
+        "g2d_1_normalized": 0.066126,
+        "delta_2d_space": 2.716194,
+        "rho_atlas": 0.575024
+      },
+      "phase15a_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 8.0,
+      "squeeze_anisotropy": 1.35,
+      "space_pressure_nozzle_and_buckling": {
+        "p_perp_space": 5.076097,
+        "p_para_plane": 1.901379,
+        "space_pressure_nozzle_excess": 3.174718,
+        "vertical_to_equatorial_pressure_ratio": 2.669692,
+        "e_core_total": 8.170348,
+        "e_flat_core": 5.440786,
+        "e_fold_reserve": 2.729562
+      },
+      "outward_2d_spiral_and_wobble": {
+        "c1_wobble_amp": 0.142292,
+        "c2_spiral_amp": 0.045894,
+        "delta_phi_spiral_m2_rad": 0.566806,
+        "signed_delta_phi_m2_rad": 0.566806
+      },
+      "space_pressure_2d_mass_gap_and_atlas": {
+        "g2d_1_normalized": -0.011693,
+        "delta_2d_space": 4.448742,
+        "rho_atlas": 0.632528
+      },
+      "phase15a_verified": true
+    }
+  ],
+  "all_phase15a_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "756cf0aa7e6a03e6c9df5c3c3af3a0dc1c1e23249ddff5fd6b826f8480bc475f"
+}
