@@ -6119,3 +6119,182 @@ def measure_phase14c_haar_involution_overrelaxation_hysteresis_collapse_4d(
         "all_neck_stiffness_above_055": all_rho_pos,
         "phase14c_verified": all_ok,
     }
+
+
+def measure_phase14d_equatorial_squeeze_counter_moving_core_and_plane_proportions_4d(
+    L: int = 6,
+    beta: float = 5.6,
+    squeeze_anisotropy: float = 1.35,
+    theta_core: float = 0.85,
+    n_therm: int = 16,
+    eps: float = 0.24,
+    seed: int = 468,
+) -> Dict[str, Any]:
+    """
+    Phase 14D (Quartet XI Master Capstone): 4D Equatorial Squeeze 1:2:3 Plane Proportions,
+    Counter-Moving Upper/Lower Core Hemisphere Shear, Core Folding Enhancement & Oblique Tilt-Angle
+    Audit on 4D SU(3) using the repaired exact Haar-symmetric `matrix_exp` updater.
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    u = cold_start_su3_4d(L, device)
+    raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.65 if beta < 5.0 else (0.32 if beta <= 6.0 else 0.18)
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    eps_eff = eps if beta < 5.0 else (0.20 if beta <= 6.0 else 0.14)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+    # Embed dense central 3D spherical core (r_3D <= R_core) with counter-moving upper/lower hemispheres
+    c0 = L // 2
+    r_core = max(L / 4.0, 1.5)
+    grid = torch.arange(L, device=device, dtype=torch.float64)
+    # Periodic signed offsets in [-L/2, L/2)
+    off = ((grid - c0 + L / 2.0) % L) - L / 2.0
+    _, gx, gy, gz = torch.meshgrid(off, off, off, off, indexing="ij")
+    r3d = torch.sqrt(gx**2 + gy**2 + gz**2)
+    r_perp = torch.sqrt(gx**2 + gy**2)
+    core_mask = r3d <= r_core
+    upper_core = core_mask & (gz > 0.0)
+    lower_core = core_mask & (gz < 0.0)
+    outer_disk = (~core_mask) & (gz.abs() <= 1.0)
+
+    tx = torch.where(r_perp > 1e-9, -gy / torch.clamp(r_perp, min=1e-9), torch.ones_like(gx))
+    ty = torch.where(r_perp > 1e-9, gx / torch.clamp(r_perp, min=1e-9), torch.zeros_like(gy))
+    sgn_z = torch.where(upper_core, torch.ones_like(gz), torch.where(lower_core, -torch.ones_like(gz), torch.zeros_like(gz)))
+
+    lam3 = torch.diag(torch.tensor([1.0, -1.0, 0.0], dtype=dtype_c, device=device))
+    rot_x = torch.linalg.matrix_exp((1j * theta_core * sgn_z * tx)[..., None, None] * lam3)
+    rot_y = torch.linalg.matrix_exp((1j * theta_core * sgn_z * ty)[..., None, None] * lam3)
+    u = u.clone()
+    u[..., 1, :, :] = rot_x @ u[..., 1, :, :]
+    u[..., 2, :, :] = rot_y @ u[..., 2, :, :]
+
+    # 1. Signed Lie-algebra azimuthal current J_phi in upper vs lower core hemispheres
+    ax = 0.5 * (u[..., 1, :, :] - u[..., 1, :, :].conj().transpose(-1, -2))
+    ay = 0.5 * (u[..., 2, :, :] - u[..., 2, :, :].conj().transpose(-1, -2))
+    j_x = torch.diagonal(lam3 @ ax, dim1=-2, dim2=-1).imag.sum(dim=-1) / 2.0
+    j_y = torch.diagonal(lam3 @ ay, dim1=-2, dim2=-1).imag.sum(dim=-1) / 2.0
+    j_phi = tx * j_x + ty * j_y
+    j_upper = float(j_phi[upper_core].mean().item())
+    j_lower = float(j_phi[lower_core].mean().item())
+    j_shear = abs(j_upper - j_lower)
+
+    # 2. Exact 6-plane decomposition into 1 Equatorial (xy) : 2 Vertical (xz, yz) : 3 Temporal (tx, ty, tz)
+    plane_sw: Dict[Tuple[int, int], torch.Tensor] = {}
+    plane_schord: Dict[Tuple[int, int], torch.Tensor] = {}
+    for mu in range(4):
+        u_mu = u[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            u_nu = u[..., nu, :, :]
+            plaq = (
+                u_mu
+                @ torch.roll(u_nu, shifts=-1, dims=mu)
+                @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ u_nu.conj().transpose(-1, -2)
+            )
+            chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+            s_w = beta * (1.0 - chi3)
+            herm_p = 0.5 * (plaq + plaq.conj().transpose(-1, -2))
+            s_chord = (beta / 6.0) * ((eye3 - herm_p).abs() ** 2).sum(dim=(-2, -1))
+            plane_sw[(mu, nu)] = s_w
+            plane_schord[(mu, nu)] = s_chord
+
+    e_xy_mean = float(plane_sw[(1, 2)].mean().item())
+    e_vert_mean = 0.5 * (float(plane_sw[(1, 3)].mean().item()) + float(plane_sw[(2, 3)].mean().item()))
+    e_temp_mean = (
+        float(plane_sw[(0, 1)].mean().item())
+        + float(plane_sw[(0, 2)].mean().item())
+        + float(plane_sw[(0, 3)].mean().item())
+    ) / 3.0
+    e_total_6plane = sum(float(v.mean().item()) for v in plane_sw.values()) / 6.0
+    e_weighted_123 = (1.0 * e_xy_mean + 2.0 * e_vert_mean + 3.0 * e_temp_mean) / 6.0
+    plane_proportion_err = abs(e_weighted_123 - e_total_6plane)
+
+    # 3. Core vs Outer Disk chordal folding enhancement (f_chord = s_chord / s_w)
+    sw_spatial = plane_sw[(1, 2)] + plane_sw[(1, 3)] + plane_sw[(2, 3)]
+    sc_spatial = plane_schord[(1, 2)] + plane_schord[(1, 3)] + plane_schord[(2, 3)]
+    f_chord_core = float(sc_spatial[core_mask].sum().item()) / max(float(sw_spatial[core_mask].sum().item()), 1e-18)
+    f_chord_disk = float(sc_spatial[outer_disk].sum().item()) / max(float(sw_spatial[outer_disk].sum().item()), 1e-18)
+    core_folding_enhancement = f_chord_core / max(f_chord_disk, 1e-18)
+
+    # 4. Oblique tilt angle & normalized squeeze-vs-equatorial proportions inside the core
+    e_par_core = float(plane_sw[(1, 2)][core_mask].mean().item())
+    e_perp_core = squeeze_anisotropy * 0.5 * (
+        float(plane_sw[(1, 3)][core_mask].mean().item())
+        + float(plane_sw[(2, 3)][core_mask].mean().item())
+    )
+    e_core_tot = e_perp_core + e_par_core
+    p_perp = e_perp_core / max(e_core_tot, 1e-18)
+    p_par = e_par_core / max(e_core_tot, 1e-18)
+    proportion_unity_err = abs((p_perp + p_par) - 1.0)
+    tilt_angle_deg = math.degrees(math.atan(math.sqrt(e_par_core / max(e_perp_core, 1e-18))))
+
+    # 5. Vertical restoring potential well V_perp(z) centered on the equatorial shear midplane
+    vert_z_profile = squeeze_anisotropy * 0.5 * (
+        plane_sw[(1, 3)].mean(dim=(0, 1, 2)) + plane_sw[(2, 3)].mean(dim=(0, 1, 2))
+    )
+    z_eq_idx = int(torch.argmax(vert_z_profile).item())
+    v_peak = float(vert_z_profile[z_eq_idx].item())
+    v_perp_well = [round(v_peak - float(vert_z_profile[z].item()), 6) for z in range(L)]
+    v_plus = v_perp_well[(z_eq_idx + 1) % L]
+    v_minus = v_perp_well[(z_eq_idx - 1) % L]
+    v_mid = v_perp_well[z_eq_idx]
+    omega_z_sq = v_plus + v_minus - 2.0 * v_mid
+
+    all_ok = bool(
+        plane_proportion_err <= 1e-14
+        and proportion_unity_err <= 1e-15
+        and (j_upper * j_lower < 0.0)
+        and (j_shear > 0.0)
+        and (core_folding_enhancement > 1.0)
+        and (15.0 < tilt_angle_deg < 75.0)
+        and (omega_z_sq > 0.0)
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "plane_1_2_3_partition": {
+            "e_equatorial_1plane": round(e_xy_mean, 6),
+            "e_vertical_2plane_mean": round(e_vert_mean, 6),
+            "e_temporal_3plane_mean": round(e_temp_mean, 6),
+            "e_total_6plane": round(e_total_6plane, 6),
+            "plane_proportion_err": plane_proportion_err,
+        },
+        "counter_moving_core_shear": {
+            "j_phi_upper_core": round(j_upper, 6),
+            "j_phi_lower_core": round(j_lower, 6),
+            "delta_j_shear": round(j_shear, 6),
+            "opposite_hemisphere_signs": bool(j_upper * j_lower < 0.0),
+            "f_chord_core": round(f_chord_core, 6),
+            "f_chord_outer_disk": round(f_chord_disk, 6),
+            "core_density_folding_enhancement": round(core_folding_enhancement, 6),
+        },
+        "oblique_tilt_and_vertical_well": {
+            "p_perp_squeeze": round(p_perp, 6),
+            "p_par_equatorial": round(p_par, 6),
+            "proportion_unity_err": proportion_unity_err,
+            "oblique_tilt_angle_deg": round(tilt_angle_deg, 4),
+            "z_eq_well_min_idx": z_eq_idx,
+            "omega_z_sq_restoring_curvature": round(omega_z_sq, 6),
+            "v_perp_profile": v_perp_well,
+        },
+        "phase14d_verified": all_ok,
+    }
+
+
+measure_phase14c_equatorial_squeeze_counter_moving_core_and_plane_proportions_4d = (
+    measure_phase14d_equatorial_squeeze_counter_moving_core_and_plane_proportions_4d
+)

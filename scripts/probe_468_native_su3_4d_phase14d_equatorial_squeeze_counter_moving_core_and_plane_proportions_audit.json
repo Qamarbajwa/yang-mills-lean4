@@ -1,0 +1,216 @@
+{
+  "probe_id": "probe_468_native_su3_4d_phase14d_equatorial_squeeze_counter_moving_core_and_plane_proportions_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DAnisotropicEquatorialSqueezeCounterMovingCoreAndPlaneProportionBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 21.5896,
+  "phase14d_runs": [
+    {
+      "L": 6,
+      "beta": 2.5,
+      "squeeze_anisotropy": 1.35,
+      "plane_1_2_3_partition": {
+        "e_equatorial_1plane": 2.117545,
+        "e_vertical_2plane_mean": 2.084339,
+        "e_temporal_3plane_mean": 2.114584,
+        "e_total_6plane": 2.104996,
+        "plane_proportion_err": 0.0
+      },
+      "counter_moving_core_shear": {
+        "j_phi_upper_core": 0.029812,
+        "j_phi_lower_core": -0.202652,
+        "delta_j_shear": 0.232464,
+        "opposite_hemisphere_signs": true,
+        "f_chord_core": 0.681427,
+        "f_chord_outer_disk": 0.665071,
+        "core_density_folding_enhancement": 1.024592
+      },
+      "oblique_tilt_and_vertical_well": {
+        "p_perp_squeeze": 0.555852,
+        "p_par_equatorial": 0.444148,
+        "proportion_unity_err": 0.0,
+        "oblique_tilt_angle_deg": 41.7932,
+        "z_eq_well_min_idx": 3,
+        "omega_z_sq_restoring_curvature": 0.085814,
+        "v_perp_profile": [
+          0.107649,
+          0.023351,
+          0.083939,
+          0.0,
+          0.001875,
+          0.02185
+        ]
+      },
+      "phase14d_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "plane_1_2_3_partition": {
+        "e_equatorial_1plane": 2.326593,
+        "e_vertical_2plane_mean": 2.299271,
+        "e_temporal_3plane_mean": 2.266596,
+        "e_total_6plane": 2.287487,
+        "plane_proportion_err": 0.0
+      },
+      "counter_moving_core_shear": {
+        "j_phi_upper_core": 0.550988,
+        "j_phi_lower_core": -0.573694,
+        "delta_j_shear": 1.124682,
+        "opposite_hemisphere_signs": true,
+        "f_chord_core": 0.424287,
+        "f_chord_outer_disk": 0.362616,
+        "core_density_folding_enhancement": 1.170073
+      },
+      "oblique_tilt_and_vertical_well": {
+        "p_perp_squeeze": 0.554929,
+        "p_par_equatorial": 0.445071,
+        "proportion_unity_err": 0.0,
+        "oblique_tilt_angle_deg": 41.8464,
+        "z_eq_well_min_idx": 3,
+        "omega_z_sq_restoring_curvature": 0.324901,
+        "v_perp_profile": [
+          0.236652,
+          0.111538,
+          0.134507,
+          0.0,
+          0.190394,
+          0.186283
+        ]
+      },
+      "phase14d_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "plane_1_2_3_partition": {
+        "e_equatorial_1plane": 2.33068,
+        "e_vertical_2plane_mean": 2.308616,
+        "e_temporal_3plane_mean": 2.264197,
+        "e_total_6plane": 2.290084,
+        "plane_proportion_err": 0.0
+      },
+      "counter_moving_core_shear": {
+        "j_phi_upper_core": 0.601415,
+        "j_phi_lower_core": -0.635217,
+        "delta_j_shear": 1.236632,
+        "opposite_hemisphere_signs": true,
+        "f_chord_core": 0.431418,
+        "f_chord_outer_disk": 0.362979,
+        "core_density_folding_enhancement": 1.188548
+      },
+      "oblique_tilt_and_vertical_well": {
+        "p_perp_squeeze": 0.544693,
+        "p_par_equatorial": 0.455307,
+        "proportion_unity_err": 0.0,
+        "oblique_tilt_angle_deg": 42.4359,
+        "z_eq_well_min_idx": 2,
+        "omega_z_sq_restoring_curvature": 0.171369,
+        "v_perp_profile": [
+          0.121762,
+          0.116039,
+          0.0,
+          0.05533,
+          0.066213,
+          0.07614,
+          0.12741,
+          0.140794
+        ]
+      },
+      "phase14d_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "plane_1_2_3_partition": {
+        "e_equatorial_1plane": 2.357687,
+        "e_vertical_2plane_mean": 2.346006,
+        "e_temporal_3plane_mean": 2.314993,
+        "e_total_6plane": 2.332447,
+        "plane_proportion_err": 4.440892098500626e-16
+      },
+      "counter_moving_core_shear": {
+        "j_phi_upper_core": 0.604469,
+        "j_phi_lower_core": -0.589614,
+        "delta_j_shear": 1.194083,
+        "opposite_hemisphere_signs": true,
+        "f_chord_core": 0.412529,
+        "f_chord_outer_disk": 0.343622,
+        "core_density_folding_enhancement": 1.200533
+      },
+      "oblique_tilt_and_vertical_well": {
+        "p_perp_squeeze": 0.537526,
+        "p_par_equatorial": 0.462474,
+        "proportion_unity_err": 1.1102230246251565e-16,
+        "oblique_tilt_angle_deg": 42.8479,
+        "z_eq_well_min_idx": 3,
+        "omega_z_sq_restoring_curvature": 0.097265,
+        "v_perp_profile": [
+          0.173208,
+          0.104655,
+          0.035671,
+          0.0,
+          0.061594,
+          0.064099,
+          0.012108,
+          0.116873
+        ]
+      },
+      "phase14d_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 8.0,
+      "squeeze_anisotropy": 1.35,
+      "plane_1_2_3_partition": {
+        "e_equatorial_1plane": 1.866721,
+        "e_vertical_2plane_mean": 1.803114,
+        "e_temporal_3plane_mean": 1.772375,
+        "e_total_6plane": 1.798345,
+        "plane_proportion_err": 2.220446049250313e-16
+      },
+      "counter_moving_core_shear": {
+        "j_phi_upper_core": 0.705256,
+        "j_phi_lower_core": -0.680868,
+        "delta_j_shear": 1.386124,
+        "opposite_hemisphere_signs": true,
+        "f_chord_core": 0.323077,
+        "f_chord_outer_disk": 0.205135,
+        "core_density_folding_enhancement": 1.57495
+      },
+      "oblique_tilt_and_vertical_well": {
+        "p_perp_squeeze": 0.509305,
+        "p_par_equatorial": 0.490695,
+        "proportion_unity_err": 0.0,
+        "oblique_tilt_angle_deg": 44.4668,
+        "z_eq_well_min_idx": 5,
+        "omega_z_sq_restoring_curvature": 0.322803,
+        "v_perp_profile": [
+          0.245251,
+          0.187939,
+          0.11054,
+          0.065436,
+          0.119325,
+          0.0,
+          0.203478,
+          0.086385
+        ]
+      },
+      "phase14d_verified": true
+    }
+  ],
+  "all_phase14d_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "37c4b14d5208b0bea9d76dad58ad52b102f871e28438ff691cf9fbf468ee881c"
+}

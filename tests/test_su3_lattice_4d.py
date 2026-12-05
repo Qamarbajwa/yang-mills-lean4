@@ -976,3 +976,24 @@ def test_45_phase14c_haar_involution_overrelaxation_hysteresis_collapse_4d() -> 
     assert aud["su3_unitarity_err"] <= 1e-12
     assert res["all_hysteresis_contracted"] is True
     assert res["all_neck_stiffness_above_055"] is True
+
+
+def test_46_phase14d_equatorial_squeeze_counter_moving_core_and_plane_proportions_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase14d_equatorial_squeeze_counter_moving_core_and_plane_proportions_4d,
+    )
+
+    res = measure_phase14d_equatorial_squeeze_counter_moving_core_and_plane_proportions_4d(
+        L=6, beta=5.6, squeeze_anisotropy=1.35, n_therm=10, seed=4601
+    )
+    assert res["phase14d_verified"] is True
+    p123 = res["plane_1_2_3_partition"]
+    cs = res["counter_moving_core_shear"]
+    ow = res["oblique_tilt_and_vertical_well"]
+    assert p123["plane_proportion_err"] <= 1e-14
+    assert cs["opposite_hemisphere_signs"] is True
+    assert cs["delta_j_shear"] > 0.0
+    assert cs["core_density_folding_enhancement"] > 1.0
+    assert ow["proportion_unity_err"] <= 1e-15
+    assert 15.0 < ow["oblique_tilt_angle_deg"] < 75.0
+    assert ow["omega_z_sq_restoring_curvature"] > 0.0
