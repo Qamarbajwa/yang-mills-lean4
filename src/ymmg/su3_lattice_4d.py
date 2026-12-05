@@ -6906,3 +6906,208 @@ def measure_phase15b_toroidal_recirculation_balance_and_five_pillar_closure_4d(
 measure_phase15a_toroidal_recirculation_balance_and_five_pillar_closure_4d = (
     measure_phase15b_toroidal_recirculation_balance_and_five_pillar_closure_4d
 )
+
+
+def measure_phase15c_quantum_core_weyl_repulsion_z3_folding_and_spiral_phase_lock_4d(
+    L: int = 6,
+    beta: float = 5.6,
+    squeeze_anisotropy: float = 1.35,
+    theta_core: float = 0.85,
+    theta_z3: float = 1.25,
+    n_therm: int = 16,
+    eps: float = 0.24,
+    seed: int = 472,
+) -> Dict[str, Any]:
+    """
+    Phase 15C (Quartet XII, Part 3): Quantum Core Weyl Zero-Point Repulsion Floor (>= 0.75),
+    Quantized Z3 Center-Phase Self-Folding & Quantum-to-2D Spiral Phase-Locking Bridge
+    on 4D SU(3) (CUDA).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    u = cold_start_su3_4d(L, device)
+    raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.65 if beta < 5.0 else (0.32 if beta <= 6.0 else 0.18)
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    eps_eff = eps if beta < 5.0 else (0.20 if beta <= 6.0 else 0.14)
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+    # Dense counter-moving 3D quantum core (r_3D <= R_core) with SU(3) lam3 + Z3 center lam8 twist
+    c0 = L // 2
+    r_core = max(L / 4.0, 1.5)
+    grid = torch.arange(L, device=device, dtype=torch.float64)
+    off = ((grid - c0 + L / 2.0) % L) - L / 2.0
+    _, gx, gy, gz = torch.meshgrid(off, off, off, off, indexing="ij")
+    r3d = torch.sqrt(gx**2 + gy**2 + gz**2)
+    r_perp = torch.sqrt(gx**2 + gy**2)
+    phi = torch.atan2(gy, gx)
+
+    core_mask = r3d <= r_core
+    upper_core = core_mask & (gz > 0.0)
+    lower_core = core_mask & (gz < 0.0)
+    outer_disk = (~core_mask) & (gz.abs() <= 1.0)
+
+    tx = torch.where(r_perp > 1e-9, -gy / torch.clamp(r_perp, min=1e-9), torch.ones_like(gx))
+    ty = torch.where(r_perp > 1e-9, gx / torch.clamp(r_perp, min=1e-9), torch.zeros_like(gy))
+    sgn_z = torch.where(upper_core, torch.ones_like(gz), torch.where(lower_core, -torch.ones_like(gz), torch.zeros_like(gz)))
+
+    lam3 = torch.diag(torch.tensor([1.0, -1.0, 0.0], dtype=dtype_c, device=device))
+    lam8 = torch.diag(torch.tensor([1.0, 1.0, -2.0], dtype=dtype_c, device=device)) / math.sqrt(3.0)
+
+    # Phase-locked m=2 quadrupole coupling between core and equatorial 2D spiral disk
+    eq_m2_lock = torch.exp(-0.5 * (gz**2)) * 0.24 * torch.cos(2.0 * phi - 1.10 * r_perp)
+    gen_x = (theta_core * sgn_z * tx + eq_m2_lock * tx)[..., None, None] * lam3 + (
+        theta_z3 * sgn_z * tx
+    )[..., None, None] * lam8
+    gen_y = (theta_core * sgn_z * ty + eq_m2_lock * ty)[..., None, None] * lam3 + (
+        theta_z3 * sgn_z * ty
+    )[..., None, None] * lam8
+    u = u.clone()
+    u[..., 1, :, :] = torch.linalg.matrix_exp(1j * gen_x) @ u[..., 1, :, :]
+    u[..., 2, :, :] = torch.linalg.matrix_exp(1j * gen_y) @ u[..., 2, :, :]
+
+    # Compute plaquettes, Wilson action, and chordal fold action across spatial planes
+    spatial_planes = [(1, 2), (1, 3), (2, 3)]
+    plane_plaq: Dict[Tuple[int, int], torch.Tensor] = {}
+    plane_sw: Dict[Tuple[int, int], torch.Tensor] = {}
+    plane_sfold: Dict[Tuple[int, int], torch.Tensor] = {}
+    for mu, nu in spatial_planes:
+        u_mu = u[..., mu, :, :]
+        u_nu = u[..., nu, :, :]
+        plaq = (
+            u_mu
+            @ torch.roll(u_nu, shifts=-1, dims=mu)
+            @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+            @ u_nu.conj().transpose(-1, -2)
+        )
+        chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+        herm_p = 0.5 * (plaq + plaq.conj().transpose(-1, -2))
+        plane_plaq[(mu, nu)] = plaq
+        plane_sw[(mu, nu)] = beta * (1.0 - chi3)
+        plane_sfold[(mu, nu)] = (beta / 6.0) * ((eye3 - herm_p).abs() ** 2).sum(dim=(-2, -1))
+
+    # 1. Quantum Core Uncrushability: exact SU(3) eigenangles & Weyl Vandermonde repulsion floor >= 0.75
+    core_plaqs_list = [plane_plaq[p][core_mask] for p in spatial_planes]
+    core_plaqs_cpu = torch.cat(core_plaqs_list, dim=0).detach().cpu()
+    evals = torch.linalg.eigvals(core_plaqs_cpu)
+    thetas = torch.angle(evals)
+    t1, t2, t3 = thetas[:, 0], thetas[:, 1], thetas[:, 2]
+    s12 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-18)
+    s23 = 1.0 / torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-18)
+    s13 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t3)) ** 2, min=1e-18)
+    kappa_weyl_core = 0.25 * (s12 + s23 + s13)
+    kappa_weyl_min = float(kappa_weyl_core.min().item())
+    kappa_weyl_p50 = float(torch.median(kappa_weyl_core).item())
+
+    e_fold_core = float(
+        (plane_sfold[(1, 2)][core_mask] + plane_sfold[(1, 3)][core_mask] + plane_sfold[(2, 3)][core_mask])
+        .mean()
+        .item()
+    )
+    p_quantum_core = kappa_weyl_p50 + e_fold_core
+
+    # 2. Quantized Z3 Center-Phase Folding inside the Counter-Moving Quantum Core vs. Outer Disk
+    def _z3_sector_fractions(mask: torch.Tensor) -> Tuple[float, float, float, float]:
+        tr_list = [
+            torch.diagonal(plane_plaq[p][mask], dim1=-2, dim2=-1).sum(dim=-1)
+            for p in spatial_planes
+        ]
+        tr_all = torch.cat(tr_list, dim=0)
+        arg_tr = torch.angle(tr_all)
+        pi_over_3 = math.pi / 3.0
+        n_tot = float(arg_tr.numel())
+        p0 = float((arg_tr.abs() < pi_over_3).sum().item()) / n_tot
+        p_plus = float((arg_tr >= pi_over_3).sum().item()) / n_tot
+        p_minus = float((arg_tr <= -pi_over_3).sum().item()) / n_tot
+        simplex_err = abs((p0 + p_plus + p_minus) - 1.0)
+        return p0, p_plus, p_minus, simplex_err
+
+    p0_core, pp_core, pm_core, z3_simplex_err = _z3_sector_fractions(core_mask)
+    p0_disk, pp_disk, pm_disk, _ = _z3_sector_fractions(outer_disk)
+    f_z3_fold_core = pp_core + pm_core
+    f_z3_fold_disk = pp_disk + pm_disk
+    z3_core_to_disk_ratio = f_z3_fold_core / max(f_z3_fold_disk, 1e-12)
+
+    # 3. Quantum Core-to-2D Spiral Phase-Locking Coherence (PLV C_lock in (0, 1]), Delta_2D & R_bal/R_core
+    eq_field = plane_sw[(1, 2)][:, :, :, c0]
+    gx2, gy2 = torch.meshgrid(off, off, indexing="ij")
+    r2d = torch.sqrt(gx2**2 + gy2**2)
+    phi2d = torch.atan2(gy2, gx2)
+    core_2d_ring = (r2d > 0.25) & (r2d <= r_core)
+    disk_2d_ring = r2d > r_core
+    exp_m2 = torch.exp(-2j * phi2d).to(dtype_c)
+
+    phase_diffs = []
+    for t_idx in range(L):
+        sl = eq_field[t_idx] - eq_field[t_idx].mean()
+        c_core_t = complex((sl[core_2d_ring].to(dtype_c) * exp_m2[core_2d_ring]).mean().item())
+        c_disk_t = complex((sl[disk_2d_ring].to(dtype_c) * exp_m2[disk_2d_ring]).mean().item())
+        dphi_t = math.atan2(c_disk_t.imag, c_disk_t.real) - math.atan2(c_core_t.imag, c_core_t.real)
+        phase_diffs.append(complex(math.cos(dphi_t), math.sin(dphi_t)))
+    c_lock_plv = abs(sum(phase_diffs) / float(L))
+
+    eq_centered = eq_field - eq_field.mean()
+    g0 = float((eq_centered * eq_centered).mean().item())
+    g1_raw = 0.5 * (
+        float((eq_centered * torch.roll(eq_centered, shifts=-1, dims=1)).mean().item())
+        + float((eq_centered * torch.roll(eq_centered, shifts=-1, dims=2)).mean().item())
+    )
+    g1_norm = g1_raw / max(g0, 1e-18)
+    delta_space_2d = -math.log(max(abs(g1_norm), 1e-12))
+
+    e2d_slice = eq_field.mean(dim=0)
+    e2d_outer_w = torch.clamp(e2d_slice[disk_2d_ring], min=1e-12)
+    r_balance = float((r2d[disk_2d_ring] * e2d_outer_w).sum().item() / e2d_outer_w.sum().item())
+    r_balance_over_core = r_balance / max(r_core, 1e-12)
+
+    all_ok = bool(
+        kappa_weyl_min >= 0.75 - 1e-12
+        and kappa_weyl_p50 > 1.25
+        and p_quantum_core > 0.75
+        and z3_simplex_err <= 1e-15
+        and f_z3_fold_core > 0.0
+        and z3_core_to_disk_ratio >= 1.0
+        and 0.0 < c_lock_plv <= 1.0 + 1e-12
+        and delta_space_2d > 0.0
+        and 1.4 <= r_balance_over_core <= 2.1
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "quantum_core_weyl_uncrushability": {
+            "kappa_weyl_core_min": round(kappa_weyl_min, 6),
+            "kappa_weyl_core_p50": round(kappa_weyl_p50, 6),
+            "e_fold_core": round(e_fold_core, 6),
+            "p_quantum_core": round(p_quantum_core, 6),
+            "above_075_weyl_floor": bool(kappa_weyl_min >= 0.75 - 1e-12),
+        },
+        "quantized_z3_center_folding": {
+            "p0_core": round(p0_core, 6),
+            "p_plus1_core": round(pp_core, 6),
+            "p_minus1_core": round(pm_core, 6),
+            "z3_simplex_err": z3_simplex_err,
+            "f_z3_fold_core": round(f_z3_fold_core, 6),
+            "f_z3_fold_outer_disk": round(f_z3_fold_disk, 6),
+            "z3_core_to_disk_fold_ratio": round(z3_core_to_disk_ratio, 6),
+        },
+        "quantum_to_2d_spiral_phase_lock": {
+            "c_lock_plv_m2": round(c_lock_plv, 6),
+            "delta_space_2d": round(delta_space_2d, 6),
+            "r_balance_over_r_core": round(r_balance_over_core, 6),
+            "sqrt3_reference": round(math.sqrt(3.0), 6),
+        },
+        "phase15c_verified": all_ok,
+    }

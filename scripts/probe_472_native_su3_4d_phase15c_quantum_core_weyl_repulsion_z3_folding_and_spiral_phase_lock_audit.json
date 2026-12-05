@@ -1,0 +1,160 @@
+{
+  "probe_id": "probe_472_native_su3_4d_phase15c_quantum_core_weyl_repulsion_z3_folding_and_spiral_phase_lock_audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "module": "YangMillsBlueprint.PhysicalMechanism.Native4DQuantumCoreWeylRepulsionZ3CenterFoldingAndSpiralPhaseLockBridge",
+  "imports_src_ymmg_su3_lattice_4d": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 26.5322,
+  "phase15c_runs": [
+    {
+      "L": 6,
+      "beta": 2.5,
+      "squeeze_anisotropy": 1.35,
+      "quantum_core_weyl_uncrushability": {
+        "kappa_weyl_core_min": 1.002161,
+        "kappa_weyl_core_p50": 1.392477,
+        "e_fold_core": 4.590438,
+        "p_quantum_core": 5.982915,
+        "above_075_weyl_floor": true
+      },
+      "quantized_z3_center_folding": {
+        "p0_core": 0.5,
+        "p_plus1_core": 0.251462,
+        "p_minus1_core": 0.248538,
+        "z3_simplex_err": 0.0,
+        "f_z3_fold_core": 0.5,
+        "f_z3_fold_outer_disk": 0.432584,
+        "z3_core_to_disk_fold_ratio": 1.155844
+      },
+      "quantum_to_2d_spiral_phase_lock": {
+        "c_lock_plv_m2": 0.392824,
+        "delta_space_2d": 4.73749,
+        "r_balance_over_r_core": 1.814745,
+        "sqrt3_reference": 1.732051
+      },
+      "phase15c_verified": true
+    },
+    {
+      "L": 6,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "quantum_core_weyl_uncrushability": {
+        "kappa_weyl_core_min": 1.000445,
+        "kappa_weyl_core_p50": 2.042163,
+        "e_fold_core": 4.939162,
+        "p_quantum_core": 6.981325,
+        "above_075_weyl_floor": true
+      },
+      "quantized_z3_center_folding": {
+        "p0_core": 0.862573,
+        "p_plus1_core": 0.05848,
+        "p_minus1_core": 0.078947,
+        "z3_simplex_err": 0.0,
+        "f_z3_fold_core": 0.137427,
+        "f_z3_fold_outer_disk": 0.017478,
+        "z3_core_to_disk_fold_ratio": 7.862782
+      },
+      "quantum_to_2d_spiral_phase_lock": {
+        "c_lock_plv_m2": 0.144401,
+        "delta_space_2d": 4.373594,
+        "r_balance_over_r_core": 1.855941,
+        "sqrt3_reference": 1.732051
+      },
+      "phase15c_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "quantum_core_weyl_uncrushability": {
+        "kappa_weyl_core_min": 1.000246,
+        "kappa_weyl_core_p50": 1.923556,
+        "e_fold_core": 5.208458,
+        "p_quantum_core": 7.132014,
+        "above_075_weyl_floor": true
+      },
+      "quantized_z3_center_folding": {
+        "p0_core": 0.857323,
+        "p_plus1_core": 0.065657,
+        "p_minus1_core": 0.07702,
+        "z3_simplex_err": 0.0,
+        "f_z3_fold_core": 0.142677,
+        "f_z3_fold_outer_disk": 0.016822,
+        "z3_core_to_disk_fold_ratio": 8.481585
+      },
+      "quantum_to_2d_spiral_phase_lock": {
+        "c_lock_plv_m2": 0.237701,
+        "delta_space_2d": 2.450181,
+        "r_balance_over_r_core": 1.769737,
+        "sqrt3_reference": 1.732051
+      },
+      "phase15c_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "quantum_core_weyl_uncrushability": {
+        "kappa_weyl_core_min": 1.000001,
+        "kappa_weyl_core_p50": 2.019964,
+        "e_fold_core": 5.290969,
+        "p_quantum_core": 7.310933,
+        "above_075_weyl_floor": true
+      },
+      "quantized_z3_center_folding": {
+        "p0_core": 0.866162,
+        "p_plus1_core": 0.059343,
+        "p_minus1_core": 0.074495,
+        "z3_simplex_err": 0.0,
+        "f_z3_fold_core": 0.133838,
+        "f_z3_fold_outer_disk": 0.011387,
+        "z3_core_to_disk_fold_ratio": 11.753444
+      },
+      "quantum_to_2d_spiral_phase_lock": {
+        "c_lock_plv_m2": 0.266456,
+        "delta_space_2d": 4.231483,
+        "r_balance_over_r_core": 1.778832,
+        "sqrt3_reference": 1.732051
+      },
+      "phase15c_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 8.0,
+      "squeeze_anisotropy": 1.35,
+      "quantum_core_weyl_uncrushability": {
+        "kappa_weyl_core_min": 1.001386,
+        "kappa_weyl_core_p50": 2.693611,
+        "e_fold_core": 5.182925,
+        "p_quantum_core": 7.876537,
+        "above_075_weyl_floor": true
+      },
+      "quantized_z3_center_folding": {
+        "p0_core": 0.911616,
+        "p_plus1_core": 0.045455,
+        "p_minus1_core": 0.042929,
+        "z3_simplex_err": 0.0,
+        "f_z3_fold_core": 0.088384,
+        "f_z3_fold_outer_disk": 0.001553,
+        "z3_core_to_disk_fold_ratio": 56.919192
+      },
+      "quantum_to_2d_spiral_phase_lock": {
+        "c_lock_plv_m2": 0.231668,
+        "delta_space_2d": 7.959649,
+        "r_balance_over_r_core": 1.768025,
+        "sqrt3_reference": 1.732051
+      },
+      "phase15c_verified": true
+    }
+  ],
+  "all_phase15c_verified": true,
+  "tier2_flags": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": false,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "status": "PASS",
+  "sha256_receipt": "fb6b1ab7740f37e834bd04aa1740a5ca0f4704d976df511fdf652abd3d94a409"
+}

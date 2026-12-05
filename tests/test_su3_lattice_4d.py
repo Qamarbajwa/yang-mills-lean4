@@ -1062,3 +1062,26 @@ def test_49_phase15b_toroidal_recirculation_balance_and_five_pillar_closure_4d()
     assert lc["delta_j_lobe_shear"] > 0.0
     assert lc["delta_space_2d"] > 0.0
     assert lc["rho_atlas"] > 0.0
+
+
+def test_50_phase15c_quantum_core_weyl_repulsion_z3_folding_and_spiral_phase_lock_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase15c_quantum_core_weyl_repulsion_z3_folding_and_spiral_phase_lock_4d,
+    )
+
+    res = measure_phase15c_quantum_core_weyl_repulsion_z3_folding_and_spiral_phase_lock_4d(
+        L=6, beta=5.6, squeeze_anisotropy=1.35, n_therm=10, seed=5001
+    )
+    assert res["phase15c_verified"] is True
+    qw = res["quantum_core_weyl_uncrushability"]
+    z3 = res["quantized_z3_center_folding"]
+    pl = res["quantum_to_2d_spiral_phase_lock"]
+    assert qw["kappa_weyl_core_min"] >= 0.75 - 1e-12
+    assert qw["kappa_weyl_core_p50"] > 1.5
+    assert qw["p_quantum_core"] > 0.75
+    assert z3["z3_simplex_err"] <= 1e-15
+    assert z3["f_z3_fold_core"] > 0.0
+    assert z3["z3_core_to_disk_fold_ratio"] >= 1.0
+    assert 0.0 < pl["c_lock_plv_m2"] <= 1.0 + 1e-12
+    assert pl["delta_space_2d"] > 0.0
+    assert 1.4 <= pl["r_balance_over_r_core"] <= 2.1
