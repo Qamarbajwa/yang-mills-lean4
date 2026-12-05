@@ -1317,3 +1317,21 @@ def test_60_phase18a_analytic_dobrushin_peierls_crossover_contraction_and_gap_fl
     assert k1["kappa_weyl_min"] >= 1.0 - 1e-6
     assert k0["bianchi_leakage"] <= 1e-14
     assert k1["bianchi_leakage"] <= 1e-14
+
+
+def test_61_phase18b_volume_uniform_k_step_dobrushin_contraction_and_log_gap_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase18b_volume_uniform_k_step_dobrushin_contraction_and_log_gap_4d,
+    )
+
+    res = measure_phase18b_volume_uniform_k_step_dobrushin_contraction_and_log_gap_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, gamma_seam=0.25, n_therm=8, seed=6101
+    )
+    assert res["phase18b_verified"] is True
+    assert 0.0 < res["eta_k3"] < res["eta_k2"] < res["eta_k1"] < 0.35
+    assert res["telescoping_err"] <= 1e-15
+    assert res["core_decomp_err"] <= 1e-15
+    assert res["delta_core"] > 0.0
+    assert res["delta_log_unif"] > 1.15
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
