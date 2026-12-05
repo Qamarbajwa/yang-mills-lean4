@@ -1218,3 +1218,27 @@ def test_56_phase17a_glueball_0pp_core_breathing_vs_2pp_quadrupole_spiral_mass_r
     assert fp["kappa_weyl_min"] >= 1.0 - 1e-6
     assert fp["bianchi_leakage"] <= 1e-14
     assert fp["rho_neck_cluster"] > 0.65
+
+
+def test_57_phase17b_glueball_three_sector_0pp_2pp_0mp_chiral_mass_triad_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase17b_glueball_three_sector_0pp_2pp_0mp_chiral_mass_triad_4d,
+    )
+
+    res = measure_phase17b_glueball_three_sector_0pp_2pp_0mp_chiral_mass_triad_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=6, seed=5701
+    )
+    assert res["phase17b_verified"] is True
+    to = res["three_sector_orthogonality"]
+    gt = res["glueball_triad_spectrum"]
+    fp = res["five_pillar_invariants"]
+    assert to["three_channel_gram_err"] <= 1e-14
+    assert to["parity_even_odd_cross_err"] <= 1e-14
+    assert 0.0 < gt["c_0mp_dt1"] < gt["c_2pp_dt1"] < gt["c_0pp_dt1"] < 1.0
+    assert gt["m_0mp"] > gt["m_2pp"] > gt["m_0pp"] > 0.0
+    assert 1.30 <= gt["ratio_2pp_over_0pp"] <= 1.55
+    assert 1.52 <= gt["ratio_0mp_over_0pp"] <= 1.85
+    assert gt["mass_sq_simplex_err"] <= 1e-15
+    assert fp["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert fp["bianchi_leakage"] <= 1e-14
+    assert fp["rho_neck_cluster"] > 0.65

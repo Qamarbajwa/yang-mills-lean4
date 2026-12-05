@@ -1,0 +1,202 @@
+{
+  "probe_id": "Probe 482",
+  "phase": "Phase 17B (Quartet XIV, Part 2)",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 203.179,
+  "all_passed": true,
+  "tier2_clay_horizon_lock": {
+    "clay_continuum_mass_gap_proved": false,
+    "hypothesis_4_1_frechet_haar_equivalence_proved": false,
+    "open_horizon_status": "OPEN_AND_UNSOLVED"
+  },
+  "results": [
+    {
+      "L": 8,
+      "beta": 2.5,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.281577,
+      "three_sector_orthogonality": {
+        "three_channel_gram_err": 3.3306690738754696e-16,
+        "parity_even_odd_cross_err": 0.0
+      },
+      "glueball_triad_spectrum": {
+        "c_0pp_dt1": 0.349191,
+        "c_2pp_dt1": 0.223624,
+        "c_0mp_dt1": 0.155458,
+        "m_0pp": 1.052137,
+        "m_2pp": 1.497788,
+        "m_0mp": 1.861381,
+        "ratio_2pp_over_0pp": 1.423568,
+        "ratio_0mp_over_0pp": 1.769143,
+        "w_0pp_share": 0.162432,
+        "w_2pp_share": 0.329176,
+        "w_0mp_share": 0.508391,
+        "mass_sq_simplex_err": 1.1102230246251565e-16
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.000621,
+        "bianchi_leakage": 6.938893903907228e-18,
+        "r_an_peierls": 0.884085,
+        "rho_neck_cluster": 0.66999
+      },
+      "phase17b_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.732574,
+      "three_sector_orthogonality": {
+        "three_channel_gram_err": 1.3322676295501878e-15,
+        "parity_even_odd_cross_err": 0.0
+      },
+      "glueball_triad_spectrum": {
+        "c_0pp_dt1": 0.341797,
+        "c_2pp_dt1": 0.219008,
+        "c_0mp_dt1": 0.161173,
+        "m_0pp": 1.073538,
+        "m_2pp": 1.518648,
+        "m_0mp": 1.825279,
+        "ratio_2pp_over_0pp": 1.414619,
+        "ratio_0mp_over_0pp": 1.700246,
+        "w_0pp_share": 0.169722,
+        "w_2pp_share": 0.339639,
+        "w_0mp_share": 0.490639,
+        "mass_sq_simplex_err": 0.0
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.003054,
+        "bianchi_leakage": 6.938893903907228e-18,
+        "r_an_peierls": 0.152744,
+        "rho_neck_cluster": 0.687003
+      },
+      "phase17b_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.753719,
+      "three_sector_orthogonality": {
+        "three_channel_gram_err": 1.3322676295501878e-15,
+        "parity_even_odd_cross_err": 0.0
+      },
+      "glueball_triad_spectrum": {
+        "c_0pp_dt1": 0.360268,
+        "c_2pp_dt1": 0.217771,
+        "c_0mp_dt1": 0.152814,
+        "m_0pp": 1.020907,
+        "m_2pp": 1.52431,
+        "m_0mp": 1.878535,
+        "ratio_2pp_over_0pp": 1.493094,
+        "ratio_0mp_over_0pp": 1.840065,
+        "w_0pp_share": 0.151168,
+        "w_2pp_share": 0.337003,
+        "w_0mp_share": 0.51183,
+        "mass_sq_simplex_err": 0.0
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.000643,
+        "bianchi_leakage": 1.734723475976807e-18,
+        "r_an_peierls": 0.129937,
+        "rho_neck_cluster": 0.690811
+      },
+      "phase17b_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.746497,
+      "three_sector_orthogonality": {
+        "three_channel_gram_err": 1.3322676295501878e-15,
+        "parity_even_odd_cross_err": 0.0
+      },
+      "glueball_triad_spectrum": {
+        "c_0pp_dt1": 0.342828,
+        "c_2pp_dt1": 0.226568,
+        "c_0mp_dt1": 0.170621,
+        "m_0pp": 1.070526,
+        "m_2pp": 1.48471,
+        "m_0mp": 1.768308,
+        "ratio_2pp_over_0pp": 1.386898,
+        "ratio_0mp_over_0pp": 1.651813,
+        "w_0pp_share": 0.176929,
+        "w_2pp_share": 0.340321,
+        "w_0mp_share": 0.482749,
+        "mass_sq_simplex_err": 0.0
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.000611,
+        "bianchi_leakage": 2.05596856412066e-18,
+        "r_an_peierls": 0.138961,
+        "rho_neck_cluster": 0.689548
+      },
+      "phase17b_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.76143,
+      "three_sector_orthogonality": {
+        "three_channel_gram_err": 1.3322676295501878e-15,
+        "parity_even_odd_cross_err": 0.0
+      },
+      "glueball_triad_spectrum": {
+        "c_0pp_dt1": 0.385337,
+        "c_2pp_dt1": 0.249194,
+        "c_0mp_dt1": 0.17351,
+        "m_0pp": 0.953638,
+        "m_2pp": 1.389522,
+        "m_0mp": 1.751523,
+        "ratio_2pp_over_0pp": 1.457075,
+        "ratio_0mp_over_0pp": 1.836675,
+        "w_0pp_share": 0.15393,
+        "w_2pp_share": 0.326805,
+        "w_0mp_share": 0.519265,
+        "mass_sq_simplex_err": 0.0
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.003902,
+        "bianchi_leakage": 1.3706457094137734e-18,
+        "r_an_peierls": 0.124222,
+        "rho_neck_cluster": 0.692143
+      },
+      "phase17b_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 6.4,
+      "squeeze_anisotropy": 1.35,
+      "avg_plaquette": 0.828541,
+      "three_sector_orthogonality": {
+        "three_channel_gram_err": 1.3322676295501878e-15,
+        "parity_even_odd_cross_err": 0.0
+      },
+      "glueball_triad_spectrum": {
+        "c_0pp_dt1": 0.363377,
+        "c_2pp_dt1": 0.243098,
+        "c_0mp_dt1": 0.172469,
+        "m_0pp": 1.012315,
+        "m_2pp": 1.414291,
+        "m_0mp": 1.757539,
+        "ratio_2pp_over_0pp": 1.397086,
+        "ratio_0mp_over_0pp": 1.736158,
+        "w_0pp_share": 0.167614,
+        "w_2pp_share": 0.327157,
+        "w_0mp_share": 0.505229,
+        "mass_sq_simplex_err": 0.0
+      },
+      "five_pillar_invariants": {
+        "kappa_weyl_min": 1.007819,
+        "bianchi_leakage": 0.0,
+        "r_an_peierls": 0.066876,
+        "rho_neck_cluster": 0.703636
+      },
+      "phase17b_verified": true
+    }
+  ]
+}
