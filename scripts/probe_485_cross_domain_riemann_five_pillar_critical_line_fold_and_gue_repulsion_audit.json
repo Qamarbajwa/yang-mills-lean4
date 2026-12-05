@@ -1,0 +1,54 @@
+{
+  "probe_id": "Probe 485",
+  "module": "Cross-Domain Module XCVII (Riemann Hypothesis 5-Pillar Critical-Line Twin)",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 36.584,
+  "dilution_ratio_64_to_256": 4.0,
+  "dilution_4x_err": 0.0,
+  "all_passed": true,
+  "tier2_clay_horizon_lock": {
+    "clay_continuum_mass_gap_proved": false,
+    "riemann_hypothesis_proved": false,
+    "open_horizon_status": "OPEN_AND_UNSOLVED"
+  },
+  "results": [
+    {
+      "N_zeros": 64,
+      "gamma_max": 169.911976,
+      "functional_reflection_err": 0.0,
+      "schur_taring_variance_reduction": 0.99987605,
+      "var_schur_remainder": 0.042299,
+      "kappa_gue_min": 1.0,
+      "kappa_gue_mean": 1.007824,
+      "nu_core_peierls": 0.25,
+      "simplex_1_2_3_err": 0.0,
+      "passed": true
+    },
+    {
+      "N_zeros": 128,
+      "gamma_max": 283.211186,
+      "functional_reflection_err": 0.0,
+      "schur_taring_variance_reduction": 0.99996373,
+      "var_schur_remainder": 0.049514,
+      "kappa_gue_min": 1.0,
+      "kappa_gue_mean": 1.008535,
+      "nu_core_peierls": 0.125,
+      "simplex_1_2_3_err": 0.0,
+      "passed": true
+    },
+    {
+      "N_zeros": 256,
+      "gamma_max": 478.942182,
+      "functional_reflection_err": 0.0,
+      "schur_taring_variance_reduction": 0.99998991,
+      "var_schur_remainder": 0.055119,
+      "kappa_gue_min": 1.0,
+      "kappa_gue_mean": 1.008496,
+      "nu_core_peierls": 0.0625,
+      "simplex_1_2_3_err": 0.0,
+      "passed": true
+    }
+  ]
+}
