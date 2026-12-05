@@ -1353,3 +1353,36 @@ def test_62_phase18c_so4_rotational_invariance_restoration_and_diagonal_isotropy
     assert 1.52 <= res["ratio_0mp_over_0pp"] <= 1.88
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_63_phase18d_multiscale_dobrushin_so4_isotropy_rg_and_quartet15_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase18d_multiscale_dobrushin_so4_isotropy_rg_and_quartet15_capstone_4d,
+    )
+
+    res = measure_phase18d_multiscale_dobrushin_so4_isotropy_rg_and_quartet15_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, alpha_block=0.35, n_therm=8, n_meas=8, seed=6301
+    )
+    assert res["phase18d_verified"] is True
+    assert res["r_an_monotone_contracted"] is True
+    assert res["eta_cross_monotone_contracted"] is True
+    assert res["delta_cross_monotone_rising"] is True
+    assert res["delta_log_unif_monotone_rising"] is True
+    assert res["delta_so4_monotone_contracted"] is True
+    assert res["f_so4_monotone_rising"] is True
+    assert res["d_joint_monotone_contracted"] is True
+    assert res["lyapunov_telescoping_err"] <= 1e-15
+    rows = res["rg_scale_rows"]
+    assert len(rows) == 2
+    assert rows[0]["L_k"] == 8 and rows[1]["L_k"] == 4
+    for r in rows:
+        assert r["scale_verified"] is True
+        assert 0.0 < r["eta_cross"] < 0.35
+        assert r["delta_cross_an"] > 0.65
+        assert r["delta_log_unif"] > 1.15
+        assert 0.0 <= r["delta_so4"] < 0.08
+        assert r["f_so4"] > 0.92
+        assert 1.30 <= r["ratio_2pp_over_0pp"] <= 1.55
+        assert 1.52 <= r["ratio_0mp_over_0pp"] <= 1.88
+        assert r["kappa_weyl_min"] >= 1.0 - 1e-6
+        assert r["bianchi_leakage"] <= 1e-14
