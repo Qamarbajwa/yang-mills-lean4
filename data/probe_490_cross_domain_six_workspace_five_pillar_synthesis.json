@@ -1,0 +1,63 @@
+{
+  "all_verified": true,
+  "author": "Qamar Munawer",
+  "bsd_sector": {
+    "bsd_reflection_err": 0.0,
+    "kappa_nt_min": 1.084817,
+    "p_rank_logdet": 8.876632,
+    "verified": true
+  },
+  "concordance_matrix": [
+    {
+      "key_metric": "gram_err=5.36e-16, S_min=2.7219",
+      "verified_pillar_witness": true,
+      "workspace": "01_Hodge_Conjecture"
+    },
+    {
+      "key_metric": "Phase 18D Quartet XV Grand Capstone (627 Tier A, Probe 489 SHA 3772daec)",
+      "verified_pillar_witness": true,
+      "workspace": "02_Yang_Mills_4D"
+    },
+    {
+      "key_metric": "Module XCVII Probe 485 SHA 99ea0034 (refl=0.0, k_GUE=1.0000)",
+      "verified_pillar_witness": true,
+      "workspace": "03_Riemann_Hypothesis"
+    },
+    {
+      "key_metric": "Module XCVI Probe 481 SHA 7332a199 (tilt=43.6 deg, 8x dilution)",
+      "verified_pillar_witness": true,
+      "workspace": "04_Navier_Stokes_3D"
+    },
+    {
+      "key_metric": "refl_err=0.00e+00, kappa_NT_min=1.0848",
+      "verified_pillar_witness": true,
+      "workspace": "05_Birch_Swinnerton_Dyer"
+    },
+    {
+      "key_metric": "r_an=0.3278, P3=0.0352<P2=0.1075<P1=0.3278",
+      "verified_pillar_witness": true,
+      "workspace": "06_Unit_Distance_Complexity"
+    }
+  ],
+  "device": "cuda",
+  "epistemic_tier": "Cross-Domain Structural Witness (Tier 2 Clay Horizons STRICTLY OPEN)",
+  "five_pillar_weight_unity_err": 0.0,
+  "hodge_sector": {
+    "gram_orthogonality_err": 5.357272211632837e-16,
+    "schur_primitive_min_eig": 2.721925,
+    "sector_proportion_1_2_3_err": 0.0,
+    "verified": true
+  },
+  "probe_id": "probe_490_cross_domain_six_workspace_five_pillar_synthesis",
+  "sha256_prefix": "01061187",
+  "unit_distance_sector": {
+    "d_bar": 3.933594,
+    "d_cut": 12.0,
+    "p_cluster_1": 0.327799,
+    "p_cluster_2": 0.107452,
+    "p_cluster_3": 0.035223,
+    "p_emp_high_deg": 0.005859,
+    "r_an_markov": 0.327799,
+    "verified": true
+  }
+}
