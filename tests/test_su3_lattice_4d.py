@@ -1817,3 +1817,19 @@ def test_83_phase23d_kolmogorov_projective_maximal_tree_quartet20_capstone_4d() 
         assert r["parseval_untruncated_err_k"] <= 1e-15
         assert r["h_zwanziger_min_k"] >= r["kappa_weyl_min_k"] >= 1.0 - 1e-6
         assert r["bianchi_leakage_k"] <= 1e-14
+
+
+def test_84_phase24a_unconditional_strong_coupling_kotecky_preiss_cluster_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase24a_unconditional_strong_coupling_kotecky_preiss_cluster_expansion_4d,
+    )
+
+    res = measure_phase24a_unconditional_strong_coupling_kotecky_preiss_cluster_expansion_4d(
+        L=8, beta=0.4, squeeze_anisotropy=1.35, n_therm=8, seed=8401
+    )
+    assert res["phase24a_verified"] is True
+    assert 0.0 < res["w_unif_two_chart"] <= (1.0 / 6.0) + 1e-12
+    assert res["delta_sc_gap_floor"] >= 0.80 - 1e-12
+    assert 0.0 <= res["w_emp_24"] <= res["w_unif_two_chart"]
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
