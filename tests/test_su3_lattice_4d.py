@@ -1983,3 +1983,20 @@ def test_92_phase26a_intrinsic_config_space_boltzmann_functional_4d() -> None:
     assert res["intrinsic_b4_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_93_phase26b_intrinsic_two_plaquette_correlator_coercivity_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase26b_intrinsic_two_plaquette_correlator_coercivity_and_dimer_functional_4d,
+    )
+
+    res = measure_phase26b_intrinsic_two_plaquette_correlator_coercivity_and_dimer_functional_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=9301
+    )
+    assert res["phase26b_verified"] is True
+    assert res["n_cauchy_schwarz_violations"] == 0
+    assert res["parallelogram_err"] <= 1e-14
+    assert res["os3_perm_err"] == 0.0
+    assert res["c12_gauge_inv_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14

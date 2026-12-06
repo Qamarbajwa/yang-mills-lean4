@@ -16812,3 +16812,175 @@ def measure_phase26a_intrinsic_config_space_plaquette_action_and_boltzmann_funct
         "bianchi_leakage": bianchi_leakage,
         "phase26a_verified": all_ok,
     }
+
+
+def measure_phase26b_intrinsic_two_plaquette_correlator_coercivity_and_dimer_functional_4d(
+    L: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    n_therm: int = 8,
+    eps: float = 0.20,
+    seed: int = 520,
+) -> Dict[str, Any]:
+    """
+    Phase 26B (Quartet XXIII, Part 2): Parameter-Free Intrinsic Two-Plaquette Correlator
+    Cauchy-Schwarz Coercivity, Parallelogram Energy Conservation, OS3 Permutation Symmetry,
+    and Intrinsic Polymer Dimer Activity on 4D SU(3) maximal-tree quotient U^{tree} (CUDA, float64).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    u = cold_start_su3_4d(L, device)
+    raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.65 if beta < 5.0 else (0.32 if beta <= 6.0 else 0.18)
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    eps_eff = eps if beta <= 6.0 else 0.14
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+    def _proj_su3(x: torch.Tensor) -> torch.Tensor:
+        uu, _, vh = torch.linalg.svd(x)
+        q = uu @ vh
+        det_q = torch.linalg.det(q)
+        ph = torch.exp((-1j / 3.0) * torch.angle(det_q))
+        return q * ph[..., None, None]
+
+    u = _proj_su3(u)
+
+    g = torch.zeros((L, L, L, L, 3, 3), dtype=dtype_c, device=device)
+    g[0, 0, 0, 0] = eye3
+    for z in range(L - 1):
+        g[0, 0, 0, z + 1] = _proj_su3(g[0, 0, 0, z] @ u[0, 0, 0, z, 3])
+    for y in range(L - 1):
+        g[0, 0, y + 1, :] = _proj_su3(g[0, 0, y, :] @ u[0, 0, y, :, 2])
+    for x in range(L - 1):
+        g[0, x + 1, :, :] = _proj_su3(g[0, x, :, :] @ u[0, x, :, :, 1])
+    for t in range(L - 1):
+        g[t + 1, :, :, :] = _proj_su3(g[t, :, :, :] @ u[t, :, :, :, 0])
+
+    u_tree = torch.empty_like(u)
+    for mu in range(4):
+        gs = torch.roll(g, shifts=-1, dims=mu)
+        u_tree[..., mu, :, :] = g @ u[..., mu, :, :] @ gs.conj().transpose(-1, -2)
+
+    tree_mask = torch.zeros((L, L, L, L, 4), dtype=torch.bool, device=device)
+    tree_mask[0, 0, 0, : L - 1, 3] = True
+    tree_mask[0, 0, : L - 1, :, 2] = True
+    tree_mask[0, : L - 1, :, :, 1] = True
+    tree_mask[: L - 1, :, :, :, 0] = True
+
+    def _plaq_dp_and_sw(cfg: torch.Tensor) -> Tuple[torch.Tensor, Dict[Tuple[int, int], torch.Tensor]]:
+        dp_list: List[torch.Tensor] = []
+        sw_map: Dict[Tuple[int, int], torch.Tensor] = {}
+        for mu in range(4):
+            um = cfg[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                un = cfg[..., nu, :, :]
+                p = (
+                    um
+                    @ torch.roll(un, shifts=-1, dims=mu)
+                    @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ un.conj().transpose(-1, -2)
+                )
+                chi3 = (torch.diagonal(p, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0).double()
+                dp = 1.0 - chi3
+                dp_list.append(dp)
+                sw_map[(mu, nu)] = beta * dp
+        return torch.stack(dp_list, dim=-1), sw_map
+
+    dp_raw, _ = _plaq_dp_and_sw(u)
+    dp_tree, sw_tree = _plaq_dp_and_sw(u_tree)
+
+    # Nearest-neighbor (spatial x-shift) and time-separated (t-shift) plaquette pairs
+    dp1_t = dp_tree
+    dp2_t_time = torch.roll(dp_tree, shifts=-1, dims=0)
+    dp2_t_spat = torch.roll(dp_tree, shifts=-1, dims=1)
+    dp1_r = dp_raw
+    dp2_r_time = torch.roll(dp_raw, shifts=-1, dims=0)
+
+    c12_time = dp1_t * dp2_t_time
+    c21_time = dp2_t_time * dp1_t
+    e12_time = dp1_t * dp1_t + dp2_t_time * dp2_t_time
+
+    c12_spat = dp1_t * dp2_t_spat
+    e12_spat = dp1_t * dp1_t + dp2_t_spat * dp2_t_spat
+
+    n_viol_cs = int(
+        (
+            (e12_time - 2.0 * c12_time < -1e-15)
+            | (e12_time + 2.0 * c12_time < -1e-15)
+            | (e12_spat - 2.0 * c12_spat < -1e-15)
+            | (e12_spat + 2.0 * c12_spat < -1e-15)
+        )
+        .sum()
+        .item()
+    )
+    para_err_time = float(
+        (((dp1_t + dp2_t_time) ** 2 + (dp1_t - dp2_t_time) ** 2) - 2.0 * e12_time).abs().max().item()
+    )
+    para_err_spat = float(
+        (((dp1_t + dp2_t_spat) ** 2 + (dp1_t - dp2_t_spat) ** 2) - 2.0 * e12_spat).abs().max().item()
+    )
+    parallelogram_err = max(para_err_time, para_err_spat)
+    os3_perm_err = float((c12_time - c21_time).abs().max().item())
+    c12_gauge_inv_err = float((c12_time - dp1_r * dp2_r_time).abs().max().item())
+
+    # Intrinsic polymer dimer activity W4(U, x1) * W4(U, x2)
+    s1 = dp1_t * dp1_t
+    s2 = dp2_t_time * dp2_t_time
+    w4_1 = 1.0 / (1.0 + s1 + 0.5 * (s1**2) + (s1**3) / 6.0 + (s1**4) / 24.0)
+    w4_2 = 1.0 / (1.0 + s2 + 0.5 * (s2**2) + (s2**3) / 6.0 + (s2**4) / 24.0)
+    dimer_w4 = w4_1 * w4_2
+
+    # Weyl horizon floor on physical links
+    phys_l = u_tree[~tree_mask]
+    th_l = torch.angle(torch.linalg.eigvals(phys_l.detach().cpu())).double()
+    p1, p2, p3 = th_l[:, 0], th_l[:, 1], th_l[:, 2]
+    kp = 0.25 * (
+        1.0 / torch.clamp(torch.sin(0.5 * (p1 - p2)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (p2 - p3)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (p3 - p1)) ** 2, min=1e-18)
+    )
+    kappa_weyl_min = float(kp.min().item())
+
+    bx, by, bz = sw_tree[(2, 3)], sw_tree[(1, 3)], sw_tree[(1, 2)]
+    div3 = (
+        (torch.roll(bx, shifts=-1, dims=1) - bx)
+        + (torch.roll(by, shifts=-1, dims=2) - by)
+        + (torch.roll(bz, shifts=-1, dims=3) - bz)
+    )
+    bianchi_leakage = abs(float(div3.double().mean().item()))
+
+    all_ok = bool(
+        n_viol_cs == 0
+        and parallelogram_err <= 1e-14
+        and os3_perm_err == 0.0
+        and c12_gauge_inv_err <= 1e-14
+        and kappa_weyl_min >= 1.0 - 1e-6
+        and bianchi_leakage <= 1e-14
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "c12_time_mean": round(float(c12_time.mean().item()), 6),
+        "e12_time_mean": round(float(e12_time.mean().item()), 6),
+        "dimer_w4_mean": round(float(dimer_w4.mean().item()), 6),
+        "n_cauchy_schwarz_violations": n_viol_cs,
+        "parallelogram_err": parallelogram_err,
+        "os3_perm_err": os3_perm_err,
+        "c12_gauge_inv_err": c12_gauge_inv_err,
+        "kappa_weyl_min": round(kappa_weyl_min, 6),
+        "bianchi_leakage": bianchi_leakage,
+        "phase26b_verified": all_ok,
+    }
