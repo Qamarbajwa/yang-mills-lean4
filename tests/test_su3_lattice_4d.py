@@ -2308,3 +2308,21 @@ def test_110_phase30b_three_config_replica_cyclic_binet_cauchy_os_gram_4d() -> N
     assert res["cyclic_bc_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_111_phase30c_four_config_lebowitz_percus_double_difference_cumulant_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase30c_four_config_lebowitz_percus_double_difference_cumulant_4d,
+    )
+
+    res = measure_phase30c_four_config_lebowitz_percus_double_difference_cumulant_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=4, seed=11101
+    )
+    assert res["phase30c_verified"] is True
+    assert res["q_minus_global"] >= 0.0
+    assert res["q_plus_global"] >= 0.0
+    assert res["lebowitz_parallelogram_err"] <= 1e-14
+    assert res["lebowitz_polarization_err"] <= 1e-14
+    assert res["four_replica_gauge_inv_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
