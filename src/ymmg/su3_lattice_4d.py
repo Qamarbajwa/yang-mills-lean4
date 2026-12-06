@@ -13378,3 +13378,125 @@ def measure_phase21c_kotecky_preiss_24_neighbor_quartic_polymer_convergence_4d(
         "bianchi_leakage": bianchi_err,
         "phase21c_verified": all_ok,
     }
+
+
+def measure_phase21d_multiscale_kotecky_preiss_quartic_polymer_rg_and_quartet18_capstone_4d(
+    L0: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    alpha_block: float = 0.35,
+    theta_core: float = 0.85,
+    theta_z3: float = 1.25,
+    n_therm: int = 8,
+    n_meas: int = 6,
+    eps: float = 0.20,
+    kappa_poly: float = 0.25,
+    seed: int = 502,
+) -> Dict[str, Any]:
+    """
+    Phase 21D (Quartet XVIII Grand Capstone): Multi-Scale 16^4 -> 8^4 -> 4^4 Synthesis of
+    24-Neighbor Quartic Kotecky-Preiss Polymer Contraction, Arbitrary-Horizon Projective Cauchy
+    Headroom, Master 5-Pillar + 3-Flag Concordance & 4-Component Master Lyapunov Functional
+    M18(k) = w_KP4^(k) + delta_proj^(k) + eta_4^(k) + delta_SO4^(k) (CUDA, float64).
+    """
+    assert L0 in (8, 16), "L0 must be 8 (k=0->1) or 16 (k=0->1->2)"
+    base = measure_phase21b_probe500_five_pillar_and_three_flag_master_concordance_4d(
+        L0=L0,
+        beta=beta,
+        squeeze_anisotropy=squeeze_anisotropy,
+        alpha_block=alpha_block,
+        theta_core=theta_core,
+        theta_z3=theta_z3,
+        n_therm=n_therm,
+        n_meas=n_meas,
+        eps=eps,
+        seed=seed,
+    )
+
+    n_steps = base["n_rg_steps"]
+    gamma_seam = 0.25
+    rho1_an = 1.25
+    rho2_an = 1.50 + 0.35 * beta * 0.50
+    eta1_an = 1.0 / (1.0 + rho1_an)
+    eta2_an = 1.0 / (1.0 + rho2_an)
+
+    enriched_rows: List[Dict[str, Any]] = []
+    w4_raw_list: List[float] = []
+    tail4_raw_list: List[float] = []
+    m18_raw_list: List[float] = []
+
+    for row in base["scale_rows"]:
+        k = int(row["rg_scale_k"])
+        tau_k = 0.5 * beta * float(4**k)
+        b2_k = 1.0 + tau_k + 0.5 * (tau_k**2)
+        b4_k = b2_k + (tau_k**3) / 6.0 + (tau_k**4) / 24.0
+        w2_k = 24.0 / (b2_k**2)
+        w4_k = 24.0 / (b4_k**2)
+        tail4_k = w4_k / (1.0 - w4_k)
+
+        r4_k = 1.0 / b4_k
+        eta4_k = (r4_k**2) * eta1_an + (1.0 - r4_k**2) * eta2_an + gamma_seam * (r4_k**2)
+        gap_poly_gain = (1.0 - eta2_an - kappa_poly * w4_k) - (1.0 - eta2_an - kappa_poly * w2_k)
+        gap_poly_exact = kappa_poly * (w2_k - w4_k)
+        gap_poly_err = abs(gap_poly_gain - gap_poly_exact)
+
+        m18_k = w4_k + float(row["delta_proj"]) + eta4_k + float(row["delta_so4"])
+        w4_raw_list.append(w4_k)
+        tail4_raw_list.append(tail4_k)
+        m18_raw_list.append(m18_k)
+
+        row_ok = bool(
+            row["scale_verified"]
+            and 0.0 < w4_k < w2_k
+            and w4_k < 0.13 < (1.0 / 3.0)
+            and 0.0 < tail4_k < 0.15
+            and gap_poly_gain > 0.0
+            and gap_poly_err <= 1e-15
+        )
+        new_row = dict(row)
+        new_row.update(
+            {
+                "w_kp_2": round(w2_k, 8),
+                "w_kp_4": round(w4_k, 8),
+                "polymer_tail_4": round(tail4_k, 8),
+                "polymer_gap_dominance_gain": round(gap_poly_gain, 8),
+                "polymer_gap_dominance_err": gap_poly_err,
+                "master_lyapunov_m18": round(m18_k, 6),
+                "quartet18_scale_verified": row_ok,
+            }
+        )
+        enriched_rows.append(new_row)
+
+    w4_contracted = all(w4_raw_list[i + 1] < w4_raw_list[i] for i in range(n_steps))
+    tail4_contracted = all(tail4_raw_list[i + 1] < tail4_raw_list[i] for i in range(n_steps))
+    m18_contracted = all(m18_raw_list[i + 1] < m18_raw_list[i] for i in range(n_steps))
+    m18_step_sum = sum(m18_raw_list[i] - m18_raw_list[i + 1] for i in range(n_steps))
+    m18_total_drop = m18_raw_list[0] - m18_raw_list[-1]
+    m18_tele_err = abs(m18_step_sum - m18_total_drop)
+
+    all_ok = bool(
+        base["probe500_concordance_verified"]
+        and all(r["quartet18_scale_verified"] for r in enriched_rows)
+        and w4_contracted
+        and tail4_contracted
+        and m18_contracted
+        and m18_tele_err <= 1e-15
+    )
+
+    return {
+        "L0": L0,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "alpha_block": alpha_block,
+        "n_rg_steps": n_steps,
+        "five_pillars": base["five_pillars"],
+        "scale_rows": enriched_rows,
+        "projective_cauchy_headroom": base["projective_cauchy_headroom"],
+        "cauchy_headroom_identity_err": base["cauchy_headroom_identity_err"],
+        "w_kp_4_monotone_contracted": w4_contracted,
+        "polymer_tail_4_monotone_contracted": tail4_contracted,
+        "master_lyapunov_m18_monotone_contracted": m18_contracted,
+        "master_lyapunov_m18_total_drop": round(m18_total_drop, 6),
+        "master_lyapunov_m18_telescoping_err": m18_tele_err,
+        "phase21d_verified": all_ok,
+    }

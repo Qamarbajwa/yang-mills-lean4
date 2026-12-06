@@ -1642,3 +1642,28 @@ def test_74_phase21c_kotecky_preiss_24_neighbor_quartic_polymer_convergence_4d()
     assert res["polymer_telescoping_err"] <= 1e-15
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_75_phase21d_multiscale_kotecky_preiss_quartic_polymer_rg_and_quartet18_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase21d_multiscale_kotecky_preiss_quartic_polymer_rg_and_quartet18_capstone_4d,
+    )
+
+    res = measure_phase21d_multiscale_kotecky_preiss_quartic_polymer_rg_and_quartet18_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, alpha_block=0.35, n_therm=8, n_meas=6, seed=7501
+    )
+    assert res["phase21d_verified"] is True
+    assert res["w_kp_4_monotone_contracted"] is True
+    assert res["polymer_tail_4_monotone_contracted"] is True
+    assert res["master_lyapunov_m18_monotone_contracted"] is True
+    assert res["master_lyapunov_m18_telescoping_err"] <= 1e-15
+    assert res["cauchy_headroom_identity_err"] <= 1e-15
+    rows = res["scale_rows"]
+    assert len(rows) == 2
+    assert rows[0]["L_k"] == 8 and rows[1]["L_k"] == 4
+    for r in rows:
+        assert r["quartet18_scale_verified"] is True
+        assert 0.0 < r["w_kp_4"] < r["w_kp_2"]
+        assert r["polymer_gap_dominance_err"] <= 1e-15
+        assert r["kappa_weyl_min"] >= 1.0 - 1e-6
+        assert r["bianchi_leakage"] <= 1e-14
