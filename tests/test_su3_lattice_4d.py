@@ -2380,3 +2380,21 @@ def test_114_phase31b_wilson_haar_bochner_expect_bogomolnyi_coercivity_4d() -> N
     assert res["bogomolnyi_integrand_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_115_phase31c_wilson_haar_bochner_expect_glueball_and_product_replica_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase31c_wilson_haar_bochner_expect_glueball_and_product_replica_4d,
+    )
+
+    res = measure_phase31c_wilson_haar_bochner_expect_glueball_and_product_replica_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=4, n_ens=3, seed=11501
+    )
+    assert res["phase31c_verified"] is True
+    assert res["e_haar_o0pp_sq"] >= 0.0
+    assert res["bochner_glueball_gram_err"] <= 1e-14
+    assert res["product_gibbs_v_rep_weighted"] >= 0.0
+    assert res["product_gibbs_bc_wedge_weighted"] >= 0.0
+    assert res["product_gibbs_gauge_inv_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
