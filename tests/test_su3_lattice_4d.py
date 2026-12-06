@@ -2256,3 +2256,21 @@ def test_107_phase29c_two_config_replica_bogomolnyi_glueball_distance_4d() -> No
     assert res["rel_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_108_phase29d_multiscale_two_config_ginibre_replica_quartet26_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase29d_multiscale_two_config_ginibre_replica_quartet26_capstone_4d,
+    )
+
+    res = measure_phase29d_multiscale_two_config_ginibre_replica_quartet26_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=8, seed=10801
+    )
+    assert res["phase29d_verified"] is True
+    assert res["m23_strictly_contracting"] is True
+    assert res["m24_strictly_contracting"] is True
+    assert res["m25_strictly_contracting"] is True
+    assert res["m26_strictly_contracting"] is True
+    assert res["stage1to7_lyapunov_strictly_contracting"] is True
+    assert res["stage1to7_lyapunov_tele_err"] <= 1e-15
+    assert all(r["quartet26_scale_verified"] for r in res["scale_rows"])
