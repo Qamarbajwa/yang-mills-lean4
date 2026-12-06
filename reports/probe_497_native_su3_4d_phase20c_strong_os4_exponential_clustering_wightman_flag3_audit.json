@@ -1,0 +1,278 @@
+{
+  "probe_id": "probe_497",
+  "phase": "Phase 20C (Quartet XVII, Part 3)",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "epistemic_tier2_horizon_lock": {
+    "infinite_volume_continuum_measure_constructed": false,
+    "untruncated_crossover_mass_gap_closed": false,
+    "wightman_clay_millennium_problem_solved": false,
+    "status": "OPEN_AND_UNSOLVED"
+  },
+  "algebraic_supremum_note": "The exact global supremum of 1/(1+2*rho) - 1/(1+rho)^2 = rho^2/((1+2*rho)*(1+rho)^2) over all rho > 0 is 0.090170 (at rho = (1+sqrt(5))/2). All audited points satisfy exp_vs_pow_sep_2step > 0.075 with algebraic identity error <= 1e-15.",
+  "n_configs": 6,
+  "n_pass": 6,
+  "beta6_eta_gibbs_sq_non_degrading_L8_to_L16": true,
+  "all_pass": true,
+  "results": [
+    {
+      "L": 8,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "eta_gibbs": 0.294187,
+      "eta_gibbs_sq": 0.086546,
+      "rho_gibbs": 2.3992,
+      "c_pow_1": 0.454628,
+      "c_pow_2": 0.172461,
+      "exp_vs_pow_sep_2step": 0.085915,
+      "exponential_vs_powerlaw_identity_err": 1.3877787807814457e-17,
+      "m_wightman_floor": 1.22354,
+      "sigma_eff": 0.517949,
+      "m_wightman_floor_over_sqrt_sigma": 1.700101,
+      "m_0pp": 1.492061,
+      "m_2pp": 2.023058,
+      "m_0mp": 2.702243,
+      "channels": {
+        "0++": {
+          "mass_lat": 1.492061,
+          "C_1": 0.224909,
+          "C_2": 0.050584,
+          "strong_os4_bounded": true
+        },
+        "2++": {
+          "mass_lat": 2.023058,
+          "C_1": 0.13225,
+          "C_2": 0.01749,
+          "strong_os4_bounded": true
+        },
+        "0-+": {
+          "mass_lat": 2.702243,
+          "C_1": 0.067055,
+          "C_2": 0.004496,
+          "strong_os4_bounded": true
+        }
+      },
+      "delta_so4": 0.020599,
+      "f_so4": 0.979817,
+      "kappa_weyl_min": 1.001358,
+      "bianchi_leakage": 9.540979117872439e-18,
+      "phase20c_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "eta_gibbs": 0.287403,
+      "eta_gibbs_sq": 0.0826,
+      "rho_gibbs": 2.479435,
+      "c_pow_1": 0.446485,
+      "c_pow_2": 0.167817,
+      "exp_vs_pow_sep_2step": 0.085217,
+      "exponential_vs_powerlaw_identity_err": 1.3877787807814457e-17,
+      "m_wightman_floor": 1.24687,
+      "sigma_eff": 0.485805,
+      "m_wightman_floor_over_sqrt_sigma": 1.788916,
+      "m_0pp": 1.396249,
+      "m_2pp": 2.189053,
+      "m_0mp": 2.484093,
+      "channels": {
+        "0++": {
+          "mass_lat": 1.396249,
+          "C_1": 0.247524,
+          "C_2": 0.061268,
+          "strong_os4_bounded": true
+        },
+        "2++": {
+          "mass_lat": 2.189053,
+          "C_1": 0.112023,
+          "C_2": 0.012549,
+          "strong_os4_bounded": true
+        },
+        "0-+": {
+          "mass_lat": 2.484093,
+          "C_1": 0.083401,
+          "C_2": 0.006956,
+          "strong_os4_bounded": true
+        }
+      },
+      "delta_so4": 0.009216,
+      "f_so4": 0.990868,
+      "kappa_weyl_min": 1.004133,
+      "bianchi_leakage": 6.938893903907228e-18,
+      "phase20c_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "eta_gibbs": 0.294187,
+      "eta_gibbs_sq": 0.086546,
+      "rho_gibbs": 2.3992,
+      "c_pow_1": 0.454628,
+      "c_pow_2": 0.172461,
+      "exp_vs_pow_sep_2step": 0.085915,
+      "exponential_vs_powerlaw_identity_err": 1.3877787807814457e-17,
+      "m_wightman_floor": 1.22354,
+      "sigma_eff": 0.517717,
+      "m_wightman_floor_over_sqrt_sigma": 1.700482,
+      "m_0pp": 1.429968,
+      "m_2pp": 2.237579,
+      "m_0mp": 2.479998,
+      "channels": {
+        "0++": {
+          "mass_lat": 1.429968,
+          "C_1": 0.239317,
+          "C_2": 0.057272,
+          "strong_os4_bounded": true
+        },
+        "2++": {
+          "mass_lat": 2.237579,
+          "C_1": 0.106717,
+          "C_2": 0.011388,
+          "strong_os4_bounded": true
+        },
+        "0-+": {
+          "mass_lat": 2.479998,
+          "C_1": 0.083743,
+          "C_2": 0.007013,
+          "strong_os4_bounded": true
+        }
+      },
+      "delta_so4": 0.007599,
+      "f_so4": 0.992458,
+      "kappa_weyl_min": 1.000272,
+      "bianchi_leakage": 2.741291418827547e-18,
+      "phase20c_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "eta_gibbs": 0.287403,
+      "eta_gibbs_sq": 0.0826,
+      "rho_gibbs": 2.479435,
+      "c_pow_1": 0.446485,
+      "c_pow_2": 0.167817,
+      "exp_vs_pow_sep_2step": 0.085217,
+      "exponential_vs_powerlaw_identity_err": 1.3877787807814457e-17,
+      "m_wightman_floor": 1.24687,
+      "sigma_eff": 0.485783,
+      "m_wightman_floor_over_sqrt_sigma": 1.788958,
+      "m_0pp": 1.477353,
+      "m_2pp": 2.25478,
+      "m_0mp": 2.666587,
+      "channels": {
+        "0++": {
+          "mass_lat": 1.477353,
+          "C_1": 0.228241,
+          "C_2": 0.052094,
+          "strong_os4_bounded": true
+        },
+        "2++": {
+          "mass_lat": 2.25478,
+          "C_1": 0.104897,
+          "C_2": 0.011003,
+          "strong_os4_bounded": true
+        },
+        "0-+": {
+          "mass_lat": 2.666587,
+          "C_1": 0.069489,
+          "C_2": 0.004829,
+          "strong_os4_bounded": true
+        }
+      },
+      "delta_so4": 0.007959,
+      "f_so4": 0.992104,
+      "kappa_weyl_min": 1.000282,
+      "bianchi_leakage": 2.741291418827547e-18,
+      "phase20c_verified": true
+    },
+    {
+      "L": 16,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "eta_gibbs": 0.287403,
+      "eta_gibbs_sq": 0.0826,
+      "rho_gibbs": 2.479435,
+      "c_pow_1": 0.446485,
+      "c_pow_2": 0.167817,
+      "exp_vs_pow_sep_2step": 0.085217,
+      "exponential_vs_powerlaw_identity_err": 1.3877787807814457e-17,
+      "m_wightman_floor": 1.24687,
+      "sigma_eff": 0.493755,
+      "m_wightman_floor_over_sqrt_sigma": 1.774456,
+      "m_0pp": 1.419854,
+      "m_2pp": 2.136067,
+      "m_0mp": 2.410707,
+      "channels": {
+        "0++": {
+          "mass_lat": 1.419854,
+          "C_1": 0.241749,
+          "C_2": 0.058443,
+          "strong_os4_bounded": true
+        },
+        "2++": {
+          "mass_lat": 2.136067,
+          "C_1": 0.118118,
+          "C_2": 0.013952,
+          "strong_os4_bounded": true
+        },
+        "0-+": {
+          "mass_lat": 2.410707,
+          "C_1": 0.089752,
+          "C_2": 0.008055,
+          "strong_os4_bounded": true
+        }
+      },
+      "delta_so4": 0.00491,
+      "f_so4": 0.995114,
+      "kappa_weyl_min": 1.0003,
+      "bianchi_leakage": 0.0,
+      "phase20c_verified": true
+    },
+    {
+      "L": 16,
+      "beta": 6.4,
+      "squeeze_anisotropy": 1.35,
+      "eta_gibbs": 0.281058,
+      "eta_gibbs_sq": 0.078993,
+      "rho_gibbs": 2.557989,
+      "c_pow_1": 0.43879,
+      "c_pow_2": 0.163506,
+      "exp_vs_pow_sep_2step": 0.084513,
+      "exponential_vs_powerlaw_identity_err": 2.7755575615628914e-17,
+      "m_wightman_floor": 1.269196,
+      "sigma_eff": 0.326814,
+      "m_wightman_floor_over_sqrt_sigma": 2.220129,
+      "m_0pp": 1.455705,
+      "m_2pp": 2.155259,
+      "m_0mp": 2.522819,
+      "channels": {
+        "0++": {
+          "mass_lat": 1.455705,
+          "C_1": 0.233236,
+          "C_2": 0.054399,
+          "strong_os4_bounded": true
+        },
+        "2++": {
+          "mass_lat": 2.155259,
+          "C_1": 0.115873,
+          "C_2": 0.013427,
+          "strong_os4_bounded": true
+        },
+        "0-+": {
+          "mass_lat": 2.522819,
+          "C_1": 0.080233,
+          "C_2": 0.006437,
+          "strong_os4_bounded": true
+        }
+      },
+      "delta_so4": 0.00918,
+      "f_so4": 0.990903,
+      "kappa_weyl_min": 1.00015,
+      "bianchi_leakage": 5.204170427930421e-18,
+      "phase20c_verified": true
+    }
+  ],
+  "receipt_sha256": "a2f1d2f908da1dc7617c956838efc20deb7bafba2e29854ea233c080bedc3b7d"
+}

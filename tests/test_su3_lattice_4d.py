@@ -1525,3 +1525,23 @@ def test_69_phase20b_projective_subdivision_kolmogorov_bochner_cauchy_defect_4d(
         assert r["bochner_identity_err"] <= 1e-15
         assert r["kappa_weyl_min"] >= 1.0 - 1e-6
         assert r["bianchi_leakage"] <= 1e-14
+
+
+def test_70_phase20c_strong_os4_exponential_clustering_and_wightman_gap_flag3_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase20c_strong_os4_exponential_clustering_and_wightman_gap_flag3_4d,
+    )
+
+    res = measure_phase20c_strong_os4_exponential_clustering_and_wightman_gap_flag3_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=6, seed=7001
+    )
+    assert res["phase20c_verified"] is True
+    assert res["exp_vs_pow_sep_2step"] > 0.075
+    assert res["exponential_vs_powerlaw_identity_err"] <= 1e-15
+    assert res["m_0pp"] >= res["m_wightman_floor"] > 1.15
+    assert res["m_wightman_floor_over_sqrt_sigma"] > 0.80
+    assert res["f_so4"] > 0.97
+    for ch in ("0++", "2++", "0-+"):
+        assert res["channels"][ch]["strong_os4_bounded"] is True
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
