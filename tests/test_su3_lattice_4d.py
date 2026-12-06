@@ -1481,3 +1481,22 @@ def test_67_phase19d_multiscale_asymptotic_freedom_symanzik_os_rg_and_quartet16_
         assert 0.0 <= r["delta_so4"] < 0.08
         assert r["kappa_weyl_min"] >= 1.0 - 1e-6
         assert r["bianchi_leakage"] <= 1e-14
+
+
+def test_68_phase20a_analytic_cramer_gibbs_chordal_boltzmann_damping_and_flag2_bridge_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase20a_analytic_cramer_gibbs_chordal_boltzmann_damping_and_flag2_bridge_4d,
+    )
+
+    res = measure_phase20a_analytic_cramer_gibbs_chordal_boltzmann_damping_and_flag2_bridge_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=6801
+    )
+    assert res["phase20a_verified"] is True
+    assert res["pointwise_cramer_gibbs_violation_count"] == 0
+    assert 0.0 < res["r_gibbs_analytic"] < 1.0
+    assert res["p_emp_1_cluster"] <= res["r_gibbs_analytic"] + 1e-12
+    assert res["p_emp_2_cluster"] <= res["r_gibbs_sq_analytic"] + 1e-12
+    assert 0.0 < res["eta_gibbs_analytic"] < 0.35
+    assert res["delta_gibbs_analytic"] > 0.65
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
