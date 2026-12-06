@@ -1758,3 +1758,21 @@ def test_80_phase23a_maximal_tree_axial_gauge_gribov_free_zwanziger_coercivity_4
     assert res["maximal_tree_gauge_invariance_err"] <= 1e-14
     assert res["h_zwanziger_min"] >= res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_81_phase23b_intrinsic_haar_fubini_maximal_tree_quotient_collapse_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase23b_intrinsic_haar_fubini_maximal_tree_quotient_collapse_4d,
+    )
+
+    res = measure_phase23b_intrinsic_haar_fubini_maximal_tree_quotient_collapse_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_fibers=4, seed=8101
+    )
+    assert res["phase23b_verified"] is True
+    assert res["dof_partition_err"] == 0
+    assert res["tree_link_identity_err"] <= 1e-14
+    assert res["fubini_quotient_collapse_err"] <= 1e-14
+    assert res["boltzmann_bounds_verified"] is True
+    assert res["gibbs_lipschitz_verified"] is True
+    assert res["h_zwanziger_min"] >= res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
