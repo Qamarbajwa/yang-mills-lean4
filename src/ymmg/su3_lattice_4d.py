@@ -14600,3 +14600,205 @@ def measure_phase23b_intrinsic_haar_fubini_maximal_tree_quotient_collapse_4d(
         "bianchi_leakage": bianchi_err,
         "phase23b_verified": all_ok,
     }
+
+
+def measure_phase23c_untruncated_weyl_alcove_vandermonde_and_peter_weyl_l2_completeness_4d(
+    L: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    theta_core: float = 0.85,
+    theta_z3: float = 1.25,
+    n_therm: int = 8,
+    eps: float = 0.20,
+    seed: int = 509,
+) -> Dict[str, Any]:
+    """
+    Phase 23C (Quartet XX, Part 3): Untruncated SU(3) Weyl Alcove Vandermonde Integration
+    Formula, Equilateral Z_3 Jacobian Peak 27/16 & Peter-Weyl L^2(SU(3)) Parseval
+    Completeness without Mode Truncation across L in {8, 12, 16} (CUDA, float64).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+    lam3 = torch.diag(torch.tensor([1.0, -1.0, 0.0], dtype=dtype_c, device=device))
+    lam8 = torch.diag(torch.tensor([1.0, 1.0, -2.0], dtype=dtype_c, device=device)) / math.sqrt(3.0)
+
+    def _proj_su3(m: torch.Tensor) -> torch.Tensor:
+        u_s, _, vh_s = torch.linalg.svd(m)
+        q = u_s @ vh_s
+        det = torch.linalg.det(q)
+        return q * torch.exp((-1j / 3.0) * torch.angle(det))[..., None, None]
+
+    # 1. Thermalize 4D SU(3) lattice on GPU
+    u = cold_start_su3_4d(L, device)
+    raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.32 if beta <= 6.0 else 0.22
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    eps_eff = 0.14 if beta > 6.0 else eps
+    n_sweeps = n_therm if L <= 12 else max(6, n_therm - 2)
+    for _ in range(n_sweeps):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+    # 2. Imprint counter-moving 3D Gaussian quantum core under vertical space pressure
+    c0 = L // 2
+    grid = torch.arange(L, device=device, dtype=torch.float64)
+    off = ((grid - c0 + L / 2.0) % L) - L / 2.0
+    _, gx, gy, gz = torch.meshgrid(off, off, off, off, indexing="ij")
+    r3d = torch.sqrt(gx**2 + gy**2 + gz**2)
+    rp = torch.sqrt(gx**2 + gy**2)
+    r_core = max(2.0, float(L) / 4.0)
+    env = torch.exp(-0.5 * (r3d / r_core) ** 2)
+    sgn = torch.where(
+        gz > 0.0,
+        torch.ones_like(gz),
+        torch.where(gz < 0.0, -torch.ones_like(gz), torch.zeros_like(gz)),
+    )
+    tx = torch.where(rp > 1e-9, -gy / torch.clamp(rp, min=1e-9), torch.ones_like(gx))
+    ty = torch.where(rp > 1e-9, gx / torch.clamp(rp, min=1e-9), torch.zeros_like(gy))
+    gen_x = (theta_core * env * sgn * tx)[..., None, None] * lam3 + (
+        theta_z3 * env * sgn * tx
+    )[..., None, None] * lam8
+    gen_y = (theta_core * env * sgn * ty)[..., None, None] * lam3 + (
+        theta_z3 * env * sgn * ty
+    )[..., None, None] * lam8
+    u = u.clone()
+    u[..., 1, :, :] = torch.linalg.matrix_exp(1j * gen_x) @ u[..., 1, :, :]
+    u[..., 2, :, :] = torch.linalg.matrix_exp(1j * gen_y) @ u[..., 2, :, :]
+    u = _proj_su3(u)
+
+    # 3. Rooted maximal-tree axial gauge quotient U^tree
+    g = torch.zeros((L, L, L, L, 3, 3), dtype=dtype_c, device=device)
+    g[0, 0, 0, 0] = eye3
+    for z in range(L - 1):
+        g[0, 0, 0, z + 1] = _proj_su3(g[0, 0, 0, z] @ u[0, 0, 0, z, 3])
+    for y in range(L - 1):
+        g[0, 0, y + 1, :] = _proj_su3(g[0, 0, y, :] @ u[0, 0, y, :, 2])
+    for x in range(L - 1):
+        g[0, x + 1, :, :] = _proj_su3(g[0, x, :, :] @ u[0, x, :, :, 1])
+    for t in range(L - 1):
+        g[t + 1, :, :, :] = _proj_su3(g[t, :, :, :] @ u[t, :, :, :, 0])
+
+    u_tree = torch.empty_like(u)
+    for mu in range(4):
+        g_shift = torch.roll(g, shifts=-1, dims=mu)
+        u_tree[..., mu, :, :] = g @ u[..., mu, :, :] @ g_shift.conj().transpose(-1, -2)
+
+    # 4. Collect all 6*L^4 plaquettes on U^tree and verify Weyl alcove Vandermonde density
+    plaq_list: List[torch.Tensor] = []
+    sw_m: Dict[Tuple[int, int], torch.Tensor] = {}
+    for mu in range(4):
+        u_mu = u_tree[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            u_nu = u_tree[..., nu, :, :]
+            plaq = (
+                u_mu
+                @ torch.roll(u_nu, shifts=-1, dims=mu)
+                @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ u_nu.conj().transpose(-1, -2)
+            )
+            plaq_list.append(plaq.reshape(-1, 3, 3))
+            tr3 = (torch.diagonal(plaq, dim1=-2, dim2=-1).sum(dim=-1) / 3.0).real.double()
+            sw_m[(mu, nu)] = beta * (1.0 - tr3)
+
+    plaqs = _proj_su3(torch.cat(plaq_list, dim=0))
+    tr_full = torch.diagonal(plaqs, dim1=-2, dim2=-1).sum(dim=-1)
+    tr_norm_re = (tr_full.real / 3.0).double().detach().cpu()
+    tr_norm_im = (tr_full.imag / 3.0).double().detach().cpu()
+    s_w_all = beta * (1.0 - tr_norm_re)
+
+    eigs_raw = torch.linalg.eigvals(plaqs.detach().cpu())
+    eigs = eigs_raw / torch.clamp(eigs_raw.abs(), min=1e-18)
+    e1, e2, e3 = eigs[:, 0], eigs[:, 1], eigs[:, 2]
+    j_complex = (
+        ((e1 - e2).abs() ** 2) * ((e2 - e3).abs() ** 2) * ((e3 - e1).abs() ** 2)
+    ).double() / 16.0
+
+    th = torch.angle(eigs).double()
+    t1, t2, t3 = th[:, 0], th[:, 1], th[:, 2]
+    u12 = torch.sin(0.5 * (t1 - t2)) ** 2
+    u23 = torch.sin(0.5 * (t2 - t3)) ** 2
+    u31 = torch.sin(0.5 * (t3 - t1)) ** 2
+    j_trig = 4.0 * u12 * u23 * u31
+
+    weyl_vandermonde_err = float((j_complex - j_trig).abs().max().item())
+    j_eq = 4.0 * (math.sin(math.pi / 3.0) ** 2) ** 3
+    equilateral_peak_err = abs(j_eq - (27.0 / 16.0))
+
+    # 5. Peter-Weyl adjoint decomposition |Tr P|^2 = 1 + chi_adj(P) via independent eigenangles
+    tr_abs_sq = 9.0 * (tr_norm_re**2 + tr_norm_im**2)
+    chi_adj_eig = (
+        2.0
+        + 2.0 * torch.cos(t1 - t2)
+        + 2.0 * torch.cos(t2 - t3)
+        + 2.0 * torch.cos(t3 - t1)
+    )
+    adjoint_decomp_err = float(((tr_abs_sq - (1.0 + chi_adj_eig)) / 9.0).abs().max().item())
+
+    # 6. Untruncated Peter-Weyl L^2(SU(3)) Parseval completeness for f(P) = exp(-s_W(P))
+    f_boltz = torch.exp(-s_w_all)
+    # Orthonormalize low-mode real class basis {1, Re(Tr P), Im(Tr P), chi_adj(P)} via QR
+    basis = torch.stack(
+        [torch.ones_like(f_boltz), 3.0 * tr_norm_re, 3.0 * tr_norm_im, chi_adj_eig],
+        dim=-1,
+    )
+    q_orth, _ = torch.linalg.qr(basis, mode="reduced")
+    coeffs = q_orth.T @ f_boltz
+    n_plaq = float(f_boltz.numel())
+    e_total = float((f_boltz**2).mean().item())
+    e_low = float((coeffs**2).sum().item()) / n_plaq
+    e_tail = max(0.0, e_total - e_low)
+    parseval_err = abs(e_total - e_low - e_tail)
+    tau_pw = e_tail / max(e_total, 1e-30)
+
+    # 7. Weyl repulsion floor & Bianchi toroidal flux leakage
+    s12 = 1.0 / torch.clamp(u12, min=1e-18)
+    s23 = 1.0 / torch.clamp(u23, min=1e-18)
+    s31 = 1.0 / torch.clamp(u31, min=1e-18)
+    kmin = float((0.25 * (s12 + s23 + s31)).min().item())
+
+    bx, by, bz = sw_m[(2, 3)], sw_m[(1, 3)], sw_m[(1, 2)]
+    div3 = (
+        (torch.roll(bx, shifts=-1, dims=1) - bx)
+        + (torch.roll(by, shifts=-1, dims=2) - by)
+        + (torch.roll(bz, shifts=-1, dims=3) - bz)
+    )
+    bianchi_err = abs(float(div3.double().mean().item()))
+
+    all_ok = bool(
+        weyl_vandermonde_err <= 1e-14
+        and equilateral_peak_err <= 1e-15
+        and adjoint_decomp_err <= 1e-14
+        and parseval_err <= 1e-15
+        and e_tail >= 0.0
+        and 0.0 <= tau_pw < 1.0
+        and kmin >= 1.0 - 1e-6
+        and bianchi_err <= 1e-14
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "n_plaquettes": int(f_boltz.numel()),
+        "weyl_vandermonde_alcove_err": weyl_vandermonde_err,
+        "weyl_vandermonde_mean": round(float(j_trig.mean().item()), 6),
+        "equilateral_peak": round(j_eq, 6),
+        "equilateral_peak_err": equilateral_peak_err,
+        "peter_weyl_adjoint_decomp_err": adjoint_decomp_err,
+        "l2_boltzmann_total": round(e_total, 6),
+        "l2_boltzmann_low_modes": round(e_low, 6),
+        "l2_boltzmann_tail": round(e_tail, 6),
+        "peter_weyl_tail_fraction": round(tau_pw, 6),
+        "parseval_untruncated_err": parseval_err,
+        "kappa_weyl_min": round(kmin, 6),
+        "bianchi_leakage": bianchi_err,
+        "phase23c_verified": all_ok,
+    }

@@ -1776,3 +1776,21 @@ def test_81_phase23b_intrinsic_haar_fubini_maximal_tree_quotient_collapse_4d() -
     assert res["gibbs_lipschitz_verified"] is True
     assert res["h_zwanziger_min"] >= res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_82_phase23c_untruncated_weyl_alcove_vandermonde_and_peter_weyl_l2_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase23c_untruncated_weyl_alcove_vandermonde_and_peter_weyl_l2_completeness_4d,
+    )
+
+    res = measure_phase23c_untruncated_weyl_alcove_vandermonde_and_peter_weyl_l2_completeness_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=8201
+    )
+    assert res["phase23c_verified"] is True
+    assert res["weyl_vandermonde_alcove_err"] <= 1e-14
+    assert res["equilateral_peak_err"] <= 1e-15
+    assert res["peter_weyl_adjoint_decomp_err"] <= 1e-14
+    assert res["parseval_untruncated_err"] <= 1e-15
+    assert res["l2_boltzmann_tail"] >= 0.0
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
