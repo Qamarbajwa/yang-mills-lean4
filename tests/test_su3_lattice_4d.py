@@ -1908,3 +1908,20 @@ def test_88_phase25a_asymptotic_freedom_os0_prime_schwinger_bounds_4d() -> None:
     assert res["physical_distance_invariance_err"] <= 1e-15
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_89_phase25b_continuum_so4_os1_and_four_point_nontriviality_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase25b_continuum_so4_os1_and_connected_four_point_nontriviality_4d,
+    )
+
+    res = measure_phase25b_continuum_so4_os1_and_connected_four_point_nontriviality_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=8901
+    )
+    assert res["phase25b_verified"] is True
+    assert 0.0 < res["delta_so4_1"] < res["delta_so4_0"] < 0.04
+    assert res["f_so4_isotropy"] > 0.98
+    assert res["u4_sq"] > 0.0
+    assert res["n_int_nontriviality"] > 0.05
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
