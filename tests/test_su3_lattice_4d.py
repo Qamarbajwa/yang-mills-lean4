@@ -2038,3 +2038,20 @@ def test_95_phase26d_multiscale_intrinsic_config_space_quartet23_capstone_4d() -
         assert r["n_viol_m4_k"] == 0
         assert r["h_zwanziger_min_k"] >= r["kappa_weyl_min_k"] >= 1.0 - 1e-6
         assert r["bianchi_leakage_k"] <= 1e-14
+
+
+def test_96_phase27a_intrinsic_six_plane_hypercubic_partition_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase27a_intrinsic_six_plane_hypercubic_partition_and_magnetic_electric_4d,
+    )
+
+    res = measure_phase27a_intrinsic_six_plane_hypercubic_partition_and_magnetic_electric_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=9601
+    )
+    assert res["phase27a_verified"] is True
+    assert res["n_partition_violations"] == 0
+    assert res["six_plane_partition_err"] <= 1e-15
+    assert res["mag_elec_parallelogram_err"] <= 1e-15
+    assert res["s6_gauge_inv_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
