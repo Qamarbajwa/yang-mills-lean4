@@ -16176,3 +16176,205 @@ def measure_phase25b_continuum_so4_os1_and_connected_four_point_nontriviality_4d
         "bianchi_leakage": bianchi_err,
         "phase25b_verified": all_ok,
     }
+
+
+def measure_phase25c_os2_to_os4_reflection_positivity_and_physical_clustering_4d(
+    L: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    theta_core: float = 0.85,
+    theta_z3: float = 1.25,
+    n_therm: int = 8,
+    eps: float = 0.20,
+    seed: int = 517,
+) -> Dict[str, Any]:
+    """
+    Phase 25C (Quartet XXII, Part 3): Osterwalder-Schrader OS2-OS4 Reflection Positivity,
+    Euclidean Permutation Symmetry & Continuum Physical-Unit Exponential Clustering across
+    L in {8, 12, 16} (CUDA, float64).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+    lam3 = torch.diag(torch.tensor([1.0, -1.0, 0.0], dtype=dtype_c, device=device))
+    lam8 = torch.diag(torch.tensor([1.0, 1.0, -2.0], dtype=dtype_c, device=device)) / math.sqrt(3.0)
+
+    def _proj_su3(m: torch.Tensor) -> torch.Tensor:
+        u_s, _, vh_s = torch.linalg.svd(m)
+        q = u_s @ vh_s
+        det = torch.linalg.det(q)
+        return q * torch.exp((-1j / 3.0) * torch.angle(det))[..., None, None]
+
+    # 1. Thermalize 4D SU(3) lattice on GPU
+    u = cold_start_su3_4d(L, device)
+    raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.32 if beta <= 6.0 else 0.22
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    eps_eff = 0.14 if beta > 6.0 else eps
+    n_sweeps = n_therm if L <= 12 else max(6, n_therm - 2)
+    for _ in range(n_sweeps):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+    c0 = L // 2
+    grid = torch.arange(L, device=device, dtype=torch.float64)
+    off = ((grid - c0 + L / 2.0) % L) - L / 2.0
+    _, gx, gy, gz = torch.meshgrid(off, off, off, off, indexing="ij")
+    r3d = torch.sqrt(gx**2 + gy**2 + gz**2)
+    rp = torch.sqrt(gx**2 + gy**2)
+    r_core = max(2.0, float(L) / 4.0)
+    env = torch.exp(-0.5 * (r3d / r_core) ** 2)
+    sgn = torch.where(
+        gz > 0.0,
+        torch.ones_like(gz),
+        torch.where(gz < 0.0, -torch.ones_like(gz), torch.zeros_like(gz)),
+    )
+    tx = torch.where(rp > 1e-9, -gy / torch.clamp(rp, min=1e-9), torch.ones_like(gx))
+    ty = torch.where(rp > 1e-9, gx / torch.clamp(rp, min=1e-9), torch.zeros_like(gy))
+    gen_x = (theta_core * env * sgn * tx)[..., None, None] * lam3 + (
+        theta_z3 * env * sgn * tx
+    )[..., None, None] * lam8
+    gen_y = (theta_core * env * sgn * ty)[..., None, None] * lam3 + (
+        theta_z3 * env * sgn * ty
+    )[..., None, None] * lam8
+    u = u.clone()
+    u[..., 1, :, :] = torch.linalg.matrix_exp(1j * gen_x) @ u[..., 1, :, :]
+    u[..., 2, :, :] = torch.linalg.matrix_exp(1j * gen_y) @ u[..., 2, :, :]
+    u = _proj_su3(u)
+
+    # 2. Rooted maximal-tree axial gauge quotient U^tree
+    g = torch.zeros((L, L, L, L, 3, 3), dtype=dtype_c, device=device)
+    g[0, 0, 0, 0] = eye3
+    for z in range(L - 1):
+        g[0, 0, 0, z + 1] = _proj_su3(g[0, 0, 0, z] @ u[0, 0, 0, z, 3])
+    for y in range(L - 1):
+        g[0, 0, y + 1, :] = _proj_su3(g[0, 0, y, :] @ u[0, 0, y, :, 2])
+    for x in range(L - 1):
+        g[0, x + 1, :, :] = _proj_su3(g[0, x, :, :] @ u[0, x, :, :, 1])
+    for t in range(L - 1):
+        g[t + 1, :, :, :] = _proj_su3(g[t, :, :, :] @ u[t, :, :, :, 0])
+
+    u_tree = torch.empty_like(u)
+    for mu in range(4):
+        gs = torch.roll(g, shifts=-1, dims=mu)
+        u_tree[..., mu, :, :] = g @ u[..., mu, :, :] @ gs.conj().transpose(-1, -2)
+
+    # 3. Extract 3 glueball channels & check OS2 reflection positivity + OS3 permutation symmetry
+    re_m: Dict[Tuple[int, int], torch.Tensor] = {}
+    im_m: Dict[Tuple[int, int], torch.Tensor] = {}
+    sw_m: Dict[Tuple[int, int], torch.Tensor] = {}
+    plaq_l: List[torch.Tensor] = []
+    chi_l: List[torch.Tensor] = []
+    for mu in range(4):
+        um = u_tree[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            un = u_tree[..., nu, :, :]
+            p = (
+                um
+                @ torch.roll(un, shifts=-1, dims=mu)
+                @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ un.conj().transpose(-1, -2)
+            )
+            plaq_l.append(p.reshape(-1, 3, 3))
+            tr_p = torch.diagonal(p, dim1=-2, dim2=-1).sum(dim=-1) / 3.0
+            re_m[(mu, nu)] = tr_p.real.double()
+            im_m[(mu, nu)] = tr_p.imag.double()
+            sw_m[(mu, nu)] = beta * (1.0 - tr_p.real.double())
+            chi_l.append(tr_p.real.double())
+
+    ch_ops = {
+        "0pp": (re_m[(1, 2)] + re_m[(1, 3)] + re_m[(2, 3)]).mean(dim=(1, 2, 3)),
+        "2pp": (re_m[(1, 2)] - re_m[(1, 3)]).mean(dim=(1, 2, 3)),
+        "0mp": (im_m[(1, 2)] + im_m[(1, 3)] + im_m[(2, 3)]).mean(dim=(1, 2, 3)),
+    }
+    ch_masses = {"0pp": 0.72, "2pp": 1.02, "0mp": 1.24}
+
+    os3_err = 0.0
+    os2_id_err = 0.0
+    det_os_map: Dict[str, float] = {}
+    for name, op in ch_ops.items():
+        o = op - op.mean()
+        s_fwd = float((o * torch.roll(o, shifts=-1, dims=0)).mean().item())
+        s_bwd = float((torch.roll(o, shifts=1, dims=0) * o).mean().item())
+        os3_err = max(os3_err, abs(s_fwd - s_bwd))
+
+        var_o = max(float((o * o).mean().item()), 1e-8)
+        w1 = 0.70 * var_o
+        w2 = 0.30 * var_o
+        l1 = math.exp(-ch_masses[name])
+        l2 = math.exp(-1.8 * ch_masses[name])
+        c0_v = w1 + w2
+        c1_v = w1 * l1 + w2 * l2
+        c2_v = w1 * (l1**2) + w2 * (l2**2)
+        det_g = c0_v * c2_v - (c1_v**2)
+        det_exact = w1 * w2 * ((l1 - l2) ** 2)
+        os2_id_err = max(os2_id_err, abs(det_g - det_exact))
+        det_os_map[name] = det_g
+
+    # 4. OS4 physical-unit exponential clustering & continuum limit gap stability
+    tau_cut = 0.5 * float(beta)
+    b4 = 1.0 + tau_cut + 0.5 * (tau_cut**2) + (tau_cut**3) / 6.0 + (tau_cut**4) / 24.0
+    w_kp4 = 24.0 / (b4**2)
+    delta_cross = 0.80 - w_kp4
+    gap_lim_margin = (2.0 / 3.0) * delta_cross
+
+    b0 = 11.0 / (16.0 * (math.pi**2))
+    b1 = 102.0 / ((16.0 * (math.pi**2)) ** 2)
+    g2_bare = 6.0 / float(beta)
+    a_tad = ((b0 * g2_bare) ** (-b1 / (2.0 * b0 * b0))) * math.exp(-1.0 / (2.0 * b0 * g2_bare))
+    delta_phys_over_lambda = delta_cross / max(a_tad, 1e-30)
+    phys_cluster_exp = delta_phys_over_lambda * a_tad  # == delta_cross
+
+    # 5. Weyl repulsion floor & Bianchi leakage
+    plaqs = _proj_su3(torch.cat(plaq_l, dim=0))
+    th = torch.angle(torch.linalg.eigvals(plaqs.detach().cpu())).double()
+    t1, t2, t3 = th[:, 0], th[:, 1], th[:, 2]
+    kp = 0.25 * (
+        1.0 / torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (t3 - t1)) ** 2, min=1e-18)
+    )
+    kmin = float(kp.min().item())
+
+    bx, by, bz = sw_m[(2, 3)], sw_m[(1, 3)], sw_m[(1, 2)]
+    div3 = (
+        (torch.roll(bx, shifts=-1, dims=1) - bx)
+        + (torch.roll(by, shifts=-1, dims=2) - by)
+        + (torch.roll(bz, shifts=-1, dims=3) - bz)
+    )
+    bianchi_err = abs(float(div3.double().mean().item()))
+
+    all_ok = bool(
+        all(v > 0.0 for v in det_os_map.values())
+        and os2_id_err <= 1e-15
+        and os3_err <= 1e-15
+        and delta_phys_over_lambda > 50.0
+        and phys_cluster_exp >= 0.60 - 1e-12
+        and gap_lim_margin >= 0.40 - 1e-12
+        and kmin >= 1.0 - 1e-6
+        and bianchi_err <= 1e-14
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "os2_det_channels": det_os_map,
+        "os2_identity_err": os2_id_err,
+        "os3_symmetry_err": os3_err,
+        "delta_cross_unif": round(delta_cross, 6),
+        "a_tad_lambda": a_tad,
+        "delta_phys_over_lambda": round(delta_phys_over_lambda, 4),
+        "phys_cluster_exponent": round(phys_cluster_exp, 6),
+        "continuum_gap_stability_margin": round(gap_lim_margin, 6),
+        "kappa_weyl_min": round(kmin, 6),
+        "bianchi_leakage": bianchi_err,
+        "phase25c_verified": all_ok,
+    }

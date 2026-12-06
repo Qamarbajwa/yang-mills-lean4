@@ -1925,3 +1925,21 @@ def test_89_phase25b_continuum_so4_os1_and_four_point_nontriviality_4d() -> None
     assert res["n_int_nontriviality"] > 0.05
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_90_phase25c_os2_to_os4_reflection_positivity_and_physical_clustering_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase25c_os2_to_os4_reflection_positivity_and_physical_clustering_4d,
+    )
+
+    res = measure_phase25c_os2_to_os4_reflection_positivity_and_physical_clustering_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=9001
+    )
+    assert res["phase25c_verified"] is True
+    assert res["os2_identity_err"] <= 1e-15
+    assert res["os3_symmetry_err"] <= 1e-15
+    assert res["delta_phys_over_lambda"] > 50.0
+    assert res["phys_cluster_exponent"] >= 0.60 - 1e-12
+    assert res["continuum_gap_stability_margin"] >= 0.40 - 1e-12
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14

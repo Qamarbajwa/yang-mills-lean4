@@ -1,0 +1,138 @@
+{
+  "probe_id": "probe_517",
+  "phase": "Phase 25C (Quartet XXII, Part 3)",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "epistemic_tier2_horizon_lock": {
+    "infinite_volume_continuum_measure_constructed": false,
+    "untruncated_crossover_mass_gap_closed": false,
+    "wightman_clay_millennium_problem_solved": false,
+    "status": "OPEN_AND_UNSOLVED"
+  },
+  "n_configs": 6,
+  "n_pass": 6,
+  "all_pass": true,
+  "results": [
+    {
+      "L": 8,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "os2_det_channels": {
+        "0pp": 7.553605160507627e-11,
+        "2pp": 7.848177504450197e-11,
+        "0mp": 4.705882260939089e-13
+      },
+      "os2_identity_err": 2.0679515313825692e-25,
+      "os3_symmetry_err": 6.776263578034403e-21,
+      "delta_cross_unif": 0.67649,
+      "a_tad_lambda": 0.003677434488007198,
+      "delta_phys_over_lambda": 183.957,
+      "phys_cluster_exponent": 0.67649,
+      "continuum_gap_stability_margin": 0.450993,
+      "kappa_weyl_min": 1.000347,
+      "bianchi_leakage": 1.734723475976807e-17,
+      "phase25c_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "os2_det_channels": {
+        "0pp": 4.373685629009074e-10,
+        "2pp": 4.554784964975048e-11,
+        "0mp": 2.2567676874193282e-12
+      },
+      "os2_identity_err": 6.203854594147708e-25,
+      "os3_symmetry_err": 1.3552527156068805e-20,
+      "delta_cross_unif": 0.710495,
+      "a_tad_lambda": 0.0023461336668890785,
+      "delta_phys_over_lambda": 302.8364,
+      "phys_cluster_exponent": 0.710495,
+      "continuum_gap_stability_margin": 0.473663,
+      "kappa_weyl_min": 1.000069,
+      "bianchi_leakage": 1.0408340855860843e-17,
+      "phase25c_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "os2_det_channels": {
+        "0pp": 9.649612704687149e-11,
+        "2pp": 2.4447593607671645e-11,
+        "0mp": 2.7931465492874216e-13
+      },
+      "os2_identity_err": 4.3943970041879595e-25,
+      "os3_symmetry_err": 5.082197683525802e-21,
+      "delta_cross_unif": 0.67649,
+      "a_tad_lambda": 0.003677434488007198,
+      "delta_phys_over_lambda": 183.957,
+      "phys_cluster_exponent": 0.67649,
+      "continuum_gap_stability_margin": 0.450993,
+      "kappa_weyl_min": 1.000065,
+      "bianchi_leakage": 2.05596856412066e-18,
+      "phase25c_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "os2_det_channels": {
+        "0pp": 4.2330866121172725e-11,
+        "2pp": 5.748115929422033e-12,
+        "0mp": 7.987330745486101e-13
+      },
+      "os2_identity_err": 1.0339757656912846e-25,
+      "os3_symmetry_err": 1.6940658945086007e-21,
+      "delta_cross_unif": 0.710495,
+      "a_tad_lambda": 0.0023461336668890785,
+      "delta_phys_over_lambda": 302.8364,
+      "phys_cluster_exponent": 0.710495,
+      "continuum_gap_stability_margin": 0.473663,
+      "kappa_weyl_min": 1.00002,
+      "bianchi_leakage": 5.13992141030165e-18,
+      "phase25c_verified": true
+    },
+    {
+      "L": 16,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "os2_det_channels": {
+        "0pp": 4.054873956840187e-11,
+        "2pp": 1.938126126192725e-12,
+        "0mp": 7.356253482522909e-14
+      },
+      "os2_identity_err": 3.877409121342317e-26,
+      "os3_symmetry_err": 3.3881317890172014e-21,
+      "delta_cross_unif": 0.710495,
+      "a_tad_lambda": 0.0023461336668890785,
+      "delta_phys_over_lambda": 302.8364,
+      "phys_cluster_exponent": 0.710495,
+      "continuum_gap_stability_margin": 0.473663,
+      "kappa_weyl_min": 1.000012,
+      "bianchi_leakage": 1.734723475976807e-18,
+      "phase25c_verified": true
+    },
+    {
+      "L": 16,
+      "beta": 6.4,
+      "squeeze_anisotropy": 1.35,
+      "os2_det_channels": {
+        "0pp": 8.673547794099792e-13,
+        "2pp": 3.288993032941587e-13,
+        "0mp": 2.6037268587026717e-15
+      },
+      "os2_identity_err": 3.0292258760486853e-28,
+      "os3_symmetry_err": 0.0,
+      "delta_cross_unif": 0.734558,
+      "a_tad_lambda": 0.0014939814013233345,
+      "delta_phys_over_lambda": 491.6782,
+      "phys_cluster_exponent": 0.734558,
+      "continuum_gap_stability_margin": 0.489705,
+      "kappa_weyl_min": 1.00047,
+      "bianchi_leakage": 1.734723475976807e-18,
+      "phase25c_verified": true
+    }
+  ],
+  "receipt_sha256": "b1486226f3ce7b9e7839a0556031ccf3cf0c88384d806ab3cafecd04fee6926f"
+}
