@@ -2055,3 +2055,20 @@ def test_96_phase27a_intrinsic_six_plane_hypercubic_partition_4d() -> None:
     assert res["s6_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_97_phase27b_intrinsic_bogomolnyi_self_dual_topological_bound_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase27b_intrinsic_bogomolnyi_self_dual_topological_action_bound_4d,
+    )
+
+    res = measure_phase27b_intrinsic_bogomolnyi_self_dual_topological_action_bound_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=9701
+    )
+    assert res["phase27b_verified"] is True
+    assert res["bogomolnyi_violation_count"] == 0
+    assert res["sd_asd_sum_err"] <= 1e-15
+    assert res["sd_asd_diff_err"] <= 1e-15
+    assert res["q_bog_gauge_inv_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
