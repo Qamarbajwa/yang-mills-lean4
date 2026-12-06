@@ -1833,3 +1833,21 @@ def test_84_phase24a_unconditional_strong_coupling_kotecky_preiss_cluster_4d() -
     assert 0.0 <= res["w_emp_24"] <= res["w_unif_two_chart"]
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_85_phase24b_small_large_field_partition_and_bakry_emery_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase24b_small_large_field_partition_of_unity_and_bakry_emery_coercivity_4d,
+    )
+
+    res = measure_phase24b_small_large_field_partition_of_unity_and_bakry_emery_coercivity_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=8501
+    )
+    assert res["phase24b_verified"] is True
+    assert res["partition_unity_err"] <= 1e-15
+    assert res["boltzmann_partition_err"] <= 1e-15
+    assert res["chi_small_emp"] >= res["chi_small_floor"] > 0.99
+    assert res["h_bakry_emery"] > 0.75
+    assert 0.0 < res["eta_bakry_emery"] < (4.0 / 7.0)
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14

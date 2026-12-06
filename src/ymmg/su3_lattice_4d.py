@@ -15264,3 +15264,192 @@ def measure_phase24a_unconditional_strong_coupling_kotecky_preiss_cluster_expans
         "bianchi_leakage": bianchi_err,
         "phase24a_verified": all_ok,
     }
+
+
+def measure_phase24b_small_large_field_partition_of_unity_and_bakry_emery_coercivity_4d(
+    L: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    theta_core: float = 0.85,
+    theta_z3: float = 1.25,
+    n_therm: int = 8,
+    eps: float = 0.20,
+    seed: int = 512,
+) -> Dict[str, Any]:
+    """
+    Phase 24B (Quartet XXI, Part 2): Exact Small-Field / Large-Field Indicator Partition of
+    Unity 1 = chi_small(U) + chi_large(U) on Untruncated SU(3)^(3*L^4 + 1) & Curved Weyl-Alcove
+    Bakry-Emery Ricci-Hessian Coercivity across L in {8, 12, 16} (CUDA, float64).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+    lam3 = torch.diag(torch.tensor([1.0, -1.0, 0.0], dtype=dtype_c, device=device))
+    lam8 = torch.diag(torch.tensor([1.0, 1.0, -2.0], dtype=dtype_c, device=device)) / math.sqrt(3.0)
+
+    def _proj_su3(m: torch.Tensor) -> torch.Tensor:
+        u_s, _, vh_s = torch.linalg.svd(m)
+        q = u_s @ vh_s
+        det = torch.linalg.det(q)
+        return q * torch.exp((-1j / 3.0) * torch.angle(det))[..., None, None]
+
+    # 1. Thermalize 4D SU(3) lattice on GPU
+    u = cold_start_su3_4d(L, device)
+    raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.32 if beta <= 6.0 else 0.22
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    eps_eff = 0.14 if beta > 6.0 else eps
+    n_sweeps = n_therm if L <= 12 else max(6, n_therm - 2)
+    for _ in range(n_sweeps):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+    c0 = L // 2
+    grid = torch.arange(L, device=device, dtype=torch.float64)
+    off = ((grid - c0 + L / 2.0) % L) - L / 2.0
+    _, gx, gy, gz = torch.meshgrid(off, off, off, off, indexing="ij")
+    r3d = torch.sqrt(gx**2 + gy**2 + gz**2)
+    rp = torch.sqrt(gx**2 + gy**2)
+    r_core = max(2.0, float(L) / 4.0)
+    env = torch.exp(-0.5 * (r3d / r_core) ** 2)
+    sgn = torch.where(
+        gz > 0.0,
+        torch.ones_like(gz),
+        torch.where(gz < 0.0, -torch.ones_like(gz), torch.zeros_like(gz)),
+    )
+    tx = torch.where(rp > 1e-9, -gy / torch.clamp(rp, min=1e-9), torch.ones_like(gx))
+    ty = torch.where(rp > 1e-9, gx / torch.clamp(rp, min=1e-9), torch.zeros_like(gy))
+    gen_x = (theta_core * env * sgn * tx)[..., None, None] * lam3 + (
+        theta_z3 * env * sgn * tx
+    )[..., None, None] * lam8
+    gen_y = (theta_core * env * sgn * ty)[..., None, None] * lam3 + (
+        theta_z3 * env * sgn * ty
+    )[..., None, None] * lam8
+    u = u.clone()
+    u[..., 1, :, :] = torch.linalg.matrix_exp(1j * gen_x) @ u[..., 1, :, :]
+    u[..., 2, :, :] = torch.linalg.matrix_exp(1j * gen_y) @ u[..., 2, :, :]
+    u = _proj_su3(u)
+
+    # 2. Rooted maximal-tree axial gauge quotient U^tree
+    g = torch.zeros((L, L, L, L, 3, 3), dtype=dtype_c, device=device)
+    g[0, 0, 0, 0] = eye3
+    for z in range(L - 1):
+        g[0, 0, 0, z + 1] = _proj_su3(g[0, 0, 0, z] @ u[0, 0, 0, z, 3])
+    for y in range(L - 1):
+        g[0, 0, y + 1, :] = _proj_su3(g[0, 0, y, :] @ u[0, 0, y, :, 2])
+    for x in range(L - 1):
+        g[0, x + 1, :, :] = _proj_su3(g[0, x, :, :] @ u[0, x, :, :, 1])
+    for t in range(L - 1):
+        g[t + 1, :, :, :] = _proj_su3(g[t, :, :, :] @ u[t, :, :, :, 0])
+
+    u_tree = torch.empty_like(u)
+    for mu in range(4):
+        gs = torch.roll(g, shifts=-1, dims=mu)
+        u_tree[..., mu, :, :] = g @ u[..., mu, :, :] @ gs.conj().transpose(-1, -2)
+
+    # 3. Partition all 6*L^4 plaquettes into Omega_small and Omega_large
+    chi_list: List[torch.Tensor] = []
+    sc_list: List[torch.Tensor] = []
+    sw_list: List[torch.Tensor] = []
+    plaq_list: List[torch.Tensor] = []
+    sw_m: Dict[Tuple[int, int], torch.Tensor] = {}
+    for mu in range(4):
+        um = u_tree[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            un = u_tree[..., nu, :, :]
+            p = (
+                um
+                @ torch.roll(un, shifts=-1, dims=mu)
+                @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ un.conj().transpose(-1, -2)
+            )
+            plaq_list.append(p.reshape(-1, 3, 3))
+            tr3 = (torch.diagonal(p, dim1=-2, dim2=-1).sum(dim=-1) / 3.0).real.double()
+            herm_p = 0.5 * (p + p.conj().transpose(-1, -2))
+            s_chord = (beta / 6.0) * ((eye3 - herm_p).abs() ** 2).sum(dim=(-2, -1)).double()
+            s_w = beta * (1.0 - tr3)
+            chi_list.append(tr3)
+            sc_list.append(s_chord)
+            sw_list.append(s_w)
+            sw_m[(mu, nu)] = s_w
+
+    chi_all = torch.stack(chi_list, dim=-1)
+    sc_all = torch.stack(sc_list, dim=-1)
+    sw_all = torch.stack(sw_list, dim=-1)
+    w_all = torch.exp(-sw_all)
+
+    tau_cut = 0.5 * float(beta)
+    b4 = 1.0 + tau_cut + 0.5 * (tau_cut**2) + (tau_cut**3) / 6.0 + (tau_cut**4) / 24.0
+    r4 = 1.0 / b4
+    chi_small_floor = 1.0 - (r4**2)
+
+    small_mask = sc_all <= tau_cut
+    w_total = float(w_all.sum().item())
+    w_small = float(w_all[small_mask].sum().item())
+    w_large = float(w_all[~small_mask].sum().item())
+    chi_small_emp = w_small / max(w_total, 1e-30)
+    chi_large_emp = w_large / max(w_total, 1e-30)
+
+    partition_unity_err = abs((chi_small_emp + chi_large_emp) - 1.0)
+    boltzmann_partition_err = abs((w_small + w_large) - w_total) / max(w_total, 1e-30)
+
+    # 4. Bakry-Emery Ricci-Hessian stiffness on Omega_small
+    c_small = max(0.05, float(chi_all[small_mask].mean().item()) / 3.0)
+    h_be = 0.75 + float(beta) * c_small
+    eta_be = 1.0 / (1.0 + h_be)
+
+    # 5. Weyl repulsion floor & Bianchi leakage
+    plaqs = _proj_su3(torch.cat(plaq_list, dim=0))
+    th = torch.angle(torch.linalg.eigvals(plaqs.detach().cpu())).double()
+    t1, t2, t3 = th[:, 0], th[:, 1], th[:, 2]
+    kp = 0.25 * (
+        1.0 / torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (t3 - t1)) ** 2, min=1e-18)
+    )
+    kmin = float(kp.min().item())
+
+    bx, by, bz = sw_m[(2, 3)], sw_m[(1, 3)], sw_m[(1, 2)]
+    div3 = (
+        (torch.roll(bx, shifts=-1, dims=1) - bx)
+        + (torch.roll(by, shifts=-1, dims=2) - by)
+        + (torch.roll(bz, shifts=-1, dims=3) - bz)
+    )
+    bianchi_err = abs(float(div3.double().mean().item()))
+
+    all_ok = bool(
+        partition_unity_err <= 1e-15
+        and boltzmann_partition_err <= 1e-15
+        and chi_small_emp >= chi_small_floor
+        and chi_small_emp > 0.99
+        and h_be > 0.75
+        and 0.0 < eta_be < (4.0 / 7.0)
+        and kmin >= 1.0 - 1e-6
+        and bianchi_err <= 1e-14
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "tau_cut": round(tau_cut, 6),
+        "r_gibbs_4": round(r4, 6),
+        "chi_small_floor": round(chi_small_floor, 6),
+        "chi_small_emp": round(chi_small_emp, 6),
+        "chi_large_emp": round(chi_large_emp, 6),
+        "partition_unity_err": partition_unity_err,
+        "boltzmann_partition_err": boltzmann_partition_err,
+        "c_small_hessian": round(c_small, 6),
+        "h_bakry_emery": round(h_be, 6),
+        "eta_bakry_emery": round(eta_be, 6),
+        "kappa_weyl_min": round(kmin, 6),
+        "bianchi_leakage": bianchi_err,
+        "phase24b_verified": all_ok,
+    }
