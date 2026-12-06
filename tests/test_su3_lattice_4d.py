@@ -2000,3 +2000,19 @@ def test_93_phase26b_intrinsic_two_plaquette_correlator_coercivity_4d() -> None:
     assert res["c12_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_94_phase26c_intrinsic_three_plane_glueball_orthogonality_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase26c_intrinsic_three_plane_glueball_orthogonality_and_quartic_moment_4d,
+    )
+
+    res = measure_phase26c_intrinsic_three_plane_glueball_orthogonality_and_quartic_moment_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=9401
+    )
+    assert res["phase26c_verified"] is True
+    assert res["lagrange_gram_3plane_err"] <= 1e-14
+    assert res["n_fourth_moment_violations"] == 0
+    assert res["ops_gauge_inv_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14

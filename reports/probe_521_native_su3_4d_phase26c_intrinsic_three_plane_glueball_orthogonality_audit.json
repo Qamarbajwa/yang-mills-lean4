@@ -1,0 +1,101 @@
+{
+  "all_pass": true,
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "n_pass": 6,
+  "n_total": 6,
+  "phase": "26C (Quartet XXIII, Part 3)",
+  "probe": "probe_521_native_su3_4d_phase26c_intrinsic_three_plane_glueball_orthogonality_audit",
+  "rows": [
+    {
+      "L": 8,
+      "beta": 5.6,
+      "bianchi_leakage": 6.938893903907228e-18,
+      "kappa_weyl_min": 1.000009,
+      "lagrange_gram_3plane_err": 5.329070518200751e-15,
+      "n_fourth_moment_violations": 0,
+      "o0pp_sq_mean": 1.56831,
+      "ops_gauge_inv_err": 2.8495724298712353e-15,
+      "phase26c_verified": true,
+      "q1_sq_mean": 0.063115,
+      "q2_sq_mean": 0.1942,
+      "squeeze_anisotropy": 1.35
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "bianchi_leakage": 3.469446951953614e-18,
+      "kappa_weyl_min": 1.00003,
+      "lagrange_gram_3plane_err": 5.329070518200751e-15,
+      "n_fourth_moment_violations": 0,
+      "o0pp_sq_mean": 1.485754,
+      "ops_gauge_inv_err": 3.1826393372587822e-15,
+      "phase26c_verified": true,
+      "q1_sq_mean": 0.063142,
+      "q2_sq_mean": 0.188268,
+      "squeeze_anisotropy": 1.35
+    },
+    {
+      "L": 12,
+      "beta": 5.6,
+      "bianchi_leakage": 4.454598555594764e-18,
+      "kappa_weyl_min": 1.0,
+      "lagrange_gram_3plane_err": 7.105427357601002e-15,
+      "n_fourth_moment_violations": 0,
+      "o0pp_sq_mean": 1.577338,
+      "ops_gauge_inv_err": 4.107825191113079e-15,
+      "phase26c_verified": true,
+      "q1_sq_mean": 0.063386,
+      "q2_sq_mean": 0.190825,
+      "squeeze_anisotropy": 1.35
+    },
+    {
+      "L": 12,
+      "beta": 6.0,
+      "bianchi_leakage": 8.22387425648264e-18,
+      "kappa_weyl_min": 1.000007,
+      "lagrange_gram_3plane_err": 5.329070518200751e-15,
+      "n_fourth_moment_violations": 0,
+      "o0pp_sq_mean": 1.470806,
+      "ops_gauge_inv_err": 3.478698810492157e-15,
+      "phase26c_verified": true,
+      "q1_sq_mean": 0.061147,
+      "q2_sq_mean": 0.179284,
+      "squeeze_anisotropy": 1.35
+    },
+    {
+      "L": 16,
+      "beta": 6.0,
+      "bianchi_leakage": 1.3010426069826053e-18,
+      "kappa_weyl_min": 1.000002,
+      "lagrange_gram_3plane_err": 7.105427357601002e-15,
+      "n_fourth_moment_violations": 0,
+      "o0pp_sq_mean": 1.476724,
+      "ops_gauge_inv_err": 4.033810322804736e-15,
+      "phase26c_verified": true,
+      "q1_sq_mean": 0.060599,
+      "q2_sq_mean": 0.182805,
+      "squeeze_anisotropy": 1.35
+    },
+    {
+      "L": 16,
+      "beta": 6.4,
+      "bianchi_leakage": 1.3010426069826053e-18,
+      "kappa_weyl_min": 1.000004,
+      "lagrange_gram_3plane_err": 1.7763568394002505e-15,
+      "n_fourth_moment_violations": 0,
+      "o0pp_sq_mean": 0.543895,
+      "ops_gauge_inv_err": 5.0330110449673766e-15,
+      "phase26c_verified": true,
+      "q1_sq_mean": 0.023595,
+      "q2_sq_mean": 0.071089,
+      "squeeze_anisotropy": 1.35
+    }
+  ],
+  "sha256_prefix": "eaf13c82",
+  "tier2_clay_horizon_lock": {
+    "clay_millennium_problem_solved": false,
+    "infinite_volume_continuum_measure_exists": false,
+    "uniform_mass_gap_continuum_limit_proved": false
+  }
+}

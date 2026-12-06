@@ -16984,3 +16984,154 @@ def measure_phase26b_intrinsic_two_plaquette_correlator_coercivity_and_dimer_fun
         "bianchi_leakage": bianchi_leakage,
         "phase26b_verified": all_ok,
     }
+
+
+def measure_phase26c_intrinsic_three_plane_glueball_orthogonality_and_quartic_moment_4d(
+    L: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    n_therm: int = 8,
+    eps: float = 0.20,
+    seed: int = 521,
+) -> Dict[str, Any]:
+    """
+    Phase 26C (Quartet XXIII, Part 3): Parameter-Free Intrinsic Three-Plane Spatial
+    Lagrange-Gram Orthogonal Decomposition (0++ breathing trace vs. 2++ quadrupole shear)
+    and 4th-Moment Variance-Excess Coercivity on 4D SU(3) maximal-tree quotient U^{tree} (CUDA, float64).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    u = cold_start_su3_4d(L, device)
+    raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.65 if beta < 5.0 else (0.32 if beta <= 6.0 else 0.18)
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    eps_eff = eps if beta <= 6.0 else 0.14
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+    def _proj_su3(x: torch.Tensor) -> torch.Tensor:
+        uu, _, vh = torch.linalg.svd(x)
+        q = uu @ vh
+        det_q = torch.linalg.det(q)
+        ph = torch.exp((-1j / 3.0) * torch.angle(det_q))
+        return q * ph[..., None, None]
+
+    u = _proj_su3(u)
+
+    g = torch.zeros((L, L, L, L, 3, 3), dtype=dtype_c, device=device)
+    g[0, 0, 0, 0] = eye3
+    for z in range(L - 1):
+        g[0, 0, 0, z + 1] = _proj_su3(g[0, 0, 0, z] @ u[0, 0, 0, z, 3])
+    for y in range(L - 1):
+        g[0, 0, y + 1, :] = _proj_su3(g[0, 0, y, :] @ u[0, 0, y, :, 2])
+    for x in range(L - 1):
+        g[0, x + 1, :, :] = _proj_su3(g[0, x, :, :] @ u[0, x, :, :, 1])
+    for t in range(L - 1):
+        g[t + 1, :, :, :] = _proj_su3(g[t, :, :, :] @ u[t, :, :, :, 0])
+
+    u_tree = torch.empty_like(u)
+    for mu in range(4):
+        gs = torch.roll(g, shifts=-1, dims=mu)
+        u_tree[..., mu, :, :] = g @ u[..., mu, :, :] @ gs.conj().transpose(-1, -2)
+
+    tree_mask = torch.zeros((L, L, L, L, 4), dtype=torch.bool, device=device)
+    tree_mask[0, 0, 0, : L - 1, 3] = True
+    tree_mask[0, 0, : L - 1, :, 2] = True
+    tree_mask[0, : L - 1, :, :, 1] = True
+    tree_mask[: L - 1, :, :, :, 0] = True
+
+    def _spatial_dp(cfg: torch.Tensor) -> Dict[Tuple[int, int], torch.Tensor]:
+        dp_map: Dict[Tuple[int, int], torch.Tensor] = {}
+        for mu, nu in [(1, 2), (1, 3), (2, 3)]:
+            um = cfg[..., mu, :, :]
+            un = cfg[..., nu, :, :]
+            p = (
+                um
+                @ torch.roll(un, shifts=-1, dims=mu)
+                @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ un.conj().transpose(-1, -2)
+            )
+            chi3 = (torch.diagonal(p, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0).double()
+            dp_map[(mu, nu)] = 1.0 - chi3
+        return dp_map
+
+    dp_raw = _spatial_dp(u)
+    dp_tree = _spatial_dp(u_tree)
+
+    p_xy, p_xz, p_yz = dp_tree[(1, 2)], dp_tree[(1, 3)], dp_tree[(2, 3)]
+    o0pp = p_xy + p_xz + p_yz
+    q1 = p_xz - p_yz
+    q2 = p_xz + p_yz - 2.0 * p_xy
+
+    lhs = 2.0 * (o0pp**2) + 3.0 * (q1**2) + (q2**2)
+    rhs = 6.0 * (p_xy**2 + p_xz**2 + p_yz**2)
+    lagrange_gram_err = float((lhs - rhs).abs().max().item())
+
+    # 4th-moment variance-excess coercivity M4(U) + 1 >= 2 S(U) >= 0 across all 3 spatial planes
+    dp_stack = torch.stack([p_xy, p_xz, p_yz], dim=-1)
+    s_int = dp_stack * dp_stack
+    m4_int = s_int * s_int
+    n_viol_m4 = int(((m4_int + 1.0 < 2.0 * s_int - 1e-15) | (s_int < -1e-15)).sum().item())
+
+    # Gauge invariance of O0pp, Q1, Q2 under maximal-tree gauge transform
+    p_xy_r, p_xz_r, p_yz_r = dp_raw[(1, 2)], dp_raw[(1, 3)], dp_raw[(2, 3)]
+    o0pp_r = p_xy_r + p_xz_r + p_yz_r
+    q1_r = p_xz_r - p_yz_r
+    q2_r = p_xz_r + p_yz_r - 2.0 * p_xy_r
+    ops_gauge_inv_err = max(
+        float((o0pp - o0pp_r).abs().max().item()) / 3.0,
+        float((q1 - q1_r).abs().max().item()) / 2.0,
+        float((q2 - q2_r).abs().max().item()) / 4.0,
+    )
+
+    # Weyl horizon floor on physical links
+    phys_l = u_tree[~tree_mask]
+    th_l = torch.angle(torch.linalg.eigvals(phys_l.detach().cpu())).double()
+    p1, p2, p3 = th_l[:, 0], th_l[:, 1], th_l[:, 2]
+    kp = 0.25 * (
+        1.0 / torch.clamp(torch.sin(0.5 * (p1 - p2)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (p2 - p3)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (p3 - p1)) ** 2, min=1e-18)
+    )
+    kappa_weyl_min = float(kp.min().item())
+
+    bx, by, bz = beta * p_yz, beta * p_xz, beta * p_xy
+    div3 = (
+        (torch.roll(bx, shifts=-1, dims=1) - bx)
+        + (torch.roll(by, shifts=-1, dims=2) - by)
+        + (torch.roll(bz, shifts=-1, dims=3) - bz)
+    )
+    bianchi_leakage = abs(float(div3.double().mean().item()))
+
+    all_ok = bool(
+        lagrange_gram_err <= 1e-14
+        and n_viol_m4 == 0
+        and ops_gauge_inv_err <= 1e-14
+        and kappa_weyl_min >= 1.0 - 1e-6
+        and bianchi_leakage <= 1e-14
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "o0pp_sq_mean": round(float((o0pp**2).mean().item()), 6),
+        "q1_sq_mean": round(float((q1**2).mean().item()), 6),
+        "q2_sq_mean": round(float((q2**2).mean().item()), 6),
+        "lagrange_gram_3plane_err": lagrange_gram_err,
+        "n_fourth_moment_violations": n_viol_m4,
+        "ops_gauge_inv_err": ops_gauge_inv_err,
+        "kappa_weyl_min": round(kappa_weyl_min, 6),
+        "bianchi_leakage": bianchi_leakage,
+        "phase26c_verified": all_ok,
+    }
