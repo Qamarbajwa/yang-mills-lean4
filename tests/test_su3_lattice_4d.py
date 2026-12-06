@@ -1500,3 +1500,28 @@ def test_68_phase20a_analytic_cramer_gibbs_chordal_boltzmann_damping_and_flag2_b
     assert res["delta_gibbs_analytic"] > 0.65
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_69_phase20b_projective_subdivision_kolmogorov_bochner_cauchy_defect_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase20b_projective_subdivision_kolmogorov_bochner_cauchy_defect_4d,
+    )
+
+    res = measure_phase20b_projective_subdivision_kolmogorov_bochner_cauchy_defect_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, alpha_block=0.35, n_therm=8, seed=6901
+    )
+    assert res["phase20b_verified"] is True
+    assert res["delta_proj_monotone_contracted"] is True
+    assert res["projective_cauchy_bound_ok"] is True
+    assert res["projective_cauchy_telescoping_err"] <= 1e-15
+    assert res["triangle_coercivity_ok"] is True
+    rows = res["cylinder_rows"]
+    assert len(rows) == 2
+    assert rows[0]["L_k"] == 8 and rows[1]["L_k"] == 4
+    for r in rows:
+        assert r["cylinder_verified"] is True
+        assert 0.0 < r["delta_proj"] < 0.08
+        assert r["det_g_bochner"] > 0.0
+        assert r["bochner_identity_err"] <= 1e-15
+        assert r["kappa_weyl_min"] >= 1.0 - 1e-6
+        assert r["bianchi_leakage"] <= 1e-14

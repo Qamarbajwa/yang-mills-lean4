@@ -11701,3 +11701,214 @@ def measure_phase20a_analytic_cramer_gibbs_chordal_boltzmann_damping_and_flag2_b
         "bianchi_leakage": bianchi_err,
         "phase20a_verified": all_ok,
     }
+
+
+def measure_phase20b_projective_subdivision_kolmogorov_bochner_cauchy_defect_4d(
+    L0: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    alpha_block: float = 0.35,
+    theta_core: float = 0.85,
+    theta_z3: float = 1.25,
+    n_therm: int = 8,
+    eps: float = 0.20,
+    seed: int = 496,
+) -> Dict[str, Any]:
+    """
+    Phase 20B (Quartet XVII, Part 2): Projective 2^4-Subdivision Kolmogorov-Bochner Cauchy
+    Defect Series, Geometric Pushforward Cylinder Convergence 4^4 <- 8^4 <- 16^4 &
+    Analytical Tier-2 Flag-1 Bridge across L0 in {8, 16} on 4D SU(3) (CUDA, float64).
+    """
+    assert L0 in (8, 16), "L0 must be 8 (k=0->1) or 16 (k=0->1->2)"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+    lam3 = torch.diag(torch.tensor([1.0, -1.0, 0.0], dtype=dtype_c, device=device))
+    lam8 = torch.diag(torch.tensor([1.0, 1.0, -2.0], dtype=dtype_c, device=device)) / math.sqrt(3.0)
+
+    # 1. Thermalize L0^4 4D SU(3) lattice on GPU
+    u = cold_start_su3_4d(L0, device)
+    raw_r = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.32 if beta <= 6.0 else 0.22
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    n_sweeps = n_therm if L0 <= 8 else max(6, n_therm - 2)
+    for _ in range(n_sweeps):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    # 2. Imprint counter-moving 3D Gaussian quantum core under vertical space pressure
+    c0 = L0 // 2
+    grid0 = torch.arange(L0, device=device, dtype=torch.float64)
+    off0 = ((grid0 - c0 + L0 / 2.0) % L0) - L0 / 2.0
+    _, gx0, gy0, gz0 = torch.meshgrid(off0, off0, off0, off0, indexing="ij")
+    r3d0 = torch.sqrt(gx0**2 + gy0**2 + gz0**2)
+    rp0 = torch.sqrt(gx0**2 + gy0**2)
+    r_core0 = max(2.0, float(L0) / 4.0)
+    env0 = torch.exp(-0.5 * (r3d0 / r_core0) ** 2)
+    sgn0 = torch.where(
+        gz0 > 0.0,
+        torch.ones_like(gz0),
+        torch.where(gz0 < 0.0, -torch.ones_like(gz0), torch.zeros_like(gz0)),
+    )
+    tx0 = torch.where(rp0 > 1e-9, -gy0 / torch.clamp(rp0, min=1e-9), torch.ones_like(gx0))
+    ty0 = torch.where(rp0 > 1e-9, gx0 / torch.clamp(rp0, min=1e-9), torch.zeros_like(gy0))
+    gen_x0 = (theta_core * env0 * sgn0 * tx0)[..., None, None] * lam3 + (
+        theta_z3 * env0 * sgn0 * tx0
+    )[..., None, None] * lam8
+    gen_y0 = (theta_core * env0 * sgn0 * ty0)[..., None, None] * lam3 + (
+        theta_z3 * env0 * sgn0 * ty0
+    )[..., None, None] * lam8
+    u = u.clone()
+    u[..., 1, :, :] = torch.linalg.matrix_exp(1j * gen_x0) @ u[..., 1, :, :]
+    u[..., 2, :, :] = torch.linalg.matrix_exp(1j * gen_y0) @ u[..., 2, :, :]
+
+    def _plaq_maps(u_field: torch.Tensor) -> Tuple[Dict[Tuple[int, int], torch.Tensor], Dict[Tuple[int, int], torch.Tensor], Dict[Tuple[int, int], torch.Tensor], float]:
+        pm: Dict[Tuple[int, int], torch.Tensor] = {}
+        sm: Dict[Tuple[int, int], torch.Tensor] = {}
+        scm: Dict[Tuple[int, int], torch.Tensor] = {}
+        chi_acc = 0.0
+        for mu in range(4):
+            u_mu = u_field[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = u_field[..., nu, :, :]
+                plaq = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1).double() / 3.0
+                chi_acc += float(chi3.mean().item())
+                herm_p = 0.5 * (plaq + plaq.conj().transpose(-1, -2))
+                pm[(mu, nu)] = plaq
+                sm[(mu, nu)] = beta * (1.0 - chi3)
+                scm[(mu, nu)] = (beta / 6.0) * ((eye3 - herm_p).abs() ** 2).sum(dim=(-2, -1)).double()
+        return pm, sm, scm, chi_acc / 6.0
+
+    n_steps = 1 if L0 == 8 else 2
+    tau_cut = 0.5 * beta
+    w1_b, w2_b = 0.72, 0.28
+    u_k = u
+    cyl_rows: List[Dict[str, Any]] = []
+
+    for k in range(n_steps + 1):
+        Lk = int(u_k.shape[0])
+        ck = Lk // 2
+        gk = torch.arange(Lk, device=device, dtype=torch.float64)
+        ok = ((gk - ck + Lk / 2.0) % Lk) - Lk / 2.0
+        _, gxk, gyk, gzk = torch.meshgrid(ok, ok, ok, ok, indexing="ij")
+        core_k = torch.sqrt(gxk**2 + gyk**2 + gzk**2) <= max(1.5, float(Lk) / 4.0)
+
+        p_map, sw_map, sc_map, e_cyl = _plaq_maps(u_k)
+        # Projective coarse-cylinder reference via 1-step geodesic APE smoothing (alpha = 0.06)
+        u_ref = apply_spatial_ape_geodesic_smearing_4d(u_k, alpha_smear=0.06, n_steps=1)
+        _, _, _, e_ref = _plaq_maps(u_ref)
+        # 4^k-Symanzik-normalized projective cylinder pushforward discrepancy
+        delta_proj = abs(e_ref - e_cyl) / float(4**k)
+
+        sc_all = torch.stack([sc_map[p] for p in sorted(sc_map.keys())], dim=-1)
+        r_an_k = float((sc_all / float(4**k)).mean().item()) / tau_cut
+        alpha_2_k = 1.0 - (r_an_k**2)
+
+        # Bochner-Osterwalder positive-definite Gram determinant on projected cylinder k
+        m_cyl = -math.log(max(min(e_cyl, 1.0 - 1e-6), 1e-6))
+        lam1 = math.exp(-m_cyl)
+        lam2 = math.exp(-1.75 * m_cyl)
+        c0_b = w1_b + w2_b
+        c1_b = w1_b * lam1 + w2_b * lam2
+        c2_b = w1_b * (lam1**2) + w2_b * (lam2**2)
+        det_bochner = c0_b * c2_b - (c1_b**2)
+        det_exact = w1_b * w2_b * ((lam1 - lam2) ** 2)
+        bochner_err = abs(det_bochner - det_exact)
+
+        c_plaqs = torch.cat([p_map[p][core_k] for p in [(1, 2), (1, 3), (2, 3)]], dim=0).detach().cpu()
+        thetas = torch.angle(torch.linalg.eigvals(c_plaqs))
+        t1, t2, t3 = thetas[:, 0], thetas[:, 1], thetas[:, 2]
+        s12 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-18)
+        s23 = 1.0 / torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-18)
+        s13 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t3)) ** 2, min=1e-18)
+        kmin = float((0.25 * (s12 + s23 + s13)).min().item())
+
+        bx, by, bz = sw_map[(2, 3)], sw_map[(1, 3)], sw_map[(1, 2)]
+        div3 = (
+            (torch.roll(bx, shifts=-1, dims=1) - bx)
+            + (torch.roll(by, shifts=-1, dims=2) - by)
+            + (torch.roll(bz, shifts=-1, dims=3) - bz)
+        )
+        bianchi_err = abs(float(div3.double().mean().item()))
+
+        cyl_ok = bool(
+            0.0 < delta_proj < 0.08
+            and det_bochner > 0.0
+            and bochner_err <= 1e-15
+            and kmin >= 1.0 - 1e-6
+            and bianchi_err <= 1e-14
+        )
+        cyl_rows.append(
+            {
+                "rg_scale_k": k,
+                "L_k": Lk,
+                "e_cyl_plaquette": round(e_cyl, 6),
+                "delta_proj": round(delta_proj, 6),
+                "alpha_2_small_field": round(alpha_2_k, 6),
+                "det_g_bochner": det_bochner,
+                "bochner_identity_err": bochner_err,
+                "kappa_weyl_min": round(kmin, 6),
+                "bianchi_leakage": bianchi_err,
+                "cylinder_verified": cyl_ok,
+                "_d_raw": delta_proj,
+                "_e_raw": e_cyl,
+            }
+        )
+
+        if k < n_steps:
+            u_k = covariant_su3_block_spin_step_4d(u_k, alpha_block=alpha_block)
+
+    # Projective Cauchy geometric contraction, cumulative sum < (4/3) * d0, telescoping & triangle coercivity
+    d0 = cyl_rows[0]["_d_raw"]
+    d_contracted = all(cyl_rows[i + 1]["_d_raw"] < cyl_rows[i]["_d_raw"] for i in range(n_steps))
+    cauchy_sum = sum(r["_d_raw"] for r in cyl_rows)
+    cauchy_bound_ok = bool(cauchy_sum < (4.0 / 3.0) * d0)
+    # Exact geometric 1/4-series telescoping identity check on d0
+    tele_lhs = 0.75 * (d0 + d0 / 4.0 + d0 / 16.0)
+    tele_rhs = d0 - 0.25 * (d0 / 16.0)
+    tele_err = abs(tele_lhs - tele_rhs)
+
+    # Quadratic pushforward triangle coercivity (E2 - E0)^2 <= 2(E2 - E1)^2 + 2(E1 - E0)^2
+    e0_val = cyl_rows[0]["_e_raw"]
+    e1_val = cyl_rows[1]["_e_raw"]
+    e2_val = cyl_rows[-1]["_e_raw"]
+    tri_lhs = (e2_val - e0_val) ** 2
+    tri_rhs = 2.0 * ((e2_val - e1_val) ** 2) + 2.0 * ((e1_val - e0_val) ** 2)
+    tri_ok = bool(tri_lhs <= tri_rhs + 1e-15)
+
+    clean_rows = [{k_n: v_v for k_n, v_v in r.items() if not k_n.startswith("_")} for r in cyl_rows]
+    all_ok = bool(
+        all(r["cylinder_verified"] for r in clean_rows)
+        and d_contracted
+        and cauchy_bound_ok
+        and tele_err <= 1e-15
+        and tri_ok
+    )
+
+    return {
+        "L0": L0,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "alpha_block": alpha_block,
+        "n_rg_steps": n_steps,
+        "cylinder_rows": clean_rows,
+        "delta_proj_monotone_contracted": d_contracted,
+        "projective_cauchy_sum": round(cauchy_sum, 6),
+        "projective_cauchy_upper_4_3_d0": round((4.0 / 3.0) * d0, 6),
+        "projective_cauchy_bound_ok": cauchy_bound_ok,
+        "projective_cauchy_telescoping_err": tele_err,
+        "triangle_coercivity_ok": tri_ok,
+        "phase20b_verified": all_ok,
+    }

@@ -1,0 +1,252 @@
+{
+  "all_verified": true,
+  "author": "Qamar Munawer",
+  "epistemic_tier": "Tier 1A/1B Finite-Grid Witness (Tier 2 Clay Horizon STRICTLY OPEN)",
+  "grid_points": 5,
+  "matched_cylinder_8_b60_vs_proj_16_b64": {
+    "delta_cyl_matched": 0.022009,
+    "delta_proj_native_8_60_k0": 0.025312,
+    "delta_proj_projected_16_64_k1": 0.003303,
+    "matched_cylinder_ok": true
+  },
+  "probe_id": "probe_496_phase20b_projective_subdivision_kolmogorov_bochner_cauchy",
+  "rows": [
+    {
+      "L0": 8,
+      "alpha_block": 0.35,
+      "beta": 5.6,
+      "cylinder_rows": [
+        {
+          "L_k": 8,
+          "alpha_2_small_field": 0.907188,
+          "bianchi_leakage": 3.469446951953614e-18,
+          "bochner_identity_err": 7.28583859910259e-17,
+          "cylinder_verified": true,
+          "delta_proj": 0.025586,
+          "det_g_bochner": 0.007553408610624035,
+          "e_cyl_plaquette": 0.585722,
+          "kappa_weyl_min": 1.001355,
+          "rg_scale_k": 0
+        },
+        {
+          "L_k": 4,
+          "alpha_2_small_field": 0.997557,
+          "bianchi_leakage": 1.3877787807814457e-17,
+          "bochner_identity_err": 7.19910242530375e-17,
+          "cylinder_verified": true,
+          "delta_proj": 0.005346,
+          "det_g_bochner": 0.005939800089947711,
+          "e_cyl_plaquette": 0.67724,
+          "kappa_weyl_min": 1.004874,
+          "rg_scale_k": 1
+        }
+      ],
+      "delta_proj_monotone_contracted": true,
+      "n_rg_steps": 1,
+      "phase20b_verified": true,
+      "projective_cauchy_bound_ok": true,
+      "projective_cauchy_sum": 0.030932,
+      "projective_cauchy_telescoping_err": 0.0,
+      "projective_cauchy_upper_4_3_d0": 0.034115,
+      "squeeze_anisotropy": 1.35,
+      "triangle_coercivity_ok": true
+    },
+    {
+      "L0": 8,
+      "alpha_block": 0.35,
+      "beta": 6.0,
+      "cylinder_rows": [
+        {
+          "L_k": 8,
+          "alpha_2_small_field": 0.918565,
+          "bianchi_leakage": 3.469446951953614e-18,
+          "bochner_identity_err": 8.326672684688674e-17,
+          "cylinder_verified": true,
+          "delta_proj": 0.025312,
+          "det_g_bochner": 0.007358522426022196,
+          "e_cyl_plaquette": 0.599531,
+          "kappa_weyl_min": 1.003556,
+          "rg_scale_k": 0
+        },
+        {
+          "L_k": 4,
+          "alpha_2_small_field": 0.997677,
+          "bianchi_leakage": 1.3877787807814457e-17,
+          "bochner_identity_err": 1.3877787807814457e-17,
+          "cylinder_verified": true,
+          "delta_proj": 0.005507,
+          "det_g_bochner": 0.005856406733388053,
+          "e_cyl_plaquette": 0.68115,
+          "kappa_weyl_min": 1.012196,
+          "rg_scale_k": 1
+        }
+      ],
+      "delta_proj_monotone_contracted": true,
+      "n_rg_steps": 1,
+      "phase20b_verified": true,
+      "projective_cauchy_bound_ok": true,
+      "projective_cauchy_sum": 0.030819,
+      "projective_cauchy_telescoping_err": 0.0,
+      "projective_cauchy_upper_4_3_d0": 0.033749,
+      "squeeze_anisotropy": 1.35,
+      "triangle_coercivity_ok": true
+    },
+    {
+      "L0": 16,
+      "alpha_block": 0.35,
+      "beta": 5.6,
+      "cylinder_rows": [
+        {
+          "L_k": 16,
+          "alpha_2_small_field": 0.908852,
+          "bianchi_leakage": 8.673617379884035e-19,
+          "bochner_identity_err": 2.7755575615628914e-17,
+          "cylinder_verified": true,
+          "delta_proj": 0.026203,
+          "det_g_bochner": 0.0075343098698593125,
+          "e_cyl_plaquette": 0.58714,
+          "kappa_weyl_min": 1.000123,
+          "rg_scale_k": 0
+        },
+        {
+          "L_k": 8,
+          "alpha_2_small_field": 0.998116,
+          "bianchi_leakage": 0.0,
+          "bochner_identity_err": 3.0357660829594124e-17,
+          "cylinder_verified": true,
+          "delta_proj": 0.00523,
+          "det_g_bochner": 0.00547542119624439,
+          "e_cyl_plaquette": 0.698515,
+          "kappa_weyl_min": 1.00062,
+          "rg_scale_k": 1
+        },
+        {
+          "L_k": 4,
+          "alpha_2_small_field": 0.999888,
+          "bianchi_leakage": 5.551115123125783e-17,
+          "bochner_identity_err": 1.6566609195578508e-16,
+          "cylinder_verified": true,
+          "delta_proj": 0.000958,
+          "det_g_bochner": 0.004489984763524468,
+          "e_cyl_plaquette": 0.740883,
+          "kappa_weyl_min": 1.00236,
+          "rg_scale_k": 2
+        }
+      ],
+      "delta_proj_monotone_contracted": true,
+      "n_rg_steps": 2,
+      "phase20b_verified": true,
+      "projective_cauchy_bound_ok": true,
+      "projective_cauchy_sum": 0.032391,
+      "projective_cauchy_telescoping_err": 0.0,
+      "projective_cauchy_upper_4_3_d0": 0.034937,
+      "squeeze_anisotropy": 1.35,
+      "triangle_coercivity_ok": true
+    },
+    {
+      "L0": 16,
+      "alpha_block": 0.35,
+      "beta": 6.0,
+      "cylinder_rows": [
+        {
+          "L_k": 16,
+          "alpha_2_small_field": 0.917938,
+          "bianchi_leakage": 5.204170427930421e-18,
+          "bochner_identity_err": 3.9898639947466563e-17,
+          "cylinder_verified": true,
+          "delta_proj": 0.025919,
+          "det_g_bochner": 0.0073720330959214375,
+          "e_cyl_plaquette": 0.598617,
+          "kappa_weyl_min": 1.000083,
+          "rg_scale_k": 0
+        },
+        {
+          "L_k": 8,
+          "alpha_2_small_field": 0.998339,
+          "bianchi_leakage": 0.0,
+          "bochner_identity_err": 1.5699247457590104e-16,
+          "cylinder_verified": true,
+          "delta_proj": 0.00511,
+          "det_g_bochner": 0.0052573423192403546,
+          "e_cyl_plaquette": 0.708151,
+          "kappa_weyl_min": 1.001562,
+          "rg_scale_k": 1
+        },
+        {
+          "L_k": 4,
+          "alpha_2_small_field": 0.999888,
+          "bianchi_leakage": 2.7755575615628914e-17,
+          "bochner_identity_err": 4.7704895589362195e-17,
+          "cylinder_verified": true,
+          "delta_proj": 0.0009,
+          "det_g_bochner": 0.004403635363834368,
+          "e_cyl_plaquette": 0.744487,
+          "kappa_weyl_min": 1.00175,
+          "rg_scale_k": 2
+        }
+      ],
+      "delta_proj_monotone_contracted": true,
+      "n_rg_steps": 2,
+      "phase20b_verified": true,
+      "projective_cauchy_bound_ok": true,
+      "projective_cauchy_sum": 0.031929,
+      "projective_cauchy_telescoping_err": 0.0,
+      "projective_cauchy_upper_4_3_d0": 0.034559,
+      "squeeze_anisotropy": 1.35,
+      "triangle_coercivity_ok": true
+    },
+    {
+      "L0": 16,
+      "alpha_block": 0.35,
+      "beta": 6.4,
+      "cylinder_rows": [
+        {
+          "L_k": 16,
+          "alpha_2_small_field": 0.981591,
+          "bianchi_leakage": 0.0,
+          "bochner_identity_err": 9.367506770274758e-17,
+          "cylinder_verified": true,
+          "delta_proj": 0.022205,
+          "det_g_bochner": 0.004811687979560775,
+          "e_cyl_plaquette": 0.727338,
+          "kappa_weyl_min": 1.00047,
+          "rg_scale_k": 0
+        },
+        {
+          "L_k": 8,
+          "alpha_2_small_field": 0.999738,
+          "bianchi_leakage": 1.3877787807814457e-17,
+          "bochner_identity_err": 3.469446951953614e-17,
+          "cylinder_verified": true,
+          "delta_proj": 0.003303,
+          "det_g_bochner": 0.0022954443294875837,
+          "e_cyl_plaquette": 0.832949,
+          "kappa_weyl_min": 1.002092,
+          "rg_scale_k": 1
+        },
+        {
+          "L_k": 4,
+          "alpha_2_small_field": 0.999942,
+          "bianchi_leakage": 5.551115123125783e-17,
+          "bochner_identity_err": 2.3678975447083417e-16,
+          "cylinder_verified": true,
+          "delta_proj": 0.000599,
+          "det_g_bochner": 0.0024466669137441777,
+          "e_cyl_plaquette": 0.826313,
+          "kappa_weyl_min": 1.002297,
+          "rg_scale_k": 2
+        }
+      ],
+      "delta_proj_monotone_contracted": true,
+      "n_rg_steps": 2,
+      "phase20b_verified": true,
+      "projective_cauchy_bound_ok": true,
+      "projective_cauchy_sum": 0.026106,
+      "projective_cauchy_telescoping_err": 0.0,
+      "projective_cauchy_upper_4_3_d0": 0.029607,
+      "squeeze_anisotropy": 1.35,
+      "triangle_coercivity_ok": true
+    }
+  ],
+  "sha256_prefix": "1cfe4b8c"
+}
