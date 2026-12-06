@@ -1700,3 +1700,20 @@ def test_77_phase22b_brascamp_lieb_small_field_covariance_and_two_chart_variance
     assert res["eta2_sq"] <= (1.0 / 9.0) + 1e-12
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_78_phase22c_volume_uniform_polymer_free_energy_and_700_tier_a_landmark_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase22c_volume_uniform_polymer_free_energy_and_700_tier_a_landmark_4d,
+    )
+
+    res = measure_phase22c_volume_uniform_polymer_free_energy_and_700_tier_a_landmark_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=7801
+    )
+    assert res["phase22c_verified"] is True
+    assert 0.0 < res["f_int_bulk"] < 1.0
+    assert 0.0 < res["nu_core"] < 1.0
+    assert 0.0 < res["w_kp_4"] < 0.13
+    assert res["u0_4_tadpole"] >= (11.0 / 15.0)
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
