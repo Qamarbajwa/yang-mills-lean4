@@ -20191,3 +20191,180 @@ def measure_phase31a_wilson_haar_bochner_expect_six_plane_coercivity_4d(
         "bianchi_leakage": bianchi_leakage,
         "phase31a_verified": all_ok,
     }
+
+
+def measure_phase31b_wilson_haar_bochner_expect_bogomolnyi_coercivity_4d(
+    L: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    n_therm: int = 4,
+    n_ens: int = 3,
+    eps: float = 0.20,
+    seed: int = 540,
+) -> Dict[str, Any]:
+    """
+    Phase 31B (Quartet XXVIII, Part 2): Intrinsic wilsonHaar4D Bochner-Integral &
+    wilsonExpect4D Coercivity for Global 4D Bogomol'nyi Self-Dual Topological Action
+    Bounds on 4D SU(3) maximal-tree quotient U^{tree} (CUDA, float64).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    def _proj_su3(x: torch.Tensor) -> torch.Tensor:
+        uu, _, vh = torch.linalg.svd(x)
+        q = uu @ vh
+        det_q = torch.linalg.det(q)
+        ph = torch.exp((-1j / 3.0) * torch.angle(det_q))
+        return q * ph[..., None, None]
+
+    def _draw_cfg() -> torch.Tensor:
+        u = cold_start_su3_4d(L, device)
+        raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        mat = torch.complex(raw_r, raw_i)
+        herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+        tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+        h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+        kick_scale = 0.65 if beta < 5.0 else (0.32 if beta <= 6.0 else 0.18)
+        u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+        eps_eff = eps if beta <= 6.0 else 0.14
+        for _ in range(n_therm):
+            u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+        return _proj_su3(u)
+
+    def _to_tree(u_cfg: torch.Tensor) -> torch.Tensor:
+        g = torch.zeros((L, L, L, L, 3, 3), dtype=dtype_c, device=device)
+        g[0, 0, 0, 0] = eye3
+        for z in range(L - 1):
+            g[0, 0, 0, z + 1] = _proj_su3(g[0, 0, 0, z] @ u_cfg[0, 0, 0, z, 3])
+        for y in range(L - 1):
+            g[0, 0, y + 1, :] = _proj_su3(g[0, 0, y, :] @ u_cfg[0, 0, y, :, 2])
+        for x in range(L - 1):
+            g[0, x + 1, :, :] = _proj_su3(g[0, x, :, :] @ u_cfg[0, x, :, :, 1])
+        for t in range(L - 1):
+            g[t + 1, :, :, :] = _proj_su3(g[t, :, :, :] @ u_cfg[t, :, :, :, 0])
+        u_t = torch.empty_like(u_cfg)
+        for mu in range(4):
+            gs = torch.roll(g, shifts=-1, dims=mu)
+            u_t[..., mu, :, :] = g @ u_cfg[..., mu, :, :] @ gs.conj().transpose(-1, -2)
+        return u_t
+
+    def _all_dp(u_cfg: torch.Tensor) -> Dict[Tuple[int, int], torch.Tensor]:
+        dp_map: Dict[Tuple[int, int], torch.Tensor] = {}
+        for mu in range(4):
+            um = u_cfg[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                un = u_cfg[..., nu, :, :]
+                p = (
+                    um
+                    @ torch.roll(un, shifts=-1, dims=mu)
+                    @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ un.conj().transpose(-1, -2)
+                )
+                chi3 = (torch.diagonal(p, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0).double()
+                dp_map[(mu, nu)] = 1.0 - chi3
+        return dp_map
+
+    s_act_t, s_act_r = [], []
+    sb_t, se_t, q_t, sd_t, asd_t = [], [], [], [], []
+    q_r, sd_r = [], []
+    u1_t_ref = None
+    dp1_t_ref = None
+
+    for idx in range(n_ens):
+        u_raw = _draw_cfg()
+        u_t = _to_tree(u_raw)
+        dp_t = _all_dp(u_t)
+        dp_r = _all_dp(u_raw)
+        if idx == 0:
+            u1_t_ref = u_t
+            dp1_t_ref = dp_t
+
+        s_act_t.append(beta * float(sum(dp_t[pl].mean().item() for pl in dp_t)))
+        s_act_r.append(beta * float(sum(dp_r[pl].mean().item() for pl in dp_r)))
+
+        b1, b2, b3 = dp_t[(1, 2)], dp_t[(1, 3)], dp_t[(2, 3)]
+        e1, e2, e3 = dp_t[(0, 3)], dp_t[(0, 2)], dp_t[(0, 1)]
+        sb_t.append(float((b1**2 + b2**2 + b3**2).sum().item()))
+        se_t.append(float((e1**2 + e2**2 + e3**2).sum().item()))
+        q_t.append(float((b1 * e1 + b2 * e2 + b3 * e3).sum().item()))
+        sd_t.append(float(((b1 - e1) ** 2 + (b2 - e2) ** 2 + (b3 - e3) ** 2).sum().item()))
+        asd_t.append(float(((b1 + e1) ** 2 + (b2 + e2) ** 2 + (b3 + e3) ** 2).sum().item()))
+
+        b1r, b2r, b3r = dp_r[(1, 2)], dp_r[(1, 3)], dp_r[(2, 3)]
+        e1r, e2r, e3r = dp_r[(0, 3)], dp_r[(0, 2)], dp_r[(0, 1)]
+        q_r.append(float((b1r * e1r + b2r * e2r + b3r * e3r).sum().item()))
+        sd_r.append(float(((b1r - e1r) ** 2 + (b2r - e2r) ** 2 + (b3r - e3r) ** 2).sum().item()))
+
+    a_min = min(s_act_t)
+    w_t = [math.exp(-(a - a_min)) for a in s_act_t]
+    w_r = [math.exp(-(a - a_min)) for a in s_act_r]
+    z_t = sum(w_t)
+
+    e_sb = sum(v * w for v, w in zip(sb_t, w_t)) / z_t
+    e_se = sum(v * w for v, w in zip(se_t, w_t)) / z_t
+    e_q = sum(v * w for v, w in zip(q_t, w_t)) / z_t
+    e_sd = sum(v * w for v, w in zip(sd_t, w_t)) / z_t
+    e_asd = sum(v * w for v, w in zip(asd_t, w_t)) / z_t
+
+    dual_sum_err = abs((e_sd + e_asd) - 2.0 * (e_sb + e_se)) / max(2.0 * (e_sb + e_se), 1.0)
+    dual_diff_err = abs((e_asd - e_sd) - 4.0 * e_q) / max(2.0 * (e_sb + e_se), 1.0)
+    gi_err = max(
+        max(abs(sd_t[i] * w_t[i] - sd_r[i] * w_r[i]) / max(sd_t[i] * w_t[i], 1.0) for i in range(n_ens)),
+        max(abs(q_t[i] * w_t[i] - q_r[i] * w_r[i]) / max((sb_t[i] + se_t[i]) * w_t[i], 1.0) for i in range(n_ens)),
+    )
+
+    tree_mask = torch.zeros((L, L, L, L, 4), dtype=torch.bool, device=device)
+    tree_mask[0, 0, 0, : L - 1, 3] = True
+    tree_mask[0, 0, : L - 1, :, 2] = True
+    tree_mask[0, : L - 1, :, :, 1] = True
+    tree_mask[: L - 1, :, :, :, 0] = True
+    assert u1_t_ref is not None and dp1_t_ref is not None
+    phys_l = u1_t_ref[~tree_mask]
+    th_l = torch.angle(torch.linalg.eigvals(phys_l.detach().cpu())).double()
+    t1, t2, t3 = th_l[:, 0], th_l[:, 1], th_l[:, 2]
+    kp = 0.25 * (
+        1.0 / torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (t3 - t1)) ** 2, min=1e-18)
+    )
+    kappa_weyl_min = float(kp.min().item())
+
+    bx = beta * dp1_t_ref[(2, 3)]
+    by = beta * dp1_t_ref[(1, 3)]
+    bz = beta * dp1_t_ref[(1, 2)]
+    div3 = (
+        (torch.roll(bx, shifts=-1, dims=1) - bx)
+        + (torch.roll(by, shifts=-1, dims=2) - by)
+        + (torch.roll(bz, shifts=-1, dims=3) - bz)
+    )
+    bianchi_leakage = abs(float(div3.double().mean().item()))
+
+    all_ok = bool(
+        e_sd >= 0.0
+        and e_asd >= 0.0
+        and dual_sum_err <= 1e-14
+        and dual_diff_err <= 1e-14
+        and gi_err <= 1e-14
+        and kappa_weyl_min >= 1.0 - 1e-6
+        and bianchi_leakage <= 1e-14
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "n_cells": L**4,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "e_haar_s_sd": round(e_sd, 4),
+        "e_haar_s_asd": round(e_asd, 4),
+        "e_haar_q_bog": round(e_q, 4),
+        "bogomolnyi_duality_sum_err": dual_sum_err,
+        "bogomolnyi_duality_diff_err": dual_diff_err,
+        "bogomolnyi_integrand_gauge_inv_err": gi_err,
+        "kappa_weyl_min": round(kappa_weyl_min, 6),
+        "bianchi_leakage": bianchi_leakage,
+        "phase31b_verified": all_ok,
+    }

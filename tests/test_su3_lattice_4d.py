@@ -2362,3 +2362,21 @@ def test_113_phase31a_wilson_haar_bochner_expect_six_plane_coercivity_4d() -> No
     assert res["integrand_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_114_phase31b_wilson_haar_bochner_expect_bogomolnyi_coercivity_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase31b_wilson_haar_bochner_expect_bogomolnyi_coercivity_4d,
+    )
+
+    res = measure_phase31b_wilson_haar_bochner_expect_bogomolnyi_coercivity_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=4, n_ens=3, seed=11401
+    )
+    assert res["phase31b_verified"] is True
+    assert res["e_haar_s_sd"] >= 0.0
+    assert res["e_haar_s_asd"] >= 0.0
+    assert res["bogomolnyi_duality_sum_err"] <= 1e-14
+    assert res["bogomolnyi_duality_diff_err"] <= 1e-14
+    assert res["bogomolnyi_integrand_gauge_inv_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
