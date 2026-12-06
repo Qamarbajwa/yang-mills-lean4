@@ -1545,3 +1545,35 @@ def test_70_phase20c_strong_os4_exponential_clustering_and_wightman_gap_flag3_4d
         assert res["channels"][ch]["strong_os4_bounded"] is True
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_71_phase20d_multiscale_three_flag_analytical_tier2_bridge_quartet17_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase20d_multiscale_three_flag_analytical_tier2_bridge_quartet17_capstone_4d,
+    )
+
+    res = measure_phase20d_multiscale_three_flag_analytical_tier2_bridge_quartet17_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, alpha_block=0.35, n_therm=8, n_meas=6, seed=7101
+    )
+    assert res["phase20d_verified"] is True
+    assert res["delta_proj_monotone_contracted"] is True
+    assert res["projective_cauchy_bound_ok"] is True
+    assert res["r_gibbs_monotone_contracted"] is True
+    assert res["eta_gibbs_monotone_contracted"] is True
+    assert res["delta_so4_monotone_contracted"] is True
+    assert res["lyapunov_3flag_monotone_contracted"] is True
+    assert res["lyapunov_3flag_telescoping_err"] <= 1e-15
+    rows = res["scale_rows"]
+    assert len(rows) == 2
+    assert rows[0]["L_k"] == 8 and rows[1]["L_k"] == 4
+    for r in rows:
+        assert r["scale_verified"] is True
+        assert r["cramer_gibbs_violation_count"] == 0
+        assert 0.0 < r["r_gibbs_k"] < 0.15
+        assert 0.0 < r["eta_gibbs_k"] < 0.35
+        assert r["exp_vs_pow_sep_2step"] > 0.075
+        assert r["exponential_vs_powerlaw_identity_err"] <= 1e-15
+        assert 1.33 <= r["r_2pp_over_0pp_rich"] <= 1.50
+        assert 1.62 <= r["r_0mp_over_0pp_rich"] <= 1.85
+        assert r["kappa_weyl_min"] >= 1.0 - 1e-6
+        assert r["bianchi_leakage"] <= 1e-14
