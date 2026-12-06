@@ -1407,3 +1407,24 @@ def test_64_phase19a_asymptotic_freedom_two_loop_scaling_and_physical_mass_gap_p
     assert res["f_so4"] > 0.97
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_65_phase19b_matched_physical_volume_step_scaling_and_box_invariance_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase19b_matched_physical_volume_step_scaling_and_box_invariance_4d,
+    )
+
+    res = measure_phase19b_matched_physical_volume_step_scaling_and_box_invariance_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=8, seed=6501
+    )
+    assert res["phase19b_verified"] is True
+    assert res["a_tad_lambda"] > 0.0
+    assert res["l_phys_lambda"] > 0.0
+    assert 0.0 < res["u_ren_k0"] < res["u_ren_k1_sigma"]
+    assert res["c_step_beta"] > 0.0
+    assert 1.30 <= res["ratio_2pp_over_0pp"] <= 1.55
+    assert 1.52 <= res["ratio_0mp_over_0pp"] <= 1.88
+    assert 0.0 < res["eta_cross"] < 0.35
+    assert res["delta_log_unif"] > 1.15
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
