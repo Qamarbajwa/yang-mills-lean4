@@ -2089,3 +2089,49 @@ def test_98_phase27c_intrinsic_three_slice_temporal_reflection_800_tiera_4d() ->
     assert res["temporal_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_99_phase27d_multiscale_intrinsic_bogomolnyi_quartet24_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase27d_multiscale_intrinsic_bogomolnyi_quartet24_capstone_4d,
+    )
+
+    res = measure_phase27d_multiscale_intrinsic_bogomolnyi_quartet24_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=8, seed=9901
+    )
+    assert res["phase27d_verified"] is True
+    assert res["m24_monotone_contracted"] is True
+    assert res["stage1to5_lyapunov_monotone_contracted"] is True
+    assert res["stage1to5_lyapunov_tele_err"] <= 1e-15
+    for r in res["scale_rows"]:
+        assert r["quartet24_scale_verified"] is True
+        assert r["n_viol_part_k"] == 0
+        assert r["n_viol_bog_k"] == 0
+        assert r["sd_asd_sum_err_k"] <= 1e-15
+        assert r["n_viol_kl_k"] == 0
+        assert r["h_zwanziger_min_k"] >= r["kappa_weyl_min_k"] >= 1.0 - 1e-6
+        assert r["bianchi_leakage_k"] <= 1e-14
+
+
+def test_100_landmark_five_stage_tier2_roadmap_master_concordance_4d() -> None:
+    """Historic 100/100 CUDA Unit Test Landmark: 5-Stage Tier-2 Roadmap Master Concordance."""
+    from ymmg.su3_lattice_4d import (
+        measure_phase27d_multiscale_intrinsic_bogomolnyi_quartet24_capstone_4d,
+    )
+
+    res = measure_phase27d_multiscale_intrinsic_bogomolnyi_quartet24_capstone_4d(
+        L0=8, beta=5.6, squeeze_anisotropy=1.35, n_therm=8, n_meas=8, seed=10001
+    )
+    assert res["phase27d_verified"] is True
+    assert res["m24_monotone_contracted"] is True
+    assert res["stage1to5_lyapunov_monotone_contracted"] is True
+    assert res["stage1to5_lyapunov_tele_err"] <= 1e-15
+    assert res["stage1to5_lyapunov_total_drop"] > 0.0
+    for r in res["scale_rows"]:
+        assert r["quartet24_scale_verified"] is True
+        assert r["quartet23_scale_verified"] is True
+        assert r["quartet22_scale_verified"] is True
+        assert r["n_viol_bog_k"] == 0
+        assert r["n_viol_kl_k"] == 0
+        assert r["h_zwanziger_min_k"] >= r["kappa_weyl_min_k"] >= 1.0 - 1e-6
+        assert r["bianchi_leakage_k"] <= 1e-14
