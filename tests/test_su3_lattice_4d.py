@@ -1428,3 +1428,27 @@ def test_65_phase19b_matched_physical_volume_step_scaling_and_box_invariance_4d(
     assert res["delta_log_unif"] > 1.15
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_66_phase19c_os_reflection_positivity_and_symanzik_o_a2_continuum_extrapolation_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase19c_os_reflection_positivity_and_symanzik_o_a2_continuum_extrapolation_4d,
+    )
+
+    res = measure_phase19c_os_reflection_positivity_and_symanzik_o_a2_continuum_extrapolation_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=12, seed=6601
+    )
+    assert res["phase19c_verified"] is True
+    assert res["os_log_convexity_identity_err"] <= 1e-15
+    assert res["richardson_cancellation_err"] <= 1e-15
+    for ch in ("0++", "2++", "0-+"):
+        c = res["os_channels"][ch]
+        assert c["verified"] is True
+        assert 0.0 < c["c2"] < c["c1"] < c["c0"]
+        assert c["det_g_os"] > 0.0
+    assert 1.35 <= res["r_2pp_over_0pp_rich"] <= 1.48
+    assert 1.65 <= res["r_0mp_over_0pp_rich"] <= 1.82
+    assert res["delta_cross_cont_rich"] > res["delta_cross_finite"] > 0.68
+    assert res["f_so4"] > 0.97
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
