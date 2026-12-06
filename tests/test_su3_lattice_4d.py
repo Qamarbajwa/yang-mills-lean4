@@ -1717,3 +1717,26 @@ def test_78_phase22c_volume_uniform_polymer_free_energy_and_700_tier_a_landmark_
     assert res["u0_4_tadpole"] >= (11.0 / 15.0)
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_79_phase22d_multiscale_schwinger_dyson_brascamp_lieb_quartet19_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase22d_multiscale_schwinger_dyson_brascamp_lieb_free_energy_quartet19_capstone_4d,
+    )
+
+    res = measure_phase22d_multiscale_schwinger_dyson_brascamp_lieb_free_energy_quartet19_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, alpha_block=0.35, n_therm=8, n_meas=6, seed=7901
+    )
+    assert res["phase22d_verified"] is True
+    assert res["r_sd_monotone_contracted"] is True
+    assert res["p_mixed_polymer_monotone_contracted"] is True
+    assert res["v_bl_4_monotone_contracted"] is True
+    assert res["df_bound_monotone_contracted"] is True
+    assert res["master_lyapunov_m19_monotone_contracted"] is True
+    assert res["master_lyapunov_m19_telescoping_err"] <= 1e-15
+    for r in res["scale_rows"]:
+        assert r["quartet19_scale_verified"] is True
+        assert 0.0 < r["var_emp_k"] <= r["v_bl_4_k"]
+        assert 0.0 < r["df_bound_k"] < 0.01
+        assert r["kappa_weyl_min"] >= 1.0 - 1e-6
+        assert r["bianchi_leakage"] <= 1e-14

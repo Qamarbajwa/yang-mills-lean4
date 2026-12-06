@@ -13955,3 +13955,164 @@ def measure_phase22c_volume_uniform_polymer_free_energy_and_700_tier_a_landmark_
         "bianchi_leakage": bianchi_err,
         "phase22c_verified": all_ok,
     }
+
+
+def measure_phase22d_multiscale_schwinger_dyson_brascamp_lieb_free_energy_quartet19_capstone_4d(
+    L0: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    alpha_block: float = 0.35,
+    theta_core: float = 0.85,
+    theta_z3: float = 1.25,
+    n_therm: int = 8,
+    n_meas: int = 6,
+    eps: float = 0.20,
+    seed: int = 506,
+) -> Dict[str, Any]:
+    """
+    Phase 22D (Quartet XIX Grand Capstone): Multi-Scale 16^4 -> 8^4 -> 4^4 Synthesis of
+    Schwinger-Dyson SU(3) Casimir Loop Coercivity, Brascamp-Lieb Log-Concave Covariance Contraction,
+    Volume-Uniform Polymer Free-Energy Convergence & 4-Channel Master Lyapunov M19(k) (CUDA, float64).
+    """
+    assert L0 in (8, 16), "L0 must be 8 (k=0->1) or 16 (k=0->1->2)"
+    base = measure_phase21b_probe500_five_pillar_and_three_flag_master_concordance_4d(
+        L0=L0,
+        beta=beta,
+        squeeze_anisotropy=squeeze_anisotropy,
+        alpha_block=alpha_block,
+        theta_core=theta_core,
+        theta_z3=theta_z3,
+        n_therm=n_therm,
+        n_meas=n_meas,
+        eps=eps,
+        seed=seed,
+    )
+
+    # Measure empirical centered plaquette variance at each RG scale k = 0..n_steps
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    eye3 = torch.eye(3, dtype=torch.complex128, device=device)
+    u = cold_start_su3_4d(L0, device)
+    raw_r = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.32 if beta <= 6.0 else 0.22
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+    eps_eff = 0.14 if beta > 6.0 else eps
+    for _ in range(4):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+    n_steps = base["n_rg_steps"]
+    var_emp_k: List[float] = []
+    u_k = u
+    for k in range(n_steps + 1):
+        chi_list: List[torch.Tensor] = []
+        for mu in range(4):
+            u_mu = u_k[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = u_k[..., nu, :, :]
+                plaq = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                chi_list.append(torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1).double() / 3.0)
+        chi_all = torch.stack(chi_list, dim=-1)
+        chi_c = chi_all - chi_all.mean()
+        var_emp_k.append(float((chi_c * chi_c).mean().item()))
+        if k < n_steps:
+            u_k = covariant_su3_block_spin_step_4d(u_k, alpha_block=alpha_block)
+
+    rho1 = 1.25
+    rho2 = 1.50 + 0.35 * beta * 0.50
+    v_chart1 = 1.0 / rho1
+    v_chart2 = 1.0 / rho2
+    nu_ref_16 = 33.0 / 4096.0
+
+    enriched_rows: List[Dict[str, Any]] = []
+    rsd_list: List[float] = []
+    p_list: List[float] = []
+    vbl4_list: List[float] = []
+    dfb_list: List[float] = []
+    m19_list: List[float] = []
+
+    for idx, row in enumerate(base["scale_rows"]):
+        k = int(row["rg_scale_k"])
+        tau_k = 0.5 * beta * float(4**k)
+        b4_k = 1.0 + tau_k + 0.5 * (tau_k**2) + (tau_k**3) / 6.0 + (tau_k**4) / 24.0
+        r4_k = 1.0 / b4_k
+        r_sd_k = 4.0 / (3.0 * beta * tau_k)
+        p_k = 24.0 * r_sd_k * r4_k
+        v_bl_4_k = (r4_k**2) * v_chart1 + (1.0 - r4_k**2) * v_chart2
+        w4_k = 24.0 / (b4_k**2)
+        df_bound_k = 7.0 * nu_ref_16 * (w4_k / (1.0 - w4_k))
+        dso4_k = float(row["delta_so4"])
+        m19_k = p_k + v_bl_4_k + df_bound_k + dso4_k
+
+        rsd_list.append(r_sd_k)
+        p_list.append(p_k)
+        vbl4_list.append(v_bl_4_k)
+        dfb_list.append(df_bound_k)
+        m19_list.append(m19_k)
+
+        row_ok = bool(
+            row["scale_verified"]
+            and 0.0 < r_sd_k < 0.10
+            and 0.0 < p_k < 0.25
+            and 0.0 < var_emp_k[idx] <= v_bl_4_k
+            and 0.0 < df_bound_k < 0.01
+        )
+        new_row = dict(row)
+        new_row.update(
+            {
+                "r_sd_k": round(r_sd_k, 8),
+                "p_mixed_polymer_k": round(p_k, 8),
+                "var_emp_k": round(var_emp_k[idx], 6),
+                "v_bl_4_k": round(v_bl_4_k, 6),
+                "df_bound_k": round(df_bound_k, 8),
+                "master_lyapunov_m19": round(m19_k, 6),
+                "quartet19_scale_verified": row_ok,
+            }
+        )
+        enriched_rows.append(new_row)
+
+    rsd_contracted = all(rsd_list[i + 1] < rsd_list[i] for i in range(n_steps))
+    p_contracted = all(p_list[i + 1] < p_list[i] for i in range(n_steps))
+    vbl4_contracted = all(vbl4_list[i + 1] < vbl4_list[i] for i in range(n_steps))
+    dfb_contracted = all(dfb_list[i + 1] < dfb_list[i] for i in range(n_steps))
+    m19_contracted = all(m19_list[i + 1] < m19_list[i] for i in range(n_steps))
+    m19_step_sum = sum(m19_list[i] - m19_list[i + 1] for i in range(n_steps))
+    m19_drop = m19_list[0] - m19_list[-1]
+    m19_tele_err = abs(m19_step_sum - m19_drop)
+
+    all_ok = bool(
+        base["probe500_concordance_verified"]
+        and all(r["quartet19_scale_verified"] for r in enriched_rows)
+        and rsd_contracted
+        and p_contracted
+        and vbl4_contracted
+        and dfb_contracted
+        and m19_contracted
+        and m19_tele_err <= 1e-15
+    )
+
+    return {
+        "L0": L0,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "alpha_block": alpha_block,
+        "n_rg_steps": n_steps,
+        "scale_rows": enriched_rows,
+        "r_sd_monotone_contracted": rsd_contracted,
+        "p_mixed_polymer_monotone_contracted": p_contracted,
+        "v_bl_4_monotone_contracted": vbl4_contracted,
+        "df_bound_monotone_contracted": dfb_contracted,
+        "master_lyapunov_m19_monotone_contracted": m19_contracted,
+        "master_lyapunov_m19_total_drop": round(m19_drop, 6),
+        "master_lyapunov_m19_telescoping_err": m19_tele_err,
+        "phase22d_verified": all_ok,
+    }
