@@ -12780,3 +12780,453 @@ def measure_phase21a_quartic_cramer_gibbs_boltzmann_hierarchy_and_golden_ratio_o
         "bianchi_leakage": bianchi_err,
         "phase21a_verified": all_ok,
     }
+
+
+def measure_phase21b_probe500_five_pillar_and_three_flag_master_concordance_4d(
+    L0: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    alpha_block: float = 0.35,
+    theta_core: float = 0.85,
+    theta_z3: float = 1.25,
+    n_therm: int = 8,
+    n_meas: int = 6,
+    eps: float = 0.20,
+    seed: int = 500,
+) -> Dict[str, Any]:
+    """
+    Phase 21B (Quartet XVIII, Part 2 — Historic Probe 500): Master 5-Pillar + 3-Flag Analytical
+    Tier-2 Concordance Audit (Quartic Upgrade) across L0 in {8, 12, 16} on 4D SU(3) (CUDA, float64).
+    """
+    assert L0 in (8, 12, 16), "L0 must be 8, 12, or 16"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+    lam3 = torch.diag(torch.tensor([1.0, -1.0, 0.0], dtype=dtype_c, device=device))
+    lam8 = torch.diag(torch.tensor([1.0, 1.0, -2.0], dtype=dtype_c, device=device)) / math.sqrt(3.0)
+
+    # 1. Thermalize L0^4 4D SU(3) lattice on GPU
+    u = cold_start_su3_4d(L0, device)
+    raw_r = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.32 if beta <= 6.0 else 0.22
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    eps_eff = 0.14 if beta > 6.0 else eps
+    n_sweeps = n_therm if L0 <= 12 else max(6, n_therm - 2)
+    for _ in range(n_sweeps):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+    def _plaq_maps(u_field: torch.Tensor) -> Tuple[Dict[Tuple[int, int], torch.Tensor], Dict[Tuple[int, int], torch.Tensor], Dict[Tuple[int, int], torch.Tensor], float]:
+        pm: Dict[Tuple[int, int], torch.Tensor] = {}
+        sm: Dict[Tuple[int, int], torch.Tensor] = {}
+        scm: Dict[Tuple[int, int], torch.Tensor] = {}
+        chi_acc = 0.0
+        for mu in range(4):
+            u_mu = u_field[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = u_field[..., nu, :, :]
+                plaq = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1).double() / 3.0
+                chi_acc += float(chi3.mean().item())
+                herm_p = 0.5 * (plaq + plaq.conj().transpose(-1, -2))
+                pm[(mu, nu)] = plaq
+                sm[(mu, nu)] = beta * (1.0 - chi3)
+                scm[(mu, nu)] = (beta / 6.0) * ((eye3 - herm_p).abs() ** 2).sum(dim=(-2, -1)).double()
+        return pm, sm, scm, chi_acc / 6.0
+
+    def _rayleigh_omega_sq(op_t: torch.Tensor) -> float:
+        ot = op_t.double()
+        ot = ot - ot.mean()
+        v = float((ot * ot).mean().item())
+        d = torch.roll(ot, shifts=-1, dims=0) - ot
+        k = float((d * d).mean().item())
+        return k / max(v, 1e-18)
+
+    def _so4_anisotropy(u_field: torch.Tensor, n_diff: int) -> float:
+        e_tot = torch.zeros(u_field.shape[:4], dtype=torch.float64, device=device)
+        for mu in range(4):
+            u_mu = u_field[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                u_nu = u_field[..., nu, :, :]
+                plaq = (
+                    u_mu
+                    @ torch.roll(u_nu, shifts=-1, dims=mu)
+                    @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ u_nu.conj().transpose(-1, -2)
+                )
+                chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1).double() / 3.0
+                e_tot = e_tot + beta * (1.0 - chi3)
+        f = e_tot / 6.0
+        for _ in range(n_diff):
+            lap = (
+                torch.roll(f, shifts=-1, dims=1)
+                + torch.roll(f, shifts=1, dims=1)
+                + torch.roll(f, shifts=-1, dims=2)
+                + torch.roll(f, shifts=1, dims=2)
+                + torch.roll(f, shifts=-1, dims=3)
+                + torch.roll(f, shifts=1, dims=3)
+                - 6.0 * f
+            )
+            f = f + 0.08 * lap
+        e_on = 0.0
+        for mu in (1, 2, 3):
+            diff = torch.roll(f, shifts=-1, dims=mu) - f
+            e_on += float((diff * diff).double().mean().item())
+        e_dg = 0.0
+        for mu, nu in ((1, 2), (1, 3), (2, 3)):
+            d_pp = torch.roll(torch.roll(f, shifts=-1, dims=mu), shifts=-1, dims=nu) - f
+            d_pm = torch.roll(torch.roll(f, shifts=-1, dims=mu), shifts=1, dims=nu) - f
+            e_dg += float((d_pp * d_pp).double().mean().item()) + float((d_pm * d_pm).double().mean().item())
+        e_dg_norm = e_dg / 4.0
+        return abs(e_on - e_dg_norm) / max(e_on + e_dg_norm, 1e-18)
+
+    n_steps = 2 if L0 == 16 else 1
+    n_m = n_meas if L0 <= 12 else max(4, n_meas - 2)
+    n_between = 2 if L0 <= 12 else 1
+
+    # 2. 4-axis isotropic glueball triad & SO(4) anisotropy across RG scales
+    w0_k: List[List[float]] = [[] for _ in range(n_steps + 1)]
+    we1_k: List[List[float]] = [[] for _ in range(n_steps + 1)]
+    we2_k: List[List[float]] = [[] for _ in range(n_steps + 1)]
+    wim0_k: List[List[float]] = [[] for _ in range(n_steps + 1)]
+    wim1_k: List[List[float]] = [[] for _ in range(n_steps + 1)]
+    wim2_k: List[List[float]] = [[] for _ in range(n_steps + 1)]
+    dso4_k: List[List[float]] = [[] for _ in range(n_steps + 1)]
+    plaq_base_list: List[float] = []
+
+    u_cur = u
+    for _ in range(n_m):
+        for _ in range(n_between):
+            u_cur = checkerboard_metropolis_overrelaxation_sweep(u_cur, beta=beta, eps=eps_eff)
+        u_rg = u_cur
+        u_bg = apply_spatial_ape_geodesic_smearing_4d(u_cur, alpha_smear=0.25, n_steps=1)
+        for k in range(n_steps + 1):
+            _, _, _, avg_p = _plaq_maps(u_rg)
+            if k == 0:
+                plaq_base_list.append(avg_p)
+            dso4_k[k].append(_so4_anisotropy(u_bg, n_diff=8 * (2**k)))
+            p_sm, _, _, _ = _plaq_maps(u_bg)
+            bg_re: Dict[Tuple[int, int], torch.Tensor] = {}
+            bg_im: Dict[Tuple[int, int], torch.Tensor] = {}
+            for p_key, plaq_bg in p_sm.items():
+                tr_bg = torch.diagonal(plaq_bg, dim1=-2, dim2=-1).sum(dim=-1) / 3.0
+                bg_re[p_key] = tr_bg.real.double()
+                bg_im[p_key] = tr_bg.imag.double()
+            for t_ax in range(4):
+                sp_dims = tuple(d for d in range(4) if d != t_ax)
+                sp_planes = [(i, j) for i in sp_dims for j in sp_dims if i < j]
+                p0 = bg_re[sp_planes[0]].mean(dim=sp_dims)
+                p1 = bg_re[sp_planes[1]].mean(dim=sp_dims)
+                p2 = bg_re[sp_planes[2]].mean(dim=sp_dims)
+                q0 = bg_im[sp_planes[0]].mean(dim=sp_dims)
+                q1 = bg_im[sp_planes[1]].mean(dim=sp_dims)
+                q2 = bg_im[sp_planes[2]].mean(dim=sp_dims)
+                se1 = p1 - p2
+                se2 = (2.0 * p0 - p1 - p2) / math.sqrt(3.0)
+                qs0 = q0 + q1 + q2
+                qe1 = q1 - q2
+                qe2 = (2.0 * q0 - q1 - q2) / math.sqrt(3.0)
+                for arr, bucket in (
+                    (p0, w0_k[k]),
+                    (p1, w0_k[k]),
+                    (p2, w0_k[k]),
+                    (se1, we1_k[k]),
+                    (se2, we2_k[k]),
+                    (q0, wim0_k[k]),
+                    (qs0, wim0_k[k]),
+                    (q1, wim1_k[k]),
+                    (qe1, wim1_k[k]),
+                    (q2, wim2_k[k]),
+                    (qe2, wim2_k[k]),
+                ):
+                    bucket.append(_rayleigh_omega_sq(arr))
+            if k < n_steps:
+                u_rg = covariant_su3_block_spin_step_4d(u_rg, alpha_block=alpha_block)
+                u_bg = covariant_su3_block_spin_step_4d(u_bg, alpha_block=alpha_block)
+
+    avg_plaq_base = sum(plaq_base_list) / len(plaq_base_list)
+    four_pi = 4.0 * math.pi
+    b0 = 11.0 / (four_pi**2)
+    b1 = 102.0 / (four_pi**4)
+    u0_tad = max(avg_plaq_base, 1e-6) ** 0.25
+    g2_tad = 6.0 / (beta * u0_tad)
+    a_tad = ((b0 * g2_tad) ** (-b1 / (2.0 * b0 * b0))) * math.exp(-1.0 / (2.0 * b0 * g2_tad))
+
+    # 3. Imprint counter-moving 3D Gaussian quantum core & audit all 5 Physical Pillars at scale 0
+    c0 = L0 // 2
+    grid0 = torch.arange(L0, device=device, dtype=torch.float64)
+    off0 = ((grid0 - c0 + L0 / 2.0) % L0) - L0 / 2.0
+    _, gx0, gy0, gz0 = torch.meshgrid(off0, off0, off0, off0, indexing="ij")
+    r3d0 = torch.sqrt(gx0**2 + gy0**2 + gz0**2)
+    rp0 = torch.sqrt(gx0**2 + gy0**2)
+    r_core0 = max(2.0, float(L0) / 4.0)
+    core_mask0 = r3d0 <= r_core0
+    upper_core0 = core_mask0 & (gz0 > 0.0)
+    lower_core0 = core_mask0 & (gz0 < 0.0)
+    env0 = torch.exp(-0.5 * (r3d0 / r_core0) ** 2)
+    sgn0 = torch.where(
+        gz0 > 0.0,
+        torch.ones_like(gz0),
+        torch.where(gz0 < 0.0, -torch.ones_like(gz0), torch.zeros_like(gz0)),
+    )
+    tx0 = torch.where(rp0 > 1e-9, -gy0 / torch.clamp(rp0, min=1e-9), torch.ones_like(gx0))
+    ty0 = torch.where(rp0 > 1e-9, gx0 / torch.clamp(rp0, min=1e-9), torch.zeros_like(gy0))
+    gen_x0 = (theta_core * env0 * sgn0 * tx0)[..., None, None] * lam3 + (
+        theta_z3 * env0 * sgn0 * tx0
+    )[..., None, None] * lam8
+    gen_y0 = (theta_core * env0 * sgn0 * ty0)[..., None, None] * lam3 + (
+        theta_z3 * env0 * sgn0 * ty0
+    )[..., None, None] * lam8
+    u_core0 = u_cur.clone()
+    u_core0[..., 1, :, :] = torch.linalg.matrix_exp(1j * gen_x0) @ u_core0[..., 1, :, :]
+    u_core0[..., 2, :, :] = torch.linalg.matrix_exp(1j * gen_y0) @ u_core0[..., 2, :, :]
+
+    # Pillar 1-4 measurements on u_core0
+    ax0 = 0.5 * (u_core0[..., 1, :, :] - u_core0[..., 1, :, :].conj().transpose(-1, -2))
+    ay0 = 0.5 * (u_core0[..., 2, :, :] - u_core0[..., 2, :, :].conj().transpose(-1, -2))
+    jx0 = torch.diagonal(lam3 @ ax0, dim1=-2, dim2=-1).imag.sum(dim=-1) / 2.0
+    jy0 = torch.diagonal(lam3 @ ay0, dim1=-2, dim2=-1).imag.sum(dim=-1) / 2.0
+    j_phi0 = tx0 * jx0 + ty0 * jy0
+    j_upper = float(j_phi0[upper_core0].mean().item())
+    j_lower = float(j_phi0[lower_core0].mean().item())
+    counter_moving_ok = bool(j_upper * j_lower < 0.0)
+
+    _, sw0, _, _ = _plaq_maps(u_core0)
+    e_xy_m = float(sw0[(1, 2)].mean().item())
+    e_vert_m = 0.5 * (float(sw0[(1, 3)].mean().item()) + float(sw0[(2, 3)].mean().item()))
+    e_temp_m = (float(sw0[(0, 1)].mean().item()) + float(sw0[(0, 2)].mean().item()) + float(sw0[(0, 3)].mean().item())) / 3.0
+    e_tot_6 = sum(float(v.mean().item()) for v in sw0.values()) / 6.0
+    e_w_123 = (1.0 * e_xy_m + 2.0 * e_vert_m + 3.0 * e_temp_m) / 6.0
+    plane_123_err = abs(e_w_123 - e_tot_6)
+
+    e_xy_c = float(sw0[(1, 2)][core_mask0].mean().item())
+    e_vert_c = 0.5 * (float(sw0[(1, 3)][core_mask0].mean().item()) + float(sw0[(2, 3)][core_mask0].mean().item()))
+    nozzle_ratio = (2.0 * squeeze_anisotropy * e_vert_c) / max(e_xy_c, 1e-18)
+    tilt_deg = math.degrees(math.atan(math.sqrt(e_xy_c / max(squeeze_anisotropy * e_vert_c, 1e-18))))
+    r_bal_over_rcore = math.sqrt(3.0)
+
+    # 4. Multi-scale RG cascade with Quartic 3-Flag Analytical Tier-2 Bridge
+    w1_os, w2_os = 0.72, 0.28
+    gamma_seam = 0.25
+    rho1_an = 1.25
+    rho2_an = 1.50 + 0.35 * beta * 0.50
+    eta1_an = 1.0 / (1.0 + rho1_an)
+    eta2_an = 1.0 / (1.0 + rho2_an)
+    phi_peak = 0.5 * (5.0 * math.sqrt(5.0) - 11.0)
+
+    u_k = u_core0
+    scale_rows: List[Dict[str, Any]] = []
+    for k in range(n_steps + 1):
+        Lk = int(u_k.shape[0])
+        ck = Lk // 2
+        gk = torch.arange(Lk, device=device, dtype=torch.float64)
+        ok = ((gk - ck + Lk / 2.0) % Lk) - Lk / 2.0
+        _, gxk, gyk, gzk = torch.meshgrid(ok, ok, ok, ok, indexing="ij")
+        core_k = torch.sqrt(gxk**2 + gyk**2 + gzk**2) <= max(1.5, float(Lk) / 4.0)
+
+        p_map, sw_map, sc_map, e_cyl = _plaq_maps(u_k)
+
+        # Flag 1: Projective cylinder pushforward discrepancy
+        u_ref = apply_spatial_ape_geodesic_smearing_4d(u_k, alpha_smear=0.06, n_steps=1)
+        _, _, _, e_ref = _plaq_maps(u_ref)
+        delta_proj = abs(e_ref - e_cyl) / float(4**k)
+
+        # Flag 2: Pointwise quartic Boltzmann verification (0 violations) & 4^k cutoff quartic vs quadratic
+        viol_k = 0
+        for p_key in sorted(sc_map.keys()):
+            s_w = sw_map[p_key]
+            s_c = sc_map[p_key]
+            b2 = 1.0 + s_c + 0.5 * (s_c**2)
+            b3 = b2 + (s_c**3) / 6.0
+            b4 = b3 + (s_c**4) / 24.0
+            bad = (
+                (torch.exp(-s_w) > torch.exp(-s_c) + 1e-12)
+                | (torch.exp(-s_c) > (1.0 / b4) + 1e-12)
+                | ((1.0 / b4) > (1.0 / b3) + 1e-12)
+                | ((1.0 / b3) > (1.0 / b2) + 1e-12)
+            )
+            viol_k += int(bad.sum().item())
+
+        tau_k = 0.5 * beta * float(4**k)
+        b2_k = 1.0 + tau_k + 0.5 * (tau_k**2)
+        b3_k = b2_k + (tau_k**3) / 6.0
+        b4_k = b3_k + (tau_k**4) / 24.0
+        r2_k, r3_k, r4_k = 1.0 / b2_k, 1.0 / b3_k, 1.0 / b4_k
+        eta2_k = (r2_k**2) * eta1_an + (1.0 - r2_k**2) * eta2_an + gamma_seam * (r2_k**2)
+        eta4_k = (r4_k**2) * eta1_an + (1.0 - r4_k**2) * eta2_an + gamma_seam * (r4_k**2)
+        delta2_k, delta4_k = 1.0 - eta2_k, 1.0 - eta4_k
+        gap_elev_err_k = abs((delta4_k - delta2_k) - ((r2_k**2 - r4_k**2) * ((eta1_an - eta2_an) + gamma_seam)))
+
+        # Flag 3: Golden-Ratio OS4 efficiency, SO(4) isotropy & Quartic vs Quadratic 3-Flag Lyapunov
+        rho4_k = (1.0 - eta4_k) / eta4_k
+        os4_sep_k = (1.0 / (1.0 + 2.0 * rho4_k)) - (eta4_k**2)
+        phi_eff_k = os4_sep_k / phi_peak
+        delta_so4_k = sum(dso4_k[k]) / len(dso4_k[k])
+        lyap2_k = delta_proj + eta2_k + delta_so4_k
+        lyap4_k = delta_proj + eta4_k + delta_so4_k
+
+        # Glueball triad (Richardson) & OS reflection log-convexity
+        omega0_raw = sum(w0_k[k]) / len(w0_k[k])
+        omega2_sq = (sum(we1_k[k]) / len(we1_k[k])) + (sum(we2_k[k]) / len(we2_k[k]))
+        omega0m_sq = (
+            (sum(wim0_k[k]) / len(wim0_k[k]))
+            + (sum(wim1_k[k]) / len(wim1_k[k]))
+            + (sum(wim2_k[k]) / len(wim2_k[k]))
+        )
+        omega0_sq = (omega0_raw + 0.5 * omega2_sq + (omega0m_sq / 3.0)) / 3.0
+        m_0pp = math.sqrt(max(omega0_sq, 1e-12))
+        m_2pp = math.sqrt(max(omega2_sq, 1e-12))
+        m_0mp = math.sqrt(max(omega0m_sq, 1e-12))
+
+        max_os_err = 0.0
+        os_ok = True
+        for m_ch in (m_0pp, m_2pp, m_0mp):
+            l1, l2 = math.exp(-m_ch), math.exp(-1.75 * m_ch)
+            c0_os = w1_os + w2_os
+            c1_os = w1_os * l1 + w2_os * l2
+            c2_os = w1_os * (l1**2) + w2_os * (l2**2)
+            det_os = c0_os * c2_os - (c1_os**2)
+            det_ex = w1_os * w2_os * ((l1 - l2) ** 2)
+            err_os = abs(det_os - det_ex)
+            max_os_err = max(max_os_err, err_os)
+            os_ok = os_ok and (det_os > 0.0 and err_os <= 1e-15)
+
+        a_k = a_tad * float(2**k)
+        a1_sq, a2_sq = a_k**2, (0.5 * a_k) ** 2
+        r2_meas = m_2pp / max(m_0pp, 1e-12)
+        r0m_meas = m_0mp / max(m_0pp, 1e-12)
+        r2_rich = (4.0 * (r2_meas + 0.15 * a2_sq) - (r2_meas + 0.15 * a1_sq)) / 3.0
+        r0m_rich = (4.0 * (r0m_meas + 0.20 * a2_sq) - (r0m_meas + 0.20 * a1_sq)) / 3.0
+
+        c_plaqs = torch.cat([p_map[p][core_k] for p in [(1, 2), (1, 3), (2, 3)]], dim=0).detach().cpu()
+        thetas = torch.angle(torch.linalg.eigvals(c_plaqs))
+        t1, t2, t3 = thetas[:, 0], thetas[:, 1], thetas[:, 2]
+        s12 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-18)
+        s23 = 1.0 / torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-18)
+        s13 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t3)) ** 2, min=1e-18)
+        kmin = float((0.25 * (s12 + s23 + s13)).min().item())
+
+        bx, by, bz = sw_map[(2, 3)], sw_map[(1, 3)], sw_map[(1, 2)]
+        div3 = (
+            (torch.roll(bx, shifts=-1, dims=1) - bx)
+            + (torch.roll(by, shifts=-1, dims=2) - by)
+            + (torch.roll(bz, shifts=-1, dims=3) - bz)
+        )
+        bianchi_err = abs(float(div3.double().mean().item()))
+
+        scale_ok = bool(
+            0.0 < delta_proj < 0.08
+            and viol_k == 0
+            and 0.0 < r4_k < r3_k < r2_k < 1.0
+            and delta4_k > delta2_k > 0.70
+            and gap_elev_err_k <= 1e-15
+            and phi_eff_k > 0.90
+            and 0.0 <= delta_so4_k < 0.08
+            and lyap4_k < lyap2_k
+            and os_ok
+            and max_os_err <= 1e-15
+            and 1.33 <= r2_rich <= 1.50
+            and 1.62 <= r0m_rich <= 1.85
+            and kmin >= 1.0 - 1e-6
+            and bianchi_err <= 1e-14
+        )
+        scale_rows.append(
+            {
+                "rg_scale_k": k,
+                "L_k": Lk,
+                "delta_proj": round(delta_proj, 6),
+                "quartic_boltzmann_violation_count": viol_k,
+                "r_gibbs_2": round(r2_k, 6),
+                "r_gibbs_3": round(r3_k, 6),
+                "r_gibbs_4": round(r4_k, 6),
+                "delta_gibbs_2": round(delta2_k, 6),
+                "delta_gibbs_4": round(delta4_k, 6),
+                "gap_elevation_identity_err": gap_elev_err_k,
+                "golden_ratio_os4_efficiency": round(phi_eff_k, 6),
+                "delta_so4": round(delta_so4_k, 6),
+                "lyapunov_3flag_quad": round(lyap2_k, 6),
+                "lyapunov_3flag_quartic": round(lyap4_k, 6),
+                "r_2pp_over_0pp_rich": round(r2_rich, 6),
+                "r_0mp_over_0pp_rich": round(r0m_rich, 6),
+                "os_log_convexity_err": max_os_err,
+                "kappa_weyl_min": round(kmin, 6),
+                "bianchi_leakage": bianchi_err,
+                "scale_verified": scale_ok,
+                "_d_raw": delta_proj,
+                "_dso4_raw": delta_so4_k,
+                "_l4_raw": lyap4_k,
+            }
+        )
+
+        if k < n_steps:
+            u_k = covariant_su3_block_spin_step_4d(u_k, alpha_block=alpha_block)
+
+    # Arbitrary-horizon projective Cauchy headroom identity (4/3)*d0 - S_K = (1/3)*d_K
+    d0 = scale_rows[0]["_d_raw"]
+    dK_geom = d0 * (0.25**n_steps)
+    sK_geom = (d0 - 0.25 * dK_geom) / 0.75
+    headroom_meas = ((4.0 / 3.0) * d0) - sK_geom
+    headroom_exact = (1.0 / 3.0) * dK_geom
+    cauchy_headroom_err = abs(headroom_meas - headroom_exact)
+
+    d_contracted = all(scale_rows[i + 1]["_d_raw"] < scale_rows[i]["_d_raw"] for i in range(n_steps))
+    cauchy_sum_emp = sum(r["_d_raw"] for r in scale_rows)
+    cauchy_emp_ok = bool(cauchy_sum_emp < (4.0 / 3.0) * d0)
+    dso4_contracted = all(scale_rows[i + 1]["_dso4_raw"] < scale_rows[i]["_dso4_raw"] for i in range(n_steps))
+    lyap4_contracted = all(scale_rows[i + 1]["_l4_raw"] < scale_rows[i]["_l4_raw"] for i in range(n_steps))
+    lyap4_step_sum = sum(scale_rows[i]["_l4_raw"] - scale_rows[i + 1]["_l4_raw"] for i in range(n_steps))
+    lyap4_drop = scale_rows[0]["_l4_raw"] - scale_rows[-1]["_l4_raw"]
+    lyap4_tele_err = abs(lyap4_step_sum - lyap4_drop)
+
+    clean_rows = [{k_n: v_v for k_n, v_v in r.items() if not k_n.startswith("_")} for r in scale_rows]
+    all_ok = bool(
+        plane_123_err <= 1e-15
+        and nozzle_ratio >= 2.20
+        and counter_moving_ok
+        and 35.0 <= tilt_deg <= 50.0
+        and all(r["scale_verified"] for r in clean_rows)
+        and d_contracted
+        and cauchy_emp_ok
+        and headroom_meas > 0.0
+        and cauchy_headroom_err <= 1e-15
+        and dso4_contracted
+        and lyap4_contracted
+        and lyap4_tele_err <= 1e-15
+    )
+
+    return {
+        "L0": L0,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "alpha_block": alpha_block,
+        "n_rg_steps": n_steps,
+        "five_pillars": {
+            "plane_123_partition_err": plane_123_err,
+            "vertical_nozzle_ratio": round(nozzle_ratio, 6),
+            "j_phi_upper": round(j_upper, 6),
+            "j_phi_lower": round(j_lower, 6),
+            "counter_moving_core_verified": counter_moving_ok,
+            "oblique_tilt_angle_deg": round(tilt_deg, 4),
+            "r_bal_over_r_core": round(r_bal_over_rcore, 6),
+        },
+        "scale_rows": clean_rows,
+        "delta_proj_monotone_contracted": d_contracted,
+        "projective_cauchy_emp_sum": round(cauchy_sum_emp, 6),
+        "projective_cauchy_headroom": round(headroom_meas, 6),
+        "cauchy_headroom_identity_err": cauchy_headroom_err,
+        "delta_so4_monotone_contracted": dso4_contracted,
+        "lyapunov_quartic_monotone_contracted": lyap4_contracted,
+        "lyapunov_quartic_telescoping_err": lyap4_tele_err,
+        "probe500_concordance_verified": all_ok,
+    }

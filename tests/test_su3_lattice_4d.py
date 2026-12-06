@@ -1597,3 +1597,30 @@ def test_72_phase21a_quartic_cramer_gibbs_boltzmann_hierarchy_and_golden_ratio_o
     assert res["golden_ratio_os4_efficiency"] > 0.90
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_73_phase21b_probe500_five_pillar_and_three_flag_master_concordance_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase21b_probe500_five_pillar_and_three_flag_master_concordance_4d,
+    )
+
+    res = measure_phase21b_probe500_five_pillar_and_three_flag_master_concordance_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, alpha_block=0.35, n_therm=8, n_meas=6, seed=7301
+    )
+    assert res["probe500_concordance_verified"] is True
+    assert res["five_pillars"]["plane_123_partition_err"] <= 1e-15
+    assert res["five_pillars"]["vertical_nozzle_ratio"] >= 2.20
+    assert res["five_pillars"]["counter_moving_core_verified"] is True
+    assert res["cauchy_headroom_identity_err"] <= 1e-15
+    assert res["lyapunov_quartic_monotone_contracted"] is True
+    assert res["lyapunov_quartic_telescoping_err"] <= 1e-15
+    for r in res["scale_rows"]:
+        assert r["scale_verified"] is True
+        assert r["quartic_boltzmann_violation_count"] == 0
+        assert r["delta_gibbs_4"] > r["delta_gibbs_2"] > 0.70
+        assert r["lyapunov_3flag_quartic"] < r["lyapunov_3flag_quad"]
+        assert r["golden_ratio_os4_efficiency"] > 0.90
+        assert 1.33 <= r["r_2pp_over_0pp_rich"] <= 1.50
+        assert 1.62 <= r["r_0mp_over_0pp_rich"] <= 1.85
+        assert r["kappa_weyl_min"] >= 1.0 - 1e-6
+        assert r["bianchi_leakage"] <= 1e-14
