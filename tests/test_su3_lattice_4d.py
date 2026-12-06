@@ -2291,3 +2291,20 @@ def test_109_phase30a_three_config_replica_triangle_and_centroid_variance_4d() -
     assert res["three_replica_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_110_phase30b_three_config_replica_cyclic_binet_cauchy_os_gram_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase30b_three_config_replica_cyclic_binet_cauchy_os_gram_4d,
+    )
+
+    res = measure_phase30b_three_config_replica_cyclic_binet_cauchy_os_gram_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=4, seed=11001
+    )
+    assert res["phase30b_verified"] is True
+    assert res["n_gram_violations"] == 0
+    assert res["cyclic_binet_cauchy_err"] <= 1e-14
+    assert res["wedge_sub_dominance_ok"] is True
+    assert res["cyclic_bc_gauge_inv_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14

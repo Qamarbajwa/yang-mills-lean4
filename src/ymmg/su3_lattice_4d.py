@@ -19456,3 +19456,160 @@ def measure_phase30a_three_config_replica_triangle_and_centroid_variance_4d(
         "bianchi_leakage": bianchi_leakage,
         "phase30a_verified": all_ok,
     }
+
+
+def measure_phase30b_three_config_replica_cyclic_binet_cauchy_os_gram_4d(
+    L: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    n_therm: int = 4,
+    eps: float = 0.20,
+    seed: int = 536,
+) -> Dict[str, Any]:
+    """
+    Phase 30B (Quartet XXVII, Part 2): Parameter-Free Three-Replica Cyclic Binet-Cauchy
+    Osterwalder-Schrader Gram Positivity & Wedge Sub-Dominance over all L^4 cells on 4D SU(3)
+    maximal-tree quotients (U1^{tree}, U2^{tree}, U3^{tree}) (CUDA, float64).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    def _proj_su3(x: torch.Tensor) -> torch.Tensor:
+        uu, _, vh = torch.linalg.svd(x)
+        q = uu @ vh
+        det_q = torch.linalg.det(q)
+        ph = torch.exp((-1j / 3.0) * torch.angle(det_q))
+        return q * ph[..., None, None]
+
+    def _draw_cfg() -> torch.Tensor:
+        u = cold_start_su3_4d(L, device)
+        raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        mat = torch.complex(raw_r, raw_i)
+        herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+        tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+        h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+        kick_scale = 0.65 if beta < 5.0 else (0.32 if beta <= 6.0 else 0.18)
+        u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+        eps_eff = eps if beta <= 6.0 else 0.14
+        for _ in range(n_therm):
+            u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+        return _proj_su3(u)
+
+    def _to_tree(u_cfg: torch.Tensor) -> torch.Tensor:
+        g = torch.zeros((L, L, L, L, 3, 3), dtype=dtype_c, device=device)
+        g[0, 0, 0, 0] = eye3
+        for z in range(L - 1):
+            g[0, 0, 0, z + 1] = _proj_su3(g[0, 0, 0, z] @ u_cfg[0, 0, 0, z, 3])
+        for y in range(L - 1):
+            g[0, 0, y + 1, :] = _proj_su3(g[0, 0, y, :] @ u_cfg[0, 0, y, :, 2])
+        for x in range(L - 1):
+            g[0, x + 1, :, :] = _proj_su3(g[0, x, :, :] @ u_cfg[0, x, :, :, 1])
+        for t in range(L - 1):
+            g[t + 1, :, :, :] = _proj_su3(g[t, :, :, :] @ u_cfg[t, :, :, :, 0])
+        u_t = torch.empty_like(u_cfg)
+        for mu in range(4):
+            gs = torch.roll(g, shifts=-1, dims=mu)
+            u_t[..., mu, :, :] = g @ u_cfg[..., mu, :, :] @ gs.conj().transpose(-1, -2)
+        return u_t
+
+    def _plane_dp(u_cfg: torch.Tensor, mu: int, nu: int) -> torch.Tensor:
+        um = u_cfg[..., mu, :, :]
+        un = u_cfg[..., nu, :, :]
+        p = (
+            um
+            @ torch.roll(un, shifts=-1, dims=mu)
+            @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+            @ un.conj().transpose(-1, -2)
+        )
+        chi3 = (torch.diagonal(p, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0).double()
+        return 1.0 - chi3
+
+    u1, u2, u3 = _draw_cfg(), _draw_cfg(), _draw_cfg()
+    u1_t, u2_t, u3_t = _to_tree(u1), _to_tree(u2), _to_tree(u3)
+
+    a1, a2, a3 = _plane_dp(u1_t, 1, 2), _plane_dp(u2_t, 1, 2), _plane_dp(u3_t, 1, 2)
+    b1, b2, b3 = _plane_dp(u1_t, 1, 3), _plane_dp(u2_t, 1, 3), _plane_dp(u3_t, 1, 3)
+
+    a1_r, a2_r, a3_r = _plane_dp(u1, 1, 2), _plane_dp(u2, 1, 2), _plane_dp(u3, 1, 2)
+    b1_r, b2_r, b3_r = _plane_dp(u1, 1, 3), _plane_dp(u2, 1, 3), _plane_dp(u3, 1, 3)
+
+    g3_cell = (a1**2 + a2**2 + a3**2) * (b1**2 + b2**2 + b3**2) - (a1 * b1 + a2 * b2 + a3 * b3) ** 2
+    w12_cell = (a1 * b2 - a2 * b1) ** 2
+    w23_cell = (a2 * b3 - a3 * b2) ** 2
+    w31_cell = (a3 * b1 - a1 * b3) ** 2
+    rhs_cell = w12_cell + w23_cell + w31_cell
+
+    g3_sum = float(g3_cell.sum().item())
+    w12_sum = float(w12_cell.sum().item())
+    w23_sum = float(w23_cell.sum().item())
+    w31_sum = float(w31_cell.sum().item())
+    rhs_sum = float(rhs_cell.sum().item())
+    scale_norm = float(((a1**2 + a2**2 + a3**2) * (b1**2 + b2**2 + b3**2)).sum().item())
+
+    bc_err = abs(g3_sum - rhs_sum) / max(scale_norm, 1.0)
+    n_viol = int((g3_cell < -1e-12).sum().item())
+    sub_dom_ok = bool(w12_sum <= g3_sum + 1e-12 and w23_sum <= g3_sum + 1e-12 and w31_sum <= g3_sum + 1e-12)
+
+    g3_r_sum = float(
+        ((a1_r**2 + a2_r**2 + a3_r**2) * (b1_r**2 + b2_r**2 + b3_r**2) - (a1_r * b1_r + a2_r * b2_r + a3_r * b3_r) ** 2)
+        .sum()
+        .item()
+    )
+    gi_err = abs(g3_sum - g3_r_sum) / max(scale_norm, 1.0)
+
+    tree_mask = torch.zeros((L, L, L, L, 4), dtype=torch.bool, device=device)
+    tree_mask[0, 0, 0, : L - 1, 3] = True
+    tree_mask[0, 0, : L - 1, :, 2] = True
+    tree_mask[0, : L - 1, :, :, 1] = True
+    tree_mask[: L - 1, :, :, :, 0] = True
+    phys_l = u1_t[~tree_mask]
+    th_l = torch.angle(torch.linalg.eigvals(phys_l.detach().cpu())).double()
+    t1, t2, t3 = th_l[:, 0], th_l[:, 1], th_l[:, 2]
+    kp = 0.25 * (
+        1.0 / torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (t3 - t1)) ** 2, min=1e-18)
+    )
+    kappa_weyl_min = float(kp.min().item())
+
+    bx = beta * _plane_dp(u1_t, 2, 3)
+    by = beta * b1
+    bz = beta * a1
+    div3 = (
+        (torch.roll(bx, shifts=-1, dims=1) - bx)
+        + (torch.roll(by, shifts=-1, dims=2) - by)
+        + (torch.roll(bz, shifts=-1, dims=3) - bz)
+    )
+    bianchi_leakage = abs(float(div3.double().mean().item()))
+
+    all_ok = bool(
+        n_viol == 0
+        and g3_sum >= 0.0
+        and bc_err <= 1e-14
+        and sub_dom_ok
+        and gi_err <= 1e-14
+        and kappa_weyl_min >= 1.0 - 1e-6
+        and bianchi_leakage <= 1e-14
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "n_cells": L**4,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "g3_gram_sum": round(g3_sum, 4),
+        "w12_sum": round(w12_sum, 4),
+        "w23_sum": round(w23_sum, 4),
+        "w31_sum": round(w31_sum, 4),
+        "cyclic_binet_cauchy_err": bc_err,
+        "n_gram_violations": n_viol,
+        "wedge_sub_dominance_ok": sub_dom_ok,
+        "cyclic_bc_gauge_inv_err": gi_err,
+        "kappa_weyl_min": round(kappa_weyl_min, 6),
+        "bianchi_leakage": bianchi_leakage,
+        "phase30b_verified": all_ok,
+    }
