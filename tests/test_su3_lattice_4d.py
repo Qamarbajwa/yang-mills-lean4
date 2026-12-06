@@ -2274,3 +2274,20 @@ def test_108_phase29d_multiscale_two_config_ginibre_replica_quartet26_capstone_4
     assert res["stage1to7_lyapunov_strictly_contracting"] is True
     assert res["stage1to7_lyapunov_tele_err"] <= 1e-15
     assert all(r["quartet26_scale_verified"] for r in res["scale_rows"])
+
+
+def test_109_phase30a_three_config_replica_triangle_and_centroid_variance_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase30a_three_config_replica_triangle_and_centroid_variance_4d,
+    )
+
+    res = measure_phase30a_three_config_replica_triangle_and_centroid_variance_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=6, seed=10901
+    )
+    assert res["phase30a_verified"] is True
+    assert res["triangle_coercivity_val"] >= 0.0
+    assert res["triangle_identity_err"] <= 1e-14
+    assert res["centroid_identity_err"] <= 1e-14
+    assert res["three_replica_gauge_inv_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
