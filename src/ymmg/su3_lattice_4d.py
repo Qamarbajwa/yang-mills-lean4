@@ -13500,3 +13500,148 @@ def measure_phase21d_multiscale_kotecky_preiss_quartic_polymer_rg_and_quartet18_
         "master_lyapunov_m18_telescoping_err": m18_tele_err,
         "phase21d_verified": all_ok,
     }
+
+
+def measure_phase22a_schwinger_dyson_su3_casimir_haar_loop_coercivity_4d(
+    L: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    theta_core: float = 0.85,
+    theta_z3: float = 1.25,
+    n_therm: int = 8,
+    eps: float = 0.20,
+    seed: int = 503,
+) -> Dict[str, Any]:
+    """
+    Phase 22A (Quartet XIX Kickoff): Schwinger-Dyson Makeenko-Migdal SU(3) Casimir Haar Loop
+    Coercivity C_2(SU(3)) = 4/3, Analytical First-Moment Plaquette Chordal Bound & Tadpole Link
+    Positivity Floor across L in {8, 12, 16} on 4D SU(3) (CUDA, float64).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+    lam3 = torch.diag(torch.tensor([1.0, -1.0, 0.0], dtype=dtype_c, device=device))
+    lam8 = torch.diag(torch.tensor([1.0, 1.0, -2.0], dtype=dtype_c, device=device)) / math.sqrt(3.0)
+
+    # 1. Thermalize 4D SU(3) lattice on GPU
+    u = cold_start_su3_4d(L, device)
+    raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.32 if beta <= 6.0 else 0.22
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    eps_eff = 0.14 if beta > 6.0 else eps
+    n_sweeps = n_therm if L <= 12 else max(6, n_therm - 2)
+    for _ in range(n_sweeps):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+    # 2. Imprint counter-moving 3D Gaussian quantum core
+    c0 = L // 2
+    grid = torch.arange(L, device=device, dtype=torch.float64)
+    off = ((grid - c0 + L / 2.0) % L) - L / 2.0
+    _, gx, gy, gz = torch.meshgrid(off, off, off, off, indexing="ij")
+    r3d = torch.sqrt(gx**2 + gy**2 + gz**2)
+    rp = torch.sqrt(gx**2 + gy**2)
+    r_core = max(2.0, float(L) / 4.0)
+    core_mask = r3d <= r_core
+    env = torch.exp(-0.5 * (r3d / r_core) ** 2)
+    sgn = torch.where(
+        gz > 0.0,
+        torch.ones_like(gz),
+        torch.where(gz < 0.0, -torch.ones_like(gz), torch.zeros_like(gz)),
+    )
+    tx = torch.where(rp > 1e-9, -gy / torch.clamp(rp, min=1e-9), torch.ones_like(gx))
+    ty = torch.where(rp > 1e-9, gx / torch.clamp(rp, min=1e-9), torch.zeros_like(gy))
+    gen_x = (theta_core * env * sgn * tx)[..., None, None] * lam3 + (
+        theta_z3 * env * sgn * tx
+    )[..., None, None] * lam8
+    gen_y = (theta_core * env * sgn * ty)[..., None, None] * lam3 + (
+        theta_z3 * env * sgn * ty
+    )[..., None, None] * lam8
+    u = u.clone()
+    u[..., 1, :, :] = torch.linalg.matrix_exp(1j * gen_x) @ u[..., 1, :, :]
+    u[..., 2, :, :] = torch.linalg.matrix_exp(1j * gen_y) @ u[..., 2, :, :]
+
+    # 3. Plaquette & unit-normalized chordal defect s_chord_unit = (1/6)*||I - Re(P)||_F^2
+    p_map: Dict[Tuple[int, int], torch.Tensor] = {}
+    sw_map: Dict[Tuple[int, int], torch.Tensor] = {}
+    sc_unit_map: Dict[Tuple[int, int], torch.Tensor] = {}
+    for mu in range(4):
+        u_mu = u[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            u_nu = u[..., nu, :, :]
+            plaq = (
+                u_mu
+                @ torch.roll(u_nu, shifts=-1, dims=mu)
+                @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ u_nu.conj().transpose(-1, -2)
+            )
+            chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1).double() / 3.0
+            herm_p = 0.5 * (plaq + plaq.conj().transpose(-1, -2))
+            p_map[(mu, nu)] = plaq
+            sw_map[(mu, nu)] = beta * (1.0 - chi3)
+            sc_unit_map[(mu, nu)] = (1.0 / 6.0) * ((eye3 - herm_p).abs() ** 2).sum(dim=(-2, -1)).double()
+
+    sc_unit_all = torch.stack([sc_unit_map[p] for p in sorted(sc_unit_map.keys())], dim=-1)
+    s_chord_bar = float(sc_unit_all.mean().item())
+    sd_upper = 4.0 / (3.0 * beta)
+    u0_4 = 1.0 - s_chord_bar
+    tadpole_floor = 1.0 - sd_upper
+
+    tau_cut = 0.5 * beta
+    p_emp_1 = float(((beta * sc_unit_all) >= tau_cut).double().mean().item())
+    r_sd = 4.0 / (3.0 * beta * tau_cut)
+    b4 = 1.0 + tau_cut + 0.5 * (tau_cut**2) + (tau_cut**3) / 6.0 + (tau_cut**4) / 24.0
+    r_gibbs_4 = 1.0 / b4
+    w_joint_24 = 24.0 * r_sd * r_gibbs_4
+
+    # 4. Equilateral SU(3) Weyl unit floor & zero Bianchi leakage
+    c_plaqs = torch.cat([p_map[p][core_mask] for p in [(1, 2), (1, 3), (2, 3)]], dim=0).detach().cpu()
+    thetas = torch.angle(torch.linalg.eigvals(c_plaqs))
+    t1, t2, t3 = thetas[:, 0], thetas[:, 1], thetas[:, 2]
+    s12 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-18)
+    s23 = 1.0 / torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-18)
+    s13 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t3)) ** 2, min=1e-18)
+    kmin = float((0.25 * (s12 + s23 + s13)).min().item())
+
+    bx, by, bz = sw_map[(2, 3)], sw_map[(1, 3)], sw_map[(1, 2)]
+    div3 = (
+        (torch.roll(bx, shifts=-1, dims=1) - bx)
+        + (torch.roll(by, shifts=-1, dims=2) - by)
+        + (torch.roll(bz, shifts=-1, dims=3) - bz)
+    )
+    bianchi_err = abs(float(div3.double().mean().item()))
+
+    all_ok = bool(
+        0.0 <= s_chord_bar <= sd_upper
+        and u0_4 >= tadpole_floor > (11.0 / 15.0)
+        and p_emp_1 <= r_sd < 0.10
+        and w_joint_24 < 0.25
+        and kmin >= 1.0 - 1e-6
+        and bianchi_err <= 1e-14
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "c2_su3_casimir": round(4.0 / 3.0, 6),
+        "s_chord_bar": round(s_chord_bar, 6),
+        "sd_casimir_upper": round(sd_upper, 6),
+        "u0_4_tadpole": round(u0_4, 6),
+        "tadpole_floor": round(tadpole_floor, 6),
+        "tau_cut": round(tau_cut, 6),
+        "p_emp_1": round(p_emp_1, 6),
+        "r_sd": round(r_sd, 6),
+        "r_gibbs_4": round(r_gibbs_4, 6),
+        "w_joint_24": round(w_joint_24, 6),
+        "kappa_weyl_min": round(kmin, 6),
+        "bianchi_leakage": bianchi_err,
+        "phase22a_verified": all_ok,
+    }

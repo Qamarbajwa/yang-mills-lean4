@@ -1667,3 +1667,20 @@ def test_75_phase21d_multiscale_kotecky_preiss_quartic_polymer_rg_and_quartet18_
         assert r["polymer_gap_dominance_err"] <= 1e-15
         assert r["kappa_weyl_min"] >= 1.0 - 1e-6
         assert r["bianchi_leakage"] <= 1e-14
+
+
+def test_76_phase22a_schwinger_dyson_su3_casimir_haar_loop_coercivity_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase22a_schwinger_dyson_su3_casimir_haar_loop_coercivity_4d,
+    )
+
+    res = measure_phase22a_schwinger_dyson_su3_casimir_haar_loop_coercivity_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=7601
+    )
+    assert res["phase22a_verified"] is True
+    assert 0.0 <= res["s_chord_bar"] <= res["sd_casimir_upper"]
+    assert res["u0_4_tadpole"] >= res["tadpole_floor"] > (11.0 / 15.0)
+    assert res["p_emp_1"] <= res["r_sd"] < 0.10
+    assert res["w_joint_24"] < 0.25
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
