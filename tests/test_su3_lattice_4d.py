@@ -2135,3 +2135,20 @@ def test_100_landmark_five_stage_tier2_roadmap_master_concordance_4d() -> None:
         assert r["n_viol_kl_k"] == 0
         assert r["h_zwanziger_min_k"] >= r["kappa_weyl_min_k"] >= 1.0 - 1e-6
         assert r["bianchi_leakage_k"] <= 1e-14
+
+
+def test_101_phase28a_global_finset_sum_six_plane_wilson_action_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase28a_global_finset_sum_six_plane_wilson_action_4d,
+    )
+
+    res = measure_phase28a_global_finset_sum_six_plane_wilson_action_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=10101
+    )
+    assert res["phase28a_verified"] is True
+    assert 0.0 <= res["s_eq_global"] <= res["s_b_global"] <= res["s_6_global"]
+    assert res["global_partition_err"] <= 1e-14
+    assert res["global_parallelogram_err"] <= 1e-14
+    assert res["global_s6_gauge_inv_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
