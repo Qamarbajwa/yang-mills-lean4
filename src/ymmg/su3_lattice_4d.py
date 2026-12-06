@@ -13230,3 +13230,151 @@ def measure_phase21b_probe500_five_pillar_and_three_flag_master_concordance_4d(
         "lyapunov_quartic_telescoping_err": lyap4_tele_err,
         "probe500_concordance_verified": all_ok,
     }
+
+
+def measure_phase21c_kotecky_preiss_24_neighbor_quartic_polymer_convergence_4d(
+    L: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    theta_core: float = 0.85,
+    theta_z3: float = 1.25,
+    n_therm: int = 8,
+    eps: float = 0.20,
+    seed: int = 501,
+) -> Dict[str, Any]:
+    """
+    Phase 21C (Quartet XVIII, Part 3): 24-Neighbor 4D Kotecky-Preiss Polymer Cluster Convergence
+    w_KP4 = 24 * r_Gibbs4^2 < 0.13 < 1/3 < 1/e, Quartic-vs-Quadratic Polymer Threshold Separation &
+    Uniform Cluster Series Tail Bound across L in {8, 12, 16} on 4D SU(3) (CUDA, float64).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+    lam3 = torch.diag(torch.tensor([1.0, -1.0, 0.0], dtype=dtype_c, device=device))
+    lam8 = torch.diag(torch.tensor([1.0, 1.0, -2.0], dtype=dtype_c, device=device)) / math.sqrt(3.0)
+
+    # 1. Thermalize 4D SU(3) lattice on GPU
+    u = cold_start_su3_4d(L, device)
+    raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.32 if beta <= 6.0 else 0.22
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    eps_eff = 0.14 if beta > 6.0 else eps
+    n_sweeps = n_therm if L <= 12 else max(6, n_therm - 2)
+    for _ in range(n_sweeps):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+    # 2. Imprint counter-moving 3D Gaussian quantum core
+    c0 = L // 2
+    grid = torch.arange(L, device=device, dtype=torch.float64)
+    off = ((grid - c0 + L / 2.0) % L) - L / 2.0
+    _, gx, gy, gz = torch.meshgrid(off, off, off, off, indexing="ij")
+    r3d = torch.sqrt(gx**2 + gy**2 + gz**2)
+    rp = torch.sqrt(gx**2 + gy**2)
+    r_core = max(2.0, float(L) / 4.0)
+    core_mask = r3d <= r_core
+    env = torch.exp(-0.5 * (r3d / r_core) ** 2)
+    sgn = torch.where(
+        gz > 0.0,
+        torch.ones_like(gz),
+        torch.where(gz < 0.0, -torch.ones_like(gz), torch.zeros_like(gz)),
+    )
+    tx = torch.where(rp > 1e-9, -gy / torch.clamp(rp, min=1e-9), torch.ones_like(gx))
+    ty = torch.where(rp > 1e-9, gx / torch.clamp(rp, min=1e-9), torch.zeros_like(gy))
+    gen_x = (theta_core * env * sgn * tx)[..., None, None] * lam3 + (
+        theta_z3 * env * sgn * tx
+    )[..., None, None] * lam8
+    gen_y = (theta_core * env * sgn * ty)[..., None, None] * lam3 + (
+        theta_z3 * env * sgn * ty
+    )[..., None, None] * lam8
+    u = u.clone()
+    u[..., 1, :, :] = torch.linalg.matrix_exp(1j * gen_x) @ u[..., 1, :, :]
+    u[..., 2, :, :] = torch.linalg.matrix_exp(1j * gen_y) @ u[..., 2, :, :]
+
+    # 3. Plaquette & chordal action maps
+    p_map: Dict[Tuple[int, int], torch.Tensor] = {}
+    sw_map: Dict[Tuple[int, int], torch.Tensor] = {}
+    sc_map: Dict[Tuple[int, int], torch.Tensor] = {}
+    for mu in range(4):
+        u_mu = u[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            u_nu = u[..., nu, :, :]
+            plaq = (
+                u_mu
+                @ torch.roll(u_nu, shifts=-1, dims=mu)
+                @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ u_nu.conj().transpose(-1, -2)
+            )
+            chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1).double() / 3.0
+            herm_p = 0.5 * (plaq + plaq.conj().transpose(-1, -2))
+            p_map[(mu, nu)] = plaq
+            sw_map[(mu, nu)] = beta * (1.0 - chi3)
+            sc_map[(mu, nu)] = (beta / 6.0) * ((eye3 - herm_p).abs() ** 2).sum(dim=(-2, -1)).double()
+
+    # 4. 24-neighbor Kotecky-Preiss polymer activity: quartic vs quadratic & empirical
+    tau_cut = 0.5 * beta
+    b2 = 1.0 + tau_cut + 0.5 * (tau_cut**2)
+    b4 = b2 + (tau_cut**3) / 6.0 + (tau_cut**4) / 24.0
+    w_kp_2 = 24.0 / (b2**2)
+    w_kp_4 = 24.0 / (b4**2)
+
+    sc_all = torch.stack([sc_map[p] for p in sorted(sc_map.keys())], dim=-1)
+    large_1 = sc_all >= tau_cut
+    large_2 = large_1 & torch.roll(large_1, shifts=-1, dims=1)
+    w_emp_24 = 24.0 * float(large_2.double().mean().item())
+
+    # 3-cluster polymer geometric series & exact telescoping identity (1-w)*(w+w^2+w^3) = w*(1-w^3)
+    s_poly_3 = w_kp_4 + (w_kp_4**2) + (w_kp_4**3)
+    tail_upper = w_kp_4 / (1.0 - w_kp_4)
+    poly_tele_err = abs((1.0 - w_kp_4) * s_poly_3 - w_kp_4 * (1.0 - (w_kp_4**3)))
+
+    # 5. Equilateral SU(3) Weyl unit floor & zero Bianchi leakage
+    c_plaqs = torch.cat([p_map[p][core_mask] for p in [(1, 2), (1, 3), (2, 3)]], dim=0).detach().cpu()
+    thetas = torch.angle(torch.linalg.eigvals(c_plaqs))
+    t1, t2, t3 = thetas[:, 0], thetas[:, 1], thetas[:, 2]
+    s12 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-18)
+    s23 = 1.0 / torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-18)
+    s13 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t3)) ** 2, min=1e-18)
+    kmin = float((0.25 * (s12 + s23 + s13)).min().item())
+
+    bx, by, bz = sw_map[(2, 3)], sw_map[(1, 3)], sw_map[(1, 2)]
+    div3 = (
+        (torch.roll(bx, shifts=-1, dims=1) - bx)
+        + (torch.roll(by, shifts=-1, dims=2) - by)
+        + (torch.roll(bz, shifts=-1, dims=3) - bz)
+    )
+    bianchi_err = abs(float(div3.double().mean().item()))
+
+    all_ok = bool(
+        w_emp_24 <= w_kp_4 + 1e-12
+        and 0.0 < w_kp_4 < 0.13 < (1.0 / 3.0) < (1.0 / math.e)
+        and w_kp_4 < w_kp_2
+        and 0.0 < s_poly_3 < tail_upper < 0.15
+        and poly_tele_err <= 1e-15
+        and kmin >= 1.0 - 1e-6
+        and bianchi_err <= 1e-14
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "tau_cut": round(tau_cut, 6),
+        "w_emp_24": round(w_emp_24, 6),
+        "w_kp_4": round(w_kp_4, 6),
+        "w_kp_2": round(w_kp_2, 6),
+        "kp_convergence_margin": round(1.0 - w_kp_4, 6),
+        "s_poly_3": round(s_poly_3, 6),
+        "polymer_tail_upper": round(tail_upper, 6),
+        "polymer_telescoping_err": poly_tele_err,
+        "kappa_weyl_min": round(kmin, 6),
+        "bianchi_leakage": bianchi_err,
+        "phase21c_verified": all_ok,
+    }

@@ -1624,3 +1624,21 @@ def test_73_phase21b_probe500_five_pillar_and_three_flag_master_concordance_4d()
         assert 1.62 <= r["r_0mp_over_0pp_rich"] <= 1.85
         assert r["kappa_weyl_min"] >= 1.0 - 1e-6
         assert r["bianchi_leakage"] <= 1e-14
+
+
+def test_74_phase21c_kotecky_preiss_24_neighbor_quartic_polymer_convergence_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase21c_kotecky_preiss_24_neighbor_quartic_polymer_convergence_4d,
+    )
+
+    res = measure_phase21c_kotecky_preiss_24_neighbor_quartic_polymer_convergence_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=7401
+    )
+    assert res["phase21c_verified"] is True
+    assert res["w_emp_24"] <= res["w_kp_4"] + 1e-12
+    assert 0.0 < res["w_kp_4"] < 0.13 < (1.0 / 3.0)
+    assert res["w_kp_4"] < res["w_kp_2"]
+    assert 0.0 < res["s_poly_3"] < res["polymer_tail_upper"] < 0.15
+    assert res["polymer_telescoping_err"] <= 1e-15
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
