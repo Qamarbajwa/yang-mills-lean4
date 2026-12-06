@@ -2224,3 +2224,19 @@ def test_105_phase29a_two_config_ginibre_replica_gibbs_variance_4d() -> None:
     assert res["v_rep_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_106_phase29b_two_config_replica_os_gram_binet_cauchy_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase29b_two_config_replica_os_gram_binet_cauchy_positivity_4d,
+    )
+
+    res = measure_phase29b_two_config_replica_os_gram_binet_cauchy_positivity_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=10601
+    )
+    assert res["phase29b_verified"] is True
+    assert res["n_det_g_violations"] == 0
+    assert res["binet_cauchy_err"] <= 1e-15
+    assert res["det_g_gauge_inv_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14

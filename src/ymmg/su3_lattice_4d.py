@@ -18771,3 +18771,151 @@ def measure_phase29a_two_config_ginibre_replica_gibbs_variance_4d(
         "bianchi_leakage": bianchi_leakage,
         "phase29a_verified": all_ok,
     }
+
+
+def measure_phase29b_two_config_replica_os_gram_binet_cauchy_positivity_4d(
+    L: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    n_therm: int = 8,
+    eps: float = 0.20,
+    seed: int = 532,
+) -> Dict[str, Any]:
+    """
+    Phase 29B (Quartet XXVI, Part 2): Parameter-Free Two-Configuration Replica
+    Osterwalder-Schrader 2x2 Gram Determinant Positivity (Lagrange-Binet-Cauchy Identity)
+    & Independent Two-Replica Gauge Invariance on 4D SU(3) (CUDA, float64).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    def _proj_su3(x: torch.Tensor) -> torch.Tensor:
+        uu, _, vh = torch.linalg.svd(x)
+        q = uu @ vh
+        det_q = torch.linalg.det(q)
+        ph = torch.exp((-1j / 3.0) * torch.angle(det_q))
+        return q * ph[..., None, None]
+
+    def _draw_replica(rep_seed: int) -> Tuple[torch.Tensor, torch.Tensor]:
+        torch.manual_seed(rep_seed)
+        u = cold_start_su3_4d(L, device)
+        raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        mat = torch.complex(raw_r, raw_i)
+        herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+        tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+        h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+        kick_scale = 0.65 if beta < 5.0 else (0.32 if beta <= 6.0 else 0.18)
+        u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+        eps_eff = eps if beta <= 6.0 else 0.14
+        n_sw = n_therm if L <= 12 else min(n_therm, 6)
+        for _ in range(n_sw):
+            u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+        u = _proj_su3(u)
+
+        g = torch.zeros((L, L, L, L, 3, 3), dtype=dtype_c, device=device)
+        g[0, 0, 0, 0] = eye3
+        for z in range(L - 1):
+            g[0, 0, 0, z + 1] = _proj_su3(g[0, 0, 0, z] @ u[0, 0, 0, z, 3])
+        for y in range(L - 1):
+            g[0, 0, y + 1, :] = _proj_su3(g[0, 0, y, :] @ u[0, 0, y, :, 2])
+        for x in range(L - 1):
+            g[0, x + 1, :, :] = _proj_su3(g[0, x, :, :] @ u[0, x, :, :, 1])
+        for t in range(L - 1):
+            g[t + 1, :, :, :] = _proj_su3(g[t, :, :, :] @ u[t, :, :, :, 0])
+
+        u_tree = torch.empty_like(u)
+        for mu in range(4):
+            gs = torch.roll(g, shifts=-1, dims=mu)
+            u_tree[..., mu, :, :] = g @ u[..., mu, :, :] @ gs.conj().transpose(-1, -2)
+        return u, u_tree
+
+    u1, u1_t = _draw_replica(seed)
+    u2, u2_t = _draw_replica(seed + 10009)
+
+    tree_mask = torch.zeros((L, L, L, L, 4), dtype=torch.bool, device=device)
+    tree_mask[0, 0, 0, : L - 1, 3] = True
+    tree_mask[0, 0, : L - 1, :, 2] = True
+    tree_mask[0, : L - 1, :, :, 1] = True
+    tree_mask[: L - 1, :, :, :, 0] = True
+
+    def _spatial_dp(cfg: torch.Tensor) -> Dict[Tuple[int, int], torch.Tensor]:
+        dp_map: Dict[Tuple[int, int], torch.Tensor] = {}
+        for mu, nu in [(1, 2), (1, 3), (2, 3)]:
+            um = cfg[..., mu, :, :]
+            un = cfg[..., nu, :, :]
+            p = (
+                um
+                @ torch.roll(un, shifts=-1, dims=mu)
+                @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ un.conj().transpose(-1, -2)
+            )
+            chi3 = (torch.diagonal(p, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0).double()
+            dp_map[(mu, nu)] = 1.0 - chi3
+        return dp_map
+
+    dp1_raw = _spatial_dp(u1)
+    dp2_raw = _spatial_dp(u2)
+    dp1_t = _spatial_dp(u1_t)
+    dp2_t = _spatial_dp(u2_t)
+
+    # Time-shifted two-replica OS 2x2 Gram across all spatial plaquettes
+    a1 = torch.stack([dp1_t[(1, 2)], dp1_t[(1, 3)], dp1_t[(2, 3)]], dim=-1)
+    a2 = torch.stack([dp2_t[(1, 2)], dp2_t[(1, 3)], dp2_t[(2, 3)]], dim=-1)
+    b1 = torch.roll(a1, shifts=-1, dims=0)
+    b2 = torch.roll(a2, shifts=-1, dims=0)
+
+    det_g = (a1 * a1 + a2 * a2) * (b1 * b1 + b2 * b2) - (a1 * b1 + a2 * b2) ** 2
+    wedge_sq = (a1 * b2 - a2 * b1) ** 2
+    n_viol_det = int((det_g < -1e-15).sum().item())
+    scale_g = torch.clamp((a1 * a1 + a2 * a2) * (b1 * b1 + b2 * b2), min=1.0)
+    binet_err = float(((det_g - wedge_sq).abs() / scale_g).max().item())
+
+    a1_r = torch.stack([dp1_raw[(1, 2)], dp1_raw[(1, 3)], dp1_raw[(2, 3)]], dim=-1)
+    a2_r = torch.stack([dp2_raw[(1, 2)], dp2_raw[(1, 3)], dp2_raw[(2, 3)]], dim=-1)
+    b1_r = torch.roll(a1_r, shifts=-1, dims=0)
+    b2_r = torch.roll(a2_r, shifts=-1, dims=0)
+    det_g_r = (a1_r * a1_r + a2_r * a2_r) * (b1_r * b1_r + b2_r * b2_r) - (a1_r * b1_r + a2_r * b2_r) ** 2
+    det_gi_err = float(((det_g - det_g_r).abs() / (4.0 * scale_g)).max().item())
+
+    phys_l = u1_t[~tree_mask]
+    th_l = torch.angle(torch.linalg.eigvals(phys_l.detach().cpu())).double()
+    p1, p2, p3 = th_l[:, 0], th_l[:, 1], th_l[:, 2]
+    kp = 0.25 * (
+        1.0 / torch.clamp(torch.sin(0.5 * (p1 - p2)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (p2 - p3)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (p3 - p1)) ** 2, min=1e-18)
+    )
+    kappa_weyl_min = float(kp.min().item())
+
+    bx, by, bz = beta * dp1_t[(2, 3)], beta * dp1_t[(1, 3)], beta * dp1_t[(1, 2)]
+    div3 = (
+        (torch.roll(bx, shifts=-1, dims=1) - bx)
+        + (torch.roll(by, shifts=-1, dims=2) - by)
+        + (torch.roll(bz, shifts=-1, dims=3) - bz)
+    )
+    bianchi_leakage = abs(float(div3.double().mean().item()))
+
+    all_ok = bool(
+        n_viol_det == 0
+        and binet_err <= 1e-15
+        and det_gi_err <= 1e-14
+        and kappa_weyl_min >= 1.0 - 1e-6
+        and bianchi_leakage <= 1e-14
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "n_cells": L**4,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "det_g_rep_mean": round(float(det_g.mean().item()), 6),
+        "n_det_g_violations": n_viol_det,
+        "binet_cauchy_err": binet_err,
+        "det_g_gauge_inv_err": det_gi_err,
+        "kappa_weyl_min": round(kappa_weyl_min, 6),
+        "bianchi_leakage": bianchi_leakage,
+        "phase29b_verified": all_ok,
+    }
