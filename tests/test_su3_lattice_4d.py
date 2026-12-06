@@ -2240,3 +2240,19 @@ def test_106_phase29b_two_config_replica_os_gram_binet_cauchy_4d() -> None:
     assert res["det_g_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_107_phase29c_two_config_replica_bogomolnyi_glueball_distance_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase29c_two_config_replica_bogomolnyi_and_glueball_distance_4d,
+    )
+
+    res = measure_phase29c_two_config_replica_bogomolnyi_and_glueball_distance_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=10701
+    )
+    assert res["phase29c_verified"] is True
+    assert res["rel_bogomolnyi_margin"] >= 0.0
+    assert res["rel_lagrange_gram_err"] <= 1e-14
+    assert res["rel_gauge_inv_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
