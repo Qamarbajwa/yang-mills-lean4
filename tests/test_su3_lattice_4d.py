@@ -1943,3 +1943,27 @@ def test_90_phase25c_os2_to_os4_reflection_positivity_and_physical_clustering_4d
     assert res["continuum_gap_stability_margin"] >= 0.40 - 1e-12
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_91_phase25d_os_to_wightman_reconstruction_quartet22_grand_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase25d_os_to_wightman_reconstruction_and_quartet22_grand_capstone_4d,
+    )
+
+    res = measure_phase25d_os_to_wightman_reconstruction_and_quartet22_grand_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=6, seed=9101
+    )
+    assert res["phase25d_verified"] is True
+    assert res["m20_monotone_contracted"] is True
+    assert res["m21_monotone_contracted"] is True
+    assert res["m22_monotone_contracted"] is True
+    assert res["grand_lyapunov_monotone_contracted"] is True
+    assert res["grand_lyapunov_tele_err"] <= 1e-15
+    for r in res["scale_rows"]:
+        assert r["quartet22_scale_verified"] is True
+        assert r["os0_prime_ok"] is True
+        assert r["os2_rp_ok"] is True
+        assert r["os3_err"] <= 1e-15
+        assert r["poincare_dispersion_err"] <= 1e-15
+        assert r["h_zwanziger_min_k"] >= r["kappa_weyl_min_k"] >= 1.0 - 1e-6
+        assert r["bianchi_leakage_k"] <= 1e-14
