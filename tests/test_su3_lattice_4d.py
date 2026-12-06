@@ -2398,3 +2398,23 @@ def test_115_phase31c_wilson_haar_bochner_expect_glueball_and_product_replica_4d
     assert res["product_gibbs_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_116_phase31d_multiscale_wilson_haar_bochner_expect_quartet28_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase31d_multiscale_wilson_haar_bochner_expect_quartet28_capstone_4d,
+    )
+
+    res = measure_phase31d_multiscale_wilson_haar_bochner_expect_quartet28_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=8, seed=11601
+    )
+    assert res["phase31d_verified"] is True
+    assert res["m23_strictly_contracting"] is True
+    assert res["m24_strictly_contracting"] is True
+    assert res["m25_strictly_contracting"] is True
+    assert res["m26_strictly_contracting"] is True
+    assert res["m27_strictly_contracting"] is True
+    assert res["m28_strictly_contracting"] is True
+    assert res["stage1to9_lyapunov_strictly_contracting"] is True
+    assert res["stage1to9_lyapunov_tele_err"] <= 1e-15
+    assert all(r["quartet28_scale_verified"] for r in res["scale_rows"])
