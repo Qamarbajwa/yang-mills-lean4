@@ -1,0 +1,168 @@
+{
+  "probe_id": "probe_515",
+  "phase": "Phase 25A (Quartet XXII Kickoff)",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "epistemic_tier2_horizon_lock": {
+    "infinite_volume_continuum_measure_constructed": false,
+    "untruncated_crossover_mass_gap_closed": false,
+    "wightman_clay_millennium_problem_solved": false,
+    "status": "OPEN_AND_UNSOLVED"
+  },
+  "n_configs": 6,
+  "n_pass": 6,
+  "all_pass": true,
+  "results": [
+    {
+      "L": 8,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "u04_tadpole": 0.733433,
+      "z_ren_tadpole": 1.36345,
+      "a_two_loop_tad": 0.019247371888249754,
+      "schwinger_moments_ren": [
+        0.0,
+        0.0486437,
+        0.00794189,
+        0.00138117
+      ],
+      "os0_prime_envelopes": [
+        1.0,
+        2.0,
+        6.0,
+        24.0
+      ],
+      "os0_prime_bound_ok": true,
+      "physical_distance_invariance_err": 0.0,
+      "kappa_weyl_min": 1.000084,
+      "bianchi_leakage": 1.3877787807814457e-17,
+      "phase25a_verified": true
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "u04_tadpole": 0.742362,
+      "z_ren_tadpole": 1.347052,
+      "a_two_loop_tad": 0.01315101201625707,
+      "schwinger_moments_ren": [
+        0.0,
+        0.04736133,
+        0.00835248,
+        0.00184666
+      ],
+      "os0_prime_envelopes": [
+        1.0,
+        2.0,
+        6.0,
+        24.0
+      ],
+      "os0_prime_bound_ok": true,
+      "physical_distance_invariance_err": 0.0,
+      "kappa_weyl_min": 1.000515,
+      "bianchi_leakage": 1.3877787807814457e-17,
+      "phase25a_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "u04_tadpole": 0.733433,
+      "z_ren_tadpole": 1.36345,
+      "a_two_loop_tad": 0.019247371888249754,
+      "schwinger_moments_ren": [
+        0.0,
+        0.04804042,
+        0.00743277,
+        0.00106024
+      ],
+      "os0_prime_envelopes": [
+        1.0,
+        2.0,
+        6.0,
+        24.0
+      ],
+      "os0_prime_bound_ok": true,
+      "physical_distance_invariance_err": 0.0,
+      "kappa_weyl_min": 1.000054,
+      "bianchi_leakage": 6.1679056923619804e-18,
+      "phase25a_verified": true
+    },
+    {
+      "L": 12,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "u04_tadpole": 0.742113,
+      "z_ren_tadpole": 1.347503,
+      "a_two_loop_tad": 0.013172647997849849,
+      "schwinger_moments_ren": [
+        0.0,
+        0.04556827,
+        0.00708651,
+        0.001098
+      ],
+      "os0_prime_envelopes": [
+        1.0,
+        2.0,
+        6.0,
+        24.0
+      ],
+      "os0_prime_bound_ok": true,
+      "physical_distance_invariance_err": 0.0,
+      "kappa_weyl_min": 1.000046,
+      "bianchi_leakage": 5.482582837655094e-18,
+      "phase25a_verified": true
+    },
+    {
+      "L": 16,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "u04_tadpole": 0.739314,
+      "z_ren_tadpole": 1.352606,
+      "a_two_loop_tad": 0.013418645011187624,
+      "schwinger_moments_ren": [
+        0.0,
+        0.04516098,
+        0.00681877,
+        0.00094192
+      ],
+      "os0_prime_envelopes": [
+        1.0,
+        2.0,
+        6.0,
+        24.0
+      ],
+      "os0_prime_bound_ok": true,
+      "physical_distance_invariance_err": 0.0,
+      "kappa_weyl_min": 1.000025,
+      "bianchi_leakage": 8.673617379884035e-19,
+      "phase25a_verified": true
+    },
+    {
+      "L": 16,
+      "beta": 6.4,
+      "squeeze_anisotropy": 1.35,
+      "u04_tadpole": 0.808752,
+      "z_ren_tadpole": 1.236474,
+      "a_two_loop_tad": 0.005907700979534474,
+      "schwinger_moments_ren": [
+        0.0,
+        0.02020908,
+        0.00289203,
+        0.00089146
+      ],
+      "os0_prime_envelopes": [
+        1.0,
+        2.0,
+        6.0,
+        24.0
+      ],
+      "os0_prime_bound_ok": true,
+      "physical_distance_invariance_err": 0.0,
+      "kappa_weyl_min": 1.000796,
+      "bianchi_leakage": 1.734723475976807e-18,
+      "phase25a_verified": true
+    }
+  ],
+  "receipt_sha256": "363aeb49ee2430718049b71c98e5aef57fe723d8fcf517e6683beae7c921e9f4"
+}

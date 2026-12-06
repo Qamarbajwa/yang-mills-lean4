@@ -1892,3 +1892,19 @@ def test_87_phase24d_crossover_to_strong_coupling_quartet21_capstone_4d() -> Non
         assert r["delta_cross_unif_k"] >= 0.60 - 1e-12
         assert r["chi_small_emp_k"] >= r["chi_small_floor_k"] > 0.99
         assert r["h_bakry_emery_k"] > 0.75
+
+
+def test_88_phase25a_asymptotic_freedom_os0_prime_schwinger_bounds_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase25a_asymptotic_freedom_os0_prime_schwinger_bounds_4d,
+    )
+
+    res = measure_phase25a_asymptotic_freedom_os0_prime_schwinger_bounds_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=8801
+    )
+    assert res["phase25a_verified"] is True
+    assert 1.0 <= res["z_ren_tadpole"] <= (15.0 / 11.0) + 1e-12
+    assert res["os0_prime_bound_ok"] is True
+    assert res["physical_distance_invariance_err"] <= 1e-15
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
