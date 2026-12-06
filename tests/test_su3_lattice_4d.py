@@ -2345,3 +2345,20 @@ def test_112_phase30d_multiscale_multi_replica_lebowitz_quartet27_capstone_4d() 
     assert res["stage1to8_lyapunov_strictly_contracting"] is True
     assert res["stage1to8_lyapunov_tele_err"] <= 1e-15
     assert all(r["quartet27_scale_verified"] for r in res["scale_rows"])
+
+
+def test_113_phase31a_wilson_haar_bochner_expect_six_plane_coercivity_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase31a_wilson_haar_bochner_expect_six_plane_coercivity_4d,
+    )
+
+    res = measure_phase31a_wilson_haar_bochner_expect_six_plane_coercivity_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=4, n_ens=3, seed=11301
+    )
+    assert res["phase31a_verified"] is True
+    assert 0.0 <= res["e_haar_s_eq"] <= res["e_haar_s_b"] <= res["e_haar_s_6"]
+    assert res["bochner_linearity_err"] <= 1e-14
+    assert res["boltzmann_parallelogram_err"] <= 1e-14
+    assert res["integrand_gauge_inv_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
