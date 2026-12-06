@@ -1740,3 +1740,21 @@ def test_79_phase22d_multiscale_schwinger_dyson_brascamp_lieb_quartet19_capstone
         assert 0.0 < r["df_bound_k"] < 0.01
         assert r["kappa_weyl_min"] >= 1.0 - 1e-6
         assert r["bianchi_leakage"] <= 1e-14
+
+
+def test_80_phase23a_maximal_tree_axial_gauge_gribov_free_zwanziger_coercivity_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase23a_maximal_tree_axial_gauge_gribov_free_quotient_and_zwanziger_coercivity_4d,
+    )
+
+    res = measure_phase23a_maximal_tree_axial_gauge_gribov_free_quotient_and_zwanziger_coercivity_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=8001
+    )
+    assert res["phase23a_verified"] is True
+    assert res["dof_partition_err"] == 0
+    assert res["n_tree_links"] == (8**4) - 1
+    assert res["n_phys_links"] == 3 * (8**4) + 1
+    assert res["tree_link_identity_err"] <= 1e-14
+    assert res["maximal_tree_gauge_invariance_err"] <= 1e-14
+    assert res["h_zwanziger_min"] >= res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
