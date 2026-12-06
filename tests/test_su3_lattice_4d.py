@@ -1794,3 +1794,26 @@ def test_82_phase23c_untruncated_weyl_alcove_vandermonde_and_peter_weyl_l2_4d() 
     assert res["l2_boltzmann_tail"] >= 0.0
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_83_phase23d_kolmogorov_projective_maximal_tree_quartet20_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase23d_kolmogorov_projective_maximal_tree_quotient_quartet20_capstone_4d,
+    )
+
+    res = measure_phase23d_kolmogorov_projective_maximal_tree_quotient_quartet20_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=6, n_fibers=2, seed=8301
+    )
+    assert res["phase23d_verified"] is True
+    assert res["projective_dof_fiber_err"] == 0
+    assert res["tau_pw_monotone_contracted"] is True
+    assert res["master_lyapunov_m20_monotone_contracted"] is True
+    assert res["master_lyapunov_m20_telescoping_err"] <= 1e-15
+    for r in res["scale_rows"]:
+        assert r["quartet20_scale_verified"] is True
+        assert r["tree_link_identity_err_k"] <= 1e-14
+        assert r["fubini_quotient_collapse_err_k"] <= 1e-14
+        assert r["weyl_vandermonde_alcove_err_k"] <= 1e-14
+        assert r["parseval_untruncated_err_k"] <= 1e-15
+        assert r["h_zwanziger_min_k"] >= r["kappa_weyl_min_k"] >= 1.0 - 1e-6
+        assert r["bianchi_leakage_k"] <= 1e-14

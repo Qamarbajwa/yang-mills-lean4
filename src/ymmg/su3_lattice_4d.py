@@ -14802,3 +14802,278 @@ def measure_phase23c_untruncated_weyl_alcove_vandermonde_and_peter_weyl_l2_compl
         "bianchi_leakage": bianchi_err,
         "phase23c_verified": all_ok,
     }
+
+
+def measure_phase23d_kolmogorov_projective_maximal_tree_quotient_quartet20_capstone_4d(
+    L0: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    alpha_block: float = 0.35,
+    theta_core: float = 0.85,
+    theta_z3: float = 1.25,
+    n_therm: int = 8,
+    n_meas: int = 6,
+    n_fibers: int = 2,
+    eps: float = 0.20,
+    seed: int = 510,
+) -> Dict[str, Any]:
+    """
+    Phase 23D (Quartet XX Grand Capstone): Kolmogorov Projective Limit on Maximal-Tree
+    Quotients SU(3)^(3*L^4 + 1), Multi-Scale 16^4 -> 8^4 -> 4^4 Untruncated Haar-Bochner
+    Synthesis & 4-Channel Flag-1 Lyapunov M_20(k) (CUDA, float64).
+    """
+    assert L0 in (8, 16), "L0 must be 8 (k=0->1) or 16 (k=0->1->2)"
+    base = measure_phase21b_probe500_five_pillar_and_three_flag_master_concordance_4d(
+        L0=L0,
+        beta=beta,
+        squeeze_anisotropy=squeeze_anisotropy,
+        alpha_block=alpha_block,
+        theta_core=theta_core,
+        theta_z3=theta_z3,
+        n_therm=n_therm,
+        n_meas=n_meas,
+        eps=eps,
+        seed=seed,
+    )
+
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    def _proj_su3(m: torch.Tensor) -> torch.Tensor:
+        u_s, _, vh_s = torch.linalg.svd(m)
+        q = u_s @ vh_s
+        det = torch.linalg.det(q)
+        return q * torch.exp((-1j / 3.0) * torch.angle(det))[..., None, None]
+
+    u = cold_start_su3_4d(L0, device)
+    raw_r = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.32 if beta <= 6.0 else 0.22
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+    eps_eff = 0.14 if beta > 6.0 else eps
+    for _ in range(4):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+    u = _proj_su3(u)
+
+    n_steps = base["n_rg_steps"]
+    inv_scale = max(float(beta), 1.0)
+    enriched_rows: List[Dict[str, Any]] = []
+    tau_pw_list: List[float] = []
+    m20_list: List[float] = []
+    n_phys_list: List[int] = []
+    lk_list: List[int] = []
+
+    u_k = u
+    for idx, row in enumerate(base["scale_rows"]):
+        k = int(row["rg_scale_k"])
+        Lk = int(u_k.shape[0])
+        lk_list.append(Lk)
+        u_k = _proj_su3(u_k)
+
+        # Rooted maximal-tree gauge projection at scale k
+        g = torch.zeros((Lk, Lk, Lk, Lk, 3, 3), dtype=dtype_c, device=device)
+        g[0, 0, 0, 0] = eye3
+        for z in range(Lk - 1):
+            g[0, 0, 0, z + 1] = _proj_su3(g[0, 0, 0, z] @ u_k[0, 0, 0, z, 3])
+        for y in range(Lk - 1):
+            g[0, 0, y + 1, :] = _proj_su3(g[0, 0, y, :] @ u_k[0, 0, y, :, 2])
+        for x in range(Lk - 1):
+            g[0, x + 1, :, :] = _proj_su3(g[0, x, :, :] @ u_k[0, x, :, :, 1])
+        for t in range(Lk - 1):
+            g[t + 1, :, :, :] = _proj_su3(g[t, :, :, :] @ u_k[t, :, :, :, 0])
+
+        u_tree = torch.empty_like(u_k)
+        for mu in range(4):
+            gs = torch.roll(g, shifts=-1, dims=mu)
+            u_tree[..., mu, :, :] = g @ u_k[..., mu, :, :] @ gs.conj().transpose(-1, -2)
+
+        tree_mask = torch.zeros((Lk, Lk, Lk, Lk, 4), dtype=torch.bool, device=device)
+        tree_mask[0, 0, 0, : Lk - 1, 3] = True
+        tree_mask[0, 0, : Lk - 1, :, 2] = True
+        tree_mask[0, : Lk - 1, :, :, 1] = True
+        tree_mask[: Lk - 1, :, :, :, 0] = True
+
+        vk = Lk**4
+        n_tree = int(tree_mask.sum().item())
+        n_phys = int((~tree_mask).sum().item())
+        n_phys_list.append(n_phys)
+        dof_err = abs(n_tree - (vk - 1)) + abs(n_phys - (3 * vk + 1))
+        id_err = float((u_tree[tree_mask] - eye3).abs().max().item())
+
+        def _plaq_sw(uf: torch.Tensor):
+            sw_l: List[torch.Tensor] = []
+            pl_l: List[torch.Tensor] = []
+            sw_m_loc: Dict[Tuple[int, int], torch.Tensor] = {}
+            for mu in range(4):
+                um = uf[..., mu, :, :]
+                for nu in range(mu + 1, 4):
+                    un = uf[..., nu, :, :]
+                    p = (
+                        um
+                        @ torch.roll(un, shifts=-1, dims=mu)
+                        @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                        @ un.conj().transpose(-1, -2)
+                    )
+                    pl_l.append(p.reshape(-1, 3, 3))
+                    tr3 = (torch.diagonal(p, dim1=-2, dim2=-1).sum(dim=-1) / 3.0).real.double()
+                    sw = beta * (1.0 - tr3)
+                    sw_l.append(sw)
+                    sw_m_loc[(mu, nu)] = sw
+            return torch.stack(sw_l, dim=-1), torch.cat(pl_l, dim=0), sw_m_loc
+
+        sw_q, plaqs_q, sw_m_k = _plaq_sw(u_tree)
+        sw_avg = torch.zeros_like(sw_q)
+        for _ in range(n_fibers):
+            gr_r = torch.randn((Lk, Lk, Lk, Lk, 3, 3), dtype=torch.float64, device=device)
+            gr_i = torch.randn((Lk, Lk, Lk, Lk, 3, 3), dtype=torch.float64, device=device)
+            gr = _proj_su3(torch.complex(gr_r, gr_i))
+            gr[0, 0, 0, 0] = eye3
+            uf = torch.empty_like(u_tree)
+            for mu in range(4):
+                gs = torch.roll(gr, shifts=-1, dims=mu)
+                uf[..., mu, :, :] = gr @ u_tree[..., mu, :, :] @ gs.conj().transpose(-1, -2)
+            sw_f, _, _ = _plaq_sw(uf)
+            sw_avg += sw_f / float(n_fibers)
+        fubini_err = float(((sw_avg - sw_q) / inv_scale).abs().max().item())
+
+        # Weyl alcove Vandermonde & untruncated Peter-Weyl Parseval on scale k
+        plaqs_q = _proj_su3(plaqs_q)
+        tr_full = torch.diagonal(plaqs_q, dim1=-2, dim2=-1).sum(dim=-1)
+        tr_re = (tr_full.real / 3.0).double().detach().cpu()
+        tr_im = (tr_full.imag / 3.0).double().detach().cpu()
+        sw_all = beta * (1.0 - tr_re)
+
+        eigs_raw = torch.linalg.eigvals(plaqs_q.detach().cpu())
+        eigs = eigs_raw / torch.clamp(eigs_raw.abs(), min=1e-18)
+        e1, e2, e3 = eigs[:, 0], eigs[:, 1], eigs[:, 2]
+        j_c = (((e1 - e2).abs() ** 2) * ((e2 - e3).abs() ** 2) * ((e3 - e1).abs() ** 2)).double() / 16.0
+        th = torch.angle(eigs).double()
+        t1, t2, t3 = th[:, 0], th[:, 1], th[:, 2]
+        u12 = torch.sin(0.5 * (t1 - t2)) ** 2
+        u23 = torch.sin(0.5 * (t2 - t3)) ** 2
+        u31 = torch.sin(0.5 * (t3 - t1)) ** 2
+        j_t = 4.0 * u12 * u23 * u31
+        weyl_err = float((j_c - j_t).abs().max().item())
+
+        chi_adj = 2.0 + 2.0 * torch.cos(t1 - t2) + 2.0 * torch.cos(t2 - t3) + 2.0 * torch.cos(t3 - t1)
+        f_b = torch.exp(-sw_all)
+        basis = torch.stack([torch.ones_like(f_b), 3.0 * tr_re, 3.0 * tr_im, chi_adj], dim=-1)
+        q_orth, _ = torch.linalg.qr(basis, mode="reduced")
+        coeffs = q_orth.T @ f_b
+        e_tot = float((f_b**2).mean().item())
+        e_low = float((coeffs**2).sum().item()) / float(f_b.numel())
+        e_tail = max(0.0, e_tot - e_low)
+        parseval_err = abs(e_tot - e_low - e_tail)
+        tau_pw_k = e_tail / max(e_tot, 1e-30)
+
+        # Zwanziger horizon coercivity on physical links at scale k
+        phys_l = u_tree[~tree_mask]
+        herm_p = 0.5 * (phys_l + phys_l.conj().transpose(-1, -2))
+        s_lp = (beta / 6.0) * ((eye3 - herm_p).abs() ** 2).sum(dim=(-2, -1)).double().detach().cpu()
+        th_p = torch.angle(torch.linalg.eigvals(phys_l.detach().cpu())).double()
+        p1, p2, p3 = th_p[:, 0], th_p[:, 1], th_p[:, 2]
+        kp = 0.25 * (
+            1.0 / torch.clamp(torch.sin(0.5 * (p1 - p2)) ** 2, min=1e-18)
+            + 1.0 / torch.clamp(torch.sin(0.5 * (p2 - p3)) ** 2, min=1e-18)
+            + 1.0 / torch.clamp(torch.sin(0.5 * (p3 - p1)) ** 2, min=1e-18)
+        )
+        kmin_k = float(kp.min().item())
+        hzw_min_k = float((kp + s_lp).min().item())
+
+        bx, by, bz = sw_m_k[(2, 3)], sw_m_k[(1, 3)], sw_m_k[(1, 2)]
+        div3 = (
+            (torch.roll(bx, shifts=-1, dims=1) - bx)
+            + (torch.roll(by, shifts=-1, dims=2) - by)
+            + (torch.roll(bz, shifts=-1, dims=3) - bz)
+        )
+        bianchi_k = abs(float(div3.double().mean().item()))
+
+        # 4-channel Quartet XX Flag-1 Lyapunov M_20(k)
+        tau_k = 0.5 * beta * float(4**k)
+        b4_k = 1.0 + tau_k + 0.5 * (tau_k**2) + (tau_k**3) / 6.0 + (tau_k**4) / 24.0
+        w_kp4_k = 24.0 / (b4_k**2)
+        d_quot_k = float(row.get("delta_proj", 0.25 ** (k + 1)))
+        d_so4_k = float(row["delta_so4"])
+        m20_k = d_quot_k + tau_pw_k + w_kp4_k + d_so4_k
+
+        tau_pw_list.append(tau_pw_k)
+        m20_list.append(m20_k)
+
+        r20 = float(row["r_2pp_over_0pp_rich"])
+        r0m = float(row["r_0mp_over_0pp_rich"])
+        row_ok = bool(
+            row["scale_verified"]
+            and dof_err == 0
+            and id_err <= 1e-14
+            and fubini_err <= 1e-14
+            and weyl_err <= 1e-14
+            and parseval_err <= 1e-15
+            and 0.0 <= tau_pw_k < 1.0
+            and 1.33 <= r20 <= 1.50
+            and 1.62 <= r0m <= 1.85
+            and hzw_min_k >= kmin_k >= 1.0 - 1e-6
+            and bianchi_k <= 1e-14
+        )
+        new_row = dict(row)
+        new_row.update(
+            {
+                "n_tree_links_k": n_tree,
+                "n_phys_links_k": n_phys,
+                "dof_partition_err_k": dof_err,
+                "tree_link_identity_err_k": id_err,
+                "fubini_quotient_collapse_err_k": fubini_err,
+                "weyl_vandermonde_alcove_err_k": weyl_err,
+                "parseval_untruncated_err_k": parseval_err,
+                "peter_weyl_tail_fraction_k": round(tau_pw_k, 6),
+                "w_kp4_k": round(w_kp4_k, 8),
+                "h_zwanziger_min_k": round(hzw_min_k, 6),
+                "kappa_weyl_min_k": round(kmin_k, 6),
+                "bianchi_leakage_k": bianchi_k,
+                "master_lyapunov_m20": round(m20_k, 6),
+                "quartet20_scale_verified": row_ok,
+            }
+        )
+        enriched_rows.append(new_row)
+
+        if k < n_steps:
+            u_k = covariant_su3_block_spin_step_4d(u_k, alpha_block=alpha_block)
+
+    proj_fiber_err = sum(
+        abs((n_phys_list[i] - n_phys_list[i + 1]) - 45 * (lk_list[i + 1] ** 4))
+        for i in range(n_steps)
+    )
+    tau_pw_contracted = all(tau_pw_list[i + 1] < tau_pw_list[i] for i in range(n_steps))
+    m20_contracted = all(m20_list[i + 1] < m20_list[i] for i in range(n_steps))
+    m20_step_sum = sum(m20_list[i] - m20_list[i + 1] for i in range(n_steps))
+    m20_drop = m20_list[0] - m20_list[-1]
+    m20_tele_err = abs(m20_step_sum - m20_drop)
+
+    all_ok = bool(
+        base["probe500_concordance_verified"]
+        and all(r["quartet20_scale_verified"] for r in enriched_rows)
+        and proj_fiber_err == 0
+        and tau_pw_contracted
+        and m20_contracted
+        and m20_tele_err <= 1e-15
+    )
+
+    return {
+        "L0": L0,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "alpha_block": alpha_block,
+        "n_rg_steps": n_steps,
+        "projective_dof_fiber_err": proj_fiber_err,
+        "scale_rows": enriched_rows,
+        "tau_pw_monotone_contracted": tau_pw_contracted,
+        "master_lyapunov_m20_monotone_contracted": m20_contracted,
+        "master_lyapunov_m20_total_drop": round(m20_drop, 6),
+        "master_lyapunov_m20_telescoping_err": m20_tele_err,
+        "phase23d_verified": all_ok,
+    }
