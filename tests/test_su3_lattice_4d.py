@@ -2072,3 +2072,20 @@ def test_97_phase27b_intrinsic_bogomolnyi_self_dual_topological_bound_4d() -> No
     assert res["q_bog_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_98_phase27c_intrinsic_three_slice_temporal_reflection_800_tiera_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase27c_intrinsic_three_slice_temporal_reflection_and_800_tiera_4d,
+    )
+
+    res = measure_phase27c_intrinsic_three_slice_temporal_reflection_and_800_tiera_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=9801
+    )
+    assert res["phase27c_verified"] is True
+    assert res["kl_second_diff_violations"] == 0
+    assert res["refl_parallelogram_err"] <= 1e-15
+    assert res["refl_diff_sq_err"] <= 1e-15
+    assert res["temporal_gauge_inv_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14

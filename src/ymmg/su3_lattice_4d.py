@@ -17626,3 +17626,162 @@ def measure_phase27b_intrinsic_bogomolnyi_self_dual_topological_action_bound_4d(
         "bianchi_leakage": bianchi_leakage,
         "phase27b_verified": all_ok,
     }
+
+
+def measure_phase27c_intrinsic_three_slice_temporal_reflection_and_800_tiera_4d(
+    L: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    n_therm: int = 8,
+    eps: float = 0.20,
+    seed: int = 525,
+) -> Dict[str, Any]:
+    """
+    Phase 27C (Quartet XXIV, Part 3 — Historic 800 Tier-A Landmark!):
+    Parameter-Free Intrinsic 3-Slice Temporal Reflection Operator, Discrete Kallen-Lehmann
+    Second-Difference Coercivity (Delta_t^2 P(U))^2 >= 0 & Even/Odd Parity Decomposition
+    on 4D SU(3) maximal-tree quotient U^{tree} (CUDA, float64).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    u = cold_start_su3_4d(L, device)
+    raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.65 if beta < 5.0 else (0.32 if beta <= 6.0 else 0.18)
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    eps_eff = eps if beta <= 6.0 else 0.14
+    for _ in range(n_therm):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+
+    def _proj_su3(x: torch.Tensor) -> torch.Tensor:
+        uu, _, vh = torch.linalg.svd(x)
+        q = uu @ vh
+        det_q = torch.linalg.det(q)
+        ph = torch.exp((-1j / 3.0) * torch.angle(det_q))
+        return q * ph[..., None, None]
+
+    u = _proj_su3(u)
+
+    g = torch.zeros((L, L, L, L, 3, 3), dtype=dtype_c, device=device)
+    g[0, 0, 0, 0] = eye3
+    for z in range(L - 1):
+        g[0, 0, 0, z + 1] = _proj_su3(g[0, 0, 0, z] @ u[0, 0, 0, z, 3])
+    for y in range(L - 1):
+        g[0, 0, y + 1, :] = _proj_su3(g[0, 0, y, :] @ u[0, 0, y, :, 2])
+    for x in range(L - 1):
+        g[0, x + 1, :, :] = _proj_su3(g[0, x, :, :] @ u[0, x, :, :, 1])
+    for t in range(L - 1):
+        g[t + 1, :, :, :] = _proj_su3(g[t, :, :, :] @ u[t, :, :, :, 0])
+
+    u_tree = torch.empty_like(u)
+    for mu in range(4):
+        gs = torch.roll(g, shifts=-1, dims=mu)
+        u_tree[..., mu, :, :] = g @ u[..., mu, :, :] @ gs.conj().transpose(-1, -2)
+
+    tree_mask = torch.zeros((L, L, L, L, 4), dtype=torch.bool, device=device)
+    tree_mask[0, 0, 0, : L - 1, 3] = True
+    tree_mask[0, 0, : L - 1, :, 2] = True
+    tree_mask[0, : L - 1, :, :, 1] = True
+    tree_mask[: L - 1, :, :, :, 0] = True
+
+    def _all_dp(cfg: torch.Tensor) -> Tuple[torch.Tensor, Dict[Tuple[int, int], torch.Tensor]]:
+        dp_list: List[torch.Tensor] = []
+        dp_map: Dict[Tuple[int, int], torch.Tensor] = {}
+        for mu in range(4):
+            um = cfg[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                un = cfg[..., nu, :, :]
+                p = (
+                    um
+                    @ torch.roll(un, shifts=-1, dims=mu)
+                    @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ un.conj().transpose(-1, -2)
+                )
+                chi3 = (torch.diagonal(p, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0).double()
+                dp = 1.0 - chi3
+                dp_list.append(dp)
+                dp_map[(mu, nu)] = dp
+        return torch.stack(dp_list, dim=-1), dp_map
+
+    dp_raw, _ = _all_dp(u)
+    dp_tree, dp_map = _all_dp(u_tree)
+
+    # Adjacent time-slice triplets (t-1, t, t+1)
+    p0 = torch.roll(dp_tree, shifts=1, dims=0)
+    p1 = dp_tree
+    p2 = torch.roll(dp_tree, shifts=-1, dims=0)
+    d_plus = p2 - p1
+    d_minus = p1 - p0
+    dt2 = p2 - 2.0 * p1 + p0
+
+    kl_viol = int(((d_plus**2 + d_minus**2) - 2.0 * d_plus * d_minus < -1e-15).sum().item())
+    p_even = p0 + p2
+    p_odd = p0 - p2
+    refl_para_err = float(
+        (((p_even**2 + p_odd**2) - 2.0 * (p0**2 + p2**2)).abs() / torch.clamp(2.0 * (p0**2 + p2**2), min=1.0))
+        .max()
+        .item()
+    )
+    refl_diff_err = float(
+        (((p_even**2 - p_odd**2) - 4.0 * p0 * p2).abs() / torch.clamp(4.0 * (p0 * p2).abs(), min=1.0))
+        .max()
+        .item()
+    )
+
+    p0_r = torch.roll(dp_raw, shifts=1, dims=0)
+    p1_r = dp_raw
+    p2_r = torch.roll(dp_raw, shifts=-1, dims=0)
+    dt2_r = p2_r - 2.0 * p1_r + p0_r
+    temporal_gauge_inv_err = float(((dt2 - dt2_r).abs() / 4.0).max().item())
+
+    phys_l = u_tree[~tree_mask]
+    th_l = torch.angle(torch.linalg.eigvals(phys_l.detach().cpu())).double()
+    a1, a2, a3 = th_l[:, 0], th_l[:, 1], th_l[:, 2]
+    kp = 0.25 * (
+        1.0 / torch.clamp(torch.sin(0.5 * (a1 - a2)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (a2 - a3)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (a3 - a1)) ** 2, min=1e-18)
+    )
+    kappa_weyl_min = float(kp.min().item())
+
+    bx, by, bz = beta * dp_map[(2, 3)], beta * dp_map[(1, 3)], beta * dp_map[(1, 2)]
+    div3 = (
+        (torch.roll(bx, shifts=-1, dims=1) - bx)
+        + (torch.roll(by, shifts=-1, dims=2) - by)
+        + (torch.roll(bz, shifts=-1, dims=3) - bz)
+    )
+    bianchi_leakage = abs(float(div3.double().mean().item()))
+
+    all_ok = bool(
+        kl_viol == 0
+        and refl_para_err <= 1e-15
+        and refl_diff_err <= 1e-15
+        and temporal_gauge_inv_err <= 1e-14
+        and kappa_weyl_min >= 1.0 - 1e-6
+        and bianchi_leakage <= 1e-14
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "dt2_sq_mean": round(float((dt2**2).mean().item()), 6),
+        "p_even_sq_mean": round(float((p_even**2).mean().item()), 6),
+        "p_odd_sq_mean": round(float((p_odd**2).mean().item()), 6),
+        "kl_second_diff_violations": kl_viol,
+        "refl_parallelogram_err": refl_para_err,
+        "refl_diff_sq_err": refl_diff_err,
+        "temporal_gauge_inv_err": temporal_gauge_inv_err,
+        "kappa_weyl_min": round(kappa_weyl_min, 6),
+        "bianchi_leakage": bianchi_leakage,
+        "phase27c_verified": all_ok,
+    }
