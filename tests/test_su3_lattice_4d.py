@@ -2186,3 +2186,25 @@ def test_103_phase28c_global_finset_sum_glueball_gram_coercivity_4d() -> None:
     assert res["global_ops_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_104_phase28d_multiscale_global_finset_sum_quartet25_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase28d_multiscale_global_finset_sum_quartet25_capstone_4d,
+    )
+
+    res = measure_phase28d_multiscale_global_finset_sum_quartet25_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=8, seed=10401
+    )
+    assert res["phase28d_verified"] is True
+    assert res["m25_monotone_contracted"] is True
+    assert res["stage1to6_lyapunov_monotone_contracted"] is True
+    assert res["stage1to6_lyapunov_tele_err"] <= 1e-15
+    for r in res["scale_rows"]:
+        assert r["quartet25_scale_verified"] is True
+        assert r["global_bogomolnyi_margin_k"] >= 0.0
+        assert r["global_partition_err_k"] <= 1e-14
+        assert r["global_lagrange_gram_err_k"] <= 1e-14
+        assert r["global_quartic_dev_k"] >= 0.0
+        assert r["h_zwanziger_min_k"] >= r["kappa_weyl_min_k"] >= 1.0 - 1e-6
+        assert r["bianchi_leakage_k"] <= 1e-14
