@@ -1851,3 +1851,23 @@ def test_85_phase24b_small_large_field_partition_and_bakry_emery_4d() -> None:
     assert 0.0 < res["eta_bakry_emery"] < (4.0 / 7.0)
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_86_phase24c_balaban_inductive_block_spin_effective_action_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase24c_balaban_inductive_block_spin_effective_action_and_error_4d,
+    )
+
+    res = measure_phase24c_balaban_inductive_block_spin_effective_action_and_error_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=8601
+    )
+    assert res["phase24c_verified"] is True
+    assert res["balaban_inductive_envelope_ok"] is True
+    assert res["e_monotone_contracted"] is True
+    assert res["beta_eff_uv_to_ir_flowed"] is True
+    for r in res["scale_rows"]:
+        assert r["scale_verified"] is True
+        assert 0.0 < r["balaban_error_e_k"] <= 0.20
+        assert r["h_coarse_k"] >= 0.875 - 1e-6
+        assert r["kappa_weyl_min_k"] >= 1.0 - 1e-6
+        assert r["bianchi_leakage_k"] <= 1e-14

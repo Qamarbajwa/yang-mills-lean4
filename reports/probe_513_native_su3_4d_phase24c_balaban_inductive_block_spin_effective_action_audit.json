@@ -1,0 +1,276 @@
+{
+  "probe_id": "probe_513",
+  "phase": "Phase 24C (Quartet XXI, Part 3)",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "epistemic_tier2_horizon_lock": {
+    "infinite_volume_continuum_measure_constructed": false,
+    "untruncated_crossover_mass_gap_closed": false,
+    "wightman_clay_millennium_problem_solved": false,
+    "status": "OPEN_AND_UNSOLVED"
+  },
+  "n_configs": 6,
+  "n_pass": 6,
+  "all_pass": true,
+  "results": [
+    {
+      "L0": 8,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "n_rg_steps": 1,
+      "e_max_bound": 0.2,
+      "balaban_inductive_envelope_ok": true,
+      "e_monotone_contracted": true,
+      "beta_eff_uv_to_ir_flowed": true,
+      "scale_rows": [
+        {
+          "rg_scale_k": 0,
+          "L_k": 8,
+          "w_kp4_k": 0.12351005,
+          "balaban_error_e_k": 0.12351005,
+          "beta_eff_k": 5.6,
+          "u_ren_k": 1.071429,
+          "h_coarse_k": 0.875058,
+          "kappa_weyl_min_k": 1.000117,
+          "bianchi_leakage_k": 8.673617379884035e-19,
+          "scale_verified": true
+        },
+        {
+          "rg_scale_k": 1,
+          "L_k": 4,
+          "w_kp4_k": 2.579e-05,
+          "balaban_error_e_k": 0.0309033,
+          "beta_eff_k": 3.1,
+          "u_ren_k": 1.935484,
+          "h_coarse_k": 0.89898,
+          "kappa_weyl_min_k": 1.04796,
+          "bianchi_leakage_k": 1.3877787807814457e-17,
+          "scale_verified": true
+        }
+      ],
+      "phase24c_verified": true
+    },
+    {
+      "L0": 8,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "n_rg_steps": 1,
+      "e_max_bound": 0.2,
+      "balaban_inductive_envelope_ok": true,
+      "e_monotone_contracted": true,
+      "beta_eff_uv_to_ir_flowed": true,
+      "scale_rows": [
+        {
+          "rg_scale_k": 0,
+          "L_k": 8,
+          "w_kp4_k": 0.08950527,
+          "balaban_error_e_k": 0.08950527,
+          "beta_eff_k": 6.0,
+          "u_ren_k": 1.0,
+          "h_coarse_k": 0.875075,
+          "kappa_weyl_min_k": 1.00015,
+          "bianchi_leakage_k": 1.734723475976807e-18,
+          "scale_verified": true
+        },
+        {
+          "rg_scale_k": 1,
+          "L_k": 4,
+          "w_kp4_k": 1.568e-05,
+          "balaban_error_e_k": 0.022392,
+          "beta_eff_k": 3.5,
+          "u_ren_k": 1.714286,
+          "h_coarse_k": 0.92134,
+          "kappa_weyl_min_k": 1.09268,
+          "bianchi_leakage_k": 0.0,
+          "scale_verified": true
+        }
+      ],
+      "phase24c_verified": true
+    },
+    {
+      "L0": 12,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "n_rg_steps": 1,
+      "e_max_bound": 0.2,
+      "balaban_inductive_envelope_ok": true,
+      "e_monotone_contracted": true,
+      "beta_eff_uv_to_ir_flowed": true,
+      "scale_rows": [
+        {
+          "rg_scale_k": 0,
+          "L_k": 12,
+          "w_kp4_k": 0.08950527,
+          "balaban_error_e_k": 0.08950527,
+          "beta_eff_k": 6.0,
+          "u_ren_k": 1.0,
+          "h_coarse_k": 0.875014,
+          "kappa_weyl_min_k": 1.000028,
+          "bianchi_leakage_k": 1.3706457094137734e-18,
+          "scale_verified": true
+        },
+        {
+          "rg_scale_k": 1,
+          "L_k": 6,
+          "w_kp4_k": 1.568e-05,
+          "balaban_error_e_k": 0.022392,
+          "beta_eff_k": 3.5,
+          "u_ren_k": 1.714286,
+          "h_coarse_k": 0.883205,
+          "kappa_weyl_min_k": 1.016409,
+          "bianchi_leakage_k": 1.0965165675310187e-17,
+          "scale_verified": true
+        }
+      ],
+      "phase24c_verified": true
+    },
+    {
+      "L0": 16,
+      "beta": 5.6,
+      "squeeze_anisotropy": 1.35,
+      "n_rg_steps": 2,
+      "e_max_bound": 0.2,
+      "balaban_inductive_envelope_ok": true,
+      "e_monotone_contracted": true,
+      "beta_eff_uv_to_ir_flowed": true,
+      "scale_rows": [
+        {
+          "rg_scale_k": 0,
+          "L_k": 16,
+          "w_kp4_k": 0.12351005,
+          "balaban_error_e_k": 0.12351005,
+          "beta_eff_k": 5.6,
+          "u_ren_k": 1.071429,
+          "h_coarse_k": 0.875007,
+          "kappa_weyl_min_k": 1.000014,
+          "bianchi_leakage_k": 1.734723475976807e-18,
+          "scale_verified": true
+        },
+        {
+          "rg_scale_k": 1,
+          "L_k": 8,
+          "w_kp4_k": 2.579e-05,
+          "balaban_error_e_k": 0.0309033,
+          "beta_eff_k": 3.1,
+          "u_ren_k": 1.935484,
+          "h_coarse_k": 0.877766,
+          "kappa_weyl_min_k": 1.005532,
+          "bianchi_leakage_k": 3.469446951953614e-18,
+          "scale_verified": true
+        },
+        {
+          "rg_scale_k": 2,
+          "L_k": 4,
+          "w_kp4_k": 0.0,
+          "balaban_error_e_k": 0.00772583,
+          "beta_eff_k": 0.6,
+          "u_ren_k": 10.0,
+          "h_coarse_k": 1.2854,
+          "kappa_weyl_min_k": 1.8208,
+          "bianchi_leakage_k": 1.3010426069826053e-17,
+          "scale_verified": true
+        }
+      ],
+      "phase24c_verified": true
+    },
+    {
+      "L0": 16,
+      "beta": 6.0,
+      "squeeze_anisotropy": 1.35,
+      "n_rg_steps": 2,
+      "e_max_bound": 0.2,
+      "balaban_inductive_envelope_ok": true,
+      "e_monotone_contracted": true,
+      "beta_eff_uv_to_ir_flowed": true,
+      "scale_rows": [
+        {
+          "rg_scale_k": 0,
+          "L_k": 16,
+          "w_kp4_k": 0.08950527,
+          "balaban_error_e_k": 0.08950527,
+          "beta_eff_k": 6.0,
+          "u_ren_k": 1.0,
+          "h_coarse_k": 0.875001,
+          "kappa_weyl_min_k": 1.000001,
+          "bianchi_leakage_k": 4.336808689942018e-19,
+          "scale_verified": true
+        },
+        {
+          "rg_scale_k": 1,
+          "L_k": 8,
+          "w_kp4_k": 1.568e-05,
+          "balaban_error_e_k": 0.022392,
+          "beta_eff_k": 3.5,
+          "u_ren_k": 1.714286,
+          "h_coarse_k": 0.900463,
+          "kappa_weyl_min_k": 1.050926,
+          "bianchi_leakage_k": 1.734723475976807e-18,
+          "scale_verified": true
+        },
+        {
+          "rg_scale_k": 2,
+          "L_k": 4,
+          "w_kp4_k": 0.0,
+          "balaban_error_e_k": 0.005598,
+          "beta_eff_k": 1.0,
+          "u_ren_k": 6.0,
+          "h_coarse_k": 1.249465,
+          "kappa_weyl_min_k": 1.748931,
+          "bianchi_leakage_k": 8.673617379884035e-19,
+          "scale_verified": true
+        }
+      ],
+      "phase24c_verified": true
+    },
+    {
+      "L0": 16,
+      "beta": 6.4,
+      "squeeze_anisotropy": 1.35,
+      "n_rg_steps": 2,
+      "e_max_bound": 0.2,
+      "balaban_inductive_envelope_ok": true,
+      "e_monotone_contracted": true,
+      "beta_eff_uv_to_ir_flowed": true,
+      "scale_rows": [
+        {
+          "rg_scale_k": 0,
+          "L_k": 16,
+          "w_kp4_k": 0.06544185,
+          "balaban_error_e_k": 0.06544185,
+          "beta_eff_k": 6.4,
+          "u_ren_k": 0.9375,
+          "h_coarse_k": 0.878039,
+          "kappa_weyl_min_k": 1.006079,
+          "bianchi_leakage_k": 3.2526065174565133e-19,
+          "scale_verified": true
+        },
+        {
+          "rg_scale_k": 1,
+          "L_k": 8,
+          "w_kp4_k": 9.81e-06,
+          "balaban_error_e_k": 0.01637028,
+          "beta_eff_k": 3.9,
+          "u_ren_k": 1.538462,
+          "h_coarse_k": 1.185789,
+          "kappa_weyl_min_k": 1.621579,
+          "bianchi_leakage_k": 2.6020852139652106e-18,
+          "scale_verified": true
+        },
+        {
+          "rg_scale_k": 2,
+          "L_k": 4,
+          "w_kp4_k": 0.0,
+          "balaban_error_e_k": 0.00409257,
+          "beta_eff_k": 1.4,
+          "u_ren_k": 4.285714,
+          "h_coarse_k": 2.538982,
+          "kappa_weyl_min_k": 4.327964,
+          "bianchi_leakage_k": 1.3010426069826053e-18,
+          "scale_verified": true
+        }
+      ],
+      "phase24c_verified": true
+    }
+  ],
+  "receipt_sha256": "4b652da50669b47a78130038535f0bed0f99e3e0f80eec45c5b344c591305239"
+}

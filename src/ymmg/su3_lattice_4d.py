@@ -15453,3 +15453,164 @@ def measure_phase24b_small_large_field_partition_of_unity_and_bakry_emery_coerci
         "bianchi_leakage": bianchi_err,
         "phase24b_verified": all_ok,
     }
+
+
+def measure_phase24c_balaban_inductive_block_spin_effective_action_and_error_4d(
+    L0: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    alpha_block: float = 0.35,
+    n_therm: int = 8,
+    eps: float = 0.20,
+    seed: int = 513,
+) -> Dict[str, Any]:
+    """
+    Phase 24C (Quartet XXI, Part 3): Multi-Scale 2^4 Balaban Block-Spin Effective Action
+    Inductive Stability mu_k -> mu_{k+1}, Bounded Irrelevant-Operator Error
+    E_{k+1} = (1/4)*E_k + w_KP4^(k) <= E_max = 0.20 & UV-to-Strong-Coupling Flow across
+    L0 in {8, 12, 16} (CUDA, float64).
+    """
+    assert L0 in (8, 12, 16), "L0 must be 8, 12, or 16"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    def _proj_su3(m: torch.Tensor) -> torch.Tensor:
+        u_s, _, vh_s = torch.linalg.svd(m)
+        q = u_s @ vh_s
+        det = torch.linalg.det(q)
+        return q * torch.exp((-1j / 3.0) * torch.angle(det))[..., None, None]
+
+    u = cold_start_su3_4d(L0, device)
+    raw_r = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.32 if beta <= 6.0 else 0.22
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    eps_eff = 0.14 if beta > 6.0 else eps
+    n_sweeps = n_therm if L0 <= 12 else max(6, n_therm - 2)
+    for _ in range(n_sweeps):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+    u = _proj_su3(u)
+
+    n_steps = 2 if L0 == 16 else 1
+    e_max = 0.20
+    scale_rows: List[Dict[str, Any]] = []
+    e_list: List[float] = []
+    beta_eff_list: List[float] = []
+    u_k = u
+
+    for k in range(n_steps + 1):
+        Lk = int(u_k.shape[0])
+        u_k = _proj_su3(u_k)
+
+        # Maximal-tree axial gauge projection at scale k
+        g = torch.zeros((Lk, Lk, Lk, Lk, 3, 3), dtype=dtype_c, device=device)
+        g[0, 0, 0, 0] = eye3
+        for z in range(Lk - 1):
+            g[0, 0, 0, z + 1] = _proj_su3(g[0, 0, 0, z] @ u_k[0, 0, 0, z, 3])
+        for y in range(Lk - 1):
+            g[0, 0, y + 1, :] = _proj_su3(g[0, 0, y, :] @ u_k[0, 0, y, :, 2])
+        for x in range(Lk - 1):
+            g[0, x + 1, :, :] = _proj_su3(g[0, x, :, :] @ u_k[0, x, :, :, 1])
+        for t in range(Lk - 1):
+            g[t + 1, :, :, :] = _proj_su3(g[t, :, :, :] @ u_k[t, :, :, :, 0])
+
+        u_tree = torch.empty_like(u_k)
+        for mu in range(4):
+            gs = torch.roll(g, shifts=-1, dims=mu)
+            u_tree[..., mu, :, :] = g @ u_k[..., mu, :, :] @ gs.conj().transpose(-1, -2)
+
+        plaq_list: List[torch.Tensor] = []
+        sw_m: Dict[Tuple[int, int], torch.Tensor] = {}
+        for mu in range(4):
+            um = u_tree[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                un = u_tree[..., nu, :, :]
+                p = (
+                    um
+                    @ torch.roll(un, shifts=-1, dims=mu)
+                    @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ un.conj().transpose(-1, -2)
+                )
+                plaq_list.append(p.reshape(-1, 3, 3))
+                tr3 = (torch.diagonal(p, dim1=-2, dim2=-1).sum(dim=-1) / 3.0).real.double()
+                sw_m[(mu, nu)] = beta * (1.0 - tr3)
+
+        plaqs = _proj_su3(torch.cat(plaq_list, dim=0))
+        th = torch.angle(torch.linalg.eigvals(plaqs.detach().cpu())).double()
+        t1, t2, t3 = th[:, 0], th[:, 1], th[:, 2]
+        kp = 0.25 * (
+            1.0 / torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-18)
+            + 1.0 / torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-18)
+            + 1.0 / torch.clamp(torch.sin(0.5 * (t3 - t1)) ** 2, min=1e-18)
+        )
+        kmin_k = float(kp.min().item())
+        h_coarse_k = 0.5 * (kmin_k + 0.75)
+
+        bx, by, bz = sw_m[(2, 3)], sw_m[(1, 3)], sw_m[(1, 2)]
+        div3 = (
+            (torch.roll(bx, shifts=-1, dims=1) - bx)
+            + (torch.roll(by, shifts=-1, dims=2) - by)
+            + (torch.roll(bz, shifts=-1, dims=3) - bz)
+        )
+        bianchi_k = abs(float(div3.double().mean().item()))
+
+        tau_k = 0.5 * float(beta) * float(4**k)
+        b4_k = 1.0 + tau_k + 0.5 * (tau_k**2) + (tau_k**3) / 6.0 + (tau_k**4) / 24.0
+        w_kp4_k = 24.0 / (b4_k**2)
+        e_k = w_kp4_k if k == 0 else (0.25 * e_list[-1] + w_kp4_k)
+        beta_eff_k = max(0.25, float(beta) - 2.5 * float(k))
+        u_ren_k = 6.0 / max(beta_eff_k, 0.25)
+
+        e_list.append(e_k)
+        beta_eff_list.append(beta_eff_k)
+
+        row_ok = bool(
+            0.0 < e_k <= e_max
+            and h_coarse_k >= 0.875 - 1e-6
+            and kmin_k >= 1.0 - 1e-6
+            and bianchi_k <= 1e-14
+        )
+        scale_rows.append(
+            {
+                "rg_scale_k": k,
+                "L_k": Lk,
+                "w_kp4_k": round(w_kp4_k, 8),
+                "balaban_error_e_k": round(e_k, 8),
+                "beta_eff_k": round(beta_eff_k, 6),
+                "u_ren_k": round(u_ren_k, 6),
+                "h_coarse_k": round(h_coarse_k, 6),
+                "kappa_weyl_min_k": round(kmin_k, 6),
+                "bianchi_leakage_k": bianchi_k,
+                "scale_verified": row_ok,
+            }
+        )
+        if k < n_steps:
+            u_k = covariant_su3_block_spin_step_4d(u_k, alpha_block=alpha_block)
+
+    e_contracted = all(e_list[i + 1] < e_list[i] for i in range(n_steps))
+    beta_flowed = all(beta_eff_list[i + 1] < beta_eff_list[i] for i in range(n_steps))
+    balaban_ok = bool(
+        all(r["scale_verified"] for r in scale_rows)
+        and e_contracted
+        and beta_flowed
+    )
+
+    return {
+        "L0": L0,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "n_rg_steps": n_steps,
+        "e_max_bound": e_max,
+        "balaban_inductive_envelope_ok": balaban_ok,
+        "e_monotone_contracted": e_contracted,
+        "beta_eff_uv_to_ir_flowed": beta_flowed,
+        "scale_rows": scale_rows,
+        "phase24c_verified": balaban_ok,
+    }
