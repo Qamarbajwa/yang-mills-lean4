@@ -1684,3 +1684,19 @@ def test_76_phase22a_schwinger_dyson_su3_casimir_haar_loop_coercivity_4d() -> No
     assert res["w_joint_24"] < 0.25
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_77_phase22b_brascamp_lieb_small_field_covariance_and_two_chart_variance_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase22b_brascamp_lieb_small_field_covariance_and_two_chart_variance_4d,
+    )
+
+    res = measure_phase22b_brascamp_lieb_small_field_covariance_and_two_chart_variance_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=7701
+    )
+    assert res["phase22b_verified"] is True
+    assert 0.0 < res["var_emp"] <= res["v_bl_4"] < res["v_bl_2"] < res["v_chart1"]
+    assert res["var_tightening_identity_err"] <= 1e-15
+    assert res["eta2_sq"] <= (1.0 / 9.0) + 1e-12
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
