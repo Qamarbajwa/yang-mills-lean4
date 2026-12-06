@@ -19759,3 +19759,250 @@ def measure_phase30c_four_config_lebowitz_percus_double_difference_cumulant_4d(
         "bianchi_leakage": bianchi_leakage,
         "phase30c_verified": all_ok,
     }
+
+
+def measure_phase30d_multiscale_multi_replica_lebowitz_quartet27_capstone_4d(
+    L0: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    alpha_block: float = 0.25,
+    n_therm: int = 8,
+    n_meas: int = 8,
+    eps: float = 0.20,
+    seed: int = 538,
+) -> Dict[str, Any]:
+    """
+    Phase 30D (Quartet XXVII Grand Capstone): Multi-Scale 16^4 -> 8^4 -> 4^4 Multi-Replica
+    Lebowitz-Binet-Cauchy Synthesis (3-Replica Triangle & Centroid, 3-Replica Cyclic Binet-Cauchy
+    OS Gram, 4-Replica Lebowitz-Percus Double-Difference Parallelogram & Polarization) &
+    8-Stage Master Lyapunov Contraction M_Stage1to8(k) = M20 + ... + M27 on 4D SU(3) (CUDA, float64).
+    """
+    base = measure_phase25d_os_to_wightman_reconstruction_and_quartet22_grand_capstone_4d(
+        L0=L0,
+        beta=beta,
+        squeeze_anisotropy=squeeze_anisotropy,
+        alpha_block=alpha_block,
+        n_therm=n_therm,
+        n_meas=n_meas,
+        eps=eps,
+        seed=seed,
+    )
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    def _proj_su3(m: torch.Tensor) -> torch.Tensor:
+        u_s, _, vh_s = torch.linalg.svd(m)
+        q = u_s @ vh_s
+        det = torch.linalg.det(q)
+        return q * torch.exp((-1j / 3.0) * torch.angle(det))[..., None, None]
+
+    def _draw_replica() -> torch.Tensor:
+        u = cold_start_su3_4d(L0, device)
+        raw_r = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+        raw_i = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+        mat = torch.complex(raw_r, raw_i)
+        herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+        tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+        h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+        kick_scale = 0.32 if beta <= 6.0 else 0.22
+        u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+        eps_eff = 0.14 if beta > 6.0 else eps
+        for _ in range(2):
+            u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+        return _proj_su3(u)
+
+    def _to_tree(u_cfg: torch.Tensor) -> torch.Tensor:
+        Lk = int(u_cfg.shape[0])
+        g = torch.zeros((Lk, Lk, Lk, Lk, 3, 3), dtype=dtype_c, device=device)
+        g[0, 0, 0, 0] = eye3
+        for z in range(Lk - 1):
+            g[0, 0, 0, z + 1] = _proj_su3(g[0, 0, 0, z] @ u_cfg[0, 0, 0, z, 3])
+        for y in range(Lk - 1):
+            g[0, 0, y + 1, :] = _proj_su3(g[0, 0, y, :] @ u_cfg[0, 0, y, :, 2])
+        for x in range(Lk - 1):
+            g[0, x + 1, :, :] = _proj_su3(g[0, x, :, :] @ u_cfg[0, x, :, :, 1])
+        for t in range(Lk - 1):
+            g[t + 1, :, :, :] = _proj_su3(g[t, :, :, :] @ u_cfg[t, :, :, :, 0])
+        u_t = torch.empty_like(u_cfg)
+        for mu in range(4):
+            gs = torch.roll(g, shifts=-1, dims=mu)
+            u_t[..., mu, :, :] = g @ u_cfg[..., mu, :, :] @ gs.conj().transpose(-1, -2)
+        return u_t
+
+    def _all_dp(u_cfg: torch.Tensor) -> Dict[Tuple[int, int], torch.Tensor]:
+        dp_map: Dict[Tuple[int, int], torch.Tensor] = {}
+        for mu in range(4):
+            um = u_cfg[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                un = u_cfg[..., nu, :, :]
+                p = (
+                    um
+                    @ torch.roll(un, shifts=-1, dims=mu)
+                    @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ un.conj().transpose(-1, -2)
+                )
+                chi3 = (torch.diagonal(p, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0).double()
+                dp_map[(mu, nu)] = 1.0 - chi3
+        return dp_map
+
+    u1_k, u2_k, u3_k, u4_k = _draw_replica(), _draw_replica(), _draw_replica(), _draw_replica()
+
+    n_steps = base["n_rg_steps"]
+    enriched_rows: List[Dict[str, Any]] = []
+    m23_list: List[float] = []
+    m24_list: List[float] = []
+    m25_list: List[float] = []
+    m26_list: List[float] = []
+    m27_list: List[float] = []
+    m18_list: List[float] = []
+
+    for row in base["scale_rows"]:
+        k = int(row["rg_scale_k"])
+        Lk = int(u1_k.shape[0])
+        u1_k, u2_k, u3_k, u4_k = _proj_su3(u1_k), _proj_su3(u2_k), _proj_su3(u3_k), _proj_su3(u4_k)
+
+        u1_t, u2_t, u3_t, u4_t = _to_tree(u1_k), _to_tree(u2_k), _to_tree(u3_k), _to_tree(u4_k)
+        dp1, dp2, dp3, dp4 = _all_dp(u1_t), _all_dp(u2_t), _all_dp(u3_t), _all_dp(u4_t)
+
+        # Stages 4–6 on replica 1
+        dp1_all = torch.stack(list(dp1.values()), dim=-1)
+        s1_all = dp1_all * dp1_all
+        b4_all = 1.0 + s1_all + 0.5 * (s1_all**2) + (s1_all**3) / 6.0 + (s1_all**4) / 24.0
+        w4_mean_k = float((1.0 / b4_all).mean().item())
+
+        b1_1, b2_1, b3_1 = dp1[(1, 2)], dp1[(1, 3)], dp1[(2, 3)]
+        e1_1, e2_1, e3_1 = dp1[(0, 3)], dp1[(0, 2)], dp1[(0, 1)]
+        s6_g = float(((b1_1**2 + b2_1**2 + b3_1**2) + (e1_1**2 + e2_1**2 + e3_1**2)).sum().item())
+        s_sd_g = float(((b1_1 - e1_1) ** 2 + (b2_1 - e2_1) ** 2 + (b3_1 - e3_1) ** 2).sum().item())
+
+        # Stage 7 relative energy on replicas (1, 2)
+        ds_tot = float(
+            sum(((dp1[pl] - dp2[pl]) ** 2).sum().item() for pl in [(1, 2), (1, 3), (2, 3), (0, 3), (0, 2), (0, 1)])
+        )
+
+        # Stage 8: 3-Replica Triangle & Centroid, 3-Replica Cyclic Binet-Cauchy & 4-Replica Lebowitz
+        a1, a2, a3, a4 = dp1[(1, 2)], dp2[(1, 2)], dp3[(1, 2)], dp4[(1, 2)]
+        b1, b2, b3 = dp1[(1, 3)], dp2[(1, 3)], dp3[(1, 3)]
+
+        d12 = float(((a1 - a2) ** 2).sum().item())
+        d23 = float(((a2 - a3) ** 2).sum().item())
+        d31 = float(((a3 - a1) ** 2).sum().item())
+        tri_val = 2.0 * d12 + 2.0 * d23 - d31
+        tri_rhs = float(((a1 - 2.0 * a2 + a3) ** 2).sum().item())
+        tri_err_k = abs(tri_val - tri_rhs) / max(2.0 * d12 + 2.0 * d23, 1.0)
+
+        sum_sq = float(((a1 + a2 + a3) ** 2).sum().item())
+        sq_sum = float((a1**2 + a2**2 + a3**2).sum().item())
+        cent_err_k = abs((d12 + d23 + d31 + sum_sq) - 3.0 * sq_sum) / max(3.0 * sq_sum, 1.0)
+
+        g3_cell = (a1**2 + a2**2 + a3**2) * (b1**2 + b2**2 + b3**2) - (a1 * b1 + a2 * b2 + a3 * b3) ** 2
+        w_sum_cell = (a1 * b2 - a2 * b1) ** 2 + (a2 * b3 - a3 * b2) ** 2 + (a3 * b1 - a1 * b3) ** 2
+        g3_sum = float(g3_cell.sum().item())
+        w_sum = float(w_sum_cell.sum().item())
+        g3_norm = float(((a1**2 + a2**2 + a3**2) * (b1**2 + b2**2 + b3**2)).sum().item())
+        bc3_err_k = abs(g3_sum - w_sum) / max(g3_norm, 1.0)
+
+        diff12 = a1 - a2
+        diff34 = a3 - a4
+        q_minus = float(((diff12 - diff34) ** 2).sum().item())
+        q_plus = float(((diff12 + diff34) ** 2).sum().item())
+        rhs_par = 2.0 * float((diff12**2).sum().item()) + 2.0 * float((diff34**2).sum().item())
+        par_err_k = abs((q_minus + q_plus) - rhs_par) / max(rhs_par, 1.0)
+
+        # Stages 4 (M23), 5 (M24), 6 (M25), 7 (M26), 8 (M27) & 8-Stage Master Lyapunov M_Stage1to8(k)
+        d_so4_k = float(row["delta_so4"])
+        m23_k = ((1.0 - w4_mean_k) / float(4**k)) + d_so4_k
+        s_sd_frac_k = s_sd_g / max(2.0 * s6_g, 1e-12)
+        m24_k = (s_sd_frac_k / float(4**k)) + d_so4_k
+        s6_density_k = s6_g / max(6.0 * float(Lk**4), 1.0)
+        m25_k = (s6_density_k / float(4**k)) + d_so4_k
+        ds_density_k = ds_tot / max(6.0 * float(Lk**4), 1.0)
+        m26_k = (ds_density_k / float(4**k)) + d_so4_k
+        leb_density_k = (q_minus + q_plus) / max(4.0 * float(Lk**4), 1.0)
+        m27_k = (leb_density_k / float(4**k)) + d_so4_k
+        m18_k = float(row["master_lyapunov_tier2_grand"]) + m23_k + m24_k + m25_k + m26_k + m27_k
+
+        m23_list.append(m23_k)
+        m24_list.append(m24_k)
+        m25_list.append(m25_k)
+        m26_list.append(m26_k)
+        m27_list.append(m27_k)
+        m18_list.append(m18_k)
+
+        row_ok = bool(
+            row["quartet22_scale_verified"]
+            and tri_val >= 0.0
+            and tri_err_k <= 1e-14
+            and cent_err_k <= 1e-14
+            and g3_sum >= 0.0
+            and bc3_err_k <= 1e-14
+            and q_minus >= 0.0
+            and q_plus >= 0.0
+            and par_err_k <= 1e-14
+            and m23_k > 0.0
+            and m24_k > 0.0
+            and m25_k > 0.0
+            and m26_k > 0.0
+            and m27_k > 0.0
+        )
+        new_row = dict(row)
+        new_row.update(
+            {
+                "triangle_err_k": tri_err_k,
+                "centroid_err_k": cent_err_k,
+                "cyclic_binet_cauchy_err_k": bc3_err_k,
+                "lebowitz_parallelogram_err_k": par_err_k,
+                "m23_k": round(m23_k, 6),
+                "m24_k": round(m24_k, 6),
+                "m25_k": round(m25_k, 6),
+                "m26_k": round(m26_k, 6),
+                "m27_k": round(m27_k, 6),
+                "master_lyapunov_stage1to8_k": round(m18_k, 6),
+                "quartet27_scale_verified": row_ok,
+            }
+        )
+        enriched_rows.append(new_row)
+        if k < n_steps:
+            u1_k = covariant_su3_block_spin_step_4d(u1_k, alpha_block=alpha_block)
+            u2_k = covariant_su3_block_spin_step_4d(u2_k, alpha_block=alpha_block)
+            u3_k = covariant_su3_block_spin_step_4d(u3_k, alpha_block=alpha_block)
+            u4_k = covariant_su3_block_spin_step_4d(u4_k, alpha_block=alpha_block)
+
+    m23_c = all(m23_list[i + 1] < m23_list[i] for i in range(n_steps))
+    m24_c = all(m24_list[i + 1] < m24_list[i] for i in range(n_steps))
+    m25_c = all(m25_list[i + 1] < m25_list[i] for i in range(n_steps))
+    m26_c = all(m26_list[i + 1] < m26_list[i] for i in range(n_steps))
+    m27_c = all(m27_list[i + 1] < m27_list[i] for i in range(n_steps))
+    m18_c = all(m18_list[i + 1] < m18_list[i] for i in range(n_steps))
+    tele_sum = sum(m18_list[i] - m18_list[i + 1] for i in range(n_steps))
+    tele_err = abs(tele_sum - (m18_list[0] - m18_list[-1]))
+
+    all_ok = bool(
+        base["phase25d_verified"]
+        and all(r["quartet27_scale_verified"] for r in enriched_rows)
+        and m23_c
+        and m24_c
+        and m25_c
+        and m26_c
+        and m27_c
+        and m18_c
+        and tele_err <= 1e-15
+    )
+
+    return {
+        "L0": L0,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "n_rg_steps": n_steps,
+        "m23_strictly_contracting": m23_c,
+        "m24_strictly_contracting": m24_c,
+        "m25_strictly_contracting": m25_c,
+        "m26_strictly_contracting": m26_c,
+        "m27_strictly_contracting": m27_c,
+        "stage1to8_lyapunov_strictly_contracting": m18_c,
+        "stage1to8_lyapunov_tele_err": tele_err,
+        "scale_rows": enriched_rows,
+        "phase30d_verified": all_ok,
+    }

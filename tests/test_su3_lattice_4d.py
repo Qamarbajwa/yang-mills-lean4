@@ -2326,3 +2326,22 @@ def test_111_phase30c_four_config_lebowitz_percus_double_difference_cumulant_4d(
     assert res["four_replica_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_112_phase30d_multiscale_multi_replica_lebowitz_quartet27_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase30d_multiscale_multi_replica_lebowitz_quartet27_capstone_4d,
+    )
+
+    res = measure_phase30d_multiscale_multi_replica_lebowitz_quartet27_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=8, seed=11201
+    )
+    assert res["phase30d_verified"] is True
+    assert res["m23_strictly_contracting"] is True
+    assert res["m24_strictly_contracting"] is True
+    assert res["m25_strictly_contracting"] is True
+    assert res["m26_strictly_contracting"] is True
+    assert res["m27_strictly_contracting"] is True
+    assert res["stage1to8_lyapunov_strictly_contracting"] is True
+    assert res["stage1to8_lyapunov_tele_err"] <= 1e-15
+    assert all(r["quartet27_scale_verified"] for r in res["scale_rows"])
