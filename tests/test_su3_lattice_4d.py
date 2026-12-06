@@ -2170,3 +2170,19 @@ def test_102_phase28b_global_finset_sum_bogomolnyi_topological_bound_4d() -> Non
     assert res["global_q_bog_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_103_phase28c_global_finset_sum_glueball_gram_coercivity_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase28c_global_finset_sum_three_plane_glueball_gram_and_coercivity_4d,
+    )
+
+    res = measure_phase28c_global_finset_sum_three_plane_glueball_gram_and_coercivity_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=10301
+    )
+    assert res["phase28c_verified"] is True
+    assert res["global_lagrange_gram_err"] <= 1e-14
+    assert res["global_cs_margin"] >= 0.0
+    assert res["global_ops_gauge_inv_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
