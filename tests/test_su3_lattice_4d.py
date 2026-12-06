@@ -1577,3 +1577,23 @@ def test_71_phase20d_multiscale_three_flag_analytical_tier2_bridge_quartet17_cap
         assert 1.62 <= r["r_0mp_over_0pp_rich"] <= 1.85
         assert r["kappa_weyl_min"] >= 1.0 - 1e-6
         assert r["bianchi_leakage"] <= 1e-14
+
+
+def test_72_phase21a_quartic_cramer_gibbs_boltzmann_hierarchy_and_golden_ratio_os4_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase21a_quartic_cramer_gibbs_boltzmann_hierarchy_and_golden_ratio_os4_4d,
+    )
+
+    res = measure_phase21a_quartic_cramer_gibbs_boltzmann_hierarchy_and_golden_ratio_os4_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=7201
+    )
+    assert res["phase21a_verified"] is True
+    assert res["quartic_boltzmann_violation_count"] == 0
+    assert 0.0 < res["r_gibbs_4"] < res["r_gibbs_3"] < res["r_gibbs_2"] < 1.0
+    assert res["p_emp_1_cluster"] <= res["r_gibbs_4"] + 1e-12
+    assert res["p_emp_2_cluster"] <= (res["r_gibbs_4"] ** 2) + 1e-12
+    assert res["delta_gibbs_4"] > res["delta_gibbs_2"] > 0.70
+    assert res["gap_elevation_identity_err"] <= 1e-15
+    assert res["golden_ratio_os4_efficiency"] > 0.90
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14

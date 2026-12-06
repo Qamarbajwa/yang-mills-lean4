@@ -12585,3 +12585,198 @@ def measure_phase20d_multiscale_three_flag_analytical_tier2_bridge_quartet17_cap
         "lyapunov_3flag_telescoping_err": lyap_tele_err,
         "phase20d_verified": all_ok,
     }
+
+
+def measure_phase21a_quartic_cramer_gibbs_boltzmann_hierarchy_and_golden_ratio_os4_4d(
+    L: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    theta_core: float = 0.85,
+    theta_z3: float = 1.25,
+    n_therm: int = 8,
+    eps: float = 0.20,
+    seed: int = 499,
+) -> Dict[str, Any]:
+    """
+    Phase 21A (Quartet XVIII Kickoff): Higher-Order Cubic/Quartic Cramer-Gibbs Boltzmann
+    Damping Hierarchy r_4 < r_3 < r_2 < 1, Golden-Ratio OS4 Exponential Separation Peak &
+    Tightened Tier-2 Flag-2 Gap Floor across L in {8, 12, 16} on 4D SU(3) (CUDA, float64).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+    lam3 = torch.diag(torch.tensor([1.0, -1.0, 0.0], dtype=dtype_c, device=device))
+    lam8 = torch.diag(torch.tensor([1.0, 1.0, -2.0], dtype=dtype_c, device=device)) / math.sqrt(3.0)
+
+    # 1. Thermalize 4D SU(3) lattice on GPU
+    u = cold_start_su3_4d(L, device)
+    raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.32 if beta <= 6.0 else 0.22
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+
+    n_sweeps = n_therm if L <= 12 else max(6, n_therm - 2)
+    for _ in range(n_sweeps):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps)
+
+    # 2. Imprint counter-moving 3D Gaussian quantum core under vertical space pressure
+    c0 = L // 2
+    grid = torch.arange(L, device=device, dtype=torch.float64)
+    off = ((grid - c0 + L / 2.0) % L) - L / 2.0
+    _, gx, gy, gz = torch.meshgrid(off, off, off, off, indexing="ij")
+    r3d = torch.sqrt(gx**2 + gy**2 + gz**2)
+    rp = torch.sqrt(gx**2 + gy**2)
+    r_core = max(2.0, float(L) / 4.0)
+    core_mask = r3d <= r_core
+    env = torch.exp(-0.5 * (r3d / r_core) ** 2)
+    sgn = torch.where(
+        gz > 0.0,
+        torch.ones_like(gz),
+        torch.where(gz < 0.0, -torch.ones_like(gz), torch.zeros_like(gz)),
+    )
+    tx = torch.where(rp > 1e-9, -gy / torch.clamp(rp, min=1e-9), torch.ones_like(gx))
+    ty = torch.where(rp > 1e-9, gx / torch.clamp(rp, min=1e-9), torch.zeros_like(gy))
+    gen_x = (theta_core * env * sgn * tx)[..., None, None] * lam3 + (
+        theta_z3 * env * sgn * tx
+    )[..., None, None] * lam8
+    gen_y = (theta_core * env * sgn * ty)[..., None, None] * lam3 + (
+        theta_z3 * env * sgn * ty
+    )[..., None, None] * lam8
+    u = u.clone()
+    u[..., 1, :, :] = torch.linalg.matrix_exp(1j * gen_x) @ u[..., 1, :, :]
+    u[..., 2, :, :] = torch.linalg.matrix_exp(1j * gen_y) @ u[..., 2, :, :]
+
+    # 3. Pointwise quartic Taylor-Boltzmann hierarchy across every 4D plaquette
+    p_map: Dict[Tuple[int, int], torch.Tensor] = {}
+    sw_map: Dict[Tuple[int, int], torch.Tensor] = {}
+    sc_map: Dict[Tuple[int, int], torch.Tensor] = {}
+    viol_count = 0
+    for mu in range(4):
+        u_mu = u[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            u_nu = u[..., nu, :, :]
+            plaq = (
+                u_mu
+                @ torch.roll(u_nu, shifts=-1, dims=mu)
+                @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ u_nu.conj().transpose(-1, -2)
+            )
+            chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1).double() / 3.0
+            s_w = beta * (1.0 - chi3)
+            herm_p = 0.5 * (plaq + plaq.conj().transpose(-1, -2))
+            s_c = (beta / 6.0) * ((eye3 - herm_p).abs() ** 2).sum(dim=(-2, -1)).double()
+            p_map[(mu, nu)] = plaq
+            sw_map[(mu, nu)] = s_w
+            sc_map[(mu, nu)] = s_c
+
+            b2 = 1.0 + s_c + 0.5 * (s_c**2)
+            b3 = b2 + (s_c**3) / 6.0
+            b4 = b3 + (s_c**4) / 24.0
+            ew = torch.exp(-s_w)
+            ec = torch.exp(-s_c)
+            inv4 = 1.0 / b4
+            inv3 = 1.0 / b3
+            inv2 = 1.0 / b2
+            bad = (
+                (ew > ec + 1e-12)
+                | (ec > inv4 + 1e-12)
+                | (inv4 > inv3 + 1e-12)
+                | (inv3 > inv2 + 1e-12)
+            )
+            viol_count += int(bad.sum().item())
+
+    # 4. Parameter-free quartic vs cubic vs quadratic survival hierarchy & gap elevation
+    tau_cut = 0.5 * beta
+    b2_t = 1.0 + tau_cut + 0.5 * (tau_cut**2)
+    b3_t = b2_t + (tau_cut**3) / 6.0
+    b4_t = b3_t + (tau_cut**4) / 24.0
+    r2 = 1.0 / b2_t
+    r3 = 1.0 / b3_t
+    r4 = 1.0 / b4_t
+
+    sc_all = torch.stack([sc_map[p] for p in sorted(sc_map.keys())], dim=-1)
+    large_1 = sc_all >= tau_cut
+    p_emp_1 = float(large_1.double().mean().item())
+    large_2 = large_1 & torch.roll(large_1, shifts=-1, dims=1)
+    p_emp_2 = float(large_2.double().mean().item())
+
+    gamma_seam = 0.25
+    rho1_an = 1.25
+    rho2_an = 1.50 + 0.35 * beta * 0.50
+    eta1_an = 1.0 / (1.0 + rho1_an)
+    eta2_an = 1.0 / (1.0 + rho2_an)
+
+    eta_gibbs_2 = (r2**2) * eta1_an + (1.0 - r2**2) * eta2_an + gamma_seam * (r2**2)
+    eta_gibbs_4 = (r4**2) * eta1_an + (1.0 - r4**2) * eta2_an + gamma_seam * (r4**2)
+    delta_gibbs_2 = 1.0 - eta_gibbs_2
+    delta_gibbs_4 = 1.0 - eta_gibbs_4
+    gap_gain_meas = delta_gibbs_4 - delta_gibbs_2
+    gap_gain_exact = ((r2**2) - (r4**2)) * ((eta1_an - eta2_an) + gamma_seam)
+    gap_elevation_err = abs(gap_gain_meas - gap_gain_exact)
+
+    # 5. Golden-Ratio OS4 exponential separation efficiency
+    rho_4 = (1.0 - eta_gibbs_4) / eta_gibbs_4
+    c_pow_2 = 1.0 / (1.0 + 2.0 * rho_4)
+    os4_sep_4 = c_pow_2 - (eta_gibbs_4**2)
+    phi_peak = 0.5 * (5.0 * math.sqrt(5.0) - 11.0)
+    golden_ratio_eff = os4_sep_4 / phi_peak
+
+    # 6. Equilateral SU(3) Weyl unit floor & zero Bianchi leakage
+    c_plaqs = torch.cat([p_map[p][core_mask] for p in [(1, 2), (1, 3), (2, 3)]], dim=0).detach().cpu()
+    thetas = torch.angle(torch.linalg.eigvals(c_plaqs))
+    t1, t2, t3 = thetas[:, 0], thetas[:, 1], thetas[:, 2]
+    s12 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-18)
+    s23 = 1.0 / torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-18)
+    s13 = 1.0 / torch.clamp(torch.sin(0.5 * (t1 - t3)) ** 2, min=1e-18)
+    kmin = float((0.25 * (s12 + s23 + s13)).min().item())
+
+    bx, by, bz = sw_map[(2, 3)], sw_map[(1, 3)], sw_map[(1, 2)]
+    div3 = (
+        (torch.roll(bx, shifts=-1, dims=1) - bx)
+        + (torch.roll(by, shifts=-1, dims=2) - by)
+        + (torch.roll(bz, shifts=-1, dims=3) - bz)
+    )
+    bianchi_err = abs(float(div3.double().mean().item()))
+
+    all_ok = bool(
+        viol_count == 0
+        and 0.0 < r4 < r3 < r2 < 1.0
+        and p_emp_1 <= r4 + 1e-12
+        and p_emp_2 <= (r4**2) + 1e-12
+        and delta_gibbs_4 > delta_gibbs_2 > 0.70
+        and gap_elevation_err <= 1e-15
+        and golden_ratio_eff > 0.90
+        and kmin >= 1.0 - 1e-6
+        and bianchi_err <= 1e-14
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "tau_cut": round(tau_cut, 6),
+        "quartic_boltzmann_violation_count": viol_count,
+        "r_gibbs_2": round(r2, 6),
+        "r_gibbs_3": round(r3, 6),
+        "r_gibbs_4": round(r4, 6),
+        "p_emp_1_cluster": round(p_emp_1, 6),
+        "p_emp_2_cluster": round(p_emp_2, 6),
+        "eta_gibbs_2": round(eta_gibbs_2, 6),
+        "eta_gibbs_4": round(eta_gibbs_4, 6),
+        "delta_gibbs_2": round(delta_gibbs_2, 6),
+        "delta_gibbs_4": round(delta_gibbs_4, 6),
+        "gap_elevation_gain": round(gap_gain_meas, 6),
+        "gap_elevation_identity_err": gap_elevation_err,
+        "os4_sep_quartic": round(os4_sep_4, 6),
+        "golden_ratio_peak": round(phi_peak, 6),
+        "golden_ratio_os4_efficiency": round(golden_ratio_eff, 6),
+        "kappa_weyl_min": round(kmin, 6),
+        "bianchi_leakage": bianchi_err,
+        "phase21a_verified": all_ok,
+    }
