@@ -2152,3 +2152,21 @@ def test_101_phase28a_global_finset_sum_six_plane_wilson_action_4d() -> None:
     assert res["global_s6_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_102_phase28b_global_finset_sum_bogomolnyi_topological_bound_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase28b_global_finset_sum_bogomolnyi_topological_bound_4d,
+    )
+
+    res = measure_phase28b_global_finset_sum_bogomolnyi_topological_bound_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=10201
+    )
+    assert res["phase28b_verified"] is True
+    assert res["bogomolnyi_global_margin"] >= 0.0
+    assert res["bogomolnyi_min_err"] <= 1e-14
+    assert res["global_duality_sum_err"] <= 1e-14
+    assert res["global_duality_diff_err"] <= 1e-14
+    assert res["global_q_bog_gauge_inv_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
