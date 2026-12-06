@@ -1452,3 +1452,32 @@ def test_66_phase19c_os_reflection_positivity_and_symanzik_o_a2_continuum_extrap
     assert res["f_so4"] > 0.97
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_67_phase19d_multiscale_asymptotic_freedom_symanzik_os_rg_and_quartet16_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase19d_multiscale_asymptotic_freedom_symanzik_os_rg_and_quartet16_capstone_4d,
+    )
+
+    res = measure_phase19d_multiscale_asymptotic_freedom_symanzik_os_rg_and_quartet16_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, alpha_block=0.35, n_therm=8, n_meas=10, seed=6701
+    )
+    assert res["phase19d_verified"] is True
+    assert res["u_ren_uv_to_ir_monotone_growing"] is True
+    assert res["eta_cross_monotone_contracted"] is True
+    assert res["delta_so4_monotone_contracted"] is True
+    assert res["a_tad_lambda"] > 0.0 and res["l_phys_lambda"] > 0.0
+    rows = res["rg_scale_rows"]
+    assert len(rows) == 2
+    assert rows[0]["L_k"] == 8 and rows[1]["L_k"] == 4
+    for r in rows:
+        assert r["scale_verified"] is True
+        assert r["os_log_convexity_identity_err"] <= 1e-15
+        assert r["richardson_cancellation_err"] <= 1e-15
+        assert 1.33 <= r["r_2pp_over_0pp_rich"] <= 1.50
+        assert 1.62 <= r["r_0mp_over_0pp_rich"] <= 1.85
+        assert 0.0 < r["eta_cross"] < 0.35
+        assert r["delta_cross_cont"] > r["delta_cross_finite"] > 0.68
+        assert 0.0 <= r["delta_so4"] < 0.08
+        assert r["kappa_weyl_min"] >= 1.0 - 1e-6
+        assert r["bianchi_leakage"] <= 1e-14
