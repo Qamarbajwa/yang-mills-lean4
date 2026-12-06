@@ -2016,3 +2016,25 @@ def test_94_phase26c_intrinsic_three_plane_glueball_orthogonality_4d() -> None:
     assert res["ops_gauge_inv_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_95_phase26d_multiscale_intrinsic_config_space_quartet23_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase26d_multiscale_intrinsic_config_space_quartet23_capstone_4d,
+    )
+
+    res = measure_phase26d_multiscale_intrinsic_config_space_quartet23_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=8, seed=9501
+    )
+    assert res["phase26d_verified"] is True
+    assert res["m23_monotone_contracted"] is True
+    assert res["stage1to4_lyapunov_monotone_contracted"] is True
+    assert res["stage1to4_lyapunov_tele_err"] <= 1e-15
+    for r in res["scale_rows"]:
+        assert r["quartet23_scale_verified"] is True
+        assert r["n_viol_w4_k"] == 0
+        assert r["n_viol_cs_k"] == 0
+        assert r["lagrange_gram_3plane_err_k"] <= 1e-14
+        assert r["n_viol_m4_k"] == 0
+        assert r["h_zwanziger_min_k"] >= r["kappa_weyl_min_k"] >= 1.0 - 1e-6
+        assert r["bianchi_leakage_k"] <= 1e-14
