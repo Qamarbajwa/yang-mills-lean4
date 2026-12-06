@@ -2208,3 +2208,19 @@ def test_104_phase28d_multiscale_global_finset_sum_quartet25_capstone_4d() -> No
         assert r["global_quartic_dev_k"] >= 0.0
         assert r["h_zwanziger_min_k"] >= r["kappa_weyl_min_k"] >= 1.0 - 1e-6
         assert r["bianchi_leakage_k"] <= 1e-14
+
+
+def test_105_phase29a_two_config_ginibre_replica_gibbs_variance_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase29a_two_config_ginibre_replica_gibbs_variance_4d,
+    )
+
+    res = measure_phase29a_two_config_ginibre_replica_gibbs_variance_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, seed=10501
+    )
+    assert res["phase29a_verified"] is True
+    assert res["ginibre_replica_variance_identity_err"] <= 1e-14
+    assert res["n_boltzmann_product_violations"] == 0
+    assert res["v_rep_gauge_inv_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
