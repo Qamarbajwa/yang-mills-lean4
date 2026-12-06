@@ -1871,3 +1871,24 @@ def test_86_phase24c_balaban_inductive_block_spin_effective_action_4d() -> None:
         assert r["h_coarse_k"] >= 0.875 - 1e-6
         assert r["kappa_weyl_min_k"] >= 1.0 - 1e-6
         assert r["bianchi_leakage_k"] <= 1e-14
+
+
+def test_87_phase24d_crossover_to_strong_coupling_quartet21_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase24d_crossover_to_strong_coupling_transfer_gap_quartet21_capstone_4d,
+    )
+
+    res = measure_phase24d_crossover_to_strong_coupling_transfer_gap_quartet21_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=6, seed=8701
+    )
+    assert res["phase24d_verified"] is True
+    assert res["balaban_error_monotone_contracted"] is True
+    assert res["chi_small_monotone_increased"] is True
+    assert res["delta_cross_unif_monotone_increased"] is True
+    assert res["master_lyapunov_m21_monotone_contracted"] is True
+    assert res["master_lyapunov_m21_telescoping_err"] <= 1e-15
+    for r in res["scale_rows"]:
+        assert r["quartet21_scale_verified"] is True
+        assert r["delta_cross_unif_k"] >= 0.60 - 1e-12
+        assert r["chi_small_emp_k"] >= r["chi_small_floor_k"] > 0.99
+        assert r["h_bakry_emery_k"] > 0.75

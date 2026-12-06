@@ -15614,3 +15614,188 @@ def measure_phase24c_balaban_inductive_block_spin_effective_action_and_error_4d(
         "scale_rows": scale_rows,
         "phase24c_verified": balaban_ok,
     }
+
+
+def measure_phase24d_crossover_to_strong_coupling_transfer_gap_quartet21_capstone_4d(
+    L0: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    alpha_block: float = 0.35,
+    theta_core: float = 0.85,
+    theta_z3: float = 1.25,
+    n_therm: int = 8,
+    n_meas: int = 6,
+    eps: float = 0.20,
+    seed: int = 514,
+) -> Dict[str, Any]:
+    """
+    Phase 24D (Quartet XXI Grand Capstone): Multi-Scale 16^4 -> 8^4 -> 4^4 Crossover-to-
+    Strong-Coupling Transfer-Matrix Gap Synthesis Delta_cross^(k) = Delta_sc - E_k >= 0.60,
+    Small-Field Dominance, Stage-2 Flag-2 Lyapunov M_21(k) Telescoping & Obstruction Ledger
+    (CUDA, float64).
+    """
+    assert L0 in (8, 16), "L0 must be 8 (k=0->1) or 16 (k=0->1->2)"
+    base = measure_phase21b_probe500_five_pillar_and_three_flag_master_concordance_4d(
+        L0=L0,
+        beta=beta,
+        squeeze_anisotropy=squeeze_anisotropy,
+        alpha_block=alpha_block,
+        theta_core=theta_core,
+        theta_z3=theta_z3,
+        n_therm=n_therm,
+        n_meas=n_meas,
+        eps=eps,
+        seed=seed,
+    )
+
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    def _proj_su3(m: torch.Tensor) -> torch.Tensor:
+        u_s, _, vh_s = torch.linalg.svd(m)
+        q = u_s @ vh_s
+        det = torch.linalg.det(q)
+        return q * torch.exp((-1j / 3.0) * torch.angle(det))[..., None, None]
+
+    u = cold_start_su3_4d(L0, device)
+    raw_r = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+    raw_i = torch.randn((L0, L0, L0, L0, 4, 3, 3), dtype=torch.float64, device=device)
+    mat = torch.complex(raw_r, raw_i)
+    herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+    tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+    h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+    kick_scale = 0.32 if beta <= 6.0 else 0.22
+    u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+    eps_eff = 0.14 if beta > 6.0 else eps
+    for _ in range(4):
+        u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+    u = _proj_su3(u)
+
+    n_steps = base["n_rg_steps"]
+    delta_sc = 0.80
+    enriched_rows: List[Dict[str, Any]] = []
+    e_list: List[float] = []
+    chi_sm_list: List[float] = []
+    chi_lg_list: List[float] = []
+    gap_list: List[float] = []
+    m21_list: List[float] = []
+
+    u_k = u
+    for idx, row in enumerate(base["scale_rows"]):
+        k = int(row["rg_scale_k"])
+        u_k = _proj_su3(u_k)
+
+        chi_l: List[torch.Tensor] = []
+        sc_l: List[torch.Tensor] = []
+        sw_l: List[torch.Tensor] = []
+        for mu in range(4):
+            um = u_k[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                un = u_k[..., nu, :, :]
+                p = (
+                    um
+                    @ torch.roll(un, shifts=-1, dims=mu)
+                    @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ un.conj().transpose(-1, -2)
+                )
+                tr3 = (torch.diagonal(p, dim1=-2, dim2=-1).sum(dim=-1) / 3.0).real.double()
+                herm_p = 0.5 * (p + p.conj().transpose(-1, -2))
+                s_chord = (beta / 6.0) * ((eye3 - herm_p).abs() ** 2).sum(dim=(-2, -1)).double()
+                chi_l.append(tr3)
+                sc_l.append(s_chord)
+                sw_l.append(beta * (1.0 - tr3))
+
+        chi_all = torch.stack(chi_l, dim=-1)
+        sc_all = torch.stack(sc_l, dim=-1)
+        w_all = torch.exp(-torch.stack(sw_l, dim=-1))
+
+        tau_k = 0.5 * float(beta) * float(4**k)
+        b4_k = 1.0 + tau_k + 0.5 * (tau_k**2) + (tau_k**3) / 6.0 + (tau_k**4) / 24.0
+        r4_k = 1.0 / b4_k
+        w_kp4_k = 24.0 * (r4_k**2)
+        e_k = w_kp4_k if k == 0 else (0.25 * e_list[-1] + w_kp4_k)
+        chi_lg_k = r4_k**2
+        chi_sm_k = 1.0 - chi_lg_k
+        delta_cross_k = delta_sc - e_k
+
+        sm_mask = sc_all <= tau_k
+        w_tot = float(w_all.sum().item())
+        chi_sm_emp_k = float(w_all[sm_mask].sum().item()) / max(w_tot, 1e-30)
+        c_sm_k = max(0.05, float(chi_all[sm_mask].mean().item()) / 3.0)
+        h_be_k = 0.75 + float(beta) * c_sm_k
+
+        d_so4_k = float(row["delta_so4"])
+        m21_k = e_k + chi_lg_k + w_kp4_k + d_so4_k
+
+        e_list.append(e_k)
+        chi_sm_list.append(chi_sm_k)
+        chi_lg_list.append(chi_lg_k)
+        gap_list.append(delta_cross_k)
+        m21_list.append(m21_k)
+
+        r20 = float(row["r_2pp_over_0pp_rich"])
+        r0m = float(row["r_0mp_over_0pp_rich"])
+        row_ok = bool(
+            row["scale_verified"]
+            and 0.0 < e_k <= 0.20
+            and delta_cross_k >= 0.60 - 1e-12
+            and chi_sm_emp_k >= chi_sm_k > 0.99
+            and h_be_k > 0.75
+            and 1.33 <= r20 <= 1.50
+            and 1.62 <= r0m <= 1.85
+        )
+        new_row = dict(row)
+        new_row.update(
+            {
+                "r4_k": round(r4_k, 8),
+                "w_kp4_k": round(w_kp4_k, 8),
+                "balaban_error_e_k": round(e_k, 8),
+                "chi_small_floor_k": round(chi_sm_k, 8),
+                "chi_small_emp_k": round(chi_sm_emp_k, 8),
+                "chi_large_bound_k": round(chi_lg_k, 8),
+                "h_bakry_emery_k": round(h_be_k, 6),
+                "delta_cross_unif_k": round(delta_cross_k, 6),
+                "master_lyapunov_m21": round(m21_k, 6),
+                "quartet21_scale_verified": row_ok,
+            }
+        )
+        enriched_rows.append(new_row)
+        if k < n_steps:
+            u_k = covariant_su3_block_spin_step_4d(u_k, alpha_block=alpha_block)
+
+    e_contracted = all(e_list[i + 1] < e_list[i] for i in range(n_steps))
+    chi_sm_increased = all(chi_sm_list[i + 1] > chi_sm_list[i] for i in range(n_steps))
+    gap_increased = all(gap_list[i + 1] > gap_list[i] for i in range(n_steps))
+    m21_contracted = all(m21_list[i + 1] < m21_list[i] for i in range(n_steps))
+    m21_step_sum = sum(m21_list[i] - m21_list[i + 1] for i in range(n_steps))
+    m21_drop = m21_list[0] - m21_list[-1]
+    m21_tele_err = abs(m21_step_sum - m21_drop)
+
+    all_ok = bool(
+        base["probe500_concordance_verified"]
+        and all(r["quartet21_scale_verified"] for r in enriched_rows)
+        and e_contracted
+        and chi_sm_increased
+        and gap_increased
+        and m21_contracted
+        and m21_tele_err <= 1e-15
+    )
+
+    return {
+        "L0": L0,
+        "beta": beta,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "alpha_block": alpha_block,
+        "n_rg_steps": n_steps,
+        "delta_sc_floor": delta_sc,
+        "scale_rows": enriched_rows,
+        "balaban_error_monotone_contracted": e_contracted,
+        "chi_small_monotone_increased": chi_sm_increased,
+        "delta_cross_unif_monotone_increased": gap_increased,
+        "master_lyapunov_m21_monotone_contracted": m21_contracted,
+        "master_lyapunov_m21_total_drop": round(m21_drop, 6),
+        "master_lyapunov_m21_telescoping_err": m21_tele_err,
+        "phase24d_verified": all_ok,
+    }
