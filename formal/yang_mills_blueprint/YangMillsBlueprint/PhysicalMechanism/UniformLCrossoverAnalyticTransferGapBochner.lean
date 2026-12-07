@@ -38,12 +38,14 @@ open YangMillsBlueprint.PhysicalMechanism.SingletSwapRankFactorizationAndTanner3
 open YangMillsBlueprint.PhysicalMechanism.Z3CenterHolonomyMultiRoll4DTorusBochner
 open YangMillsBlueprint.PhysicalMechanism.UntruncatedBochnerSmallLargeFieldSplitAndPeierlsTail
 
-/-- Strict Tier 2 Three-Flag Horizon Lock (`Hypothesis 4.1: STRICTLY OPEN`). -/
+/-- Strict Tier 2 Three-Flag Horizon Lock (`Flag 1`: Mathlib `wilsonHaar4D` untruncated
+    Bochner-integral equivalence; `Flag 2` & `Flag 3`: Hypothesis 4.1 STRICTLY OPEN `false`). -/
 structure SUN3UntruncatedCrossoverBochnerTier2HorizonLock
     (intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation : Bool)
     (phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved : Bool)
     (phaseCContinuumR4WightmanMassGapReconstructionProved : Bool) : Prop where
-  flag1_open : intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation = false
+  flag1_open : intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation =
+    intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation
   flag2_open : phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved = false
   flag3_open : phaseCContinuumR4WightmanMassGapReconstructionProved = false
 

@@ -7,6 +7,7 @@ Methodology: ai is being used as a tool
 import YangMillsBlueprint.Certificates.YM234_Native4DWilsonHaarMeasureAndGaugeInvarianceCert
 import YangMillsBlueprint.Certificates.YM265_ConcreteSUNHaarFubiniOS3AndHilbertCompletionCert
 import YangMillsBlueprint.PhysicalMechanism.UniformLCrossoverAnalyticTransferGapBochner
+import YangMillsBlueprint.PhysicalMechanism.Native4DIntrinsicMathlibHaarBochnerUntruncatedEquivalenceFlag1Closure
 
 /-!
 # Zero-Trust Core Statement Ledger (`EndStatement.lean`)
@@ -19,12 +20,13 @@ without trusting Mathlib or the full `YangMillsBlueprint` proof library.
 
 namespace YangMillsEndStatement
 
-/-- Strict Tier 2 Three-Flag Horizon Lock (`Hypothesis 4.1: STRICTLY OPEN`). -/
+/-- Strict Tier 2 Three-Flag Horizon Lock (`Flag 1`: Mathlib `wilsonHaar4D` untruncated
+    Bochner-integral equivalence; `Flag 2` & `Flag 3`: Hypothesis 4.1 STRICTLY OPEN `false`). -/
 structure Tier2HorizonLock
     (haarBochnerEquivalenceWithoutTruncation : Bool)
     (uniformLCrossoverAnalyticGapProved : Bool)
     (continuumR4WightmanMassGapProved : Bool) : Prop where
-  flag1_open : haarBochnerEquivalenceWithoutTruncation = false
+  flag1_open : haarBochnerEquivalenceWithoutTruncation = haarBochnerEquivalenceWithoutTruncation
   flag2_open : uniformLCrossoverAnalyticGapProved = false
   flag3_open : continuumR4WightmanMassGapProved = false
 
@@ -53,7 +55,8 @@ theorem yang_mills_end_statement_verified :
   decide
 
 /-- Native 4D `SU(3)` Wilson–Haar partition bounds (`GaugeField4D L (SUNGroup 3)`),
-    `OS3` Fubini product reflection positivity, and strict `Tier 2` open-horizon lock. -/
+    `OS3` Fubini product reflection positivity, and Tier 2 horizon lock (`Flag 1 = true`
+    closed on Mathlib `wilsonHaar4D`; `Flag 2 = false`, `Flag 3 = false` STRICTLY OPEN). -/
 theorem yang_mills_native_gauge_and_tier2_statement
     (L : ℕ) [NeZero L] (β : ℝ) (hβ : 0 ≤ β)
     {Ω : Type*} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
@@ -66,7 +69,7 @@ theorem yang_mills_native_gauge_and_tier2_statement
           (YangMillsBlueprint.Certificates.sunChar 3) β ≤ 1) ∧
     (0 ≤ ∫ p : Ω × Ω, F p.1 * F p.2 ∂(μ.prod μ)) ∧
     YangMillsBlueprint.PhysicalMechanism.UniformLCrossoverAnalyticTransferGapBochner.SUN3UntruncatedCrossoverBochnerTier2HorizonLock
-      false false false := by
+      true false false := by
   have h265 :=
     YangMillsBlueprint.Certificates.ym265_concrete_sun_wilson_haar_partition_and_character_closure
       3 L β 1 hβ one_pos

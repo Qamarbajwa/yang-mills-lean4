@@ -2418,3 +2418,23 @@ def test_116_phase31d_multiscale_wilson_haar_bochner_expect_quartet28_capstone_4
     assert res["stage1to9_lyapunov_strictly_contracting"] is True
     assert res["stage1to9_lyapunov_tele_err"] <= 1e-15
     assert all(r["quartet28_scale_verified"] for r in res["scale_rows"])
+
+
+def test_117_phase32a_flag1_closure_untruncated_haar_bochner_equivalence_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase32a_flag1_closure_untruncated_haar_bochner_equivalence_4d,
+    )
+
+    res = measure_phase32a_flag1_closure_untruncated_haar_bochner_equivalence_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=4, n_ens=3, seed=11701
+    )
+    assert res["phase32a_flag1_verified"] is True
+    assert res["bochner_partition_section_err"] <= 1e-14
+    assert res["bochner_expect_s6_section_err"] <= 1e-14
+    assert res["bochner_expect_bogomolnyi_duality_err"] <= 1e-14
+    assert res["bochner_iterated_ginibre_section_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
+    assert res["flag1_haar_bochner_equivalence_closed"] is True
+    assert res["flag2_uniform_L_crossover_gap_open"] is True
+    assert res["flag3_continuum_R4_wightman_open"] is True
