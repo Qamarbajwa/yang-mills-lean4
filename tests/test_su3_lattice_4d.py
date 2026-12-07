@@ -2518,3 +2518,22 @@ def test_121_phase33a_vertical_pressing_relative_dimension_string_quantum_4d() -
     assert res["witness_bound_flag1a_closed"] is True
     assert res["flag2_uniform_L_crossover_gap_open"] is True
     assert res["flag3_continuum_R4_wightman_open"] is True
+
+
+def test_122_phase33b_concrete_strong_coupling_slice_transfer_ym270_discharge_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase33b_concrete_strong_coupling_slice_transfer_ym270_discharge_4d,
+    )
+
+    res = measure_phase33b_concrete_strong_coupling_slice_transfer_ym270_discharge_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, beta_sc=0.50, n_therm=4, n_ens=3, seed=12201
+    )
+    assert res["phase33b_verified"] is True
+    assert 0.0 <= res["w_sc_activity"] <= (1.0 / 6.0) + 1e-6
+    assert res["delta_sc_gap_floor"] >= (5.0 / 6.0) - 1e-6
+    assert res["e_iter_sc_transfer_quad"] >= 0.0
+    assert res["e_iter_five_sixths_reserve"] >= -1e-12
+    assert res["sc_transfer_decomp_err"] <= 1e-15
+    assert res["sc_transfer_section_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14

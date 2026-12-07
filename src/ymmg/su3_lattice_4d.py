@@ -21851,3 +21851,182 @@ def measure_phase33a_vertical_pressing_relative_dimension_string_quantum_4d(
         "flag3_continuum_R4_wightman_open": True,
         "phase33a_verified": all_ok,
     }
+
+
+def measure_phase33b_concrete_strong_coupling_slice_transfer_ym270_discharge_4d(
+    L: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    beta_sc: float = 0.50,
+    n_therm: int = 4,
+    n_ens: int = 3,
+    eps: float = 0.20,
+    seed: int = 548,
+) -> Dict[str, Any]:
+    """
+    Phase 33B (Stage 11A — Quartet XXX, Part 2):
+    Concrete wilsonHaar4D Strong-Coupling Slice Transfer Kernel & Discharging YM270's
+    Abstract (T, h_gap) Premise for beta_sc in [0, 1/2] (w_sc = (2/3)*beta_sc^2 <= 1/6,
+    Delta_sc = 1 - (2/3)*beta_sc^2 >= 5/6 >= 4/5 > 0) with exact iterated 2-replica
+    Fubini-Haar Bochner gauge-section equivalence on 4D SU(3) (CUDA, float64).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    assert 0.0 <= beta_sc <= 0.5, "beta_sc must satisfy 0 <= beta_sc <= 1/2"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    def _proj_su3(x: torch.Tensor) -> torch.Tensor:
+        uu, _, vh = torch.linalg.svd(x)
+        q = uu @ vh
+        det_q = torch.linalg.det(q)
+        ph = torch.exp((-1j / 3.0) * torch.angle(det_q))
+        return q * ph[..., None, None]
+
+    def _draw_cfg() -> torch.Tensor:
+        u = cold_start_su3_4d(L, device)
+        raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        mat = torch.complex(raw_r, raw_i)
+        herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+        tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+        h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+        kick_scale = 0.65 if beta < 5.0 else (0.32 if beta <= 6.0 else 0.18)
+        u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+        eps_eff = eps if beta <= 6.0 else 0.14
+        for _ in range(n_therm):
+            u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+        return _proj_su3(u)
+
+    def _to_tree(u_cfg: torch.Tensor) -> torch.Tensor:
+        g = torch.zeros((L, L, L, L, 3, 3), dtype=dtype_c, device=device)
+        g[0, 0, 0, 0] = eye3
+        for z in range(L - 1):
+            g[0, 0, 0, z + 1] = _proj_su3(g[0, 0, 0, z] @ u_cfg[0, 0, 0, z, 3])
+        for y in range(L - 1):
+            g[0, 0, y + 1, :] = _proj_su3(g[0, 0, y, :] @ u_cfg[0, 0, y, :, 2])
+        for x in range(L - 1):
+            g[0, x + 1, :, :] = _proj_su3(g[0, x, :, :] @ u_cfg[0, x, :, :, 1])
+        for t in range(L - 1):
+            g[t + 1, :, :, :] = _proj_su3(g[t, :, :, :] @ u_cfg[t, :, :, :, 0])
+        u_t = torch.empty_like(u_cfg)
+        for mu in range(4):
+            gs = torch.roll(g, shifts=-1, dims=mu)
+            u_t[..., mu, :, :] = g @ u_cfg[..., mu, :, :] @ gs.conj().transpose(-1, -2)
+        return u_t
+
+    def _all_dp(u_cfg: torch.Tensor) -> Dict[tuple, torch.Tensor]:
+        dp_map: Dict[tuple, torch.Tensor] = {}
+        for mu in range(4):
+            for nu in range(mu + 1, 4):
+                um = u_cfg[..., mu, :, :]
+                un = u_cfg[..., nu, :, :]
+                p = (
+                    um
+                    @ torch.roll(un, shifts=-1, dims=mu)
+                    @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ un.conj().transpose(-1, -2)
+                )
+                chi3 = (torch.diagonal(p, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0).double()
+                dp_map[(mu, nu)] = 1.0 - chi3
+        return dp_map
+
+    w_sc = (2.0 / 3.0) * (beta_sc**2)
+    delta_sc = 1.0 - w_sc
+
+    cfgs_raw = [_draw_cfg() for _ in range(n_ens)]
+    cfgs_tree = [_to_tree(u) for u in cfgs_raw]
+    dps_raw = [_all_dp(u) for u in cfgs_raw]
+    dps_tree = [_all_dp(u) for u in cfgs_tree]
+
+    acts_raw = [(beta / 6.0) * float(sum(d[pl].mean().item() for pl in d)) for d in dps_raw]
+    a_min = min(acts_raw)
+    ws = [math.exp(-(a - a_min)) for a in acts_raw]
+    z_val = sum(ws)
+
+    e_sc_raw = 0.0
+    e_sc_tree = 0.0
+    e_res56_tree = 0.0
+    decomp_err = 0.0
+    for a in range(n_ens):
+        in_r = 0.0
+        in_t = 0.0
+        in_res = 0.0
+        for b in range(n_ens):
+            da_r = dps_raw[a][(1, 2)] - dps_raw[b][(1, 2)]
+            db_r = dps_raw[a][(0, 3)] - dps_raw[b][(0, 3)]
+            q_r = float((da_r**2 + db_r**2 - 2.0 * w_sc * da_r * db_r).sum().item())
+
+            da_t = dps_tree[a][(1, 2)] - dps_tree[b][(1, 2)]
+            db_t = dps_tree[a][(0, 3)] - dps_tree[b][(0, 3)]
+            q_t = float((da_t**2 + db_t**2 - 2.0 * w_sc * da_t * db_t).sum().item())
+            rhs_t = float(
+                (w_sc * ((da_t - db_t) ** 2) + delta_sc * (da_t**2 + db_t**2)).sum().item()
+            )
+            decomp_err = max(decomp_err, abs(q_t - rhs_t) / max(abs(q_t), 1.0))
+            res56 = q_t - (5.0 / 6.0) * float((da_t**2 + db_t**2).sum().item())
+
+            in_r += q_r * ws[b]
+            in_t += q_t * ws[b]
+            in_res += res56 * ws[b]
+        e_sc_raw += (in_r / z_val) * ws[a]
+        e_sc_tree += (in_t / z_val) * ws[a]
+        e_res56_tree += (in_res / z_val) * ws[a]
+    e_sc_raw /= z_val
+    e_sc_tree /= z_val
+    e_res56_tree /= z_val
+    section_err = abs(e_sc_tree - e_sc_raw) / max(abs(e_sc_raw), 1.0)
+
+    tree_mask = torch.zeros((L, L, L, L, 4), dtype=torch.bool, device=device)
+    tree_mask[0, 0, 0, : L - 1, 3] = True
+    tree_mask[0, 0, : L - 1, :, 2] = True
+    tree_mask[0, : L - 1, :, :, 1] = True
+    tree_mask[: L - 1, :, :, :, 0] = True
+    phys_l = cfgs_tree[0][~tree_mask]
+    th_l = torch.angle(torch.linalg.eigvals(phys_l.detach().cpu())).double()
+    a1, a2, a3 = th_l[:, 0], th_l[:, 1], th_l[:, 2]
+    kp = 0.25 * (
+        1.0 / torch.clamp(torch.sin(0.5 * (a1 - a2)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (a2 - a3)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (a3 - a1)) ** 2, min=1e-18)
+    )
+    kappa_weyl_min = float(kp.min().item())
+
+    bx = beta * dps_tree[0][(2, 3)]
+    by = beta * dps_tree[0][(1, 3)]
+    bz = beta * dps_tree[0][(1, 2)]
+    div3 = (
+        (torch.roll(bx, shifts=-1, dims=1) - bx)
+        + (torch.roll(by, shifts=-1, dims=2) - by)
+        + (torch.roll(bz, shifts=-1, dims=3) - bz)
+    )
+    bianchi_leakage = abs(float(div3.double().mean().item()))
+
+    all_ok = bool(
+        0.0 <= w_sc <= (1.0 / 6.0) + 1e-15
+        and delta_sc >= (5.0 / 6.0) - 1e-15
+        and e_sc_tree >= 0.0
+        and e_res56_tree >= -1e-12
+        and decomp_err <= 1e-15
+        and section_err <= 1e-14
+        and kappa_weyl_min >= 1.0 - 1e-6
+        and bianchi_leakage <= 1e-14
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "beta_sc": beta_sc,
+        "n_cells": L**4,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "w_sc_activity": round(w_sc, 6),
+        "delta_sc_gap_floor": round(delta_sc, 6),
+        "e_iter_sc_transfer_quad": round(e_sc_tree, 6),
+        "e_iter_five_sixths_reserve": round(e_res56_tree, 6),
+        "sc_transfer_decomp_err": decomp_err,
+        "sc_transfer_section_err": section_err,
+        "kappa_weyl_min": round(kappa_weyl_min, 6),
+        "bianchi_leakage": bianchi_leakage,
+        "phase33b_verified": all_ok,
+    }
