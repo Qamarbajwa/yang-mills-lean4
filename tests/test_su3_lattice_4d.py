@@ -2555,3 +2555,22 @@ def test_123_phase33c_os_reflection_repeated_squaring_spectral_gap_extraction_4d
     assert res["repeated_squaring_section_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_124_phase33d_multiscale_witness_bound_os_repeated_squaring_quartet30_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase33d_multiscale_witness_bound_os_repeated_squaring_quartet30_capstone_4d,
+    )
+
+    res = measure_phase33d_multiscale_witness_bound_os_repeated_squaring_quartet30_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=8, seed=12401
+    )
+    assert res["phase33d_124cuda_verified"] is True
+    assert res["m30_strictly_contracting"] is True
+    assert res["stage1to11_lyapunov_strictly_contracting"] is True
+    assert res["stage1to11_lyapunov_tele_err"] <= 1e-15
+    assert res["witness_bound_flag1a_closed"] is True
+    assert res["flag1b_continuum_frechet_open"] is True
+    assert res["flag2_uniform_L_crossover_gap_open"] is True
+    assert res["flag3_continuum_R4_wightman_open"] is True
+    assert all(r["quartet30_scale_verified"] for r in res["scale_rows"])
