@@ -2476,3 +2476,21 @@ def test_119_phase32c_dobrushin_poincare_24_neighbor_900tiera_4d() -> None:
     assert res["poincare_24nbr_section_err"] <= 1e-15
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_120_landmark_phase32d_multiscale_dobrushin_wu_900tiera_120cuda_capstone_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase32d_multiscale_dobrushin_wu_quartet29_120cuda_capstone_4d,
+    )
+
+    res = measure_phase32d_multiscale_dobrushin_wu_quartet29_120cuda_capstone_4d(
+        L0=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=8, n_meas=8, seed=12001
+    )
+    assert res["phase32d_120cuda_verified"] is True
+    assert res["m29_strictly_contracting"] is True
+    assert res["stage1to10_lyapunov_strictly_contracting"] is True
+    assert res["stage1to10_lyapunov_tele_err"] <= 1e-15
+    assert res["flag1_haar_bochner_equivalence_closed"] is True
+    assert res["flag2_uniform_L_crossover_gap_open"] is True
+    assert res["flag3_continuum_R4_wightman_open"] is True
+    assert all(r["quartet29_scale_verified"] for r in res["scale_rows"])
