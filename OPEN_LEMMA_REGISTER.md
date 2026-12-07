@@ -1,6 +1,6 @@
 # OPEN LEMMA REGISTER
 
-> **Last Audited:** 2026-12-07 (`Phase 33A` / `Quartet XXX` Kickoff, post-11-repository external frontier audit)  
+> **Last Audited:** 2026-12-07 (`v1.47.0` / `Stage 12A–12B`, post-11-repository external frontier audit; Stage 12A Hilbert-space repeated-squaring arbitrary-prefactor elimination & Stage 12B Crossing Number / Szemerédi–Trotter / Erdős $O(n^{4/3})$ / Constantin–Fefferman depletion CLOSED with `0 sorryAx`)  
 > **Horizon Lock Policy:** Every `true` flag in `WitnessBoundSUN3Tier2HorizonLock` is kernel-bound to an explicit unconditional Lean 4 proof term (eliminating `b1 = b1` reflexivity). Flags `2` and `3` remain strictly `false` (`OPEN_AND_UNSOLVED`).
 
 | ID | Lemma | Depends on | Why needed | Current obstacle | Status |
