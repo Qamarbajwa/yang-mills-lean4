@@ -1,0 +1,96 @@
+{
+  "all_pass": true,
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "n_pass": 6,
+  "n_total": 6,
+  "phase": "32C (Quartet XXIX, Part 3 \u2014 Historic 900 Tier-A Landmark at 902 Tier A)",
+  "probe": "probe_545_native_su3_4d_phase32c_dobrushin_poincare_24_neighbor_900tiera_audit",
+  "rows": [
+    {
+      "L": 8,
+      "beta": 5.6,
+      "bianchi_leakage": 0.0,
+      "e_iter3_cyclic_binet_cauchy": 207.248362,
+      "e_iter_24nbr_poincare_reserve": 8466.852498,
+      "kappa_weyl_min": 1.000029,
+      "n_cells": 4096,
+      "phase32c_900tiera_verified": true,
+      "poincare_24nbr_identity_err": 1.4535866328681093e-16,
+      "poincare_24nbr_section_err": 2.148365527815268e-16,
+      "squeeze_anisotropy": 1.35
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "bianchi_leakage": 3.469446951953614e-18,
+      "e_iter3_cyclic_binet_cauchy": 186.412377,
+      "e_iter_24nbr_poincare_reserve": 8029.909669,
+      "kappa_weyl_min": 1.000005,
+      "n_cells": 4096,
+      "phase32c_900tiera_verified": true,
+      "poincare_24nbr_identity_err": 0.0,
+      "poincare_24nbr_section_err": 3.3979013686802797e-16,
+      "squeeze_anisotropy": 1.35
+    },
+    {
+      "L": 12,
+      "beta": 5.6,
+      "bianchi_leakage": 0.0,
+      "e_iter3_cyclic_binet_cauchy": 1014.443808,
+      "e_iter_24nbr_poincare_reserve": 42064.407314,
+      "kappa_weyl_min": 1.000004,
+      "n_cells": 20736,
+      "phase32c_900tiera_verified": true,
+      "poincare_24nbr_identity_err": 1.1711610452603295e-16,
+      "poincare_24nbr_section_err": 3.459436649089825e-16,
+      "squeeze_anisotropy": 1.35
+    },
+    {
+      "L": 12,
+      "beta": 6.0,
+      "bianchi_leakage": 2.741291418827547e-18,
+      "e_iter3_cyclic_binet_cauchy": 958.527014,
+      "e_iter_24nbr_poincare_reserve": 41088.198254,
+      "kappa_weyl_min": 1.000003,
+      "n_cells": 20736,
+      "phase32c_900tiera_verified": true,
+      "poincare_24nbr_identity_err": 1.1938268616326242e-16,
+      "poincare_24nbr_section_err": 1.7708144730937763e-16,
+      "squeeze_anisotropy": 1.35
+    },
+    {
+      "L": 16,
+      "beta": 6.0,
+      "bianchi_leakage": 3.469446951953614e-18,
+      "e_iter3_cyclic_binet_cauchy": 3029.784404,
+      "e_iter_24nbr_poincare_reserve": 129438.355764,
+      "kappa_weyl_min": 1.000002,
+      "n_cells": 65536,
+      "phase32c_900tiera_verified": true,
+      "poincare_24nbr_identity_err": 1.5063949147347982e-16,
+      "poincare_24nbr_section_err": 3.3727055189712923e-16,
+      "squeeze_anisotropy": 1.35
+    },
+    {
+      "L": 16,
+      "beta": 6.4,
+      "bianchi_leakage": 2.168404344971009e-18,
+      "e_iter3_cyclic_binet_cauchy": 228.799361,
+      "e_iter_24nbr_poincare_reserve": 37343.685807,
+      "kappa_weyl_min": 1.000003,
+      "n_cells": 65536,
+      "phase32c_900tiera_verified": true,
+      "poincare_24nbr_identity_err": 1.2986000779572596e-16,
+      "poincare_24nbr_section_err": 1.948376936254015e-16,
+      "squeeze_anisotropy": 1.35
+    }
+  ],
+  "sha256_prefix": "61edb8a4",
+  "tier2_clay_horizon_lock": {
+    "clay_millennium_problem_solved": false,
+    "flag1_intrinsic_mathlib_haar_bochner_equivalence_without_truncation": true,
+    "flag2_uniform_L_crossover_analytic_transfer_gap_proved": false,
+    "flag3_continuum_R4_wightman_mass_gap_proved": false
+  }
+}

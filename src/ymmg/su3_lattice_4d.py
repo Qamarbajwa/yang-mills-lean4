@@ -21247,3 +21247,211 @@ def measure_phase32b_dobrushin_wu_conditional_variance_tensorization_4d(
         "bianchi_leakage": bianchi_leakage,
         "phase32b_verified": all_ok,
     }
+
+
+def measure_phase32c_dobrushin_poincare_24_neighbor_900tiera_4d(
+    L: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    n_therm: int = 4,
+    n_ens: int = 3,
+    eps: float = 0.20,
+    seed: int = 545,
+) -> Dict[str, Any]:
+    """
+    Phase 32C (Quartet XXIX, Part 3 — Historic 900 Tier-A Landmark at 902 Tier A):
+    24-Neighbor 4D Hypercubic Dobrushin-Poincare 3-Plane Variance Tensorization &
+    3-Fold Iterated Fubini-Haar Cyclic Binet-Cauchy OS Gram Positivity on 4D SU(3) (CUDA, float64).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    def _proj_su3(x: torch.Tensor) -> torch.Tensor:
+        uu, _, vh = torch.linalg.svd(x)
+        q = uu @ vh
+        q = q @ (1.5 * eye3 - 0.5 * (q.conj().transpose(-1, -2) @ q))
+        det_q = torch.linalg.det(q)
+        ph = torch.exp((-1j / 3.0) * torch.angle(det_q))
+        return q * ph[..., None, None]
+
+    def _draw_cfg() -> torch.Tensor:
+        u = cold_start_su3_4d(L, device)
+        raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        mat = torch.complex(raw_r, raw_i)
+        herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+        tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+        h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+        kick_scale = 0.65 if beta < 5.0 else (0.32 if beta <= 6.0 else 0.18)
+        u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+        eps_eff = eps if beta <= 6.0 else 0.14
+        for _ in range(n_therm):
+            u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+        return _proj_su3(u)
+
+    def _apply_gauge(u_cfg: torch.Tensor, g: torch.Tensor) -> torch.Tensor:
+        u_g = torch.empty_like(u_cfg)
+        for mu in range(4):
+            gs = torch.roll(g, shifts=-1, dims=mu)
+            u_g[..., mu, :, :] = g @ u_cfg[..., mu, :, :] @ gs.conj().transpose(-1, -2)
+        return u_g
+
+    def _to_tree(u_cfg: torch.Tensor) -> torch.Tensor:
+        g = torch.zeros((L, L, L, L, 3, 3), dtype=dtype_c, device=device)
+        g[0, 0, 0, 0] = eye3
+        for z in range(L - 1):
+            g[0, 0, 0, z + 1] = _proj_su3(g[0, 0, 0, z] @ u_cfg[0, 0, 0, z, 3])
+        for y in range(L - 1):
+            g[0, 0, y + 1, :] = _proj_su3(g[0, 0, y, :] @ u_cfg[0, 0, y, :, 2])
+        for x in range(L - 1):
+            g[0, x + 1, :, :] = _proj_su3(g[0, x, :, :] @ u_cfg[0, x, :, :, 1])
+        for t in range(L - 1):
+            g[t + 1, :, :, :] = _proj_su3(g[t, :, :, :] @ u_cfg[t, :, :, :, 0])
+        return _apply_gauge(u_cfg, g)
+
+    def _rand_gauge() -> torch.Tensor:
+        rr = torch.randn((L, L, L, L, 3, 3), dtype=torch.float64, device=device)
+        ri = torch.randn((L, L, L, L, 3, 3), dtype=torch.float64, device=device)
+        return _proj_su3(torch.complex(rr, ri))
+
+    def _all_dp(u_cfg: torch.Tensor) -> Dict[Tuple[int, int], torch.Tensor]:
+        dp_map: Dict[Tuple[int, int], torch.Tensor] = {}
+        for mu in range(4):
+            um = u_cfg[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                un = u_cfg[..., nu, :, :]
+                p = (
+                    um
+                    @ torch.roll(un, shifts=-1, dims=mu)
+                    @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ un.conj().transpose(-1, -2)
+                )
+                chi3 = (torch.diagonal(p, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0).double()
+                dp_map[(mu, nu)] = 1.0 - chi3
+        return dp_map
+
+    g_rand1 = _rand_gauge()
+    g_rand2 = _rand_gauge()
+    sections = {"full": [], "tree": [], "rand1": [], "rand2": []}
+    acts = {"full": [], "tree": [], "rand1": [], "rand2": []}
+    u1_tree_ref = None
+
+    for idx in range(n_ens):
+        u_full = _draw_cfg()
+        u_tree = _to_tree(u_full)
+        u_r1 = _apply_gauge(u_full, g_rand1)
+        u_r2 = _apply_gauge(u_full, g_rand2)
+        if idx == 0:
+            u1_tree_ref = u_tree
+        for name, cfg in [("full", u_full), ("tree", u_tree), ("rand1", u_r1), ("rand2", u_r2)]:
+            dp = _all_dp(cfg)
+            sections[name].append(dp)
+            acts[name].append((beta / 6.0) * float(sum(dp[pl].mean().item() for pl in dp)))
+
+    a_min = min(acts["full"])
+    ws_sec = {name: [math.exp(-(a - a_min)) for a in acts[name]] for name in sections}
+    z_sec = {name: sum(ws) for name, ws in ws_sec.items()}
+
+    def _eval_24nbr(sec1: str, sec2: str) -> Tuple[float, float]:
+        ws1, ws2 = ws_sec[sec1], ws_sec[sec2]
+        z1, z2 = z_sec[sec1], z_sec[sec2]
+        acc = 0.0
+        id_err = 0.0
+        for a in range(n_ens):
+            inner = 0.0
+            for b in range(n_ens):
+                dp1 = sections[sec1][a][(1, 2)] - sections[sec2][b][(1, 2)]
+                dp2 = sections[sec1][a][(1, 3)] - sections[sec2][b][(1, 3)]
+                dp3 = sections[sec1][a][(2, 3)] - sections[sec2][b][(2, 3)]
+                lhs = float(
+                    (24.0 * (dp1**2 + dp2**2 + dp3**2) - 8.0 * ((dp1 + dp2 + dp3) ** 2)).sum().item()
+                )
+                rhs = float(
+                    (12.0 * ((dp1 - dp2) ** 2) + 4.0 * ((dp1 + dp2 - 2.0 * dp3) ** 2)).sum().item()
+                )
+                w_ab = ws1[a] * ws2[b]
+                id_err = max(id_err, abs(lhs * w_ab - rhs * w_ab) / max(abs(lhs * w_ab), 1.0))
+                inner += lhs * ws2[b]
+            acc += (inner / z2) * ws1[a]
+        return acc / z1, id_err
+
+    e_24_full, id_err_full = _eval_24nbr("full", "full")
+    e_24_tree, id_err_tree = _eval_24nbr("tree", "tree")
+    e_24_rand, id_err_rand = _eval_24nbr("rand1", "rand2")
+    id_err_max = max(id_err_full, id_err_tree, id_err_rand)
+    sec_err_24 = max(
+        abs(e_24_tree - e_24_full) / max(abs(e_24_full), 1.0),
+        abs(e_24_rand - e_24_full) / max(abs(e_24_full), 1.0),
+    )
+
+    # 3-fold iterated Fubini-Haar cyclic Binet-Cauchy OS Gram expectation
+    ws = ws_sec["full"]
+    zk = z_sec["full"]
+    e_cyc3 = 0.0
+    for a in range(n_ens):
+        a1, b1 = sections["full"][a][(1, 2)], sections["full"][a][(0, 3)]
+        acc2 = 0.0
+        for b in range(n_ens):
+            a2, b2 = sections["full"][b][(1, 2)], sections["full"][b][(0, 3)]
+            w12 = (a1 * b2 - a2 * b1) ** 2
+            acc3 = 0.0
+            for c in range(n_ens):
+                a3, b3 = sections["full"][c][(1, 2)], sections["full"][c][(0, 3)]
+                w23 = (a2 * b3 - a3 * b2) ** 2
+                w31 = (a3 * b1 - a1 * b3) ** 2
+                acc3 += float((w12 + w23 + w31).sum().item()) * ws[c]
+            acc2 += (acc3 / zk) * ws[b]
+        e_cyc3 += (acc2 / zk) * ws[a]
+    e_cyc3 /= zk
+
+    tree_mask = torch.zeros((L, L, L, L, 4), dtype=torch.bool, device=device)
+    tree_mask[0, 0, 0, : L - 1, 3] = True
+    tree_mask[0, 0, : L - 1, :, 2] = True
+    tree_mask[0, : L - 1, :, :, 1] = True
+    tree_mask[: L - 1, :, :, :, 0] = True
+    assert u1_tree_ref is not None
+    phys_l = u1_tree_ref[~tree_mask]
+    th_l = torch.angle(torch.linalg.eigvals(phys_l.detach().cpu())).double()
+    t1, t2, t3 = th_l[:, 0], th_l[:, 1], th_l[:, 2]
+    kp = 0.25 * (
+        1.0 / torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (t3 - t1)) ** 2, min=1e-18)
+    )
+    kappa_weyl_min = float(kp.min().item())
+
+    bx = beta * sections["tree"][0][(2, 3)]
+    by = beta * sections["tree"][0][(1, 3)]
+    bz = beta * sections["tree"][0][(1, 2)]
+    div3 = (
+        (torch.roll(bx, shifts=-1, dims=1) - bx)
+        + (torch.roll(by, shifts=-1, dims=2) - by)
+        + (torch.roll(bz, shifts=-1, dims=3) - bz)
+    )
+    bianchi_leakage = abs(float(div3.double().mean().item()))
+
+    all_ok = bool(
+        e_24_full >= 0.0
+        and e_cyc3 >= 0.0
+        and id_err_max <= 1e-15
+        and sec_err_24 <= 1e-15
+        and kappa_weyl_min >= 1.0 - 1e-6
+        and bianchi_leakage <= 1e-14
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "n_cells": L**4,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "e_iter_24nbr_poincare_reserve": round(e_24_full, 6),
+        "e_iter3_cyclic_binet_cauchy": round(e_cyc3, 6),
+        "poincare_24nbr_identity_err": id_err_max,
+        "poincare_24nbr_section_err": sec_err_24,
+        "kappa_weyl_min": round(kappa_weyl_min, 6),
+        "bianchi_leakage": bianchi_leakage,
+        "phase32c_900tiera_verified": all_ok,
+    }

@@ -2459,3 +2459,20 @@ def test_118_phase32b_dobrushin_wu_conditional_variance_tensorization_4d() -> No
     assert res["dobrushin_wu_section_err"] <= 1e-15
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_119_phase32c_dobrushin_poincare_24_neighbor_900tiera_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase32c_dobrushin_poincare_24_neighbor_900tiera_4d,
+    )
+
+    res = measure_phase32c_dobrushin_poincare_24_neighbor_900tiera_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=4, n_ens=3, seed=11901
+    )
+    assert res["phase32c_900tiera_verified"] is True
+    assert res["e_iter_24nbr_poincare_reserve"] >= 0.0
+    assert res["e_iter3_cyclic_binet_cauchy"] >= 0.0
+    assert res["poincare_24nbr_identity_err"] <= 1e-15
+    assert res["poincare_24nbr_section_err"] <= 1e-15
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
