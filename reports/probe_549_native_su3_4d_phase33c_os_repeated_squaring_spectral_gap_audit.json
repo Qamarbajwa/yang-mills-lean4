@@ -1,0 +1,103 @@
+{
+  "all_pass": true,
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "n_pass": 6,
+  "n_total": 6,
+  "phase": "33C (Stage 11B \u2014 Quartet XXX, Part 3: Pure-Mathlib OS Reflection Repeated-Squaring Extraction)",
+  "probe": "probe_549_native_su3_4d_phase33c_os_repeated_squaring_spectral_gap_audit",
+  "rows": [
+    {
+      "L": 8,
+      "beta": 5.6,
+      "bianchi_leakage": 3.469446951953614e-18,
+      "binet_cauchy_step_err": 2.1820240834667133e-17,
+      "e_iter_binet_cauchy_step": 63.704975,
+      "e_iter_repeated_squaring_energy": 777.343002,
+      "kappa_weyl_min": 1.000019,
+      "n_cells": 4096,
+      "phase33c_verified": true,
+      "repeated_squaring_identity_err": 0.0,
+      "repeated_squaring_section_err": 1.4625054505448804e-16,
+      "squeeze_anisotropy": 1.35
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "bianchi_leakage": 6.938893903907228e-18,
+      "binet_cauchy_step_err": 2.4303815634000144e-17,
+      "e_iter_binet_cauchy_step": 59.791178,
+      "e_iter_repeated_squaring_energy": 755.686692,
+      "kappa_weyl_min": 1.000006,
+      "n_cells": 4096,
+      "phase33c_verified": true,
+      "repeated_squaring_identity_err": 1.7281843235935227e-16,
+      "repeated_squaring_section_err": 0.0,
+      "squeeze_anisotropy": 1.35
+    },
+    {
+      "L": 12,
+      "beta": 5.6,
+      "bianchi_leakage": 6.853228547068867e-19,
+      "binet_cauchy_step_err": 1.477151466294245e-18,
+      "e_iter_binet_cauchy_step": 336.99855,
+      "e_iter_repeated_squaring_energy": 4136.900627,
+      "kappa_weyl_min": 1.000006,
+      "n_cells": 20736,
+      "phase33c_verified": true,
+      "repeated_squaring_identity_err": 1.2417995565609905e-16,
+      "repeated_squaring_section_err": 2.198492987574655e-16,
+      "squeeze_anisotropy": 1.35
+    },
+    {
+      "L": 12,
+      "beta": 6.0,
+      "bianchi_leakage": 2.741291418827547e-18,
+      "binet_cauchy_step_err": 1.8157892845711678e-17,
+      "e_iter_binet_cauchy_step": 318.09012,
+      "e_iter_repeated_squaring_energy": 3947.714665,
+      "kappa_weyl_min": 1.000004,
+      "n_cells": 20736,
+      "phase33c_verified": true,
+      "repeated_squaring_identity_err": 0.0,
+      "repeated_squaring_section_err": 0.0,
+      "squeeze_anisotropy": 1.35
+    },
+    {
+      "L": 16,
+      "beta": 6.0,
+      "bianchi_leakage": 1.734723475976807e-18,
+      "binet_cauchy_step_err": 3.996523275385466e-19,
+      "e_iter_binet_cauchy_step": 1005.95179,
+      "e_iter_repeated_squaring_energy": 12315.298289,
+      "kappa_weyl_min": 1.000004,
+      "n_cells": 65536,
+      "phase33c_verified": true,
+      "repeated_squaring_identity_err": 0.0,
+      "repeated_squaring_section_err": 0.0,
+      "squeeze_anisotropy": 1.35
+    },
+    {
+      "L": 16,
+      "beta": 6.4,
+      "bianchi_leakage": 3.2526065174565133e-19,
+      "binet_cauchy_step_err": 2.0710750548397433e-17,
+      "e_iter_binet_cauchy_step": 76.316634,
+      "e_iter_repeated_squaring_energy": 1011.84462,
+      "kappa_weyl_min": 1.0,
+      "n_cells": 65536,
+      "phase33c_verified": true,
+      "repeated_squaring_identity_err": 1.77498815969714e-16,
+      "repeated_squaring_section_err": 3.370680700766515e-16,
+      "squeeze_anisotropy": 1.35
+    }
+  ],
+  "sha256_prefix": "cabfcaf3",
+  "tier2_clay_horizon_lock": {
+    "clay_millennium_problem_solved": false,
+    "flag1a_finite_L_mathlib_haar_bochner_equivalence_witness_bound": true,
+    "flag1b_continuum_frechet_minlos_measure_hypothesis41_proved": false,
+    "flag2_uniform_L_crossover_analytic_transfer_gap_proved": false,
+    "flag3_continuum_R4_wightman_mass_gap_proved": false
+  }
+}

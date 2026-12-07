@@ -2537,3 +2537,21 @@ def test_122_phase33b_concrete_strong_coupling_slice_transfer_ym270_discharge_4d
     assert res["sc_transfer_section_err"] <= 1e-14
     assert res["kappa_weyl_min"] >= 1.0 - 1e-6
     assert res["bianchi_leakage"] <= 1e-14
+
+
+def test_123_phase33c_os_reflection_repeated_squaring_spectral_gap_extraction_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase33c_os_reflection_repeated_squaring_spectral_gap_extraction_4d,
+    )
+
+    res = measure_phase33c_os_reflection_repeated_squaring_spectral_gap_extraction_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=4, n_ens=3, seed=12301
+    )
+    assert res["phase33c_verified"] is True
+    assert res["e_iter_binet_cauchy_step"] >= 0.0
+    assert res["e_iter_repeated_squaring_energy"] >= 0.0
+    assert res["binet_cauchy_step_err"] <= 1e-15
+    assert res["repeated_squaring_identity_err"] <= 1e-15
+    assert res["repeated_squaring_section_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
