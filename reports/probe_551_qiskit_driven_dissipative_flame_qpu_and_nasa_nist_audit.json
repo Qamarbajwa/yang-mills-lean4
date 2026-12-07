@@ -1,0 +1,103 @@
+{
+  "authors": "Qamar Munawer",
+  "backend_mode": "numpy_density_matrix_cptp_fallback",
+  "empirical_benchmarks": {
+    "kitahata_forrester_coupled_flames": {
+      "empirical_ratio": 1.216749,
+      "pass": true,
+      "relative_error_pct": 0.1437,
+      "stuart_landau_model_ratio": 1.215
+    },
+    "nasa_psi22_acme_efield": {
+      "flame_radius_cm": 0.5,
+      "lambda_D_max_cm": 0.006901,
+      "lambda_D_min_cm": 0.000563,
+      "pass": true
+    },
+    "nasa_psi23_sofball_acme": {
+      "ch_star_nm": 431.4,
+      "oh_star_nm": 306.0,
+      "pass": true,
+      "soot_fv_ppm": 0.0
+    },
+    "nist_asd_lifbase": {
+      "gamma_C2_star_s_inv": 8333333.33,
+      "gamma_CH_star_s_inv": 1886792.45,
+      "pass": true
+    }
+  },
+  "methodology": "ai is being used as a tool",
+  "openqasm3_lines": 0,
+  "prediction_1_shock_recovery": {
+    "f_cold_step15": 0.0,
+    "f_cold_step5": 0.0,
+    "f_cold_trajectory": [
+      0.8872,
+      0.799848,
+      0.732202,
+      0.679817,
+      0.63925,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "f_flame_step15": 0.959671,
+    "f_flame_step5": 0.0,
+    "f_flame_trajectory": [
+      0.968416,
+      0.961568,
+      0.960083,
+      0.959761,
+      0.959691,
+      0.0,
+      0.933182,
+      0.953928,
+      0.958426,
+      0.959401,
+      0.959613,
+      0.959659,
+      0.959669,
+      0.959671,
+      0.959671,
+      0.959671
+    ],
+    "pass": true
+  },
+  "prediction_2_bonding_vs_antibonding": {
+    "antibonding_delta_pi": {
+      "c_xy_cold_step15": -0.034337,
+      "c_xy_flame_step15": -0.967558
+    },
+    "bonding_delta_0": {
+      "c_xy_cold_step15": 0.034337,
+      "c_xy_flame_step15": 0.967558
+    },
+    "pass": true
+  },
+  "prediction_3_spinor_ramsey_360_720": {
+    "pass": true,
+    "ramsey_x_expectations": {
+      "deg_0": 0.96,
+      "deg_180": 0.0,
+      "deg_360": -0.96,
+      "deg_540": -0.0,
+      "deg_720": 0.96
+    }
+  },
+  "probe_id": "probe_551_qiskit_driven_dissipative_flame_qpu_and_nasa_nist_audit",
+  "status": "PASS",
+  "tier2_horizon_lock": {
+    "intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation": true,
+    "phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved": false,
+    "phaseCContinuumR4WightmanMassGapReconstructionProved": false
+  },
+  "use_real_ibm_qpu": false
+}
