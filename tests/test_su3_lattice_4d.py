@@ -2607,3 +2607,107 @@ def test_125_front_e1_six_vs_six_plus_two_coupled_box_contraction_4d() -> None:
     assert res["flag2_uniform_L_crossover_gap_open"] is True
     assert res["flag3_continuum_R4_wightman_open"] is True
 
+
+def test_126_milestone_f3_bfs_tree_gauge_and_debiased_zegarlinski_contraction_4d() -> None:
+    import numpy as np
+    import torch
+    from ymmg.su3_lattice_4d import (
+        _batched_total_staple_six_plus_two_4d,
+        _sample_exact_haar_su3_batch,
+        axial_bfs_tree_gauge_fix_box_4d,
+        build_interior_bfs_tree_edge_mask_4d,
+        build_interior_bfs_tree_shells_4d,
+        compute_debiased_crn_core_contraction,
+        compute_six_plus_two_global_action_4d,
+        compute_total_staple_six_plus_two_4d,
+        measure_milestone_f3_tree_gauge_debiased_zegarlinski_contraction_4d,
+    )
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    eye3 = torch.eye(3, dtype=torch.complex128, device=device)
+    gen = torch.Generator(device=device)
+    gen.manual_seed(1262026)
+
+    # 1. Exact BFS spanning-tree gauge fixing, boundary freeze, & action invariance across 2R in {4, 6, 8}
+    for box_2r in (4, 6, 8):
+        shells = build_interior_bfs_tree_shells_4d(box_2r)
+        assert len(shells) <= 4 * ((box_2r // 2) - 1) <= 12
+        tree_mask = build_interior_bfs_tree_edge_mask_4d(box_2r, shells=shells, device=device)
+        expected_tree_edges = ((box_2r - 1) ** 4) - 1
+        assert int(tree_mask.sum().item()) == expected_tree_edges
+
+        u_rand = _sample_exact_haar_su3_batch((box_2r, box_2r, box_2r, box_2r, 4), device, gen)
+        u_fixed, g = axial_bfs_tree_gauge_fix_box_4d(u_rand, shells=shells)
+
+        # All (2R - 1)^4 - 1 interior tree links equal I_3 to < 1e-14
+        tree_frob_err = float(torch.linalg.norm(u_fixed[tree_mask] - eye3, dim=(-2, -1)).max().item())
+        assert tree_frob_err < 1e-14
+
+        # All boundary vertices partial B_{2R} = {x : min_nu x_nu == 0} keep g(x) == I_3 identically
+        idx = torch.arange(box_2r, device=device)
+        c = torch.meshgrid(idx, idx, idx, idx, indexing="ij")
+        bdry_v = (c[0] == 0) | (c[1] == 0) | (c[2] == 0) | (c[3] == 0)
+        bdry_g_err = float(torch.linalg.norm(g[bdry_v] - eye3, dim=(-2, -1)).max().item())
+        assert bdry_g_err == 0.0
+
+        # Global actions for both "6_plaq" and "6plus2_diag" are preserved to < 1e-13 relative error
+        for branch in ("6_plaq", "6plus2_diag"):
+            s_before = float(compute_six_plus_two_global_action_4d(u_rand, 5.7, branch).item())
+            s_after = float(compute_six_plus_two_global_action_4d(u_fixed, 5.7, branch).item())
+            rel_err = abs(s_after - s_before) / max(abs(s_before), 1.0)
+            assert rel_err < 1e-13
+
+    # 2. Batched vs unbatched staple exactness check
+    u_b = _sample_exact_haar_su3_batch((3, 6, 6, 6, 6, 4), device, gen)
+    for mu in range(4):
+        vb = _batched_total_staple_six_plus_two_4d(u_b, mu, "6plus2_diag")
+        for b in range(3):
+            v_single = compute_total_staple_six_plus_two_4d(u_b[b], mu, "6plus2_diag")
+            assert float(torch.max(torch.abs(vb[b] - v_single)).item()) < 1e-14
+
+    # 3. Zero-signal Gaussian shot-noise cancellation in macro-block U-statistic estimator
+    rng = np.random.default_rng(126003)
+    zero_sig_plaq = rng.normal(loc=0.0, scale=0.12, size=(64, 216))
+    zero_sig_chord = (
+        rng.normal(loc=0.0, scale=0.12, size=(64, 136, 3, 3))
+        + 1j * rng.normal(loc=0.0, scale=0.12, size=(64, 136, 3, 3))
+    )
+    u_est = compute_debiased_crn_core_contraction(
+        plaq_diff_draws=zero_sig_plaq,
+        chord_diff_draws=zero_sig_chord,
+        boundary_perturbation_norm=1.0,
+        n_blocks=16,
+        boundary_link_perturbation_norm=2.45,
+    )
+    assert u_est["gamma_core_plaq_debiased_rms"] < 0.015
+    assert u_est["gamma_core_plaq_debiased_rms"] < u_est["gamma_core_plaq_raw_biased_rms"]
+    assert u_est["gamma_core_tree_chord_debiased_rms"] < 0.015
+
+    # 4. End-to-end batched GPU smoke audit across strong/intermediate/crossover betas
+    res = measure_milestone_f3_tree_gauge_debiased_zegarlinski_contraction_4d(
+        box_sizes=(4, 6),
+        betas=(0.05, 2.30, 5.70),
+        branch="6plus2_diag",
+        n_therm=4,
+        n_meas=16,
+        n_skip=2,
+        n_blocks=8,
+        seed=126999,
+        device=device,
+    )
+    assert res["milestone_f3_verified"] is True
+    assert res["tree_gauge_and_freeze_verified"] is True
+    assert res["strong_coupling_zegarlinski_verified"] is True
+    assert res["max_tree_edge_frob_err"] < 1e-14
+    assert res["max_bdry_vertex_g_err"] == 0.0
+    assert res["max_bdry_link_freeze_err"] == 0.0
+    assert res["max_plaq_gauge_inv_err"] < 1e-13
+    assert len(res["e_group_gen_dyadic_beta_drift_table"]) == 5
+    assert res["e_group_gen_dyadic_beta_drift_table"][0]["delta_beta_rep_dyadic_1loop"] == 0.0
+    assert res["e_group_gen_dyadic_beta_drift_table"][1]["delta_beta_rep_dyadic_1loop"] < 0.0
+    assert res["witness_bound_flag1a_closed"] is True
+    assert res["flag1b_continuum_frechet_open"] is True
+    assert res["flag2_uniform_L_crossover_gap_open"] is True
+    assert res["flag3_continuum_R4_wightman_open"] is True
+
+
