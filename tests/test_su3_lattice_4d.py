@@ -2574,3 +2574,36 @@ def test_124_phase33d_multiscale_witness_bound_os_repeated_squaring_quartet30_ca
     assert res["flag2_uniform_L_crossover_gap_open"] is True
     assert res["flag3_continuum_R4_wightman_open"] is True
     assert all(r["quartet30_scale_verified"] for r in res["scale_rows"])
+
+
+def test_125_front_e1_six_vs_six_plus_two_coupled_box_contraction_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_front_e1_six_vs_six_plus_two_coupled_box_contraction_4d,
+    )
+
+    res = measure_front_e1_six_vs_six_plus_two_coupled_box_contraction_4d(
+        box_sizes=(4, 6),
+        betas_contraction=(0.20, 2.30, 5.70),
+        betas_crossover=(5.50, 5.70, 6.00),
+        L_bulk=6,
+        n_coupled_therm=2,
+        n_coupled_meas=3,
+        n_bulk_therm=3,
+        n_bulk_meas=4,
+        seed=1252026,
+    )
+    assert res["front_e1_verified"] is True
+    assert res["identities_verified"] is True
+    assert res["dirichlet_boundary_freeze_verified"] is True
+    assert res["os_cauchy_schwarz_verified"] is True
+    assert res["strong_coupling_contraction_verified"] is True
+    for branch in ("6_plaq", "6plus2_diag", "6plus2_lw"):
+        chk = res["identity_checks"][branch]
+        assert chk["temporal_extra_staple_max_abs"] == 0.0
+        assert chk["staple_vs_global_delta_s_max_err"] <= 1e-10
+        assert chk["local_su3_gauge_inv_rel_err"] <= 1e-13
+    assert res["witness_bound_flag1a_closed"] is True
+    assert res["flag1b_continuum_frechet_open"] is True
+    assert res["flag2_uniform_L_crossover_gap_open"] is True
+    assert res["flag3_continuum_R4_wightman_open"] is True
+

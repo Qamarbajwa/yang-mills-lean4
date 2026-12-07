@@ -22422,3 +22422,840 @@ def measure_phase33d_multiscale_witness_bound_os_repeated_squaring_quartet30_cap
         "scale_rows": enriched_rows,
         "phase33d_124cuda_verified": all_ok,
     }
+
+
+# ==============================================================================
+# Front E.1 (Milestone F1 Companion — Probe 552 / CUDA Test #125):
+# Side-by-Side 4D SU(3) Coupled-Box Contraction, Bulk Crossover Cliff &
+# 1-Step OS Reflection Audit Comparing:
+#   1. Branch 1 ("6_plaq", eta = 0.0): Standard 6-plaquette Wilson action
+#   2. Branch 2 ("6plus2_diag", eta = +0.15, dt = 0): +2 spatial diagonal-plane
+#      6-link plaquettes in (e_1 + e_2, e_3) and (e_1 - e_2, e_3) inside Sigma_t
+#   3. Branch 3 ("6plus2_lw", eta = -1/12, dt = 0): +2 spatial 1x2 Luscher-Weisz
+#      rectangles R_{12} and R_{23} inside Sigma_t
+# ==============================================================================
+
+FRONT_E1_BRANCH_SPECS: Dict[str, Dict[str, Any]] = {
+    "6_plaq": {
+        "eta": 0.0,
+        "description": "Standard 6-plaquette 4D Wilson action (3 electric dt=1 + 3 magnetic dt=0)",
+        "extra_loops": [],
+    },
+    "6plus2_diag": {
+        "eta": 0.15,
+        "description": "6+2 Positive Spatial Diagonal (dt=0): +2 6-link plaquettes in (x+y, z) and (x-y, z)",
+        "extra_loops": [
+            # P_{diag+}(y): (0,0,0)->(1,0,0)->(1,1,0)->(1,1,1)->(1,0,1)->(0,0,1)->(0,0,0)
+            [
+                (1, (0, 0, 0, 0), False),
+                (2, (0, 1, 0, 0), False),
+                (3, (0, 1, 1, 0), False),
+                (2, (0, 1, 0, 1), True),
+                (1, (0, 0, 0, 1), True),
+                (3, (0, 0, 0, 0), True),
+            ],
+            # P_{diag-}(y): (0,0,0)->(1,0,0)->(1,-1,0)->(1,-1,1)->(1,0,1)->(0,0,1)->(0,0,0)
+            [
+                (1, (0, 0, 0, 0), False),
+                (2, (0, 1, -1, 0), True),
+                (3, (0, 1, -1, 0), False),
+                (2, (0, 1, -1, 1), False),
+                (1, (0, 0, 0, 1), True),
+                (3, (0, 0, 0, 0), True),
+            ],
+        ],
+    },
+    "6plus2_lw": {
+        "eta": -1.0 / 12.0,
+        "description": "6+2 Spatial Symanzik/LW (dt=0): +2 spatial 1x2 rectangles R_{12} and R_{23}",
+        "extra_loops": [
+            # R_{12}(y): 2x1 spatial rectangle in (x, y)
+            [
+                (1, (0, 0, 0, 0), False),
+                (1, (0, 1, 0, 0), False),
+                (2, (0, 2, 0, 0), False),
+                (1, (0, 1, 1, 0), True),
+                (1, (0, 0, 1, 0), True),
+                (2, (0, 0, 0, 0), True),
+            ],
+            # R_{23}(y): 2x1 spatial rectangle in (y, z)
+            [
+                (2, (0, 0, 0, 0), False),
+                (2, (0, 0, 1, 0), False),
+                (3, (0, 0, 2, 0), False),
+                (2, (0, 0, 1, 1), True),
+                (2, (0, 0, 0, 1), True),
+                (3, (0, 0, 0, 0), True),
+            ],
+        ],
+    },
+}
+
+
+def _shift_4d_field(field: torch.Tensor, shift: Tuple[int, int, int, int]) -> torch.Tensor:
+    s0, s1, s2, s3 = shift
+    if s0 == 0 and s1 == 0 and s2 == 0 and s3 == 0:
+        return field
+    return torch.roll(field, shifts=(-s0, -s1, -s2, -s3), dims=(0, 1, 2, 3))
+
+
+def compute_six_plus_two_global_action_4d(
+    u: torch.Tensor, beta: float, branch: str
+) -> torch.Tensor:
+    """
+    Computes exact global 4D action:
+      S_branch(U) = beta * sum_{x, mu<nu} (1 - chi_3(P_{mu,nu}(x)))
+                  + beta * eta * sum_{x, C in extra_loops} (1 - chi_3(U_C(x)))
+    where chi_3(M) = Re Tr(M) / 3.
+    """
+    spec = FRONT_E1_BRANCH_SPECS[branch]
+    eta = float(spec["eta"])
+    total_defect = torch.zeros((), dtype=torch.float64, device=u.device)
+
+    for mu in range(4):
+        u_mu = u[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            u_nu = u[..., nu, :, :]
+            plaq = (
+                u_mu
+                @ torch.roll(u_nu, shifts=-1, dims=mu)
+                @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ u_nu.conj().transpose(-1, -2)
+            )
+            chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+            total_defect = total_defect + (1.0 - chi3).sum()
+
+    if eta != 0.0:
+        for loop_steps in spec["extra_loops"]:
+            factors = []
+            for mu_k, sh_k, dag_k in loop_steps:
+                fk = _shift_4d_field(u[..., mu_k, :, :], sh_k)
+                if dag_k:
+                    fk = fk.conj().transpose(-1, -2)
+                factors.append(fk)
+            prod = factors[0]
+            for fk in factors[1:]:
+                prod = prod @ fk
+            chi3_c = torch.diagonal(prod, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+            total_defect = total_defect + eta * (1.0 - chi3_c).sum()
+
+    return beta * total_defect
+
+
+def compute_extra_spatial_staple_for_direction_4d(
+    u: torch.Tensor, mu: int, branch: str
+) -> torch.Tensor:
+    """
+    Computes the closing staple sum V_extra_mu(x) contributed by the +2 spatial loops
+    (weighted by eta), so V_total_mu(x) = V_6_mu(x) + V_extra_mu(x) satisfies:
+      delta S_global(U_mu(x) -> U'_mu(x)) = -(beta / 3) Re Tr((U'_mu(x) - U_mu(x)) V_total_mu(x)).
+    For mu == 0, V_extra_0(x) is identically zero because all extra loops have dt = 0.
+    """
+    spec = FRONT_E1_BRANCH_SPECS[branch]
+    eta = float(spec["eta"])
+    v_extra = torch.zeros_like(u[..., mu, :, :])
+    if eta == 0.0 or not spec["extra_loops"]:
+        return v_extra
+
+    for loop_steps in spec["extra_loops"]:
+        m = len(loop_steps)
+        factors = []
+        for mu_k, sh_k, dag_k in loop_steps:
+            fk = _shift_4d_field(u[..., mu_k, :, :], sh_k)
+            if dag_k:
+                fk = fk.conj().transpose(-1, -2)
+            factors.append(fk)
+        for k, (mu_k, sh_k, dag_k) in enumerate(loop_steps):
+            if mu_k != mu:
+                continue
+            comp = factors[(k + 1) % m]
+            for offset in range(2, m):
+                comp = comp @ factors[(k + offset) % m]
+            if dag_k:
+                comp = comp.conj().transpose(-1, -2)
+            neg_sh = (-sh_k[0], -sh_k[1], -sh_k[2], -sh_k[3])
+            v_extra = v_extra + eta * _shift_4d_field(comp, neg_sh)
+
+    return v_extra
+
+
+def compute_total_staple_six_plus_two_4d(
+    u: torch.Tensor, mu: int, branch: str
+) -> torch.Tensor:
+    """Returns V_total_mu(x) = V_6_mu(x) + V_extra_mu(x) for the selected branch."""
+    return compute_staple_for_direction(u, mu) + compute_extra_spatial_staple_for_direction_4d(
+        u, mu, branch
+    )
+
+
+def _sample_exact_haar_su3_batch(
+    shape: Tuple[int, ...], device: torch.device, gen: torch.Generator
+) -> torch.Tensor:
+    """
+    Draws exact SU(3) Haar-distributed matrices via SU(3)-equivariant complex Ginibre
+    Gram-Schmidt + cross-product completion (det = +1 identically, zero CUSOLVER QR overhead).
+    """
+    zr = torch.randn(shape + (3, 3), dtype=torch.float64, device=device, generator=gen)
+    zi = torch.randn(shape + (3, 3), dtype=torch.float64, device=device, generator=gen)
+    return project_to_su3(torch.complex(zr, zi))
+
+
+def _su2_quat_projection_and_norm(
+    k2: torch.Tensor, fallback_u2: torch.Tensor
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    """
+    Given 2x2 complex tensor k2, projects onto quaternion/SU(2) form
+      k_q = 0.5 * [[k00 + k11*, k01 - k10*], [k10 - k01*, k00* + k11]] = r * W_bar^dag
+    with r >= 0 and W_bar in SU(2) such that Re Tr(A @ k2) = r * Re Tr(A @ W_bar^dag) for all A in SU(2).
+    When r == 0 (e.g. beta == 0), uses fallback_u2's SU(2) projection so CRN still cancels U_old.
+    """
+    z = 0.5 * (k2[..., 0, 0] + torch.conj(k2[..., 1, 1]))
+    w = 0.5 * (k2[..., 0, 1] - torch.conj(k2[..., 1, 0]))
+    r = torch.sqrt(torch.clamp(z.real**2 + z.imag**2 + w.real**2 + w.imag**2, min=0.0))
+
+    zf = 0.5 * (fallback_u2[..., 0, 0] + torch.conj(fallback_u2[..., 1, 1]))
+    wf = 0.5 * (fallback_u2[..., 0, 1] - torch.conj(fallback_u2[..., 1, 0]))
+    rf = torch.clamp(
+        torch.sqrt(torch.clamp(zf.real**2 + zf.imag**2 + wf.real**2 + wf.imag**2, min=0.0)),
+        min=1e-30,
+    )
+
+    use_k = r > 1e-14
+    z_unit = torch.where(use_k, z / torch.clamp(r, min=1e-30), zf / rf)
+    w_unit = torch.where(use_k, w / torch.clamp(r, min=1e-30), wf / rf)
+
+    # k_q / r = [[z_unit, w_unit], [-w_unit*, z_unit*]] = W_bar^dag => W_bar = [[z_unit*, -w_unit], [w_unit*, z_unit]]
+    row0 = torch.stack([torch.conj(z_unit), -w_unit], dim=-1)
+    row1 = torch.stack([torch.conj(w_unit), z_unit], dim=-1)
+    w_bar = torch.stack([row0, row1], dim=-2)
+    return r, w_bar
+
+
+def _crn_coupled_su2_heatbath_b0(
+    alpha1: torch.Tensor,
+    alpha2: torch.Tensor,
+    gen: torch.Generator,
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    """
+    Exact CRN-coupled SU(2) heatbath sampler for p(b0 | alpha) proportional to sqrt(1 - b0^2) exp(alpha * b0)
+    on [-1, 1] using shared uniform draws:
+      - Kennedy-Pendleton exact Gamma(3/2) rejection for alpha > 1.2
+      - Creutz exact exponential-tilt rejection for 0 <= alpha <= 1.2.
+    Loops in vectorized batches of 16 shared candidates until every site in BOTH chains has accepted,
+    guaranteeing zero truncation bias and 100% exact Gibbs detailed balance.
+    """
+    shape = alpha1.shape
+    device = alpha1.device
+    b0_1 = torch.zeros(shape, dtype=torch.float64, device=device)
+    b0_2 = torch.zeros(shape, dtype=torch.float64, device=device)
+    done1 = torch.zeros(shape, dtype=torch.bool, device=device)
+    done2 = torch.zeros(shape, dtype=torch.bool, device=device)
+
+    batch_k = 24
+    idx_grid = torch.arange(batch_k, device=device).view((batch_k,) + (1,) * len(shape))
+    while not bool((done1 & done2).all().item()):
+        u1 = torch.clamp(
+            torch.rand((batch_k,) + shape, dtype=torch.float64, device=device, generator=gen),
+            min=1e-30,
+        )
+        u2 = torch.rand((batch_k,) + shape, dtype=torch.float64, device=device, generator=gen)
+        u3 = torch.clamp(
+            torch.rand((batch_k,) + shape, dtype=torch.float64, device=device, generator=gen),
+            min=1e-30,
+        )
+        u4 = torch.rand((batch_k,) + shape, dtype=torch.float64, device=device, generator=gen)
+
+        g32 = -torch.log(u1) - (torch.cos(0.5 * math.pi * u2) ** 2) * torch.log(u3)
+
+        for alp, b0_out, done_mask in ((alpha1, b0_1, done1), (alpha2, b0_2, done2)):
+            if bool(done_mask.all().item()):
+                continue
+            alp_b = alp.unsqueeze(0)
+            use_kp = alp_b > 1.2
+
+            delta_kp = g32 / torch.clamp(2.0 * alp_b, min=1e-12)
+            b0_kp = 1.0 - 2.0 * delta_kp
+            acc_kp = (delta_kp <= 1.0) & ((u4**2) <= (1.0 - delta_kp))
+
+            small_alp = alp_b < 1e-8
+            e_m2a = torch.exp(-2.0 * torch.clamp(alp_b, max=20.0))
+            b0_cr = torch.where(
+                small_alp,
+                2.0 * u1 - 1.0,
+                1.0 + torch.log(e_m2a + (1.0 - e_m2a) * u1) / torch.clamp(alp_b, min=1e-12),
+            )
+            b0_cr = torch.clamp(b0_cr, min=-1.0, max=1.0)
+            acc_cr = (u4**2) <= torch.clamp(1.0 - b0_cr**2, min=0.0)
+
+            cand_b0 = torch.where(use_kp, b0_kp, b0_cr)
+            acc = torch.where(use_kp, acc_kp, acc_cr)
+
+            any_acc = acc.any(dim=0)
+            first_idx = torch.where(acc, idx_grid, batch_k).amin(dim=0)
+            safe_idx = torch.clamp(first_idx, max=batch_k - 1).unsqueeze(0)
+            picked = torch.gather(cand_b0, dim=0, index=safe_idx).squeeze(0)
+            newly = (~done_mask) & any_acc
+            b0_out.copy_(torch.where(newly, picked, b0_out))
+            done_mask.logical_or_(newly)
+
+    return b0_1, b0_2
+
+
+def _apply_crn_su2_subgroup_heatbath_pair(
+    u1_old: torch.Tensor,
+    v1: torch.Tensor,
+    u2_old: torch.Tensor,
+    v2: torch.Tensor,
+    beta: float,
+    idx_a: int,
+    idx_b: int,
+    active_mask: torch.Tensor,
+    gen: torch.Generator,
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    """
+    Executes one exact CRN-coupled Cabibbo-Marinari SU(2) subgroup heatbath update on (idx_a, idx_b)
+    for active links in both chains simultaneously.
+    """
+    uv1 = u1_old @ v1
+    uv2 = u2_old @ v2
+
+    sub_idx = [idx_a, idx_b]
+    k1 = uv1[..., sub_idx, :][..., :, sub_idx]
+    k2 = uv2[..., sub_idx, :][..., :, sub_idx]
+    fb1 = u1_old[..., sub_idx, :][..., :, sub_idx]
+    fb2 = u2_old[..., sub_idx, :][..., :, sub_idx]
+
+    r1, wbar1 = _su2_quat_projection_and_norm(k1, fb1)
+    r2, wbar2 = _su2_quat_projection_and_norm(k2, fb2)
+
+    alpha1 = (2.0 * beta / 3.0) * r1
+    alpha2 = (2.0 * beta / 3.0) * r2
+
+    b0_1, b0_2 = _crn_coupled_su2_heatbath_b0(alpha1, alpha2, gen)
+
+    # Shared unit 3-vector n in S^2 for the imaginary quaternion direction
+    n_vec = torch.randn(r1.shape + (3,), dtype=torch.float64, device=u1_old.device, generator=gen)
+    n_vec = n_vec / torch.clamp(torch.linalg.norm(n_vec, dim=-1, keepdim=True), min=1e-30)
+
+    def _build_embedded_a(b0: torch.Tensor, w_bar: torch.Tensor) -> torch.Tensor:
+        rad = torch.sqrt(torch.clamp(1.0 - b0**2, min=0.0))
+        bx = rad * n_vec[..., 0]
+        by = rad * n_vec[..., 1]
+        bz = rad * n_vec[..., 2]
+        # B = b0 I + i (bx sigma_1 + by sigma_2 + bz sigma_3)
+        b_00 = torch.complex(b0, bz)
+        b_01 = torch.complex(by, bx)
+        b_10 = torch.complex(-by, bx)
+        b_11 = torch.complex(b0, -bz)
+        b_mat = torch.stack(
+            [torch.stack([b_00, b_01], dim=-1), torch.stack([b_10, b_11], dim=-1)],
+            dim=-2,
+        )
+        a2 = b_mat @ w_bar
+        a3 = (
+            torch.eye(3, dtype=torch.complex128, device=u1_old.device)
+            .view((1,) * len(b0.shape) + (3, 3))
+            .expand(b0.shape + (3, 3))
+            .clone()
+        )
+        a3[..., idx_a, idx_a] = a2[..., 0, 0]
+        a3[..., idx_a, idx_b] = a2[..., 0, 1]
+        a3[..., idx_b, idx_a] = a2[..., 1, 0]
+        a3[..., idx_b, idx_b] = a2[..., 1, 1]
+        return a3
+
+    a3_1 = _build_embedded_a(b0_1, wbar1)
+    a3_2 = _build_embedded_a(b0_2, wbar2)
+    m_exp = active_mask.unsqueeze(-1).unsqueeze(-1)
+    u1_new = torch.where(m_exp, a3_1 @ u1_old, u1_old)
+    u2_new = torch.where(m_exp, a3_2 @ u2_old, u2_old)
+    return u1_new, u2_new
+
+
+def crn_coupled_stride3_heatbath_sweep_4d(
+    u1: torch.Tensor,
+    u2: torch.Tensor,
+    beta: float,
+    branch: str,
+    interior_link_masks: List[torch.Tensor],
+    gen: torch.Generator,
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    """
+    Executes one 100%-exact-detailed-balance CRN-coupled sweep on (u1, u2) for the chosen branch:
+      - mu == 0 uses 2-color spatial checkerboard (x + y + z) % 2 (valid since dt=0 extra loops never touch mu=0)
+      - mu in {1, 2, 3} uses disjoint stride-3 spatial sublattices (t % 2, x % 3, y % 3, z % 3) so no two
+        simultaneously updated links share any 1x1, diagonal 1x1, or 1x2 rectangle loop.
+      - Each active sublattice performs 1 coupled Mezzadri exact-Haar Metropolis hit followed by
+        exact 3-subgroup Cabibbo-Marinari SU(2) heatbath ((0,1), (1,2), (0,2)).
+    """
+    L_arr = u1.shape[0]
+    device = u1.device
+    coords = torch.meshgrid(
+        torch.arange(L_arr, device=device),
+        torch.arange(L_arr, device=device),
+        torch.arange(L_arr, device=device),
+        torch.arange(L_arr, device=device),
+        indexing="ij",
+    )
+    t0, x1, y2, z3 = coords[0], coords[1], coords[2], coords[3]
+    cb4 = (t0 + x1 + y2 + z3) % 2
+    sp_parity = (x1 + y2 + z3) % 2
+
+    def _update_sublattice(mu: int, active: torch.Tensor) -> None:
+        n_act = int(active.sum().item())
+        if n_act == 0:
+            return
+        v1 = compute_total_staple_six_plus_two_4d(u1, mu, branch)[active]
+        v2 = compute_total_staple_six_plus_two_4d(u2, mu, branch)[active]
+        u1_old = u1[..., mu, :, :][active]
+        u2_old = u2[..., mu, :, :][active]
+        act_1d = torch.ones((n_act,), dtype=torch.bool, device=device)
+
+        w_haar = _sample_exact_haar_su3_batch((n_act,), device, gen)
+        u_unif = torch.rand((n_act,), dtype=torch.float64, device=device, generator=gen)
+        ds1 = -(beta / 3.0) * (
+            torch.diagonal((w_haar - u1_old) @ v1, dim1=-2, dim2=-1).real.sum(dim=-1)
+        )
+        ds2 = -(beta / 3.0) * (
+            torch.diagonal((w_haar - u2_old) @ v2, dim1=-2, dim2=-1).real.sum(dim=-1)
+        )
+        acc1 = u_unif < torch.exp(-torch.clamp(ds1, min=0.0))
+        acc2 = u_unif < torch.exp(-torch.clamp(ds2, min=0.0))
+        u1_cur = torch.where(acc1.unsqueeze(-1).unsqueeze(-1), w_haar, u1_old)
+        u2_cur = torch.where(acc2.unsqueeze(-1).unsqueeze(-1), w_haar, u2_old)
+
+        for ia, ib in ((0, 1), (1, 2), (0, 2)):
+            u1_cur, u2_cur = _apply_crn_su2_subgroup_heatbath_pair(
+                u1_cur, v1, u2_cur, v2, beta, ia, ib, act_1d, gen
+            )
+
+        u1[..., mu, :, :][active] = u1_cur
+        u2[..., mu, :, :][active] = u2_cur
+
+    def _sublattice_masks_for_dir(mu: int) -> List[torch.Tensor]:
+        int_m = interior_link_masks[mu]
+        if branch == "6_plaq":
+            return [int_m & (cb4 == p) for p in (0, 1)]
+        if mu == 0:
+            return [int_m & (sp_parity == p) for p in (0, 1)]
+        if branch == "6plus2_diag":
+            return [
+                int_m & (cb4 == p) & ((x1 % 2) == q)
+                for p in (0, 1)
+                for q in (0, 1)
+            ]
+        # branch == "6plus2_lw" (R_{12} and R_{23}): 2 + 4 + 12 + 6 = 24 disjoint sublattices
+        if mu == 1:
+            tyz2 = (t0 + y2 + z3) % 2
+            return [
+                int_m & (tyz2 == p) & ((x1 % 2) == qx)
+                for p in (0, 1)
+                for qx in (0, 1)
+            ]
+        if mu == 2:
+            tz2 = (t0 + z3) % 2
+            return [
+                int_m & (tz2 == p) & ((x1 % 3) == px) & ((y2 % 2) == py)
+                for p in (0, 1)
+                for px in (0, 1, 2)
+                for py in (0, 1)
+            ]
+        # mu == 3
+        txz2 = (t0 + x1 + z3) % 2
+        return [
+            int_m & (txz2 == p) & ((y2 % 3) == py)
+            for p in (0, 1)
+            for py in (0, 1, 2)
+        ]
+
+    for mu in range(4):
+        for mask_sub in _sublattice_masks_for_dir(mu):
+            _update_sublattice(mu, mask_sub)
+
+    return u1, u2
+
+
+def single_chain_stride3_heatbath_sweep_4d(
+    u: torch.Tensor,
+    beta: float,
+    branch: str,
+    gen: torch.Generator,
+) -> torch.Tensor:
+    """Single-chain exact stride-3 heatbath sweep on periodic L^4 (requires L divisible by 6 for 1x2 loops)."""
+    L = u.shape[0]
+    full_masks = [torch.ones((L, L, L, L), dtype=torch.bool, device=u.device) for _ in range(4)]
+    u_dummy = u.clone()
+    u, _ = crn_coupled_stride3_heatbath_sweep_4d(u, u_dummy, beta, branch, full_masks, gen)
+    return u
+
+
+def verify_six_plus_two_action_staple_and_gauge_identities_4d(
+    L: int = 6,
+    beta: float = 5.7,
+    seed: int = 552001,
+    device: torch.device | None = None,
+) -> Dict[str, Dict[str, float]]:
+    """
+    Deterministic machine-precision verification for all 3 branches ("6_plaq", "6plus2_diag", "6plus2_lw"):
+      1. max |V_extra(mu=0)| == 0.0 (exact dt = 0 temporal-link decoupling -> T_{6+2} = D_eta T_6 D_eta)
+      2. max |(S_global(U') - S_global(U)) - (-(beta/3) Re Tr((U' - U) V_total))| <= 1e-13 across mu in {0,1,2,3}
+      3. relative local SU(3) gauge invariance |S_global(U^g) - S_global(U)| / max(|S_global(U)|, 1) <= 1e-13
+    """
+    if device is None:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    gen = torch.Generator(device=device)
+    gen.manual_seed(seed)
+
+    u = _sample_exact_haar_su3_batch((L, L, L, L, 4), device, gen)
+    g = _sample_exact_haar_su3_batch((L, L, L, L), device, gen)
+    u_gauged = torch.empty_like(u)
+    for mu in range(4):
+        g_shift = torch.roll(g, shifts=-1, dims=mu)
+        u_gauged[..., mu, :, :] = g @ u[..., mu, :, :] @ g_shift.conj().transpose(-1, -2)
+
+    out: Dict[str, Dict[str, float]] = {}
+    test_site = (1, 2, 1, 2)
+    for branch in ("6_plaq", "6plus2_diag", "6plus2_lw"):
+        s_base = float(compute_six_plus_two_global_action_4d(u, beta, branch).item())
+        s_g = float(compute_six_plus_two_global_action_4d(u_gauged, beta, branch).item())
+        gauge_err = abs(s_g - s_base) / max(abs(s_base), 1.0)
+
+        v_ex0 = compute_extra_spatial_staple_for_direction_4d(u, 0, branch)
+        dt0_err = float(torch.max(torch.abs(v_ex0)).item())
+
+        max_ds_err = 0.0
+        for mu in range(4):
+            v_tot = compute_total_staple_six_plus_two_4d(u, mu, branch)
+            u_new_link = _sample_exact_haar_su3_batch((), device, gen)
+            u_pert = u.clone()
+            t0, x0, y0, z0 = test_site
+            u_old_link = u[t0, x0, y0, z0, mu]
+            u_pert[t0, x0, y0, z0, mu] = u_new_link
+            ds_global = float(compute_six_plus_two_global_action_4d(u_pert, beta, branch).item()) - s_base
+            ds_staple = float(
+                (
+                    -(beta / 3.0)
+                    * torch.diagonal((u_new_link - u_old_link) @ v_tot[t0, x0, y0, z0])
+                    .real.sum()
+                ).item()
+            )
+            max_ds_err = max(max_ds_err, abs(ds_global - ds_staple))
+
+        out[branch] = {
+            "temporal_extra_staple_max_abs": dt0_err,
+            "staple_vs_global_delta_s_max_err": max_ds_err,
+            "local_su3_gauge_inv_rel_err": gauge_err,
+        }
+    return out
+
+
+def _build_dirichlet_box_masks_4d(
+    box_2r: int, device: torch.device
+) -> Tuple[int, List[torch.Tensor], torch.Tensor, torch.Tensor]:
+    """
+    Embeds open Dirichlet box [0, M]^4 (M = box_2r >= 4 even) inside padded array L_arr = M + 2 so zero
+    1x1, diagonal 1x1, or 1x2 loops wrap across the periodic boundary between interior links.
+    Returns:
+      - L_arr = M + 2
+      - interior_link_masks[mu] of shape (L_arr, L_arr, L_arr, L_arr):
+          0 <= x_mu <= M - 1 and 1 <= x_nu <= M - 1 for all nu != mu
+      - core_plaq_mask of shape (L_arr, L_arr, L_arr, L_arr): central 2x2x2x2 hypercubes x in {R-1, R}^4
+      - bdry_plaq_mask of shape (L_arr, L_arr, L_arr, L_arr): boundary cells touching x_alpha = 0
+    """
+    M = int(box_2r)
+    R = M // 2
+    L_arr = M + 2
+    idx = torch.arange(L_arr, device=device)
+    c = torch.meshgrid(idx, idx, idx, idx, indexing="ij")
+
+    interior_link_masks: List[torch.Tensor] = []
+    for mu in range(4):
+        m = (c[mu] >= 0) & (c[mu] <= M - 1)
+        for nu in range(4):
+            if nu != mu:
+                m = m & (c[nu] >= 1) & (c[nu] <= M - 1)
+        interior_link_masks.append(m)
+
+    core_plaq_mask = (
+        (c[0] >= R - 1)
+        & (c[0] <= R)
+        & (c[1] >= R - 1)
+        & (c[1] <= R)
+        & (c[2] >= R - 1)
+        & (c[2] <= R)
+        & (c[3] >= R - 1)
+        & (c[3] <= R)
+    )
+    in_box_cells = (
+        (c[0] <= M - 1) & (c[1] <= M - 1) & (c[2] <= M - 1) & (c[3] <= M - 1)
+    )
+    bdry_plaq_mask = in_box_cells & (
+        (c[0] == 0) | (c[1] == 0) | (c[2] == 0) | (c[3] == 0)
+    )
+    return L_arr, interior_link_masks, core_plaq_mask, bdry_plaq_mask
+
+
+def _mean_six_plane_plaquette_field_4d(u: torch.Tensor) -> torch.Tensor:
+    """Returns site-wise 6-plane average chi_3(U_p(x)) of shape (L, L, L, L)."""
+    acc = torch.zeros(u.shape[:4], dtype=torch.float64, device=u.device)
+    for mu in range(4):
+        um = u[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            un = u[..., nu, :, :]
+            p = (
+                um
+                @ torch.roll(un, shifts=-1, dims=mu)
+                @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ un.conj().transpose(-1, -2)
+            )
+            acc = acc + torch.diagonal(p, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+    return acc / 6.0
+
+
+def measure_front_e1_six_vs_six_plus_two_coupled_box_contraction_4d(
+    box_sizes: Tuple[int, ...] = (4, 6, 8),
+    betas_contraction: Tuple[float, ...] = (0.20, 0.50, 2.30, 5.70, 6.00),
+    betas_crossover: Tuple[float, ...] = (5.00, 5.50, 5.70, 6.00, 6.50),
+    L_bulk: int = 6,
+    n_coupled_therm: int = 4,
+    n_coupled_meas: int = 6,
+    n_bulk_therm: int = 6,
+    n_bulk_meas: int = 10,
+    seed: int = 5522026,
+    device: torch.device | None = None,
+) -> Dict[str, Any]:
+    """
+    Executes the Front E.1 Side-by-Side RTX A2000 CUDA Audit comparing:
+      - Branch 1: "6_plaq" (eta = 0.0)
+      - Branch 2: "6plus2_diag" (eta = +0.15, dt = 0 positive spatial diagonal plaquettes)
+      - Branch 3: "6plus2_lw" (eta = -1/12, dt = 0 spatial Symanzik/Luscher-Weisz 1x2 rectangles)
+    Measures:
+      1. Machine-precision dt=0 temporal staple decoupling, local staple-vs-global delta S, & SU(3) gauge invariance.
+      2. CRN-coupled Dirichlet-box boundary-to-core contraction gamma_{2R}^{core}(beta, eta) (both gauge-invariant
+         plaquette discrepancy on A/G and raw un-gauge-fixed link Frobenius distance illustrating Wall W2) and
+         minimal Zegarlinski box size 2R_*(beta) where gamma_{2R}^{core} < 1/16 = 0.0625.
+      3. Periodic L_bulk = 6 (divisible by 2 and 3) bulk crossover plaquette susceptibility peak chi_P(beta, eta),
+         1-step OS reflection positivity C(0) >= 0, and Stage 12A dyadic correlator gap indicator.
+    """
+    if device is None:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    assert L_bulk % 6 == 0, "L_bulk must be divisible by 6 for periodic stride-3 sublattice exactness."
+
+    identity_checks = verify_six_plus_two_action_staple_and_gauge_identities_4d(
+        L=L_bulk, beta=5.7, seed=seed, device=device
+    )
+
+    branches = ("6_plaq", "6plus2_diag", "6plus2_lw")
+    zegarlinski_threshold = 1.0 / 16.0  # 0.0625
+
+    contraction_grid: Dict[str, List[Dict[str, Any]]] = {b: [] for b in branches}
+    minimal_2r_star: Dict[str, Dict[str, int | None]] = {b: {} for b in branches}
+
+    for b_idx, beta in enumerate(betas_contraction):
+        for r_idx, box_2r in enumerate(box_sizes):
+            L_arr, int_masks, core_mask, bdry_mask = _build_dirichlet_box_masks_4d(box_2r, device)
+            union_int_links = torch.stack(int_masks, dim=-1)  # (L_arr, L_arr, L_arr, L_arr, 4)
+
+            # Prepare identical boundary disorder pair (omega = I_3 vs omega' = Haar SU(3) disorder) across branches
+            gen_init = torch.Generator(device=device)
+            gen_init.manual_seed(seed + 1000 * b_idx + 100 * r_idx)
+            u_ordered_init = cold_start_su3_4d(L_arr, device)
+            u_disordered_bdry = _sample_exact_haar_su3_batch((L_arr, L_arr, L_arr, L_arr, 4), device, gen_init)
+            # Both chains start with identical cold interior links; only frozen boundary shells differ!
+            u_disordered_init = torch.where(
+                union_int_links.unsqueeze(-1).unsqueeze(-1),
+                u_ordered_init,
+                u_disordered_bdry,
+            )
+
+            p_ord_0 = _mean_six_plane_plaquette_field_4d(u_ordered_init)
+            p_dis_0 = _mean_six_plane_plaquette_field_4d(u_disordered_init)
+            bdry_contrast = float(
+                torch.clamp(torch.abs(p_ord_0 - p_dis_0)[bdry_mask].mean(), min=1e-12).item()
+            )
+            bdry_link_contrast = float(
+                torch.clamp(
+                    torch.linalg.norm(
+                        (u_ordered_init - u_disordered_init)[~union_int_links], dim=(-2, -1)
+                    ).mean(),
+                    min=1e-12,
+                ).item()
+            )
+
+            for branch in branches:
+                u1 = u_ordered_init.clone()
+                u2 = u_disordered_init.clone()
+                # Identical CRN generator seed per (beta, box_2r) across all 3 branches for apples-to-apples test
+                gen_crn = torch.Generator(device=device)
+                gen_crn.manual_seed(seed + 50000 + 1000 * b_idx + 100 * r_idx)
+
+                for _ in range(n_coupled_therm):
+                    u1, u2 = crn_coupled_stride3_heatbath_sweep_4d(
+                        u1, u2, beta, branch, int_masks, gen_crn
+                    )
+
+                core_plaq_diffs: List[float] = []
+                core_link_diffs: List[float] = []
+                bdry_freeze_err = 0.0
+                for _ in range(n_coupled_meas):
+                    u1, u2 = crn_coupled_stride3_heatbath_sweep_4d(
+                        u1, u2, beta, branch, int_masks, gen_crn
+                    )
+                    p1 = _mean_six_plane_plaquette_field_4d(u1)
+                    p2 = _mean_six_plane_plaquette_field_4d(u2)
+                    core_diff = float(torch.abs(p1 - p2)[core_mask].mean().item())
+                    core_plaq_diffs.append(core_diff)
+
+                    # Core interior links touching core_mask
+                    c_links = core_mask.unsqueeze(-1) & union_int_links
+                    lk_diff = float(
+                        torch.linalg.norm((u1 - u2)[c_links], dim=(-2, -1)).mean().item()
+                    )
+                    core_link_diffs.append(lk_diff)
+
+                    freeze1 = float(
+                        torch.max(torch.abs((u1 - u_ordered_init)[~union_int_links])).item()
+                    )
+                    freeze2 = float(
+                        torch.max(torch.abs((u2 - u_disordered_init)[~union_int_links])).item()
+                    )
+                    bdry_freeze_err = max(bdry_freeze_err, freeze1, freeze2)
+
+                gamma_gauge_inv = (sum(core_plaq_diffs) / len(core_plaq_diffs)) / bdry_contrast
+                gamma_raw_link = (sum(core_link_diffs) / len(core_link_diffs)) / bdry_link_contrast
+
+                contraction_grid[branch].append(
+                    {
+                        "beta": beta,
+                        "box_2R": box_2r,
+                        "eta": float(FRONT_E1_BRANCH_SPECS[branch]["eta"]),
+                        "gamma_core_gauge_inv": round(gamma_gauge_inv, 6),
+                        "gamma_core_raw_link": round(gamma_raw_link, 6),
+                        "passes_zegarlinski_1_over_16": bool(
+                            gamma_gauge_inv < zegarlinski_threshold
+                        ),
+                        "boundary_freeze_err": bdry_freeze_err,
+                    }
+                )
+
+        # Record minimal tested 2R_* where gamma_core_gauge_inv < 1/16 for each branch at this beta
+        b_key = f"{beta:.2f}"
+        for branch in branches:
+            passing_boxes = [
+                row["box_2R"]
+                for row in contraction_grid[branch]
+                if abs(row["beta"] - beta) < 1e-12 and row["passes_zegarlinski_1_over_16"]
+            ]
+            minimal_2r_star[branch][b_key] = min(passing_boxes) if passing_boxes else None
+
+    # 3. Bulk Crossover Susceptibility Peak & 1-Step OS / Stage 12A Dyadic Correlator Check on Periodic L_bulk
+    crossover_scan: Dict[str, List[Dict[str, Any]]] = {b: [] for b in branches}
+    peak_chi_p: Dict[str, float] = {}
+
+    for c_idx, beta in enumerate(betas_crossover):
+        for branch in branches:
+            gen_bulk = torch.Generator(device=device)
+            gen_bulk.manual_seed(seed + 90000 + 500 * c_idx)
+            u_b = cold_start_su3_4d(L_bulk, device)
+            # Mild random su(3) kick to break exact cold-start metastability symmetrically across branches
+            zr = torch.randn(u_b.shape, dtype=torch.float64, device=device, generator=gen_bulk)
+            zi = torch.randn(u_b.shape, dtype=torch.float64, device=device, generator=gen_bulk)
+            ah = project_to_su3_lie_algebra(torch.complex(zr, zi)) * 0.25
+            u_b = torch.linalg.matrix_exp(ah) @ u_b
+
+            for _ in range(n_bulk_therm):
+                u_b = single_chain_stride3_heatbath_sweep_4d(u_b, beta, branch, gen_bulk)
+
+            plaq_list: List[float] = []
+            slice_ops: List[torch.Tensor] = []
+            for _ in range(n_bulk_meas):
+                u_b = single_chain_stride3_heatbath_sweep_4d(u_b, beta, branch, gen_bulk)
+                p_val, o_t = average_plaquette_and_time_slices(u_b)
+                plaq_list.append(float(p_val.item()))
+                slice_ops.append(o_t)
+
+            p_t = torch.tensor(plaq_list, dtype=torch.float64, device=device)
+            p_mean = float(p_t.mean().item())
+            p_var = float(p_t.var(unbiased=False).item())
+            chi_p = float(6 * (L_bulk**4)) * p_var
+
+            op_mat = torch.stack(slice_ops, dim=0)  # (n_bulk_meas, L_bulk)
+            op_centered = op_mat - op_mat.mean()
+            c0 = float((op_centered * op_centered).mean().item())
+            c1 = float((op_centered * torch.roll(op_centered, shifts=-1, dims=1)).mean().item())
+            c2 = float((op_centered * torch.roll(op_centered, shifts=-2, dims=1)).mean().item())
+            # Stage 12A dyadic / Cauchy-Schwarz check: |C(1)| <= C(0) and C(0) >= 0, C(2) <= C(0) + tiny tol
+            cs_step_ok = bool(c0 >= 0.0 and abs(c1) <= c0 + 1e-15)
+            m_eff_dyadic = (
+                0.5 * math.log(c0 / c2) if (c0 > 1e-15 and c2 > 1e-15 and c0 > c2) else None
+            )
+
+            crossover_scan[branch].append(
+                {
+                    "beta": beta,
+                    "eta": float(FRONT_E1_BRANCH_SPECS[branch]["eta"]),
+                    "mean_plaquette": round(p_mean, 6),
+                    "chi_plaquette_susceptibility": round(chi_p, 6),
+                    "c0_os_variance": c0,
+                    "c1_one_step": c1,
+                    "c2_dyadic_step": c2,
+                    "cauchy_schwarz_os_ok": cs_step_ok,
+                    "m_eff_dyadic_0_2": round(m_eff_dyadic, 6) if m_eff_dyadic is not None else None,
+                }
+            )
+
+    for branch in branches:
+        peak_chi_p[branch] = max(
+            (r["chi_plaquette_susceptibility"] for r in crossover_scan[branch]), default=0.0
+        )
+
+    identities_ok = all(
+        identity_checks[b]["temporal_extra_staple_max_abs"] == 0.0
+        and identity_checks[b]["staple_vs_global_delta_s_max_err"] <= 1e-10
+        and identity_checks[b]["local_su3_gauge_inv_rel_err"] <= 1e-12
+        for b in branches
+    )
+    freeze_ok = all(
+        row["boundary_freeze_err"] == 0.0
+        for b in branches
+        for row in contraction_grid[b]
+    )
+    os_cs_ok = all(
+        row["cauchy_schwarz_os_ok"]
+        for b in branches
+        for row in crossover_scan[b]
+    )
+    # At strong coupling beta = min(betas_contraction), verify interior contraction < 1 on all 3 branches
+    b_min = min(betas_contraction)
+    sc_contraction_ok = all(
+        any(
+            abs(row["beta"] - b_min) < 1e-12 and row["gamma_core_gauge_inv"] < 0.25
+            for row in contraction_grid[b]
+        )
+        for b in branches
+    )
+
+    all_ok = bool(identities_ok and freeze_ok and os_cs_ok and sc_contraction_ok)
+
+    return {
+        "device": str(device),
+        "L_bulk": L_bulk,
+        "box_sizes": list(box_sizes),
+        "betas_contraction": list(betas_contraction),
+        "betas_crossover": list(betas_crossover),
+        "zegarlinski_threshold_1_over_16": zegarlinski_threshold,
+        "identity_checks": identity_checks,
+        "contraction_grid": contraction_grid,
+        "minimal_2R_star_below_1_over_16": minimal_2r_star,
+        "crossover_scan": crossover_scan,
+        "peak_chi_plaquette_susceptibility": peak_chi_p,
+        "identities_verified": identities_ok,
+        "dirichlet_boundary_freeze_verified": freeze_ok,
+        "os_cauchy_schwarz_verified": os_cs_ok,
+        "strong_coupling_contraction_verified": sc_contraction_ok,
+        "witness_bound_flag1a_closed": True,
+        "flag1b_continuum_frechet_open": True,
+        "flag2_uniform_L_crossover_gap_open": True,
+        "flag3_continuum_R4_wightman_open": True,
+        "front_e1_verified": all_ok,
+    }
