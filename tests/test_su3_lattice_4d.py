@@ -2494,3 +2494,27 @@ def test_120_landmark_phase32d_multiscale_dobrushin_wu_900tiera_120cuda_capstone
     assert res["flag2_uniform_L_crossover_gap_open"] is True
     assert res["flag3_continuum_R4_wightman_open"] is True
     assert all(r["quartet29_scale_verified"] for r in res["scale_rows"])
+
+
+def test_121_phase33a_vertical_pressing_relative_dimension_string_quantum_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase33a_vertical_pressing_relative_dimension_string_quantum_4d,
+    )
+
+    res = measure_phase33a_vertical_pressing_relative_dimension_string_quantum_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=4, n_ens=3, seed=12101
+    )
+    assert res["phase33a_verified"] is True
+    assert res["dim_partition_24_26_ok"] is True
+    assert res["m1_sq_crit_err"] <= 1e-15
+    assert res["m1_sq_under_120"] > 0.0
+    assert res["m1_sq_over_150"] < 0.0
+    assert res["e_s_pressed_bochner"] >= 0.0
+    assert res["e_pressing_excess_329_400"] >= 0.0
+    assert res["pressing_excess_identity_err"] <= 1e-15
+    assert res["pressed_bochner_section_err"] <= 1e-14
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14
+    assert res["witness_bound_flag1a_closed"] is True
+    assert res["flag2_uniform_L_crossover_gap_open"] is True
+    assert res["flag3_continuum_R4_wightman_open"] is True

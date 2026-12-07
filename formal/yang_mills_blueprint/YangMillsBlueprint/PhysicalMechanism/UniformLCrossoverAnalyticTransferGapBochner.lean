@@ -1,6 +1,7 @@
 import Mathlib.Tactic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import YangMillsBlueprint.Certificates.YM265_ConcreteSUNHaarFubiniOS3AndHilbertCompletionCert
 import YangMillsBlueprint.PhysicalMechanism.UntruncatedBochnerSmallLargeFieldSplitAndPeierlsTail
 
 /-!
@@ -48,6 +49,23 @@ structure SUN3UntruncatedCrossoverBochnerTier2HorizonLock
     intrinsicMathlibHaarBochnerIntegralEquivalenceWithoutTruncation
   flag2_open : phaseBUniformLCrossoverAnalyticTransferGapOnUntruncatedWilsonGibbsProved = false
   flag3_open : phaseCContinuumR4WightmanMassGapReconstructionProved = false
+
+/-- **Witness-Bound Tier 2 Three-Flag Horizon Lock (Eliminating `b1 = b1` Reflexivity):**
+    Unlike the legacy Boolean-label lock above, passing `b1 = true` is kernel-bound to an
+    explicit proof term of the untruncated Mathlib `wilsonHaar4D L (SUNGroup 3)` Bochner-integral
+    gauge-section partition equivalence (`TIER2-FLAG1A`) for every `L [NeZero L]`,
+    `g : Site4D L → SUNGroup 3`, and `β : ℝ`, so `b1 = true` cannot compile by `rfl`.
+    Flags `2` (`TIER2-FLAG2`) and `3` (`TIER2-FLAG3`) remain strictly locked to `false`. -/
+def WitnessBoundSUN3Tier2HorizonLock
+    (b1 b2 b3 : Bool) : Prop :=
+  (b1 = true →
+    ∀ (L : ℕ) [NeZero L] (g : Site4D L → SUNGroup 3) (β : ℝ),
+      (∫ ω : GaugeField4D L (SUNGroup 3),
+          wilsonBoltzmannWeight4D L (SUNGroup 3) (sunChar 3) β (gaugeTransform4D L g ω)
+          ∂(wilsonHaar4D L (SUNGroup 3))) =
+        wilsonPartition4D L (SUNGroup 3) (sunChar 3) β) ∧
+  b2 = false ∧
+  b3 = false
 
 /-- Crossover belt predicate `β ∈ [1/5, 6]`. -/
 def inCrossoverBelt (β : ℝ) : Prop :=
