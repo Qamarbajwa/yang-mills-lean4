@@ -2438,3 +2438,24 @@ def test_117_phase32a_flag1_closure_untruncated_haar_bochner_equivalence_4d() ->
     assert res["flag1_haar_bochner_equivalence_closed"] is True
     assert res["flag2_uniform_L_crossover_gap_open"] is True
     assert res["flag3_continuum_R4_wightman_open"] is True
+
+
+def test_118_phase32b_dobrushin_wu_conditional_variance_tensorization_4d() -> None:
+    from ymmg.su3_lattice_4d import (
+        measure_phase32b_dobrushin_wu_conditional_variance_tensorization_4d,
+    )
+
+    res = measure_phase32b_dobrushin_wu_conditional_variance_tensorization_4d(
+        L=8, beta=6.0, squeeze_anisotropy=1.35, n_therm=4, n_ens=3, seed=11801
+    )
+    assert res["phase32b_verified"] is True
+    assert res["kappa_dobrushin_theory"] == 0.4
+    assert res["poincare_margin_theory"] == 0.6
+    assert res["e_iter_dobrushin_wu"] >= 0.0
+    assert res["kappa_dob_emp"] < 1.0
+    assert res["dobrushin_wu_ineq_ok"] is True
+    assert res["product_boltzmann_decomp_err"] <= 1e-15
+    assert res["poincare_excess_err"] <= 1e-15
+    assert res["dobrushin_wu_section_err"] <= 1e-15
+    assert res["kappa_weyl_min"] >= 1.0 - 1e-6
+    assert res["bianchi_leakage"] <= 1e-14

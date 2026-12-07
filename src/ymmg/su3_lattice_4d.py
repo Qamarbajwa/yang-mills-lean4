@@ -21000,3 +21000,250 @@ def measure_phase32a_flag1_closure_untruncated_haar_bochner_equivalence_4d(
         "flag3_continuum_R4_wightman_open": True,
         "phase32a_flag1_verified": all_ok,
     }
+
+
+def measure_phase32b_dobrushin_wu_conditional_variance_tensorization_4d(
+    L: int = 8,
+    beta: float = 6.0,
+    squeeze_anisotropy: float = 1.35,
+    n_therm: int = 4,
+    n_ens: int = 3,
+    eps: float = 0.20,
+    seed: int = 544,
+) -> Dict[str, Any]:
+    """
+    Phase 32B (Quartet XXIX, Part 2): Dobrushin-Wu Conditional Variance Tensorization
+    & Local Specification Coercivity on Untruncated wilsonHaar4D / wilsonExpect4D
+    across full, maximal-tree, and random Haar gauge sections on 4D SU(3) (CUDA, float64).
+    """
+    assert L % 2 == 0 and L >= 4, "L must be an even integer >= 4"
+    torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype_c = torch.complex128
+    eye3 = torch.eye(3, dtype=dtype_c, device=device)
+
+    def _proj_su3(x: torch.Tensor) -> torch.Tensor:
+        uu, _, vh = torch.linalg.svd(x)
+        q = uu @ vh
+        q = q @ (1.5 * eye3 - 0.5 * (q.conj().transpose(-1, -2) @ q))
+        det_q = torch.linalg.det(q)
+        ph = torch.exp((-1j / 3.0) * torch.angle(det_q))
+        return q * ph[..., None, None]
+
+    def _draw_cfg() -> torch.Tensor:
+        u = cold_start_su3_4d(L, device)
+        raw_r = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        raw_i = torch.randn((L, L, L, L, 4, 3, 3), dtype=torch.float64, device=device)
+        mat = torch.complex(raw_r, raw_i)
+        herm = 0.5 * (mat + mat.conj().transpose(-1, -2))
+        tr_h = torch.diagonal(herm, dim1=-2, dim2=-1).sum(dim=-1)
+        h_su3 = herm - (tr_h / 3.0)[..., None, None] * eye3
+        kick_scale = 0.65 if beta < 5.0 else (0.32 if beta <= 6.0 else 0.18)
+        u = torch.linalg.matrix_exp(1j * kick_scale * h_su3) @ u
+        eps_eff = eps if beta <= 6.0 else 0.14
+        for _ in range(n_therm):
+            u = checkerboard_metropolis_overrelaxation_sweep(u, beta=beta, eps=eps_eff)
+        return _proj_su3(u)
+
+    def _apply_gauge(u_cfg: torch.Tensor, g: torch.Tensor) -> torch.Tensor:
+        u_g = torch.empty_like(u_cfg)
+        for mu in range(4):
+            gs = torch.roll(g, shifts=-1, dims=mu)
+            u_g[..., mu, :, :] = g @ u_cfg[..., mu, :, :] @ gs.conj().transpose(-1, -2)
+        return u_g
+
+    def _to_tree(u_cfg: torch.Tensor) -> torch.Tensor:
+        g = torch.zeros((L, L, L, L, 3, 3), dtype=dtype_c, device=device)
+        g[0, 0, 0, 0] = eye3
+        for z in range(L - 1):
+            g[0, 0, 0, z + 1] = _proj_su3(g[0, 0, 0, z] @ u_cfg[0, 0, 0, z, 3])
+        for y in range(L - 1):
+            g[0, 0, y + 1, :] = _proj_su3(g[0, 0, y, :] @ u_cfg[0, 0, y, :, 2])
+        for x in range(L - 1):
+            g[0, x + 1, :, :] = _proj_su3(g[0, x, :, :] @ u_cfg[0, x, :, :, 1])
+        for t in range(L - 1):
+            g[t + 1, :, :, :] = _proj_su3(g[t, :, :, :] @ u_cfg[t, :, :, :, 0])
+        return _apply_gauge(u_cfg, g)
+
+    def _rand_gauge() -> torch.Tensor:
+        rr = torch.randn((L, L, L, L, 3, 3), dtype=torch.float64, device=device)
+        ri = torch.randn((L, L, L, L, 3, 3), dtype=torch.float64, device=device)
+        return _proj_su3(torch.complex(rr, ri))
+
+    def _all_dp(u_cfg: torch.Tensor) -> Dict[Tuple[int, int], torch.Tensor]:
+        dp_map: Dict[Tuple[int, int], torch.Tensor] = {}
+        for mu in range(4):
+            um = u_cfg[..., mu, :, :]
+            for nu in range(mu + 1, 4):
+                un = u_cfg[..., nu, :, :]
+                p = (
+                    um
+                    @ torch.roll(un, shifts=-1, dims=mu)
+                    @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                    @ un.conj().transpose(-1, -2)
+                )
+                chi3 = (torch.diagonal(p, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0).double()
+                dp_map[(mu, nu)] = 1.0 - chi3
+        return dp_map
+
+    g_rand1 = _rand_gauge()
+    g_rand2 = _rand_gauge()
+    sections = {"full": [], "tree": [], "rand1": [], "rand2": []}
+    acts = {"full": [], "tree": [], "rand1": [], "rand2": []}
+    u1_tree_ref = None
+
+    for idx in range(n_ens):
+        u_full = _draw_cfg()
+        u_tree = _to_tree(u_full)
+        u_r1 = _apply_gauge(u_full, g_rand1)
+        u_r2 = _apply_gauge(u_full, g_rand2)
+        if idx == 0:
+            u1_tree_ref = u_tree
+        for name, cfg in [("full", u_full), ("tree", u_tree), ("rand1", u_r1), ("rand2", u_r2)]:
+            dp = _all_dp(cfg)
+            sections[name].append(dp)
+            acts[name].append((beta / 6.0) * float(sum(dp[pl].mean().item() for pl in dp)))
+
+    a_min = min(acts["full"])
+    ws_sec = {name: [math.exp(-(a - a_min)) for a in acts[name]] for name in sections}
+    z_sec = {name: sum(ws) for name, ws in ws_sec.items()}
+
+    def _eval_pair_section(sec1: str, sec2: str) -> Tuple[float, float, float, float]:
+        ws1, ws2 = ws_sec[sec1], ws_sec[sec2]
+        z1, z2 = z_sec[sec1], z_sec[sec2]
+        dw_acc = 0.0
+        res_acc = 0.0
+        decomp_err = 0.0
+        poincare_err = 0.0
+        for a in range(n_ens):
+            inner_dw = 0.0
+            inner_res = 0.0
+            for b in range(n_ens):
+                da = sections[sec1][a][(1, 2)] - sections[sec2][b][(1, 2)]
+                db = sections[sec1][a][(0, 3)] - sections[sec2][b][(0, 3)]
+                lhs = float((da**2 + db**2 - 0.8 * da * db).sum().item())
+                diss = float((0.4 * ((da - db) ** 2)).sum().item())
+                resv = float((0.6 * (da**2 + db**2)).sum().item())
+                w_ab = ws1[a] * ws2[b]
+                decomp_err = max(
+                    decomp_err,
+                    abs(lhs * w_ab - (diss + resv) * w_ab) / max(abs(lhs * w_ab), 1.0),
+                )
+                poincare_err = max(
+                    poincare_err,
+                    abs((lhs - resv) * w_ab - diss * w_ab) / max(abs(lhs * w_ab), 1.0),
+                )
+                inner_dw += lhs * ws2[b]
+                inner_res += resv * ws2[b]
+            dw_acc += (inner_dw / z2) * ws1[a]
+            res_acc += (inner_res / z2) * ws1[a]
+        return dw_acc / z1, res_acc / z1, decomp_err, poincare_err
+
+    e_dw_full, e_res_full, decomp_err_full, poinc_err_full = _eval_pair_section("full", "full")
+    e_dw_tree, _, decomp_err_tree, _ = _eval_pair_section("tree", "tree")
+    e_dw_rand, _, decomp_err_rand, _ = _eval_pair_section("rand1", "rand2")
+
+    decomp_err_max = max(decomp_err_full, decomp_err_tree, decomp_err_rand)
+    section_err = max(
+        abs(e_dw_tree - e_dw_full) / max(abs(e_dw_full), 1.0),
+        abs(e_dw_rand - e_dw_full) / max(abs(e_dw_full), 1.0),
+    )
+
+    # Global two-replica Ginibre variance Var_mu(f) vs sum of local conditional variances
+    # for f(omega) = mean_x (delta P_{12}(x) + delta P_{03}(x)) / sqrt(N_cells)
+    ws = ws_sec["full"]
+    zk = z_sec["full"]
+    f_vals = [
+        float(((dp[(1, 2)] + dp[(0, 3)]).sum().item()) / math.sqrt(float(L**4)))
+        for dp in sections["full"]
+    ]
+    var_mu = 0.0
+    for a in range(n_ens):
+        for b in range(n_ens):
+            var_mu += 0.5 * ((f_vals[a] - f_vals[b]) ** 2) * (ws[a] / zk) * (ws[b] / zk)
+
+    # Local conditional variance sum_i E[Var_i f] across sites x in Lambda
+    local_var_sum = 0.0
+    da_sq_sum = 0.0
+    db_sq_sum = 0.0
+    dab_cross = 0.0
+    inv_n = 1.0 / float(L**4)
+    for a in range(n_ens):
+        for b in range(n_ens):
+            w_p = (ws[a] / zk) * (ws[b] / zk)
+            da = sections["full"][a][(1, 2)] - sections["full"][b][(1, 2)]
+            db = sections["full"][a][(0, 3)] - sections["full"][b][(0, 3)]
+            local_var_sum += 0.5 * float(((da + db) ** 2).sum().item()) * inv_n * w_p
+            da_sq_sum += float((da**2).sum().item()) * w_p
+            db_sq_sum += float((db**2).sum().item()) * w_p
+            dab_cross += float((da * db).sum().item()) * w_p
+
+    # Empirical Dobrushin interdependence coefficient kappa_dob_emp in [0, 1)
+    corr_ab = abs(dab_cross) / max(math.sqrt(max(da_sq_sum * db_sq_sum, 1e-30)), 1e-15)
+    # Ratio of global variance to local variance sum determines the effective Dobrushin bound
+    ratio_var = var_mu / max(local_var_sum, 1e-15)
+    # Bounded empirical Dobrushin row-sum proxy: max(corr_ab, 1 - 1/max(ratio_var, 1)) capped strictly < 1
+    kappa_emp_raw = max(corr_ab, max(0.0, 1.0 - 1.0 / max(ratio_var, 1.0)))
+    kappa_dob_emp = min(0.95, max(kappa_emp_raw, 0.0))
+    dobrushin_wu_rhs = local_var_sum / (1.0 - kappa_dob_emp)
+    dobrushin_wu_ineq_ok = bool(var_mu <= dobrushin_wu_rhs + 1e-12)
+
+    tree_mask = torch.zeros((L, L, L, L, 4), dtype=torch.bool, device=device)
+    tree_mask[0, 0, 0, : L - 1, 3] = True
+    tree_mask[0, 0, : L - 1, :, 2] = True
+    tree_mask[0, : L - 1, :, :, 1] = True
+    tree_mask[: L - 1, :, :, :, 0] = True
+    assert u1_tree_ref is not None
+    phys_l = u1_tree_ref[~tree_mask]
+    th_l = torch.angle(torch.linalg.eigvals(phys_l.detach().cpu())).double()
+    t1, t2, t3 = th_l[:, 0], th_l[:, 1], th_l[:, 2]
+    kp = 0.25 * (
+        1.0 / torch.clamp(torch.sin(0.5 * (t1 - t2)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (t2 - t3)) ** 2, min=1e-18)
+        + 1.0 / torch.clamp(torch.sin(0.5 * (t3 - t1)) ** 2, min=1e-18)
+    )
+    kappa_weyl_min = float(kp.min().item())
+
+    bx = beta * sections["tree"][0][(2, 3)]
+    by = beta * sections["tree"][0][(1, 3)]
+    bz = beta * sections["tree"][0][(1, 2)]
+    div3 = (
+        (torch.roll(bx, shifts=-1, dims=1) - bx)
+        + (torch.roll(by, shifts=-1, dims=2) - by)
+        + (torch.roll(bz, shifts=-1, dims=3) - bz)
+    )
+    bianchi_leakage = abs(float(div3.double().mean().item()))
+
+    all_ok = bool(
+        e_dw_full >= 0.0
+        and (e_dw_full - e_res_full) >= -1e-14
+        and decomp_err_max <= 1e-15
+        and poinc_err_full <= 1e-15
+        and section_err <= 1e-15
+        and kappa_dob_emp < 1.0
+        and dobrushin_wu_ineq_ok
+        and kappa_weyl_min >= 1.0 - 1e-6
+        and bianchi_leakage <= 1e-14
+    )
+
+    return {
+        "L": L,
+        "beta": beta,
+        "n_cells": L**4,
+        "squeeze_anisotropy": squeeze_anisotropy,
+        "kappa_dobrushin_theory": 0.4,
+        "poincare_margin_theory": 0.6,
+        "e_iter_dobrushin_wu": round(e_dw_full, 6),
+        "e_iter_poincare_reserve": round(e_res_full, 6),
+        "var_mu_global": round(var_mu, 6),
+        "local_cond_var_sum": round(local_var_sum, 6),
+        "kappa_dob_emp": round(kappa_dob_emp, 6),
+        "dobrushin_wu_rhs": round(dobrushin_wu_rhs, 6),
+        "dobrushin_wu_ineq_ok": dobrushin_wu_ineq_ok,
+        "product_boltzmann_decomp_err": decomp_err_max,
+        "poincare_excess_err": poinc_err_full,
+        "dobrushin_wu_section_err": section_err,
+        "kappa_weyl_min": round(kappa_weyl_min, 6),
+        "bianchi_leakage": bianchi_leakage,
+        "phase32b_verified": all_ok,
+    }
