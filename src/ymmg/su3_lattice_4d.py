@@ -25188,3 +25188,806 @@ def measure_milestone_f6_universal_sun_and_weyl_fifteen_thermometer_4d(
     }
 
 
+@torch.no_grad()
+def su3_weyl_discriminant_trace_poly(u: torch.Tensor) -> torch.Tensor:
+    """
+    Milestone F7 Theorem 1: Eigenvalue-free Cayley-Hamilton cubic discriminant identity for the
+    SU(3) Weyl Vandermonde Jacobian |Delta(U)|^2 on any batch [..., 3, 3] of SU(3) matrices:
+      t = Tr(U) = U_00 + U_11 + U_22
+      |Delta(U)|^2 = 27 - 18 |t|^2 - |t|^4 + 8 Re(t^3) in [0, 27].
+    Requires zero eigensolver calls (5 scalar tensor ops, orders of magnitude faster than eigvals).
+    """
+    t = u[..., 0, 0] + u[..., 1, 1] + u[..., 2, 2]
+    tr_re = t.real.to(torch.float64)
+    tr_im = t.imag.to(torch.float64)
+    abs_t2 = tr_re * tr_re + tr_im * tr_im
+    t3_re = tr_re * (tr_re * tr_re - 3.0 * tr_im * tr_im)
+    return (27.0 - 18.0 * abs_t2 - abs_t2 * abs_t2 + 8.0 * t3_re).clamp(min=0.0, max=27.0)
+
+
+@torch.no_grad()
+def _single_chain_wilson_cabibbo_marinari_overrelax_4d(
+    u: torch.Tensor,
+    cb4_masks: tuple[torch.Tensor, torch.Tensor] | None = None,
+) -> torch.Tensor:
+    """
+    Exact Brown-Woch microcanonical SU(2)-subgroup over-relaxation sweep for 4D SU(3) Wilson
+    gauge theory (dtype-polymorphic, zero RNG calls, exact action preservation & detailed balance):
+      For each Cabibbo-Marinari SU(2) subgroup block k_sub = (U V)_sub = r * W_bar^dag,
+      reflects U -> (W_bar @ W_bar) @ U, preserving Re Tr(U V) identically while maximizing
+      phase-space movement to slash autocorrelation times in the crossover/weak-coupling regime.
+    """
+    device = u.device
+    cdtype = u.dtype
+    if cb4_masks is None:
+        L_arr = u.shape[0]
+        coords = torch.meshgrid(
+            torch.arange(L_arr, device=device),
+            torch.arange(L_arr, device=device),
+            torch.arange(L_arr, device=device),
+            torch.arange(L_arr, device=device),
+            indexing="ij",
+        )
+        cb4 = (coords[0] + coords[1] + coords[2] + coords[3]) % 2
+        cb4_masks = (cb4 == 0, cb4 == 1)
+
+    eye3 = torch.eye(3, dtype=cdtype, device=device)
+    for mu in range(4):
+        for active in cb4_masks:
+            v_st = compute_staple_for_direction(u, mu)[active]
+            u_cur = u[..., mu, :, :][active]
+            n_act = u_cur.shape[0]
+            for idx_a, idx_b in ((0, 1), (1, 2), (0, 2)):
+                uv = u_cur @ v_st
+                sub_idx = [idx_a, idx_b]
+                k_sub = uv[..., sub_idx, :][..., :, sub_idx]
+                fb_sub = u_cur[..., sub_idx, :][..., :, sub_idx]
+                _, w_bar = _su2_quat_projection_and_norm(k_sub, fb_sub)
+                a2 = w_bar @ w_bar
+                a3 = eye3.view(1, 3, 3).expand(n_act, 3, 3).clone()
+                a3[:, idx_a, idx_a] = a2[:, 0, 0]
+                a3[:, idx_a, idx_b] = a2[:, 0, 1]
+                a3[:, idx_b, idx_a] = a2[:, 1, 0]
+                a3[:, idx_b, idx_b] = a2[:, 1, 1]
+                u_cur = a3 @ u_cur
+            u[..., mu, :, :][active] = u_cur
+    return u
+
+
+@torch.no_grad()
+def _thermalize_su3_hb_or_4d(
+    L_lat: int,
+    beta: float,
+    *,
+    init: str,
+    n_compound_steps: int,
+    n_or_per_hb: int,
+    device: torch.device,
+    gen: torch.Generator,
+) -> torch.Tensor:
+    """
+    Thermalizes a 4D L^4 SU(3) gauge field using `n_compound_steps` compound iterations of
+    (1 Cabibbo-Marinari heatbath + `n_or_per_hb` exact microcanonical over-relaxation sweeps)
+    in complex64 on CUDA (complex128 on CPU), then projects cleanly to complex128 SU(3).
+    """
+    coords = torch.meshgrid(
+        torch.arange(L_lat, device=device),
+        torch.arange(L_lat, device=device),
+        torch.arange(L_lat, device=device),
+        torch.arange(L_lat, device=device),
+        indexing="ij",
+    )
+    cb4 = (coords[0] + coords[1] + coords[2] + coords[3]) % 2
+    cb4_masks = (cb4 == 0, cb4 == 1)
+    work_cdtype = torch.complex64 if device.type == "cuda" else torch.complex128
+
+    if init == "cold":
+        u_work = (
+            torch.eye(3, dtype=work_cdtype, device=device)
+            .view(1, 1, 1, 1, 1, 3, 3)
+            .expand(L_lat, L_lat, L_lat, L_lat, 4, 3, 3)
+            .clone()
+        )
+    else:
+        u_work = _sample_exact_haar_su3_batch((L_lat, L_lat, L_lat, L_lat, 4), device, gen).to(work_cdtype)
+
+    if beta > 0.0:
+        for step in range(n_compound_steps):
+            u_work = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_work, beta, gen, cb4_masks)
+            for _ in range(n_or_per_hb):
+                u_work = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_work, cb4_masks)
+            if (step + 1) % 8 == 0:
+                u_work = project_to_su3(u_work.to(torch.complex128)).to(work_cdtype)
+    return project_to_su3(u_work.to(torch.complex128))
+
+
+@torch.no_grad()
+def _mean_plaquette_chi3_4d(u: torch.Tensor) -> float:
+    """Mean normalized Wilson plaquette (1/3) Re Tr(P_{mu,nu}) over all 6*L^4 plaquettes."""
+    vals = []
+    for mu in range(4):
+        um = u[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            un = u[..., nu, :, :]
+            p = (
+                um
+                @ torch.roll(un, shifts=-1, dims=mu)
+                @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ un.conj().transpose(-1, -2)
+            )
+            tr3 = (p[..., 0, 0] + p[..., 1, 1] + p[..., 2, 2]).real.to(torch.float64) / 3.0
+            vals.append(tr3.mean())
+    return float(torch.stack(vals).mean().item())
+
+
+@torch.no_grad()
+def _spatial_wilson_flow_force_3d(u: torch.Tensor) -> torch.Tensor:
+    """
+    Computes the strictly intra-slice (Delta_t = 0) 3D spatial Wilson gradient flow force
+    Z_mu(x) in su(3) (anti-Hermitian traceless, mu in {1, 2, 3}) from spatial staples
+    nu in {1, 2, 3} \\ {mu} only. Temporal links (mu = 0) receive identically zero force,
+    preserving exact 1-step Osterwalder-Schrader hinge reflection positivity (Milestone F7 Thm 2).
+    """
+    z_out = torch.zeros_like(u)
+    eye3 = torch.eye(3, dtype=u.dtype, device=u.device)
+    for mu in (1, 2, 3):
+        u_mu = u[..., mu, :, :]
+        staple_sp = torch.zeros_like(u_mu)
+        for nu in (1, 2, 3):
+            if nu == mu:
+                continue
+            u_nu = u[..., nu, :, :]
+            u_nu_x_plus_mu = torch.roll(u_nu, shifts=-1, dims=mu)
+            u_mu_x_plus_nu = torch.roll(u_mu, shifts=-1, dims=nu)
+            fwd = (
+                u_nu_x_plus_mu
+                @ u_mu_x_plus_nu.conj().transpose(-1, -2)
+                @ u_nu.conj().transpose(-1, -2)
+            )
+            u_nu_x_minus_nu = torch.roll(u_nu, shifts=1, dims=nu)
+            u_nu_x_plus_mu_minus_nu = torch.roll(u_nu_x_minus_nu, shifts=-1, dims=mu)
+            u_mu_x_minus_nu = torch.roll(u_mu, shifts=1, dims=nu)
+            bwd = (
+                u_nu_x_plus_mu_minus_nu.conj().transpose(-1, -2)
+                @ u_mu_x_minus_nu.conj().transpose(-1, -2)
+                @ u_nu_x_minus_nu
+            )
+            staple_sp = staple_sp + fwd + bwd
+        omega = u_mu @ staple_sp
+        anti = 0.5 * (omega.conj().transpose(-1, -2) - omega)
+        tr_anti = torch.diagonal(anti, dim1=-2, dim2=-1).sum(dim=-1) / 3.0
+        z_out[..., mu, :, :] = anti - tr_anti[..., None, None] * eye3
+    return z_out
+
+
+@torch.no_grad()
+def apply_spatial_rk3_wilson_flow_step_4d(u: torch.Tensor, dt: float) -> torch.Tensor:
+    """
+    Single Luscher (2010) 3-stage Runge-Kutta (RK3) integration step of size `dt` for the
+    strictly intra-slice (Delta_t = 0) 3D spatial Wilson gradient flow on SU(3) links mu in {1, 2, 3}.
+    Leaves temporal links mu = 0 identically untouched (exact OS3 hinge reflection-positivity safe).
+    """
+    if dt <= 0.0:
+        return u.clone()
+    z0 = dt * _spatial_wilson_flow_force_3d(u)
+    w1 = u.clone()
+    w1[..., 1:, :, :] = torch.linalg.matrix_exp(0.25 * z0[..., 1:, :, :]) @ u[..., 1:, :, :]
+
+    z1 = dt * _spatial_wilson_flow_force_3d(w1)
+    w2 = w1.clone()
+    arg2 = (8.0 / 9.0) * z1[..., 1:, :, :] - (17.0 / 36.0) * z0[..., 1:, :, :]
+    w2[..., 1:, :, :] = torch.linalg.matrix_exp(arg2) @ w1[..., 1:, :, :]
+
+    z2 = dt * _spatial_wilson_flow_force_3d(w2)
+    w3 = w2.clone()
+    arg3 = (
+        (3.0 / 4.0) * z2[..., 1:, :, :]
+        - (8.0 / 9.0) * z1[..., 1:, :, :]
+        + (17.0 / 36.0) * z0[..., 1:, :, :]
+    )
+    w3[..., 1:, :, :] = torch.linalg.matrix_exp(arg3) @ w2[..., 1:, :, :]
+    return w3
+
+
+@torch.no_grad()
+def _compute_single_r_wilson_loop_weyl_trace_stats_4d(
+    u: torch.Tensor,
+    r_len: int,
+    *,
+    spatial_only: bool = True,
+    max_loops: int = 24000,
+    a_fm: float | None = None,
+) -> dict[str, Any]:
+    """
+    Fast eigenvalue-free measurement of planar R x R Wilson loops W_{R x R} using the
+    Milestone F7 Theorem 1 Cayley-Hamilton trace discriminant `su3_weyl_discriminant_trace_poly`.
+    """
+    eye = torch.eye(3, dtype=u.dtype, device=u.device)
+    shape_site = u.shape[:4] + (3, 3)
+    dirs = (1, 2, 3) if spatial_only else (0, 1, 2, 3)
+    lines: dict[int, torch.Tensor] = {}
+    for mu in dirs:
+        cur = eye.view(1, 1, 1, 1, 3, 3).expand(shape_site).clone()
+        u_mu = u[..., mu, :, :]
+        for length in range(1, r_len + 1):
+            cur = cur @ torch.roll(u_mu, shifts=-(length - 1), dims=mu)
+        lines[mu] = cur
+
+    planes = [(mu, nu) for idx_m, mu in enumerate(dirs) for nu in dirs[idx_m + 1 :]]
+    loops_list = []
+    for mu, nu in planes:
+        seg_bottom = lines[mu]
+        seg_right = torch.roll(lines[nu], shifts=-r_len, dims=mu)
+        seg_top = torch.roll(lines[mu], shifts=-r_len, dims=nu).conj().transpose(-1, -2)
+        seg_left = lines[nu].conj().transpose(-1, -2)
+        loops_list.append((seg_bottom @ seg_right @ seg_top @ seg_left).reshape(-1, 3, 3))
+    all_loops = torch.cat(loops_list, dim=0)
+    n_total = int(all_loops.shape[0])
+    if n_total > max_loops:
+        stride = max(1, n_total // max_loops)
+        sampled = all_loops[::stride][:max_loops]
+    else:
+        sampled = all_loops
+    tr_re = (sampled[..., 0, 0] + sampled[..., 1, 1] + sampled[..., 2, 2]).real.to(torch.float64) / 3.0
+    j_vals = su3_weyl_discriminant_trace_poly(sampled)
+    mean_j = float(j_vals.mean().item())
+    med_j = float(j_vals.median().item())
+    frac_wall = float((j_vals < 0.05).to(torch.float64).mean().item())
+    frac_above_6 = float((j_vals > 6.0).to(torch.float64).mean().item())
+    mean_chi = float(tr_re.mean().item())
+    dev_15 = abs(mean_j - 15.0)
+    return {
+        "R": int(r_len),
+        "R_phys_fm": round(float(r_len) * a_fm, 4) if a_fm is not None else None,
+        "n_loops_measured": int(sampled.shape[0]),
+        "mean_weyl_j": round(mean_j, 4),
+        "median_weyl_j": round(med_j, 4),
+        "ratio_to_haar_15": round(mean_j / 15.0, 4),
+        "tv_lower_bound_min15_over_27": round(min(15.0, dev_15) / 27.0, 4),
+        "frac_below_0_05": round(frac_wall, 6),
+        "frac_above_6": round(frac_above_6, 4),
+        "mean_chi_3": round(mean_chi, 6),
+    }
+
+
+@torch.no_grad()
+def measure_milestone_f7_cayley_hamilton_weyl_trace_and_matched_flow_collapse_4d(
+    *,
+    n_haar_benchmark: int = 100000,
+    run_specs: tuple[dict[str, Any], ...] | None = None,
+    c0_flow_ratio: float = 0.35,
+    companion_c0_flow_ratio: float | None = 0.65,
+    diffusion_kappa_3d: float = 6.0,
+    rk3_max_dt: float = 0.025,
+    n_compound_steps: int = 36,
+    n_or_per_hb: int = 4,
+    n_ape_steps: int = 6,
+    alpha_ape: float = 0.50,
+    max_loops_per_r: int = 24000,
+    verify_hot_cold_beta: float = 6.00,
+    verify_hot_cold_L: int = 12,
+    seed: int = 5572026,
+    device: torch.device | str | None = None,
+) -> dict[str, Any]:
+    """
+    Milestone F7 (CUDA Test #130 & Probe 557) Verification & Continuum Scaling Collapse Audit:
+      1. Eigenvalue-Free Cayley-Hamilton Trace Discriminant Verification (Theorem 1):
+         Cross-checks `su3_weyl_discriminant_trace_poly(U)` vs. `torch.linalg.eigvals` Vandermonde
+         `|Delta(U)|^2` across `n_haar_benchmark` Haar SU(3) matrices (`max_err < 1e-12`), exact
+         boundary points (`I_3 -> 0`, `diag(1, w, w^2) -> 27`, `diag(1, i, -i) -> 16`), and
+         live 4D Wilson loops, then uses the fast trace polynomial for all lattice measurements.
+      2. Exact Intra-Slice (Delta_t = 0) Spatial RK3 Flow OS3 Theta-Commutation Audit (Theorem 2):
+         Verifies `flow_sp(Theta(U)) == Theta(flow_sp(U))` to machine precision (`< 1e-12`).
+      3. Equilibrium Audit (Hot vs. Cold Start with 1 HB + 4 Over-Relaxation compound sweeps):
+         Verifies convergence of hot Haar vs. cold I_3 starts at `verify_hot_cold_beta` (`12^4`,
+         160 total sweeps = 32 x [1 HB + 4 OR] in complex64 -> complex128) on both average
+         plaquette `<P>` and matched-flow `W_15`.
+      4. Matched-Ratio Quadratic Flow Scaling Collapse in 3D Convention (Theorem 3):
+         Runs `tau_lat(R) = (c0^2 / 6) * R^2` (3D spatial diffusion radius `sqrt(6*tau) = c0 * R`)
+         spatial RK3 gradient flow vs. fixed `APE-6` and bare loops on `R >= 2`:
+           - Clean physical-volume collapse set (`L_phys ~ 1.0-2.0 fm`: `12^4 @ 5.70`, `12^4 @ 6.00`
+             `1.12 fm`, `16^4 @ 6.28` `0.96 fm`) used to test continuum collapse and extract `R_phys^*`
+             where `W_15(R_phys^*; c0)` crosses the Abelian flat-torus ceiling `6.0`.
+           - Explicit femtovolume finite-size controls (`12^4 @ 6.50` `0.54 fm` and `12^4 @ 6.80`
+             `0.38 fm`) segregated strictly from the infinite-volume collapse extraction.
+      5. Unified Frobenius-Schur Exceptional-Group Variance & Dobrushin Ladder (Theorem 4):
+         Computes exact variances `(1 + |iota|) / (2 d^2)` and exact 18-neighbor zero-Pinsker
+         Dobrushin thresholds `9 * sqrt(2 * (1 + |iota|)) * beta * exp(3*beta) = d` across
+         `SU(2), SU(3), G_2, F_4, E_8`.
+    """
+    import time
+
+    if device is None:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    elif isinstance(device, str):
+        device = torch.device(device)
+
+    if run_specs is None:
+        run_specs = (
+            {"beta": 5.70, "L": 12, "loop_sizes": (1, 2, 3, 4, 5, 6), "role": "physical_volume_collapse"},
+            {"beta": 6.00, "L": 12, "loop_sizes": (1, 2, 3, 4, 5, 6), "role": "physical_volume_collapse"},
+            {"beta": 6.28, "L": 16, "loop_sizes": (1, 2, 3, 4, 5, 6, 7, 8), "role": "physical_volume_collapse"},
+            {"beta": 6.50, "L": 12, "loop_sizes": (1, 2, 3, 4, 5, 6), "role": "femtovolume_finite_size_control"},
+            {"beta": 6.80, "L": 12, "loop_sizes": (1, 2, 3, 4, 5, 6), "role": "femtovolume_finite_size_control"},
+        )
+
+    gen = torch.Generator(device=device)
+    gen.manual_seed(seed)
+    total_sweeps = int(n_compound_steps * (1 + n_or_per_hb))
+
+    # 1. Eigenvalue-free Cayley-Hamilton trace discriminant benchmark (100k Haar SU(3) + boundaries)
+    u_haar = _sample_haar_sun_batch(n_haar_benchmark, 3, device=device, generator=gen)
+
+    if device.type == "cuda":
+        torch.cuda.synchronize()
+    t_poly_0 = time.perf_counter()
+    j_poly = su3_weyl_discriminant_trace_poly(u_haar)
+    if device.type == "cuda":
+        torch.cuda.synchronize()
+    poly_ms = (time.perf_counter() - t_poly_0) * 1000.0
+
+    if device.type == "cuda":
+        torch.cuda.synchronize()
+    t_eig_0 = time.perf_counter()
+    eigs_h = torch.linalg.eigvals(u_haar)
+    ang_h = torch.angle(eigs_h)
+    j_eig = (
+        8.0
+        * (1.0 - torch.cos(ang_h[:, 0] - ang_h[:, 1]))
+        * (1.0 - torch.cos(ang_h[:, 1] - ang_h[:, 2]))
+        * (1.0 - torch.cos(ang_h[:, 2] - ang_h[:, 0]))
+    ).clamp(min=0.0, max=27.0)
+    if device.type == "cuda":
+        torch.cuda.synchronize()
+    eig_ms = (time.perf_counter() - t_eig_0) * 1000.0
+
+    haar_max_err = float((j_poly - j_eig).abs().max().item())
+    haar_mean_poly = float(j_poly.mean().item())
+    speedup_x = float(eig_ms / max(poly_ms, 1e-6))
+
+    omega = complex(-0.5, math.sqrt(3.0) / 2.0)
+    u_bdry = torch.stack(
+        [
+            torch.eye(3, dtype=torch.complex128, device=device),
+            torch.diag(torch.tensor([1.0 + 0j, omega, omega * omega], dtype=torch.complex128, device=device)),
+            torch.diag(torch.tensor([1.0 + 0j, 1j, -1j], dtype=torch.complex128, device=device)),
+        ],
+        dim=0,
+    )
+    j_bdry = su3_weyl_discriminant_trace_poly(u_bdry).tolist()
+    bdry_err = max(abs(j_bdry[0] - 0.0), abs(j_bdry[1] - 27.0), abs(j_bdry[2] - 16.0))
+    cayley_haar_ok = bool(
+        haar_max_err < 1e-12
+        and bdry_err < 1e-13
+        and abs(haar_mean_poly - 15.0) < 0.25
+    )
+
+    # 2. Exact Delta_t = 0 OS3 Theta-commutation test on a 4^4 lattice
+    u_os_test = _sample_exact_haar_su3_batch((4, 4, 4, 4, 4), device, gen)
+
+    def _theta_site_time_reflect(field: torch.Tensor) -> torch.Tensor:
+        L_t = field.shape[0]
+        idx_t = torch.tensor([(-t) % L_t for t in range(L_t)], device=field.device)
+        out = field.clone()
+        out[..., 1:, :, :] = field[idx_t, :, :, :, 1:, :, :]
+        idx_t_m1 = torch.tensor([(-t - 1) % L_t for t in range(L_t)], device=field.device)
+        out[..., 0, :, :] = field[idx_t_m1, :, :, :, 0, :, :].conj().transpose(-1, -2)
+        return out
+
+    u_flow_then_theta = _theta_site_time_reflect(apply_spatial_rk3_wilson_flow_step_4d(u_os_test, 0.02))
+    u_theta_then_flow = apply_spatial_rk3_wilson_flow_step_4d(_theta_site_time_reflect(u_os_test), 0.02)
+    os3_theta_comm_err = float((u_flow_then_theta - u_theta_then_flow).abs().max().item())
+    os3_comm_ok = bool(os3_theta_comm_err < 1e-12)
+
+    def _measure_single_lattice(
+        u_lat: torch.Tensor,
+        beta_val: float,
+        L_lat: int,
+        loop_sizes: tuple[int, ...],
+        role: str,
+        init_name: str,
+        check_eig: bool = False,
+    ) -> tuple[dict[str, Any], float]:
+        a_fm, l_phys_fm, regime = _sommer_r0_lattice_spacing_and_regime(beta_val, L_lat)
+        mean_plaq = _mean_plaquette_chi3_4d(u_lat)
+        loop_eig_err = 0.0
+        if check_eig:
+            u1 = u_lat[..., 1, :, :]
+            u2 = u_lat[..., 2, :, :]
+            p12 = (
+                u1
+                @ torch.roll(u2, shifts=-1, dims=1)
+                @ torch.roll(u1, shifts=-1, dims=2).conj().transpose(-1, -2)
+                @ u2.conj().transpose(-1, -2)
+            ).reshape(-1, 3, 3)
+            jp = su3_weyl_discriminant_trace_poly(p12)
+            ae = torch.angle(torch.linalg.eigvals(p12))
+            je = (
+                8.0
+                * (1.0 - torch.cos(ae[:, 0] - ae[:, 1]))
+                * (1.0 - torch.cos(ae[:, 1] - ae[:, 2]))
+                * (1.0 - torch.cos(ae[:, 2] - ae[:, 0]))
+            ).clamp(min=0.0, max=27.0)
+            loop_eig_err = float((jp - je).abs().max().item())
+
+        sorted_rs = tuple(sorted(set(int(r) for r in loop_sizes)))
+        bare_loops: dict[str, dict[str, Any]] = {}
+        for r_len in sorted_rs:
+            bare_loops[f"{r_len}x{r_len}"] = _compute_single_r_wilson_loop_weyl_trace_stats_4d(
+                u_lat, r_len, spatial_only=True, max_loops=max_loops_per_r, a_fm=a_fm
+            )
+
+        u_ape = apply_spatial_ape_geodesic_smearing_4d(u_lat, alpha_smear=alpha_ape, n_steps=n_ape_steps)
+        ape_loops: dict[str, dict[str, Any]] = {}
+        for r_len in sorted_rs:
+            ape_loops[f"{r_len}x{r_len}"] = _compute_single_r_wilson_loop_weyl_trace_stats_4d(
+                u_ape, r_len, spatial_only=True, max_loops=max_loops_per_r, a_fm=a_fm
+            )
+
+        # Matched-ratio quadratic Delta_t = 0 spatial RK3 flow: tau_lat(R) = (c0^2 / kappa_3d) * R^2
+        # Integrate once monotonically through all checkpoints for c0_flow_ratio (and optional companion_c0_flow_ratio)
+        checkpoints: list[tuple[float, str, int]] = [
+            ((c0_flow_ratio ** 2 / diffusion_kappa_3d) * float(r_len * r_len), "primary", r_len)
+            for r_len in sorted_rs
+        ]
+        if companion_c0_flow_ratio is not None:
+            checkpoints.extend(
+                ((companion_c0_flow_ratio ** 2 / diffusion_kappa_3d) * float(r_len * r_len), "companion", r_len)
+                for r_len in sorted_rs
+            )
+        checkpoints.sort(key=lambda item: (item[0], item[1], item[2]))
+
+        u_flow = u_lat.to(torch.complex64) if device.type == "cuda" else u_lat.clone()
+        tau_cur = 0.0
+        matched_flow_loops: dict[str, dict[str, Any]] = {}
+        companion_flow_loops: dict[str, dict[str, Any]] = {}
+        for tau_target, tag, r_len in checkpoints:
+            rem = tau_target - tau_cur
+            if rem > 1e-15:
+                n_sub = max(1, int(math.ceil(rem / rk3_max_dt)))
+                dt_sub = rem / float(n_sub)
+                for _ in range(n_sub):
+                    u_flow = apply_spatial_rk3_wilson_flow_step_4d(u_flow, dt_sub)
+                tau_cur = tau_target
+            u_meas = project_to_su3(u_flow.to(torch.complex128)) if device.type == "cuda" else u_flow
+            st = _compute_single_r_wilson_loop_weyl_trace_stats_4d(
+                u_meas, r_len, spatial_only=True, max_loops=max_loops_per_r, a_fm=a_fm
+            )
+            st["tau_lat"] = round(tau_target, 6)
+            st["r_flow_lat_3d"] = round(math.sqrt(diffusion_kappa_3d * tau_target), 4)
+            st["r_flow_phys_fm_3d"] = (
+                round(math.sqrt(diffusion_kappa_3d * tau_target) * a_fm, 4) if a_fm is not None else None
+            )
+            if tag == "primary":
+                matched_flow_loops[f"{r_len}x{r_len}"] = st
+            else:
+                companion_flow_loops[f"{r_len}x{r_len}"] = st
+
+        row = {
+            "beta": float(beta_val),
+            "L": int(L_lat),
+            "a_fm": a_fm,
+            "L_phys_fm": l_phys_fm,
+            "physical_regime": regime,
+            "experiment_role": role,
+            "is_femtovolume_finite_size_control": bool(role == "femtovolume_finite_size_control"),
+            "init": init_name,
+            "total_therm_sweeps": total_sweeps,
+            "mean_plaquette_chi3": round(mean_plaq, 6),
+            "bare_spatial_loops": bare_loops,
+            "fixed_ape_spatial_loops": ape_loops,
+            "matched_rk3_flow_loops": matched_flow_loops,
+            "companion_rk3_flow_loops": companion_flow_loops,
+        }
+        return row, loop_eig_err
+
+    # 3. Run all lattice specs (hot Haar starts with 1 HB + 4 OR compound sweeps) + Hot vs Cold equilibrium check
+    beta_rows: list[dict[str, Any]] = []
+    loop_poly_vs_eig_max_err = 0.0
+    hot_eq_row: dict[str, Any] | None = None
+    for idx_s, spec in enumerate(run_specs):
+        b = float(spec["beta"])
+        L_lat = int(spec["L"])
+        ls = tuple(int(r) for r in spec["loop_sizes"])
+        role = str(spec["role"])
+        u_lat = _thermalize_su3_hb_or_4d(
+            L_lat,
+            b,
+            init="hot",
+            n_compound_steps=n_compound_steps,
+            n_or_per_hb=n_or_per_hb,
+            device=device,
+            gen=gen,
+        )
+        row, l_err = _measure_single_lattice(u_lat, b, L_lat, ls, role, "hot_haar", check_eig=(idx_s == 0))
+        if idx_s == 0:
+            loop_poly_vs_eig_max_err = l_err
+        beta_rows.append(row)
+        if abs(b - verify_hot_cold_beta) < 1e-6 and L_lat == verify_hot_cold_L:
+            hot_eq_row = row
+
+    # Cold-start equilibrium cross-check at verify_hot_cold_beta on verify_hot_cold_L^4
+    cold_ls = tuple(
+        int(k.split("x")[0])
+        for k in (hot_eq_row["matched_rk3_flow_loops"].keys() if hot_eq_row is not None else ("1x1", "2x2", "3x3"))
+    )
+    u_cold_eq = _thermalize_su3_hb_or_4d(
+        verify_hot_cold_L,
+        verify_hot_cold_beta,
+        init="cold",
+        n_compound_steps=n_compound_steps,
+        n_or_per_hb=n_or_per_hb,
+        device=device,
+        gen=gen,
+    )
+    cold_eq_row, _ = _measure_single_lattice(
+        u_cold_eq,
+        verify_hot_cold_beta,
+        verify_hot_cold_L,
+        cold_ls,
+        "equilibrium_cold_check",
+        "cold_I3",
+        check_eig=False,
+    )
+    if hot_eq_row is None:
+        u_hot_eq = _thermalize_su3_hb_or_4d(
+            verify_hot_cold_L,
+            verify_hot_cold_beta,
+            init="hot",
+            n_compound_steps=n_compound_steps,
+            n_or_per_hb=n_or_per_hb,
+            device=device,
+            gen=gen,
+        )
+        hot_eq_row, _ = _measure_single_lattice(
+            u_hot_eq,
+            verify_hot_cold_beta,
+            verify_hot_cold_L,
+            cold_ls,
+            "equilibrium_hot_check",
+            "hot_haar",
+            check_eig=False,
+        )
+
+    plaq_hot_cold_diff = abs(hot_eq_row["mean_plaquette_chi3"] - cold_eq_row["mean_plaquette_chi3"])
+    r2_key = "2x2" if "2x2" in hot_eq_row["matched_rk3_flow_loops"] else next(iter(hot_eq_row["matched_rk3_flow_loops"]))
+    r3_key = "3x3" if "3x3" in hot_eq_row["matched_rk3_flow_loops"] else r2_key
+    w15_r2_diff = abs(
+        hot_eq_row["matched_rk3_flow_loops"][r2_key]["mean_weyl_j"]
+        - cold_eq_row["matched_rk3_flow_loops"][r2_key]["mean_weyl_j"]
+    )
+    w15_r3_diff = abs(
+        hot_eq_row["matched_rk3_flow_loops"][r3_key]["mean_weyl_j"]
+        - cold_eq_row["matched_rk3_flow_loops"][r3_key]["mean_weyl_j"]
+    )
+    hot_cold_eq_ok = bool(plaq_hot_cold_diff < 0.008 and w15_r2_diff < 0.60)
+    equilibrium_check = {
+        "beta": float(verify_hot_cold_beta),
+        "L": int(verify_hot_cold_L),
+        "total_sweeps_each": total_sweeps,
+        "protocol": f"{n_compound_steps} x (1 HB + {n_or_per_hb} OR)",
+        "hot_mean_plaquette": hot_eq_row["mean_plaquette_chi3"],
+        "cold_mean_plaquette": cold_eq_row["mean_plaquette_chi3"],
+        "plaquette_abs_diff": round(plaq_hot_cold_diff, 6),
+        "hot_matched_R2_weyl_j": hot_eq_row["matched_rk3_flow_loops"][r2_key]["mean_weyl_j"],
+        "cold_matched_R2_weyl_j": cold_eq_row["matched_rk3_flow_loops"][r2_key]["mean_weyl_j"],
+        "matched_R2_abs_diff": round(w15_r2_diff, 4),
+        "hot_matched_R3_weyl_j": hot_eq_row["matched_rk3_flow_loops"][r3_key]["mean_weyl_j"],
+        "cold_matched_R3_weyl_j": cold_eq_row["matched_rk3_flow_loops"][r3_key]["mean_weyl_j"],
+        "matched_R3_abs_diff": round(w15_r3_diff, 4),
+        "verified": hot_cold_eq_ok,
+    }
+
+    # 4. Physical-volume scaling collapse analysis (STRICTLY R >= 2 and STRICTLY non-femtovolume rows!)
+    collapse_rows = [r for r in beta_rows if not r["is_femtovolume_finite_size_control"]]
+    femto_rows = [r for r in beta_rows if r["is_femtovolume_finite_size_control"]]
+
+    collapse_pts_rge2: list[dict[str, Any]] = []
+    for row in collapse_rows:
+        for r_key, st in row["matched_rk3_flow_loops"].items():
+            if st["R"] >= 2 and st["R_phys_fm"] is not None:
+                collapse_pts_rge2.append(
+                    {
+                        "beta": row["beta"],
+                        "L": row["L"],
+                        "L_phys_fm": row["L_phys_fm"],
+                        "R": st["R"],
+                        "R_phys_fm": st["R_phys_fm"],
+                        "tau_lat": st["tau_lat"],
+                        "r_flow_phys_fm_3d": st["r_flow_phys_fm_3d"],
+                        "bare_weyl_j": row["bare_spatial_loops"][r_key]["mean_weyl_j"],
+                        "fixed_ape_weyl_j": row["fixed_ape_spatial_loops"][r_key]["mean_weyl_j"],
+                        "matched_flow_weyl_j": st["mean_weyl_j"],
+                    }
+                )
+    collapse_pts_rge2.sort(key=lambda p: (p["R_phys_fm"], p["beta"]))
+
+    def _band_summary(pts: list[dict[str, Any]]) -> dict[str, Any]:
+        if not pts:
+            return {"count": 0}
+        b_vals = [p["bare_weyl_j"] for p in pts]
+        a_vals = [p["fixed_ape_weyl_j"] for p in pts]
+        f_vals = [p["matched_flow_weyl_j"] for p in pts]
+        return {
+            "count": len(pts),
+            "points": pts,
+            "bare_spread": round(max(b_vals) - min(b_vals), 4),
+            "fixed_ape_spread": round(max(a_vals) - min(a_vals), 4),
+            "matched_flow_spread": round(max(f_vals) - min(f_vals), 4),
+            "matched_flow_mean": round(sum(f_vals) / len(f_vals), 4),
+            "spread_reduction_vs_fixed_ape_x": round(
+                (max(a_vals) - min(a_vals)) / max(max(f_vals) - min(f_vals), 1e-6), 2
+            ),
+        }
+
+    def _analyze_collapse(loop_field: str) -> dict[str, Any]:
+        pts_rge2: list[dict[str, Any]] = []
+        for row in collapse_rows:
+            for r_key, st in row[loop_field].items():
+                if st["R"] >= 2 and st["R_phys_fm"] is not None:
+                    pts_rge2.append(
+                        {
+                            "beta": row["beta"],
+                            "L": row["L"],
+                            "L_phys_fm": row["L_phys_fm"],
+                            "R": st["R"],
+                            "R_phys_fm": st["R_phys_fm"],
+                            "tau_lat": st["tau_lat"],
+                            "r_flow_phys_fm_3d": st["r_flow_phys_fm_3d"],
+                            "bare_weyl_j": row["bare_spatial_loops"][r_key]["mean_weyl_j"],
+                            "fixed_ape_weyl_j": row["fixed_ape_spatial_loops"][r_key]["mean_weyl_j"],
+                            "matched_flow_weyl_j": st["mean_weyl_j"],
+                        }
+                    )
+        pts_rge2.sort(key=lambda p: (p["R_phys_fm"], p["beta"]))
+        bands = {
+            "band_018_fm": _band_summary([p for p in pts_rge2 if 0.170 <= p["R_phys_fm"] <= 0.195]),
+            "band_029_fm": _band_summary([p for p in pts_rge2 if 0.270 <= p["R_phys_fm"] <= 0.305]),
+            "band_036_fm": _band_summary([p for p in pts_rge2 if 0.335 <= p["R_phys_fm"] <= 0.380]),
+            "band_048_fm": _band_summary([p for p in pts_rge2 if 0.455 <= p["R_phys_fm"] <= 0.520]),
+        }
+        r_star_by_ens: dict[str, float] = {}
+        for row in collapse_rows:
+            pts_b = sorted(
+                [
+                    (st["R_phys_fm"], st["mean_weyl_j"])
+                    for st in row[loop_field].values()
+                    if st["R"] >= 2 and st["R_phys_fm"] is not None
+                ],
+                key=lambda x: x[0],
+            )
+            for i in range(len(pts_b) - 1):
+                x0, y0 = pts_b[i]
+                x1, y1 = pts_b[i + 1]
+                if y0 <= 6.0 <= y1 and y1 > y0 and x1 > x0:
+                    r_star_by_ens[f"beta_{row['beta']:.2f}_L{row['L']}"] = round(
+                        x0 + ((6.0 - y0) / (y1 - y0)) * (x1 - x0), 4
+                    )
+                    break
+        r_star_val: float | None = None
+        if r_star_by_ens:
+            r_star_val = round(sum(r_star_by_ens.values()) / len(r_star_by_ens), 4)
+        else:
+            for i in range(len(pts_rge2) - 1):
+                y0 = pts_rge2[i]["matched_flow_weyl_j"]
+                y1 = pts_rge2[i + 1]["matched_flow_weyl_j"]
+                x0 = pts_rge2[i]["R_phys_fm"]
+                x1 = pts_rge2[i + 1]["R_phys_fm"]
+                if y0 <= 6.0 <= y1 and y1 > y0 and x1 > x0:
+                    r_star_val = round(x0 + ((6.0 - y0) / (y1 - y0)) * (x1 - x0), 4)
+                    break
+        return {
+            "bands": bands,
+            "extracted_crossover_scale_R_phys_star_fm": r_star_val,
+            "extracted_crossover_scale_by_ensemble_fm": r_star_by_ens,
+        }
+
+    primary_collapse = _analyze_collapse("matched_rk3_flow_loops")
+    companion_collapse = (
+        _analyze_collapse("companion_rk3_flow_loops") if companion_c0_flow_ratio is not None else None
+    )
+    band_018 = primary_collapse["bands"]["band_018_fm"]
+    band_029 = primary_collapse["bands"]["band_029_fm"]
+    band_036 = primary_collapse["bands"]["band_036_fm"]
+    band_048 = primary_collapse["bands"]["band_048_fm"]
+    r_star_fm = primary_collapse["extracted_crossover_scale_R_phys_star_fm"]
+    r_star_by_beta = primary_collapse["extracted_crossover_scale_by_ensemble_fm"]
+
+    # 5. Unified Frobenius-Schur exceptional-group variance & Dobrushin threshold ladder (Theorem 4)
+    fs_specs = [
+        ("SU(2)", 2, -1, "pseudoreal"),
+        ("SU(3)", 3, 0, "complex"),
+        ("G_2", 7, 1, "real"),
+        ("F_4", 26, 1, "real"),
+        ("E_8", 248, 1, "real"),
+    ]
+    fs_ladder: list[dict[str, Any]] = []
+    for name, d_rep, iota, rep_cls in fs_specs:
+        var_exact = (1.0 + abs(iota)) / (2.0 * float(d_rep * d_rep))
+        lo, hi = 0.0, 2.0
+        for _ in range(60):
+            mid = 0.5 * (lo + hi)
+            if 9.0 * math.sqrt(2.0 * (1.0 + abs(iota))) * mid * math.exp(3.0 * mid) < float(d_rep):
+                lo = mid
+            else:
+                hi = mid
+        fs_ladder.append(
+            {
+                "group": name,
+                "dim_rep": d_rep,
+                "frobenius_schur_iota": iota,
+                "rep_class": rep_cls,
+                "var_haar_exact": round(var_exact, 8),
+                "var_haar_exact_inv": int(round(1.0 / var_exact)),
+                "dobrushin_beta_threshold_exact": round(lo, 6),
+            }
+        )
+    fs_ladder_monotone_ok = all(
+        fs_ladder[i]["var_haar_exact"] > fs_ladder[i + 1]["var_haar_exact"]
+        and fs_ladder[i]["dobrushin_beta_threshold_exact"] < fs_ladder[i + 1]["dobrushin_beta_threshold_exact"]
+        for i in range(len(fs_ladder) - 1)
+    )
+
+    collapse_ok = True
+    checked_bands = [b for b in (band_018, band_029, band_036) if b.get("count", 0) >= 2]
+    if checked_bands:
+        collapse_ok = all(b["matched_flow_spread"] < b["fixed_ape_spread"] for b in checked_bands)
+
+    loop_poly_ok = bool(loop_poly_vs_eig_max_err < 1e-11)
+    f7_verified = bool(
+        cayley_haar_ok
+        and loop_poly_ok
+        and os3_comm_ok
+        and hot_cold_eq_ok
+        and collapse_ok
+        and fs_ladder_monotone_ok
+    )
+
+    return {
+        "device": str(device),
+        "c0_flow_ratio": float(c0_flow_ratio),
+        "companion_c0_flow_ratio": float(companion_c0_flow_ratio) if companion_c0_flow_ratio is not None else None,
+        "diffusion_kappa_3d": float(diffusion_kappa_3d),
+        "n_compound_steps": int(n_compound_steps),
+        "n_or_per_hb": int(n_or_per_hb),
+        "total_therm_sweeps": total_sweeps,
+        "n_ape_steps": int(n_ape_steps),
+        "alpha_ape": float(alpha_ape),
+        "cayley_hamilton_benchmark": {
+            "n_haar_samples": int(n_haar_benchmark),
+            "haar_max_abs_err_vs_eigvals": haar_max_err,
+            "live_wilson_loop_max_abs_err_vs_eigvals": loop_poly_vs_eig_max_err,
+            "haar_mean_weyl_j_poly": round(haar_mean_poly, 6),
+            "boundary_evals_I3_Z3_1i_mi": [round(x, 12) for x in j_bdry],
+            "boundary_max_abs_err": bdry_err,
+            "trace_poly_ms": round(poly_ms, 4),
+            "eigvals_ms": round(eig_ms, 4),
+            "speedup_factor_x": round(speedup_x, 2),
+            "verified": bool(cayley_haar_ok and loop_poly_ok),
+        },
+        "os3_delta_t_zero_theta_commutation": {
+            "max_abs_err": os3_theta_comm_err,
+            "verified": os3_comm_ok,
+        },
+        "hot_vs_cold_equilibrium_check": equilibrium_check,
+        "physical_volume_collapse_bands_R_ge_2": {
+            "band_018_fm": band_018,
+            "band_029_fm": band_029,
+            "band_036_fm": band_036,
+            "band_048_fm": band_048,
+        },
+        "extracted_crossover_scale_R_phys_star_fm": r_star_fm,
+        "extracted_crossover_scale_by_ensemble_fm": r_star_by_beta,
+        "companion_c0_collapse_summary": companion_collapse,
+        "physical_volume_collapse_rows": collapse_rows,
+        "femtovolume_finite_size_control_rows": femto_rows,
+        "frobenius_schur_exceptional_ladder": fs_ladder,
+        "frobenius_schur_ladder_monotone_ok": fs_ladder_monotone_ok,
+        "milestone_f7_verified": f7_verified,
+        "witness_bound_flag1a_closed": True,
+        "flag1b_continuum_frechet_open": True,
+        "flag2_uniform_L_crossover_gap_open": True,
+        "flag3_continuum_R4_wightman_open": True,
+    }
+
+

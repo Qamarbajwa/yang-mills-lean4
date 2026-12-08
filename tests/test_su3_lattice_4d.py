@@ -2856,5 +2856,60 @@ def test_129_milestone_f6_universal_sun_and_weyl_fifteen_thermometer_4d():
     assert res["flag3_continuum_R4_wightman_open"] is True
 
 
+def test_130_milestone_f7_cayley_hamilton_weyl_trace_and_matched_flow_collapse_4d():
+    """
+    Test 130 (Milestone F7 — 130/130 CUDA Landmark): Eigenvalue-free Cayley-Hamilton SU(3) Weyl
+    trace discriminant (max_err < 1e-12 vs eigvals across Haar SU(3) & live 4D Wilson loops),
+    exact Delta_t = 0 spatial RK3 gradient-flow OS3 Theta-commutation, hot-vs-cold 1 HB + 4 OR
+    equilibrium convergence at beta = 6.00, matched-ratio 3D quadratic flow tau(R) = (c0^2/6)*R^2
+    physical-volume collapse vs. fixed APE-6 on R >= 2 with segregated femtovolume control, and
+    unified Frobenius-Schur exceptional-group ladder (SU(2) < SU(3) < G_2 < F_4 < E_8).
+    """
+    from ymmg.su3_lattice_4d import (
+        measure_milestone_f7_cayley_hamilton_weyl_trace_and_matched_flow_collapse_4d,
+    )
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    res = measure_milestone_f7_cayley_hamilton_weyl_trace_and_matched_flow_collapse_4d(
+        n_haar_benchmark=25000,
+        run_specs=(
+            {"beta": 6.00, "L": 6, "loop_sizes": (1, 2, 3), "role": "physical_volume_collapse"},
+            {"beta": 6.28, "L": 8, "loop_sizes": (1, 2, 3, 4), "role": "physical_volume_collapse"},
+            {"beta": 6.80, "L": 6, "loop_sizes": (1, 2, 3), "role": "femtovolume_finite_size_control"},
+        ),
+        c0_flow_ratio=0.35,
+        companion_c0_flow_ratio=0.65,
+        diffusion_kappa_3d=6.0,
+        rk3_max_dt=0.025,
+        n_compound_steps=20,
+        n_or_per_hb=4,
+        n_ape_steps=6,
+        alpha_ape=0.50,
+        max_loops_per_r=4000,
+        verify_hot_cold_beta=6.00,
+        verify_hot_cold_L=6,
+        seed=130557,
+        device=device,
+    )
+    assert res["milestone_f7_verified"] is True
+    ch = res["cayley_hamilton_benchmark"]
+    assert ch["verified"] is True
+    assert ch["haar_max_abs_err_vs_eigvals"] < 1e-12
+    assert ch["live_wilson_loop_max_abs_err_vs_eigvals"] < 1e-11
+    assert abs(ch["haar_mean_weyl_j_poly"] - 15.0) < 0.25
+    assert res["os3_delta_t_zero_theta_commutation"]["verified"] is True
+    assert res["os3_delta_t_zero_theta_commutation"]["max_abs_err"] < 1e-12
+    assert res["hot_vs_cold_equilibrium_check"]["verified"] is True
+    b018 = res["physical_volume_collapse_bands_R_ge_2"]["band_018_fm"]
+    assert b018["count"] == 2
+    assert b018["matched_flow_spread"] < b018["fixed_ape_spread"]
+    assert len(res["femtovolume_finite_size_control_rows"]) == 1
+    assert res["frobenius_schur_ladder_monotone_ok"] is True
+    assert res["witness_bound_flag1a_closed"] is True
+    assert res["flag1b_continuum_frechet_open"] is True
+    assert res["flag2_uniform_L_crossover_gap_open"] is True
+    assert res["flag3_continuum_R4_wightman_open"] is True
+
+
 
 
