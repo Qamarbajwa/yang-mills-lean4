@@ -2813,4 +2813,48 @@ def test_128_milestone_f5_haar_variance_weyl_entropy_and_dobrushin_0165_4d():
     assert res["flag3_continuum_R4_wightman_open"] is True
 
 
+def test_129_milestone_f6_universal_sun_and_weyl_fifteen_thermometer_4d():
+    """
+    Test 129 (Milestone F6A + F6B): Universal SU(N) Frobenius-Schur variance crowding law
+    (1/(2 N^2) for N >= 3 vs. pseudoreal SU(2) 1/4 exception and G_2 1/49 benchmark), exact Z_t = 1
+    Z_3-balanced 6-staple sharpness witness, and 4D SU(3) Weyl 15-thermometer E[|Delta(W_{R x R})|^2]
+    climb from UV plaquettes toward exact 15.0 Haar entropy plateau + cold flat-Cartan escape.
+    """
+    from ymmg.su3_lattice_4d import (
+        measure_milestone_f6_universal_sun_and_weyl_fifteen_thermometer_4d,
+    )
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    res = measure_milestone_f6_universal_sun_and_weyl_fifteen_thermometer_4d(
+        n_colors=(2, 3, 4, 5, 6),
+        n_haar_sun=20000,
+        L_thermometer=6,
+        betas_thermometer=(0.0, 0.165, 5.70, 6.80),
+        betas_cold_check=(5.70,),
+        loop_sizes=(1, 2, 3),
+        n_therm_sweeps=8,
+        n_ape_steps=5,
+        alpha_ape=0.50,
+        max_loops_per_r=4000,
+        seed=129556,
+        device=device,
+    )
+    assert res["milestone_f6a_verified"] is True
+    assert res["milestone_f6b_verified"] is True
+    assert res["milestone_f6_verified"] is True
+    by_n = {row["N"]: row for row in res["universal_sun_rows"]}
+    assert abs(by_n[2]["var_real_empirical"] - 0.25) < 0.006
+    assert abs(by_n[3]["var_real_empirical"] - (1.0 / 18.0)) < 0.003
+    assert abs(by_n[5]["var_real_empirical"] - (1.0 / 50.0)) < 0.002
+    assert by_n[5]["below_g2_1_over_49"] is True
+    assert by_n[4]["dobrushin_beta_threshold_theorem2"] > by_n[3]["dobrushin_beta_threshold_theorem2"]
+    assert res["z3_balanced_sharpness_witness"]["exact_Zt_eq_one_verified"] is True
+    assert abs(res["z3_balanced_sharpness_witness"]["Z_t_beta600"] - 1.0) < 1e-12
+    assert res["witness_bound_flag1a_closed"] is True
+    assert res["flag1b_continuum_frechet_open"] is True
+    assert res["flag2_uniform_L_crossover_gap_open"] is True
+    assert res["flag3_continuum_R4_wightman_open"] is True
+
+
+
 

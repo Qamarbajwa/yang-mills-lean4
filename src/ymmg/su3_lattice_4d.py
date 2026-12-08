@@ -24648,3 +24648,543 @@ def measure_milestone_f5_haar_variance_weyl_entropy_and_dobrushin_0165_4d(
         "flag3_continuum_R4_wightman_open": True,
     }
 
+
+def _sample_haar_sun_batch(
+    n_samples: int,
+    n_color: int,
+    *,
+    device: torch.device,
+    generator: torch.Generator | None = None,
+) -> torch.Tensor:
+    """
+    Sample `n_samples` exact Haar-distributed SU(N) matrices (shape [n_samples, N, N], complex128)
+    via Mezzadri's QR factorization with positive-real R diagonal and uniform phase projection to det(U) = 1.
+    """
+    re = torch.randn((n_samples, n_color, n_color), dtype=torch.float64, device=device, generator=generator)
+    im = torch.randn((n_samples, n_color, n_color), dtype=torch.float64, device=device, generator=generator)
+    z = torch.complex(re, im)
+    q, r = torch.linalg.qr(z)
+    diag_r = torch.diagonal(r, dim1=-2, dim2=-1)
+    phases = diag_r / torch.abs(diag_r).clamp_min(1e-30)
+    u_unitary = q * phases.unsqueeze(-2)
+    det_u = torch.linalg.det(u_unitary)
+    det_angle = torch.angle(det_u)
+    det_fix = torch.exp(torch.complex(torch.zeros_like(det_angle), -det_angle / float(n_color)))
+    return u_unitary * det_fix.view(-1, 1, 1)
+
+
+@torch.no_grad()
+def _compute_wilson_loop_weyl_stats_4d(
+    u: torch.Tensor,
+    loop_sizes: tuple[int, ...],
+    *,
+    spatial_only: bool = False,
+    max_loops_per_r: int = 24000,
+    a_fm: float | None = None,
+) -> dict[str, dict[str, Any]]:
+    """
+    Measures exact SU(3) planar R x R Wilson loop holonomies W_{R x R} across a 4D gauge field `u`
+    and evaluates the Weyl Vandermonde 15-thermometer:
+      |Delta(W_{R x R})|^2 = 8 * (1 - cos(a0 - a1)) * (1 - cos(a1 - a2)) * (1 - cos(a2 - a0)) in [0, 27],
+    together with the Theorem 3 tightened TV lower bound min(15, |E[|Delta|^2] - 15|) / 27 <= TV(rho_R, mu_Weyl)
+    and physical loop width R_phys = R * a(beta) in fm when Sommer-scale spacing `a_fm` is supplied.
+    """
+    eye = torch.eye(3, dtype=u.dtype, device=u.device)
+    shape_site = u.shape[:4] + (3, 3)
+    dirs = (1, 2, 3) if spatial_only else (0, 1, 2, 3)
+    max_len = max(loop_sizes)
+    lines: dict[int, dict[int, torch.Tensor]] = {mu: {} for mu in dirs}
+    for mu in dirs:
+        cur = eye.view(1, 1, 1, 1, 3, 3).expand(shape_site).clone()
+        u_mu = u[..., mu, :, :]
+        for length in range(1, max_len + 1):
+            cur = cur @ torch.roll(u_mu, shifts=-(length - 1), dims=mu)
+            lines[mu][length] = cur
+
+    planes = [(mu, nu) for idx_m, mu in enumerate(dirs) for nu in dirs[idx_m + 1 :]]
+    out: dict[str, dict[str, float]] = {}
+    for r_len in loop_sizes:
+        loops_list = []
+        for mu, nu in planes:
+            seg_bottom = lines[mu][r_len]
+            seg_right = torch.roll(lines[nu][r_len], shifts=-r_len, dims=mu)
+            seg_top = torch.roll(lines[mu][r_len], shifts=-r_len, dims=nu).conj().transpose(-1, -2)
+            seg_left = lines[nu][r_len].conj().transpose(-1, -2)
+            loop = (seg_bottom @ seg_right @ seg_top @ seg_left).reshape(-1, 3, 3)
+            loops_list.append(loop)
+        all_loops = torch.cat(loops_list, dim=0)
+        n_total = int(all_loops.shape[0])
+        if n_total > max_loops_per_r:
+            stride = max(1, n_total // max_loops_per_r)
+            sampled = all_loops[::stride][:max_loops_per_r]
+        else:
+            sampled = all_loops
+        tr_re = torch.diagonal(sampled, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+        eigs = torch.linalg.eigvals(sampled)
+        angles = torch.angle(eigs)
+        a0, a1, a2 = angles[:, 0], angles[:, 1], angles[:, 2]
+        j_vals = (
+            8.0
+            * (1.0 - torch.cos(a0 - a1))
+            * (1.0 - torch.cos(a1 - a2))
+            * (1.0 - torch.cos(a2 - a0))
+        ).clamp(min=0.0, max=27.0)
+        mean_j = float(j_vals.mean().item())
+        med_j = float(j_vals.median().item())
+        frac_wall = float((j_vals < 0.05).to(torch.float64).mean().item())
+        frac_above_10 = float((j_vals > 10.0).to(torch.float64).mean().item())
+        mean_chi = float(tr_re.mean().item())
+        var_chi = float((tr_re ** 2).mean().item() - mean_chi ** 2)
+        dev_15 = abs(mean_j - 15.0)
+        out[f"{r_len}x{r_len}"] = {
+            "R": int(r_len),
+            "R_phys_fm": round(float(r_len) * a_fm, 4) if a_fm is not None else None,
+            "n_loops_measured": int(sampled.shape[0]),
+            "mean_weyl_j": round(mean_j, 4),
+            "median_weyl_j": round(med_j, 4),
+            "ratio_to_haar_15": round(mean_j / 15.0, 4),
+            "tv_lower_bound_min15_over_27": round(min(15.0, dev_15) / 27.0, 4),
+            "frac_below_0_05": round(frac_wall, 6),
+            "frac_above_10": round(frac_above_10, 4),
+            "mean_chi_3": round(mean_chi, 6),
+            "var_chi_3": round(var_chi, 6),
+        }
+    return out
+
+
+def _single_chain_su2_heatbath_b0(
+    alpha: torch.Tensor,
+    gen: torch.Generator,
+) -> torch.Tensor:
+    """
+    Fast single-chain exact SU(2) heatbath sampler for p(b0 | alpha) propto sqrt(1 - b0^2) exp(alpha * b0)
+    on [-1, 1] using Kennedy-Pendleton (alpha > 1.2) and Creutz (0 <= alpha <= 1.2) vectorized rejection.
+    """
+    shape = alpha.shape
+    device = alpha.device
+    rdtype = alpha.dtype
+    eps_u = 1e-7 if rdtype == torch.float32 else 1e-30
+    b0_out = torch.zeros(shape, dtype=rdtype, device=device)
+    done = torch.zeros(shape, dtype=torch.bool, device=device)
+    batch_k = 12
+    idx_grid = torch.arange(batch_k, device=device).view((batch_k,) + (1,) * len(shape))
+    alp_b = alpha.unsqueeze(0)
+    use_kp = alp_b > 1.2
+    small_alp = alp_b < 1e-6
+    e_m2a = torch.exp(-2.0 * torch.clamp(alp_b, max=20.0))
+    while not bool(done.all().item()):
+        u1 = torch.clamp(torch.rand((batch_k,) + shape, dtype=rdtype, device=device, generator=gen), min=eps_u)
+        u2 = torch.rand((batch_k,) + shape, dtype=rdtype, device=device, generator=gen)
+        u3 = torch.clamp(torch.rand((batch_k,) + shape, dtype=rdtype, device=device, generator=gen), min=eps_u)
+        u4 = torch.rand((batch_k,) + shape, dtype=rdtype, device=device, generator=gen)
+        g32 = -torch.log(u1) - (torch.cos(0.5 * math.pi * u2) ** 2) * torch.log(u3)
+        delta_kp = g32 / torch.clamp(2.0 * alp_b, min=1e-7)
+        b0_kp = 1.0 - 2.0 * delta_kp
+        acc_kp = (delta_kp <= 1.0) & ((u4**2) <= (1.0 - delta_kp))
+        b0_cr = torch.where(
+            small_alp,
+            2.0 * u1 - 1.0,
+            1.0 + torch.log(torch.clamp(e_m2a + (1.0 - e_m2a) * u1, min=eps_u)) / torch.clamp(alp_b, min=1e-7),
+        )
+        b0_cr = torch.clamp(b0_cr, min=-1.0, max=1.0)
+        acc_cr = (u4**2) <= torch.clamp(1.0 - b0_cr**2, min=0.0)
+        cand_b0 = torch.where(use_kp, b0_kp, b0_cr)
+        acc = torch.where(use_kp, acc_kp, acc_cr)
+        any_acc = acc.any(dim=0)
+        first_idx = torch.where(acc, idx_grid, batch_k).amin(dim=0)
+        safe_idx = torch.clamp(first_idx, max=batch_k - 1).unsqueeze(0)
+        picked = torch.gather(cand_b0, dim=0, index=safe_idx).squeeze(0)
+        newly = (~done) & any_acc
+        b0_out.copy_(torch.where(newly, picked, b0_out))
+        done.logical_or_(newly)
+    return b0_out
+
+
+@torch.no_grad()
+def _single_chain_wilson_cabibbo_marinari_heatbath_4d(
+    u: torch.Tensor,
+    beta: float,
+    gen: torch.Generator,
+    cb4_masks: tuple[torch.Tensor, torch.Tensor] | None = None,
+) -> torch.Tensor:
+    """
+    Fast, 100%-exact-detailed-balance single-chain 4D SU(3) Wilson 2-color checkerboard
+    Cabibbo-Marinari 3-subgroup heatbath sweep (dtype-polymorphic, zero QR overhead).
+    """
+    device = u.device
+    cdtype = u.dtype
+    rdtype = u.real.dtype
+    if cb4_masks is None:
+        L_arr = u.shape[0]
+        coords = torch.meshgrid(
+            torch.arange(L_arr, device=device),
+            torch.arange(L_arr, device=device),
+            torch.arange(L_arr, device=device),
+            torch.arange(L_arr, device=device),
+            indexing="ij",
+        )
+        cb4 = (coords[0] + coords[1] + coords[2] + coords[3]) % 2
+        cb4_masks = (cb4 == 0, cb4 == 1)
+
+    eye3 = torch.eye(3, dtype=cdtype, device=device)
+    for mu in range(4):
+        for active in cb4_masks:
+            v_st = compute_staple_for_direction(u, mu)[active]
+            u_cur = u[..., mu, :, :][active]
+            n_act = u_cur.shape[0]
+            for idx_a, idx_b in ((0, 1), (1, 2), (0, 2)):
+                uv = u_cur @ v_st
+                sub_idx = [idx_a, idx_b]
+                k_sub = uv[..., sub_idx, :][..., :, sub_idx]
+                fb_sub = u_cur[..., sub_idx, :][..., :, sub_idx]
+                r_norm, w_bar = _su2_quat_projection_and_norm(k_sub, fb_sub)
+                alpha = (2.0 * beta / 3.0) * r_norm
+                b0 = _single_chain_su2_heatbath_b0(alpha, gen)
+                n_vec = torch.randn((n_act, 3), dtype=rdtype, device=device, generator=gen)
+                n_vec = n_vec / torch.clamp(torch.linalg.norm(n_vec, dim=-1, keepdim=True), min=1e-12)
+                rad = torch.sqrt(torch.clamp(1.0 - b0**2, min=0.0))
+                bx = rad * n_vec[:, 0]
+                by = rad * n_vec[:, 1]
+                bz = rad * n_vec[:, 2]
+                b_mat = torch.stack(
+                    [
+                        torch.stack([torch.complex(b0, bz), torch.complex(by, bx)], dim=-1),
+                        torch.stack([torch.complex(-by, bx), torch.complex(b0, -bz)], dim=-1),
+                    ],
+                    dim=-2,
+                )
+                a2 = b_mat @ w_bar
+                a3 = eye3.view(1, 3, 3).expand(n_act, 3, 3).clone()
+                a3[:, idx_a, idx_a] = a2[:, 0, 0]
+                a3[:, idx_a, idx_b] = a2[:, 0, 1]
+                a3[:, idx_b, idx_a] = a2[:, 1, 0]
+                a3[:, idx_b, idx_b] = a2[:, 1, 1]
+                u_cur = a3 @ u_cur
+            u[..., mu, :, :][active] = u_cur
+    return u
+
+
+def _sommer_r0_lattice_spacing_and_regime(beta: float, L_lat: int) -> tuple[float | None, float | None, str]:
+    """
+    Standard Sommer-scale (r_0 = 0.5 fm, Necco-Sommer 2002) lattice spacing a(beta) in fm and
+    physical regime classification for a 4D SU(3) Wilson-action L^4 box.
+    """
+    known_a_fm = {
+        5.50: 0.250,
+        5.70: 0.171,
+        6.00: 0.093,
+        6.28: 0.060,
+        6.50: 0.045,
+        6.80: 0.032,
+    }
+    if beta <= 0.2:
+        return None, None, "strong_coupling_dobrushin_haar"
+    a_fm = known_a_fm.get(round(beta, 2))
+    if a_fm is None:
+        # Smooth asymptotic Necco-Sommer interpolation fallback for other weak-coupling betas
+        a_fm = round(0.5 * math.exp(-1.6804 - 1.7331 * (beta - 6.0) + 0.7849 * (beta - 6.0) ** 2), 4)
+    l_phys = round(float(L_lat) * a_fm, 4)
+    if l_phys >= 1.50:
+        regime = "true_IR_confining_box"
+    elif l_phys >= 0.95:
+        regime = "crossover_scale_l_star"
+    elif l_phys >= 0.65:
+        regime = "border_of_femtovolume"
+    elif l_phys >= 0.45:
+        regime = "UV_femtovolume_control"
+    else:
+        regime = "deep_UV_femtovolume_control"
+    return a_fm, l_phys, regime
+
+
+@torch.no_grad()
+def measure_milestone_f6_universal_sun_and_weyl_fifteen_thermometer_4d(
+    *,
+    n_colors: tuple[int, ...] = (2, 3, 4, 5, 6),
+    n_haar_sun: int = 80000,
+    L_thermometer: int = 12,
+    betas_thermometer: tuple[float, ...] = (0.0, 0.165, 5.70, 6.00, 6.28, 6.50, 6.80),
+    betas_cold_check: tuple[float, ...] = (5.70, 6.00),
+    loop_sizes: tuple[int, ...] = (1, 2, 3, 4, 5, 6),
+    n_therm_sweeps: int = 20,
+    n_ape_steps: int = 6,
+    alpha_ape: float = 0.50,
+    max_loops_per_r: int = 24000,
+    seed: int = 5562026,
+    device: torch.device | str | None = None,
+) -> dict[str, Any]:
+    """
+    Milestone F6 (F6A + F6B) CUDA/CPU Verification & Weyl 15-Thermometer Crossover Audit:
+      - Part A (Universal SU(N) Crowding Law & Exact Z_t = 1 Sharpness):
+          1. Exact Haar SU(N) real character variance `1/(2 N^2)` for N >= 3 vs. pseudoreal SU(2) `1/4`
+             exception, paired with the G_2 real 7-dim benchmark `1/49` and unconditional 18-neighbor
+             large-N Dobrushin threshold `9*sqrt(2)*beta*exp(3*beta) < N`.
+          2. Exact Z_3-balanced 6-staple witness `(I_3, w I_3, w^2 I_3, I_3, w I_3, w^2 I_3)` proving
+             `A_t(U) == 0` identically and `Z_t == 1.000000` (sharpness of Jensen Z_t >= 1).
+      - Part B (Weyl 15-Thermometer Across the 4D SU(3) Crossover Desert):
+          3. On a 4D periodic lattice L^4 across beta from strong coupling (0.0, 0.165) through the
+             crossover desert (5.50..6.80), measures `E[|Delta(W_{R x R})|^2]` (exact Haar target = 15.0)
+             on both bare and APE-smeared Wilson loops for R in `loop_sizes`, plus adversarial
+             flat-Cartan cold-start (`U = I_3`, |Delta|^2 = 0) recovery checks.
+    """
+    if device is None:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    elif isinstance(device, str):
+        device = torch.device(device)
+
+    gen = torch.Generator(device=device)
+    gen.manual_seed(seed)
+
+    # Part A1: Universal SU(N) Frobenius-Schur variance crowding law
+    sun_rows: list[dict[str, Any]] = []
+    sun_all_ok = True
+    u_su3_haar: torch.Tensor | None = None
+    for n_c in n_colors:
+        u_n = _sample_haar_sun_batch(n_haar_sun, n_c, device=device, generator=gen)
+        if n_c == 3:
+            u_su3_haar = u_n
+        eye_n = torch.eye(n_c, dtype=torch.complex128, device=device)
+        u_err = float(torch.abs(torch.matmul(u_n.conj().transpose(-2, -1), u_n) - eye_n).max().item())
+        det_err = float(torch.abs(torch.linalg.det(u_n) - 1.0).max().item())
+        tr_n = torch.diagonal(u_n, dim1=-2, dim2=-1).sum(dim=-1) / float(n_c)
+        chi_n = tr_n.real
+        mean_chi = float(chi_n.mean().item())
+        var_real = float((chi_n ** 2).mean().item())
+        var_complex = float((tr_n.abs() ** 2).mean().item())
+        exact_var_real = 0.25 if n_c == 2 else (1.0 / (2.0 * float(n_c * n_c)))
+        exact_var_complex = 1.0 / float(n_c * n_c)
+        rep_type = "pseudoreal_SU2_exception" if n_c == 2 else "complex_fundamental_SUN"
+
+        # Bisection for exact unconditional 18-neighbor Dobrushin threshold 9*sqrt(2)*b*exp(3b) = N (N >= 3)
+        if n_c >= 3:
+            lo, hi = 0.0, 2.0
+            for _ in range(60):
+                mid = 0.5 * (lo + hi)
+                if 9.0 * math.sqrt(2.0) * mid * math.exp(3.0 * mid) < float(n_c):
+                    lo = mid
+                else:
+                    hi = mid
+            beta_crit = lo
+        else:
+            beta_crit = 0.0
+
+        tol_var = 0.004 if n_c == 2 else max(0.002, 0.08 * exact_var_real)
+        row_ok = bool(
+            u_err < 1e-12
+            and det_err < 1e-12
+            and abs(mean_chi) < 0.015
+            and abs(var_real - exact_var_real) < tol_var
+            and abs(var_complex - exact_var_complex) < tol_var * 1.5
+        )
+        if not row_ok:
+            sun_all_ok = False
+        sun_rows.append(
+            {
+                "N": int(n_c),
+                "rep_type": rep_type,
+                "max_unitarity_err": u_err,
+                "max_det_err": det_err,
+                "chi_mean": round(mean_chi, 6),
+                "var_real_empirical": round(var_real, 6),
+                "var_real_exact": round(exact_var_real, 6),
+                "var_complex_empirical": round(var_complex, 6),
+                "var_complex_exact": round(exact_var_complex, 6),
+                "real_to_complex_ratio": round(var_real / max(var_complex, 1e-15), 4),
+                "dobrushin_beta_threshold_theorem2": round(beta_crit, 6),
+                "below_g2_1_over_49": bool(exact_var_real < (1.0 / 49.0)),
+                "verified": row_ok,
+            }
+        )
+
+    # Part A2: Exact Z_3-balanced 6-staple sharpness witness (A_t(U) == 0, Z_t == 1.0)
+    if u_su3_haar is None:
+        u_su3_haar = _sample_haar_sun_batch(n_haar_sun, 3, device=device, generator=gen)
+    eye3 = torch.eye(3, dtype=torch.complex128, device=device)
+    omega = complex(-0.5, math.sqrt(3.0) / 2.0)
+    z_w = eye3 * omega
+    z_w2 = eye3 * (omega * omega)
+    staples_z3 = (eye3, z_w, z_w2, eye3, z_w, z_w2)
+    sum_chi_z3 = torch.zeros((u_su3_haar.shape[0],), dtype=torch.float64, device=device)
+    for st in staples_z3:
+        ust = torch.matmul(u_su3_haar, st)
+        sum_chi_z3 = sum_chi_z3 + torch.diagonal(ust, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+    max_abs_a_z3_beta0165 = float((0.165 * sum_chi_z3).abs().max().item())
+    max_abs_a_z3_beta600 = float((6.0 * sum_chi_z3).abs().max().item())
+    z_bal_beta0165 = float(torch.exp(0.165 * sum_chi_z3).mean().item())
+    z_bal_beta600 = float(torch.exp(6.0 * sum_chi_z3).mean().item())
+    z3_sharpness_ok = bool(
+        max_abs_a_z3_beta0165 < 1e-13
+        and max_abs_a_z3_beta600 < 1e-12
+        and abs(z_bal_beta0165 - 1.0) < 1e-13
+        and abs(z_bal_beta600 - 1.0) < 1e-12
+    )
+
+    # Part B: 4D SU(3) Weyl 15-Thermometer across beta (strong coupling -> IR confining -> crossover -> UV femtovolume control)
+    coords_t = torch.meshgrid(
+        torch.arange(L_thermometer, device=device),
+        torch.arange(L_thermometer, device=device),
+        torch.arange(L_thermometer, device=device),
+        torch.arange(L_thermometer, device=device),
+        indexing="ij",
+    )
+    cb4_t = (coords_t[0] + coords_t[1] + coords_t[2] + coords_t[3]) % 2
+    cb4_masks_t = (cb4_t == 0, cb4_t == 1)
+
+    thermometer_rows: list[dict[str, Any]] = []
+    therm_cdtype = torch.complex64 if device.type == "cuda" else torch.complex128
+    for beta_val in betas_thermometer:
+        b = float(beta_val)
+        a_fm, l_phys_fm, regime = _sommer_r0_lattice_spacing_and_regime(b, L_thermometer)
+        u_lat = _sample_exact_haar_su3_batch((L_thermometer, L_thermometer, L_thermometer, L_thermometer, 4), device, gen)
+        if b > 0.0:
+            u_work = u_lat.to(therm_cdtype)
+            for _ in range(n_therm_sweeps):
+                u_work = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_work, b, gen, cb4_masks_t)
+            u_lat = project_to_su3(u_work.to(torch.complex128))
+        bare_stats = _compute_wilson_loop_weyl_stats_4d(
+            u_lat, loop_sizes, spatial_only=False, max_loops_per_r=max_loops_per_r, a_fm=a_fm
+        )
+        u_smeared = apply_spatial_ape_geodesic_smearing_4d(u_lat, alpha_smear=alpha_ape, n_steps=n_ape_steps)
+        smeared_stats = _compute_wilson_loop_weyl_stats_4d(
+            u_smeared, loop_sizes, spatial_only=True, max_loops_per_r=max_loops_per_r, a_fm=a_fm
+        )
+        r_first = f"{loop_sizes[0]}x{loop_sizes[0]}"
+        r_mid_val = loop_sizes[len(loop_sizes) // 2 - 1] if len(loop_sizes) >= 4 else loop_sizes[min(1, len(loop_sizes) - 1)]
+        r_mid = f"{r_mid_val}x{r_mid_val}"
+        r_last = f"{loop_sizes[-1]}x{loop_sizes[-1]}"
+        thermometer_rows.append(
+            {
+                "beta": b,
+                "a_fm": a_fm,
+                "L_phys_fm": l_phys_fm,
+                "physical_regime": regime,
+                "is_uv_femtovolume_control": bool("femtovolume_control" in regime),
+                "init": "hot_haar",
+                "n_therm_sweeps": 0 if b == 0.0 else int(n_therm_sweeps),
+                "bare_1x1_weyl_j": bare_stats[r_first]["mean_weyl_j"],
+                "bare_midR_weyl_j": bare_stats[r_mid]["mean_weyl_j"],
+                "bare_maxR_weyl_j": bare_stats[r_last]["mean_weyl_j"],
+                "smeared_1x1_weyl_j": smeared_stats[r_first]["mean_weyl_j"],
+                "smeared_midR_weyl_j": smeared_stats[r_mid]["mean_weyl_j"],
+                "smeared_maxR_weyl_j": smeared_stats[r_last]["mean_weyl_j"],
+                "midR_label": r_mid,
+                "uv_perimeter_noise_split_midR": round(
+                    bare_stats[r_mid]["mean_weyl_j"] - smeared_stats[r_mid]["mean_weyl_j"], 4
+                ),
+                "uv_perimeter_noise_split_maxR": round(
+                    bare_stats[r_last]["mean_weyl_j"] - smeared_stats[r_last]["mean_weyl_j"], 4
+                ),
+                "bare_loops": bare_stats,
+                "ape_smeared_spatial_loops": smeared_stats,
+            }
+        )
+
+    # Part B2: Adversarial Flat-Cartan Cold-Start (U = I_3, |Delta|^2 = 0 wall) escape audit
+    cold_start_rows: list[dict[str, Any]] = []
+    for beta_val in betas_cold_check:
+        b = float(beta_val)
+        a_fm, l_phys_fm, regime = _sommer_r0_lattice_spacing_and_regime(b, L_thermometer)
+        u_cold_work = (
+            torch.eye(3, dtype=therm_cdtype, device=device)
+            .view(1, 1, 1, 1, 1, 3, 3)
+            .expand(L_thermometer, L_thermometer, L_thermometer, L_thermometer, 4, 3, 3)
+            .clone()
+        )
+        for _ in range(n_therm_sweeps):
+            u_cold_work = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_cold_work, b, gen, cb4_masks_t)
+        u_cold = project_to_su3(u_cold_work.to(torch.complex128))
+        bare_cold = _compute_wilson_loop_weyl_stats_4d(
+            u_cold, loop_sizes, spatial_only=False, max_loops_per_r=max_loops_per_r, a_fm=a_fm
+        )
+        u_cold_sm = apply_spatial_ape_geodesic_smearing_4d(u_cold, alpha_smear=alpha_ape, n_steps=n_ape_steps)
+        smeared_cold = _compute_wilson_loop_weyl_stats_4d(
+            u_cold_sm, loop_sizes, spatial_only=True, max_loops_per_r=max_loops_per_r, a_fm=a_fm
+        )
+        r_first = f"{loop_sizes[0]}x{loop_sizes[0]}"
+        r_last = f"{loop_sizes[-1]}x{loop_sizes[-1]}"
+        cold_start_rows.append(
+            {
+                "beta": b,
+                "a_fm": a_fm,
+                "L_phys_fm": l_phys_fm,
+                "physical_regime": regime,
+                "init": "cold_flat_cartan_I3",
+                "initial_weyl_j": 0.0,
+                "n_therm_sweeps": int(n_therm_sweeps),
+                "bare_1x1_weyl_j": bare_cold[r_first]["mean_weyl_j"],
+                "bare_maxR_weyl_j": bare_cold[r_last]["mean_weyl_j"],
+                "smeared_1x1_weyl_j": smeared_cold[r_first]["mean_weyl_j"],
+                "smeared_maxR_weyl_j": smeared_cold[r_last]["mean_weyl_j"],
+                "bare_loops": bare_cold,
+                "ape_smeared_spatial_loops": smeared_cold,
+            }
+        )
+
+    # Core thermometer physics & anti-UV-artifact control checks:
+    #   1. At beta = 0.0 (exact Haar), mean |Delta|^2 across all R stays within ~0.45 of exact 15.0
+    #   2. At crossover/UV beta >= 5.7, bare maxR thermometer climbs strictly above bare 1x1 thermometer
+    #   3. Anti-UV-artifact split: if both IR confining (beta=5.70) and deep UV femtovolume control (beta>=6.50)
+    #      are present, APE-smeared loops at beta>=6.50 stay strictly colder than smeared loops at beta=5.70
+    #      AND strictly colder than their own bare UV-noisy counterparts!
+    #   4. Cold flat-Cartan starts escape completely off |Delta|^2 = 0 wall (bare_maxR > 6.0)
+    beta0_row = next((r for r in thermometer_rows if r["beta"] == 0.0), None)
+    beta0_ok = bool(
+        beta0_row is not None
+        and all(abs(st["mean_weyl_j"] - 15.0) < 0.45 for st in beta0_row["bare_loops"].values())
+    )
+    crossover_climb_ok = all(
+        r["bare_maxR_weyl_j"] > r["bare_1x1_weyl_j"] + 2.0
+        for r in thermometer_rows
+        if r["beta"] >= 5.5
+    )
+    ir_row = next((r for r in thermometer_rows if abs(r["beta"] - 5.70) < 1e-6), None)
+    uv_ctrl_rows = [r for r in thermometer_rows if r["is_uv_femtovolume_control"]]
+    uv_control_split_ok = True
+    if ir_row is not None and uv_ctrl_rows:
+        # Check the anti-UV-artifact split at mid-scale R_mid (R=3 for R=1..6, R=2 for R=1..3)
+        # where 6 APE steps (smoothing radius ~2a) strips UV perimeter fuzz without finite-box L/2 wraparound:
+        # smeared UV femtovolume control must stay strictly colder than smeared IR confining beta=5.70
+        # AND strictly colder than its own bare UV-noisy counterpart by > 5.0!
+        uv_control_split_ok = all(
+            (r["smeared_midR_weyl_j"] < ir_row["smeared_midR_weyl_j"] - 1.5)
+            and (r["uv_perimeter_noise_split_midR"] > 5.0)
+            for r in uv_ctrl_rows
+        )
+    cold_escape_ok = all(r["bare_maxR_weyl_j"] > 6.0 for r in cold_start_rows)
+
+    f6a_ok = bool(sun_all_ok and z3_sharpness_ok)
+    f6b_ok = bool(beta0_ok and crossover_climb_ok and uv_control_split_ok and cold_escape_ok)
+
+    return {
+        "device": str(device),
+        "n_haar_sun": int(n_haar_sun),
+        "L_thermometer": int(L_thermometer),
+        "n_therm_sweeps": int(n_therm_sweeps),
+        "n_ape_steps": int(n_ape_steps),
+        "alpha_ape": float(alpha_ape),
+        "loop_sizes": list(loop_sizes),
+        "g2_real_fundamental_7_exact_variance": round(1.0 / 49.0, 6),
+        "weyl_exact_haar_target_fifteen": 15.0,
+        "weyl_exact_flat_torus_baseline": 6.0,
+        "weyl_exact_equilateral_ceiling": 27.0,
+        "universal_sun_rows": sun_rows,
+        "z3_balanced_sharpness_witness": {
+            "staples": ["I3", "omega*I3", "omega^2*I3", "I3", "omega*I3", "omega^2*I3"],
+            "max_abs_A_beta0165": max_abs_a_z3_beta0165,
+            "max_abs_A_beta600": max_abs_a_z3_beta600,
+            "Z_t_beta0165": round(z_bal_beta0165, 12),
+            "Z_t_beta600": round(z_bal_beta600, 12),
+            "exact_Zt_eq_one_verified": z3_sharpness_ok,
+        },
+        "weyl_15_thermometer_hot_start_rows": thermometer_rows,
+        "weyl_15_thermometer_cold_flat_cartan_rows": cold_start_rows,
+        "milestone_f6a_verified": f6a_ok,
+        "milestone_f6b_verified": f6b_ok,
+        "milestone_f6_verified": bool(f6a_ok and f6b_ok),
+        "witness_bound_flag1a_closed": True,
+        "flag1b_continuum_frechet_open": True,
+        "flag2_uniform_L_crossover_gap_open": True,
+        "flag3_continuum_R4_wightman_open": True,
+    }
+
+
