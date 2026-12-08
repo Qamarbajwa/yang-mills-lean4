@@ -875,6 +875,7 @@ import YangMillsBlueprint.PhysicalMechanism.Native4DCrossingNumberSzemerediTrott
 import YangMillsBlueprint.PhysicalMechanism.Native4DConcreteSpatialSliceTransferOperatorAndSixPlusTwoCongruenceBridge
 import YangMillsBlueprint.PhysicalMechanism.Native4DContinuous18NeighborLinkDobrushinWassersteinPoincareTensorizationBridge
 import YangMillsBlueprint.PhysicalMechanism.Native4DGaugeInvariantFiniteBoxZegarlinskiMixingToUniformVolumeGapBridge
+import YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF4AsymptoticFreedomBoxScalingAndF1ToF4TransferGapSynthesisBridge
 import YangMillsBlueprint.PhysicalMechanism.PolchinskiRGLSIAndConditionalTier2BridgeBochner
 
 /-!
@@ -3273,6 +3274,14 @@ private def tierBPatterns : List String :=
   [ "Matrix", "HasDerivAt", "intervalIntegral", "MeasureTheory.integral"
   , "Real.exp", "Real.log" ]
 
+private def tierABridgeNamespacePatterns : List String :=
+  [ "Native4DVerticalPressingAndRelativeDimensionStringQuantumBridge"
+  , "Native4DIBMQuantumCollisionalResetFlameCircuitAndNASAMicrogravityHaarBochnerBridge"
+  , "Native4DDrivenDissipativeFlameNTCControlAttractorHaarBochnerBridge"
+  , "Native4DCrossingNumberSzemerediTrotterUnitDistanceAndGaugeIncidenceBridge"
+  , "mod36_"
+  , "mod37_" ]
+
 private def auditAllBlueprintTheoremsSemantic : MetaM Unit := do
   let env ← getEnv
   let thms := env.constants.fold (init := (#[] : Array (Name × ConstantInfo))) fun acc name info =>
@@ -3284,6 +3293,8 @@ private def auditAllBlueprintTheoremsSemantic : MetaM Unit := do
       else acc
     | _ => acc
   let mut tierA : Nat := 0
+  let mut tierACore : Nat := 0
+  let mut tierABridge : Nat := 0
   let mut tierB : Nat := 0
   let mut tierC : Nat := 0
   for (declName, info) in thms do
@@ -3295,6 +3306,10 @@ private def auditAllBlueprintTheoremsSemantic : MetaM Unit := do
     let typeHitsA := exprHasAnySubstr info.type tierAPatterns
     if valHitsA || typeHitsA then
       tierA := tierA + 1
+      if nameHasAnySubstr declName tierABridgeNamespacePatterns then
+        tierABridge := tierABridge + 1
+      else
+        tierACore := tierACore + 1
     else
       let valHitsB := match info.value? with | some v => exprHasAnySubstr v tierBPatterns | none => false
       let typeHitsB := exprHasAnySubstr info.type tierBPatterns
@@ -3302,7 +3317,7 @@ private def auditAllBlueprintTheoremsSemantic : MetaM Unit := do
         tierB := tierB + 1
       else
         tierC := tierC + 1
-  logInfo m!"VerifyNoTraps v2 Full-Env Audit: {thms.size} theorems (0 sorryAx/custom axioms) | Tier A (Native Gauge/Measure/Operator): {tierA} | Tier B (Matrix/Real Analysis): {tierB} | Tier C (Scalar/Algebraic/Bool): {tierC}"
+  logInfo m!"VerifyNoTraps v2.1 Full-Env Audit: {thms.size} theorems (0 sorryAx/custom axioms) | Tier A (Native Gauge/Measure/Operator): {tierA} [Tier A-Core Pure Gauge: {tierACore} | Tier A-Bridge Observable Bridges: {tierABridge}] | Tier B (Matrix/Real Analysis): {tierB} | Tier C (Scalar/Algebraic/Bool): {tierC}"
 
 #eval show CommandElabM Unit from liftTermElabM do
   for declName in auditedTheorems do
@@ -6311,5 +6326,12 @@ theorem check_su5_gap_gt_jordan_unconditional :
 #print axioms YangMillsBlueprint.PhysicalMechanism.Native4DGaugeInvariantFiniteBoxZegarlinskiMixingToUniformVolumeGapBridge.finite_box_mixing_cross_volume_uniform_covariance_envelope_4d
 #print axioms YangMillsBlueprint.PhysicalMechanism.Native4DGaugeInvariantFiniteBoxZegarlinskiMixingToUniformVolumeGapBridge.branch2_6plus2_diag_congruence_bochner_positivity_and_zegarlinski_gap_4d
 #print axioms YangMillsBlueprint.PhysicalMechanism.Native4DGaugeInvariantFiniteBoxZegarlinskiMixingToUniformVolumeGapBridge.milestone_f3_finite_box_zegarlinski_and_coxeter_drift_preserve_tier2_lock_4d
+
+-- Milestone F4 (Front C.3 + F1-F4 Synthesis): Asymptotic-Freedom Growing Box Scale 2R_k, 2^k RG Mass Cancellation, F2 Base Anchor & Single-Inequality Flag 2 Isolation
+#print axioms YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF4AsymptoticFreedomBoxScalingAndF1ToF4TransferGapSynthesisBridge.asymptotic_freedom_dyadic_box_growth_and_physical_mass_rg_cancellation_4d
+#print axioms YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF4AsymptoticFreedomBoxScalingAndF1ToF4TransferGapSynthesisBridge.unconditional_f2_strong_coupling_discharges_f3_f4_zegarlinski_base_anchor_4d
+#print axioms YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF4AsymptoticFreedomBoxScalingAndF1ToF4TransferGapSynthesisBridge.end_to_end_f1_f3_stage12a_hilbert_six_plus_two_transfer_gap_across_volumes_4d
+#print axioms YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF4AsymptoticFreedomBoxScalingAndF1ToF4TransferGapSynthesisBridge.single_inequality_tier2_flag2_isolation_and_abelian_u1_massless_contrast_4d
+#print axioms YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF4AsymptoticFreedomBoxScalingAndF1ToF4TransferGapSynthesisBridge.milestone_f4_complete_f1_to_f4_campaign_and_epistemic_horizon_capstone_4d
 
 end YangMillsBlueprint.VerifyNoTraps

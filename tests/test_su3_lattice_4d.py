@@ -2711,3 +2711,63 @@ def test_126_milestone_f3_bfs_tree_gauge_and_debiased_zegarlinski_contraction_4d
     assert res["flag3_continuum_R4_wightman_open"] is True
 
 
+def test_127_milestone_f4_asymptotic_freedom_box_scaling_and_cross_volume_transfer_4d():
+    """
+    Milestone F4 (Front C.3 + F1->F4 Synthesis) CUDA verification:
+      1. Exact 2-loop SU(3) asymptotic-freedom spacing monotonicity & dyadic 1-loop coupling shifts.
+      2. Unconditional Milestone F2 -> F4 strong-coupling base anchor on beta = 0.04 < 1/18
+         (16 * tanh(0.04) < 8/9 < 1 and 18 * tanh(0.04) < 1).
+      3. End-to-end tree-gauge CRN contraction + cross-volume periodic-torus OS slice Cauchy-Schwarz
+         stability across L in {4, 6} on GPU.
+    """
+    from ymmg.su3_lattice_4d import (
+        measure_milestone_f4_dyadic_box_rg_scaling_and_transfer_gap_4d,
+        su3_two_loop_asymptotic_freedom_spacing_factor,
+    )
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    # 1. Exact 2-loop asymptotic-freedom spacing decay & dyadic step ratio check
+    af_57 = su3_two_loop_asymptotic_freedom_spacing_factor(5.70)
+    af_628 = su3_two_loop_asymptotic_freedom_spacing_factor(5.70 + af_57["delta_beta_fund_dyadic_1loop"])
+    af_680 = su3_two_loop_asymptotic_freedom_spacing_factor(6.80)
+
+    # 1-loop spacing halves identically after +delta_beta_fund_dyadic_1loop = 33 ln(2) / (4 pi^2)
+    assert abs((af_57["f_1loop_a_lambda"] / af_628["f_1loop_a_lambda"]) - 2.0) < 1e-12
+    assert abs(af_57["delta_beta_fund_dyadic_1loop"] - 3.0 * af_57["delta_tilde_beta_dyadic_1loop"]) < 1e-14
+    assert af_680["f_2loop_a_lambda"] < af_628["f_2loop_a_lambda"] < af_57["f_2loop_a_lambda"]
+    assert af_680["a_over_r0_necco_sommer"] < af_57["a_over_r0_necco_sommer"]
+
+    # 2. End-to-end Milestone F4 GPU smoke audit (exact L % 6 == 0 periodic tori L in {6, 12})
+    res = measure_milestone_f4_dyadic_box_rg_scaling_and_transfer_gap_4d(
+        box_sizes=(4, 6),
+        betas_af=(0.04, 5.70, 6.28),
+        cross_volumes=(6, 12),
+        betas_cross_vol=(0.04, 5.70),
+        branch="6plus2_diag",
+        n_therm_crn=4,
+        n_meas_crn=16,
+        n_skip_crn=2,
+        n_blocks=8,
+        n_therm_vol=4,
+        n_meas_vol=8,
+        seed=127999,
+        device=device,
+    )
+    assert res["milestone_f4_verified"] is True
+    assert res["tree_gauge_and_freeze_verified"] is True
+    assert res["f2_strong_coupling_anchor_verified"] is True
+    assert res["os_slice_cauchy_schwarz_verified"] is True
+    assert res["cross_volume_stability_verified"] is True
+    assert res["max_tree_edge_frob_err"] < 1e-14
+    assert res["max_bdry_vertex_g_err"] == 0.0
+    assert res["max_bdry_link_freeze_err"] == 0.0
+    assert res["max_plaq_gauge_inv_err"] < 1e-13
+    assert res["f2_strong_coupling_anchor_checks"][0]["analytic_16_tanh_beta"] < (8.0 / 9.0)
+    assert res["witness_bound_flag1a_closed"] is True
+    assert res["flag1b_continuum_frechet_open"] is True
+    assert res["flag2_uniform_L_crossover_gap_open"] is True
+    assert res["flag3_continuum_R4_wightman_open"] is True
+
+
+

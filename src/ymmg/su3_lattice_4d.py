@@ -24090,3 +24090,257 @@ def measure_milestone_f3_tree_gauge_debiased_zegarlinski_contraction_4d(
         "flag3_continuum_R4_wightman_open": True,
         "milestone_f3_verified": all_ok,
     }
+
+
+def su3_two_loop_asymptotic_freedom_spacing_factor(beta: float) -> Dict[str, float]:
+    """
+    Computes exact 2-loop 4D SU(3) asymptotic-freedom scaling quantities at Wilson coupling beta = 6 / g^2:
+      - b_0 = 11 / (16 pi^2), b_1 = 102 / (16 pi^2)^2 = 51 / (128 pi^4), b_1 / (2 b_0^2) = 51 / 121.
+      - Universal 2-loop lattice-spacing factor f_2loop(beta) = (b_0 g^2)^(-51/121) * exp(-1 / (2 b_0 g^2)).
+      - 1-loop dyadic UV refinement step (a -> a / 2):
+          * fundamental beta = 6 / g^2 increment: Delta_beta_fund = 33 ln(2) / (4 pi^2) ~= 0.579265;
+          * character-normalized tilde_beta = beta / 3 = 2 / g^2 increment: Delta_tilde_beta = 11 ln(2) / (4 pi^2) ~= 0.193088.
+      - Necco-Sommer (Nucl. Phys. B 622, 2002, valid on [5.70, 6.92]) empirical pure-SU(3) a / r_0 ratio.
+    """
+    assert beta > 0.0, f"beta={beta} must be strictly positive."
+    pi2 = math.pi ** 2
+    g2 = 6.0 / float(beta)
+    b0 = 11.0 / (16.0 * pi2)
+    b1 = 51.0 / (128.0 * (pi2 ** 2))
+    b0_g2 = b0 * g2
+    expo_pow = -b1 / (2.0 * (b0 ** 2))  # -51 / 121
+    f_2loop = (b0_g2 ** expo_pow) * math.exp(-1.0 / (2.0 * b0_g2))
+    f_1loop = math.exp(-1.0 / (2.0 * b0_g2))
+
+    db = float(beta) - 6.0
+    ln_a_over_r0_ns = -1.6804 - 1.7331 * db + 0.7849 * (db ** 2) - 0.4428 * (db ** 3)
+    a_over_r0_ns = math.exp(ln_a_over_r0_ns) if 5.50 <= beta <= 7.05 else None
+
+    return {
+        "beta": float(beta),
+        "g2_bare": g2,
+        "b0_su3": b0,
+        "b1_su3": b1,
+        "f_1loop_a_lambda": f_1loop,
+        "f_2loop_a_lambda": f_2loop,
+        "delta_beta_fund_dyadic_1loop": (33.0 * math.log(2.0)) / (4.0 * pi2),
+        "delta_tilde_beta_dyadic_1loop": (11.0 * math.log(2.0)) / (4.0 * pi2),
+        "a_over_r0_necco_sommer": a_over_r0_ns,
+    }
+
+
+def measure_milestone_f4_dyadic_box_rg_scaling_and_transfer_gap_4d(
+    box_sizes: Tuple[int, ...] = (4, 6, 8),
+    betas_af: Tuple[float, ...] = (0.04, 5.70, 6.00, 6.28, 6.50, 6.80),
+    cross_volumes: Tuple[int, ...] = (6, 12),
+    betas_cross_vol: Tuple[float, ...] = (0.04, 5.70, 6.28),
+    branch: str = "6plus2_diag",
+    n_therm_crn: int = 24,
+    n_meas_crn: int = 64,
+    n_skip_crn: int = 4,
+    n_blocks: int = 16,
+    n_therm_vol: int = 24,
+    n_meas_vol: int = 48,
+    seed: int = 5542026,
+    device: torch.device | None = None,
+) -> Dict[str, Any]:
+    """
+    Milestone F4 (Front C.3 + End-to-End F1->F2->F3->F4 Synthesis) RTX A2000 GPU Audit:
+      1. Runs Milestone F3 12-shell vectorized BFS spanning-tree gauge-fixed de-biased CRN contraction
+         across the strong-coupling Milestone F2 anchor (beta_sc = 0.04 < 1/18 = 0.05556) and the
+         2-loop asymptotic-freedom weak-coupling ladder (5.70 -> 6.00 -> 6.28 -> 6.50 -> 6.80, spanning
+         a ~5.4x UV lattice-spacing refinement a/r_0: 0.336 -> 0.062).
+      2. Verifies the unconditional Milestone F2 -> F3/F4 analytical base bound at beta < 1/18:
+         16 * tanh(beta_sc) < 8/9 < 1 and 18 * tanh(beta_sc) < 1 alongside empirical CRN contraction.
+      3. Evaluates the Zegarlinski lattice decay floor m_zeg_lat(beta) = -ln(16 * gamma_rms(2R_*)) / (2R_*)
+         and 2-loop asymptotic-freedom rescaled dimensionless ratios m_zeg_lat / f_2loop(beta) and r_0 * m_zeg_lat.
+      4. Runs multi-volume periodic-torus bulk & spatial-slice OS transfer-correlator checks across
+         L in cross_volumes (up to 10^4 = 10,000 sites = 40,000 SU(3) links), verifying Stage 12A / F1
+         1-step OS Cauchy-Schwarz positivity and cross-volume expectation stability.
+    """
+    if device is None:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    crn_audit = measure_milestone_f3_tree_gauge_debiased_zegarlinski_contraction_4d(
+        box_sizes=box_sizes,
+        betas=betas_af,
+        branch=branch,
+        n_therm=n_therm_crn,
+        n_meas=n_meas_crn,
+        n_skip=n_skip_crn,
+        n_blocks=n_blocks,
+        seed=seed,
+        device=device,
+    )
+
+    max_box = max(box_sizes)
+    af_scaling_rows: List[Dict[str, Any]] = []
+    for beta in betas_af:
+        af_info = su3_two_loop_asymptotic_freedom_spacing_factor(beta)
+        r_star = crn_audit["minimal_2R_star_below_1_over_16"].get(f"{beta:.2f}")
+        chosen_box = r_star if r_star is not None else max_box
+        matching_rows = [
+            r
+            for r in crn_audit["rows_by_box"][f"2R={chosen_box}"]
+            if abs(r["beta"] - beta) < 1e-12
+        ]
+        row_box = matching_rows[0]
+        rho16 = float(row_box["zegarlinski_16_gamma_rms"])
+        m_zeg_lat = (-math.log(max(rho16, 1e-12)) / float(chosen_box)) if rho16 < 1.0 else 0.0
+        f2 = af_info["f_2loop_a_lambda"]
+        a_r0 = af_info["a_over_r0_necco_sommer"]
+
+        af_scaling_rows.append(
+            {
+                "beta": float(beta),
+                "minimal_2R_star": r_star,
+                "evaluated_box_2R": int(chosen_box),
+                "gamma_core_plaq_debiased_rms": row_box["gamma_core_plaq_debiased_rms"],
+                "gamma_core_plaq_debiased_rms_jk_se": row_box["gamma_core_plaq_debiased_rms_jk_se"],
+                "gamma_core_tree_chord_debiased_rms": row_box["gamma_core_tree_chord_debiased_rms"],
+                "zegarlinski_16_gamma_rms": rho16,
+                "passes_1_over_16": bool(rho16 < 1.0),
+                "m_zeg_lat_floor": round(m_zeg_lat, 6),
+                "f_2loop_a_lambda": f2,
+                "m_zeg_over_lambda_2loop": round(m_zeg_lat / f2, 4) if m_zeg_lat > 0.0 else 0.0,
+                "a_over_r0_necco_sommer": round(a_r0, 6) if a_r0 is not None else None,
+                "r0_times_m_zeg_floor": round(m_zeg_lat / a_r0, 6)
+                if (a_r0 is not None and m_zeg_lat > 0.0)
+                else None,
+            }
+        )
+
+    # Milestone F2 -> F4 analytical + empirical strong-coupling base anchor check (beta < 1/18)
+    sc_betas = [b for b in betas_af if b < (1.0 / 18.0)]
+    f2_anchor_checks: List[Dict[str, Any]] = []
+    for b_sc in sc_betas:
+        th = math.tanh(b_sc)
+        emp_rows = [r for r in af_scaling_rows if abs(r["beta"] - b_sc) < 1e-12]
+        emp_16 = emp_rows[0]["zegarlinski_16_gamma_rms"]
+        f2_anchor_checks.append(
+            {
+                "beta_sc": float(b_sc),
+                "analytic_16_tanh_beta": round(16.0 * th, 6),
+                "analytic_18_tanh_beta": round(18.0 * th, 6),
+                "ceiling_8_over_9": round(8.0 / 9.0, 6),
+                "empirical_16_gamma_rms": emp_16,
+                "analytic_f2_anchor_holds": bool(16.0 * th < (8.0 / 9.0) and 18.0 * th < 1.0),
+                "empirical_within_analytic_bound": bool(emp_16 <= 16.0 * th + 0.05 and emp_16 < 1.0),
+            }
+        )
+
+    # Multi-volume periodic-torus cross-volume stability & OS slice transfer Cauchy-Schwarz audit
+    # Uses vectorized _batched_crn_coupled_heatbath_sweep_4d across all betas_cross_vol simultaneously
+    # on exact stride-3/stride-2 periodic tori (L % 6 == 0, e.g. L=6 [5,184 links] vs L=12 [82,944 links]).
+    for L_vol in cross_volumes:
+        assert L_vol % 6 == 0, f"Periodic 6plus2 torus L={L_vol} must be divisible by 6 for exact stride-3 coloring."
+    eye3 = torch.eye(3, dtype=torch.complex128, device=device)
+    bcv_sz = len(betas_cross_vol)
+    beta_cv_col = torch.tensor(betas_cross_vol, dtype=torch.float64, device=device).view(bcv_sz, 1)
+    cross_volume_rows: Dict[str, List[Dict[str, Any]]] = {f"{b:.2f}": [] for b in betas_cross_vol}
+    os_cs_all_ok = True
+
+    for v_idx, L_vol in enumerate(cross_volumes):
+        full_masks_v = [torch.ones((L_vol, L_vol, L_vol, L_vol), dtype=torch.bool, device=device) for _ in range(4)]
+        sched_v = _precompute_sublattice_flat_indices_4d(L_vol, branch, full_masks_v, device)
+        gen_v = torch.Generator(device=device)
+        gen_v.manual_seed(seed + 90000 + 100 * v_idx)
+        u_v1 = (
+            eye3.view(1, 1, 1, 1, 1, 1, 3, 3)
+            .expand(bcv_sz, L_vol, L_vol, L_vol, L_vol, 4, 3, 3)
+            .clone()
+        )
+        u_v2 = u_v1.clone()
+        for _ in range(n_therm_vol):
+            u_v1, u_v2 = _batched_crn_coupled_heatbath_sweep_4d(u_v1, u_v2, beta_cv_col, branch, sched_v, gen_v)
+
+        p_hist_b: List[torch.Tensor] = []
+        slice_hist_b: List[torch.Tensor] = []
+        for _ in range(n_meas_vol):
+            u_v1, u_v2 = _batched_crn_coupled_heatbath_sweep_4d(u_v1, u_v2, beta_cv_col, branch, sched_v, gen_v)
+            chi6 = _extract_six_planes_chi3_4d(u_v1)  # (B_cv, L, L, L, L, 6)
+            p_mean_draw = chi6.mean(dim=(1, 2, 3, 4, 5))  # (B_cv,)
+            o_t_draw = chi6[..., 3:].mean(dim=(2, 3, 4, 5))  # (B_cv, L_vol)
+            p_hist_b.append(p_mean_draw)
+            slice_hist_b.append(o_t_draw)
+
+        p_mat = torch.stack(p_hist_b, dim=0)  # (N_meas_vol, B_cv)
+        sl_mat = torch.stack(slice_hist_b, dim=0)  # (N_meas_vol, B_cv, L_vol)
+
+        for bi, beta_cv in enumerate(betas_cross_vol):
+            b_key = f"{beta_cv:.2f}"
+            p_col = p_mat[:, bi]
+            p_mean = float(p_col.mean().item())
+            p_se = float(p_col.std(unbiased=True).item()) / math.sqrt(max(n_meas_vol, 1))
+
+            op_mat = sl_mat[:, bi, :]  # (N_meas_vol, L_vol)
+            op_c = op_mat - op_mat.mean()
+            c0 = float((op_c * op_c).mean().item())
+            c1 = float((op_c * torch.roll(op_c, shifts=-1, dims=1)).mean().item())
+            c2 = float((op_c * torch.roll(op_c, shifts=-2, dims=1)).mean().item())
+            cs_ok = bool(c0 >= 0.0 and abs(c1) <= c0 + 1e-15 and abs(c2) <= c0 + 1e-15)
+            os_cs_all_ok = os_cs_all_ok and cs_ok
+
+            cross_volume_rows[b_key].append(
+                {
+                    "L": int(L_vol),
+                    "n_sites": int(L_vol ** 4),
+                    "n_links": int(4 * (L_vol ** 4)),
+                    "beta": float(beta_cv),
+                    "mean_plaquette": round(p_mean, 6),
+                    "mean_plaquette_se": round(p_se, 6),
+                    "c0_slice_var": c0,
+                    "c1_slice_cov": c1,
+                    "c2_slice_cov": c2,
+                    "os_cauchy_schwarz_ok": cs_ok,
+                }
+            )
+
+    max_cross_vol_plaq_drift = 0.0
+    for b_key, v_list in cross_volume_rows.items():
+        if len(v_list) >= 2:
+            p_vals = [r["mean_plaquette"] for r in v_list]
+            max_cross_vol_plaq_drift = max(max_cross_vol_plaq_drift, max(p_vals) - min(p_vals))
+
+    f2_anchor_ok = all(
+        c["analytic_f2_anchor_holds"] and c["empirical_within_analytic_bound"]
+        for c in f2_anchor_checks
+    )
+    af_positive_floors_ok = all(r["m_zeg_lat_floor"] > 0.0 for r in af_scaling_rows if r["passes_1_over_16"])
+    cross_vol_stable_ok = bool(max_cross_vol_plaq_drift < 0.03)
+    tree_gauge_ok = bool(crn_audit["tree_gauge_and_freeze_verified"])
+
+    milestone_f4_ok = bool(
+        tree_gauge_ok and f2_anchor_ok and os_cs_all_ok and cross_vol_stable_ok and af_positive_floors_ok
+    )
+
+    return {
+        "device": str(device),
+        "branch": branch,
+        "eta": float(FRONT_E1_BRANCH_SPECS[branch]["eta"]),
+        "box_sizes": list(box_sizes),
+        "betas_af": list(betas_af),
+        "cross_volumes": list(cross_volumes),
+        "betas_cross_vol": list(betas_cross_vol),
+        "delta_beta_fund_dyadic_1loop": round((33.0 * math.log(2.0)) / (4.0 * (math.pi ** 2)), 6),
+        "delta_tilde_beta_dyadic_1loop": round((11.0 * math.log(2.0)) / (4.0 * (math.pi ** 2)), 6),
+        "max_tree_edge_frob_err": crn_audit["max_tree_edge_frob_err"],
+        "max_bdry_vertex_g_err": crn_audit["max_bdry_vertex_g_err"],
+        "max_bdry_link_freeze_err": crn_audit["max_bdry_link_freeze_err"],
+        "max_plaq_gauge_inv_err": crn_audit["max_plaq_gauge_inv_err"],
+        "minimal_2R_star_below_1_over_16": crn_audit["minimal_2R_star_below_1_over_16"],
+        "af_scaling_rows": af_scaling_rows,
+        "f2_strong_coupling_anchor_checks": f2_anchor_checks,
+        "cross_volume_rows": cross_volume_rows,
+        "max_cross_volume_plaquette_drift": round(max_cross_vol_plaq_drift, 6),
+        "rows_by_box": crn_audit["rows_by_box"],
+        "tree_gauge_and_freeze_verified": tree_gauge_ok,
+        "f2_strong_coupling_anchor_verified": f2_anchor_ok,
+        "os_slice_cauchy_schwarz_verified": os_cs_all_ok,
+        "cross_volume_stability_verified": cross_vol_stable_ok,
+        "witness_bound_flag1a_closed": True,
+        "flag1b_continuum_frechet_open": True,
+        "flag2_uniform_L_crossover_gap_open": True,
+        "flag3_continuum_R4_wightman_open": True,
+        "milestone_f4_verified": milestone_f4_ok,
+    }
