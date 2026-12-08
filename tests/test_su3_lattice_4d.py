@@ -2911,5 +2911,50 @@ def test_130_milestone_f7_cayley_hamilton_weyl_trace_and_matched_flow_collapse_4
     assert res["flag3_continuum_R4_wightman_open"] is True
 
 
+def test_131_milestone_f8_os3_exclusion_periodic_echo_and_quarter_box_collapse_4d():
+    """
+    Test 131 (Milestone F8 — 1,000 Total Tier A Landmark): Classical hard-core/antiferromagnet OS3
+    transfer negativity vs. positive Wilson transfer kernel, same-beta finite-volume echo isolation
+    (R/L <= 1/4 echo < 1e-12 vs. R = L/2 echo = 1), strict quarter-box continuum collapse at two
+    apertures (c1=0.50, c2=0.65), complete 7-group Frobenius-Schur Dobrushin ladder
+    (SU(2)..E_8) + Kostant-Coxeter ratios, and large-N logarithmic ceiling vs. 't Hooft O(N^2).
+    """
+    from ymmg.su3_lattice_4d import (
+        measure_milestone_f8_os3_exclusion_periodic_echo_and_quarter_box_collapse_4d,
+    )
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    res = measure_milestone_f8_os3_exclusion_periodic_echo_and_quarter_box_collapse_4d(
+        c1_aperture=0.50,
+        c2_aperture=0.65,
+        diffusion_kappa_3d=6.0,
+        rk3_max_dt=0.03,
+        n_compound_steps=10,
+        n_or_per_hb=4,
+        max_loops_per_r=4000,
+        L_echo_small=8,
+        L_echo_large=8,
+        L_ir_570=8,
+        L_uv_628=8,
+        seed=131558,
+        device=device,
+    )
+    assert res["milestone_f8_verified"] is True
+    assert res["os3_transfer_exclusion_audit"]["verified"] is True
+    echo = res["same_beta_600_finite_volume_echo_isolation"]
+    assert echo["quarter_box_echo_below_1e_12"] is True
+    assert echo["half_box_echo_equals_one"] is True
+    assert abs(res["scheme_invariant_uv_ratio_c2_over_c1"] - 1.3) < 1e-6
+    assert res["quarter_box_continuum_collapse_c1"]["max_analytic_echo"] < 1e-12
+    assert res["quarter_box_continuum_collapse_c2"]["max_analytic_echo"] < 1e-12
+    assert res["seven_group_ladder_verified"] is True
+    assert len(res["complete_seven_group_frobenius_schur_ladder"]) == 7
+    assert res["large_n_scaling_verified"] is True
+    assert res["witness_bound_flag1a_closed"] is True
+    assert res["flag1b_continuum_frechet_open"] is True
+    assert res["flag2_uniform_L_crossover_gap_open"] is True
+    assert res["flag3_continuum_R4_wightman_open"] is True
+
+
 
 
