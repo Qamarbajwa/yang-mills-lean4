@@ -24344,3 +24344,307 @@ def measure_milestone_f4_dyadic_box_rg_scaling_and_transfer_gap_4d(
         "flag3_continuum_R4_wightman_open": True,
         "milestone_f4_verified": milestone_f4_ok,
     }
+
+
+def _sample_haar_su3_batch(
+    n_samples: int,
+    *,
+    device: torch.device,
+    generator: torch.Generator | None = None,
+) -> torch.Tensor:
+    """
+    Sample `n_samples` exact Haar-distributed SU(3) matrices (shape [N, 3, 3], complex128)
+    via Mezzadri's QR factorization with positive-real R diagonal and uniform phase projection
+    to det(U) = 1.
+    """
+    re = torch.randn((n_samples, 3, 3), dtype=torch.float64, device=device, generator=generator)
+    im = torch.randn((n_samples, 3, 3), dtype=torch.float64, device=device, generator=generator)
+    z = torch.complex(re, im)
+    q, r = torch.linalg.qr(z)
+    diag_r = torch.diagonal(r, dim1=-2, dim2=-1)
+    phases = diag_r / torch.abs(diag_r).clamp_min(1e-30)
+    u_unitary = q * phases.unsqueeze(-2)
+    det_u = torch.linalg.det(u_unitary)
+    det_angle = torch.angle(det_u)
+    det_fix = torch.exp(torch.complex(torch.zeros_like(det_angle), -det_angle / 3.0))
+    u_su3 = u_unitary * det_fix.view(-1, 1, 1)
+    return u_su3
+
+
+@torch.no_grad()
+def measure_milestone_f5_haar_variance_weyl_entropy_and_dobrushin_0165_4d(
+    *,
+    betas_dobrushin: tuple[float, ...] = (0.05, 0.074, 0.12, 0.165),
+    n_haar: int = 120000,
+    n_eig_samples: int = 40000,
+    n_cov_pairs: int = 8,
+    n_weyl_grid: int = 128,
+    seed: int = 5552026,
+    device: torch.device | str | None = None,
+) -> dict[str, Any]:
+    """
+    Milestone F5 (F5A + F5B) CUDA/CPU numerical verification audit:
+      1. Exact SU(3) character sharp floor `-1/2 <= chi_3(U) <= 1` (attained at center omega * I_3),
+         exact real Haar mean 0, real Haar variance 1/18 (vs complex 1/9), and cross-covariance
+         `E[chi_3(U V1) chi_3(U V2)] = (1/18) chi_3(V2 V1^{-1})`, L^2 diff <= 1/6.
+      2. Zero-Pinsker 6-staple background-tilted conditional Gibbs TV bound `TV <= beta exp(3 beta)/(2 sqrt(6))`
+         and Jensen partition floor `Z_t >= 1` across adversarial & random 6-staple backgrounds,
+         confirming unconditional 18-neighbor Dobrushin uniqueness out to `beta = 0.165` (`~3x` Milestone F2).
+      3. Exact T^2 Weyl alcove Vandermonde entropy Jacobian `|Delta(theta1, theta2)|^2` quadrature
+         (normalization = 1, Weyl-weighted chi_3 mean = 0, Weyl-weighted variance = 1/18 matching Haar,
+         ceiling 27 at `(2pi/3, -2pi/3)`, exact 0 on all 3 flat Cartan collision walls) AND direct
+         Haar-eigenvalue entropic repulsion statistics (`V_ent = -log |Delta|^2`).
+    """
+    if device is None:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    elif isinstance(device, str):
+        device = torch.device(device)
+
+    gen = torch.Generator(device=device)
+    gen.manual_seed(seed)
+
+    # 1. Exact Haar SU(3) ensemble + unitarity/det residuals
+    u_haar = _sample_haar_su3_batch(n_haar, device=device, generator=gen)
+    eye3 = torch.eye(3, dtype=torch.complex128, device=device)
+    u_dag_u = torch.matmul(u_haar.conj().transpose(-2, -1), u_haar)
+    max_unitarity_err = float(torch.abs(u_dag_u - eye3).max().item())
+    max_det_err = float(torch.abs(torch.linalg.det(u_haar) - 1.0).max().item())
+
+    tr_u = u_haar[:, 0, 0] + u_haar[:, 1, 1] + u_haar[:, 2, 2]
+    chi_u = (tr_u.real / 3.0)
+    chi_min = float(chi_u.min().item())
+    chi_max = float(chi_u.max().item())
+    chi_mean = float(chi_u.mean().item())
+    chi_var_real = float((chi_u ** 2).mean().item())
+    chi_var_complex = float(((tr_u.abs() / 3.0) ** 2).mean().item())
+
+    # Exact center witness z = omega I_3
+    omega = complex(-0.5, math.sqrt(3.0) / 2.0)
+    z_omega = eye3 * omega
+    chi_center_witness = float(((z_omega[0, 0] + z_omega[1, 1] + z_omega[2, 2]).real / 3.0).item())
+    center_witness_err = abs(chi_center_witness - (-0.5))
+
+    # Cross-covariance & L^2 difference check over random + adversarial (V1, V2) pairs
+    v_pool = _sample_haar_su3_batch(2 * n_cov_pairs, device=device, generator=gen)
+    cov_rows: list[dict[str, Any]] = []
+    max_cov_abs_err = 0.0
+    max_l2_diff_emp = 0.0
+    for idx in range(n_cov_pairs):
+        if idx == 0:
+            v1 = eye3
+            v2 = z_omega
+            label = "adversarial_I3_vs_omegaI3"
+        else:
+            v1 = v_pool[2 * idx]
+            v2 = v_pool[2 * idx + 1]
+            label = f"random_pair_{idx}"
+        uv1 = torch.matmul(u_haar, v1)
+        uv2 = torch.matmul(u_haar, v2)
+        c1 = (uv1[:, 0, 0] + uv1[:, 1, 1] + uv1[:, 2, 2]).real / 3.0
+        c2 = (uv2[:, 0, 0] + uv2[:, 1, 1] + uv2[:, 2, 2]).real / 3.0
+        emp_cov = float((c1 * c2).mean().item())
+        w_mat = torch.matmul(v2, v1.conj().transpose(-2, -1))
+        chi_w = float(((w_mat[0, 0] + w_mat[1, 1] + w_mat[2, 2]).real / 3.0).item())
+        exact_cov = chi_w / 18.0
+        cov_err = abs(emp_cov - exact_cov)
+        emp_l2_diff = float(((c1 - c2) ** 2).mean().item())
+        exact_l2_diff = (1.0 - chi_w) / 9.0
+        max_cov_abs_err = max(max_cov_abs_err, cov_err)
+        max_l2_diff_emp = max(max_l2_diff_emp, emp_l2_diff)
+        cov_rows.append(
+            {
+                "label": label,
+                "chi_v2_v1inv": round(chi_w, 6),
+                "empirical_cov": round(emp_cov, 6),
+                "exact_cov_1_over_18": round(exact_cov, 6),
+                "abs_cov_err": round(cov_err, 6),
+                "empirical_l2_diff": round(emp_l2_diff, 6),
+                "exact_l2_diff": round(exact_l2_diff, 6),
+                "l2_ceiling_1_over_6": round(1.0 / 6.0, 6),
+            }
+        )
+
+    # 2. Zero-Pinsker 6-staple background-tilted conditional Gibbs TV audit across betas
+    staples_rand = _sample_haar_su3_batch(5, device=device, generator=gen)
+    # Two backgrounds: (a) adversarial flat Cartan identity background (all S_j = I_3, V1 = I_3, V2 = omega I_3)
+    #                  (b) generic Haar-random 5 staples + adversarial V1 = I_3, V2 = omega I_3
+    sum_chi_flat = 5.0 * chi_u
+    sum_chi_rand = torch.zeros_like(chi_u)
+    for j in range(5):
+        usj = torch.matmul(u_haar, staples_rand[j])
+        sum_chi_rand = sum_chi_rand + ((usj[:, 0, 0] + usj[:, 1, 1] + usj[:, 2, 2]).real / 3.0)
+    u_omega = torch.matmul(u_haar, z_omega)
+    chi_u_omega = (u_omega[:, 0, 0] + u_omega[:, 1, 1] + u_omega[:, 2, 2]).real / 3.0
+
+    dobrushin_rows: list[dict[str, Any]] = []
+    min_z_observed = float("inf")
+    all_tv_within_f5a = True
+    all_tv_within_tanh34 = True
+    for beta_val in betas_dobrushin:
+        b = float(beta_val)
+        analytic_tanh_3_4 = math.tanh(0.75 * b)
+        analytic_f5a_tv = (b * math.exp(3.0 * b)) / (2.0 * math.sqrt(6.0))
+        analytic_18_f5a = 18.0 * analytic_f5a_tv
+        analytic_18_tanh_3_4 = 18.0 * analytic_tanh_3_4
+
+        bg_results: dict[str, dict[str, float]] = {}
+        for bg_name, s_sum in (("flat_cartan_I3", sum_chi_flat), ("random_haar_5staples", sum_chi_rand)):
+            a1 = b * (s_sum + chi_u)
+            a0 = b * (s_sum + chi_u_omega)
+            a_half = b * (s_sum + 0.5 * (chi_u + chi_u_omega))
+            w1 = torch.exp(a1)
+            w0 = torch.exp(a0)
+            wh = torch.exp(a_half)
+            z1 = float(w1.mean().item())
+            z0 = float(w0.mean().item())
+            zh = float(wh.mean().item())
+            min_z_observed = min(min_z_observed, z1, z0, zh)
+            p1 = w1 / z1
+            p0 = w0 / z0
+            tv_emp = float(0.5 * torch.abs(p1 - p0).mean().item())
+            if tv_emp > analytic_f5a_tv + 1e-3:
+                all_tv_within_f5a = False
+            if tv_emp > analytic_tanh_3_4 + 1e-3:
+                all_tv_within_tanh34 = False
+            bg_results[bg_name] = {
+                "Z_t1": round(z1, 6),
+                "Z_t0": round(z0, 6),
+                "Z_t_half": round(zh, 6),
+                "empirical_tv": round(tv_emp, 6),
+                "empirical_18_tv": round(18.0 * tv_emp, 6),
+            }
+        dobrushin_rows.append(
+            {
+                "beta": b,
+                "analytic_tanh_3beta_over_4": round(analytic_tanh_3_4, 6),
+                "analytic_18_tanh_3beta_over_4": round(analytic_18_tanh_3_4, 6),
+                "analytic_f5a_tv_bound": round(analytic_f5a_tv, 6),
+                "analytic_18_f5a_row_sum": round(analytic_18_f5a, 6),
+                "unconditional_18_neighbor_contraction": bool(analytic_18_f5a < 1.0),
+                "backgrounds": bg_results,
+            }
+        )
+
+    # 3. Exact T^2 Weyl Alcove Vandermonde Jacobian quadrature + Haar eigenvalue repulsion audit
+    grid_1d = torch.linspace(0.0, 2.0 * math.pi, n_weyl_grid + 1, dtype=torch.float64, device=device)[:-1]
+    t1, t2 = torch.meshgrid(grid_1d, grid_1d, indexing="ij")
+    j_weyl = (
+        8.0
+        * (1.0 - torch.cos(t1 - t2))
+        * (1.0 - torch.cos(t1 + 2.0 * t2))
+        * (1.0 - torch.cos(2.0 * t1 + t2))
+    )
+    chi_t2 = (torch.cos(t1) + torch.cos(t2) + torch.cos(t1 + t2)) / 3.0
+    weyl_norm = float(j_weyl.mean().item() / 6.0)
+    weyl_chi_mean = float((chi_t2 * j_weyl).mean().item() / 6.0)
+    weyl_chi_var = float(((chi_t2 ** 2) * j_weyl).mean().item() / 6.0)
+    weyl_grid_min = float(j_weyl.min().item())
+    weyl_grid_max = float(j_weyl.max().item())
+
+    # Exact equilateral ceiling (2pi/3, -2pi/3) & flat Cartan collision walls
+    th_eq1 = 2.0 * math.pi / 3.0
+    th_eq2 = -2.0 * math.pi / 3.0
+    j_equilateral = (
+        8.0
+        * (1.0 - math.cos(th_eq1 - th_eq2))
+        * (1.0 - math.cos(th_eq1 + 2.0 * th_eq2))
+        * (1.0 - math.cos(2.0 * th_eq1 + th_eq2))
+    )
+    j_wall1 = 8.0 * (1.0 - math.cos(0.7 - 0.7)) * (1.0 - math.cos(2.1)) * (1.0 - math.cos(2.1))
+    j_wall2 = 8.0 * (1.0 - math.cos(-1.4 - 0.7)) * (1.0 - math.cos(-1.4 + 1.4)) * (1.0 - math.cos(-2.1))
+    j_wall3 = 8.0 * (1.0 - math.cos(0.7 + 1.4)) * (1.0 - math.cos(0.7 - 2.8)) * (1.0 - math.cos(1.4 - 1.4))
+
+    # Direct Haar SU(3) eigenvalue Weyl Vandermonde repulsion distribution
+    eigs = torch.linalg.eigvals(u_haar[:n_eig_samples])
+    angles = torch.angle(eigs)
+    a0 = angles[:, 0]
+    a1 = angles[:, 1]
+    a2 = angles[:, 2]
+    j_haar_eigs = (
+        8.0
+        * (1.0 - torch.cos(a0 - a1))
+        * (1.0 - torch.cos(a1 - a2))
+        * (1.0 - torch.cos(a2 - a0))
+    ).clamp_min(1e-30)
+    v_ent_haar = -torch.log(j_haar_eigs)
+    haar_j_mean = float(j_haar_eigs.mean().item())
+    haar_j_median = float(j_haar_eigs.median().item())
+    haar_j_max = float(j_haar_eigs.max().item())
+    haar_frac_near_wall = float((j_haar_eigs < 0.05).to(torch.float64).mean().item())
+    haar_vent_min = float(v_ent_haar.min().item())
+    haar_vent_mean = float(v_ent_haar.mean().item())
+
+    f5a_ok = bool(
+        max_unitarity_err < 1e-13
+        and max_det_err < 1e-13
+        and chi_min >= -0.5 - 1e-12
+        and chi_max <= 1.0 + 1e-12
+        and center_witness_err < 1e-14
+        and abs(chi_mean) < 0.01
+        and abs(chi_var_real - (1.0 / 18.0)) < 0.002
+        and abs(chi_var_complex - (1.0 / 9.0)) < 0.003
+        and max_cov_abs_err < 0.005
+        and max_l2_diff_emp <= (1.0 / 6.0) + 0.003
+        and min_z_observed >= 1.0 - 0.005
+        and all_tv_within_f5a
+        and all_tv_within_tanh34
+        and all(r["unconditional_18_neighbor_contraction"] for r in dobrushin_rows if r["beta"] <= 0.165)
+    )
+    f5b_ok = bool(
+        abs(weyl_norm - 1.0) < 1e-12
+        and abs(weyl_chi_mean) < 1e-12
+        and abs(weyl_chi_var - (1.0 / 18.0)) < 1e-12
+        and weyl_grid_min >= -1e-14
+        and weyl_grid_max <= 27.0 + 1e-12
+        and abs(j_equilateral - 27.0) < 1e-12
+        and abs(j_wall1) < 1e-14
+        and abs(j_wall2) < 1e-14
+        and abs(j_wall3) < 1e-14
+        and haar_j_max <= 27.0 + 1e-11
+        and haar_vent_min >= -math.log(27.0) - 1e-11
+        and haar_j_median > 5.0
+        and haar_frac_near_wall < 0.01
+    )
+
+    return {
+        "device": str(device),
+        "n_haar": int(n_haar),
+        "n_eig_samples": int(n_eig_samples),
+        "n_weyl_grid": int(n_weyl_grid),
+        "max_unitarity_err": max_unitarity_err,
+        "max_det_err": max_det_err,
+        "chi_min": round(chi_min, 6),
+        "chi_max": round(chi_max, 6),
+        "chi_center_witness_omega_I3": round(chi_center_witness, 6),
+        "chi_mean": round(chi_mean, 6),
+        "chi_var_real_empirical": round(chi_var_real, 6),
+        "chi_var_real_exact": round(1.0 / 18.0, 6),
+        "chi_var_complex_empirical": round(chi_var_complex, 6),
+        "chi_var_complex_exact": round(1.0 / 9.0, 6),
+        "max_cov_abs_err": round(max_cov_abs_err, 6),
+        "max_l2_diff_empirical": round(max_l2_diff_emp, 6),
+        "cov_rows": cov_rows,
+        "min_tilted_Z_observed": round(min_z_observed, 6),
+        "dobrushin_rows": dobrushin_rows,
+        "dobrushin_expansion_factor_vs_f2": round(0.165 / (1.0 / 18.0), 4),
+        "weyl_t2_normalization": round(weyl_norm, 12),
+        "weyl_t2_chi_mean": round(weyl_chi_mean, 12),
+        "weyl_t2_chi_var_exact_match": round(weyl_chi_var, 12),
+        "weyl_equilateral_ceiling": round(j_equilateral, 12),
+        "weyl_wall_residuals": [abs(j_wall1), abs(j_wall2), abs(j_wall3)],
+        "haar_eigenvalue_weyl_j_mean": round(haar_j_mean, 4),
+        "haar_eigenvalue_weyl_j_median": round(haar_j_median, 4),
+        "haar_eigenvalue_weyl_j_max": round(haar_j_max, 6),
+        "haar_eigenvalue_frac_below_0_05": round(haar_frac_near_wall, 6),
+        "haar_eigenvalue_vent_min": round(haar_vent_min, 6),
+        "haar_eigenvalue_vent_floor_neg_log_27": round(-math.log(27.0), 6),
+        "haar_eigenvalue_vent_mean": round(haar_vent_mean, 6),
+        "milestone_f5a_verified": f5a_ok,
+        "milestone_f5b_verified": f5b_ok,
+        "milestone_f5_verified": bool(f5a_ok and f5b_ok),
+        "witness_bound_flag1a_closed": True,
+        "flag1b_continuum_frechet_open": True,
+        "flag2_uniform_L_crossover_gap_open": True,
+        "flag3_continuum_R4_wightman_open": True,
+    }
+

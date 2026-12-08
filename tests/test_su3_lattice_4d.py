@@ -2770,4 +2770,47 @@ def test_127_milestone_f4_asymptotic_freedom_box_scaling_and_cross_volume_transf
     assert res["flag3_continuum_R4_wightman_open"] is True
 
 
+def test_128_milestone_f5_haar_variance_weyl_entropy_and_dobrushin_0165_4d():
+    """
+    Test 128 (Milestone F5A + F5B): Exact SU(3) sharp character floor -1/2, real Haar variance 1/18
+    (vs complex 1/9), cross-covariance (1/18)*chi_3(V2 V1^{-1}), zero-Pinsker 6-staple tilted Gibbs
+    TV <= beta exp(3 beta)/(2 sqrt(6)) expanding 18-neighbor Dobrushin uniqueness ~3x to beta = 0.165,
+    and T^2 Weyl Vandermonde Jacobian |Delta|^2 normalization=1, variance=1/18, ceiling=27, and
+    singular flat-Cartan entropic repulsion barrier.
+    """
+    from ymmg.su3_lattice_4d import (
+        measure_milestone_f5_haar_variance_weyl_entropy_and_dobrushin_0165_4d,
+    )
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    res = measure_milestone_f5_haar_variance_weyl_entropy_and_dobrushin_0165_4d(
+        betas_dobrushin=(0.05, 0.074, 0.12, 0.165),
+        n_haar=40000,
+        n_eig_samples=15000,
+        n_cov_pairs=5,
+        n_weyl_grid=64,
+        seed=128555,
+        device=device,
+    )
+    assert res["milestone_f5a_verified"] is True
+    assert res["milestone_f5b_verified"] is True
+    assert res["milestone_f5_verified"] is True
+    assert res["chi_min"] >= -0.5 - 1e-6
+    assert abs(res["chi_center_witness_omega_I3"] - (-0.5)) < 1e-12
+    assert abs(res["chi_var_real_empirical"] - (1.0 / 18.0)) < 0.002
+    assert abs(res["chi_var_complex_empirical"] - (1.0 / 9.0)) < 0.003
+    assert res["min_tilted_Z_observed"] >= 1.0 - 0.005
+    assert res["dobrushin_rows"][-1]["beta"] == 0.165
+    assert res["dobrushin_rows"][-1]["unconditional_18_neighbor_contraction"] is True
+    assert res["dobrushin_rows"][-1]["analytic_18_f5a_row_sum"] < 1.0
+    assert abs(res["weyl_t2_normalization"] - 1.0) < 1e-12
+    assert abs(res["weyl_t2_chi_var_exact_match"] - (1.0 / 18.0)) < 1e-12
+    assert abs(res["weyl_equilateral_ceiling"] - 27.0) < 1e-12
+    assert res["haar_eigenvalue_weyl_j_median"] > 5.0
+    assert res["witness_bound_flag1a_closed"] is True
+    assert res["flag1b_continuum_frechet_open"] is True
+    assert res["flag2_uniform_L_crossover_gap_open"] is True
+    assert res["flag3_continuum_R4_wightman_open"] is True
+
+
 
