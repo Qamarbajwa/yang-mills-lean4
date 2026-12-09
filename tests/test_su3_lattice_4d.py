@@ -3143,6 +3143,63 @@ def test_135_milestone_f10_low_vram_4d_flow_deser_dilation_and_haar_ball_4d() ->
     assert abs((c_val / r_star) - 3.0 * ((4.0 * math.pi / 3.0) * b_val * (r_star ** 3))) < 1e-12
 
 
+def test_136_milestone_f11_streaming_correlator_under_600mb_and_bianchi_collar_4d() -> None:
+    """
+    Test 136 (Milestone F11 — <600 MB Streaming Correlator, 9/5 4D Bianchi Collar & Blocked Defects):
+    1. Verifies exact machine-precision agreement (< 1e-13) between the low-VRAM per-plane streaming
+       `_measure_plaquette_action_density_correlator_low_vram_4d` and `measure_plaquette_defect_fraction_low_vram_4d`
+       against their full-lattice reference implementations.
+    2. Verifies Milestone F11 Theorem 1: every non-trivial plaquette on a 4D SU(3) configuration
+       satisfies the exact 21-plaquette 3-cube non-Abelian Bianchi collar lower bound R_collar >= 9/5 = 1.80
+       (both on bare and 4D-flowed configurations).
+    3. Verifies 4D Wilson flow suppresses Catch B plaquette defect percolation strictly.
+    """
+    from ymmg.su3_lattice_4d import (
+        _measure_plaquette_action_density_correlator_4d,
+        _measure_plaquette_action_density_correlator_low_vram_4d,
+        _thermalize_su3_hb_or_4d,
+        apply_4d_isotropic_rk3_wilson_flow_step_low_vram_4d,
+        measure_bianchi_collar_ratio_4d,
+        measure_plaquette_defect_fraction_4d,
+        measure_plaquette_defect_fraction_low_vram_4d,
+    )
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    gen = torch.Generator(device=device).manual_seed(136561)
+    u = _thermalize_su3_hb_or_4d(
+        6, 6.00, init="hot", n_compound_steps=4, n_or_per_hb=4, device=device, gen=gen
+    )
+
+    c_ref = _measure_plaquette_action_density_correlator_4d(u, max_r=3)
+    c_low = _measure_plaquette_action_density_correlator_low_vram_4d(u, max_r=3)
+    assert abs(c_ref["E_total_mean"] - c_low["E_total_mean"]) < 1e-13
+    assert abs(c_ref["E_mag_over_elec_ratio"] - c_low["E_mag_over_elec_ratio"]) < 1e-13
+    for a_v, b_v in zip(c_ref["C_temp"], c_low["C_temp"]):
+        assert abs(a_v - b_v) < 1e-13
+
+    d_ref = measure_plaquette_defect_fraction_4d(u)
+    d_low = measure_plaquette_defect_fraction_low_vram_4d(u)
+    assert abs(d_ref["mean_defect"] - d_low["mean_defect"]) < 1e-13
+    assert abs(d_ref["max_defect"] - d_low["max_defect"]) < 1e-13
+    assert d_ref["exceed_fraction_by_kappa"] == d_low["exceed_fraction_by_kappa"]
+
+    # 9/5 = 1.80 4D Bianchi collar coercivity on bare and flowed SU(3) configurations
+    b_bare = measure_bianchi_collar_ratio_4d(u)
+    assert b_bare["above_9_over_5_floor"] is True
+    assert b_bare["min_collar_ratio"] >= 1.8 - 1e-12
+
+    u_flow = u.clone()
+    for _ in range(10):
+        u_flow = apply_4d_isotropic_rk3_wilson_flow_step_low_vram_4d(u_flow, 0.03)
+    b_flow = measure_bianchi_collar_ratio_4d(u_flow)
+    assert b_flow["above_9_over_5_floor"] is True
+    assert b_flow["min_collar_ratio"] >= 1.8 - 1e-12
+
+    d_flow = measure_plaquette_defect_fraction_low_vram_4d(u_flow)
+    assert d_flow["mean_defect"] < 0.25 * d_low["mean_defect"]
+    assert d_flow["exceed_fraction_by_kappa"]["kappa_2.00"] < d_low["exceed_fraction_by_kappa"]["kappa_2.00"]
+
+
 
 
 

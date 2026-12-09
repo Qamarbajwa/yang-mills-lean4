@@ -26651,6 +26651,192 @@ def measure_plaquette_defect_fraction_4d(
 
 
 @torch.no_grad()
+def measure_plaquette_defect_fraction_low_vram_4d(
+    u: torch.Tensor,
+    kappa_grid: tuple[float, ...] = (0.5, 1.0, 1.5, 2.0, 2.5, 3.0),
+) -> dict[str, Any]:
+    """
+    Low-VRAM per-plane streaming equivalent of `measure_plaquette_defect_fraction_4d`.
+    Promotes only one direction pair (u_mu, u_nu) to complex128 at a time so 20^4
+    defect audits stay well below 450 MB peak allocated GPU memory.
+    """
+    L = int(u.shape[0])
+    total_plaqs = 6 * (L ** 4)
+    sum_def = 0.0
+    max_def = 0.0
+    exceed_counts = {float(k): 0 for k in kappa_grid}
+    for mu in range(4):
+        u_mu = _reunitarize_su3_gram_schmidt_4d(u[..., mu, :, :].to(torch.complex128))
+        for nu in range(mu + 1, 4):
+            u_nu = _reunitarize_su3_gram_schmidt_4d(u[..., nu, :, :].to(torch.complex128))
+            plaq = (
+                u_mu
+                @ torch.roll(u_nu, shifts=-1, dims=mu)
+                @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ u_nu.conj().transpose(-1, -2)
+            )
+            chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+            defect = 1.0 - chi3
+            sum_def += float(defect.sum().item())
+            m_loc = float(defect.max().item())
+            if m_loc > max_def:
+                max_def = m_loc
+            for k in kappa_grid:
+                thresh = (float(k) ** 2) / 12.0
+                exceed_counts[float(k)] += int((defect > thresh).sum().item())
+            del plaq, chi3, defect, u_nu
+        del u_mu
+    return {
+        "mean_defect": sum_def / float(total_plaqs),
+        "max_defect": max_def,
+        "exceed_fraction_by_kappa": {
+            f"kappa_{float(k):.2f}": exceed_counts[float(k)] / float(total_plaqs)
+            for k in kappa_grid
+        },
+    }
+
+
+@torch.no_grad()
+def _measure_plaquette_action_density_correlator_low_vram_4d(
+    u: torch.Tensor,
+    max_r: int = 5,
+) -> dict[str, Any]:
+    """
+    Low-VRAM per-plane streaming equivalent of `_measure_plaquette_action_density_correlator_4d`.
+    Promotes only one direction pair (u_mu, u_nu) to complex128 at a time while accumulating
+    exact float64 electric/magnetic action densities, cutting 20^4 peak VRAM below 450 MB.
+    """
+    L = int(u.shape[0])
+    e_elec = torch.zeros((L, L, L, L), dtype=torch.float64, device=u.device)
+    e_mag = torch.zeros((L, L, L, L), dtype=torch.float64, device=u.device)
+    for mu in range(4):
+        u_mu = _reunitarize_su3_gram_schmidt_4d(u[..., mu, :, :].to(torch.complex128))
+        for nu in range(mu + 1, 4):
+            u_nu = _reunitarize_su3_gram_schmidt_4d(u[..., nu, :, :].to(torch.complex128))
+            plaq = (
+                u_mu
+                @ torch.roll(u_nu, shifts=-1, dims=mu)
+                @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ u_nu.conj().transpose(-1, -2)
+            )
+            chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+            defect = 1.0 - chi3
+            if mu == 0:
+                e_elec.add_(defect)
+            else:
+                e_mag.add_(defect)
+            del plaq, chi3, defect, u_nu
+        del u_mu
+    e_elec.div_(3.0)
+    e_mag.div_(3.0)
+    e_tot = 0.5 * (e_elec + e_mag)
+
+    e_centered = e_tot - e_tot.mean()
+    fft_e = torch.fft.fftn(e_centered)
+    corr = torch.fft.ifftn(fft_e * fft_e.conj()).real / float(L ** 4)
+
+    r_cap = min(int(max_r), L // 2)
+    c_temp = [float(corr[r, 0, 0, 0].item()) for r in range(r_cap + 1)]
+    c_spat = [
+        float((corr[0, r, 0, 0] + corr[0, 0, r, 0] + corr[0, 0, 0, r]).item() / 3.0)
+        for r in range(r_cap + 1)
+    ]
+    c_temp_d2 = [
+        float(c_temp[r + 1] - 2.0 * c_temp[r] + c_temp[r - 1])
+        for r in range(1, r_cap)
+    ]
+    c_spat_d2 = [
+        float(c_spat[r + 1] - 2.0 * c_spat[r] + c_spat[r - 1])
+        for r in range(1, r_cap)
+    ]
+    return {
+        "E_total_mean": float(e_tot.mean().item()),
+        "E_electric_mean": float(e_elec.mean().item()),
+        "E_magnetic_mean": float(e_mag.mean().item()),
+        "E_mag_over_elec_ratio": float(e_mag.mean().item() / max(e_elec.mean().item(), 1e-15)),
+        "C_temp": c_temp,
+        "C_spat": c_spat,
+        "C_temp_d2_r1_to_rm1": c_temp_d2,
+        "C_spat_d2_r1_to_rm1": c_spat_d2,
+    }
+
+
+@torch.no_grad()
+def measure_bianchi_collar_ratio_4d(
+    u: torch.Tensor,
+    min_center_defect: float = 1e-4,
+) -> dict[str, float]:
+    """
+    Directly measures the 21-plaquette 4D 3-cube non-Abelian Bianchi collar ratio
+      R_collar(x, mu, nu) = (E_center + sum_{4 cubes, 5 faces} E_face) / E_center
+    using the exact chordal/Wilson plaquette energy E_p = 6 * (1 - chi_3(U_p)) = ||U_p - I||_F^2.
+    By Milestone F11 Theorem 1 (4D Bianchi lasso + Cauchy-Schwarz), every plaquette in every
+    SU(3) configuration obeys R_collar >= 9/5 = 1.80 unconditionally.
+    """
+    L = int(u.shape[0])
+    # Compute exact float64 chordal plaquette energies E_{mu,nu}(x) for all 6 planes (1.28 MB each at 20^4)
+    e_plane: dict[tuple[int, int], torch.Tensor] = {}
+    for mu in range(4):
+        u_mu = _reunitarize_su3_gram_schmidt_4d(u[..., mu, :, :].to(torch.complex128))
+        for nu in range(mu + 1, 4):
+            u_nu = _reunitarize_su3_gram_schmidt_4d(u[..., nu, :, :].to(torch.complex128))
+            plaq = (
+                u_mu
+                @ torch.roll(u_nu, shifts=-1, dims=mu)
+                @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ u_nu.conj().transpose(-1, -2)
+            )
+            chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+            e_plane[(mu, nu)] = (6.0 * (1.0 - chi3)).clamp(min=0.0)
+            del plaq, chi3, u_nu
+        del u_mu
+
+    def _get_e(a: int, b: int) -> torch.Tensor:
+        return e_plane[(a, b)] if a < b else e_plane[(b, a)]
+
+    min_ratio = float("inf")
+    sum_ratio = 0.0
+    count_valid = 0
+    for mu in range(4):
+        for nu in range(mu + 1, 4):
+            e0 = e_plane[(mu, nu)]
+            collar_sum = e0.clone()
+            other_dirs = [rho for rho in range(4) if rho != mu and rho != nu]
+            for rho in other_dirs:
+                # Positive 3-cube in +rho direction: 5 other faces
+                collar_sum.add_(torch.roll(e0, shifts=-1, dims=rho))
+                e_mr = _get_e(mu, rho)
+                e_nr = _get_e(nu, rho)
+                collar_sum.add_(e_mr)
+                collar_sum.add_(torch.roll(e_mr, shifts=-1, dims=nu))
+                collar_sum.add_(e_nr)
+                collar_sum.add_(torch.roll(e_nr, shifts=-1, dims=mu))
+                # Negative 3-cube in -rho direction: 5 other faces
+                collar_sum.add_(torch.roll(e0, shifts=1, dims=rho))
+                e_mr_m = torch.roll(e_mr, shifts=1, dims=rho)
+                e_nr_m = torch.roll(e_nr, shifts=1, dims=rho)
+                collar_sum.add_(e_mr_m)
+                collar_sum.add_(torch.roll(e_mr_m, shifts=-1, dims=nu))
+                collar_sum.add_(e_nr_m)
+                collar_sum.add_(torch.roll(e_nr_m, shifts=-1, dims=mu))
+            mask = e0 > (6.0 * float(min_center_defect))
+            if bool(mask.any().item()):
+                ratios = collar_sum[mask] / e0[mask]
+                loc_min = float(ratios.min().item())
+                if loc_min < min_ratio:
+                    min_ratio = loc_min
+                sum_ratio += float(ratios.sum().item())
+                count_valid += int(ratios.numel())
+    return {
+        "min_collar_ratio": min_ratio if count_valid > 0 else 0.0,
+        "mean_collar_ratio": (sum_ratio / float(count_valid)) if count_valid > 0 else 0.0,
+        "valid_plaquettes": float(count_valid),
+        "theoretical_bianchi_floor": 1.8,
+        "above_9_over_5_floor": bool(count_valid > 0 and min_ratio >= 1.8 - 1e-12),
+    }
+
+
+@torch.no_grad()
 def _advance_su3_hb_or_cycles_4d(
     u: torch.Tensor,
     beta: float,
