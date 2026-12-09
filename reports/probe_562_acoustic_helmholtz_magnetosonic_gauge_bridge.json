@@ -1,0 +1,84 @@
+{
+  "probe_id": "probe_562_acoustic_helmholtz_magnetosonic_gauge_bridge",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool",
+  "helmholtz_3d_fft_32_3": {
+    "completeness_err": 4.47545209131181e-16,
+    "orthogonality_err": 1.5454757509823781e-15,
+    "curl_kills_sound_err": 8.95090418262362e-16,
+    "div_kills_transverse_err": 2.4582102826059023e-15,
+    "parseval_rel_err": 1.4754928001680363e-16,
+    "isotropic_energy_ratio_perp_over_par": 1.99666
+  },
+  "acoustic_em_isomorphism": {
+    "c_s_air_m_per_s": 343.265,
+    "Z_ac_air_Pa_s_per_m": 413.325,
+    "c_vacuum_m_per_s": 299792458.082,
+    "Z_0_vacuum_ohm": 376.73031,
+    "isomorphism_rel_err": 1.5088623562834951e-16
+  },
+  "magnetosonic_2x2_sweep": [
+    {
+      "theta_deg": 0,
+      "v_slow_sq": 1.0,
+      "v_fast_sq": 2.25,
+      "analytic_err": 0.0,
+      "vieta_sum_err": 0.0,
+      "vieta_prod_err": 0.0
+    },
+    {
+      "theta_deg": 30,
+      "v_slow_sq": 0.64871879,
+      "v_fast_sq": 2.60128121,
+      "analytic_err": 1.1102230246251565e-16,
+      "vieta_sum_err": 0.0,
+      "vieta_prod_err": 2.220446049250313e-16
+    },
+    {
+      "theta_deg": 45,
+      "v_slow_sq": 0.39389277,
+      "v_fast_sq": 2.85610723,
+      "analytic_err": 2.220446049250313e-16,
+      "vieta_sum_err": 0.0,
+      "vieta_prod_err": 6.661338147750939e-16
+    },
+    {
+      "theta_deg": 60,
+      "v_slow_sq": 0.18342968,
+      "v_fast_sq": 3.06657032,
+      "analytic_err": 1.1102230246251565e-16,
+      "vieta_sum_err": 0.0,
+      "vieta_prod_err": 1.1102230246251565e-16
+    },
+    {
+      "theta_deg": 90,
+      "v_slow_sq": 0.0,
+      "v_fast_sq": 3.25,
+      "analytic_err": 0.0,
+      "vieta_sum_err": 0.0,
+      "vieta_prod_err": 8.436148777472949e-33
+    }
+  ],
+  "waveguide_vs_probe561_bridge": {
+    "pipe_radius_m": 0.05,
+    "cutoff_freq_hz": 2011.76,
+    "evanescent_xi0_m": 0.027156,
+    "subgap_amplitude_at_5xi": 0.006738,
+    "linked_probe_561_sha256": "5a7289ca562ef922886556309e42c186e28473d7505402b7037441393974c13a",
+    "linked_probe_561_20_4_bare_bianchi_min": 6.220312
+  },
+  "all_checks_pass": true,
+  "epistemic_lock": {
+    "WitnessBoundSUN3Tier2HorizonLock": [
+      true,
+      false,
+      false
+    ],
+    "WitnessBoundNavierStokesTier2HorizonLock": [
+      true,
+      false,
+      false
+    ]
+  },
+  "sha256_certificate": "c71e5fa1e36e05f8c7f2e303a3624f6e93e50f38f4cc035cc33ab09cf8b064b7"
+}
