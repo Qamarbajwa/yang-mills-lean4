@@ -3085,6 +3085,65 @@ def test_134_milestone_f9_jackknife_madras_sokal_and_gram_schmidt_unitarity_4d()
     assert _max_unitarity_err_4d(u64) < 1e-13
 
 
+def test_135_milestone_f10_low_vram_4d_flow_deser_dilation_and_haar_ball_4d() -> None:
+    """
+    Test 135 (Milestone F10 — Catches A/B/C & Low-VRAM 4D Flow):
+    1. Verifies exact algebraic equivalence (< 1e-13 in complex128, < 1e-5 in complex64) between
+       `apply_4d_isotropic_rk3_wilson_flow_step_low_vram_4d` and `apply_4d_isotropic_rk3_wilson_flow_step_4d`.
+    2. Verifies Catch C concrete non-Abelian su(3) field-dilation curvature covariance
+       F_{ij}[A^{(lam)}](x) = lam^2 F_{ij}[A](lam x) to machine precision (< 1e-13).
+    3. Verifies Catch B plaquette defect fraction monotonicity and MIT Bag equilibrium minimum.
+    """
+    from ymmg.su3_lattice_4d import (
+        _thermalize_su3_hb_or_4d,
+        apply_4d_isotropic_rk3_wilson_flow_step_4d,
+        apply_4d_isotropic_rk3_wilson_flow_step_low_vram_4d,
+        measure_plaquette_defect_fraction_4d,
+    )
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    gen = torch.Generator(device=device).manual_seed(135560)
+    u = _thermalize_su3_hb_or_4d(
+        6, 6.00, init="hot", n_compound_steps=4, n_or_per_hb=4, device=device, gen=gen
+    )
+    u64 = u.to(torch.complex128)
+    u_ref64 = apply_4d_isotropic_rk3_wilson_flow_step_4d(u64, 0.03)
+    u_low64 = apply_4d_isotropic_rk3_wilson_flow_step_low_vram_4d(u64, 0.03)
+    assert float((u_ref64 - u_low64).abs().max().item()) < 1e-13
+
+    u32 = u.to(torch.complex64)
+    u_ref32 = apply_4d_isotropic_rk3_wilson_flow_step_4d(u32, 0.03)
+    u_low32 = apply_4d_isotropic_rk3_wilson_flow_step_low_vram_4d(u32, 0.03)
+    assert float((u_ref32 - u_low32).abs().max().item()) < 1e-5
+
+    # Catch B: plaquette defect fraction strictly non-increasing in kappa
+    def_stats = measure_plaquette_defect_fraction_4d(u64, kappa_grid=(0.5, 1.5, 2.5, 3.5))
+    assert 0.0 < def_stats["mean_defect"] < 1.5
+    fracs = [def_stats["exceed_fraction_by_kappa"][f"kappa_{k:.2f}"] for k in (0.5, 1.5, 2.5, 3.5)]
+    assert fracs[0] >= fracs[1] >= fracs[2] >= fracs[3] >= 0.0
+
+    # Catch C: exact non-Abelian su(3) field-dilation curvature covariance F^{(lam)} = lam^2 F
+    g_c = 1.25
+    lam = 1.73
+    a_i = torch.complex(torch.randn(3, 3, dtype=torch.float64), torch.randn(3, 3, dtype=torch.float64))
+    a_j = torch.complex(torch.randn(3, 3, dtype=torch.float64), torch.randn(3, 3, dtype=torch.float64))
+    da_ij = torch.complex(torch.randn(3, 3, dtype=torch.float64), torch.randn(3, 3, dtype=torch.float64))
+    da_ji = torch.complex(torch.randn(3, 3, dtype=torch.float64), torch.randn(3, 3, dtype=torch.float64))
+    f_orig = da_ij - da_ji - 1j * g_c * (a_i @ a_j - a_j @ a_i)
+    f_dil = (lam ** 2) * da_ij - (lam ** 2) * da_ji - 1j * g_c * ((lam * a_i) @ (lam * a_j) - (lam * a_j) @ (lam * a_i))
+    assert float((f_dil - (lam ** 2) * f_orig).abs().max().item()) < 1e-13
+
+    # MIT Bag virial minimum check
+    c_val, b_val = 2.4, 0.18
+    r_star = (c_val / (4.0 * math.pi * b_val)) ** 0.25
+    e_star = c_val / r_star + (4.0 * math.pi / 3.0) * b_val * (r_star ** 3)
+    for r_test in (0.5 * r_star, 0.9 * r_star, 1.1 * r_star, 2.0 * r_star):
+        e_test = c_val / r_test + (4.0 * math.pi / 3.0) * b_val * (r_test ** 3)
+        assert e_test > e_star
+    assert abs((c_val / r_star) - 3.0 * ((4.0 * math.pi / 3.0) * b_val * (r_star ** 3))) < 1e-12
+
+
+
 
 
 

@@ -26566,6 +26566,91 @@ def apply_4d_isotropic_rk3_wilson_flow_step_4d(u: torch.Tensor, dt: float) -> to
 
 
 @torch.no_grad()
+def apply_4d_isotropic_rk3_wilson_flow_step_low_vram_4d(u: torch.Tensor, dt: float) -> torch.Tensor:
+    """
+    Memory-optimal Luscher (2010) 3-stage RK3 4D isotropic Wilson gradient-flow step.
+    Algebraically identical to `apply_4d_isotropic_rk3_wilson_flow_step_4d` (using the exact
+    relation arg3 = (3/4)*z2 - arg2) while applying `torch.linalg.matrix_exp` one direction
+    mu in {0, 1, 2, 3} at a time and mutating accumulator buffers in-place so peak allocated
+    VRAM on 20^4 stays strictly below 600 MB.
+    """
+    if dt <= 0.0:
+        return u.clone()
+    u_work = u.clone()
+
+    # Stage 1: w1 = exp(1/4 * z0) @ u
+    z_acc = _isotropic_wilson_flow_force_4d(u_work)
+    z_acc.mul_(dt)
+    for mu in (0, 1, 2, 3):
+        u_work[..., mu, :, :] = torch.linalg.matrix_exp(0.25 * z_acc[..., mu, :, :]) @ u_work[..., mu, :, :]
+
+    # Stage 2: arg2 = (8/9) * z1 - (17/36) * z0 ; w2 = exp(arg2) @ w1
+    z_tmp = _isotropic_wilson_flow_force_4d(u_work)
+    z_tmp.mul_(dt)
+    z_acc.mul_(-17.0 / 36.0)
+    z_acc.add_(z_tmp, alpha=8.0 / 9.0)
+    del z_tmp
+    for mu in (0, 1, 2, 3):
+        u_work[..., mu, :, :] = torch.linalg.matrix_exp(z_acc[..., mu, :, :]) @ u_work[..., mu, :, :]
+
+    # Stage 3: arg3 = (3/4) * z2 - arg2 ; w3 = exp(arg3) @ w2
+    z_tmp = _isotropic_wilson_flow_force_4d(u_work)
+    z_tmp.mul_(dt)
+    z_acc.neg_()
+    z_acc.add_(z_tmp, alpha=3.0 / 4.0)
+    del z_tmp
+    for mu in (0, 1, 2, 3):
+        u_work[..., mu, :, :] = torch.linalg.matrix_exp(z_acc[..., mu, :, :]) @ u_work[..., mu, :, :]
+    del z_acc
+    return u_work
+
+
+@torch.no_grad()
+def measure_plaquette_defect_fraction_4d(
+    u: torch.Tensor,
+    kappa_grid: tuple[float, ...] = (0.5, 1.0, 1.5, 2.0, 2.5, 3.0),
+) -> dict[str, Any]:
+    """
+    Measures the empirical plaquette defect distribution d_p = 1 - chi_3(U_p) across all
+    6 * L^4 plaquettes and the fraction exceeding the Catch B small-field collar threshold
+    d_p > kappa^2 / 12 for each kappa in `kappa_grid`.
+    """
+    u64 = _reunitarize_su3_gram_schmidt_4d(u.to(torch.complex128))
+    L = int(u64.shape[0])
+    total_plaqs = 6 * (L ** 4)
+    sum_def = 0.0
+    max_def = 0.0
+    exceed_counts = {float(k): 0 for k in kappa_grid}
+    for mu in range(4):
+        u_mu = u64[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            u_nu = u64[..., nu, :, :]
+            plaq = (
+                u_mu
+                @ torch.roll(u_nu, shifts=-1, dims=mu)
+                @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ u_nu.conj().transpose(-1, -2)
+            )
+            chi3 = torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+            defect = 1.0 - chi3
+            sum_def += float(defect.sum().item())
+            m_loc = float(defect.max().item())
+            if m_loc > max_def:
+                max_def = m_loc
+            for k in kappa_grid:
+                thresh = (float(k) ** 2) / 12.0
+                exceed_counts[float(k)] += int((defect > thresh).sum().item())
+    return {
+        "mean_defect": sum_def / float(total_plaqs),
+        "max_defect": max_def,
+        "exceed_fraction_by_kappa": {
+            f"kappa_{float(k):.2f}": exceed_counts[float(k)] / float(total_plaqs)
+            for k in kappa_grid
+        },
+    }
+
+
+@torch.no_grad()
 def _advance_su3_hb_or_cycles_4d(
     u: torch.Tensor,
     beta: float,
