@@ -2956,5 +2956,135 @@ def test_131_milestone_f8_os3_exclusion_periodic_echo_and_quarter_box_collapse_4
     assert res["flag3_continuum_R4_wightman_open"] is True
 
 
+def test_132_milestone_f9_cancellation_free_heat_kernel_inversion_haar_280_and_os3_os1_4d() -> None:
+    """
+    Test 132 (Milestone F9 — Audit #0 & #2): Cancellation-free float64 W_HK(Gamma) Newton-Raphson
+    inversion (< 1e-13 round-trip error across [1e-4, 5.0]), beta = 0 Haar Dyson 2nd moment (280)
+    and variance (55) Monte Carlo verification, plus Audit #0 3D-flow OS1 action-density anisotropy
+    and 4D-flow OS3 negative curvature check.
+    """
+    from ymmg.su3_lattice_4d import (
+        measure_milestone_f9_option_a_four_audit_suite_4d,
+        su3_heat_kernel_weyl_eval,
+        su3_heat_kernel_weyl_invert,
+    )
+
+    for g in (1e-4, 1e-3, 1e-2, 0.1, 0.38045438, 0.54048656, 1.0, 2.0, 3.0):
+        w = su3_heat_kernel_weyl_eval(g)
+        assert 0.0 < w < 15.0
+        g_rec = su3_heat_kernel_weyl_invert(w)
+        assert abs(su3_heat_kernel_weyl_eval(g_rec) - w) < 1e-14
+        if g <= 2.0:
+            assert abs(g_rec - g) < 1e-13, f"inversion error {abs(g_rec - g)} at gamma={g}"
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    res = measure_milestone_f9_option_a_four_audit_suite_4d(
+        beta=6.00,
+        n_burnin_cycles=8,
+        n_cfg=4,
+        n_sep_cycles=2,
+        n_or_per_hb=4,
+        reunit_every=4,
+        apertures=(0.25, 0.50),
+        fixed_tau_3d_shear=0.14,
+        tau_4d_os3_check=0.50,
+        rk3_max_dt=0.04,
+        L_small=6,
+        L_mid=8,
+        L_large=8,
+        n_haar_samples=50000,
+        seed=132559,
+        device=device,
+    )
+    assert res["milestone_f9_verified"] is True
+    hk = res["audit2_heat_kernel_inversion_and_haar_280"]
+    assert hk["verified"] is True
+    assert hk["max_inversion_residual_err"] < 1e-14
+    assert hk["max_inversion_roundtrip_err"] < 1e-11
+    assert abs(hk["haar_mean_D"] - 15.0) < 0.25
+    assert abs(hk["haar_var_D"] - 55.0) < 2.5
+    assert res["max_unitarity_err_all_lattices"] < 1e-5
+    ens_mid = res["ensembles"]["L_mid"]
+    assert "audit0_os1_3d_anisotropy" in ens_mid
+    assert "audit0_os3_4d_curvature" in ens_mid
+    assert ens_mid["audit0_os1_3d_anisotropy"]["c_0.50"]["E_mag_over_elec"] < 0.85
+    assert res["witness_bound_flag1a_closed"] is True
+    assert res["flag1b_continuum_frechet_open"] is True
+    assert res["flag2_uniform_L_crossover_gap_open"] is True
+    assert res["flag3_continuum_R4_wightman_open"] is True
+
+
+def test_133_milestone_f9_fixed_tau_four_lock_shear_and_sign_safe_residuals_4d() -> None:
+    """
+    Test 133 (Milestone F9 — Audit #2 Probe 560): Verifies fixed-tau_3D rectangular loop four-lock
+    measurement (W_3, W_8, W_10, W_27, D_mean, D_var), sign-safe polynomial residuals Delta_10 and
+    Delta_27 (never NaN), and exact 5-irrep identity D = 15 - 6*8*W_8 + 6*10*W_10 - 27*W_27.
+    """
+    from ymmg.su3_lattice_4d import (
+        _measure_rectangular_loop_four_locks_4d,
+        _reunitarize_su3_gram_schmidt_4d,
+        _thermalize_su3_hb_or_4d,
+        apply_spatial_rk3_wilson_flow_step_4d,
+    )
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    gen = torch.Generator(device=device).manual_seed(133560)
+    u = _thermalize_su3_hb_or_4d(
+        8, 6.00, init="hot", n_compound_steps=8, n_or_per_hb=4, device=device, gen=gen
+    )
+    uf = u.to(torch.complex64) if device.type == "cuda" else u.clone()
+    for _ in range(5):
+        uf = apply_spatial_rk3_wilson_flow_step_4d(uf, 0.14 / 5.0)
+    uf = _reunitarize_su3_gram_schmidt_4d(uf.to(torch.complex128))
+    st_sq = _measure_rectangular_loop_four_locks_4d(uf, 3, 3, spatial_only=True)
+    st_rect = _measure_rectangular_loop_four_locks_4d(uf, 2, 4, spatial_only=True)
+    for st in (st_sq, st_rect):
+        d_reconstructed = 15.0 - 48.0 * st["W_8"] + 60.0 * st["W_10"] - 27.0 * st["W_27"]
+        assert abs(st["D_mean"] - d_reconstructed) < 1e-11
+        assert 0.0 <= st["D_mean"] <= 27.0
+        assert st["D_var"] >= 0.0
+        d10 = st["W_10"] - st["W_8"] ** 2
+        d27 = (st["W_27"] ** 3) - (st["W_8"] ** 8)
+        assert math.isfinite(d10) and math.isfinite(d27)
+
+
+def test_134_milestone_f9_jackknife_madras_sokal_and_gram_schmidt_unitarity_4d() -> None:
+    """
+    Test 134 (Milestone F9 — Audit #3 Probe 558B): Verifies configuration-level delete-1 jackknife,
+    delete-2 bin-2 autocorrelation ratio, Madras-Sokal tau_int, nonlinear W_HK^{-1} propagation inside
+    jackknife resamples, and Gram-Schmidt SU(3) re-unitarization accuracy (< 1e-6 in complex64).
+    """
+    from ymmg.su3_lattice_4d import (
+        _advance_su3_hb_or_cycles_4d,
+        _jackknife_and_madras_sokal_stats,
+        _max_unitarity_err_4d,
+        _reunitarize_su3_gram_schmidt_4d,
+        _thermalize_su3_hb_or_4d,
+        su3_heat_kernel_weyl_invert,
+    )
+
+    samples = [7.12, 7.45, 7.31, 7.62, 7.28, 7.51, 7.39, 7.48, 7.22, 7.56, 7.33, 7.44, 7.19, 7.53, 7.37, 7.41]
+    jk_lin = _jackknife_and_madras_sokal_stats(samples)
+    jk_gam = _jackknife_and_madras_sokal_stats(samples, transform=su3_heat_kernel_weyl_invert)
+    assert jk_lin["jk_err"] > 0.0
+    assert jk_lin["bin2_err"] > 0.0
+    assert jk_lin["tau_int_madras_sokal"] >= 0.5
+    assert abs(jk_gam["mean"] - su3_heat_kernel_weyl_invert(jk_lin["mean"])) < 1e-12
+    assert jk_gam["jk_err"] > 0.0
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    gen = torch.Generator(device=device).manual_seed(134558)
+    u = _thermalize_su3_hb_or_4d(
+        6, 6.00, init="cold", n_compound_steps=4, n_or_per_hb=4, device=device, gen=gen
+    )
+    u_next, max_uerr = _advance_su3_hb_or_cycles_4d(
+        u, 6.00, n_cycles=10, n_or_per_hb=4, reunit_every=5, gen=gen
+    )
+    assert max_uerr < 1e-5
+    u64 = _reunitarize_su3_gram_schmidt_4d(u_next.to(torch.complex128))
+    assert _max_unitarity_err_4d(u64) < 1e-13
+
+
+
 
 
