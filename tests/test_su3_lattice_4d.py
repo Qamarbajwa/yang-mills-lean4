@@ -3330,6 +3330,46 @@ def test_140_milestone_f19_normalized_mcrg_and_domain_guards_4d() -> None:
     assert res["checks"]["confinement_guard_triggered_ok"] is True
 
 
+def test_141_milestone_f20_log_diffusion_mcrg_and_jackknife_4d() -> None:
+    """
+    Test 141 (Milestone F20 — Ceiling-Free Logarithmic Group-Diffusion MCRG & Joint Jackknife):
+    Verifies on L_fine = 8 vs L_coarse = 4 that:
+    1. Unequal linear Haar ceilings satisfy r_fine < r_coarse and trigger the cross-ceiling guard
+       cleanly in strong coupling (beta = 5.50).
+    2. Compact log-diffusion depth Gamma_tilde_k = -ln(P_k) / c_1^(k) stays ceiling-free with
+       strictly negative weak-coupling SU(3) RG drift (delta_beta_log_jk < 0) and collapsed 4D U(1) ratio.
+    3. Quenouille-Tukey delete-1 jackknife removes finite-sample Jensen convexity bias and logs
+       raw per-configuration 8^4 + 16^4/4^4 arrays with < 600 MB VRAM.
+    """
+    from ymmg.su3_lattice_4d import run_probe_567_milestone_f20_log_diffusion_mcrg_4d
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    res = run_probe_567_milestone_f20_log_diffusion_mcrg_4d(
+        L_fine=8,
+        L_coarse=4,
+        cal_betas_su3=(5.00, 5.70, 6.00, 7.50, 9.00, 11.00, 13.00),
+        cal_betas_u1=(2.50, 4.00, 6.00, 9.00, 12.00, 15.00),
+        probe_betas_su3=(5.50, 6.00, 9.00, 12.00),
+        probe_betas_u1=(4.00, 6.00, 12.00),
+        n_therm_su3=8,
+        n_cfg_su3_base=4,
+        n_cfg_su3_weak=6,
+        n_sep_su3=1,
+        n_therm_u1=18,
+        n_cfg_u1=6,
+        n_sep_u1=2,
+        device=device,
+    )
+    assert res["all_checks_pass"] is True
+    assert res["vram_under_600mb"] is True
+    assert res["checks"]["u1_collapsed_ok"] is True
+    assert res["checks"]["ceiling_guard_ok"] is True
+    assert res["checks"]["log_negative_drift_ok"] is True
+    assert res["checks"]["weak_jk_ok"] is True
+    assert res["checks"]["qt_bias_ok"] is True
+
+
+
 
 
 

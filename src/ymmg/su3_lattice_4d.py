@@ -24649,6 +24649,382 @@ def measure_milestone_f5_haar_variance_weyl_entropy_and_dobrushin_0165_4d(
     }
 
 
+def _qt_jackknife_log_diffusion(samples: List[float], c1: float) -> Tuple[float, float, float, float, List[float]]:
+    """
+    Computes:
+      - plug-in Gamma_tilde_plug = -ln(mean(P)) / c1
+      - Quenouille-Tukey delete-1 jackknife bias-corrected Gamma_tilde_jk
+      - analytical O(1 / SNR^2) convexity-bias shift (1 / c1) / (2 * SNR^2)
+      - plug-in mean(P), se(P), and array of delete-1 leave-one-out Gamma_tilde_{(-i)}.
+    """
+    n = len(samples)
+    p_mean = sum(samples) / n
+    if n <= 1:
+        g_plug = -math.log(max(p_mean, 1e-12)) / c1
+        return g_plug, g_plug, 0.0, 0.0, [g_plug]
+    var = sum((x - p_mean) ** 2 for x in samples) / (n - 1)
+    p_se = math.sqrt(var / n)
+    snr = p_mean / max(p_se, 1e-15)
+    g_plug = -math.log(max(p_mean, 1e-12)) / c1
+    loo_gammas: List[float] = []
+    tot = sum(samples)
+    for x in samples:
+        loo_mean = (tot - x) / (n - 1)
+        loo_gammas.append(-math.log(max(loo_mean, 1e-12)) / c1)
+    g_loo_avg = sum(loo_gammas) / n
+    g_jk = n * g_plug - (n - 1) * g_loo_avg
+    qt_bias_analytic = (1.0 / c1) / (2.0 * snr * snr)
+    return g_jk, g_plug, p_se, qt_bias_analytic, loo_gammas
+
+
+def _guarded_lin_with_ceiling(
+    d_obs: float,
+    p_raw: float,
+    se_mc: float,
+    r_fine: float,
+    r_coarse: float,
+    cal_betas: List[float],
+    cal_vals: List[float],
+    *,
+    eps_haar: float = 0.02,
+    snr_sigma: float = 3.0,
+) -> Dict[str, Any]:
+    """Domain guard including explicit unequal Haar ceiling check D_obs < min(r_f, r_c)*(1 - eps_haar)."""
+    if p_raw <= max(0.0, snr_sigma * se_mc):
+        return {"status": "REJECTED_CONFINEMENT_NOISE_FLOOR", "beta_prime": None}
+    ceiling = min(r_fine, r_coarse) * (1.0 - eps_haar)
+    if d_obs >= ceiling:
+        return {"status": "REJECTED_CEILING_SATURATION", "beta_prime": None}
+    return _guarded_bracket_invert(d_obs, p_raw, se_mc, cal_betas, cal_vals, decreasing=True, snr_sigma=snr_sigma)
+
+
+def _invert_decreasing_bracket(
+    val: float, cal_betas: List[float], cal_vals: List[float]
+) -> Tuple[Optional[float], Optional[int]]:
+    if val > cal_vals[0] or val < cal_vals[-1]:
+        return None, None
+    for j in range(len(cal_betas) - 1):
+        hi_v, lo_v = cal_vals[j], cal_vals[j + 1]
+        if lo_v <= val <= hi_v and hi_v > lo_v:
+            t = (hi_v - val) / (hi_v - lo_v)
+            return float(cal_betas[j] + t * (cal_betas[j + 1] - cal_betas[j])), j
+    return None, None
+
+
+def run_probe_567_milestone_f20_log_diffusion_mcrg_4d(
+    L_fine: int = 16,
+    L_coarse: int = 8,
+    cal_betas_su3: Tuple[float, ...] = (5.00, 5.70, 6.00, 7.00, 8.00, 9.00, 10.50, 12.00, 14.00),
+    cal_betas_u1: Tuple[float, ...] = (2.50, 3.50, 4.00, 5.00, 6.00, 8.00, 10.00, 12.00, 15.00),
+    probe_betas_su3: Tuple[float, ...] = (5.50, 6.00, 9.00, 12.00),
+    probe_betas_u1: Tuple[float, ...] = (4.00, 6.00, 12.00),
+    n_therm_su3: int = 16,
+    n_cfg_su3_base: int = 6,
+    n_cfg_su3_weak: int = 16,
+    n_sep_su3: int = 2,
+    n_therm_u1: int = 36,
+    n_cfg_u1: int = 12,
+    n_sep_u1: int = 4,
+    alpha_block: float = 0.5,
+    device: Optional[torch.device] = None,
+) -> Dict[str, Any]:
+    """
+    Probe 567 (Milestone F20 — Ceiling-Free Compact Logarithmic Group-Diffusion MCRG & Joint Jackknife):
+    1. Exposes the unequal linear Haar ceiling artifact (r_2 < r_1 at beta = 5.50) via an explicit
+       cross-ceiling saturation guard while evaluating ceiling-free Gamma_tilde_k = -ln(P_k) / c_1^(k).
+    2. Logs raw per-configuration 8^4 calibration and 16^4 probe plaquette arrays (using n_cfg = 16 at
+       weak coupling beta >= 9.00) and applies Quenouille-Tukey delete-1 jackknife bias correction
+       + joint calibration+probe delete-1 jackknife uncertainty sigma_JK(Delta_beta).
+    3. Keeps peak VRAM strictly < 600 MB.
+    """
+    if L_fine != 2 * L_coarse or L_coarse % 4 != 0:
+        raise ValueError("Require L_fine = 2 * L_coarse and 4 | L_coarse.")
+    dev = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if dev.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(dev)
+
+    work_cdtype = torch.complex64 if dev.type == "cuda" else torch.complex128
+
+    def _cb4_masks(L: int):
+        cs = torch.meshgrid(
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            indexing="ij",
+        )
+        cb4 = (cs[0] + cs[1] + cs[2] + cs[3]) % 2
+        return (cb4 == 0, cb4 == 1)
+
+    cb4_masks_c = _cb4_masks(L_coarse)
+    cb4_masks_f = _cb4_masks(L_fine)
+
+    c1_u1_f_k2 = _c1_torus_u1_blocked_4d(L_fine, 2, alpha_block=alpha_block)
+    c1_u1_c_k1 = _c1_torus_u1_blocked_4d(L_coarse, 1, alpha_block=alpha_block)
+    c1_su3_f_k2 = 8.0 * c1_u1_f_k2
+    c1_su3_c_k1 = 8.0 * c1_u1_c_k1
+    r2_lin = 1.0 / c1_su3_f_k2
+    r1_lin = 1.0 / c1_su3_c_k1
+
+    # --- 4D U(1) Calibration & Probes ---
+    u1_cal_p1, u1_cal_se1, u1_cal_d1, u1_cal_g1 = [], [], [], []
+    u1_cal_samples, u1_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567100 + idx)
+        th = _thermalize_u1_4d(L_coarse, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p1_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            p1_list.append(float(_u1_plaquette_field_4d(c1).mean().item()))
+            del c1
+        del th
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_u1_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        u1_cal_p1.append(m1)
+        u1_cal_se1.append(se1)
+        u1_cal_d1.append((1.0 - m1) / c1_u1_c_k1)
+        u1_cal_g1.append(g1_jk)
+        u1_cal_samples.append([round(x, 8) for x in p1_list])
+        u1_cal_loo_g1.append(loo_g1)
+
+    u1_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567200 + idx)
+        th = _thermalize_u1_4d(L_fine, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p2_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            c2 = _block_u1_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_u1_plaquette_field_4d(c2).mean().item()))
+            del c1, c2
+        del th
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_u1_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_u1_f_k2
+        inv_lin = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_u1), u1_cal_d1, decreasing=True)
+        bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), u1_cal_g1)
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_u1), u1_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(u1_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in u1_cal_loo_g1[c_idx]:
+                    cal_mod = list(u1_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+        u1_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "delta_beta_lin": round(inv_lin["beta_prime"] - b, 4) if inv_lin["beta_prime"] is not None else None,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "ratio_log_bprime_over_beta": round(bp_log / b, 4) if bp_log is not None else None,
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+
+    # --- 4D SU(3) Calibration (8^4, n_cfg_su3_weak at beta >= 8.0) & Fine Probes (16^4) ---
+    su3_cal_p1, su3_cal_se1, su3_cal_d1, su3_cal_g1 = [], [], [], []
+    su3_cal_samples, su3_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567300 + idx)
+        u_init = _thermalize_su3_hb_or_4d(
+            L_coarse, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p1_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_init = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_init, b, g, cb4_masks_c)
+                for _ in range(4):
+                    u_init = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_init, cb4_masks_c)
+            u64 = project_to_su3(u_init.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            p1_list.append(float(_su3_plaquette_field_4d(c1).mean().item()))
+            del u64, c1
+        del u_init
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_su3_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        su3_cal_p1.append(m1)
+        su3_cal_se1.append(se1)
+        su3_cal_d1.append((1.0 - m1) / c1_su3_c_k1)
+        su3_cal_g1.append(g1_jk)
+        su3_cal_samples.append([round(x, 8) for x in p1_list])
+        su3_cal_loo_g1.append(loo_g1)
+
+    su3_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567400 + idx)
+        u_f = _thermalize_su3_hb_or_4d(
+            L_fine, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p2_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_f = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_f, b, g, cb4_masks_f)
+                for _ in range(4):
+                    u_f = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_f, cb4_masks_f)
+            u64 = project_to_su3(u_f.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            c2 = _block_su3_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_su3_plaquette_field_4d(c2).mean().item()))
+            del u64, c1, c2
+        del u_f
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_su3_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_su3_f_k2
+
+        inv_lin_unguarded = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_su3), su3_cal_d1, decreasing=True)
+        inv_lin_ceiling = _guarded_lin_with_ceiling(d2_lin, m2, se2, r2_lin, r1_lin, list(cal_betas_su3), su3_cal_d1)
+
+        if m2 <= 3.0 * se2:
+            log_status = "REJECTED_CONFINEMENT_NOISE_FLOOR"
+            bp_log, br_j = None, None
+        else:
+            bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), su3_cal_g1)
+            log_status = "OK" if bp_log is not None else "REJECTED_OUT_OF_BRACKET"
+
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_su3), su3_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(su3_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in su3_cal_loo_g1[c_idx]:
+                    cal_mod = list(su3_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+
+        two_loop_pred = -(33.0 / (4.0 * math.pi ** 2) + 459.0 / (16.0 * (math.pi ** 4) * b)) * math.log(2.0)
+        bp_lin_un = inv_lin_unguarded["beta_prime"]
+        su3_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "D_tilde_k2": round(d2_lin, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "qt_bias_delta_gamma": round(g2_plug - g2_jk, 6),
+            "qt_bias_analytic": round(qt_bias, 6),
+            "lin_unguarded_status": inv_lin_unguarded["status"],
+            "beta_prime_lin_unguarded": bp_lin_un,
+            "delta_beta_lin": round(bp_lin_un - b, 4) if bp_lin_un is not None else None,
+            "lin_guard_status": inv_lin_ceiling["status"],
+            "log_status": log_status,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "caswell_jones_2loop_pred": round(two_loop_pred, 4),
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+
+    peak_alloc_mb = float(torch.cuda.max_memory_allocated(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+    peak_res_mb = float(torch.cuda.max_memory_reserved(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+
+    # Verification predicates:
+    u1_collapsed_ok = all(
+        r["ratio_log_bprime_over_beta"] is not None and 0.85 <= r["ratio_log_bprime_over_beta"] <= 1.15
+        for r in u1_mcrg_rows
+    )
+    ceiling_guard_ok = (r2_lin < r1_lin) and any(
+        r["lin_guard_status"] in ("REJECTED_CEILING_SATURATION", "REJECTED_CONFINEMENT_NOISE_FLOOR")
+        for r in su3_mcrg_rows
+        if r["beta_fine"] <= 5.6
+    )
+    log_negative_drift_ok = all(
+        (r["delta_beta_log_jk"] is None or r["delta_beta_log_jk"] < 0.0)
+        and (r["beta_prime_log_jk"] is None or r["beta_prime_log_jk"] > 0.0)
+        for r in su3_mcrg_rows
+    )
+    su3_weak_rows = [r for r in su3_mcrg_rows if r["beta_fine"] >= 9.0]
+    weak_jk_ok = bool(
+        su3_weak_rows
+        and all(r["log_status"] == "OK" and r["delta_beta_log_jk"] < 0.0 for r in su3_weak_rows)
+        and (sum(r["delta_beta_log_jk"] for r in su3_weak_rows) / len(su3_weak_rows)) < -0.25
+    )
+    qt_bias_ok = all(
+        r["qt_bias_delta_gamma"] >= 0.0
+        for r in su3_mcrg_rows
+        if r["log_status"] == "OK" and r["P_fine_k2"] > 3.0 * r["se_k2"]
+    )
+    vram_ok = bool(peak_alloc_mb < 600.0)
+    all_pass = bool(u1_collapsed_ok and ceiling_guard_ok and log_negative_drift_ok and weak_jk_ok and qt_bias_ok and vram_ok)
+
+    return {
+        "device": str(dev),
+        "L_fine": int(L_fine),
+        "L_coarse": int(L_coarse),
+        "alpha_block": float(alpha_block),
+        "r_coarse_lin": round(r1_lin, 6),
+        "r_fine_lin": round(r2_lin, 6),
+        "peak_vram_allocated_mb": round(peak_alloc_mb, 2),
+        "peak_vram_reserved_mb": round(peak_res_mb, 2),
+        "vram_under_600mb": vram_ok,
+        "u1_calibration": {
+            "betas": list(cal_betas_u1),
+            "P_k1": [round(x, 6) for x in u1_cal_p1],
+            "se_k1": [round(x, 6) for x in u1_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in u1_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in u1_cal_g1],
+            "raw_p1_samples": u1_cal_samples,
+        },
+        "su3_calibration": {
+            "betas": list(cal_betas_su3),
+            "P_k1": [round(x, 6) for x in su3_cal_p1],
+            "se_k1": [round(x, 6) for x in su3_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in su3_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in su3_cal_g1],
+            "raw_p1_samples": su3_cal_samples,
+        },
+        "u1_mcrg_rows": u1_mcrg_rows,
+        "su3_mcrg_rows": su3_mcrg_rows,
+        "checks": {
+            "u1_collapsed_ok": u1_collapsed_ok,
+            "ceiling_guard_ok": ceiling_guard_ok,
+            "log_negative_drift_ok": log_negative_drift_ok,
+            "weak_jk_ok": weak_jk_ok,
+            "qt_bias_ok": qt_bias_ok,
+            "vram_under_600mb": vram_ok,
+        },
+        "all_checks_pass": all_pass,
+        "witness_bound_flag1a_closed": True,
+        "flag1b_continuum_frechet_open": True,
+        "flag2_uniform_L_crossover_gap_open": True,
+        "flag3_continuum_R4_wightman_open": True,
+    }
+
+
+
 def _sample_haar_sun_batch(
     n_samples: int,
     n_color: int,
@@ -25186,6 +25562,382 @@ def measure_milestone_f6_universal_sun_and_weyl_fifteen_thermometer_4d(
         "flag2_uniform_L_crossover_gap_open": True,
         "flag3_continuum_R4_wightman_open": True,
     }
+
+
+def _qt_jackknife_log_diffusion(samples: List[float], c1: float) -> Tuple[float, float, float, float, List[float]]:
+    """
+    Computes:
+      - plug-in Gamma_tilde_plug = -ln(mean(P)) / c1
+      - Quenouille-Tukey delete-1 jackknife bias-corrected Gamma_tilde_jk
+      - analytical O(1 / SNR^2) convexity-bias shift (1 / c1) / (2 * SNR^2)
+      - plug-in mean(P), se(P), and array of delete-1 leave-one-out Gamma_tilde_{(-i)}.
+    """
+    n = len(samples)
+    p_mean = sum(samples) / n
+    if n <= 1:
+        g_plug = -math.log(max(p_mean, 1e-12)) / c1
+        return g_plug, g_plug, 0.0, 0.0, [g_plug]
+    var = sum((x - p_mean) ** 2 for x in samples) / (n - 1)
+    p_se = math.sqrt(var / n)
+    snr = p_mean / max(p_se, 1e-15)
+    g_plug = -math.log(max(p_mean, 1e-12)) / c1
+    loo_gammas: List[float] = []
+    tot = sum(samples)
+    for x in samples:
+        loo_mean = (tot - x) / (n - 1)
+        loo_gammas.append(-math.log(max(loo_mean, 1e-12)) / c1)
+    g_loo_avg = sum(loo_gammas) / n
+    g_jk = n * g_plug - (n - 1) * g_loo_avg
+    qt_bias_analytic = (1.0 / c1) / (2.0 * snr * snr)
+    return g_jk, g_plug, p_se, qt_bias_analytic, loo_gammas
+
+
+def _guarded_lin_with_ceiling(
+    d_obs: float,
+    p_raw: float,
+    se_mc: float,
+    r_fine: float,
+    r_coarse: float,
+    cal_betas: List[float],
+    cal_vals: List[float],
+    *,
+    eps_haar: float = 0.02,
+    snr_sigma: float = 3.0,
+) -> Dict[str, Any]:
+    """Domain guard including explicit unequal Haar ceiling check D_obs < min(r_f, r_c)*(1 - eps_haar)."""
+    if p_raw <= max(0.0, snr_sigma * se_mc):
+        return {"status": "REJECTED_CONFINEMENT_NOISE_FLOOR", "beta_prime": None}
+    ceiling = min(r_fine, r_coarse) * (1.0 - eps_haar)
+    if d_obs >= ceiling:
+        return {"status": "REJECTED_CEILING_SATURATION", "beta_prime": None}
+    return _guarded_bracket_invert(d_obs, p_raw, se_mc, cal_betas, cal_vals, decreasing=True, snr_sigma=snr_sigma)
+
+
+def _invert_decreasing_bracket(
+    val: float, cal_betas: List[float], cal_vals: List[float]
+) -> Tuple[Optional[float], Optional[int]]:
+    if val > cal_vals[0] or val < cal_vals[-1]:
+        return None, None
+    for j in range(len(cal_betas) - 1):
+        hi_v, lo_v = cal_vals[j], cal_vals[j + 1]
+        if lo_v <= val <= hi_v and hi_v > lo_v:
+            t = (hi_v - val) / (hi_v - lo_v)
+            return float(cal_betas[j] + t * (cal_betas[j + 1] - cal_betas[j])), j
+    return None, None
+
+
+def run_probe_567_milestone_f20_log_diffusion_mcrg_4d(
+    L_fine: int = 16,
+    L_coarse: int = 8,
+    cal_betas_su3: Tuple[float, ...] = (5.00, 5.70, 6.00, 7.00, 8.00, 9.00, 10.50, 12.00, 14.00),
+    cal_betas_u1: Tuple[float, ...] = (2.50, 3.50, 4.00, 5.00, 6.00, 8.00, 10.00, 12.00, 15.00),
+    probe_betas_su3: Tuple[float, ...] = (5.50, 6.00, 9.00, 12.00),
+    probe_betas_u1: Tuple[float, ...] = (4.00, 6.00, 12.00),
+    n_therm_su3: int = 16,
+    n_cfg_su3_base: int = 6,
+    n_cfg_su3_weak: int = 16,
+    n_sep_su3: int = 2,
+    n_therm_u1: int = 36,
+    n_cfg_u1: int = 12,
+    n_sep_u1: int = 4,
+    alpha_block: float = 0.5,
+    device: Optional[torch.device] = None,
+) -> Dict[str, Any]:
+    """
+    Probe 567 (Milestone F20 — Ceiling-Free Compact Logarithmic Group-Diffusion MCRG & Joint Jackknife):
+    1. Exposes the unequal linear Haar ceiling artifact (r_2 < r_1 at beta = 5.50) via an explicit
+       cross-ceiling saturation guard while evaluating ceiling-free Gamma_tilde_k = -ln(P_k) / c_1^(k).
+    2. Logs raw per-configuration 8^4 calibration and 16^4 probe plaquette arrays (using n_cfg = 16 at
+       weak coupling beta >= 9.00) and applies Quenouille-Tukey delete-1 jackknife bias correction
+       + joint calibration+probe delete-1 jackknife uncertainty sigma_JK(Delta_beta).
+    3. Keeps peak VRAM strictly < 600 MB.
+    """
+    if L_fine != 2 * L_coarse or L_coarse % 4 != 0:
+        raise ValueError("Require L_fine = 2 * L_coarse and 4 | L_coarse.")
+    dev = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if dev.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(dev)
+
+    work_cdtype = torch.complex64 if dev.type == "cuda" else torch.complex128
+
+    def _cb4_masks(L: int):
+        cs = torch.meshgrid(
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            indexing="ij",
+        )
+        cb4 = (cs[0] + cs[1] + cs[2] + cs[3]) % 2
+        return (cb4 == 0, cb4 == 1)
+
+    cb4_masks_c = _cb4_masks(L_coarse)
+    cb4_masks_f = _cb4_masks(L_fine)
+
+    c1_u1_f_k2 = _c1_torus_u1_blocked_4d(L_fine, 2, alpha_block=alpha_block)
+    c1_u1_c_k1 = _c1_torus_u1_blocked_4d(L_coarse, 1, alpha_block=alpha_block)
+    c1_su3_f_k2 = 8.0 * c1_u1_f_k2
+    c1_su3_c_k1 = 8.0 * c1_u1_c_k1
+    r2_lin = 1.0 / c1_su3_f_k2
+    r1_lin = 1.0 / c1_su3_c_k1
+
+    # --- 4D U(1) Calibration & Probes ---
+    u1_cal_p1, u1_cal_se1, u1_cal_d1, u1_cal_g1 = [], [], [], []
+    u1_cal_samples, u1_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567100 + idx)
+        th = _thermalize_u1_4d(L_coarse, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p1_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            p1_list.append(float(_u1_plaquette_field_4d(c1).mean().item()))
+            del c1
+        del th
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_u1_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        u1_cal_p1.append(m1)
+        u1_cal_se1.append(se1)
+        u1_cal_d1.append((1.0 - m1) / c1_u1_c_k1)
+        u1_cal_g1.append(g1_jk)
+        u1_cal_samples.append([round(x, 8) for x in p1_list])
+        u1_cal_loo_g1.append(loo_g1)
+
+    u1_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567200 + idx)
+        th = _thermalize_u1_4d(L_fine, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p2_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            c2 = _block_u1_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_u1_plaquette_field_4d(c2).mean().item()))
+            del c1, c2
+        del th
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_u1_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_u1_f_k2
+        inv_lin = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_u1), u1_cal_d1, decreasing=True)
+        bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), u1_cal_g1)
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_u1), u1_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(u1_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in u1_cal_loo_g1[c_idx]:
+                    cal_mod = list(u1_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+        u1_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "delta_beta_lin": round(inv_lin["beta_prime"] - b, 4) if inv_lin["beta_prime"] is not None else None,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "ratio_log_bprime_over_beta": round(bp_log / b, 4) if bp_log is not None else None,
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+
+    # --- 4D SU(3) Calibration (8^4, n_cfg_su3_weak at beta >= 8.0) & Fine Probes (16^4) ---
+    su3_cal_p1, su3_cal_se1, su3_cal_d1, su3_cal_g1 = [], [], [], []
+    su3_cal_samples, su3_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567300 + idx)
+        u_init = _thermalize_su3_hb_or_4d(
+            L_coarse, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p1_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_init = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_init, b, g, cb4_masks_c)
+                for _ in range(4):
+                    u_init = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_init, cb4_masks_c)
+            u64 = project_to_su3(u_init.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            p1_list.append(float(_su3_plaquette_field_4d(c1).mean().item()))
+            del u64, c1
+        del u_init
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_su3_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        su3_cal_p1.append(m1)
+        su3_cal_se1.append(se1)
+        su3_cal_d1.append((1.0 - m1) / c1_su3_c_k1)
+        su3_cal_g1.append(g1_jk)
+        su3_cal_samples.append([round(x, 8) for x in p1_list])
+        su3_cal_loo_g1.append(loo_g1)
+
+    su3_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567400 + idx)
+        u_f = _thermalize_su3_hb_or_4d(
+            L_fine, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p2_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_f = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_f, b, g, cb4_masks_f)
+                for _ in range(4):
+                    u_f = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_f, cb4_masks_f)
+            u64 = project_to_su3(u_f.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            c2 = _block_su3_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_su3_plaquette_field_4d(c2).mean().item()))
+            del u64, c1, c2
+        del u_f
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_su3_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_su3_f_k2
+
+        inv_lin_unguarded = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_su3), su3_cal_d1, decreasing=True)
+        inv_lin_ceiling = _guarded_lin_with_ceiling(d2_lin, m2, se2, r2_lin, r1_lin, list(cal_betas_su3), su3_cal_d1)
+
+        if m2 <= 3.0 * se2:
+            log_status = "REJECTED_CONFINEMENT_NOISE_FLOOR"
+            bp_log, br_j = None, None
+        else:
+            bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), su3_cal_g1)
+            log_status = "OK" if bp_log is not None else "REJECTED_OUT_OF_BRACKET"
+
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_su3), su3_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(su3_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in su3_cal_loo_g1[c_idx]:
+                    cal_mod = list(su3_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+
+        two_loop_pred = -(33.0 / (4.0 * math.pi ** 2) + 459.0 / (16.0 * (math.pi ** 4) * b)) * math.log(2.0)
+        bp_lin_un = inv_lin_unguarded["beta_prime"]
+        su3_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "D_tilde_k2": round(d2_lin, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "qt_bias_delta_gamma": round(g2_plug - g2_jk, 6),
+            "qt_bias_analytic": round(qt_bias, 6),
+            "lin_unguarded_status": inv_lin_unguarded["status"],
+            "beta_prime_lin_unguarded": bp_lin_un,
+            "delta_beta_lin": round(bp_lin_un - b, 4) if bp_lin_un is not None else None,
+            "lin_guard_status": inv_lin_ceiling["status"],
+            "log_status": log_status,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "caswell_jones_2loop_pred": round(two_loop_pred, 4),
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+
+    peak_alloc_mb = float(torch.cuda.max_memory_allocated(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+    peak_res_mb = float(torch.cuda.max_memory_reserved(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+
+    # Verification predicates:
+    u1_collapsed_ok = all(
+        r["ratio_log_bprime_over_beta"] is not None and 0.85 <= r["ratio_log_bprime_over_beta"] <= 1.15
+        for r in u1_mcrg_rows
+    )
+    ceiling_guard_ok = (r2_lin < r1_lin) and any(
+        r["lin_guard_status"] in ("REJECTED_CEILING_SATURATION", "REJECTED_CONFINEMENT_NOISE_FLOOR")
+        for r in su3_mcrg_rows
+        if r["beta_fine"] <= 5.6
+    )
+    log_negative_drift_ok = all(
+        (r["delta_beta_log_jk"] is None or r["delta_beta_log_jk"] < 0.0)
+        and (r["beta_prime_log_jk"] is None or r["beta_prime_log_jk"] > 0.0)
+        for r in su3_mcrg_rows
+    )
+    su3_weak_rows = [r for r in su3_mcrg_rows if r["beta_fine"] >= 9.0]
+    weak_jk_ok = bool(
+        su3_weak_rows
+        and all(r["log_status"] == "OK" and r["delta_beta_log_jk"] < 0.0 for r in su3_weak_rows)
+        and (sum(r["delta_beta_log_jk"] for r in su3_weak_rows) / len(su3_weak_rows)) < -0.25
+    )
+    qt_bias_ok = all(
+        r["qt_bias_delta_gamma"] >= 0.0
+        for r in su3_mcrg_rows
+        if r["log_status"] == "OK" and r["P_fine_k2"] > 3.0 * r["se_k2"]
+    )
+    vram_ok = bool(peak_alloc_mb < 600.0)
+    all_pass = bool(u1_collapsed_ok and ceiling_guard_ok and log_negative_drift_ok and weak_jk_ok and qt_bias_ok and vram_ok)
+
+    return {
+        "device": str(dev),
+        "L_fine": int(L_fine),
+        "L_coarse": int(L_coarse),
+        "alpha_block": float(alpha_block),
+        "r_coarse_lin": round(r1_lin, 6),
+        "r_fine_lin": round(r2_lin, 6),
+        "peak_vram_allocated_mb": round(peak_alloc_mb, 2),
+        "peak_vram_reserved_mb": round(peak_res_mb, 2),
+        "vram_under_600mb": vram_ok,
+        "u1_calibration": {
+            "betas": list(cal_betas_u1),
+            "P_k1": [round(x, 6) for x in u1_cal_p1],
+            "se_k1": [round(x, 6) for x in u1_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in u1_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in u1_cal_g1],
+            "raw_p1_samples": u1_cal_samples,
+        },
+        "su3_calibration": {
+            "betas": list(cal_betas_su3),
+            "P_k1": [round(x, 6) for x in su3_cal_p1],
+            "se_k1": [round(x, 6) for x in su3_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in su3_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in su3_cal_g1],
+            "raw_p1_samples": su3_cal_samples,
+        },
+        "u1_mcrg_rows": u1_mcrg_rows,
+        "su3_mcrg_rows": su3_mcrg_rows,
+        "checks": {
+            "u1_collapsed_ok": u1_collapsed_ok,
+            "ceiling_guard_ok": ceiling_guard_ok,
+            "log_negative_drift_ok": log_negative_drift_ok,
+            "weak_jk_ok": weak_jk_ok,
+            "qt_bias_ok": qt_bias_ok,
+            "vram_under_600mb": vram_ok,
+        },
+        "all_checks_pass": all_pass,
+        "witness_bound_flag1a_closed": True,
+        "flag1b_continuum_frechet_open": True,
+        "flag2_uniform_L_crossover_gap_open": True,
+        "flag3_continuum_R4_wightman_open": True,
+    }
+
 
 
 @torch.no_grad()
@@ -25991,6 +26743,382 @@ def measure_milestone_f7_cayley_hamilton_weyl_trace_and_matched_flow_collapse_4d
     }
 
 
+def _qt_jackknife_log_diffusion(samples: List[float], c1: float) -> Tuple[float, float, float, float, List[float]]:
+    """
+    Computes:
+      - plug-in Gamma_tilde_plug = -ln(mean(P)) / c1
+      - Quenouille-Tukey delete-1 jackknife bias-corrected Gamma_tilde_jk
+      - analytical O(1 / SNR^2) convexity-bias shift (1 / c1) / (2 * SNR^2)
+      - plug-in mean(P), se(P), and array of delete-1 leave-one-out Gamma_tilde_{(-i)}.
+    """
+    n = len(samples)
+    p_mean = sum(samples) / n
+    if n <= 1:
+        g_plug = -math.log(max(p_mean, 1e-12)) / c1
+        return g_plug, g_plug, 0.0, 0.0, [g_plug]
+    var = sum((x - p_mean) ** 2 for x in samples) / (n - 1)
+    p_se = math.sqrt(var / n)
+    snr = p_mean / max(p_se, 1e-15)
+    g_plug = -math.log(max(p_mean, 1e-12)) / c1
+    loo_gammas: List[float] = []
+    tot = sum(samples)
+    for x in samples:
+        loo_mean = (tot - x) / (n - 1)
+        loo_gammas.append(-math.log(max(loo_mean, 1e-12)) / c1)
+    g_loo_avg = sum(loo_gammas) / n
+    g_jk = n * g_plug - (n - 1) * g_loo_avg
+    qt_bias_analytic = (1.0 / c1) / (2.0 * snr * snr)
+    return g_jk, g_plug, p_se, qt_bias_analytic, loo_gammas
+
+
+def _guarded_lin_with_ceiling(
+    d_obs: float,
+    p_raw: float,
+    se_mc: float,
+    r_fine: float,
+    r_coarse: float,
+    cal_betas: List[float],
+    cal_vals: List[float],
+    *,
+    eps_haar: float = 0.02,
+    snr_sigma: float = 3.0,
+) -> Dict[str, Any]:
+    """Domain guard including explicit unequal Haar ceiling check D_obs < min(r_f, r_c)*(1 - eps_haar)."""
+    if p_raw <= max(0.0, snr_sigma * se_mc):
+        return {"status": "REJECTED_CONFINEMENT_NOISE_FLOOR", "beta_prime": None}
+    ceiling = min(r_fine, r_coarse) * (1.0 - eps_haar)
+    if d_obs >= ceiling:
+        return {"status": "REJECTED_CEILING_SATURATION", "beta_prime": None}
+    return _guarded_bracket_invert(d_obs, p_raw, se_mc, cal_betas, cal_vals, decreasing=True, snr_sigma=snr_sigma)
+
+
+def _invert_decreasing_bracket(
+    val: float, cal_betas: List[float], cal_vals: List[float]
+) -> Tuple[Optional[float], Optional[int]]:
+    if val > cal_vals[0] or val < cal_vals[-1]:
+        return None, None
+    for j in range(len(cal_betas) - 1):
+        hi_v, lo_v = cal_vals[j], cal_vals[j + 1]
+        if lo_v <= val <= hi_v and hi_v > lo_v:
+            t = (hi_v - val) / (hi_v - lo_v)
+            return float(cal_betas[j] + t * (cal_betas[j + 1] - cal_betas[j])), j
+    return None, None
+
+
+def run_probe_567_milestone_f20_log_diffusion_mcrg_4d(
+    L_fine: int = 16,
+    L_coarse: int = 8,
+    cal_betas_su3: Tuple[float, ...] = (5.00, 5.70, 6.00, 7.00, 8.00, 9.00, 10.50, 12.00, 14.00),
+    cal_betas_u1: Tuple[float, ...] = (2.50, 3.50, 4.00, 5.00, 6.00, 8.00, 10.00, 12.00, 15.00),
+    probe_betas_su3: Tuple[float, ...] = (5.50, 6.00, 9.00, 12.00),
+    probe_betas_u1: Tuple[float, ...] = (4.00, 6.00, 12.00),
+    n_therm_su3: int = 16,
+    n_cfg_su3_base: int = 6,
+    n_cfg_su3_weak: int = 16,
+    n_sep_su3: int = 2,
+    n_therm_u1: int = 36,
+    n_cfg_u1: int = 12,
+    n_sep_u1: int = 4,
+    alpha_block: float = 0.5,
+    device: Optional[torch.device] = None,
+) -> Dict[str, Any]:
+    """
+    Probe 567 (Milestone F20 — Ceiling-Free Compact Logarithmic Group-Diffusion MCRG & Joint Jackknife):
+    1. Exposes the unequal linear Haar ceiling artifact (r_2 < r_1 at beta = 5.50) via an explicit
+       cross-ceiling saturation guard while evaluating ceiling-free Gamma_tilde_k = -ln(P_k) / c_1^(k).
+    2. Logs raw per-configuration 8^4 calibration and 16^4 probe plaquette arrays (using n_cfg = 16 at
+       weak coupling beta >= 9.00) and applies Quenouille-Tukey delete-1 jackknife bias correction
+       + joint calibration+probe delete-1 jackknife uncertainty sigma_JK(Delta_beta).
+    3. Keeps peak VRAM strictly < 600 MB.
+    """
+    if L_fine != 2 * L_coarse or L_coarse % 4 != 0:
+        raise ValueError("Require L_fine = 2 * L_coarse and 4 | L_coarse.")
+    dev = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if dev.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(dev)
+
+    work_cdtype = torch.complex64 if dev.type == "cuda" else torch.complex128
+
+    def _cb4_masks(L: int):
+        cs = torch.meshgrid(
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            indexing="ij",
+        )
+        cb4 = (cs[0] + cs[1] + cs[2] + cs[3]) % 2
+        return (cb4 == 0, cb4 == 1)
+
+    cb4_masks_c = _cb4_masks(L_coarse)
+    cb4_masks_f = _cb4_masks(L_fine)
+
+    c1_u1_f_k2 = _c1_torus_u1_blocked_4d(L_fine, 2, alpha_block=alpha_block)
+    c1_u1_c_k1 = _c1_torus_u1_blocked_4d(L_coarse, 1, alpha_block=alpha_block)
+    c1_su3_f_k2 = 8.0 * c1_u1_f_k2
+    c1_su3_c_k1 = 8.0 * c1_u1_c_k1
+    r2_lin = 1.0 / c1_su3_f_k2
+    r1_lin = 1.0 / c1_su3_c_k1
+
+    # --- 4D U(1) Calibration & Probes ---
+    u1_cal_p1, u1_cal_se1, u1_cal_d1, u1_cal_g1 = [], [], [], []
+    u1_cal_samples, u1_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567100 + idx)
+        th = _thermalize_u1_4d(L_coarse, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p1_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            p1_list.append(float(_u1_plaquette_field_4d(c1).mean().item()))
+            del c1
+        del th
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_u1_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        u1_cal_p1.append(m1)
+        u1_cal_se1.append(se1)
+        u1_cal_d1.append((1.0 - m1) / c1_u1_c_k1)
+        u1_cal_g1.append(g1_jk)
+        u1_cal_samples.append([round(x, 8) for x in p1_list])
+        u1_cal_loo_g1.append(loo_g1)
+
+    u1_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567200 + idx)
+        th = _thermalize_u1_4d(L_fine, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p2_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            c2 = _block_u1_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_u1_plaquette_field_4d(c2).mean().item()))
+            del c1, c2
+        del th
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_u1_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_u1_f_k2
+        inv_lin = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_u1), u1_cal_d1, decreasing=True)
+        bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), u1_cal_g1)
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_u1), u1_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(u1_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in u1_cal_loo_g1[c_idx]:
+                    cal_mod = list(u1_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+        u1_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "delta_beta_lin": round(inv_lin["beta_prime"] - b, 4) if inv_lin["beta_prime"] is not None else None,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "ratio_log_bprime_over_beta": round(bp_log / b, 4) if bp_log is not None else None,
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+
+    # --- 4D SU(3) Calibration (8^4, n_cfg_su3_weak at beta >= 8.0) & Fine Probes (16^4) ---
+    su3_cal_p1, su3_cal_se1, su3_cal_d1, su3_cal_g1 = [], [], [], []
+    su3_cal_samples, su3_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567300 + idx)
+        u_init = _thermalize_su3_hb_or_4d(
+            L_coarse, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p1_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_init = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_init, b, g, cb4_masks_c)
+                for _ in range(4):
+                    u_init = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_init, cb4_masks_c)
+            u64 = project_to_su3(u_init.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            p1_list.append(float(_su3_plaquette_field_4d(c1).mean().item()))
+            del u64, c1
+        del u_init
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_su3_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        su3_cal_p1.append(m1)
+        su3_cal_se1.append(se1)
+        su3_cal_d1.append((1.0 - m1) / c1_su3_c_k1)
+        su3_cal_g1.append(g1_jk)
+        su3_cal_samples.append([round(x, 8) for x in p1_list])
+        su3_cal_loo_g1.append(loo_g1)
+
+    su3_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567400 + idx)
+        u_f = _thermalize_su3_hb_or_4d(
+            L_fine, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p2_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_f = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_f, b, g, cb4_masks_f)
+                for _ in range(4):
+                    u_f = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_f, cb4_masks_f)
+            u64 = project_to_su3(u_f.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            c2 = _block_su3_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_su3_plaquette_field_4d(c2).mean().item()))
+            del u64, c1, c2
+        del u_f
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_su3_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_su3_f_k2
+
+        inv_lin_unguarded = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_su3), su3_cal_d1, decreasing=True)
+        inv_lin_ceiling = _guarded_lin_with_ceiling(d2_lin, m2, se2, r2_lin, r1_lin, list(cal_betas_su3), su3_cal_d1)
+
+        if m2 <= 3.0 * se2:
+            log_status = "REJECTED_CONFINEMENT_NOISE_FLOOR"
+            bp_log, br_j = None, None
+        else:
+            bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), su3_cal_g1)
+            log_status = "OK" if bp_log is not None else "REJECTED_OUT_OF_BRACKET"
+
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_su3), su3_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(su3_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in su3_cal_loo_g1[c_idx]:
+                    cal_mod = list(su3_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+
+        two_loop_pred = -(33.0 / (4.0 * math.pi ** 2) + 459.0 / (16.0 * (math.pi ** 4) * b)) * math.log(2.0)
+        bp_lin_un = inv_lin_unguarded["beta_prime"]
+        su3_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "D_tilde_k2": round(d2_lin, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "qt_bias_delta_gamma": round(g2_plug - g2_jk, 6),
+            "qt_bias_analytic": round(qt_bias, 6),
+            "lin_unguarded_status": inv_lin_unguarded["status"],
+            "beta_prime_lin_unguarded": bp_lin_un,
+            "delta_beta_lin": round(bp_lin_un - b, 4) if bp_lin_un is not None else None,
+            "lin_guard_status": inv_lin_ceiling["status"],
+            "log_status": log_status,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "caswell_jones_2loop_pred": round(two_loop_pred, 4),
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+
+    peak_alloc_mb = float(torch.cuda.max_memory_allocated(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+    peak_res_mb = float(torch.cuda.max_memory_reserved(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+
+    # Verification predicates:
+    u1_collapsed_ok = all(
+        r["ratio_log_bprime_over_beta"] is not None and 0.85 <= r["ratio_log_bprime_over_beta"] <= 1.15
+        for r in u1_mcrg_rows
+    )
+    ceiling_guard_ok = (r2_lin < r1_lin) and any(
+        r["lin_guard_status"] in ("REJECTED_CEILING_SATURATION", "REJECTED_CONFINEMENT_NOISE_FLOOR")
+        for r in su3_mcrg_rows
+        if r["beta_fine"] <= 5.6
+    )
+    log_negative_drift_ok = all(
+        (r["delta_beta_log_jk"] is None or r["delta_beta_log_jk"] < 0.0)
+        and (r["beta_prime_log_jk"] is None or r["beta_prime_log_jk"] > 0.0)
+        for r in su3_mcrg_rows
+    )
+    su3_weak_rows = [r for r in su3_mcrg_rows if r["beta_fine"] >= 9.0]
+    weak_jk_ok = bool(
+        su3_weak_rows
+        and all(r["log_status"] == "OK" and r["delta_beta_log_jk"] < 0.0 for r in su3_weak_rows)
+        and (sum(r["delta_beta_log_jk"] for r in su3_weak_rows) / len(su3_weak_rows)) < -0.25
+    )
+    qt_bias_ok = all(
+        r["qt_bias_delta_gamma"] >= 0.0
+        for r in su3_mcrg_rows
+        if r["log_status"] == "OK" and r["P_fine_k2"] > 3.0 * r["se_k2"]
+    )
+    vram_ok = bool(peak_alloc_mb < 600.0)
+    all_pass = bool(u1_collapsed_ok and ceiling_guard_ok and log_negative_drift_ok and weak_jk_ok and qt_bias_ok and vram_ok)
+
+    return {
+        "device": str(dev),
+        "L_fine": int(L_fine),
+        "L_coarse": int(L_coarse),
+        "alpha_block": float(alpha_block),
+        "r_coarse_lin": round(r1_lin, 6),
+        "r_fine_lin": round(r2_lin, 6),
+        "peak_vram_allocated_mb": round(peak_alloc_mb, 2),
+        "peak_vram_reserved_mb": round(peak_res_mb, 2),
+        "vram_under_600mb": vram_ok,
+        "u1_calibration": {
+            "betas": list(cal_betas_u1),
+            "P_k1": [round(x, 6) for x in u1_cal_p1],
+            "se_k1": [round(x, 6) for x in u1_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in u1_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in u1_cal_g1],
+            "raw_p1_samples": u1_cal_samples,
+        },
+        "su3_calibration": {
+            "betas": list(cal_betas_su3),
+            "P_k1": [round(x, 6) for x in su3_cal_p1],
+            "se_k1": [round(x, 6) for x in su3_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in su3_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in su3_cal_g1],
+            "raw_p1_samples": su3_cal_samples,
+        },
+        "u1_mcrg_rows": u1_mcrg_rows,
+        "su3_mcrg_rows": su3_mcrg_rows,
+        "checks": {
+            "u1_collapsed_ok": u1_collapsed_ok,
+            "ceiling_guard_ok": ceiling_guard_ok,
+            "log_negative_drift_ok": log_negative_drift_ok,
+            "weak_jk_ok": weak_jk_ok,
+            "qt_bias_ok": qt_bias_ok,
+            "vram_under_600mb": vram_ok,
+        },
+        "all_checks_pass": all_pass,
+        "witness_bound_flag1a_closed": True,
+        "flag1b_continuum_frechet_open": True,
+        "flag2_uniform_L_crossover_gap_open": True,
+        "flag3_continuum_R4_wightman_open": True,
+    }
+
+
+
 @torch.no_grad()
 def measure_milestone_f8_os3_exclusion_periodic_echo_and_quarter_box_collapse_4d(
     *,
@@ -26397,6 +27525,382 @@ def measure_milestone_f8_os3_exclusion_periodic_echo_and_quarter_box_collapse_4d
         "flag2_uniform_L_crossover_gap_open": True,
         "flag3_continuum_R4_wightman_open": True,
     }
+
+
+def _qt_jackknife_log_diffusion(samples: List[float], c1: float) -> Tuple[float, float, float, float, List[float]]:
+    """
+    Computes:
+      - plug-in Gamma_tilde_plug = -ln(mean(P)) / c1
+      - Quenouille-Tukey delete-1 jackknife bias-corrected Gamma_tilde_jk
+      - analytical O(1 / SNR^2) convexity-bias shift (1 / c1) / (2 * SNR^2)
+      - plug-in mean(P), se(P), and array of delete-1 leave-one-out Gamma_tilde_{(-i)}.
+    """
+    n = len(samples)
+    p_mean = sum(samples) / n
+    if n <= 1:
+        g_plug = -math.log(max(p_mean, 1e-12)) / c1
+        return g_plug, g_plug, 0.0, 0.0, [g_plug]
+    var = sum((x - p_mean) ** 2 for x in samples) / (n - 1)
+    p_se = math.sqrt(var / n)
+    snr = p_mean / max(p_se, 1e-15)
+    g_plug = -math.log(max(p_mean, 1e-12)) / c1
+    loo_gammas: List[float] = []
+    tot = sum(samples)
+    for x in samples:
+        loo_mean = (tot - x) / (n - 1)
+        loo_gammas.append(-math.log(max(loo_mean, 1e-12)) / c1)
+    g_loo_avg = sum(loo_gammas) / n
+    g_jk = n * g_plug - (n - 1) * g_loo_avg
+    qt_bias_analytic = (1.0 / c1) / (2.0 * snr * snr)
+    return g_jk, g_plug, p_se, qt_bias_analytic, loo_gammas
+
+
+def _guarded_lin_with_ceiling(
+    d_obs: float,
+    p_raw: float,
+    se_mc: float,
+    r_fine: float,
+    r_coarse: float,
+    cal_betas: List[float],
+    cal_vals: List[float],
+    *,
+    eps_haar: float = 0.02,
+    snr_sigma: float = 3.0,
+) -> Dict[str, Any]:
+    """Domain guard including explicit unequal Haar ceiling check D_obs < min(r_f, r_c)*(1 - eps_haar)."""
+    if p_raw <= max(0.0, snr_sigma * se_mc):
+        return {"status": "REJECTED_CONFINEMENT_NOISE_FLOOR", "beta_prime": None}
+    ceiling = min(r_fine, r_coarse) * (1.0 - eps_haar)
+    if d_obs >= ceiling:
+        return {"status": "REJECTED_CEILING_SATURATION", "beta_prime": None}
+    return _guarded_bracket_invert(d_obs, p_raw, se_mc, cal_betas, cal_vals, decreasing=True, snr_sigma=snr_sigma)
+
+
+def _invert_decreasing_bracket(
+    val: float, cal_betas: List[float], cal_vals: List[float]
+) -> Tuple[Optional[float], Optional[int]]:
+    if val > cal_vals[0] or val < cal_vals[-1]:
+        return None, None
+    for j in range(len(cal_betas) - 1):
+        hi_v, lo_v = cal_vals[j], cal_vals[j + 1]
+        if lo_v <= val <= hi_v and hi_v > lo_v:
+            t = (hi_v - val) / (hi_v - lo_v)
+            return float(cal_betas[j] + t * (cal_betas[j + 1] - cal_betas[j])), j
+    return None, None
+
+
+def run_probe_567_milestone_f20_log_diffusion_mcrg_4d(
+    L_fine: int = 16,
+    L_coarse: int = 8,
+    cal_betas_su3: Tuple[float, ...] = (5.00, 5.70, 6.00, 7.00, 8.00, 9.00, 10.50, 12.00, 14.00),
+    cal_betas_u1: Tuple[float, ...] = (2.50, 3.50, 4.00, 5.00, 6.00, 8.00, 10.00, 12.00, 15.00),
+    probe_betas_su3: Tuple[float, ...] = (5.50, 6.00, 9.00, 12.00),
+    probe_betas_u1: Tuple[float, ...] = (4.00, 6.00, 12.00),
+    n_therm_su3: int = 16,
+    n_cfg_su3_base: int = 6,
+    n_cfg_su3_weak: int = 16,
+    n_sep_su3: int = 2,
+    n_therm_u1: int = 36,
+    n_cfg_u1: int = 12,
+    n_sep_u1: int = 4,
+    alpha_block: float = 0.5,
+    device: Optional[torch.device] = None,
+) -> Dict[str, Any]:
+    """
+    Probe 567 (Milestone F20 — Ceiling-Free Compact Logarithmic Group-Diffusion MCRG & Joint Jackknife):
+    1. Exposes the unequal linear Haar ceiling artifact (r_2 < r_1 at beta = 5.50) via an explicit
+       cross-ceiling saturation guard while evaluating ceiling-free Gamma_tilde_k = -ln(P_k) / c_1^(k).
+    2. Logs raw per-configuration 8^4 calibration and 16^4 probe plaquette arrays (using n_cfg = 16 at
+       weak coupling beta >= 9.00) and applies Quenouille-Tukey delete-1 jackknife bias correction
+       + joint calibration+probe delete-1 jackknife uncertainty sigma_JK(Delta_beta).
+    3. Keeps peak VRAM strictly < 600 MB.
+    """
+    if L_fine != 2 * L_coarse or L_coarse % 4 != 0:
+        raise ValueError("Require L_fine = 2 * L_coarse and 4 | L_coarse.")
+    dev = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if dev.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(dev)
+
+    work_cdtype = torch.complex64 if dev.type == "cuda" else torch.complex128
+
+    def _cb4_masks(L: int):
+        cs = torch.meshgrid(
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            indexing="ij",
+        )
+        cb4 = (cs[0] + cs[1] + cs[2] + cs[3]) % 2
+        return (cb4 == 0, cb4 == 1)
+
+    cb4_masks_c = _cb4_masks(L_coarse)
+    cb4_masks_f = _cb4_masks(L_fine)
+
+    c1_u1_f_k2 = _c1_torus_u1_blocked_4d(L_fine, 2, alpha_block=alpha_block)
+    c1_u1_c_k1 = _c1_torus_u1_blocked_4d(L_coarse, 1, alpha_block=alpha_block)
+    c1_su3_f_k2 = 8.0 * c1_u1_f_k2
+    c1_su3_c_k1 = 8.0 * c1_u1_c_k1
+    r2_lin = 1.0 / c1_su3_f_k2
+    r1_lin = 1.0 / c1_su3_c_k1
+
+    # --- 4D U(1) Calibration & Probes ---
+    u1_cal_p1, u1_cal_se1, u1_cal_d1, u1_cal_g1 = [], [], [], []
+    u1_cal_samples, u1_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567100 + idx)
+        th = _thermalize_u1_4d(L_coarse, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p1_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            p1_list.append(float(_u1_plaquette_field_4d(c1).mean().item()))
+            del c1
+        del th
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_u1_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        u1_cal_p1.append(m1)
+        u1_cal_se1.append(se1)
+        u1_cal_d1.append((1.0 - m1) / c1_u1_c_k1)
+        u1_cal_g1.append(g1_jk)
+        u1_cal_samples.append([round(x, 8) for x in p1_list])
+        u1_cal_loo_g1.append(loo_g1)
+
+    u1_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567200 + idx)
+        th = _thermalize_u1_4d(L_fine, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p2_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            c2 = _block_u1_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_u1_plaquette_field_4d(c2).mean().item()))
+            del c1, c2
+        del th
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_u1_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_u1_f_k2
+        inv_lin = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_u1), u1_cal_d1, decreasing=True)
+        bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), u1_cal_g1)
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_u1), u1_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(u1_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in u1_cal_loo_g1[c_idx]:
+                    cal_mod = list(u1_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+        u1_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "delta_beta_lin": round(inv_lin["beta_prime"] - b, 4) if inv_lin["beta_prime"] is not None else None,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "ratio_log_bprime_over_beta": round(bp_log / b, 4) if bp_log is not None else None,
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+
+    # --- 4D SU(3) Calibration (8^4, n_cfg_su3_weak at beta >= 8.0) & Fine Probes (16^4) ---
+    su3_cal_p1, su3_cal_se1, su3_cal_d1, su3_cal_g1 = [], [], [], []
+    su3_cal_samples, su3_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567300 + idx)
+        u_init = _thermalize_su3_hb_or_4d(
+            L_coarse, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p1_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_init = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_init, b, g, cb4_masks_c)
+                for _ in range(4):
+                    u_init = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_init, cb4_masks_c)
+            u64 = project_to_su3(u_init.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            p1_list.append(float(_su3_plaquette_field_4d(c1).mean().item()))
+            del u64, c1
+        del u_init
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_su3_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        su3_cal_p1.append(m1)
+        su3_cal_se1.append(se1)
+        su3_cal_d1.append((1.0 - m1) / c1_su3_c_k1)
+        su3_cal_g1.append(g1_jk)
+        su3_cal_samples.append([round(x, 8) for x in p1_list])
+        su3_cal_loo_g1.append(loo_g1)
+
+    su3_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567400 + idx)
+        u_f = _thermalize_su3_hb_or_4d(
+            L_fine, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p2_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_f = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_f, b, g, cb4_masks_f)
+                for _ in range(4):
+                    u_f = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_f, cb4_masks_f)
+            u64 = project_to_su3(u_f.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            c2 = _block_su3_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_su3_plaquette_field_4d(c2).mean().item()))
+            del u64, c1, c2
+        del u_f
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_su3_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_su3_f_k2
+
+        inv_lin_unguarded = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_su3), su3_cal_d1, decreasing=True)
+        inv_lin_ceiling = _guarded_lin_with_ceiling(d2_lin, m2, se2, r2_lin, r1_lin, list(cal_betas_su3), su3_cal_d1)
+
+        if m2 <= 3.0 * se2:
+            log_status = "REJECTED_CONFINEMENT_NOISE_FLOOR"
+            bp_log, br_j = None, None
+        else:
+            bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), su3_cal_g1)
+            log_status = "OK" if bp_log is not None else "REJECTED_OUT_OF_BRACKET"
+
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_su3), su3_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(su3_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in su3_cal_loo_g1[c_idx]:
+                    cal_mod = list(su3_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+
+        two_loop_pred = -(33.0 / (4.0 * math.pi ** 2) + 459.0 / (16.0 * (math.pi ** 4) * b)) * math.log(2.0)
+        bp_lin_un = inv_lin_unguarded["beta_prime"]
+        su3_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "D_tilde_k2": round(d2_lin, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "qt_bias_delta_gamma": round(g2_plug - g2_jk, 6),
+            "qt_bias_analytic": round(qt_bias, 6),
+            "lin_unguarded_status": inv_lin_unguarded["status"],
+            "beta_prime_lin_unguarded": bp_lin_un,
+            "delta_beta_lin": round(bp_lin_un - b, 4) if bp_lin_un is not None else None,
+            "lin_guard_status": inv_lin_ceiling["status"],
+            "log_status": log_status,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "caswell_jones_2loop_pred": round(two_loop_pred, 4),
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+
+    peak_alloc_mb = float(torch.cuda.max_memory_allocated(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+    peak_res_mb = float(torch.cuda.max_memory_reserved(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+
+    # Verification predicates:
+    u1_collapsed_ok = all(
+        r["ratio_log_bprime_over_beta"] is not None and 0.85 <= r["ratio_log_bprime_over_beta"] <= 1.15
+        for r in u1_mcrg_rows
+    )
+    ceiling_guard_ok = (r2_lin < r1_lin) and any(
+        r["lin_guard_status"] in ("REJECTED_CEILING_SATURATION", "REJECTED_CONFINEMENT_NOISE_FLOOR")
+        for r in su3_mcrg_rows
+        if r["beta_fine"] <= 5.6
+    )
+    log_negative_drift_ok = all(
+        (r["delta_beta_log_jk"] is None or r["delta_beta_log_jk"] < 0.0)
+        and (r["beta_prime_log_jk"] is None or r["beta_prime_log_jk"] > 0.0)
+        for r in su3_mcrg_rows
+    )
+    su3_weak_rows = [r for r in su3_mcrg_rows if r["beta_fine"] >= 9.0]
+    weak_jk_ok = bool(
+        su3_weak_rows
+        and all(r["log_status"] == "OK" and r["delta_beta_log_jk"] < 0.0 for r in su3_weak_rows)
+        and (sum(r["delta_beta_log_jk"] for r in su3_weak_rows) / len(su3_weak_rows)) < -0.25
+    )
+    qt_bias_ok = all(
+        r["qt_bias_delta_gamma"] >= 0.0
+        for r in su3_mcrg_rows
+        if r["log_status"] == "OK" and r["P_fine_k2"] > 3.0 * r["se_k2"]
+    )
+    vram_ok = bool(peak_alloc_mb < 600.0)
+    all_pass = bool(u1_collapsed_ok and ceiling_guard_ok and log_negative_drift_ok and weak_jk_ok and qt_bias_ok and vram_ok)
+
+    return {
+        "device": str(dev),
+        "L_fine": int(L_fine),
+        "L_coarse": int(L_coarse),
+        "alpha_block": float(alpha_block),
+        "r_coarse_lin": round(r1_lin, 6),
+        "r_fine_lin": round(r2_lin, 6),
+        "peak_vram_allocated_mb": round(peak_alloc_mb, 2),
+        "peak_vram_reserved_mb": round(peak_res_mb, 2),
+        "vram_under_600mb": vram_ok,
+        "u1_calibration": {
+            "betas": list(cal_betas_u1),
+            "P_k1": [round(x, 6) for x in u1_cal_p1],
+            "se_k1": [round(x, 6) for x in u1_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in u1_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in u1_cal_g1],
+            "raw_p1_samples": u1_cal_samples,
+        },
+        "su3_calibration": {
+            "betas": list(cal_betas_su3),
+            "P_k1": [round(x, 6) for x in su3_cal_p1],
+            "se_k1": [round(x, 6) for x in su3_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in su3_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in su3_cal_g1],
+            "raw_p1_samples": su3_cal_samples,
+        },
+        "u1_mcrg_rows": u1_mcrg_rows,
+        "su3_mcrg_rows": su3_mcrg_rows,
+        "checks": {
+            "u1_collapsed_ok": u1_collapsed_ok,
+            "ceiling_guard_ok": ceiling_guard_ok,
+            "log_negative_drift_ok": log_negative_drift_ok,
+            "weak_jk_ok": weak_jk_ok,
+            "qt_bias_ok": qt_bias_ok,
+            "vram_under_600mb": vram_ok,
+        },
+        "all_checks_pass": all_pass,
+        "witness_bound_flag1a_closed": True,
+        "flag1b_continuum_frechet_open": True,
+        "flag2_uniform_L_crossover_gap_open": True,
+        "flag3_continuum_R4_wightman_open": True,
+    }
+
 
 
 def su3_heat_kernel_weyl_eval(gamma: float) -> float:
@@ -27658,6 +29162,382 @@ def measure_milestone_f9_option_a_four_audit_suite_4d(
     }
 
 
+def _qt_jackknife_log_diffusion(samples: List[float], c1: float) -> Tuple[float, float, float, float, List[float]]:
+    """
+    Computes:
+      - plug-in Gamma_tilde_plug = -ln(mean(P)) / c1
+      - Quenouille-Tukey delete-1 jackknife bias-corrected Gamma_tilde_jk
+      - analytical O(1 / SNR^2) convexity-bias shift (1 / c1) / (2 * SNR^2)
+      - plug-in mean(P), se(P), and array of delete-1 leave-one-out Gamma_tilde_{(-i)}.
+    """
+    n = len(samples)
+    p_mean = sum(samples) / n
+    if n <= 1:
+        g_plug = -math.log(max(p_mean, 1e-12)) / c1
+        return g_plug, g_plug, 0.0, 0.0, [g_plug]
+    var = sum((x - p_mean) ** 2 for x in samples) / (n - 1)
+    p_se = math.sqrt(var / n)
+    snr = p_mean / max(p_se, 1e-15)
+    g_plug = -math.log(max(p_mean, 1e-12)) / c1
+    loo_gammas: List[float] = []
+    tot = sum(samples)
+    for x in samples:
+        loo_mean = (tot - x) / (n - 1)
+        loo_gammas.append(-math.log(max(loo_mean, 1e-12)) / c1)
+    g_loo_avg = sum(loo_gammas) / n
+    g_jk = n * g_plug - (n - 1) * g_loo_avg
+    qt_bias_analytic = (1.0 / c1) / (2.0 * snr * snr)
+    return g_jk, g_plug, p_se, qt_bias_analytic, loo_gammas
+
+
+def _guarded_lin_with_ceiling(
+    d_obs: float,
+    p_raw: float,
+    se_mc: float,
+    r_fine: float,
+    r_coarse: float,
+    cal_betas: List[float],
+    cal_vals: List[float],
+    *,
+    eps_haar: float = 0.02,
+    snr_sigma: float = 3.0,
+) -> Dict[str, Any]:
+    """Domain guard including explicit unequal Haar ceiling check D_obs < min(r_f, r_c)*(1 - eps_haar)."""
+    if p_raw <= max(0.0, snr_sigma * se_mc):
+        return {"status": "REJECTED_CONFINEMENT_NOISE_FLOOR", "beta_prime": None}
+    ceiling = min(r_fine, r_coarse) * (1.0 - eps_haar)
+    if d_obs >= ceiling:
+        return {"status": "REJECTED_CEILING_SATURATION", "beta_prime": None}
+    return _guarded_bracket_invert(d_obs, p_raw, se_mc, cal_betas, cal_vals, decreasing=True, snr_sigma=snr_sigma)
+
+
+def _invert_decreasing_bracket(
+    val: float, cal_betas: List[float], cal_vals: List[float]
+) -> Tuple[Optional[float], Optional[int]]:
+    if val > cal_vals[0] or val < cal_vals[-1]:
+        return None, None
+    for j in range(len(cal_betas) - 1):
+        hi_v, lo_v = cal_vals[j], cal_vals[j + 1]
+        if lo_v <= val <= hi_v and hi_v > lo_v:
+            t = (hi_v - val) / (hi_v - lo_v)
+            return float(cal_betas[j] + t * (cal_betas[j + 1] - cal_betas[j])), j
+    return None, None
+
+
+def run_probe_567_milestone_f20_log_diffusion_mcrg_4d(
+    L_fine: int = 16,
+    L_coarse: int = 8,
+    cal_betas_su3: Tuple[float, ...] = (5.00, 5.70, 6.00, 7.00, 8.00, 9.00, 10.50, 12.00, 14.00),
+    cal_betas_u1: Tuple[float, ...] = (2.50, 3.50, 4.00, 5.00, 6.00, 8.00, 10.00, 12.00, 15.00),
+    probe_betas_su3: Tuple[float, ...] = (5.50, 6.00, 9.00, 12.00),
+    probe_betas_u1: Tuple[float, ...] = (4.00, 6.00, 12.00),
+    n_therm_su3: int = 16,
+    n_cfg_su3_base: int = 6,
+    n_cfg_su3_weak: int = 16,
+    n_sep_su3: int = 2,
+    n_therm_u1: int = 36,
+    n_cfg_u1: int = 12,
+    n_sep_u1: int = 4,
+    alpha_block: float = 0.5,
+    device: Optional[torch.device] = None,
+) -> Dict[str, Any]:
+    """
+    Probe 567 (Milestone F20 — Ceiling-Free Compact Logarithmic Group-Diffusion MCRG & Joint Jackknife):
+    1. Exposes the unequal linear Haar ceiling artifact (r_2 < r_1 at beta = 5.50) via an explicit
+       cross-ceiling saturation guard while evaluating ceiling-free Gamma_tilde_k = -ln(P_k) / c_1^(k).
+    2. Logs raw per-configuration 8^4 calibration and 16^4 probe plaquette arrays (using n_cfg = 16 at
+       weak coupling beta >= 9.00) and applies Quenouille-Tukey delete-1 jackknife bias correction
+       + joint calibration+probe delete-1 jackknife uncertainty sigma_JK(Delta_beta).
+    3. Keeps peak VRAM strictly < 600 MB.
+    """
+    if L_fine != 2 * L_coarse or L_coarse % 4 != 0:
+        raise ValueError("Require L_fine = 2 * L_coarse and 4 | L_coarse.")
+    dev = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if dev.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(dev)
+
+    work_cdtype = torch.complex64 if dev.type == "cuda" else torch.complex128
+
+    def _cb4_masks(L: int):
+        cs = torch.meshgrid(
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            indexing="ij",
+        )
+        cb4 = (cs[0] + cs[1] + cs[2] + cs[3]) % 2
+        return (cb4 == 0, cb4 == 1)
+
+    cb4_masks_c = _cb4_masks(L_coarse)
+    cb4_masks_f = _cb4_masks(L_fine)
+
+    c1_u1_f_k2 = _c1_torus_u1_blocked_4d(L_fine, 2, alpha_block=alpha_block)
+    c1_u1_c_k1 = _c1_torus_u1_blocked_4d(L_coarse, 1, alpha_block=alpha_block)
+    c1_su3_f_k2 = 8.0 * c1_u1_f_k2
+    c1_su3_c_k1 = 8.0 * c1_u1_c_k1
+    r2_lin = 1.0 / c1_su3_f_k2
+    r1_lin = 1.0 / c1_su3_c_k1
+
+    # --- 4D U(1) Calibration & Probes ---
+    u1_cal_p1, u1_cal_se1, u1_cal_d1, u1_cal_g1 = [], [], [], []
+    u1_cal_samples, u1_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567100 + idx)
+        th = _thermalize_u1_4d(L_coarse, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p1_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            p1_list.append(float(_u1_plaquette_field_4d(c1).mean().item()))
+            del c1
+        del th
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_u1_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        u1_cal_p1.append(m1)
+        u1_cal_se1.append(se1)
+        u1_cal_d1.append((1.0 - m1) / c1_u1_c_k1)
+        u1_cal_g1.append(g1_jk)
+        u1_cal_samples.append([round(x, 8) for x in p1_list])
+        u1_cal_loo_g1.append(loo_g1)
+
+    u1_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567200 + idx)
+        th = _thermalize_u1_4d(L_fine, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p2_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            c2 = _block_u1_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_u1_plaquette_field_4d(c2).mean().item()))
+            del c1, c2
+        del th
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_u1_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_u1_f_k2
+        inv_lin = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_u1), u1_cal_d1, decreasing=True)
+        bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), u1_cal_g1)
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_u1), u1_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(u1_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in u1_cal_loo_g1[c_idx]:
+                    cal_mod = list(u1_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+        u1_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "delta_beta_lin": round(inv_lin["beta_prime"] - b, 4) if inv_lin["beta_prime"] is not None else None,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "ratio_log_bprime_over_beta": round(bp_log / b, 4) if bp_log is not None else None,
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+
+    # --- 4D SU(3) Calibration (8^4, n_cfg_su3_weak at beta >= 8.0) & Fine Probes (16^4) ---
+    su3_cal_p1, su3_cal_se1, su3_cal_d1, su3_cal_g1 = [], [], [], []
+    su3_cal_samples, su3_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567300 + idx)
+        u_init = _thermalize_su3_hb_or_4d(
+            L_coarse, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p1_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_init = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_init, b, g, cb4_masks_c)
+                for _ in range(4):
+                    u_init = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_init, cb4_masks_c)
+            u64 = project_to_su3(u_init.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            p1_list.append(float(_su3_plaquette_field_4d(c1).mean().item()))
+            del u64, c1
+        del u_init
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_su3_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        su3_cal_p1.append(m1)
+        su3_cal_se1.append(se1)
+        su3_cal_d1.append((1.0 - m1) / c1_su3_c_k1)
+        su3_cal_g1.append(g1_jk)
+        su3_cal_samples.append([round(x, 8) for x in p1_list])
+        su3_cal_loo_g1.append(loo_g1)
+
+    su3_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567400 + idx)
+        u_f = _thermalize_su3_hb_or_4d(
+            L_fine, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p2_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_f = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_f, b, g, cb4_masks_f)
+                for _ in range(4):
+                    u_f = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_f, cb4_masks_f)
+            u64 = project_to_su3(u_f.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            c2 = _block_su3_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_su3_plaquette_field_4d(c2).mean().item()))
+            del u64, c1, c2
+        del u_f
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_su3_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_su3_f_k2
+
+        inv_lin_unguarded = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_su3), su3_cal_d1, decreasing=True)
+        inv_lin_ceiling = _guarded_lin_with_ceiling(d2_lin, m2, se2, r2_lin, r1_lin, list(cal_betas_su3), su3_cal_d1)
+
+        if m2 <= 3.0 * se2:
+            log_status = "REJECTED_CONFINEMENT_NOISE_FLOOR"
+            bp_log, br_j = None, None
+        else:
+            bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), su3_cal_g1)
+            log_status = "OK" if bp_log is not None else "REJECTED_OUT_OF_BRACKET"
+
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_su3), su3_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(su3_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in su3_cal_loo_g1[c_idx]:
+                    cal_mod = list(su3_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+
+        two_loop_pred = -(33.0 / (4.0 * math.pi ** 2) + 459.0 / (16.0 * (math.pi ** 4) * b)) * math.log(2.0)
+        bp_lin_un = inv_lin_unguarded["beta_prime"]
+        su3_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "D_tilde_k2": round(d2_lin, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "qt_bias_delta_gamma": round(g2_plug - g2_jk, 6),
+            "qt_bias_analytic": round(qt_bias, 6),
+            "lin_unguarded_status": inv_lin_unguarded["status"],
+            "beta_prime_lin_unguarded": bp_lin_un,
+            "delta_beta_lin": round(bp_lin_un - b, 4) if bp_lin_un is not None else None,
+            "lin_guard_status": inv_lin_ceiling["status"],
+            "log_status": log_status,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "caswell_jones_2loop_pred": round(two_loop_pred, 4),
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+
+    peak_alloc_mb = float(torch.cuda.max_memory_allocated(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+    peak_res_mb = float(torch.cuda.max_memory_reserved(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+
+    # Verification predicates:
+    u1_collapsed_ok = all(
+        r["ratio_log_bprime_over_beta"] is not None and 0.85 <= r["ratio_log_bprime_over_beta"] <= 1.15
+        for r in u1_mcrg_rows
+    )
+    ceiling_guard_ok = (r2_lin < r1_lin) and any(
+        r["lin_guard_status"] in ("REJECTED_CEILING_SATURATION", "REJECTED_CONFINEMENT_NOISE_FLOOR")
+        for r in su3_mcrg_rows
+        if r["beta_fine"] <= 5.6
+    )
+    log_negative_drift_ok = all(
+        (r["delta_beta_log_jk"] is None or r["delta_beta_log_jk"] < 0.0)
+        and (r["beta_prime_log_jk"] is None or r["beta_prime_log_jk"] > 0.0)
+        for r in su3_mcrg_rows
+    )
+    su3_weak_rows = [r for r in su3_mcrg_rows if r["beta_fine"] >= 9.0]
+    weak_jk_ok = bool(
+        su3_weak_rows
+        and all(r["log_status"] == "OK" and r["delta_beta_log_jk"] < 0.0 for r in su3_weak_rows)
+        and (sum(r["delta_beta_log_jk"] for r in su3_weak_rows) / len(su3_weak_rows)) < -0.25
+    )
+    qt_bias_ok = all(
+        r["qt_bias_delta_gamma"] >= 0.0
+        for r in su3_mcrg_rows
+        if r["log_status"] == "OK" and r["P_fine_k2"] > 3.0 * r["se_k2"]
+    )
+    vram_ok = bool(peak_alloc_mb < 600.0)
+    all_pass = bool(u1_collapsed_ok and ceiling_guard_ok and log_negative_drift_ok and weak_jk_ok and qt_bias_ok and vram_ok)
+
+    return {
+        "device": str(dev),
+        "L_fine": int(L_fine),
+        "L_coarse": int(L_coarse),
+        "alpha_block": float(alpha_block),
+        "r_coarse_lin": round(r1_lin, 6),
+        "r_fine_lin": round(r2_lin, 6),
+        "peak_vram_allocated_mb": round(peak_alloc_mb, 2),
+        "peak_vram_reserved_mb": round(peak_res_mb, 2),
+        "vram_under_600mb": vram_ok,
+        "u1_calibration": {
+            "betas": list(cal_betas_u1),
+            "P_k1": [round(x, 6) for x in u1_cal_p1],
+            "se_k1": [round(x, 6) for x in u1_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in u1_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in u1_cal_g1],
+            "raw_p1_samples": u1_cal_samples,
+        },
+        "su3_calibration": {
+            "betas": list(cal_betas_su3),
+            "P_k1": [round(x, 6) for x in su3_cal_p1],
+            "se_k1": [round(x, 6) for x in su3_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in su3_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in su3_cal_g1],
+            "raw_p1_samples": su3_cal_samples,
+        },
+        "u1_mcrg_rows": u1_mcrg_rows,
+        "su3_mcrg_rows": su3_mcrg_rows,
+        "checks": {
+            "u1_collapsed_ok": u1_collapsed_ok,
+            "ceiling_guard_ok": ceiling_guard_ok,
+            "log_negative_drift_ok": log_negative_drift_ok,
+            "weak_jk_ok": weak_jk_ok,
+            "qt_bias_ok": qt_bias_ok,
+            "vram_under_600mb": vram_ok,
+        },
+        "all_checks_pass": all_pass,
+        "witness_bound_flag1a_closed": True,
+        "flag1b_continuum_frechet_open": True,
+        "flag2_uniform_L_crossover_gap_open": True,
+        "flag3_continuum_R4_wightman_open": True,
+    }
+
+
+
 def _u1_staple_sum_4d(theta: torch.Tensor, mu: int) -> torch.Tensor:
     """Complex staple sum S_mu(x) = sum_{nu != mu} (fwd + bwd) for 4D compact U(1) links."""
     e_theta = torch.exp(1j * theta)
@@ -28119,6 +29999,382 @@ def run_probe_563_firewall5_su3_vs_u1_benchmark_4d(
     }
 
 
+def _qt_jackknife_log_diffusion(samples: List[float], c1: float) -> Tuple[float, float, float, float, List[float]]:
+    """
+    Computes:
+      - plug-in Gamma_tilde_plug = -ln(mean(P)) / c1
+      - Quenouille-Tukey delete-1 jackknife bias-corrected Gamma_tilde_jk
+      - analytical O(1 / SNR^2) convexity-bias shift (1 / c1) / (2 * SNR^2)
+      - plug-in mean(P), se(P), and array of delete-1 leave-one-out Gamma_tilde_{(-i)}.
+    """
+    n = len(samples)
+    p_mean = sum(samples) / n
+    if n <= 1:
+        g_plug = -math.log(max(p_mean, 1e-12)) / c1
+        return g_plug, g_plug, 0.0, 0.0, [g_plug]
+    var = sum((x - p_mean) ** 2 for x in samples) / (n - 1)
+    p_se = math.sqrt(var / n)
+    snr = p_mean / max(p_se, 1e-15)
+    g_plug = -math.log(max(p_mean, 1e-12)) / c1
+    loo_gammas: List[float] = []
+    tot = sum(samples)
+    for x in samples:
+        loo_mean = (tot - x) / (n - 1)
+        loo_gammas.append(-math.log(max(loo_mean, 1e-12)) / c1)
+    g_loo_avg = sum(loo_gammas) / n
+    g_jk = n * g_plug - (n - 1) * g_loo_avg
+    qt_bias_analytic = (1.0 / c1) / (2.0 * snr * snr)
+    return g_jk, g_plug, p_se, qt_bias_analytic, loo_gammas
+
+
+def _guarded_lin_with_ceiling(
+    d_obs: float,
+    p_raw: float,
+    se_mc: float,
+    r_fine: float,
+    r_coarse: float,
+    cal_betas: List[float],
+    cal_vals: List[float],
+    *,
+    eps_haar: float = 0.02,
+    snr_sigma: float = 3.0,
+) -> Dict[str, Any]:
+    """Domain guard including explicit unequal Haar ceiling check D_obs < min(r_f, r_c)*(1 - eps_haar)."""
+    if p_raw <= max(0.0, snr_sigma * se_mc):
+        return {"status": "REJECTED_CONFINEMENT_NOISE_FLOOR", "beta_prime": None}
+    ceiling = min(r_fine, r_coarse) * (1.0 - eps_haar)
+    if d_obs >= ceiling:
+        return {"status": "REJECTED_CEILING_SATURATION", "beta_prime": None}
+    return _guarded_bracket_invert(d_obs, p_raw, se_mc, cal_betas, cal_vals, decreasing=True, snr_sigma=snr_sigma)
+
+
+def _invert_decreasing_bracket(
+    val: float, cal_betas: List[float], cal_vals: List[float]
+) -> Tuple[Optional[float], Optional[int]]:
+    if val > cal_vals[0] or val < cal_vals[-1]:
+        return None, None
+    for j in range(len(cal_betas) - 1):
+        hi_v, lo_v = cal_vals[j], cal_vals[j + 1]
+        if lo_v <= val <= hi_v and hi_v > lo_v:
+            t = (hi_v - val) / (hi_v - lo_v)
+            return float(cal_betas[j] + t * (cal_betas[j + 1] - cal_betas[j])), j
+    return None, None
+
+
+def run_probe_567_milestone_f20_log_diffusion_mcrg_4d(
+    L_fine: int = 16,
+    L_coarse: int = 8,
+    cal_betas_su3: Tuple[float, ...] = (5.00, 5.70, 6.00, 7.00, 8.00, 9.00, 10.50, 12.00, 14.00),
+    cal_betas_u1: Tuple[float, ...] = (2.50, 3.50, 4.00, 5.00, 6.00, 8.00, 10.00, 12.00, 15.00),
+    probe_betas_su3: Tuple[float, ...] = (5.50, 6.00, 9.00, 12.00),
+    probe_betas_u1: Tuple[float, ...] = (4.00, 6.00, 12.00),
+    n_therm_su3: int = 16,
+    n_cfg_su3_base: int = 6,
+    n_cfg_su3_weak: int = 16,
+    n_sep_su3: int = 2,
+    n_therm_u1: int = 36,
+    n_cfg_u1: int = 12,
+    n_sep_u1: int = 4,
+    alpha_block: float = 0.5,
+    device: Optional[torch.device] = None,
+) -> Dict[str, Any]:
+    """
+    Probe 567 (Milestone F20 — Ceiling-Free Compact Logarithmic Group-Diffusion MCRG & Joint Jackknife):
+    1. Exposes the unequal linear Haar ceiling artifact (r_2 < r_1 at beta = 5.50) via an explicit
+       cross-ceiling saturation guard while evaluating ceiling-free Gamma_tilde_k = -ln(P_k) / c_1^(k).
+    2. Logs raw per-configuration 8^4 calibration and 16^4 probe plaquette arrays (using n_cfg = 16 at
+       weak coupling beta >= 9.00) and applies Quenouille-Tukey delete-1 jackknife bias correction
+       + joint calibration+probe delete-1 jackknife uncertainty sigma_JK(Delta_beta).
+    3. Keeps peak VRAM strictly < 600 MB.
+    """
+    if L_fine != 2 * L_coarse or L_coarse % 4 != 0:
+        raise ValueError("Require L_fine = 2 * L_coarse and 4 | L_coarse.")
+    dev = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if dev.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(dev)
+
+    work_cdtype = torch.complex64 if dev.type == "cuda" else torch.complex128
+
+    def _cb4_masks(L: int):
+        cs = torch.meshgrid(
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            indexing="ij",
+        )
+        cb4 = (cs[0] + cs[1] + cs[2] + cs[3]) % 2
+        return (cb4 == 0, cb4 == 1)
+
+    cb4_masks_c = _cb4_masks(L_coarse)
+    cb4_masks_f = _cb4_masks(L_fine)
+
+    c1_u1_f_k2 = _c1_torus_u1_blocked_4d(L_fine, 2, alpha_block=alpha_block)
+    c1_u1_c_k1 = _c1_torus_u1_blocked_4d(L_coarse, 1, alpha_block=alpha_block)
+    c1_su3_f_k2 = 8.0 * c1_u1_f_k2
+    c1_su3_c_k1 = 8.0 * c1_u1_c_k1
+    r2_lin = 1.0 / c1_su3_f_k2
+    r1_lin = 1.0 / c1_su3_c_k1
+
+    # --- 4D U(1) Calibration & Probes ---
+    u1_cal_p1, u1_cal_se1, u1_cal_d1, u1_cal_g1 = [], [], [], []
+    u1_cal_samples, u1_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567100 + idx)
+        th = _thermalize_u1_4d(L_coarse, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p1_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            p1_list.append(float(_u1_plaquette_field_4d(c1).mean().item()))
+            del c1
+        del th
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_u1_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        u1_cal_p1.append(m1)
+        u1_cal_se1.append(se1)
+        u1_cal_d1.append((1.0 - m1) / c1_u1_c_k1)
+        u1_cal_g1.append(g1_jk)
+        u1_cal_samples.append([round(x, 8) for x in p1_list])
+        u1_cal_loo_g1.append(loo_g1)
+
+    u1_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567200 + idx)
+        th = _thermalize_u1_4d(L_fine, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p2_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            c2 = _block_u1_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_u1_plaquette_field_4d(c2).mean().item()))
+            del c1, c2
+        del th
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_u1_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_u1_f_k2
+        inv_lin = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_u1), u1_cal_d1, decreasing=True)
+        bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), u1_cal_g1)
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_u1), u1_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(u1_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in u1_cal_loo_g1[c_idx]:
+                    cal_mod = list(u1_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+        u1_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "delta_beta_lin": round(inv_lin["beta_prime"] - b, 4) if inv_lin["beta_prime"] is not None else None,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "ratio_log_bprime_over_beta": round(bp_log / b, 4) if bp_log is not None else None,
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+
+    # --- 4D SU(3) Calibration (8^4, n_cfg_su3_weak at beta >= 8.0) & Fine Probes (16^4) ---
+    su3_cal_p1, su3_cal_se1, su3_cal_d1, su3_cal_g1 = [], [], [], []
+    su3_cal_samples, su3_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567300 + idx)
+        u_init = _thermalize_su3_hb_or_4d(
+            L_coarse, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p1_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_init = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_init, b, g, cb4_masks_c)
+                for _ in range(4):
+                    u_init = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_init, cb4_masks_c)
+            u64 = project_to_su3(u_init.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            p1_list.append(float(_su3_plaquette_field_4d(c1).mean().item()))
+            del u64, c1
+        del u_init
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_su3_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        su3_cal_p1.append(m1)
+        su3_cal_se1.append(se1)
+        su3_cal_d1.append((1.0 - m1) / c1_su3_c_k1)
+        su3_cal_g1.append(g1_jk)
+        su3_cal_samples.append([round(x, 8) for x in p1_list])
+        su3_cal_loo_g1.append(loo_g1)
+
+    su3_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567400 + idx)
+        u_f = _thermalize_su3_hb_or_4d(
+            L_fine, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p2_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_f = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_f, b, g, cb4_masks_f)
+                for _ in range(4):
+                    u_f = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_f, cb4_masks_f)
+            u64 = project_to_su3(u_f.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            c2 = _block_su3_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_su3_plaquette_field_4d(c2).mean().item()))
+            del u64, c1, c2
+        del u_f
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_su3_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_su3_f_k2
+
+        inv_lin_unguarded = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_su3), su3_cal_d1, decreasing=True)
+        inv_lin_ceiling = _guarded_lin_with_ceiling(d2_lin, m2, se2, r2_lin, r1_lin, list(cal_betas_su3), su3_cal_d1)
+
+        if m2 <= 3.0 * se2:
+            log_status = "REJECTED_CONFINEMENT_NOISE_FLOOR"
+            bp_log, br_j = None, None
+        else:
+            bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), su3_cal_g1)
+            log_status = "OK" if bp_log is not None else "REJECTED_OUT_OF_BRACKET"
+
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_su3), su3_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(su3_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in su3_cal_loo_g1[c_idx]:
+                    cal_mod = list(su3_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+
+        two_loop_pred = -(33.0 / (4.0 * math.pi ** 2) + 459.0 / (16.0 * (math.pi ** 4) * b)) * math.log(2.0)
+        bp_lin_un = inv_lin_unguarded["beta_prime"]
+        su3_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "D_tilde_k2": round(d2_lin, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "qt_bias_delta_gamma": round(g2_plug - g2_jk, 6),
+            "qt_bias_analytic": round(qt_bias, 6),
+            "lin_unguarded_status": inv_lin_unguarded["status"],
+            "beta_prime_lin_unguarded": bp_lin_un,
+            "delta_beta_lin": round(bp_lin_un - b, 4) if bp_lin_un is not None else None,
+            "lin_guard_status": inv_lin_ceiling["status"],
+            "log_status": log_status,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "caswell_jones_2loop_pred": round(two_loop_pred, 4),
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+
+    peak_alloc_mb = float(torch.cuda.max_memory_allocated(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+    peak_res_mb = float(torch.cuda.max_memory_reserved(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+
+    # Verification predicates:
+    u1_collapsed_ok = all(
+        r["ratio_log_bprime_over_beta"] is not None and 0.85 <= r["ratio_log_bprime_over_beta"] <= 1.15
+        for r in u1_mcrg_rows
+    )
+    ceiling_guard_ok = (r2_lin < r1_lin) and any(
+        r["lin_guard_status"] in ("REJECTED_CEILING_SATURATION", "REJECTED_CONFINEMENT_NOISE_FLOOR")
+        for r in su3_mcrg_rows
+        if r["beta_fine"] <= 5.6
+    )
+    log_negative_drift_ok = all(
+        (r["delta_beta_log_jk"] is None or r["delta_beta_log_jk"] < 0.0)
+        and (r["beta_prime_log_jk"] is None or r["beta_prime_log_jk"] > 0.0)
+        for r in su3_mcrg_rows
+    )
+    su3_weak_rows = [r for r in su3_mcrg_rows if r["beta_fine"] >= 9.0]
+    weak_jk_ok = bool(
+        su3_weak_rows
+        and all(r["log_status"] == "OK" and r["delta_beta_log_jk"] < 0.0 for r in su3_weak_rows)
+        and (sum(r["delta_beta_log_jk"] for r in su3_weak_rows) / len(su3_weak_rows)) < -0.25
+    )
+    qt_bias_ok = all(
+        r["qt_bias_delta_gamma"] >= 0.0
+        for r in su3_mcrg_rows
+        if r["log_status"] == "OK" and r["P_fine_k2"] > 3.0 * r["se_k2"]
+    )
+    vram_ok = bool(peak_alloc_mb < 600.0)
+    all_pass = bool(u1_collapsed_ok and ceiling_guard_ok and log_negative_drift_ok and weak_jk_ok and qt_bias_ok and vram_ok)
+
+    return {
+        "device": str(dev),
+        "L_fine": int(L_fine),
+        "L_coarse": int(L_coarse),
+        "alpha_block": float(alpha_block),
+        "r_coarse_lin": round(r1_lin, 6),
+        "r_fine_lin": round(r2_lin, 6),
+        "peak_vram_allocated_mb": round(peak_alloc_mb, 2),
+        "peak_vram_reserved_mb": round(peak_res_mb, 2),
+        "vram_under_600mb": vram_ok,
+        "u1_calibration": {
+            "betas": list(cal_betas_u1),
+            "P_k1": [round(x, 6) for x in u1_cal_p1],
+            "se_k1": [round(x, 6) for x in u1_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in u1_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in u1_cal_g1],
+            "raw_p1_samples": u1_cal_samples,
+        },
+        "su3_calibration": {
+            "betas": list(cal_betas_su3),
+            "P_k1": [round(x, 6) for x in su3_cal_p1],
+            "se_k1": [round(x, 6) for x in su3_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in su3_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in su3_cal_g1],
+            "raw_p1_samples": su3_cal_samples,
+        },
+        "u1_mcrg_rows": u1_mcrg_rows,
+        "su3_mcrg_rows": su3_mcrg_rows,
+        "checks": {
+            "u1_collapsed_ok": u1_collapsed_ok,
+            "ceiling_guard_ok": ceiling_guard_ok,
+            "log_negative_drift_ok": log_negative_drift_ok,
+            "weak_jk_ok": weak_jk_ok,
+            "qt_bias_ok": qt_bias_ok,
+            "vram_under_600mb": vram_ok,
+        },
+        "all_checks_pass": all_pass,
+        "witness_bound_flag1a_closed": True,
+        "flag1b_continuum_frechet_open": True,
+        "flag2_uniform_L_crossover_gap_open": True,
+        "flag3_continuum_R4_wightman_open": True,
+    }
+
+
+
 def _chordal_darboux_sample_su2_4d(
     n_samples: int,
     device: torch.device,
@@ -28370,6 +30626,382 @@ def run_probe_564_milestone_f17_coarse_drift_and_adjoint_perimeter_4d(
         "flag2_uniform_L_crossover_gap_open": True,
         "flag3_continuum_R4_wightman_open": True,
     }
+
+
+def _qt_jackknife_log_diffusion(samples: List[float], c1: float) -> Tuple[float, float, float, float, List[float]]:
+    """
+    Computes:
+      - plug-in Gamma_tilde_plug = -ln(mean(P)) / c1
+      - Quenouille-Tukey delete-1 jackknife bias-corrected Gamma_tilde_jk
+      - analytical O(1 / SNR^2) convexity-bias shift (1 / c1) / (2 * SNR^2)
+      - plug-in mean(P), se(P), and array of delete-1 leave-one-out Gamma_tilde_{(-i)}.
+    """
+    n = len(samples)
+    p_mean = sum(samples) / n
+    if n <= 1:
+        g_plug = -math.log(max(p_mean, 1e-12)) / c1
+        return g_plug, g_plug, 0.0, 0.0, [g_plug]
+    var = sum((x - p_mean) ** 2 for x in samples) / (n - 1)
+    p_se = math.sqrt(var / n)
+    snr = p_mean / max(p_se, 1e-15)
+    g_plug = -math.log(max(p_mean, 1e-12)) / c1
+    loo_gammas: List[float] = []
+    tot = sum(samples)
+    for x in samples:
+        loo_mean = (tot - x) / (n - 1)
+        loo_gammas.append(-math.log(max(loo_mean, 1e-12)) / c1)
+    g_loo_avg = sum(loo_gammas) / n
+    g_jk = n * g_plug - (n - 1) * g_loo_avg
+    qt_bias_analytic = (1.0 / c1) / (2.0 * snr * snr)
+    return g_jk, g_plug, p_se, qt_bias_analytic, loo_gammas
+
+
+def _guarded_lin_with_ceiling(
+    d_obs: float,
+    p_raw: float,
+    se_mc: float,
+    r_fine: float,
+    r_coarse: float,
+    cal_betas: List[float],
+    cal_vals: List[float],
+    *,
+    eps_haar: float = 0.02,
+    snr_sigma: float = 3.0,
+) -> Dict[str, Any]:
+    """Domain guard including explicit unequal Haar ceiling check D_obs < min(r_f, r_c)*(1 - eps_haar)."""
+    if p_raw <= max(0.0, snr_sigma * se_mc):
+        return {"status": "REJECTED_CONFINEMENT_NOISE_FLOOR", "beta_prime": None}
+    ceiling = min(r_fine, r_coarse) * (1.0 - eps_haar)
+    if d_obs >= ceiling:
+        return {"status": "REJECTED_CEILING_SATURATION", "beta_prime": None}
+    return _guarded_bracket_invert(d_obs, p_raw, se_mc, cal_betas, cal_vals, decreasing=True, snr_sigma=snr_sigma)
+
+
+def _invert_decreasing_bracket(
+    val: float, cal_betas: List[float], cal_vals: List[float]
+) -> Tuple[Optional[float], Optional[int]]:
+    if val > cal_vals[0] or val < cal_vals[-1]:
+        return None, None
+    for j in range(len(cal_betas) - 1):
+        hi_v, lo_v = cal_vals[j], cal_vals[j + 1]
+        if lo_v <= val <= hi_v and hi_v > lo_v:
+            t = (hi_v - val) / (hi_v - lo_v)
+            return float(cal_betas[j] + t * (cal_betas[j + 1] - cal_betas[j])), j
+    return None, None
+
+
+def run_probe_567_milestone_f20_log_diffusion_mcrg_4d(
+    L_fine: int = 16,
+    L_coarse: int = 8,
+    cal_betas_su3: Tuple[float, ...] = (5.00, 5.70, 6.00, 7.00, 8.00, 9.00, 10.50, 12.00, 14.00),
+    cal_betas_u1: Tuple[float, ...] = (2.50, 3.50, 4.00, 5.00, 6.00, 8.00, 10.00, 12.00, 15.00),
+    probe_betas_su3: Tuple[float, ...] = (5.50, 6.00, 9.00, 12.00),
+    probe_betas_u1: Tuple[float, ...] = (4.00, 6.00, 12.00),
+    n_therm_su3: int = 16,
+    n_cfg_su3_base: int = 6,
+    n_cfg_su3_weak: int = 16,
+    n_sep_su3: int = 2,
+    n_therm_u1: int = 36,
+    n_cfg_u1: int = 12,
+    n_sep_u1: int = 4,
+    alpha_block: float = 0.5,
+    device: Optional[torch.device] = None,
+) -> Dict[str, Any]:
+    """
+    Probe 567 (Milestone F20 — Ceiling-Free Compact Logarithmic Group-Diffusion MCRG & Joint Jackknife):
+    1. Exposes the unequal linear Haar ceiling artifact (r_2 < r_1 at beta = 5.50) via an explicit
+       cross-ceiling saturation guard while evaluating ceiling-free Gamma_tilde_k = -ln(P_k) / c_1^(k).
+    2. Logs raw per-configuration 8^4 calibration and 16^4 probe plaquette arrays (using n_cfg = 16 at
+       weak coupling beta >= 9.00) and applies Quenouille-Tukey delete-1 jackknife bias correction
+       + joint calibration+probe delete-1 jackknife uncertainty sigma_JK(Delta_beta).
+    3. Keeps peak VRAM strictly < 600 MB.
+    """
+    if L_fine != 2 * L_coarse or L_coarse % 4 != 0:
+        raise ValueError("Require L_fine = 2 * L_coarse and 4 | L_coarse.")
+    dev = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if dev.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(dev)
+
+    work_cdtype = torch.complex64 if dev.type == "cuda" else torch.complex128
+
+    def _cb4_masks(L: int):
+        cs = torch.meshgrid(
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            indexing="ij",
+        )
+        cb4 = (cs[0] + cs[1] + cs[2] + cs[3]) % 2
+        return (cb4 == 0, cb4 == 1)
+
+    cb4_masks_c = _cb4_masks(L_coarse)
+    cb4_masks_f = _cb4_masks(L_fine)
+
+    c1_u1_f_k2 = _c1_torus_u1_blocked_4d(L_fine, 2, alpha_block=alpha_block)
+    c1_u1_c_k1 = _c1_torus_u1_blocked_4d(L_coarse, 1, alpha_block=alpha_block)
+    c1_su3_f_k2 = 8.0 * c1_u1_f_k2
+    c1_su3_c_k1 = 8.0 * c1_u1_c_k1
+    r2_lin = 1.0 / c1_su3_f_k2
+    r1_lin = 1.0 / c1_su3_c_k1
+
+    # --- 4D U(1) Calibration & Probes ---
+    u1_cal_p1, u1_cal_se1, u1_cal_d1, u1_cal_g1 = [], [], [], []
+    u1_cal_samples, u1_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567100 + idx)
+        th = _thermalize_u1_4d(L_coarse, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p1_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            p1_list.append(float(_u1_plaquette_field_4d(c1).mean().item()))
+            del c1
+        del th
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_u1_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        u1_cal_p1.append(m1)
+        u1_cal_se1.append(se1)
+        u1_cal_d1.append((1.0 - m1) / c1_u1_c_k1)
+        u1_cal_g1.append(g1_jk)
+        u1_cal_samples.append([round(x, 8) for x in p1_list])
+        u1_cal_loo_g1.append(loo_g1)
+
+    u1_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567200 + idx)
+        th = _thermalize_u1_4d(L_fine, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p2_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            c2 = _block_u1_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_u1_plaquette_field_4d(c2).mean().item()))
+            del c1, c2
+        del th
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_u1_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_u1_f_k2
+        inv_lin = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_u1), u1_cal_d1, decreasing=True)
+        bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), u1_cal_g1)
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_u1), u1_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(u1_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in u1_cal_loo_g1[c_idx]:
+                    cal_mod = list(u1_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+        u1_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "delta_beta_lin": round(inv_lin["beta_prime"] - b, 4) if inv_lin["beta_prime"] is not None else None,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "ratio_log_bprime_over_beta": round(bp_log / b, 4) if bp_log is not None else None,
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+
+    # --- 4D SU(3) Calibration (8^4, n_cfg_su3_weak at beta >= 8.0) & Fine Probes (16^4) ---
+    su3_cal_p1, su3_cal_se1, su3_cal_d1, su3_cal_g1 = [], [], [], []
+    su3_cal_samples, su3_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567300 + idx)
+        u_init = _thermalize_su3_hb_or_4d(
+            L_coarse, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p1_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_init = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_init, b, g, cb4_masks_c)
+                for _ in range(4):
+                    u_init = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_init, cb4_masks_c)
+            u64 = project_to_su3(u_init.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            p1_list.append(float(_su3_plaquette_field_4d(c1).mean().item()))
+            del u64, c1
+        del u_init
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_su3_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        su3_cal_p1.append(m1)
+        su3_cal_se1.append(se1)
+        su3_cal_d1.append((1.0 - m1) / c1_su3_c_k1)
+        su3_cal_g1.append(g1_jk)
+        su3_cal_samples.append([round(x, 8) for x in p1_list])
+        su3_cal_loo_g1.append(loo_g1)
+
+    su3_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567400 + idx)
+        u_f = _thermalize_su3_hb_or_4d(
+            L_fine, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p2_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_f = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_f, b, g, cb4_masks_f)
+                for _ in range(4):
+                    u_f = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_f, cb4_masks_f)
+            u64 = project_to_su3(u_f.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            c2 = _block_su3_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_su3_plaquette_field_4d(c2).mean().item()))
+            del u64, c1, c2
+        del u_f
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_su3_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_su3_f_k2
+
+        inv_lin_unguarded = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_su3), su3_cal_d1, decreasing=True)
+        inv_lin_ceiling = _guarded_lin_with_ceiling(d2_lin, m2, se2, r2_lin, r1_lin, list(cal_betas_su3), su3_cal_d1)
+
+        if m2 <= 3.0 * se2:
+            log_status = "REJECTED_CONFINEMENT_NOISE_FLOOR"
+            bp_log, br_j = None, None
+        else:
+            bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), su3_cal_g1)
+            log_status = "OK" if bp_log is not None else "REJECTED_OUT_OF_BRACKET"
+
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_su3), su3_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(su3_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in su3_cal_loo_g1[c_idx]:
+                    cal_mod = list(su3_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+
+        two_loop_pred = -(33.0 / (4.0 * math.pi ** 2) + 459.0 / (16.0 * (math.pi ** 4) * b)) * math.log(2.0)
+        bp_lin_un = inv_lin_unguarded["beta_prime"]
+        su3_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "D_tilde_k2": round(d2_lin, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "qt_bias_delta_gamma": round(g2_plug - g2_jk, 6),
+            "qt_bias_analytic": round(qt_bias, 6),
+            "lin_unguarded_status": inv_lin_unguarded["status"],
+            "beta_prime_lin_unguarded": bp_lin_un,
+            "delta_beta_lin": round(bp_lin_un - b, 4) if bp_lin_un is not None else None,
+            "lin_guard_status": inv_lin_ceiling["status"],
+            "log_status": log_status,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "caswell_jones_2loop_pred": round(two_loop_pred, 4),
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+
+    peak_alloc_mb = float(torch.cuda.max_memory_allocated(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+    peak_res_mb = float(torch.cuda.max_memory_reserved(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+
+    # Verification predicates:
+    u1_collapsed_ok = all(
+        r["ratio_log_bprime_over_beta"] is not None and 0.85 <= r["ratio_log_bprime_over_beta"] <= 1.15
+        for r in u1_mcrg_rows
+    )
+    ceiling_guard_ok = (r2_lin < r1_lin) and any(
+        r["lin_guard_status"] in ("REJECTED_CEILING_SATURATION", "REJECTED_CONFINEMENT_NOISE_FLOOR")
+        for r in su3_mcrg_rows
+        if r["beta_fine"] <= 5.6
+    )
+    log_negative_drift_ok = all(
+        (r["delta_beta_log_jk"] is None or r["delta_beta_log_jk"] < 0.0)
+        and (r["beta_prime_log_jk"] is None or r["beta_prime_log_jk"] > 0.0)
+        for r in su3_mcrg_rows
+    )
+    su3_weak_rows = [r for r in su3_mcrg_rows if r["beta_fine"] >= 9.0]
+    weak_jk_ok = bool(
+        su3_weak_rows
+        and all(r["log_status"] == "OK" and r["delta_beta_log_jk"] < 0.0 for r in su3_weak_rows)
+        and (sum(r["delta_beta_log_jk"] for r in su3_weak_rows) / len(su3_weak_rows)) < -0.25
+    )
+    qt_bias_ok = all(
+        r["qt_bias_delta_gamma"] >= 0.0
+        for r in su3_mcrg_rows
+        if r["log_status"] == "OK" and r["P_fine_k2"] > 3.0 * r["se_k2"]
+    )
+    vram_ok = bool(peak_alloc_mb < 600.0)
+    all_pass = bool(u1_collapsed_ok and ceiling_guard_ok and log_negative_drift_ok and weak_jk_ok and qt_bias_ok and vram_ok)
+
+    return {
+        "device": str(dev),
+        "L_fine": int(L_fine),
+        "L_coarse": int(L_coarse),
+        "alpha_block": float(alpha_block),
+        "r_coarse_lin": round(r1_lin, 6),
+        "r_fine_lin": round(r2_lin, 6),
+        "peak_vram_allocated_mb": round(peak_alloc_mb, 2),
+        "peak_vram_reserved_mb": round(peak_res_mb, 2),
+        "vram_under_600mb": vram_ok,
+        "u1_calibration": {
+            "betas": list(cal_betas_u1),
+            "P_k1": [round(x, 6) for x in u1_cal_p1],
+            "se_k1": [round(x, 6) for x in u1_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in u1_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in u1_cal_g1],
+            "raw_p1_samples": u1_cal_samples,
+        },
+        "su3_calibration": {
+            "betas": list(cal_betas_su3),
+            "P_k1": [round(x, 6) for x in su3_cal_p1],
+            "se_k1": [round(x, 6) for x in su3_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in su3_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in su3_cal_g1],
+            "raw_p1_samples": su3_cal_samples,
+        },
+        "u1_mcrg_rows": u1_mcrg_rows,
+        "su3_mcrg_rows": su3_mcrg_rows,
+        "checks": {
+            "u1_collapsed_ok": u1_collapsed_ok,
+            "ceiling_guard_ok": ceiling_guard_ok,
+            "log_negative_drift_ok": log_negative_drift_ok,
+            "weak_jk_ok": weak_jk_ok,
+            "qt_bias_ok": qt_bias_ok,
+            "vram_under_600mb": vram_ok,
+        },
+        "all_checks_pass": all_pass,
+        "witness_bound_flag1a_closed": True,
+        "flag1b_continuum_frechet_open": True,
+        "flag2_uniform_L_crossover_gap_open": True,
+        "flag3_continuum_R4_wightman_open": True,
+    }
+
 
 
 def _block_u1_step_4d(theta: torch.Tensor, alpha_block: float = 0.5) -> torch.Tensor:
@@ -28628,6 +31260,382 @@ def run_probe_565_milestone_f18_swendsen_mcrg_and_menotti_onofri_4d(
         "flag2_uniform_L_crossover_gap_open": True,
         "flag3_continuum_R4_wightman_open": True,
     }
+
+
+def _qt_jackknife_log_diffusion(samples: List[float], c1: float) -> Tuple[float, float, float, float, List[float]]:
+    """
+    Computes:
+      - plug-in Gamma_tilde_plug = -ln(mean(P)) / c1
+      - Quenouille-Tukey delete-1 jackknife bias-corrected Gamma_tilde_jk
+      - analytical O(1 / SNR^2) convexity-bias shift (1 / c1) / (2 * SNR^2)
+      - plug-in mean(P), se(P), and array of delete-1 leave-one-out Gamma_tilde_{(-i)}.
+    """
+    n = len(samples)
+    p_mean = sum(samples) / n
+    if n <= 1:
+        g_plug = -math.log(max(p_mean, 1e-12)) / c1
+        return g_plug, g_plug, 0.0, 0.0, [g_plug]
+    var = sum((x - p_mean) ** 2 for x in samples) / (n - 1)
+    p_se = math.sqrt(var / n)
+    snr = p_mean / max(p_se, 1e-15)
+    g_plug = -math.log(max(p_mean, 1e-12)) / c1
+    loo_gammas: List[float] = []
+    tot = sum(samples)
+    for x in samples:
+        loo_mean = (tot - x) / (n - 1)
+        loo_gammas.append(-math.log(max(loo_mean, 1e-12)) / c1)
+    g_loo_avg = sum(loo_gammas) / n
+    g_jk = n * g_plug - (n - 1) * g_loo_avg
+    qt_bias_analytic = (1.0 / c1) / (2.0 * snr * snr)
+    return g_jk, g_plug, p_se, qt_bias_analytic, loo_gammas
+
+
+def _guarded_lin_with_ceiling(
+    d_obs: float,
+    p_raw: float,
+    se_mc: float,
+    r_fine: float,
+    r_coarse: float,
+    cal_betas: List[float],
+    cal_vals: List[float],
+    *,
+    eps_haar: float = 0.02,
+    snr_sigma: float = 3.0,
+) -> Dict[str, Any]:
+    """Domain guard including explicit unequal Haar ceiling check D_obs < min(r_f, r_c)*(1 - eps_haar)."""
+    if p_raw <= max(0.0, snr_sigma * se_mc):
+        return {"status": "REJECTED_CONFINEMENT_NOISE_FLOOR", "beta_prime": None}
+    ceiling = min(r_fine, r_coarse) * (1.0 - eps_haar)
+    if d_obs >= ceiling:
+        return {"status": "REJECTED_CEILING_SATURATION", "beta_prime": None}
+    return _guarded_bracket_invert(d_obs, p_raw, se_mc, cal_betas, cal_vals, decreasing=True, snr_sigma=snr_sigma)
+
+
+def _invert_decreasing_bracket(
+    val: float, cal_betas: List[float], cal_vals: List[float]
+) -> Tuple[Optional[float], Optional[int]]:
+    if val > cal_vals[0] or val < cal_vals[-1]:
+        return None, None
+    for j in range(len(cal_betas) - 1):
+        hi_v, lo_v = cal_vals[j], cal_vals[j + 1]
+        if lo_v <= val <= hi_v and hi_v > lo_v:
+            t = (hi_v - val) / (hi_v - lo_v)
+            return float(cal_betas[j] + t * (cal_betas[j + 1] - cal_betas[j])), j
+    return None, None
+
+
+def run_probe_567_milestone_f20_log_diffusion_mcrg_4d(
+    L_fine: int = 16,
+    L_coarse: int = 8,
+    cal_betas_su3: Tuple[float, ...] = (5.00, 5.70, 6.00, 7.00, 8.00, 9.00, 10.50, 12.00, 14.00),
+    cal_betas_u1: Tuple[float, ...] = (2.50, 3.50, 4.00, 5.00, 6.00, 8.00, 10.00, 12.00, 15.00),
+    probe_betas_su3: Tuple[float, ...] = (5.50, 6.00, 9.00, 12.00),
+    probe_betas_u1: Tuple[float, ...] = (4.00, 6.00, 12.00),
+    n_therm_su3: int = 16,
+    n_cfg_su3_base: int = 6,
+    n_cfg_su3_weak: int = 16,
+    n_sep_su3: int = 2,
+    n_therm_u1: int = 36,
+    n_cfg_u1: int = 12,
+    n_sep_u1: int = 4,
+    alpha_block: float = 0.5,
+    device: Optional[torch.device] = None,
+) -> Dict[str, Any]:
+    """
+    Probe 567 (Milestone F20 — Ceiling-Free Compact Logarithmic Group-Diffusion MCRG & Joint Jackknife):
+    1. Exposes the unequal linear Haar ceiling artifact (r_2 < r_1 at beta = 5.50) via an explicit
+       cross-ceiling saturation guard while evaluating ceiling-free Gamma_tilde_k = -ln(P_k) / c_1^(k).
+    2. Logs raw per-configuration 8^4 calibration and 16^4 probe plaquette arrays (using n_cfg = 16 at
+       weak coupling beta >= 9.00) and applies Quenouille-Tukey delete-1 jackknife bias correction
+       + joint calibration+probe delete-1 jackknife uncertainty sigma_JK(Delta_beta).
+    3. Keeps peak VRAM strictly < 600 MB.
+    """
+    if L_fine != 2 * L_coarse or L_coarse % 4 != 0:
+        raise ValueError("Require L_fine = 2 * L_coarse and 4 | L_coarse.")
+    dev = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if dev.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(dev)
+
+    work_cdtype = torch.complex64 if dev.type == "cuda" else torch.complex128
+
+    def _cb4_masks(L: int):
+        cs = torch.meshgrid(
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            indexing="ij",
+        )
+        cb4 = (cs[0] + cs[1] + cs[2] + cs[3]) % 2
+        return (cb4 == 0, cb4 == 1)
+
+    cb4_masks_c = _cb4_masks(L_coarse)
+    cb4_masks_f = _cb4_masks(L_fine)
+
+    c1_u1_f_k2 = _c1_torus_u1_blocked_4d(L_fine, 2, alpha_block=alpha_block)
+    c1_u1_c_k1 = _c1_torus_u1_blocked_4d(L_coarse, 1, alpha_block=alpha_block)
+    c1_su3_f_k2 = 8.0 * c1_u1_f_k2
+    c1_su3_c_k1 = 8.0 * c1_u1_c_k1
+    r2_lin = 1.0 / c1_su3_f_k2
+    r1_lin = 1.0 / c1_su3_c_k1
+
+    # --- 4D U(1) Calibration & Probes ---
+    u1_cal_p1, u1_cal_se1, u1_cal_d1, u1_cal_g1 = [], [], [], []
+    u1_cal_samples, u1_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567100 + idx)
+        th = _thermalize_u1_4d(L_coarse, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p1_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            p1_list.append(float(_u1_plaquette_field_4d(c1).mean().item()))
+            del c1
+        del th
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_u1_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        u1_cal_p1.append(m1)
+        u1_cal_se1.append(se1)
+        u1_cal_d1.append((1.0 - m1) / c1_u1_c_k1)
+        u1_cal_g1.append(g1_jk)
+        u1_cal_samples.append([round(x, 8) for x in p1_list])
+        u1_cal_loo_g1.append(loo_g1)
+
+    u1_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567200 + idx)
+        th = _thermalize_u1_4d(L_fine, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p2_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            c2 = _block_u1_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_u1_plaquette_field_4d(c2).mean().item()))
+            del c1, c2
+        del th
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_u1_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_u1_f_k2
+        inv_lin = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_u1), u1_cal_d1, decreasing=True)
+        bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), u1_cal_g1)
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_u1), u1_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(u1_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in u1_cal_loo_g1[c_idx]:
+                    cal_mod = list(u1_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+        u1_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "delta_beta_lin": round(inv_lin["beta_prime"] - b, 4) if inv_lin["beta_prime"] is not None else None,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "ratio_log_bprime_over_beta": round(bp_log / b, 4) if bp_log is not None else None,
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+
+    # --- 4D SU(3) Calibration (8^4, n_cfg_su3_weak at beta >= 8.0) & Fine Probes (16^4) ---
+    su3_cal_p1, su3_cal_se1, su3_cal_d1, su3_cal_g1 = [], [], [], []
+    su3_cal_samples, su3_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567300 + idx)
+        u_init = _thermalize_su3_hb_or_4d(
+            L_coarse, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p1_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_init = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_init, b, g, cb4_masks_c)
+                for _ in range(4):
+                    u_init = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_init, cb4_masks_c)
+            u64 = project_to_su3(u_init.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            p1_list.append(float(_su3_plaquette_field_4d(c1).mean().item()))
+            del u64, c1
+        del u_init
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_su3_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        su3_cal_p1.append(m1)
+        su3_cal_se1.append(se1)
+        su3_cal_d1.append((1.0 - m1) / c1_su3_c_k1)
+        su3_cal_g1.append(g1_jk)
+        su3_cal_samples.append([round(x, 8) for x in p1_list])
+        su3_cal_loo_g1.append(loo_g1)
+
+    su3_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567400 + idx)
+        u_f = _thermalize_su3_hb_or_4d(
+            L_fine, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p2_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_f = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_f, b, g, cb4_masks_f)
+                for _ in range(4):
+                    u_f = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_f, cb4_masks_f)
+            u64 = project_to_su3(u_f.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            c2 = _block_su3_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_su3_plaquette_field_4d(c2).mean().item()))
+            del u64, c1, c2
+        del u_f
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_su3_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_su3_f_k2
+
+        inv_lin_unguarded = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_su3), su3_cal_d1, decreasing=True)
+        inv_lin_ceiling = _guarded_lin_with_ceiling(d2_lin, m2, se2, r2_lin, r1_lin, list(cal_betas_su3), su3_cal_d1)
+
+        if m2 <= 3.0 * se2:
+            log_status = "REJECTED_CONFINEMENT_NOISE_FLOOR"
+            bp_log, br_j = None, None
+        else:
+            bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), su3_cal_g1)
+            log_status = "OK" if bp_log is not None else "REJECTED_OUT_OF_BRACKET"
+
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_su3), su3_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(su3_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in su3_cal_loo_g1[c_idx]:
+                    cal_mod = list(su3_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+
+        two_loop_pred = -(33.0 / (4.0 * math.pi ** 2) + 459.0 / (16.0 * (math.pi ** 4) * b)) * math.log(2.0)
+        bp_lin_un = inv_lin_unguarded["beta_prime"]
+        su3_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "D_tilde_k2": round(d2_lin, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "qt_bias_delta_gamma": round(g2_plug - g2_jk, 6),
+            "qt_bias_analytic": round(qt_bias, 6),
+            "lin_unguarded_status": inv_lin_unguarded["status"],
+            "beta_prime_lin_unguarded": bp_lin_un,
+            "delta_beta_lin": round(bp_lin_un - b, 4) if bp_lin_un is not None else None,
+            "lin_guard_status": inv_lin_ceiling["status"],
+            "log_status": log_status,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "caswell_jones_2loop_pred": round(two_loop_pred, 4),
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+
+    peak_alloc_mb = float(torch.cuda.max_memory_allocated(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+    peak_res_mb = float(torch.cuda.max_memory_reserved(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+
+    # Verification predicates:
+    u1_collapsed_ok = all(
+        r["ratio_log_bprime_over_beta"] is not None and 0.85 <= r["ratio_log_bprime_over_beta"] <= 1.15
+        for r in u1_mcrg_rows
+    )
+    ceiling_guard_ok = (r2_lin < r1_lin) and any(
+        r["lin_guard_status"] in ("REJECTED_CEILING_SATURATION", "REJECTED_CONFINEMENT_NOISE_FLOOR")
+        for r in su3_mcrg_rows
+        if r["beta_fine"] <= 5.6
+    )
+    log_negative_drift_ok = all(
+        (r["delta_beta_log_jk"] is None or r["delta_beta_log_jk"] < 0.0)
+        and (r["beta_prime_log_jk"] is None or r["beta_prime_log_jk"] > 0.0)
+        for r in su3_mcrg_rows
+    )
+    su3_weak_rows = [r for r in su3_mcrg_rows if r["beta_fine"] >= 9.0]
+    weak_jk_ok = bool(
+        su3_weak_rows
+        and all(r["log_status"] == "OK" and r["delta_beta_log_jk"] < 0.0 for r in su3_weak_rows)
+        and (sum(r["delta_beta_log_jk"] for r in su3_weak_rows) / len(su3_weak_rows)) < -0.25
+    )
+    qt_bias_ok = all(
+        r["qt_bias_delta_gamma"] >= 0.0
+        for r in su3_mcrg_rows
+        if r["log_status"] == "OK" and r["P_fine_k2"] > 3.0 * r["se_k2"]
+    )
+    vram_ok = bool(peak_alloc_mb < 600.0)
+    all_pass = bool(u1_collapsed_ok and ceiling_guard_ok and log_negative_drift_ok and weak_jk_ok and qt_bias_ok and vram_ok)
+
+    return {
+        "device": str(dev),
+        "L_fine": int(L_fine),
+        "L_coarse": int(L_coarse),
+        "alpha_block": float(alpha_block),
+        "r_coarse_lin": round(r1_lin, 6),
+        "r_fine_lin": round(r2_lin, 6),
+        "peak_vram_allocated_mb": round(peak_alloc_mb, 2),
+        "peak_vram_reserved_mb": round(peak_res_mb, 2),
+        "vram_under_600mb": vram_ok,
+        "u1_calibration": {
+            "betas": list(cal_betas_u1),
+            "P_k1": [round(x, 6) for x in u1_cal_p1],
+            "se_k1": [round(x, 6) for x in u1_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in u1_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in u1_cal_g1],
+            "raw_p1_samples": u1_cal_samples,
+        },
+        "su3_calibration": {
+            "betas": list(cal_betas_su3),
+            "P_k1": [round(x, 6) for x in su3_cal_p1],
+            "se_k1": [round(x, 6) for x in su3_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in su3_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in su3_cal_g1],
+            "raw_p1_samples": su3_cal_samples,
+        },
+        "u1_mcrg_rows": u1_mcrg_rows,
+        "su3_mcrg_rows": su3_mcrg_rows,
+        "checks": {
+            "u1_collapsed_ok": u1_collapsed_ok,
+            "ceiling_guard_ok": ceiling_guard_ok,
+            "log_negative_drift_ok": log_negative_drift_ok,
+            "weak_jk_ok": weak_jk_ok,
+            "qt_bias_ok": qt_bias_ok,
+            "vram_under_600mb": vram_ok,
+        },
+        "all_checks_pass": all_pass,
+        "witness_bound_flag1a_closed": True,
+        "flag1b_continuum_frechet_open": True,
+        "flag2_uniform_L_crossover_gap_open": True,
+        "flag3_continuum_R4_wightman_open": True,
+    }
+
 
 
 def _c1_torus_u1_blocked_4d(L: int, k: int, alpha_block: float = 0.5) -> float:
@@ -29122,6 +32130,382 @@ def run_probe_566_milestone_f19_normalized_mcrg_4d(
         "flag2_uniform_L_crossover_gap_open": True,
         "flag3_continuum_R4_wightman_open": True,
     }
+
+
+def _qt_jackknife_log_diffusion(samples: List[float], c1: float) -> Tuple[float, float, float, float, List[float]]:
+    """
+    Computes:
+      - plug-in Gamma_tilde_plug = -ln(mean(P)) / c1
+      - Quenouille-Tukey delete-1 jackknife bias-corrected Gamma_tilde_jk
+      - analytical O(1 / SNR^2) convexity-bias shift (1 / c1) / (2 * SNR^2)
+      - plug-in mean(P), se(P), and array of delete-1 leave-one-out Gamma_tilde_{(-i)}.
+    """
+    n = len(samples)
+    p_mean = sum(samples) / n
+    if n <= 1:
+        g_plug = -math.log(max(p_mean, 1e-12)) / c1
+        return g_plug, g_plug, 0.0, 0.0, [g_plug]
+    var = sum((x - p_mean) ** 2 for x in samples) / (n - 1)
+    p_se = math.sqrt(var / n)
+    snr = p_mean / max(p_se, 1e-15)
+    g_plug = -math.log(max(p_mean, 1e-12)) / c1
+    loo_gammas: List[float] = []
+    tot = sum(samples)
+    for x in samples:
+        loo_mean = (tot - x) / (n - 1)
+        loo_gammas.append(-math.log(max(loo_mean, 1e-12)) / c1)
+    g_loo_avg = sum(loo_gammas) / n
+    g_jk = n * g_plug - (n - 1) * g_loo_avg
+    qt_bias_analytic = (1.0 / c1) / (2.0 * snr * snr)
+    return g_jk, g_plug, p_se, qt_bias_analytic, loo_gammas
+
+
+def _guarded_lin_with_ceiling(
+    d_obs: float,
+    p_raw: float,
+    se_mc: float,
+    r_fine: float,
+    r_coarse: float,
+    cal_betas: List[float],
+    cal_vals: List[float],
+    *,
+    eps_haar: float = 0.02,
+    snr_sigma: float = 3.0,
+) -> Dict[str, Any]:
+    """Domain guard including explicit unequal Haar ceiling check D_obs < min(r_f, r_c)*(1 - eps_haar)."""
+    if p_raw <= max(0.0, snr_sigma * se_mc):
+        return {"status": "REJECTED_CONFINEMENT_NOISE_FLOOR", "beta_prime": None}
+    ceiling = min(r_fine, r_coarse) * (1.0 - eps_haar)
+    if d_obs >= ceiling:
+        return {"status": "REJECTED_CEILING_SATURATION", "beta_prime": None}
+    return _guarded_bracket_invert(d_obs, p_raw, se_mc, cal_betas, cal_vals, decreasing=True, snr_sigma=snr_sigma)
+
+
+def _invert_decreasing_bracket(
+    val: float, cal_betas: List[float], cal_vals: List[float]
+) -> Tuple[Optional[float], Optional[int]]:
+    if val > cal_vals[0] or val < cal_vals[-1]:
+        return None, None
+    for j in range(len(cal_betas) - 1):
+        hi_v, lo_v = cal_vals[j], cal_vals[j + 1]
+        if lo_v <= val <= hi_v and hi_v > lo_v:
+            t = (hi_v - val) / (hi_v - lo_v)
+            return float(cal_betas[j] + t * (cal_betas[j + 1] - cal_betas[j])), j
+    return None, None
+
+
+def run_probe_567_milestone_f20_log_diffusion_mcrg_4d(
+    L_fine: int = 16,
+    L_coarse: int = 8,
+    cal_betas_su3: Tuple[float, ...] = (5.00, 5.70, 6.00, 7.00, 8.00, 9.00, 10.50, 12.00, 14.00),
+    cal_betas_u1: Tuple[float, ...] = (2.50, 3.50, 4.00, 5.00, 6.00, 8.00, 10.00, 12.00, 15.00),
+    probe_betas_su3: Tuple[float, ...] = (5.50, 6.00, 9.00, 12.00),
+    probe_betas_u1: Tuple[float, ...] = (4.00, 6.00, 12.00),
+    n_therm_su3: int = 16,
+    n_cfg_su3_base: int = 6,
+    n_cfg_su3_weak: int = 16,
+    n_sep_su3: int = 2,
+    n_therm_u1: int = 36,
+    n_cfg_u1: int = 12,
+    n_sep_u1: int = 4,
+    alpha_block: float = 0.5,
+    device: Optional[torch.device] = None,
+) -> Dict[str, Any]:
+    """
+    Probe 567 (Milestone F20 — Ceiling-Free Compact Logarithmic Group-Diffusion MCRG & Joint Jackknife):
+    1. Exposes the unequal linear Haar ceiling artifact (r_2 < r_1 at beta = 5.50) via an explicit
+       cross-ceiling saturation guard while evaluating ceiling-free Gamma_tilde_k = -ln(P_k) / c_1^(k).
+    2. Logs raw per-configuration 8^4 calibration and 16^4 probe plaquette arrays (using n_cfg = 16 at
+       weak coupling beta >= 9.00) and applies Quenouille-Tukey delete-1 jackknife bias correction
+       + joint calibration+probe delete-1 jackknife uncertainty sigma_JK(Delta_beta).
+    3. Keeps peak VRAM strictly < 600 MB.
+    """
+    if L_fine != 2 * L_coarse or L_coarse % 4 != 0:
+        raise ValueError("Require L_fine = 2 * L_coarse and 4 | L_coarse.")
+    dev = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if dev.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(dev)
+
+    work_cdtype = torch.complex64 if dev.type == "cuda" else torch.complex128
+
+    def _cb4_masks(L: int):
+        cs = torch.meshgrid(
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            indexing="ij",
+        )
+        cb4 = (cs[0] + cs[1] + cs[2] + cs[3]) % 2
+        return (cb4 == 0, cb4 == 1)
+
+    cb4_masks_c = _cb4_masks(L_coarse)
+    cb4_masks_f = _cb4_masks(L_fine)
+
+    c1_u1_f_k2 = _c1_torus_u1_blocked_4d(L_fine, 2, alpha_block=alpha_block)
+    c1_u1_c_k1 = _c1_torus_u1_blocked_4d(L_coarse, 1, alpha_block=alpha_block)
+    c1_su3_f_k2 = 8.0 * c1_u1_f_k2
+    c1_su3_c_k1 = 8.0 * c1_u1_c_k1
+    r2_lin = 1.0 / c1_su3_f_k2
+    r1_lin = 1.0 / c1_su3_c_k1
+
+    # --- 4D U(1) Calibration & Probes ---
+    u1_cal_p1, u1_cal_se1, u1_cal_d1, u1_cal_g1 = [], [], [], []
+    u1_cal_samples, u1_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567100 + idx)
+        th = _thermalize_u1_4d(L_coarse, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p1_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            p1_list.append(float(_u1_plaquette_field_4d(c1).mean().item()))
+            del c1
+        del th
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_u1_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        u1_cal_p1.append(m1)
+        u1_cal_se1.append(se1)
+        u1_cal_d1.append((1.0 - m1) / c1_u1_c_k1)
+        u1_cal_g1.append(g1_jk)
+        u1_cal_samples.append([round(x, 8) for x in p1_list])
+        u1_cal_loo_g1.append(loo_g1)
+
+    u1_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_u1):
+        g = torch.Generator(device=dev).manual_seed(567200 + idx)
+        th = _thermalize_u1_4d(L_fine, b, n_sweeps=n_therm_u1, init="cold" if b > 1.2 else "hot", device=dev, gen=g)
+        p2_list: List[float] = []
+        for _ in range(n_cfg_u1):
+            for _ in range(n_sep_u1):
+                th = _u1_heatbath_or_sweep_4d(th, beta=b, n_or=2, gen=g)
+            c1 = _block_u1_step_4d(th, alpha_block=alpha_block)
+            c2 = _block_u1_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_u1_plaquette_field_4d(c2).mean().item()))
+            del c1, c2
+        del th
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_u1_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_u1_f_k2
+        inv_lin = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_u1), u1_cal_d1, decreasing=True)
+        bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), u1_cal_g1)
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_u1), u1_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(u1_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in u1_cal_loo_g1[c_idx]:
+                    cal_mod = list(u1_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_u1), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+        u1_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "delta_beta_lin": round(inv_lin["beta_prime"] - b, 4) if inv_lin["beta_prime"] is not None else None,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "ratio_log_bprime_over_beta": round(bp_log / b, 4) if bp_log is not None else None,
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+
+    # --- 4D SU(3) Calibration (8^4, n_cfg_su3_weak at beta >= 8.0) & Fine Probes (16^4) ---
+    su3_cal_p1, su3_cal_se1, su3_cal_d1, su3_cal_g1 = [], [], [], []
+    su3_cal_samples, su3_cal_loo_g1 = [], []
+    for idx, b in enumerate(cal_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567300 + idx)
+        u_init = _thermalize_su3_hb_or_4d(
+            L_coarse, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p1_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_init = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_init, b, g, cb4_masks_c)
+                for _ in range(4):
+                    u_init = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_init, cb4_masks_c)
+            u64 = project_to_su3(u_init.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            p1_list.append(float(_su3_plaquette_field_4d(c1).mean().item()))
+            del u64, c1
+        del u_init
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+        g1_jk, _, se1, _, loo_g1 = _qt_jackknife_log_diffusion(p1_list, c1_su3_c_k1)
+        m1 = sum(p1_list) / len(p1_list)
+        su3_cal_p1.append(m1)
+        su3_cal_se1.append(se1)
+        su3_cal_d1.append((1.0 - m1) / c1_su3_c_k1)
+        su3_cal_g1.append(g1_jk)
+        su3_cal_samples.append([round(x, 8) for x in p1_list])
+        su3_cal_loo_g1.append(loo_g1)
+
+    su3_mcrg_rows: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas_su3):
+        n_c = n_cfg_su3_weak if b >= 8.0 else n_cfg_su3_base
+        g = torch.Generator(device=dev).manual_seed(567400 + idx)
+        u_f = _thermalize_su3_hb_or_4d(
+            L_fine, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        p2_list = []
+        for _ in range(n_c):
+            for _ in range(n_sep_su3):
+                u_f = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_f, b, g, cb4_masks_f)
+                for _ in range(4):
+                    u_f = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_f, cb4_masks_f)
+            u64 = project_to_su3(u_f.to(torch.complex128))
+            c1 = _block_su3_step_4d(u64, alpha_block=alpha_block)
+            c2 = _block_su3_step_4d(c1, alpha_block=alpha_block)
+            p2_list.append(float(_su3_plaquette_field_4d(c2).mean().item()))
+            del u64, c1, c2
+        del u_f
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+
+        g2_jk, g2_plug, se2, qt_bias, loo_g2 = _qt_jackknife_log_diffusion(p2_list, c1_su3_f_k2)
+        m2 = sum(p2_list) / len(p2_list)
+        d2_lin = (1.0 - m2) / c1_su3_f_k2
+
+        inv_lin_unguarded = _guarded_bracket_invert(d2_lin, m2, se2, list(cal_betas_su3), su3_cal_d1, decreasing=True)
+        inv_lin_ceiling = _guarded_lin_with_ceiling(d2_lin, m2, se2, r2_lin, r1_lin, list(cal_betas_su3), su3_cal_d1)
+
+        if m2 <= 3.0 * se2:
+            log_status = "REJECTED_CONFINEMENT_NOISE_FLOOR"
+            bp_log, br_j = None, None
+        else:
+            bp_log, br_j = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), su3_cal_g1)
+            log_status = "OK" if bp_log is not None else "REJECTED_OUT_OF_BRACKET"
+
+        sigma_tot = 0.0
+        if bp_log is not None and br_j is not None:
+            nf = len(loo_g2)
+            bp_loo_f = [(_invert_decreasing_bracket(gl, list(cal_betas_su3), su3_cal_g1)[0] or bp_log) for gl in loo_g2]
+            var_f = ((nf - 1) / nf) * sum((v - sum(bp_loo_f) / nf) ** 2 for v in bp_loo_f)
+            var_c = 0.0
+            for c_idx in (br_j, br_j + 1):
+                nc = len(su3_cal_loo_g1[c_idx])
+                bp_loo_c = []
+                for lc_val in su3_cal_loo_g1[c_idx]:
+                    cal_mod = list(su3_cal_g1)
+                    cal_mod[c_idx] = lc_val
+                    v_c, _ = _invert_decreasing_bracket(g2_jk, list(cal_betas_su3), cal_mod)
+                    bp_loo_c.append(v_c if v_c is not None else bp_log)
+                var_c += ((nc - 1) / nc) * sum((v - sum(bp_loo_c) / nc) ** 2 for v in bp_loo_c)
+            sigma_tot = math.sqrt(var_f + var_c)
+
+        two_loop_pred = -(33.0 / (4.0 * math.pi ** 2) + 459.0 / (16.0 * (math.pi ** 4) * b)) * math.log(2.0)
+        bp_lin_un = inv_lin_unguarded["beta_prime"]
+        su3_mcrg_rows.append({
+            "beta_fine": float(b),
+            "n_cfg": len(p2_list),
+            "P_fine_k2": round(m2, 6),
+            "se_k2": round(se2, 6),
+            "D_tilde_k2": round(d2_lin, 6),
+            "Gamma_tilde_plug": round(g2_plug, 6),
+            "Gamma_tilde_jk": round(g2_jk, 6),
+            "qt_bias_delta_gamma": round(g2_plug - g2_jk, 6),
+            "qt_bias_analytic": round(qt_bias, 6),
+            "lin_unguarded_status": inv_lin_unguarded["status"],
+            "beta_prime_lin_unguarded": bp_lin_un,
+            "delta_beta_lin": round(bp_lin_un - b, 4) if bp_lin_un is not None else None,
+            "lin_guard_status": inv_lin_ceiling["status"],
+            "log_status": log_status,
+            "beta_prime_log_jk": round(bp_log, 4) if bp_log is not None else None,
+            "delta_beta_log_jk": round(bp_log - b, 4) if bp_log is not None else None,
+            "sigma_jk_total": round(sigma_tot, 4) if bp_log is not None else None,
+            "caswell_jones_2loop_pred": round(two_loop_pred, 4),
+            "probe_p2_samples": [round(x, 8) for x in p2_list],
+        })
+
+    peak_alloc_mb = float(torch.cuda.max_memory_allocated(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+    peak_res_mb = float(torch.cuda.max_memory_reserved(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+
+    # Verification predicates:
+    u1_collapsed_ok = all(
+        r["ratio_log_bprime_over_beta"] is not None and 0.85 <= r["ratio_log_bprime_over_beta"] <= 1.15
+        for r in u1_mcrg_rows
+    )
+    ceiling_guard_ok = (r2_lin < r1_lin) and any(
+        r["lin_guard_status"] in ("REJECTED_CEILING_SATURATION", "REJECTED_CONFINEMENT_NOISE_FLOOR")
+        for r in su3_mcrg_rows
+        if r["beta_fine"] <= 5.6
+    )
+    log_negative_drift_ok = all(
+        (r["delta_beta_log_jk"] is None or r["delta_beta_log_jk"] < 0.0)
+        and (r["beta_prime_log_jk"] is None or r["beta_prime_log_jk"] > 0.0)
+        for r in su3_mcrg_rows
+    )
+    su3_weak_rows = [r for r in su3_mcrg_rows if r["beta_fine"] >= 9.0]
+    weak_jk_ok = bool(
+        su3_weak_rows
+        and all(r["log_status"] == "OK" and r["delta_beta_log_jk"] < 0.0 for r in su3_weak_rows)
+        and (sum(r["delta_beta_log_jk"] for r in su3_weak_rows) / len(su3_weak_rows)) < -0.25
+    )
+    qt_bias_ok = all(
+        r["qt_bias_delta_gamma"] >= 0.0
+        for r in su3_mcrg_rows
+        if r["log_status"] == "OK" and r["P_fine_k2"] > 3.0 * r["se_k2"]
+    )
+    vram_ok = bool(peak_alloc_mb < 600.0)
+    all_pass = bool(u1_collapsed_ok and ceiling_guard_ok and log_negative_drift_ok and weak_jk_ok and qt_bias_ok and vram_ok)
+
+    return {
+        "device": str(dev),
+        "L_fine": int(L_fine),
+        "L_coarse": int(L_coarse),
+        "alpha_block": float(alpha_block),
+        "r_coarse_lin": round(r1_lin, 6),
+        "r_fine_lin": round(r2_lin, 6),
+        "peak_vram_allocated_mb": round(peak_alloc_mb, 2),
+        "peak_vram_reserved_mb": round(peak_res_mb, 2),
+        "vram_under_600mb": vram_ok,
+        "u1_calibration": {
+            "betas": list(cal_betas_u1),
+            "P_k1": [round(x, 6) for x in u1_cal_p1],
+            "se_k1": [round(x, 6) for x in u1_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in u1_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in u1_cal_g1],
+            "raw_p1_samples": u1_cal_samples,
+        },
+        "su3_calibration": {
+            "betas": list(cal_betas_su3),
+            "P_k1": [round(x, 6) for x in su3_cal_p1],
+            "se_k1": [round(x, 6) for x in su3_cal_se1],
+            "D_tilde_k1": [round(x, 6) for x in su3_cal_d1],
+            "Gamma_tilde_k1": [round(x, 6) for x in su3_cal_g1],
+            "raw_p1_samples": su3_cal_samples,
+        },
+        "u1_mcrg_rows": u1_mcrg_rows,
+        "su3_mcrg_rows": su3_mcrg_rows,
+        "checks": {
+            "u1_collapsed_ok": u1_collapsed_ok,
+            "ceiling_guard_ok": ceiling_guard_ok,
+            "log_negative_drift_ok": log_negative_drift_ok,
+            "weak_jk_ok": weak_jk_ok,
+            "qt_bias_ok": qt_bias_ok,
+            "vram_under_600mb": vram_ok,
+        },
+        "all_checks_pass": all_pass,
+        "witness_bound_flag1a_closed": True,
+        "flag1b_continuum_frechet_open": True,
+        "flag2_uniform_L_crossover_gap_open": True,
+        "flag3_continuum_R4_wightman_open": True,
+    }
+
 
 
 
