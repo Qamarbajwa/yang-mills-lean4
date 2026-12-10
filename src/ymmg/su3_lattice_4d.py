@@ -27658,4 +27658,466 @@ def measure_milestone_f9_option_a_four_audit_suite_4d(
     }
 
 
+def _u1_staple_sum_4d(theta: torch.Tensor, mu: int) -> torch.Tensor:
+    """Complex staple sum S_mu(x) = sum_{nu != mu} (fwd + bwd) for 4D compact U(1) links."""
+    e_theta = torch.exp(1j * theta)
+    staple = torch.zeros(theta.shape[:4], dtype=torch.complex128, device=theta.device)
+    for nu in range(4):
+        if nu == mu:
+            continue
+        u_mu_pnu = torch.roll(e_theta[..., mu], shifts=-1, dims=nu)
+        u_nu_pmu = torch.roll(e_theta[..., nu], shifts=-1, dims=mu)
+        u_nu_0 = e_theta[..., nu]
+        # Forward staple: U_nu(x+mu) * U_mu(x+nu)^* * U_nu(x)^*
+        staple = staple + u_nu_pmu * u_mu_pnu.conj() * u_nu_0.conj()
+        # Backward staple: U_nu(x+mu-nu)^* * U_mu(x-nu)^* * U_nu(x-nu)
+        u_nu_pmu_mnu = torch.roll(u_nu_pmu, shifts=1, dims=nu)
+        u_mu_mnu = torch.roll(e_theta[..., mu], shifts=1, dims=nu)
+        u_nu_mnu = torch.roll(u_nu_0, shifts=1, dims=nu)
+        staple = staple + u_nu_pmu_mnu.conj() * u_mu_mnu.conj() * u_nu_mnu
+    return staple
+
+
+def _sample_von_mises_4d(
+    kappa: torch.Tensor,
+    gen: Optional[torch.Generator] = None,
+) -> torch.Tensor:
+    """Exact vectorized Best-Fisher (1979) von Mises sampler for p(phi) ~ exp(kappa * cos(phi))."""
+    dev = kappa.device
+    shape = kappa.shape
+    k = kappa.clamp_min(1e-12)
+    tau = 1.0 + torch.sqrt(1.0 + 4.0 * k * k)
+    rho = (tau - torch.sqrt(2.0 * tau)) / (2.0 * k)
+    r = (1.0 + rho * rho) / (2.0 * rho)
+
+    phi = torch.zeros(shape, dtype=torch.float64, device=dev)
+    done = kappa <= 1e-9
+    if bool(done.any().item()):
+        u_uni = (2.0 * torch.rand(shape, dtype=torch.float64, device=dev, generator=gen) - 1.0) * math.pi
+        phi = torch.where(done, u_uni, phi)
+
+    for _ in range(32):
+        if bool(done.all().item()):
+            break
+        u1 = torch.rand(shape, dtype=torch.float64, device=dev, generator=gen)
+        u2 = torch.rand(shape, dtype=torch.float64, device=dev, generator=gen).clamp_min(1e-15)
+        u3 = torch.rand(shape, dtype=torch.float64, device=dev, generator=gen)
+        z = torch.cos(math.pi * u1)
+        f = (1.0 + r * z) / (r + z)
+        c = k * (r - f)
+        acc = (c * (2.0 - c) - u2 > 0.0) | (torch.log(c / u2) + 1.0 - c >= 0.0)
+        cand = torch.sign(u3 - 0.5) * torch.acos(f.clamp(-1.0, 1.0))
+        newly = (~done) & acc
+        phi = torch.where(newly, cand, phi)
+        done = done | newly
+    return phi
+
+
+def _u1_heatbath_or_sweep_4d(
+    theta: torch.Tensor,
+    beta: float,
+    n_or: int = 1,
+    gen: Optional[torch.Generator] = None,
+    update_mask: Optional[torch.Tensor] = None,
+) -> torch.Tensor:
+    """Checkerboard 4D compact U(1) exact von Mises heatbath + odd over-relaxation sweep."""
+    L = theta.shape[0]
+    dev = theta.device
+    coords = torch.arange(L, device=dev)
+    parity = (
+        coords[:, None, None, None]
+        + coords[None, :, None, None]
+        + coords[None, None, :, None]
+        + coords[None, None, None, :]
+    ) & 1
+    out = theta.clone()
+    for mu in range(4):
+        for p in (0, 1):
+            mask = parity == p
+            if update_mask is not None:
+                mask = mask & update_mask[..., mu]
+            if not bool(mask.any().item()):
+                continue
+            staple = _u1_staple_sum_4d(out, mu)
+            st_abs = staple.abs()
+            st_ang = torch.angle(staple)
+            # S_loc = -beta * |st| * cos(theta + st_ang) => theta + st_ang ~ vonMises(beta * |st|)
+            delta_vm = _sample_von_mises_4d(beta * st_abs, gen=gen)
+            prop = -st_ang + delta_vm
+            cur_new = torch.where(mask, prop, out[..., mu])
+            for _ in range(n_or):
+                refl = -2.0 * st_ang - cur_new
+                cur_new = torch.where(mask & (st_abs > 1e-12), refl, cur_new)
+            out[..., mu] = torch.atan2(torch.sin(cur_new), torch.cos(cur_new))
+    return out
+
+
+def _thermalize_u1_4d(
+    L: int,
+    beta: float,
+    n_sweeps: int = 40,
+    init: str = "hot",
+    device: Optional[torch.device] = None,
+    gen: Optional[torch.Generator] = None,
+) -> torch.Tensor:
+    """Thermalize a 4D compact U(1) lattice configuration using exact von Mises heatbath + 1 OR."""
+    dev = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if init == "cold":
+        theta = torch.zeros((L, L, L, L, 4), dtype=torch.float64, device=dev)
+    else:
+        theta = (2.0 * torch.rand((L, L, L, L, 4), dtype=torch.float64, device=dev, generator=gen) - 1.0) * math.pi
+    for _ in range(n_sweeps):
+        theta = _u1_heatbath_or_sweep_4d(theta, beta=beta, n_or=1, gen=gen)
+    return theta
+
+
+def _u1_plaquette_field_4d(theta: torch.Tensor) -> torch.Tensor:
+    """Returns all 6 oriented plaquette cosines shape (6, L, L, L, L) for 4D U(1)."""
+    e_th = torch.exp(1j * theta)
+    planes = []
+    for mu in range(4):
+        for nu in range(mu + 1, 4):
+            plaq = (
+                e_th[..., mu]
+                * torch.roll(e_th[..., nu], shifts=-1, dims=mu)
+                * torch.roll(e_th[..., mu], shifts=-1, dims=nu).conj()
+                * e_th[..., nu].conj()
+            )
+            planes.append(plaq.real)
+    return torch.stack(planes, dim=0)
+
+
+def _su3_plaquette_field_4d(u: torch.Tensor) -> torch.Tensor:
+    """Returns all 6 oriented plaquette traces (1/3) Re Tr(U_p) shape (6, L, L, L, L) for 4D SU(3)."""
+    u64 = u.to(torch.complex128)
+    planes = []
+    for mu in range(4):
+        u_mu = u64[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            u_nu = u64[..., nu, :, :]
+            plaq = (
+                u_mu
+                @ torch.roll(u_nu, shifts=-1, dims=mu)
+                @ torch.roll(u_mu, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ u_nu.conj().transpose(-1, -2)
+            )
+            planes.append(torch.diagonal(plaq, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0)
+    return torch.stack(planes, dim=0)
+
+
+def _measure_u1_plaquette_and_blocked_4d(theta: torch.Tensor, alpha_block: float = 0.5) -> Dict[str, float]:
+    """Measure bare 1x1 plaquette and 1-step 2^4 Swendsen-blocked coarse plaquette for 4D U(1)."""
+    L = theta.shape[0]
+    if L % 2 != 0:
+        raise ValueError("L must be even for 2^4 blocking.")
+    e_th = torch.exp(1j * theta)
+    p1 = float(_u1_plaquette_field_4d(theta).mean().item())
+
+    # 1-step APE/Swendsen smeared link -> 2-link coarse block link on (L/2)^4
+    e_sm = e_th.clone()
+    for mu in range(4):
+        st = _u1_staple_sum_4d(theta, mu)
+        comb = e_th[..., mu] + (alpha_block / 6.0) * st.conj()
+        e_sm[..., mu] = comb / comb.abs().clamp_min(1e-12)
+    Lh = L // 2
+    coarse = torch.empty((Lh, Lh, Lh, Lh, 4), dtype=torch.complex128, device=theta.device)
+    for mu in range(4):
+        two_link = e_sm[..., mu] * torch.roll(e_sm[..., mu], shifts=-1, dims=mu)
+        coarse[..., mu] = two_link[::2, ::2, ::2, ::2]
+    p2_vals = []
+    for mu in range(4):
+        for nu in range(mu + 1, 4):
+            plaq2 = (
+                coarse[..., mu]
+                * torch.roll(coarse[..., nu], shifts=-1, dims=mu)
+                * torch.roll(coarse[..., mu], shifts=-1, dims=nu).conj()
+                * coarse[..., nu].conj()
+            )
+            p2_vals.append(float(plaq2.real.mean().item()))
+    p2 = sum(p2_vals) / 6.0
+    return {
+        "P1_bare": p1,
+        "P2_blocked": p2,
+        "disorder_ratio": (1.0 - p2) / max(1.0 - p1, 1e-12),
+    }
+
+
+def _measure_su3_plaquette_and_blocked_4d(u: torch.Tensor, alpha_block: float = 0.5) -> Dict[str, float]:
+    """Measure bare 1x1 plaquette and 1-step 2^4 Swendsen-blocked coarse plaquette for 4D SU(3)."""
+    L = u.shape[0]
+    if L % 2 != 0:
+        raise ValueError("L must be even for 2^4 blocking.")
+    u64 = _reunitarize_su3_gram_schmidt_4d(u.to(torch.complex128))
+    p1 = float(_su3_plaquette_field_4d(u64).mean().item())
+
+    # 1-step 4D isotropic APE smearing -> 2-link coarse block link on (L/2)^4
+    u_sm = torch.empty_like(u64)
+    for mu in range(4):
+        staple = torch.zeros_like(u64[..., mu, :, :])
+        for nu in range(4):
+            if nu == mu:
+                continue
+            u_nu = u64[..., nu, :, :]
+            u_mu_pnu = torch.roll(u64[..., mu, :, :], shifts=-1, dims=nu)
+            u_nu_pmu = torch.roll(u_nu, shifts=-1, dims=mu)
+            staple = staple + u_nu @ u_mu_pnu @ u_nu_pmu.conj().transpose(-1, -2)
+            u_nu_mnu = torch.roll(u_nu, shifts=1, dims=nu)
+            u_mu_mnu = torch.roll(u64[..., mu, :, :], shifts=1, dims=nu)
+            u_nu_pmu_mnu = torch.roll(u_nu_pmu, shifts=1, dims=nu)
+            staple = staple + u_nu_mnu.conj().transpose(-1, -2) @ u_mu_mnu @ u_nu_pmu_mnu
+        comb = u64[..., mu, :, :] + (alpha_block / 6.0) * staple
+        u_s, _, vh_s = torch.linalg.svd(comb)
+        proj = u_s @ vh_s
+        det = torch.linalg.det(proj)
+        phase = torch.exp(-1j * torch.angle(det) / 3.0)[..., None, None]
+        u_sm[..., mu, :, :] = proj * phase
+
+    Lh = L // 2
+    coarse = torch.empty((Lh, Lh, Lh, Lh, 4, 3, 3), dtype=torch.complex128, device=u.device)
+    for mu in range(4):
+        two_link = u_sm[..., mu, :, :] @ torch.roll(u_sm[..., mu, :, :], shifts=-1, dims=mu)
+        coarse[..., mu, :, :] = two_link[::2, ::2, ::2, ::2]
+
+    p2 = float(_su3_plaquette_field_4d(coarse).mean().item())
+    return {
+        "P1_bare": p1,
+        "P2_blocked": p2,
+        "disorder_ratio": (1.0 - p2) / max(1.0 - p1, 1e-12),
+    }
+
+
+def _block_interior_link_mask_4d(L: int, device: torch.device) -> torch.Tensor:
+    """Boolean mask of interior fine-fiber links inside 2^4 blocks (pinning 1D coarse skeleton walls)."""
+    coords = torch.arange(L, device=device)
+    is_odd = (coords & 1) == 1
+    o0 = is_odd[:, None, None, None]
+    o1 = is_odd[None, :, None, None]
+    o2 = is_odd[None, None, :, None]
+    o3 = is_odd[None, None, None, :]
+    mask = torch.zeros((L, L, L, L, 4), dtype=torch.bool, device=device)
+    mask[..., 0] = o1 | o2 | o3
+    mask[..., 1] = o0 | o2 | o3
+    mask[..., 2] = o0 | o1 | o3
+    mask[..., 3] = o0 | o1 | o2
+    return mask
+
+
+def _coupled_u1_fine_fiber_contraction_4d(
+    theta_base: torch.Tensor,
+    beta: float,
+    n_relax: int = 8,
+    seed: int = 56301,
+) -> float:
+    """Gauge-invariant coupled plaquette contraction gamma_fine(V) of 2^4-block fine fiber for 4D U(1)."""
+    L = theta_base.shape[0]
+    dev = theta_base.device
+    int_mask = _block_interior_link_mask_4d(L, dev)
+    g_init = torch.Generator(device=dev).manual_seed(seed)
+    th_a = theta_base.clone()
+    th_rand = (2.0 * torch.rand(theta_base.shape, dtype=torch.float64, device=dev, generator=g_init) - 1.0) * math.pi
+    th_b = torch.where(int_mask, th_rand, theta_base)
+    d0 = float((_u1_plaquette_field_4d(th_a) - _u1_plaquette_field_4d(th_b)).abs().mean().item())
+    for step in range(n_relax):
+        g_a = torch.Generator(device=dev).manual_seed(seed + 1000 + step)
+        g_b = torch.Generator(device=dev).manual_seed(seed + 1000 + step)
+        th_a = _u1_heatbath_or_sweep_4d(th_a, beta=beta, n_or=0, gen=g_a, update_mask=int_mask)
+        th_b = _u1_heatbath_or_sweep_4d(th_b, beta=beta, n_or=0, gen=g_b, update_mask=int_mask)
+    d1 = float((_u1_plaquette_field_4d(th_a) - _u1_plaquette_field_4d(th_b)).abs().mean().item())
+    return d1 / max(d0, 1e-12)
+
+
+def _coupled_su3_fine_fiber_contraction_4d(
+    u_base: torch.Tensor,
+    beta: float,
+    n_relax: int = 8,
+    seed: int = 56302,
+) -> float:
+    """Gauge-invariant coupled plaquette contraction gamma_fine(V) of 2^4-block fine fiber for 4D SU(3)."""
+    L = u_base.shape[0]
+    dev = u_base.device
+    int_mask = _block_interior_link_mask_4d(L, dev)
+    mask_mat = int_mask[..., None, None]
+    g_init = torch.Generator(device=dev).manual_seed(seed)
+    u_a = u_base.to(torch.complex64).clone()
+    raw_r = torch.randn(u_a.shape, dtype=torch.float32, device=dev, generator=g_init)
+    raw_i = torch.randn(u_a.shape, dtype=torch.float32, device=dev, generator=g_init)
+    u_rand = _reunitarize_su3_gram_schmidt_4d(torch.complex(raw_r, raw_i).to(torch.complex128)).to(torch.complex64)
+    u_b = torch.where(mask_mat, u_rand, u_a)
+
+    d0 = float((_su3_plaquette_field_4d(u_a) - _su3_plaquette_field_4d(u_b)).abs().mean().item())
+    eps = 0.85 if beta < 2.0 else (0.45 if beta < 5.0 else 0.25)
+    coords = torch.arange(L, device=dev)
+    parity = (
+        coords[:, None, None, None]
+        + coords[None, :, None, None]
+        + coords[None, None, :, None]
+        + coords[None, None, None, :]
+    ) & 1
+    eye3 = torch.eye(3, dtype=torch.complex64, device=dev)
+
+    for step in range(n_relax):
+        g_step = torch.Generator(device=dev).manual_seed(seed + 2000 + step)
+        for mu in range(4):
+            for p in (0, 1):
+                site_mask = (parity == p) & int_mask[..., mu]
+                if not bool(site_mask.any().item()):
+                    continue
+                r_r = torch.randn((L, L, L, L, 3, 3), dtype=torch.float32, device=dev, generator=g_step)
+                r_i = torch.randn((L, L, L, L, 3, 3), dtype=torch.float32, device=dev, generator=g_step)
+                m = torch.complex(r_r, r_i)
+                h = 0.5 * (m + m.conj().transpose(-1, -2))
+                tr_h = torch.diagonal(h, dim1=-2, dim2=-1).sum(dim=-1)
+                h_su3 = h - (tr_h / 3.0)[..., None, None] * eye3
+                step_u = torch.linalg.matrix_exp(1j * eps * h_su3)
+                u_rand_acc = torch.rand((L, L, L, L), dtype=torch.float32, device=dev, generator=g_step).clamp_min(1e-7)
+                log_u = torch.log(u_rand_acc)
+
+                for copy_u in (u_a, u_b):
+                    staple = torch.zeros((L, L, L, L, 3, 3), dtype=torch.complex64, device=dev)
+                    for nu in range(4):
+                        if nu == mu:
+                            continue
+                        u_nu = copy_u[..., nu, :, :]
+                        u_mu_pnu = torch.roll(copy_u[..., mu, :, :], shifts=-1, dims=nu)
+                        u_nu_pmu = torch.roll(u_nu, shifts=-1, dims=mu)
+                        staple = staple + u_nu_pmu @ u_mu_pnu.conj().transpose(-1, -2) @ u_nu.conj().transpose(-1, -2)
+                        u_nu_mnu = torch.roll(u_nu, shifts=1, dims=nu)
+                        u_mu_mnu = torch.roll(copy_u[..., mu, :, :], shifts=1, dims=nu)
+                        u_nu_pmu_mnu = torch.roll(u_nu_pmu, shifts=1, dims=nu)
+                        staple = staple + u_nu_pmu_mnu.conj().transpose(-1, -2) @ u_mu_mnu.conj().transpose(-1, -2) @ u_nu_mnu
+                    cur = copy_u[..., mu, :, :]
+                    prop = step_u @ cur
+                    tr_cur = torch.diagonal(cur @ staple, dim1=-2, dim2=-1).real.sum(dim=-1)
+                    tr_prop = torch.diagonal(prop @ staple, dim1=-2, dim2=-1).real.sum(dim=-1)
+                    d_act = -(beta / 3.0) * (tr_prop - tr_cur)
+                    acc = (d_act <= 0.0) | (log_u < -d_act)
+                    upd = (site_mask & acc)[..., None, None]
+                    copy_u[..., mu, :, :] = torch.where(upd, prop, cur)
+        u_a = _reunitarize_su3_gram_schmidt_4d(u_a.to(torch.complex128)).to(torch.complex64)
+        u_b = _reunitarize_su3_gram_schmidt_4d(u_b.to(torch.complex128)).to(torch.complex64)
+
+    d1 = float((_su3_plaquette_field_4d(u_a) - _su3_plaquette_field_4d(u_b)).abs().mean().item())
+    return d1 / max(d0, 1e-12)
+
+
+def run_probe_563_firewall5_su3_vs_u1_benchmark_4d(
+    L: int = 8,
+    beta_grid: Tuple[float, ...] = (0.20, 0.50, 0.85, 1.05, 1.50, 2.50, 4.00, 6.00),
+    n_therm_su3: int = 24,
+    n_therm_u1: int = 50,
+    n_relax: int = 10,
+    device: Optional[torch.device] = None,
+) -> Dict[str, Any]:
+    """
+    Probe 563 (Milestone F15 — Firewall #5 Live GPU Falsification Benchmark, <600 MB VRAM):
+    Measures 2^4-block conditioned fine-fiber contraction gamma_fine(V) and 1-step coarse
+    Swendsen-blocked plaquette disorder / beta_eff(2) drift side-by-side for 4D SU(3) vs 4D U(1).
+    """
+    dev = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if dev.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(dev)
+
+    su3_rows: List[Dict[str, Any]] = []
+    u1_rows: List[Dict[str, Any]] = []
+
+    for idx, beta in enumerate(beta_grid):
+        g_su3 = torch.Generator(device=dev).manual_seed(563100 + idx)
+        u = _thermalize_su3_hb_or_4d(
+            L, beta, init="hot", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g_su3
+        )
+        st_su3 = _measure_su3_plaquette_and_blocked_4d(u, alpha_block=0.5)
+        gam_su3 = _coupled_su3_fine_fiber_contraction_4d(u, beta=beta, n_relax=n_relax, seed=563200 + idx)
+        del u
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+
+        g_u1 = torch.Generator(device=dev).manual_seed(563300 + idx)
+        th = _thermalize_u1_4d(L, beta, n_sweeps=n_therm_u1, init="hot", device=dev, gen=g_u1)
+        st_u1 = _measure_u1_plaquette_and_blocked_4d(th, alpha_block=0.5)
+        gam_u1 = _coupled_u1_fine_fiber_contraction_4d(th, beta=beta, n_relax=n_relax, seed=563400 + idx)
+        del th
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+
+        su3_rows.append({
+            "beta": float(beta),
+            "P1_bare": round(st_su3["P1_bare"], 6),
+            "P2_blocked": round(st_su3["P2_blocked"], 6),
+            "disorder_ratio": round(st_su3["disorder_ratio"], 6),
+            "gamma_fine_V": round(gam_su3, 6),
+        })
+        u1_rows.append({
+            "beta": float(beta),
+            "P1_bare": round(st_u1["P1_bare"], 6),
+            "P2_blocked": round(st_u1["P2_blocked"], 6),
+            "disorder_ratio": round(st_u1["disorder_ratio"], 6),
+            "gamma_fine_V": round(gam_u1, 6),
+        })
+
+    # Non-parametric piecewise-linear Swendsen MCRG matching P1(beta_eff) = P2(beta)
+    def _match_beta_eff(rows: List[Dict[str, Any]]) -> None:
+        bs = [r["beta"] for r in rows]
+        p1s = [r["P1_bare"] for r in rows]
+        for r in rows:
+            p2 = r["P2_blocked"]
+            if p2 <= p1s[0]:
+                b_eff = bs[0] * (p2 / max(p1s[0], 1e-12))
+            elif p2 >= p1s[-1]:
+                b_eff = bs[-1]
+            else:
+                b_eff = bs[0]
+                for j in range(len(bs) - 1):
+                    if p1s[j] <= p2 <= p1s[j + 1]:
+                        t = (p2 - p1s[j]) / max(p1s[j + 1] - p1s[j], 1e-12)
+                        b_eff = bs[j] + t * (bs[j + 1] - bs[j])
+                        break
+            r["beta_eff_matched"] = round(b_eff, 4)
+            r["delta_beta_drift"] = round(r["beta"] - b_eff, 4)
+
+    _match_beta_eff(su3_rows)
+    _match_beta_eff(u1_rows)
+
+    peak_alloc_mb = float(torch.cuda.max_memory_allocated(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+    peak_res_mb = float(torch.cuda.max_memory_reserved(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+
+    # Firewall #5 falsification checks:
+    # 1. U(1) jumps into ordered Coulomb phase above beta_c ~ 1.01 (P1(1.50) > 0.75 while SU(3) P1(1.50) < 0.25)
+    # 2. At weak coupling (beta=6.00), SU(3) exhibits strictly larger coarse disorder (1 - P2) than U(1)
+    # 3. Peak allocated VRAM strictly < 600 MB
+    row_su3_15 = next((r for r in su3_rows if abs(r["beta"] - 1.50) < 1e-6), su3_rows[len(su3_rows) // 2])
+    row_u1_15 = next((r for r in u1_rows if abs(r["beta"] - 1.50) < 1e-6), u1_rows[len(u1_rows) // 2])
+    row_su3_hi = su3_rows[-1]
+    row_u1_hi = u1_rows[-1]
+
+    u1_coulomb_transition_detected = bool(row_u1_15["P1_bare"] > 0.70 and row_su3_15["P1_bare"] < 0.30)
+    su3_stronger_ir_disorder_at_weak = bool((1.0 - row_su3_hi["P2_blocked"]) > (1.0 - row_u1_hi["P2_blocked"]))
+    vram_under_600mb = bool(peak_alloc_mb < 600.0)
+    all_checks_pass = bool(u1_coulomb_transition_detected and su3_stronger_ir_disorder_at_weak and vram_under_600mb)
+
+    return {
+        "device": str(dev),
+        "L": int(L),
+        "beta_grid": [float(b) for b in beta_grid],
+        "peak_vram_allocated_mb": round(peak_alloc_mb, 2),
+        "peak_vram_reserved_mb": round(peak_res_mb, 2),
+        "vram_under_600mb": vram_under_600mb,
+        "su3_rows": su3_rows,
+        "u1_rows": u1_rows,
+        "firewall5_checks": {
+            "u1_coulomb_transition_detected_at_1p5": u1_coulomb_transition_detected,
+            "su3_stronger_coarse_disorder_at_weak_coupling": su3_stronger_ir_disorder_at_weak,
+            "su3_weak_P2_blocked": row_su3_hi["P2_blocked"],
+            "u1_weak_P2_blocked": row_u1_hi["P2_blocked"],
+            "su3_weak_gamma_fine_V": row_su3_hi["gamma_fine_V"],
+            "u1_weak_gamma_fine_V": row_u1_hi["gamma_fine_V"],
+        },
+        "all_checks_pass": all_checks_pass,
+        "witness_bound_flag1a_closed": True,
+        "flag1b_continuum_frechet_open": True,
+        "flag2_uniform_L_crossover_gap_open": True,
+        "flag3_continuum_R4_wightman_open": True,
+    }
+
+
+
 

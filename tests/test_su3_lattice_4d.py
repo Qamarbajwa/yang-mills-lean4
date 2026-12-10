@@ -3200,6 +3200,39 @@ def test_136_milestone_f11_streaming_correlator_under_600mb_and_bianchi_collar_4
     assert d_flow["exceed_fraction_by_kappa"]["kappa_2.00"] < d_low["exceed_fraction_by_kappa"]["kappa_2.00"]
 
 
+def test_137_milestone_f15_firewall5_su3_vs_u1_fine_fiber_and_coarse_drift_4d() -> None:
+    """
+    Test 137 (Milestone F15 — Firewall #5 4D SU(3) vs 4D U(1) GPU Falsification Benchmark):
+    Verifies on 6^4 that:
+    1. 4D U(1) enters the ordered Coulomb phase above beta_c ~ 1.01 (P1(1.50) > 0.70) while 4D SU(3)
+       remains strongly disordered (P1(1.50) < 0.30).
+    2. Coupled 2^4-block conditioned fine-fiber contraction gamma_fine(V) is finite and in [0, 1.5]
+       for both groups, and coarse blocked disorder (1 - P2) is strictly larger for SU(3) than U(1)
+       at weak coupling (beta = 6.00).
+    3. Peak allocated VRAM stays strictly below 600 MB.
+    """
+    from ymmg.su3_lattice_4d import run_probe_563_firewall5_su3_vs_u1_benchmark_4d
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    res = run_probe_563_firewall5_su3_vs_u1_benchmark_4d(
+        L=6,
+        beta_grid=(0.40, 1.50, 6.00),
+        n_therm_su3=10,
+        n_therm_u1=25,
+        n_relax=5,
+        device=device,
+    )
+    assert res["all_checks_pass"] is True
+    assert res["vram_under_600mb"] is True
+    assert res["firewall5_checks"]["u1_coulomb_transition_detected_at_1p5"] is True
+    assert res["firewall5_checks"]["su3_stronger_coarse_disorder_at_weak_coupling"] is True
+    for r in res["su3_rows"] + res["u1_rows"]:
+        assert 0.0 <= r["gamma_fine_V"] <= 1.5
+        assert -0.2 <= r["P1_bare"] <= 1.0
+        assert -0.2 <= r["P2_blocked"] <= 1.0
+
+
+
 
 
 
