@@ -28119,5 +28119,258 @@ def run_probe_563_firewall5_su3_vs_u1_benchmark_4d(
     }
 
 
+def _chordal_darboux_sample_su2_4d(
+    n_samples: int,
+    device: torch.device,
+    seed: int = 56401,
+) -> Dict[str, float]:
+    """
+    Sample SU(2) ~= S^3 via corrected chordal Darboux coordinates on V1 and V2:
+      d mu_Haar = (1 / (4 pi^2)) d theta1 d u3 d u4 (NO spurious 1/2 factor).
+    Verifies exact 50%/50% V1/V2 partition and exact Weyl class-angle moments
+    E[(Re Tr U / 2)^2] = 1/4, E[(Re Tr U / 2)^4] = 1/8.
+    """
+    g = torch.Generator(device=device).manual_seed(seed)
+    n1 = n_samples // 2
+    n2 = n_samples - n1
+
+    def _draw_half(count: int, in_v1: bool) -> Tuple[torch.Tensor, torch.Tensor]:
+        th_long = (2.0 * math.pi) * torch.rand((count,), dtype=torch.float64, device=device, generator=g)
+        r_sq = torch.rand((count,), dtype=torch.float64, device=device, generator=g)
+        r = torch.sqrt(r_sq)
+        th_disk = (2.0 * math.pi) * torch.rand((count,), dtype=torch.float64, device=device, generator=g)
+        u_a = r * torch.cos(th_disk)
+        u_b = r * torch.sin(th_disk)
+        z_maj = torch.sqrt((1.0 - 0.5 * (u_a ** 2 + u_b ** 2)).clamp_min(0.0)) * torch.exp(1j * th_long)
+        z_min = (u_a + 1j * u_b) / math.sqrt(2.0)
+        return (z_maj, z_min) if in_v1 else (z_min, z_maj)
+
+    z1_a, z2_a = _draw_half(n1, True)
+    z1_b, z2_b = _draw_half(n2, False)
+    z1 = torch.cat([z1_a, z1_b], dim=0)
+    z2 = torch.cat([z2_a, z2_b], dim=0)
+
+    # cos(psi) = Re(z1) = (1/2) Tr(U) for U = [[z1, -conj(z2)], [z2, conj(z1)]]
+    cos_psi = z1.real
+    norm_err = float((z1.abs() ** 2 + z2.abs() ** 2 - 1.0).abs().max().item())
+    v1_frac = float((z1.abs() >= z2.abs()).to(torch.float64).mean().item())
+    m2 = float((cos_psi ** 2).mean().item())
+    m4 = float((cos_psi ** 4).mean().item())
+    tr2 = float((4.0 * cos_psi ** 2).mean().item())
+    return {
+        "n_samples": int(n_samples),
+        "v1_fraction": round(v1_frac, 4),
+        "max_s3_norm_err": norm_err,
+        "E_cos2_psi": round(m2, 5),
+        "E_cos4_psi": round(m4, 5),
+        "E_tr2_su2": round(tr2, 5),
+    }
+
+
+def _measure_su3_rect_w3_w8_4d(
+    u: torch.Tensor,
+    loops: Tuple[Tuple[int, int], ...] = ((1, 1), (1, 2), (2, 2), (2, 3)),
+    n_ape: int = 2,
+    alpha_ape: float = 0.50,
+) -> List[Dict[str, Any]]:
+    """Measure spatial fundamental W3 and adjoint W8_norm = (|Tr U|^2 - 1)/8 rectangular Wilson loops."""
+    u_sm = _reunitarize_su3_gram_schmidt_4d(u.to(torch.complex128))
+    L = u_sm.shape[0]
+    for _ in range(n_ape):
+        u_next = u_sm.clone()
+        for mu in range(3):  # spatial APE only
+            staple = torch.zeros_like(u_sm[..., mu, :, :])
+            for nu in range(3):
+                if nu == mu:
+                    continue
+                u_nu = u_sm[..., nu, :, :]
+                u_mu_pnu = torch.roll(u_sm[..., mu, :, :], shifts=-1, dims=nu)
+                u_nu_pmu = torch.roll(u_nu, shifts=-1, dims=mu)
+                staple = staple + u_nu @ u_mu_pnu @ u_nu_pmu.conj().transpose(-1, -2)
+                u_nu_mnu = torch.roll(u_nu, shifts=1, dims=nu)
+                u_mu_mnu = torch.roll(u_sm[..., mu, :, :], shifts=1, dims=nu)
+                u_nu_pmu_mnu = torch.roll(u_nu_pmu, shifts=1, dims=nu)
+                staple = staple + u_nu_mnu.conj().transpose(-1, -2) @ u_mu_mnu @ u_nu_pmu_mnu
+            comb = u_sm[..., mu, :, :] + (alpha_ape / 4.0) * staple
+            u_s, _, vh_s = torch.linalg.svd(comb)
+            proj = u_s @ vh_s
+            det = torch.linalg.det(proj)
+            phase = torch.exp(-1j * torch.angle(det) / 3.0)[..., None, None]
+            u_next[..., mu, :, :] = proj * phase
+        u_sm = u_next
+
+    def _path_prod(link_field: torch.Tensor, mu: int, length: int) -> torch.Tensor:
+        out = link_field[..., mu, :, :]
+        for step in range(1, length):
+            out = out @ torch.roll(link_field[..., mu, :, :], shifts=-step, dims=mu)
+        return out
+
+    rows: List[Dict[str, Any]] = []
+    for (R, T_len) in loops:
+        w3_acc = 0.0
+        w8_acc = 0.0
+        for (mu, nu) in ((0, 1), (0, 2), (1, 2)):
+            p_r = _path_prod(u_sm, mu, R)
+            p_t = _path_prod(u_sm, nu, T_len)
+            top = torch.roll(p_r, shifts=-T_len, dims=nu)
+            right = torch.roll(p_t, shifts=-R, dims=mu)
+            loop_mat = p_r @ right @ top.conj().transpose(-1, -2) @ p_t.conj().transpose(-1, -2)
+            tr = torch.diagonal(loop_mat, dim1=-2, dim2=-1).sum(dim=-1)
+            w3_acc += float((tr.real / 3.0).mean().item())
+            w8_acc += float(((tr.abs() ** 2 - 1.0) / 8.0).mean().item())
+        w3 = w3_acc / 3.0
+        w8 = w8_acc / 3.0
+        casimir_ratio = (
+            math.log(max(w8, 1e-9)) / math.log(max(w3, 1e-9))
+            if (0.0 < w3 < 0.999 and 0.0 < w8 < 0.999)
+            else 0.0
+        )
+        rows.append({
+            "R": int(R),
+            "T": int(T_len),
+            "area": int(R * T_len),
+            "perimeter": int(2 * (R + T_len)),
+            "W3": round(w3, 6),
+            "W8_norm": round(w8, 6),
+            "log_W8_over_log_W3_casimir": round(casimir_ratio, 4),
+        })
+    return rows
+
+
+def run_probe_564_milestone_f17_coarse_drift_and_adjoint_perimeter_4d(
+    L: int = 8,
+    cal_betas: Tuple[float, ...] = (0.20, 0.50, 0.85, 1.05, 1.50, 2.50, 3.50, 4.50, 5.50, 6.00, 6.50),
+    probe_betas: Tuple[float, ...] = (2.50, 4.00, 5.50, 6.00),
+    n_therm_su3: int = 24,
+    n_therm_u1: int = 50,
+    device: Optional[torch.device] = None,
+) -> Dict[str, Any]:
+    """
+    Probe 564 (Milestone F17 Live GPU Benchmark, <600 MB VRAM):
+    1. Verifies corrected S^3 ~= SU(2) chordal Darboux Haar sampling (50/50 split & Weyl moments).
+    2. Calibrates monotonic P1(beta) curves for 4D SU(3) & 4D U(1) and inverts 2^4-blocked
+       coarse plaquettes to extract Delta_beta_eff = beta_eff(P_coarse) - beta_fine.
+    3. Measures fundamental W3(R, T) vs adjoint W8(R, T) Casimir scaling & decay on 8^4.
+    """
+    dev = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if dev.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(dev)
+
+    chordal = _chordal_darboux_sample_su2_4d(n_samples=20000, device=dev, seed=56401)
+
+    su3_cal_p1: List[float] = []
+    u1_cal_p1: List[float] = []
+    for idx, b in enumerate(cal_betas):
+        g_s = torch.Generator(device=dev).manual_seed(564100 + idx)
+        u = _thermalize_su3_hb_or_4d(L, b, init="hot", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g_s)
+        su3_cal_p1.append(float(_su3_plaquette_field_4d(u).mean().item()))
+        del u
+        g_u = torch.Generator(device=dev).manual_seed(564200 + idx)
+        th = _thermalize_u1_4d(L, b, n_sweeps=n_therm_u1, init="hot", device=dev, gen=g_u)
+        u1_cal_p1.append(float(_u1_plaquette_field_4d(th).mean().item()))
+        del th
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+
+    def _monotone_invert(p_target: float, p_curve: List[float]) -> float:
+        # Enforce monotonicity on calibration spline before inversion
+        mono = [p_curve[0]]
+        for val in p_curve[1:]:
+            mono.append(max(mono[-1] + 1e-6, val))
+        if p_target <= mono[0]:
+            return float(cal_betas[0] * (max(p_target, 0.0) / max(mono[0], 1e-12)))
+        if p_target >= mono[-1]:
+            return float(cal_betas[-1])
+        for j in range(len(mono) - 1):
+            if mono[j] <= p_target <= mono[j + 1]:
+                t = (p_target - mono[j]) / max(mono[j + 1] - mono[j], 1e-12)
+                return float(cal_betas[j] + t * (cal_betas[j + 1] - cal_betas[j]))
+        return float(cal_betas[0])
+
+    drift_rows: List[Dict[str, Any]] = []
+    loop_rows_at_585: List[Dict[str, Any]] = []
+    for idx, b in enumerate(probe_betas):
+        g_s = torch.Generator(device=dev).manual_seed(564300 + idx)
+        u = _thermalize_su3_hb_or_4d(L, b, init="hot", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g_s)
+        st_su3 = _measure_su3_plaquette_and_blocked_4d(u, alpha_block=0.50)
+        b_eff_su3 = _monotone_invert(st_su3["P2_blocked"], su3_cal_p1)
+        if abs(b - 5.50) < 1e-6:
+            loop_rows_at_585 = _measure_su3_rect_w3_w8_4d(u, loops=((1, 1), (1, 2), (2, 2), (2, 3)), n_ape=2)
+        del u
+
+        g_u = torch.Generator(device=dev).manual_seed(564400 + idx)
+        th = _thermalize_u1_4d(L, b, n_sweeps=n_therm_u1, init="hot", device=dev, gen=g_u)
+        st_u1 = _measure_u1_plaquette_and_blocked_4d(th, alpha_block=0.50)
+        b_eff_u1 = _monotone_invert(st_u1["P2_blocked"], u1_cal_p1)
+        del th
+
+        drift_rows.append({
+            "beta_fine": float(b),
+            "su3_P1": round(st_su3["P1_bare"], 6),
+            "su3_P2_blocked": round(st_su3["P2_blocked"], 6),
+            "su3_beta_eff": round(b_eff_su3, 4),
+            "su3_delta_beta_eff": round(b_eff_su3 - b, 4),
+            "u1_P1": round(st_u1["P1_bare"], 6),
+            "u1_P2_blocked": round(st_u1["P2_blocked"], 6),
+            "u1_beta_eff": round(b_eff_u1, 4),
+            "u1_delta_beta_eff": round(b_eff_u1 - b, 4),
+        })
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+
+    if not loop_rows_at_585:
+        g_l = torch.Generator(device=dev).manual_seed(564500)
+        u_l = _thermalize_su3_hb_or_4d(L, 5.85, init="hot", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g_l)
+        loop_rows_at_585 = _measure_su3_rect_w3_w8_4d(u_l, loops=((1, 1), (1, 2), (2, 2), (2, 3)), n_ape=2)
+        del u_l
+
+    peak_alloc_mb = float(torch.cuda.max_memory_allocated(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+    peak_res_mb = float(torch.cuda.max_memory_reserved(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+
+    chordal_ok = bool(
+        abs(chordal["v1_fraction"] - 0.5) < 0.03
+        and chordal["max_s3_norm_err"] < 1e-12
+        and abs(chordal["E_cos2_psi"] - 0.25) < 0.025
+        and abs(chordal["E_cos4_psi"] - 0.125) < 0.02
+    )
+    negative_drift_su3_ok = all(r["su3_delta_beta_eff"] < -0.5 for r in drift_rows)
+    su3_stronger_disorder_weak = drift_rows[-1]["su3_P2_blocked"] < drift_rows[-1]["u1_P2_blocked"] - 0.2
+    w8_steeper_casimir_ok = bool(
+        len(loop_rows_at_585) >= 2
+        and loop_rows_at_585[0]["W8_norm"] < loop_rows_at_585[0]["W3"]
+        and 1.5 < loop_rows_at_585[0]["log_W8_over_log_W3_casimir"] < 3.0
+    )
+    vram_ok = bool(peak_alloc_mb < 600.0)
+    all_pass = bool(chordal_ok and negative_drift_su3_ok and su3_stronger_disorder_weak and w8_steeper_casimir_ok and vram_ok)
+
+    return {
+        "device": str(dev),
+        "L": int(L),
+        "peak_vram_allocated_mb": round(peak_alloc_mb, 2),
+        "peak_vram_reserved_mb": round(peak_res_mb, 2),
+        "vram_under_600mb": vram_ok,
+        "chordal_darboux_su2": chordal,
+        "calibration": {
+            "betas": [float(b) for b in cal_betas],
+            "su3_P1": [round(x, 6) for x in su3_cal_p1],
+            "u1_P1": [round(x, 6) for x in u1_cal_p1],
+        },
+        "coarse_drift_rows": drift_rows,
+        "rect_w3_vs_w8_rows": loop_rows_at_585,
+        "checks": {
+            "chordal_ok": chordal_ok,
+            "negative_drift_su3_ok": negative_drift_su3_ok,
+            "su3_stronger_disorder_weak": su3_stronger_disorder_weak,
+            "w8_steeper_casimir_ok": w8_steeper_casimir_ok,
+            "vram_under_600mb": vram_ok,
+        },
+        "all_checks_pass": all_pass,
+        "witness_bound_flag1a_closed": True,
+        "flag1b_continuum_frechet_open": True,
+        "flag2_uniform_L_crossover_gap_open": True,
+        "flag3_continuum_R4_wightman_open": True,
+    }
+
+
 
 

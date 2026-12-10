@@ -3232,6 +3232,35 @@ def test_137_milestone_f15_firewall5_su3_vs_u1_fine_fiber_and_coarse_drift_4d() 
         assert -0.2 <= r["P2_blocked"] <= 1.0
 
 
+def test_138_milestone_f17_coarse_drift_adjoint_perimeter_and_chordal_haar_4d() -> None:
+    """
+    Test 138 (Milestone F17 — Corrected Chordal Darboux S^3 Haar, Calibrated Coarse Delta_beta_eff,
+    and Fundamental W3 vs Adjoint W8 Casimir Scaling on CUDA):
+    Verifies on 6^4 that:
+    1. Chordal Darboux SU(2) ~= S^3 sampler hits exact 50/50 V1/V2 split and Weyl moments (0.25, 0.125).
+    2. Monotonic inversion of 2^4-blocked SU(3) plaquettes produces strict downward Delta_beta_eff < -0.5.
+    3. Weak-coupling SU(3) P2_blocked stays strictly more disordered than 4D U(1) Coulomb P2_blocked,
+       while W8_norm < W3 with Casimir slope ratio in (1.5, 3.0) and PeakAlloc < 600 MB.
+    """
+    from ymmg.su3_lattice_4d import run_probe_564_milestone_f17_coarse_drift_and_adjoint_perimeter_4d
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    res = run_probe_564_milestone_f17_coarse_drift_and_adjoint_perimeter_4d(
+        L=6,
+        cal_betas=(0.20, 0.85, 1.50, 2.50, 4.00, 6.00),
+        probe_betas=(2.50, 4.00, 6.00),
+        n_therm_su3=10,
+        n_therm_u1=25,
+        device=device,
+    )
+    assert res["all_checks_pass"] is True
+    assert res["vram_under_600mb"] is True
+    assert res["checks"]["chordal_ok"] is True
+    assert res["checks"]["negative_drift_su3_ok"] is True
+    assert res["checks"]["su3_stronger_disorder_weak"] is True
+    assert res["checks"]["w8_steeper_casimir_ok"] is True
+
+
 
 
 
