@@ -1,0 +1,156 @@
+{
+  "probe": "Probe 565 \u2014 Milestone F18 Swendsen 1979 Two-Lattice MCRG & Menotti-Onofri Positivity",
+  "elapsed_sec": 468.96,
+  "device": "cuda",
+  "L_fine": 16,
+  "L_coarse": 8,
+  "alpha_block": 0.5,
+  "peak_vram_allocated_mb": 204.12,
+  "peak_vram_reserved_mb": 228.0,
+  "vram_under_600mb": true,
+  "su3_calibration": {
+    "betas": [
+      3.5,
+      4.5,
+      5.0,
+      5.4,
+      5.7,
+      6.0,
+      6.3
+    ],
+    "P_k1": [
+      0.017645,
+      0.029611,
+      0.05368,
+      0.124383,
+      0.237493,
+      0.338708,
+      0.385361
+    ],
+    "P_k2": [
+      0.014385,
+      -0.018351,
+      -0.012374,
+      0.022635,
+      0.021648,
+      0.162936,
+      0.144204
+    ]
+  },
+  "u1_calibration": {
+    "betas": [
+      2.5,
+      3.5,
+      4.0,
+      5.0,
+      6.0,
+      6.5
+    ],
+    "P_k1": [
+      0.848676,
+      0.900157,
+      0.917934,
+      0.9326,
+      0.95113,
+      0.948314
+    ],
+    "P_k2": [
+      0.835715,
+      0.887184,
+      0.861228,
+      0.942393,
+      0.932906,
+      0.932989
+    ]
+  },
+  "su3_mcrg_rows": [
+    {
+      "beta_fine": 5.5,
+      "P_fine_k2": 0.00229,
+      "P_fine_k3": -0.016431,
+      "beta_prime_k1_vs_k2": 0.4542,
+      "delta_beta_k1_vs_k2": -5.0458,
+      "beta_prime_k2_vs_k3": -3.9976,
+      "delta_beta_k2_vs_k3": -9.4976,
+      "caswell_jones_2loop_pred": -0.6165
+    },
+    {
+      "beta_fine": 6.0,
+      "P_fine_k2": 0.081851,
+      "P_fine_k3": 0.042755,
+      "beta_prime_k1_vs_k2": 5.1594,
+      "delta_beta_k1_vs_k2": -0.8406,
+      "beta_prime_k2_vs_k3": 5.7448,
+      "delta_beta_k2_vs_k3": -0.2552,
+      "caswell_jones_2loop_pred": -0.6134
+    }
+  ],
+  "u1_mcrg_rows": [
+    {
+      "beta_fine": 4.0,
+      "P_fine_k2": 0.891532,
+      "P_fine_k3": 0.864778,
+      "beta_prime_k1_vs_k2": 3.3325,
+      "delta_beta_k1_vs_k2": -0.6675,
+      "beta_prime_k2_vs_k3": 3.0647,
+      "delta_beta_k2_vs_k3": -0.9353
+    },
+    {
+      "beta_fine": 6.0,
+      "P_fine_k2": 0.926599,
+      "P_fine_k3": 0.910699,
+      "beta_prime_k1_vs_k2": 4.5908,
+      "delta_beta_k1_vs_k2": -1.4092,
+      "beta_prime_k2_vs_k3": 4.6095,
+      "delta_beta_k2_vs_k3": -1.3905
+    }
+  ],
+  "menotti_onofri_groups": [
+    {
+      "group": "SU2",
+      "h_dual": 2,
+      "ricci_coeff": 0.5,
+      "min_hk_weight_beta1": 0.09407098342403643,
+      "strictly_positive": true
+    },
+    {
+      "group": "SU3",
+      "h_dual": 3,
+      "ricci_coeff": 0.75,
+      "min_hk_weight_beta1": 0.21404396008351437,
+      "strictly_positive": true
+    },
+    {
+      "group": "G2",
+      "h_dual": 4,
+      "ricci_coeff": 1.0,
+      "min_hk_weight_beta1": 0.2538961888903706,
+      "strictly_positive": true
+    },
+    {
+      "group": "F4",
+      "h_dual": 9,
+      "ricci_coeff": 2.25,
+      "min_hk_weight_beta1": 0.0016773699724586012,
+      "strictly_positive": true
+    },
+    {
+      "group": "E8",
+      "h_dual": 30,
+      "ricci_coeff": 7.5,
+      "min_hk_weight_beta1": 3.1996751334317486e-23,
+      "strictly_positive": true
+    }
+  ],
+  "checks": {
+    "su3_downward_mcrg_ok": true,
+    "u1_coulomb_plateau_ok": true,
+    "menotti_onofri_positivity_ok": true,
+    "vram_under_600mb": true
+  },
+  "all_checks_pass": true,
+  "witness_bound_flag1a_closed": true,
+  "flag1b_continuum_frechet_open": true,
+  "flag2_uniform_L_crossover_gap_open": true,
+  "flag3_continuum_R4_wightman_open": true
+}

@@ -3261,6 +3261,36 @@ def test_138_milestone_f17_coarse_drift_adjoint_perimeter_and_chordal_haar_4d() 
     assert res["checks"]["w8_steeper_casimir_ok"] is True
 
 
+def test_139_milestone_f18_swendsen_two_lattice_mcrg_and_menotti_onofri_4d() -> None:
+    """
+    Test 139 (Milestone F18 — Swendsen 1979 Two-Lattice MCRG + Menotti-Onofri Positivity):
+    Verifies on L_fine = 8 vs L_coarse = 4 that:
+    1. Matched blocking levels (k=2 on 8^4 vs k'=1 on 4^4; and k=3 vs k'=2) give negative
+       SU(3) flow delta_beta < -0.2 while keeping U(1) Coulomb plaquette P_fine_k2 > 0.70.
+    2. Menotti-Onofri heat-kernel weights remain strictly positive across SU(2), SU(3), G2, F4, E8.
+    3. Peak allocated VRAM stays strictly below 600 MB.
+    """
+    from ymmg.su3_lattice_4d import run_probe_565_milestone_f18_swendsen_mcrg_and_menotti_onofri_4d
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    res = run_probe_565_milestone_f18_swendsen_mcrg_and_menotti_onofri_4d(
+        L_fine=8,
+        L_coarse=4,
+        cal_betas_su3=(3.50, 4.50, 5.40, 6.00),
+        cal_betas_u1=(2.50, 4.00, 6.00),
+        probe_betas_su3=(5.50, 6.00),
+        probe_betas_u1=(4.00, 6.00),
+        n_therm_su3=8,
+        n_therm_u1=20,
+        device=device,
+    )
+    assert res["all_checks_pass"] is True
+    assert res["vram_under_600mb"] is True
+    assert res["checks"]["su3_downward_mcrg_ok"] is True
+    assert res["checks"]["u1_coulomb_plateau_ok"] is True
+    assert res["checks"]["menotti_onofri_positivity_ok"] is True
+
+
 
 
 
