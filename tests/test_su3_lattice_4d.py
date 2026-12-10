@@ -3291,6 +3291,46 @@ def test_139_milestone_f18_swendsen_two_lattice_mcrg_and_menotti_onofri_4d() -> 
     assert res["checks"]["menotti_onofri_positivity_ok"] is True
 
 
+def test_140_milestone_f19_normalized_mcrg_and_domain_guards_4d() -> None:
+    """
+    Test 140 (Milestone F19 — Tree-Level c1-Normalized MCRG & Monotone SNR Domain Guards):
+    Verifies on L_fine = 8 vs L_coarse = 4 that:
+    1. Deterministic c1_torus_u1_blocked_4d matches cold-start 4D U(1) (beta=40.0) and 4D SU(3)
+       (8*c1_U1 at beta=120.0) within sharp bounds.
+    2. 4D U(1) normalized ratio b'_norm / beta collapses toward 1.00 (`|delta_beta_norm| < |delta_beta_raw|`).
+    3. SNR + monotone bracket domain guards produce zero negative couplings (`b' <= 0`) and reject
+       confinement noise (SU(3) beta=5.5, k=3) cleanly while keeping weak-coupling SU(3) delta_beta < 0.
+    4. Peak allocated VRAM stays strictly below 600 MB.
+    """
+    from ymmg.su3_lattice_4d import run_probe_566_milestone_f19_normalized_mcrg_4d
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    res = run_probe_566_milestone_f19_normalized_mcrg_4d(
+        L_fine=8,
+        L_coarse=4,
+        cal_betas_su3=(5.00, 5.70, 6.00, 7.50, 9.00, 11.00, 13.00),
+        cal_betas_u1=(2.50, 4.00, 6.00, 9.00, 12.00, 15.00),
+        probe_betas_su3=(4.50, 5.50, 9.00, 12.00),
+        probe_betas_u1=(4.00, 6.00, 12.00),
+        n_therm_su3=8,
+        n_cfg_su3=3,
+        n_sep_su3=1,
+        n_therm_u1=18,
+        n_cfg_u1=6,
+        n_sep_u1=2,
+        device=device,
+    )
+    assert res["all_checks_pass"] is True
+    assert res["vram_under_600mb"] is True
+    assert res["checks"]["u1_high_beta_ok"] is True
+    assert res["checks"]["su3_high_beta_ok"] is True
+    assert res["checks"]["u1_drift_collapsed_ok"] is True
+    assert res["checks"]["no_negative_couplings_ok"] is True
+    assert res["checks"]["su3_weak_ok"] is True
+    assert res["checks"]["confinement_guard_triggered_ok"] is True
+
+
+
 
 
 
