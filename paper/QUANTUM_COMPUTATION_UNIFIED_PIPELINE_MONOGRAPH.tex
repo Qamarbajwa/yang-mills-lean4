@@ -1,0 +1,235 @@
+\documentclass[10pt]{article}
+\setlength{\emergencystretch}{2.5em}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,mathtools,amssymb,amsfonts,amsthm,mathrsfs,bm}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx,placeins,booktabs,longtable,tabularx,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,decorations.markings,positioning,calc}
+\usepackage[colorlinks=true,citecolor=Blue,linkcolor=Blue,urlcolor=Blue,pdfauthor={Qamar Munawer},pdfsubject={Quantum Computation: Non-Abelian Commutators, Hopf Entanglement Geometry, Heavy-Hex Lattice Gauge Simulation, and Hardware Execution}]{hyperref}
+\usepackage[labelfont={small,bf,sf},textfont={small,sf}]{caption}
+\usepackage[in]{fullpage}
+\usepackage[expansion=false]{microtype}
+
+\let\OrigUnderscore\_
+\renewcommand{\_}{\OrigUnderscore\hspace{0pt}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\setlength\parskip{2.8pt plus 2pt minus .9pt}
+\clubpenalty=2000
+\widowpenalty=2000
+\displaywidowpenalty=2000
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Cfield}{\mathbb{C}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+
+\title{\bfseries Algebraic and Geometric Architecture of Quantum Computation:\\
+Non-Abelian Bell Commutators, Hopf Clifford-Torus Entanglement, Kogut--Susskind Heavy-Hex Gauge Simulation, Photonic Fusion Parity, and 156-Qubit Superconducting Hardware Execution}
+\author{Qamar Munawer}
+\date{December 10, 2026}
+
+\begin{document}
+\flushbottom
+\maketitle
+
+\begin{abstract}
+What exact algebraic structure separates a noisy multi-qubit register from an exponential $2^n$-dimensional quantum computer, and how does that same geometry govern gauge-invariant lattice dynamics on real superconducting and photonic hardware? We assemble a unified, equation-driven mathematical and experimental pipeline connecting first-principles entanglement laws, normed division-algebra Hopf fibrations, Hamiltonian Kogut--Susskind lattice gauge theory, fusion-based photonic parity checks, and live $156$-qubit IBM Heron r2 hardware telemetry: (i) in operator algebra (\texttt{YM266}), the Landau--Tsirelson identity $\mathcal{B}_{\mathrm{CHSH}}^2 = 4I - [A_0,A_1][B_0,B_1] \le 8$ proves that quantum Bell violation ($2 < S \le 2\sqrt{2}$) originates strictly from non-vanishing local commutators, while Peres--Horodecki partial transposition isolates $\lambda_{\min}(\rho_{\Phi^+}^{T_B}) = -1/2 < 0$, no-cloning forces $\langle\psi|\phi\rangle \in \{0,1\}$, Coffman--Kundu--Wootters monogamy splits three-qubit entanglement into Borromean \texttt{GHZ} ($\tau_3 = 1$, $\mathcal{C}_{AB}=0$) versus Hopf \texttt{W} chains ($\tau_3 = 0$, $\mathcal{C}_{AB} = 2/3$), four-branch Pauli recovery preserves exact relativistic no-signaling ($\rho_B = \frac{1}{2}I_2$), and entangled dimension $2^n$ crosses the workstation memory threshold ($312 < 2^{28} < 2^{50} < 2^{156}$); (ii) in manifold geometry (\texttt{YM267}), Mosseri--Dandoloff Hopf coordinates on $S^3 \subset \Cfield^2$ equate flat Clifford-torus area $A(\T^2_\eta) = 2\pi^2 \mathcal{C}(\eta)$ directly to two-qubit concurrence alongside exact visibility--entanglement complementarity $R_{\mathrm{Bloch}}^2 + \mathcal{C}^2 = 1$, lift to the quaternionic $S^7 \xrightarrow{S^3} S^4$ norm law $X_0^2 + X_1^2 + X_2^2 + \mathcal{C}^2 = 1$, and terminate in Adams' division-algebra ladder ($\R, \Cfield, \mathbb{H}, \mathbb{O}$ indexing $0,1,2,3$ qubits); (iii) in Hamiltonian gauge simulation (\texttt{YM268}), vertex Gauss's law $[B_p, G_v]=0$ holds to all Suzuki--Trotter orders via paired anticommutation $(-1)^2 = +1$, confining flux strings suppress three-link detours by $(g^4 + 1)^{-1} < g^{-4}$, and the $0^{++}$ single-plaquette glueball obeys $\Delta E_{0^{++}}(g^2) = 2\sqrt{4(g^2)^2 + (g^2)^{-2}} \ge 4$ for all $g^2 > 0$, directly paralleling $6$-ring cellular parity $\partial^2 = 0$ in fusion-based photonic quantum computation (\texttt{FBQC}); and (iv) live hardware execution on two $156$-qubit IBM Heron r2 processors (\texttt{ibm\_fez}, \texttt{dc5ej8ls2omc738glt5g}, $17\,\mathrm{s}$ QPU; and \texttt{ibm\_kingston}, \texttt{dc5f6umq4uuc73aa73fg}, $15\,\mathrm{s}$ QPU) verifies $S_{\mathrm{CHSH}} = 2.7363$, swapped outer Bell fidelity $0.9048$, Clifford-torus peak $\mathcal{C}_{\mathrm{exp}}(\pi/4) = 0.9619$ ($A_{\mathrm{exp}} = 18.9874$, $R_{\mathrm{Bloch}} = 0.0010$), $50$-qubit ($19.87\%$) and $100$-qubit ($1.71\%$, $1.08\times 10^{28}\times$ uniform) zero-SWAP \texttt{GHZ} cat states, $0^{++}$ glueball gap $4.276$ ($3.42\%$ from continuum), and $60$-qubit heavy-hex dual vortex confinement ($0.0426$ vs.\ $0.8532$). All algebraic identities are machine-checked in Lean~4 without custom axioms, while continuum fault-tolerant error correction and infinite-volume continuum Yang--Mills limits remain open. In this research investigation, ai is being used as a tool.
+\end{abstract}
+
+\vspace{0.3em}
+\noindent{\small\textbf{Methodology Note:} In this research investigation, ai is being used as a tool.}
+
+\vspace{0.25em}
+\noindent{\small\textbf{Rights \& Licensing Notice:} Copyright \copyright{} 2026 Qamar Munawer. All Rights Reserved. All formalizations, proofs, figures, and computational artifacts remain the exclusive intellectual property of Qamar Munawer.}
+
+\begingroup
+\setlength{\parskip}{0.6pt}
+\tableofcontents
+\endgroup
+\clearpage
+
+% ==============================================================================
+\section{Introduction: Entanglement as the Classical-to-Quantum Divide}
+\label{sec:intro}
+% ==============================================================================
+
+A register of $n$ unentangled quantum bits holds no computational advantage over a classical array: storing $n$ independent Bloch spinors requires merely $2n$ complex numbers ($312$ scalars for $n=156$, under $5\,\mathrm{kB}$ of memory). True computational hardness arises strictly from multipartite entanglement, which embeds the register inside a non-factorizable $2^n$-dimensional Hilbert space ($\Cfield^2)^{\otimes n}$. While classical workstations hit a $4\,\mathrm{GB}$ double-precision statevector wall near $n = 28$ qubits and require $16{,}384\,\mathrm{TB}$ at $n = 50$, a $156$-qubit heavy-hex superconducting processor accesses $\dim \cH = 2^{156} \approx 9.13 \times 10^{46}$ amplitudes natively—provided gate noise stays below fault-tolerant or short-depth dynamical thresholds.
+
+Figure~\ref{fig:qc-pipeline} traces the single continuous deduction chain unifying formal operator algebra (\texttt{YM266}), Hopf manifold geometry (\texttt{YM267}), discrete Hamiltonian gauge dynamics (\texttt{YM268}) and photonic fusion parity (\texttt{FBQC}), live superconducting hardware execution on \texttt{ibm\_fez} and \texttt{ibm\_kingston}, and explicit noise-and-continuum boundaries.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.6cm and 0.45cm,
+    stage/.style={rectangle, draw=MidnightBlue, fill=Blue!5, rounded corners=3pt, text width=4.65cm, align=center, font=\scriptsize\sffamily, minimum height=1.35cm, inner sep=4pt},
+    openstage/.style={rectangle, draw=BrickRed, dashed, fill=Red!4, rounded corners=3pt, text width=4.65cm, align=center, font=\scriptsize\sffamily, minimum height=1.35cm, inner sep=4pt},
+    arr/.style={-{Stealth[length=5pt]}, thick, MidnightBlue},
+    openarr/.style={-{Stealth[length=5pt]}, thick, dashed, BrickRed}
+]
+\node[stage] (s1) {\textbf{Stage 1: Operator Algebra (\texttt{YM266})}\\$\mathcal{B}^2 = 4I - [A_0,A_1][B_0,B_1]$,\\PPT $\lambda_{\min} = -1/2$, CKW monogamy,\\$2n = 312 \ll 2^{28} < 2^{50} < 2^{156}$};
+\node[stage, right=of s1] (s2) {\textbf{Stage 2: Hopf Geometry (\texttt{YM267})}\\$A(\T^2_\eta) = 2\pi^2\mathcal{C}(\eta)$, $R_{\mathrm{Bloch}}^2+\mathcal{C}^2=1$,\\Quaternionic $S^7 \xrightarrow{S^3} S^4$,\\Division-algebra ladder $\R,\Cfield,\mathbb{H},\mathbb{O}$};
+\node[stage, right=of s2] (s3) {\textbf{Stage 3: Gauge \& Photonic (\texttt{YM268})}\\Gauss $[B_p,G_v]=0$ via $(-1)^2=+1$,\\$0^{++}$ gap $\Delta E \ge 4$ ($\forall\,g^2>0$),\\Photonic \texttt{FBQC} $6$-ring parity $\partial^2=0$};
+\node[stage, below=0.75cm of s1] (s4) {\textbf{Stage 4: Live \texttt{ibm\_fez} (\texttt{156q})}\\$S_{\mathrm{CHSH}}=2.7363$, $F_{\mathrm{swap}}=0.9048$,\\$\mathcal{C}(\pi/4)=0.9619$ ($A=18.9874$),\\$50\mathrm{q}$ ($19.87\%$) \& $100\mathrm{q}$ ($1.71\%$) \texttt{GHZ}};
+\node[stage, right=of s4] (s5) {\textbf{Stage 5: Live \texttt{ibm\_kingston} (\texttt{156q})}\\Gauss stars $0.81\text{--}0.99$,\\$0^{++}$ glueball gap $4.276$ ($3.42\%$),\\$60\mathrm{q}$ dual vortex $0.0426$ vs.\ $0.8532$};
+\node[openstage, right=of s5] (s6) {\textbf{Stage 6: NISQ \& Continuum Lock}\\Two-qubit errors limit deep unitary depth;\\Fault-tolerant continuum scaling \&\\$4\mathrm{D}$ $\SU(3)$ Clay gap remain OPEN};
+
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3.south) -- ++(0,-0.25) -| (s4.north);
+\draw[arr] (s4) -- (s5);
+\draw[openarr] (s5) -- (s6);
+\end{tikzpicture}
+\caption{End-to-end quantum computation pipeline combining Lean~4 operator/Hopf/gauge certificates (\texttt{YM266}--\texttt{YM268}) with live $156$-qubit IBM Heron r2 superconducting execution (\texttt{ibm\_fez}, \texttt{ibm\_kingston}) and photonic \texttt{FBQC} cellular parity.}
+\label{fig:qc-pipeline}
+\end{figure}
+
+% ==============================================================================
+\section{Operator Foundations of Quantum Information (\texttt{YM266})}
+\label{sec:operator-foundations}
+% ==============================================================================
+
+\subsection{Non-Abelian Bell Commutators, \texttt{PPT} Negativity, and No-Cloning}
+\label{subsec:bell-ppt}
+
+Consider Alice's dichotomic observables $A_0, A_1$ and Bob's $B_0, B_1$ satisfying $A_i^2 = B_j^2 = I$ and mutual commutativity $[A_i, B_j] = 0$. For classical local hidden variables $a_i, b_j \in [-1, 1]$, factoring $S_{\mathrm{cl}} = a_0(b_0+b_1) + a_1(b_0-b_1)$ bounds $|S_{\mathrm{cl}}| \le |b_0+b_1| + |b_0-b_1| \le 2$. In any noncommutative operator ring, however, cross-terms yield the exact Landau--Tsirelson square (\texttt{YM266}, Thm.~1):
+\begin{subequations}\label{eq:ym266-core}
+\begin{equation}\label{eq:tsirelson-commutator}
+\mathcal{B}_{\mathrm{CHSH}}^2 = \big(A_0 B_0 + A_0 B_1 + A_1 B_0 - A_1 B_1\big)^2 = 4I - [A_0, A_1][B_0, B_1] \le 8I \implies |\langle\mathcal{B}_{\mathrm{CHSH}}\rangle| \le 2\sqrt{2}.
+\end{equation}
+Thus every Bell violation above $2$ originates $100\%$ from non-Abelian local commutators $[A_0, A_1] \neq 0$ and $[B_0, B_1] \neq 0$. Complementary bipartite detection acts via half-domain partial transposition (\emph{Peres--Horodecki} \texttt{PPT}): applying $T_B$ to the maximally entangled Bell density matrix $\rho_{\Phi^+} = \ket{\Phi^+}\bra{\Phi^+}$ ($\ket{\Phi^+} = (\ket{00}+\ket{11})/\sqrt{2}$) yields $\rho_{\Phi^+}^{T_B} = \frac{1}{2}\mathrm{SWAP}$, whose Rayleigh quotient on the normalized antisymmetric vector $v = (0, 1, -1, 0)^T / \sqrt{2}$ uncovers a strictly negative eigenvalue while every separable product mixture remains positive semidefinite (\texttt{YM266}, Thm.~2):
+\begin{equation}\label{eq:ppt-negativity}
+v^T \rho_{\Phi^+}^{T_B} v = -\frac{1}{2} < 0, \qquad \sum_{a,b} p_a q_b \bra{x} (\rho_a \otimes \sigma_b)^{T_B} \ket{x} \ge 0.
+\end{equation}
+\end{subequations}
+Unitary evolution further enforces three strict structural constraints formalized in \texttt{YM266} Thms.~3--4:
+\begin{enumerate}
+\item \emph{No-Cloning Rigidity:} An isometry $\ket{\psi}\ket{e} \mapsto \ket{\psi}\ket{\psi}$ preserves overlaps $s = \langle\psi|\phi\rangle = s^2$, forcing $s \in \{0, 1\}$ (only orthogonal states clone).
+\item \emph{Monogamy Dichotomy (\texttt{CKW}):} Three-qubit entanglement splits orthogonally between genuine tripartite \texttt{GHZ} ($\tau_3 = \mathcal{C}_{A|BC}^2 - \mathcal{C}_{AB}^2 - \mathcal{C}_{AC}^2 = 1 - 0 - 0 = 1$, Borromean topology where tracing out one qubit destroys all pairwise coherence) and the \texttt{W} state ($\mathcal{C}_{AB} = \mathcal{C}_{AC} = 2/3 \implies \tau_3 = \tfrac{8}{9} - \tfrac{4}{9} - \tfrac{4}{9} = 0$, Hopf chain).
+\item \emph{Teleportation, No-Signaling, and $4$-Body Swapping:} Averaging the four uniform Bell branches $\{I, Z, X, XZ\}\ket{\psi}$ annihilates cross-coherences $\alpha\beta^*$ so Bob's unconditioned marginal equals $\frac{|\alpha|^2+|\beta|^2}{2}I_2$ (zero superluminal signaling), while projecting the inner $(B, C)$ pair of $\ket{\Phi^+}_{AB}\otimes\ket{\Phi^+}_{CD}$ onto $\bra{\Phi^+}_{BC}$ swaps maximal entanglement directly onto $(A, D)$ without direct $A$--$D$ coupling.
+\end{enumerate}
+
+% ==============================================================================
+\section{Hopf Fibration Geometry of Entanglement (\texttt{YM267})}
+\label{sec:hopf-entanglement}
+% ==============================================================================
+
+A normalized pure two-qubit state $\ket{\Psi} = \sum_{i,j\in\{0,1\}} c_{ij}\ket{ij} \in S^7 \subset \Cfield^4$ admits Schmidt form $\ket{\Psi(\eta)} = \cos\eta\, e^{i\phi_1}\ket{00} + \sin\eta\, e^{i\phi_2}\ket{11}$ ($\eta \in [0, \tfrac{\pi}{2}]$). Splitting $S^3 \subset \Cfield^2$ along constant Schmidt angle $\eta$ embeds an isometric flat Clifford torus $\T^2_\eta = S^1(\cos\eta) \times S^1(\sin\eta)$ whose intrinsic area and local Bloch vector length $R_{\mathrm{Bloch}}(\eta) = |\cos^2\eta - \sin^2\eta| = |\cos(2\eta)|$ obey (\texttt{YM267}, Thm.~1):
+\begin{subequations}\label{eq:ym267-hopf}
+\begin{equation}\label{eq:clifford-area}
+\mathcal{C}(\eta) = 2\cos\eta\sin\eta = \sin(2\eta), \qquad A(\T^2_\eta) = (2\pi\cos\eta)(2\pi\sin\eta) = 2\pi^2\,\mathcal{C}(\eta),
+\end{equation}
+\begin{equation}\label{eq:bloch-concurrence}
+R_{\mathrm{Bloch}}(\eta)^2 + \mathcal{C}(\eta)^2 = (\cos^2\eta - \sin^2\eta)^2 + (2\cos\eta\sin\eta)^2 = (\cos^2\eta + \sin^2\eta)^2 = 1.
+\end{equation}
+For general two-qubit spinors grouped into quaternions $q_1 = c_{00} + c_{01}\mathbf{j}$, $q_2 = c_{10} + c_{11}\mathbf{j} \in \mathbb{H}$, the Mosseri--Dandoloff quaternionic Hopf projection $S^7 \xrightarrow{S^3} S^4 \subset \R^5$ isolates Wootters concurrence $\mathcal{C} = 2|c_{00}c_{11}-c_{01}c_{10}| = \sqrt{X_3^2+X_4^2}$ directly in the extra two dimensions (\texttt{YM267}, Thm.~3):
+\begin{equation}\label{eq:s7-s4-norm}
+X_0^2 + (X_1^2 + X_2^2) + \underbrace{(X_3^2 + X_4^2)}_{\mathcal{C}^2} = \big(|c_{00}|^2 + |c_{01}|^2 + |c_{10}|^2 + |c_{11}|^2\big)^2 = 1.
+\end{equation}
+\end{subequations}
+Thus separable states ($\mathcal{C} = 0$) collapse $S^4$ onto the ordinary single-qubit Bloch sphere $S^2$ ($R_{\mathrm{Bloch}} = 1$, $A(\T^2_0) = 0$), whereas maximally entangled Bell states sit at the balanced $\eta = \tfrac{\pi}{4}$ Clifford torus where the local $3\mathrm{D}$ Bloch vector shrinks to zero ($R_{\mathrm{Bloch}} = 0$) and torus area peaks at $A(\T^2_{\pi/4}) = 2\pi^2 \approx 19.7392$. By Adams' theorem, normed division algebras exist strictly in real dimensions $d \in \{1, 2, 4, 8\}$ ($\R, \Cfield, \mathbb{H}, \mathbb{O}$), generating the complete finite Hopf ladder $S^{2d-1} \xrightarrow{S^{d-1}} S^d$ corresponding one-to-one with $k = 0, 1, 2, 3$ qubits (\texttt{YM267}, Thm.~4).
+
+% ==============================================================================
+\section{Hamiltonian Lattice Gauge Simulation (\texttt{YM268}) and Photonic \texttt{FBQC}}
+\label{sec:kogut-susskind}
+% ==============================================================================
+
+\subsection{Kogut--Susskind Gauss's Law, Confining Strings, and \texorpdfstring{$0^{++}$}{0++} Glueball Gap}
+\label{subsec:ks-hardware}
+
+Simulating gauge dynamics on a digital quantum register uses the Kogut--Susskind Hamiltonian $H_{\mathrm{KS}} = g^2 \sum_e E_e^2 - \frac{1}{g^2}\sum_p B_p$. On $\Z_2$ heavy-hex or square links ($E_e \to \frac{1}{2}(I - Z_e)$, $B_p = \prod_{e\in\partial p} X_e$, vertex star $G_v = \prod_{e \ni v} Z_e$), any closed plaquette $B_p$ touches a vertex $v$ at either $0$ or $2$ incident edges $(e_1, e_2)$. Because Pauli matrices satisfy $X_e Z_e = -Z_e X_e$, two edge flips cancel sign identically ($X_1 X_2 Z_1 Z_2 G_{\mathrm{rest}} = (-1)^2 Z_1 Z_2 G_{\mathrm{rest}} X_1 X_2$), proving exact all-orders commutation $[B_p, G_v] = 0$ across every Suzuki--Trotter step (\texttt{YM268}, Thm.~1).
+
+In the static $q\bar{q}$ sector ($G_{v_Q} = G_{v_{\bar{Q}}} = -1$), creating an electric flux string of length $L$ costs energy $E_{\mathrm{str}}(L) = g^2 L$; a $3$-link detour across a plaquette incurs energy barrier $E_{\mathrm{str}}(3) - E_{\mathrm{str}}(1) = 2 g^2$, bounding strong-coupling detour probability by $\frac{(g^2)^{-2}}{(g^2)^2 + (g^2)^{-2}} = (g^4 + 1)^{-1} < g^{-4}$ (\texttt{YM268}, Thm.~2). Inside the gauge-invariant $0^{++}$ single-plaquette subspace $\mathrm{span}\{\ket{0000}, \ket{1111}\}$, the Hamiltonian block satisfies (\texttt{YM268}, Thm.~3):
+\begin{subequations}\label{eq:ym268-ks}
+\begin{equation}\label{eq:ks-block}
+H_{0^{++}}(g^2) = \begin{pmatrix} -2 g^2 & -g^{-2} \\ -g^{-2} & 2 g^2 \end{pmatrix}, \qquad H_{0^{++}}^2 = \big(4(g^2)^2 + (g^2)^{-2}\big) I_2,
+\end{equation}
+\begin{equation}\label{eq:ks-gap}
+\Delta E_{0^{++}}(g^2) = 2\sqrt{4(g^2)^2 + (g^2)^{-2}} = 2\sqrt{(2 g^2 - g^{-2})^2 + 4} \ge 4 \qquad \forall\, g^2 > 0,
+\end{equation}
+\end{subequations}
+attaining its exact self-dual minimum $\Delta E_{0^{++}} = 4$ at $g^2 = 1/\sqrt{2}$ (and $\Delta E_{0^{++}}(0.85) = 4.1348$).
+
+\subsection{Comparison with Fusion-Based Photonic Quantum Computation (\texttt{FBQC})}
+\label{subsec:fbqc}
+
+While superconducting heavy-hex chips execute unitary Trotter circuits over fixed qubit arrays, measurement/fusion-based photonic quantum computation (\texttt{FBQC}, PsiQuantum \texttt{Omega} $300\,\mathrm{mm}$ CMOS stack, \textit{Nature} \textbf{641}, 876--883; \texttt{arXiv:2101.09310}) replaces deep coherent gates with constant-sized $4$-star or $6$-ring entangled resource states stitched via destructive Bell fusions ($99.22\%$ fusion fidelity, $99.98\%$ SPAM, $99.50\%$ Hong--Ou--Mandel visibility via $\operatorname{perm}(U_{\mathrm{BS}})=0$). Checking $3\mathrm{D}$ cubic syndromes $\prod_{f=1}^6 S_f = +1$ ($\sum s_f \equiv 0 \pmod 2$, tolerating $\sim 2.7\%$ per-photon loss) implements the exact same cellular boundary identity $\partial^2 = 0$ as six-face cube Gauss/Bianchi constraints in lattice gauge theory, while Sherman--Morrison $k$-port star couplers ($\mathcal{R}^{-1} = \frac{1}{k-1}\mathcal{R} - \frac{k-2}{k-1}I_k$) compress multi-port boosted fusion depth to $O(k)$ alongside impedance-matched Pleba\'nski tapers ($\varepsilon^{ij} = \mu^{ij}$).
+
+% ==============================================================================
+\section{Live Hardware Execution on 156-Qubit IBM Heron r2 Processors}
+\label{sec:hardware-results}
+% ==============================================================================
+
+We executed both suites (\texttt{YM266}/\texttt{YM267} entanglement and \texttt{YM268} Kogut--Susskind lattice gauge dynamics) directly on live $156$-qubit IBM Heron r2 superconducting processors ($2{,}048$ shots per circuit) using zero-SWAP heavy-hex native layouts. Table~\ref{tab:ibm-heron} summarizes the measured hardware observables against exact analytical targets.
+
+\begin{table}[htbp]
+\centering
+\caption{Live $156$-Qubit IBM Heron r2 Quantum Hardware Measurements ($2{,}048$ Shots/Circuit)}
+\label{tab:ibm-heron}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+\textbf{Hardware Experiment} & \textbf{Backend / Job ID / Cost} & \textbf{Analytical / Theory Target} & \textbf{Measured IBM Heron r2 Result} \\
+\midrule
+Bell--CHSH Non-Locality (\texttt{YM266}) & \texttt{ibm\_fez} (\texttt{dc5ej8ls2omc738glt5g}, $17\,\mathrm{s}$) & Classical $\le 2.0000$; Tsirelson $2.8284$ & $S_{\mathrm{exp}} = \mathbf{2.7363}$ ($96.74\%$ of $2\sqrt{2}$) \\
+\texttt{GHZ} Borromean vs.\ \texttt{W} Hopf (\texttt{YM266}) & \texttt{ibm\_fez} ($28$ circuits $\times 2{,}048$) & $XX_{AB}$: \texttt{GHZ} $=0.0000$ vs.\ \texttt{W} $=0.6667$ & \texttt{GHZ} $0.0488$ ($96.14\%$ pop) vs.\ \texttt{W} $0.6533$ ($96.73\%$ pop) \\
+$4$-Body Mediating-Hub Swapping & \texttt{ibm\_fez} ($q_0, q_3$ never couple) & Separable ceiling $F_{\mathrm{Bell}} \le 0.5000$ & Outer Bell fidelity $F_{\mathrm{Bell}} = \mathbf{0.9048}$ \\
+$S^3$ Clifford Torus Sweep ($\eta=\pi/4$) & \texttt{ibm\_fez} (\texttt{YM267} $5$-slice sweep) & $R_{\mathrm{Bloch}}=0, \mathcal{C}=1, A = 2\pi^2 = 19.7392$ & $R_{\mathrm{Bloch}} = \mathbf{0.0010}$, $\mathcal{C}_{\mathrm{exp}} = \mathbf{0.9619}$, $A_{\mathrm{exp}} = \mathbf{18.9874}$ \\
+$50$-Qubit Heavy-Hex \texttt{GHZ} Tree & \texttt{ibm\_fez} ($49$ 2Q gates, $0$ SWAPs) & $16{,}384\,\mathrm{TB}$ classical RAM ($2^{50}$) & Exact $0^{50}+1^{50} = \mathbf{19.87\%}$ (mean $ZZ = 95.04\%$) \\
+$100$-Qubit Heavy-Hex \texttt{GHZ} Tree & \texttt{ibm\_fez} ($99$ 2Q gates, $0$ SWAPs) & $1.84\times 10^{19}\,\mathrm{TB}$ RAM ($2^{100}$) & Exact $0^{100}+1^{100} = \mathbf{1.71\%}$ ($35/2048$ shots, $1.08\times 10^{28}\times$ rand.) \\
+\midrule
+Gauss's Law Superselection ($3$ Trotter) & \texttt{ibm\_kingston} (\texttt{dc5f6umq4uuc73aa73fg}, $15\,\mathrm{s}$) & $G_v^* = +1$, $q\bar{q}$ $Z_4,Z_5 = -1$ vs.\ vac $+1$ & $G_v^* \in [0.8145, 0.9951]$; $q\bar{q}$ $[-0.983, -0.993]$ vs.\ vac $[+0.993,+0.999]$ \\
+Flux-String Binding ($g^2=2.0$ vs.\ $0.45$) & \texttt{ibm\_kingston} ($t=0.70$, $24$ circs) & Confining $0.9421$ vs.\ deconfined $0.0396$ & Confining shortest $\mathbf{0.8247}$ ($7.28\%$ detour) vs.\ $0.45$: $\mathbf{0.0308}$ ($86.33\%$ detour) \\
+$0^{++}$ Glueball Quench ($g^2 = 0.85$) & \texttt{ibm\_kingston} (Gauss-projected) & Continuum $\Delta E = 4.1348$ (Trotter $4.1086$) & Hardware gap $\Delta E_{\mathrm{exp}} = \mathbf{4.2760}$ ($3.42\%$ continuum error) \\
+$60$-Qubit Dual Kogut--Susskind Heavy-Hex & \texttt{ibm\_kingston} ($63$ links, $378$ 2Q gates) & $16.0\,\mathrm{EB}$ RAM ($2^{60}$); K\"onig $3$-edge color & $g^2=2.2$ vortex $\mathbf{0.0426}$ ($ZZ=0.8512$) vs.\ $g^2=0.40$ vortex $\mathbf{0.8532}$ ($ZZ=0.5063$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Together with GPU preflight tests (\texttt{probe\_407} on RTX~A2000 confirming $8$- to $16$-qubit heavy-hex area-law vs.\ volume-law entropy ratios $1.60\times \to 2.29\times$ and traversable wormhole contrast $+0.275\text{--}+0.379$ at $24.9\text{--}34.3\sigma$), these hardware runs separate two domains cleanly: NISQ superconducting chips capture $50$- to $100$-qubit entangled gauge dynamics far past classical statevector RAM limits, while finite two-qubit gate errors ($\sim 10^{-3}\text{--}10^{-2}$) keep deep asymptotic continuum gauge-theory proofs strictly within symbolic Lean~4 verification.
+
+% ==============================================================================
+\appendix
+\section{Machine-Checked Lean 4 Certificate and Telemetry Ledger}
+\label{app:qc-ledger}
+% ==============================================================================
+
+All algebraic entanglement, Hopf-bundle, and Kogut--Susskind gauge identities cited above reside in Lean~4 modules compiled with zero custom axioms (\texttt{[propext, Classical.choice, Quot.sound]}), summarized in Table~\ref{tab:qc-lean}. Hardware provenance JSON receipts reside in \texttt{probes/probe\_ym266\_quantum\_entanglement\_and\_ibm\_heron.json} and \texttt{probes/probe\_ym268\_kogut\_susskind\_heavy\_hex\_ibm\_fez.json}.
+
+\begin{table}[htbp]
+\centering
+\caption{Lean 4 Quantum Computation \& Gauge Simulation Certificates (\texttt{0 sorryAx})}
+\label{tab:qc-lean}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lp{6.8cm}p{7.4cm}}
+\toprule
+\textbf{Cert} & \textbf{Lean 4 Identifier} & \textbf{Verified Content} \\
+\midrule
+\texttt{YM266} & \texttt{ym266\_bell\_chsh\_classical\_two\_vs\_tsirelson\_commutator\_bound} & LHV $|\mathcal{B}_{\mathrm{cl}}|\le 2$ vs.\ $\mathcal{B}^2 = 4 - [A_0,A_1][B_0,B_1]$ and $2 < 2\sqrt{2} < 4$ \\
+\texttt{YM266} & \texttt{ym266\_peres\_horodecki\_ppt\_negative\_eigenvalue\_witness} & $\rho_{\Phi^+}^{T_B}$ Rayleigh eigenvalue $-1/2 < 0$ vs.\ non-negative separable quadratic form \\
+\texttt{YM266} & \texttt{ym266\_no\_cloning\_orthogonality\_and\_ghz\_borromean\_vs\_w\_monogamy} & Cloning rigidity $s=s^2 \implies s\in\{0,1\}$; $\tau_{\mathrm{GHZ}}=1$ vs.\ $\tau_W=0$ \\
+\texttt{YM266} & \texttt{ym266\_teleportation\_pauli\_recovery\_nosignaling\_and\_swapping} & Pauli $(I,Z,X,XZ)$ branch recovery, $\rho_B = \frac{|\alpha|^2+|\beta|^2}{2}I_2$, $4$-body $(A,D)$ swap \\
+\texttt{YM266} & \texttt{ym266\_product\_linear\_vs\_entangled\_exponential\_pc\_heron\_threshold} & Strict inequality $2\cdot 156 = 312 < 2^{28} < 2^{50} < 2^{156}$ \\
+\texttt{YM267} & \texttt{ym267\_s3\_clifford\_torus\_area\_equals\_entanglement\_concurrence} & Exact $A(\T^2_\eta)=2\pi^2\mathcal{C}(\eta)$ and $R_{\mathrm{Bloch}}^2 + \mathcal{C}^2 = 1$ \\
+\texttt{YM267} & \texttt{ym267\_quaternionic\_hopf\_s7\_to\_s4\_entanglement\_concurrence\_norm} & $X_0^2 + (X_1^2+X_2^2) + (X_3^2+X_4^2) = (\sum |c_{ij}|^2)^2$ ($\mathcal{C}^2=X_3^2+X_4^2$) \\
+\texttt{YM267} & \texttt{ym267\_adams\_hopf\_fibration\_qubit\_dimension\_ladder} & Normed division algebras $(1,2,4,8)$ matching $0,1,2,3$ qubits \\
+\texttt{YM268} & \texttt{ym268\_plaquette\_vertex\_star\_exact\_commutation} & $[X_1 X_2, Z_1 Z_2 G_{\mathrm{rest}}] = 0$ via $(-1)^2 = +1$ \\
+\texttt{YM268} & \texttt{ym268\_confining\_flux\_string\_tension\_and\_detour\_bound} & Linear flux energy $g^2 L$ and $(g^4+1)^{-1} < g^{-4}$ detour ceiling \\
+\texttt{YM268} & \texttt{ym268\_plaquette\_0pp\_glueball\_gap\_ge\_four} & $H_{0^{++}}^2 = (4 g^4 + g^{-4})I_2$ and universal mass-gap floor $\Delta E_{0^{++}}(g^2) \ge 4$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\end{document}
