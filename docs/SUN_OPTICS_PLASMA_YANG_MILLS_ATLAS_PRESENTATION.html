@@ -326,6 +326,7 @@
         <canvas id="z30Canvas" width="540" height="270"></canvas>
         <div class="preset-row">
           <button class="preset-btn" id="pFlicker">Sunny Day &rarr; Tunnel Auto (50 Hz, 30 fps, 1/1000 s)</button>
+          <button class="preset-btn" id="pZebra">Stationary Zebra (50 Hz, 25p, 1/1000 s)</button>
           <button class="preset-btn" id="pClean50">Z30 Clean 50 Hz Fix (1/100 s shutter)</button>
           <button class="preset-btn" id="pClean60">Z30 Clean 60 Hz Fix (60 Hz, 30 fps, 1/120 s)</button>
         </div>
@@ -336,17 +337,26 @@
           </div>
           <div class="ctrl">
             <label><span>Z30 Frame Rate</span><span id="fpsVal">30 fps</span></label>
-            <input type="range" id="fpsSlider" min="24" max="60" step="6" value="30" />
+            <input type="range" id="fpsSlider" min="24" max="60" step="1" value="30" />
           </div>
           <div class="ctrl">
             <label><span>Shutter Denominator (1/N s)</span><span id="shutterVal">1/1000 s</span></label>
             <input type="range" id="shutterSlider" min="50" max="2000" step="50" value="1000" />
           </div>
+          <div class="ctrl">
+            <label><span>Z30 Readout Mode</span><span id="readoutVal">4K (23.5 ms, 2.35 bands)</span></label>
+            <input type="range" id="readoutSlider" min="11.5" max="23.5" step="12" value="23.5" />
+          </div>
+          <div class="ctrl">
+            <label><span>Tube Persistence</span><span id="tubeVal">AC-LED Retrofit (0% floor)</span></label>
+            <input type="range" id="tubeSlider" min="0" max="1" step="1" value="0" />
+          </div>
         </div>
         <div class="kpi-row">
           <div class="kpi"><div class="lbl">Plasma Pulse 2f<sub>AC</sub></div><div class="val" id="pulseKpi">100 Hz</div></div>
-          <div class="kpi"><div class="lbl">Band Modulation</div><div class="val" id="modKpi">98.4%</div></div>
-          <div class="kpi"><div class="lbl">Beat Drift Rate</div><div class="val" id="beatKpi">10.0 Hz</div></div>
+          <div class="kpi"><div class="lbl">Band Contrast</div><div class="val" id="modKpi">98.4%</div></div>
+          <div class="kpi"><div class="lbl">Beat Drift Rate</div><div class="val" id="beatKpi">10.0 Hz (Rolling)</div></div>
+          <div class="kpi"><div class="lbl">Bands / Frame</div><div class="val" id="bandsKpi">2.35 bands</div></div>
         </div>
       </div>
 
@@ -358,10 +368,10 @@
         </p>
         <h3>2. Bright Day Outside Forced a Fast Auto-Shutter</h3>
         <p style="font-size:0.86rem;color:var(--muted);">
-          Because daylight at the tunnel entrance/exit kept auto-exposure fast (e.g., <code>1/1000 s = 1 ms</code>), each sensor row integrated only <strong>1/10th</strong> of a 10 ms plasma cycle. While the Z30's CMOS rolling shutter scanned top-to-bottom (~16 ms readout), some rows caught plasma peak brightness and other rows caught the plasma dark trough — painting horizontal dark bands.
+          Because daylight at the tunnel entrance/exit kept auto-exposure fast (<code>1/1000 s = 1 ms</code>, overriding Flicker Reduction whenever ISO 100 highlights clip), three separate Z30 parameters decouple cleanly: <strong>Shutter</strong> sets contrast via <code>|sinc(2 f<sub>AC</sub> T<sub>exp</sub>)|</code>; EXPEED 6 <strong>Readout time</strong> sets band count <code>N<sub>bands</sub> = 2 f<sub>AC</sub> T<sub>read</sub></code> (<code>~23.5 ms</code> in 4K &rarr; <code>2.35</code> bands vs. <code>~11.5 ms</code> in 1080p); and <strong>FPS</strong> sets whether bands roll (e.g., <code>30p</code> under <code>50 Hz</code> &rarr; <code>10 Hz</code> crawl) or freeze as stationary zebra stripes (<code>25p</code> or <code>50p</code> under <code>50 Hz</code>). Deep near-black bands indicate an AC-LED retrofit batten (~0% floor), whereas magnetic fluorescent tubes retain ~35% phosphor persistence.
         </p>
         <div class="guard cyan">
-          <strong>Exact Integral Cancellation (Nikon Z30 Fix):</strong> When exposure time <code>T<sub>exp</sub> = k / (2 f<sub>AC</sub>)</code> (e.g. <code>1/100 s</code> or <code>1/50 s</code> in 50 Hz regions; <code>1/120 s</code> or <code>1/60 s</code> in 60 Hz regions), the sinc integral <code>|sinc(2 f<sub>AC</sub> T<sub>exp</sub>)| = 0</code> vanishes identically — every row receives the exact same total plasma light and flicker disappears!
+          <strong>Exact Integral Cancellation (Nikon Z30 Fix):</strong> Switch to <strong>S</strong> or <strong>M</strong> mode at <code>1/100 s</code> or <code>1/50 s</code> (50 Hz grids) or <code>1/120 s</code> or <code>1/60 s</code> (60 Hz grids) and stop down (f/11&ndash;f/16) or add an ND filter so bright exit daylight cannot force AE back to <code>1/1000 s</code>. That locks <code>|sinc(2 f<sub>AC</sub> T<sub>exp</sub>)| = 0</code> identically!
         </div>
       </div>
     </div>
@@ -687,55 +697,60 @@ function drawZ30() {
   const fAC = parseFloat(document.getElementById('acSlider').value);
   const fps = parseFloat(document.getElementById('fpsSlider').value);
   const shDen = parseFloat(document.getElementById('shutterSlider').value);
+  const TreadMs = parseFloat(document.getElementById('readoutSlider').value);
+  const tubeMode = parseInt(document.getElementById('tubeSlider').value, 10);
   const fPulse = 2 * fAC;
   const Texp = 1.0 / shDen;
-  const Tread = 0.0165; // ~16.5 ms CMOS rolling shutter readout
+  const Tread = TreadMs / 1000.0;
+  const nBands = fPulse * Tread;
 
   document.getElementById('acVal').textContent = fAC + ' Hz (' + fPulse + ' Hz pulse)';
   document.getElementById('fpsVal').textContent = fps + ' fps';
   document.getElementById('shutterVal').textContent = '1/' + shDen + ' s';
+  document.getElementById('readoutVal').textContent = (TreadMs > 18 ? '4K (' : '1080p (') + TreadMs.toFixed(1) + ' ms, ' + nBands.toFixed(2) + ' bands)';
+  document.getElementById('tubeVal').textContent = tubeMode === 0 ? 'AC-LED Retrofit (0% floor)' : 'Magnetic Fluor. (~35% phosphor)';
   document.getElementById('pulseKpi').textContent = fPulse + ' Hz';
+  document.getElementById('bandsKpi').textContent = nBands.toFixed(2) + ' bands';
 
-  // Exact sinc modulation factor: integral of (1 - m*cos(2pi*fPulse*t)) over Texp
+  // Exact sinc modulation factor: AC-LED mRaw = 0.96 vs phosphor-buffered mRaw = 0.65
   const x = fPulse * Texp;
   const sinc = Math.abs(x) < 1e-9 ? 1.0 : Math.abs(Math.sin(Math.PI * x) / (Math.PI * x));
-  const mRaw = 0.78; // fluorescent plasma depth + partial phosphor afterglow
+  const mRaw = tubeMode === 0 ? 0.96 : 0.65;
   const modDepth = mRaw * sinc;
   document.getElementById('modKpi').textContent = (modDepth * 100).toFixed(1) + '%';
 
   const kNear = Math.round(fPulse / fps);
   const fBeat = Math.abs(fPulse - kNear * fps);
-  document.getElementById('beatKpi').textContent = fBeat.toFixed(1) + ' Hz';
+  const driftTag = fBeat < 0.05 ? ' (Stationary Zebra)' : ' (Rolling)';
+  document.getElementById('beatKpi').textContent = fBeat.toFixed(1) + ' Hz' + driftTag;
 
   const W = c.width, H = c.height;
-  // Draw tunnel walls & overhead tubelight with per-row rolling shutter intensity
   for (let row = 0; row < H; row += 2) {
     const tRow = z30Phase + (row / H) * Tread;
     const I = 1.0 + modDepth * Math.cos(2 * Math.PI * fPulse * tRow);
-    // Background tunnel shade modulated by tubelight
-    const bgL = Math.round(Math.max(10, Math.min(255, 34 * I)));
-    const bgB = Math.round(Math.max(16, Math.min(255, 52 * I)));
-    ctx.fillStyle = `rgb(${bgL}, ${Math.round(bgL*1.12)}, ${bgB})`;
+    const bgL = Math.round(Math.max(4, Math.min(255, 34 * I)));
+    const bgB = Math.round(Math.max(8, Math.min(255, 52 * I)));
+    ctx.fillStyle = `rgb(${bgL}, ${Math.round(bgL * 1.12)}, ${bgB})`;
     ctx.fillRect(0, row, W, 2);
 
-    // Bright daylight tunnel portal in center-distance (unaffected by AC!)
     if (row > 95 && row < 205) {
       ctx.fillStyle = 'rgba(254, 243, 199, 0.85)';
-      ctx.fillRect(W/2 - 58, row, 116, 2);
+      ctx.fillRect(W / 2 - 58, row, 116, 2);
     }
-    // Overhead fluorescent tubelight strip
     if (row > 26 && row < 54) {
-      const tb = Math.round(Math.max(40, Math.min(255, 190 * I)));
-      ctx.fillStyle = `rgb(${tb}, ${Math.min(255, Math.round(tb*1.08))}, 255)`;
+      const tb = Math.round(Math.max(12, Math.min(255, 190 * I)));
+      ctx.fillStyle = `rgb(${tb}, ${Math.min(255, Math.round(tb * 1.08))}, 255)`;
       ctx.fillRect(70, row, W - 140, 2);
     }
   }
   ctx.fillStyle = '#070b14'; ctx.font = 'bold 11px monospace';
-  ctx.fillText('DAYLIGHT EXIT', W/2 - 44, 154);
+  ctx.fillText('DAYLIGHT EXIT', W / 2 - 44, 154);
   ctx.fillStyle = '#f8fafc'; ctx.font = '11px monospace';
-  ctx.fillText('Z30 CMOS Rolling Shutter View (T_read ~ 16.5 ms)', 14, H - 10);
+  ctx.fillText('Z30 EXPEED 6 Rolling View (T_read = ' + TreadMs.toFixed(1) + ' ms | ' + nBands.toFixed(2) + ' bands)', 14, H - 10);
 
-  z30Phase += (fBeat > 0.01 ? 0.00055 : 0.0001);
+  if (fBeat >= 0.05) {
+    z30Phase += 0.00055 * (fBeat / 10.0);
+  }
   requestAnimationFrame(drawZ30);
 }
 
@@ -836,6 +851,13 @@ document.getElementById('pFlicker').onclick = () => {
   document.getElementById('acSlider').value = 50;
   document.getElementById('fpsSlider').value = 30;
   document.getElementById('shutterSlider').value = 1000;
+  document.getElementById('readoutSlider').value = 23.5;
+};
+document.getElementById('pZebra').onclick = () => {
+  document.getElementById('acSlider').value = 50;
+  document.getElementById('fpsSlider').value = 25;
+  document.getElementById('shutterSlider').value = 1000;
+  document.getElementById('readoutSlider').value = 23.5;
 };
 document.getElementById('pClean50').onclick = () => {
   document.getElementById('acSlider').value = 50;

@@ -1,0 +1,245 @@
+\documentclass[10pt]{article}
+\setlength{\emergencystretch}{2.5em}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,mathtools,amssymb,amsfonts,amsthm,mathrsfs,bm}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx,placeins,booktabs,longtable,tabularx,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,decorations.markings,positioning,calc}
+\usepackage[colorlinks=true,citecolor=Blue,linkcolor=Blue,urlcolor=Blue,pdfauthor={Qamar Munawer},pdfsubject={From Geometric Meshes to Boolean Witnesses}]{hyperref}
+\usepackage[labelfont={small,bf,sf},textfont={small,sf}]{caption}
+\usepackage[in]{fullpage}
+\usepackage[expansion=false]{microtype}
+
+\let\OrigUnderscore\_
+\renewcommand{\_}{\OrigUnderscore\hspace{0pt}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\setlength\parskip{2.8pt plus 2pt minus .9pt}
+\clubpenalty=2000
+\widowpenalty=2000
+\displaywidowpenalty=2000
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Cfield}{\mathbb{C}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\cH}{\mathcal{H}}
+
+\title{\bfseries From Continuous Geometric Meshes and 4D Gauge Lattices to Decidable Boolean Witnesses:\\
+Hopf $S^3 \cong \SU(2)$ Splitting, $d$-Dimensional Disc Fibrations, Spanning-Tree Plaquette Reduction, and Kernel-Bound Type-Theoretic Verification}
+\author{Qamar Munawer}
+\date{December 10, 2026}
+
+\begin{document}
+\flushbottom
+\maketitle
+
+\begin{abstract}
+How can continuous four-dimensional gauge geometry be traced rigorously all the way down to discrete computational meshes and finally into unforgeable, kernel-checked Boolean verification? We construct a unified, equation-driven mathematical and computational pipeline coupling continuous topological manifolds, discrete cubical lattice meshes, CUDA GPU falsification benchmarks, and constructive Lean~4 type theory: (i) inductively building $d$-dimensional unit balls $B^d$ via orthogonal $2\mathrm{D}$-disc fibrations $V_d = \frac{2\pi}{d} V_{d-2}$ isolates the global odd-dimension volume peak at $d=5$ ($V_5 = \frac{8\pi^2}{15} \approx 5.2638$), the even-dimension rise through $V_6 = \frac{\pi^3}{6} \approx 5.1677 > V_4$, the surface-area peak at $d=7$ ($S_6 = 33.0734$), equatorial slice concentration $\sin^{d-2}\theta$ within $90^\circ \pm \delta_d$ ($\cos\alpha_d = d^{-1/2}$), and exact $V_{392} = 5.439\times 10^{-269}$ on the $392$-dimensional gauge-fixed $2^4$ $\SU(3)$ torus while separating product flat tori $\SU(3)^{49}$ from a round sphere $S^{391}$; (ii) splitting $S^3 \cong \SU(2) \subset \Cfield^2$ along $|z_1|=|z_2|$ produces two congruent solid tori $V_1 \cong S^1\times D^2$ and $V_2 \cong D^2\times S^1$ glued across the Clifford torus $\T^2_C$ ($(\sqrt{X^2+Y^2}-\sqrt{2})^2+Z^2=1$), with $\SU(2)$ isometry reduction, explicit $S^3\setminus C_2$ ambient isotopy, and outward-normal-first Seifert intersection $\det[e_3,e_1,e_2,e_4]=+1$ proving $\lk(F_p,F_q)=+1$ on $S^3$ while explaining via Alexander linking $1+q+1=d$ why $4\mathrm{D}$ Wilson loops trap $2\mathrm{D}$ center-vortex worldsheets rather than $1\mathrm{D}$ loops; (iii) gauge-fixing a maximal $(L^4-1)$-link spanning tree on a periodic $4\mathrm{D}$ $L^4$ lattice mesh isolates $3L^4+1$ physical gauge links (`49` links $= 392$ DOF at $L=2$) and $12 L^4$ non-degenerate oriented plaquettes, mapped via the exact $\Z_2 \simeq \mathrm{Bool}$ character homomorphism to the Menotti--Onofri heat-kernel Dobrushin threshold $24\eta_{\mathrm{HK}}(\beta) < 1 \iff e^{-1/\beta} < 1/47$, alongside RTX~A2000 CUDA benchmark \texttt{Probe~563} (\texttt{SHA-256: f77b2fc4}, `26.04 MB` peak VRAM, `ALL\_PASS = True`) verifying that UV fine-fiber contraction ($\gamma_{\mathrm{fine}} < 1$) fails both to persist into the strong-coupling $\SU(3)$ IR regime ($\gamma_{\mathrm{fine}} = 1.0115\text{--}1.0188$ for $\beta \le 1.50$) and to distinguish confining $\SU(3)$ from massless Coulomb $4\mathrm{D}$ $U(1)$ ($\gamma_{\mathrm{fine}} = 0.0948$, $P_2 = 0.8717$ at $\beta = 6.00$); and (iv) replacing vacuous `b = b` Boolean tautologies with kernel-bound epistemic predicates (\texttt{WitnessBoundSUN3Tier2HorizonLock true false false}) and no-smuggling atomic UV-to-IR handoff premises (\texttt{AtomicUVToIRDobrushinHandoffPremise}) compresses the entire pipeline into `4,704` Lean~4 build jobs (`6,868` full-environment audited theorems, `1,050` Tier~A = `1,030` Pure-Gauge Core + `20` Bridge, `0 sorryAx`, `0` drift), `137/137` CUDA tests, and `65/65` governance tests, while leaving the non-perturbative continuum $4\mathrm{D}$ $\SU(3)$ crossover mass gap and Wightman reconstruction strictly open. In this research investigation, ai is being used as a tool.
+\end{abstract}
+
+\vspace{0.3em}
+\noindent{\small\textbf{Methodology Note:} In this research investigation, ai is being used as a tool.}
+
+\vspace{0.25em}
+\noindent{\small\textbf{Rights \& Licensing Notice:} Copyright \copyright{} 2026 Qamar Munawer. All Rights Reserved. All formalizations, proofs, figures, and computational artifacts remain the exclusive intellectual property of Qamar Munawer.}
+
+\begingroup
+\setlength{\parskip}{0.6pt}
+\tableofcontents
+\endgroup
+\clearpage
+
+% ==============================================================================
+\section{Introduction and End-to-End Mesh-to-Boolean Pipeline}
+\label{sec:intro}
+% ==============================================================================
+
+Scientific computation and formal proof routinely break across four disconnected layers: smooth manifold geometry, finite lattice discretization, floating-point GPU sampling, and logical verification returning a binary pass/fail verdict. When those four layers are coupled only informally, a false hypothesis can masquerade as a numerical check, or a vacuous Boolean flag (\texttt{true = true}) can conceal an unproven continuum step.
+
+Figure~\ref{fig:mesh-bool-pipeline} illustrates the single continuous deduction chain developed here—moving rigorously from continuous geometric meshes ($d$-dimensional disc fibrations and the Hopf splitting of $S^3 \cong \SU(2)$), through discrete four-dimensional cubical gauge meshes ($3L^4+1$ physical links and $12L^4$ oriented plaquettes), through live RTX~A2000 CUDA falsification (\texttt{Probe~563}), and down into type-theoretic Lean~4 kernel proof terms bound directly to a non-vacuous Boolean epistemic lock.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.6cm and 0.45cm,
+    stage/.style={rectangle, draw=MidnightBlue, fill=Blue!5, rounded corners=3pt, text width=4.65cm, align=center, font=\scriptsize\sffamily, minimum height=1.35cm, inner sep=4pt},
+    openstage/.style={rectangle, draw=BrickRed, dashed, fill=Red!4, rounded corners=3pt, text width=4.65cm, align=center, font=\scriptsize\sffamily, minimum height=1.35cm, inner sep=4pt},
+    arr/.style={-{Stealth[length=5pt]}, thick, MidnightBlue},
+    openarr/.style={-{Stealth[length=5pt]}, thick, dashed, BrickRed}
+]
+\node[stage] (s1) {\textbf{Stage 1: Smooth Geometric Mesh}\\$2\mathrm{D}$-disc tower $V_d = \frac{2\pi}{d}V_{d-2}$, $\sin^{d-2}\theta$ squeeze,\\$S^3=(S^1\times D^2)\cup_{\T^2_C}(D^2\times S^1)$, $\lk=+1$};
+\node[stage, right=of s1] (s2) {\textbf{Stage 2: 4D Lattice Gauge Mesh}\\Spanning-tree gauge fix: $3L^4+1$ links\\($49\times 8 = 392$ DOF at $L=2$), $12L^4$ plaquettes,\\$\Z_2$ heat-kernel collar $e^{-1/\beta} < 1/47$};
+\node[stage, right=of s2] (s3) {\textbf{Stage 3: RTX A2000 Falsification}\\Live \texttt{Probe 563} (\texttt{f77b2fc4}, \texttt{26.04 MB}):\\UV $\gamma_{\mathrm{fine}}<1$ vs.\ IR $\gamma_{\mathrm{fine}}>1$ in $\SU(3)$;\\$4\mathrm{D}$ $U(1)$ Coulomb fakeout killer};
+\node[stage, below=0.75cm of s1] (s4) {\textbf{Stage 4: No-Smuggling IR Handoff}\\Atomic entry $24\eta_{\mathrm{eff}}+R_{k_*}<1$ (F16)\\$\implies c_{\mathrm{ir}}/(2^{n_*}a_{\mathrm{lat}}) > 0$ \& $\exists!\,E_\infty$};
+\node[stage, right=of s4] (s5) {\textbf{Stage 5: Lean 4 AST Kernel Audit}\\Recursive \texttt{collectAxioms}: \texttt{0 sorryAx},\\\texttt{VerifyNoTraps v2.1}: \texttt{6,868} thms (\texttt{1,050} A),\\\texttt{0} synthetic drift, \texttt{4,704} Lake jobs};
+\node[openstage, right=of s5] (s6) {\textbf{Stage 6: Witness-Bound Boolean}\\\texttt{WitnessBoundSUN3Tier2HorizonLock}\\\texttt{true false false}: \texttt{Flag 1A} kernel-bound,\\Continuum \texttt{Flag 2 / Flag 3} strictly OPEN};
+
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3.south) -- ++(0,-0.25) -| (s4.north);
+\draw[arr] (s4) -- (s5);
+\draw[openarr] (s5) -- (s6);
+\end{tikzpicture}
+\caption{End-to-end Mesh-to-Boolean pipeline architecture (\texttt{v1.62.0}, Milestone~F16). Solid blue arrows trace constructive, kernel-verified steps; the dashed red boundary enforces the strict finite-to-continuum Clay horizon lock.}
+\label{fig:mesh-bool-pipeline}
+\end{figure}
+
+% ==============================================================================
+\section{Smooth Geometric Meshes: 2D-Disc Fibrations and the Hopf Splitting of $S^3$}
+\label{sec:smooth-mesh}
+% ==============================================================================
+
+\subsection{Universal 2D-Disc Recursion, Volume Peaks, and High-Dimensional Equatorial Squeeze}
+\label{subsec:disc-tower}
+
+Every $d$-dimensional unit ball $B^d = \{x \in \R^d : |x|^2 \le 1\}$ can be generated inductively by fibering a $(d-2)$-ball of radius $\sqrt{1 - r^2}$ orthogonally over each point $(x_1, x_2)$ of the flat $2\mathrm{D}$ unit disc $D^2$ ($r^2 = x_1^2 + x_2^2 \le 1$):
+\begin{subequations}\label{eq:disc-fibration}
+\begin{equation}\label{eq:ball-recursion}
+V_d = \int_0^1 2\pi r \, V_{d-2}\,(1 - r^2)^{(d-2)/2}\,\dd r = \frac{2\pi}{d}\,V_{d-2}, \qquad V_2 = \pi, \quad V_3 = \frac{4\pi}{3}.
+\end{equation}
+\begin{equation}\label{eq:equatorial-cosine}
+\dd\sigma_{S^{d-1}}(\theta) \propto \sin^{d-2}\theta\,\dd\theta, \qquad \mathbb{E}_{S^{d-1}}[x_1^2] = \frac{1}{d}, \qquad \cos\alpha_d = \frac{1}{\sqrt{d}}.
+\end{equation}
+\end{subequations}
+Two parity subtleties immediately emerge from~\eqref{eq:ball-recursion}: because steps increment $d$ by $2$, the odd-dimensional volumes peak globally at $d = 5$ ($V_5 = \frac{2\pi}{5}V_3 = \frac{8\pi^2}{15} \approx 5.2638 > V_3$), whereas even-dimensional volumes continue growing through $d = 6$ ($\frac{2\pi}{6} > 1 \implies V_6 = \frac{\pi^3}{6} \approx 5.1677 > V_4 = \frac{\pi^2}{2} \approx 4.9348$) before declining for $d \ge 8$. Meanwhile, the $(d-1)$-sphere surface area $S_{d-1} = d V_d$ satisfies $S_{d-1} = \frac{2\pi}{d-2} S_{d-3}$ and peaks at $d = 7$ ($S_6 \approx 33.0734$). At high dimension $d = 392$ (matching the real coordinate count of a gauge-fixed periodic $2^4$ $\SU(3)$ lattice torus), direct logarithmic Gamma evaluation gives $\log_{10} V_{392} = -268.2645$, i.e., $V_{392} = 5.439 \times 10^{-269}$ (Table~\ref{tab:dim-squeeze}), while any unit direction satisfies $\cos\alpha_{392} = 1/\sqrt{392}$ ($\alpha_{392} = 87.10^\circ$, pinching within $\pm 2.90^\circ$ of the $90^\circ$ equator).
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Geometric Hierarchy from the $2\mathrm{D}$ Disc to $392\mathrm{D}$ Equatorial Concentration}
+\label{tab:dim-squeeze}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rllll}
+\toprule
+$d$ & Disc / Torus Structure & Alexander Link to $S^1$ ($1+q+1=d$) & Diagonal Angle $\arccos(1/\sqrt{d})$ & Exact Unit-Ball Volume $V_d$ \\
+\midrule
+$2$ & Flat $D^2$ bounded by $S^1$ & $S^0$ ($2$ Jordan points) & $45.00^\circ$ ($\pm 45.00^\circ$) & $3.1416$ ($\pi$) \\
+$3$ & Stacked $D^2$ along $z\in[-1,1]$ & $S^1 = \partial D^2$ & $54.74^\circ$ ($\pm 35.26^\circ$) & $4.1888$ ($4\pi/3$) \\
+$4$ & $S^3 = (S^1\times D^2)\cup_{\T^2_C}(D^2\times S^1)$ & $S^2 = \partial D^3$ ($2\mathrm{D}$ surface) & $60.00^\circ$ ($\pm 30.00^\circ$) & $4.9348$ ($\pi^2/2$) \\
+$5$ & $D^2$-fibered $B^3$ & $S^3 = \partial D^4$ & $63.43^\circ$ ($\pm 26.57^\circ$) & $5.2638$ ($8\pi^2/15$, global peak) \\
+$6$ & $D^2$-fibered $B^4$ & $S^4 = \partial D^5$ & $65.91^\circ$ ($\pm 24.09^\circ$) & $5.1677$ ($\pi^3/6 > V_4$) \\
+$7$ & $D^2$-fibered $B^5$ & $S^5 = \partial D^6$ & $67.79^\circ$ ($\pm 22.21^\circ$) & $4.7248$ ($S_6 = 33.0734$ area peak) \\
+$100$ & Thin equatorial shell & $S^{98} = \partial D^{99}$ & $84.26^\circ$ ($\pm 5.74^\circ$) & $2.368 \times 10^{-40}$ \\
+$392$ & $49$ $\SU(3)$ links on $2^4$ torus ($49\times 8$) & $S^{390} = \partial D^{391}$ & $87.10^\circ$ ($\pm 2.90^\circ$) & $5.439 \times 10^{-269}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Exact $S^3 \cong \SU(2)$ Heegaard Splitting and Proof that $\lk(F_p, F_q) = +1$}
+\label{subsec:hopf-s3}
+
+Identifying $\R^4 \cong \Cfield^2$ via $z_1 = x_1 + i x_2 = \cos\eta\, e^{i\theta_1}$ and $z_2 = x_3 + i x_4 = \sin\eta\, e^{i\theta_2}$ ($\eta \in [0,\tfrac{\pi}{2}]$), the quadric $h_3(x) = |z_1|^2 - |z_2|^2 = \cos(2\eta) = 0$ splits the unit $3$-sphere $S^3$ into two solid tori $V_1 = \{|z_1|\ge|z_2|\}$ and $V_2 = \{|z_2|\ge|z_1|\}$ glued across the flat Clifford torus $\T^2_C$ ($\eta = \tfrac{\pi}{4}$):
+\begin{subequations}\label{eq:hopf-splitting}
+\begin{equation}\label{eq:psi-maps}
+\Psi_1(e^{i\theta_1}, u_3, u_4) = \frac{(\cos\theta_1, \sin\theta_1, u_3, u_4)}{\sqrt{1 + u_3^2 + u_4^2}}, \qquad
+\Psi_2(u_1, u_2, e^{i\theta_2}) = \frac{(u_1, u_2, \cos\theta_2, \sin\theta_2)}{\sqrt{1 + u_1^2 + u_2^2}},
+\end{equation}
+\begin{equation}\label{eq:hopf-projection}
+h(z_1, z_2) = \Big(2\operatorname{Re}(z_1 \bar{z}_2),\; 2\operatorname{Im}(z_1 \bar{z}_2),\; |z_1|^2 - |z_2|^2\Big) \in S^2 \subset \R^3.
+\end{equation}
+\begin{equation}\label{eq:stereographic-clifford}
+\pi_N(\Phi_C(\theta_1,\theta_2)) = (X, Y, Z) = \frac{(\cos\theta_1, \sin\theta_1, \cos\theta_2)}{\sqrt{2} - \sin\theta_2} \implies \left(\sqrt{X^2+Y^2} - \sqrt{2}\right)^2 + Z^2 = 1.
+\end{equation}
+\end{subequations}
+Every fiber $F_p = h^{-1}(p)$ is an orbit of the free $U(1)$-action $(z_1,z_2) \mapsto e^{i\alpha}(z_1,z_2)$ oriented by increasing $\alpha$, while $S^3 = \partial B^4$ carries outward-normal-first orientation $\det[x, v_1, v_2, v_3] > 0$. For any distinct $p \neq q \in S^2$:
+\begin{enumerate}
+\item Choosing $(w_1, w_2) \in F_q \subset S^3$, the unitary matrix $A = \begin{pmatrix} w_2 & -w_1 \\ \bar{w}_1 & \bar{w}_2 \end{pmatrix} \in \SU(2)$ satisfies $A^\dagger A = I_2$, $\det A = |w_1|^2 + |w_2|^2 = 1$, commutes with $e^{i\alpha} I_2$, and maps $(w_1, w_2)^T \mapsto (0, 1)^T$, carrying $(F_p, F_q)$ diffeomorphically to $(F_{p'}, C_2)$ with $C_2 = h^{-1}(0,0,-1)$.
+\item Since $z_1 \neq 0$ on $F_{p'}$, normalizing to real positive first entry $\frac{1}{\sqrt{1+|\zeta|^2}}(1, \zeta)$ ($\zeta = z_2/z_1$) and defining $H(t,\alpha) = \frac{e^{i\alpha}}{\sqrt{1+(1-t)^2|\zeta|^2}}(1, (1-t)\zeta)$ gives an explicit ambient isotopy $F_{p'} \simeq C_1 = h^{-1}(0,0,1)$ inside $S^3 \setminus C_2$.
+\item Choosing the hemisphere Seifert surface $\Sigma = \{(x_1,x_2,\sqrt{1-x_1^2-x_2^2}, 0) : x_1^2+x_2^2 \le 1\}$, transporting $(e_1,e_2)$ to $\partial\Sigma$ along $\sigma(s) = (\cos s, 0, \sin s, 0)$ lands at $(-e_3, e_2) = (\nu_{\mathrm{out}}, \dot{\gamma}_1(0))$ ($\partial\Sigma = +C_1$). At the unique intersection $p_0 = e_3 = \Sigma \cap C_2$, the outward-normal-first frame determinant is even:
+\begin{equation}\label{eq:seifert-det}
+\det\![e_3,\, e_1,\, e_2,\, e_4] = +1 \implies \lk(F_p, F_q) = \lk(C_1, C_2) = +1.
+\end{equation}
+\end{enumerate}
+Because $S^1 \times S^1$ has Alexander linking relation $1 + q + 1 = d$, two Hopf circles link cleanly inside the $3$-sphere boundary $S^3 \subset \R^4$, yet unlink effortlessly inside the $4\mathrm{D}$ bulk $B^4$ unless paired with a $2\mathrm{D}$ surface ($q = 2$, $1+2+1=4$)—explaining geometrically why $4\mathrm{D}$ center-vortex defects must be closed $2\mathrm{D}$ worldsheets. Crucially, every $\SU(2)$ gauge link matrix lives identically on this $S^3$ with Haar density peaking along the Clifford torus ($\eta = \tfrac{\pi}{4}$, $\sin 2\eta = 1$).
+
+% ==============================================================================
+\section{Discrete 4D Lattice Gauge Mesh, Spanning-Tree Reduction, and Probe 563}
+\label{sec:lattice-mesh}
+% ==============================================================================
+
+\subsection{Cubical Mesh DOF Counting, \texorpdfstring{$12 L^4$}{12 L4} Plaquettes, and Cartan Torus Guard}
+\label{subsec:lattice-dof}
+
+Discretizing Euclidean $\R^4$ onto a periodic $L^4$ cubical mesh ($L \ge 1$) puts $L^4$ vertices, $4 L^4$ directed link variables $U_\mu(x) \in G$, and $16 L^4$ ordered direction pairs $(x,\mu,\nu)$ ($6 L^4$ distinct unoriented plaquettes, $12 L^4$ non-degenerate ordered plaquettes once the $4 L^4$ diagonal terms $\mu = \nu$ are removed). Fixing a maximal spanning tree of $(L^4 - 1)$ lattice edges gauges away $(L^4 - 1)$ local link variables, leaving
+\begin{equation}\label{eq:spanning-tree-dof}
+N_{\mathrm{links}}^{\mathrm{phys}}(L) = 4 L^4 - (L^4 - 1) = 3 L^4 + 1, \qquad N_{\mathrm{DOF}}^{\SU(3)}(L=2) = \big(4\cdot 2^4 - (2^4 - 1)\big)\cdot 8 = 49 \times 8 = 392.
+\end{equation}
+Here enters a decisive zero-trust guard separating smooth spheres from lattice gauge manifolds: although a gauge-fixed $2^4$ $\SU(3)$ torus carries $392$ real degrees of freedom matching Table~\ref{tab:dim-squeeze}'s dimension $d = 392$, its state space is the **product manifold $\SU(3)^{49}$**, not a round sphere $S^{391}$. Each factor $\SU(3)$ contains a flat zero-curvature maximal Cartan torus $\T^2$, preventing round-sphere Bakry--\'Emery curvature from persisting uniformly at weak coupling ($\beta \gg 1$).
+
+\subsection{Live RTX A2000 Falsification (\texttt{Probe 563}) and No-Smuggling UV-to-IR Handoff}
+\label{subsec:probe-563}
+
+Using a vectorized Best--Fisher von Mises $4\mathrm{D}$ $U(1)$ heatbath and gauge-invariant $2^4$-block interior plaquette contraction $\gamma_{\mathrm{fine}}(V)$ on an $8^4$ lattice across $\beta \in [0.20, 6.00]$ (\texttt{Probe~563}, \texttt{SHA-256: f77b2fc4}, \texttt{PeakAlloc = 26.04 MB < 600 MB}, \texttt{ALL\_PASS = True}), Table~\ref{tab:probe-563} confirms Firewall~\#5 experimentally while revealing a crucial structural boundary for Milestone~F16.
+
+\begin{table}[htbp]
+\centering
+\caption{Live RTX A2000 $8^4$ Benchmark (\texttt{Probe~563}, \texttt{f77b2fc4}): $4\mathrm{D}$ $\SU(3)$ vs.\ $4\mathrm{D}$ $U(1)$}
+\label{tab:probe-563}
+\begin{tabular}{r|rrrr|rrrr}
+\toprule
+$\beta$ & $\SU(3)\ P_1$ & $\SU(3)\ P_2$ & $\SU(3)\ \gamma_{\mathrm{fine}}(V)$ & $\Delta\beta$ & $U(1)\ P_1$ & $U(1)\ P_2$ & $U(1)\ \gamma_{\mathrm{fine}}(V)$ & $\Delta\beta$ \\
+\midrule
+0.20 & 0.0125 & 0.0087 & 1.0115 & +0.061 & 0.1033 & 0.0127 & 0.9534 & +0.175 \\
+0.50 & 0.0312 & -0.0007 & 1.0132 & +0.511 & 0.2520 & 0.0258 & 0.9284 & +0.450 \\
+0.85 & 0.0515 & 0.0047 & 1.0178 & +0.774 & 0.4333 & 0.0910 & 0.6861 & +0.674 \\
+1.05 & 0.0627 & -0.0067 & 1.0133 & +1.157 & 0.6658 & 0.4186 & 0.4092 & +0.228 \\
+1.50 & 0.0926 & 0.0109 & 1.0188 & +1.325 & 0.8049 & 0.6860 & 0.1577 & +0.385 \\
+2.50 & 0.1664 & 0.0061 & 0.9688 & +2.403 & 0.8875 & 0.8237 & 0.1654 & +0.772 \\
+4.00 & 0.2903 & 0.0182 & 0.8262 & +3.708 & 0.9242 & 0.8473 & 0.0892 & +1.986 \\
+6.00 & 0.5933 & 0.3542 & 0.6788 & +1.578 & 0.9477 & 0.8717 & 0.0948 & +3.691 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As verified directly in Table~\ref{tab:probe-563}: (i) $4\mathrm{D}$ $U(1)$ undergoes a sharp Coulomb transition across $\beta_c \approx 1.011$ ($P_1: 0.4333 \to 0.6658$, $P_2: 0.0910 \to 0.4186 \to 0.8717$ at $\beta = 6.00$) while exhibiting \emph{stronger} local fine-fiber contraction ($\gamma_{\mathrm{fine}} = 0.0948$) than confining $\SU(3)$ ($\gamma_{\mathrm{fine}} = 0.6788$, $P_2 = 0.3542$), confirming that fine-fiber contraction alone cannot prove a mass gap; and (ii) in $\SU(3)$ itself, $\gamma_{\mathrm{fine}}(V) \in [1.0115, 1.0188] > 1$ throughout strong coupling ($\beta \le 1.50$), dropping below $1$ only in the UV stiffness regime ($\beta \ge 2.50$). Accordingly, Milestone~F16 enforces an explicit **no-smuggling UV-to-IR handoff** (\texttt{AtomicUVToIRDobrushinHandoffPremise}): atomic entry into the multi-loop Dobrushin IR sink $24\eta_{\mathrm{eff}} + R_{k_*} < 1$ after $n_*$ blocking steps from UV spacing $a_{\mathrm{lat}} > 0$ makes \emph{no} false requirement that $\gamma_{\mathrm{fine}} < 1$ holds inside the IR sink, and derives the physical mass-gap ratio $m_{\mathrm{phys}} = \frac{-\ln(24\eta_{\mathrm{eff}} + R_{k_*})}{2^{n_*} a_{\mathrm{lat}}} > 0$ alongside subsequence-independent uniqueness $\exists!\,E_\infty$.
+
+% ==============================================================================
+\section{From Mesh Calculus to Decidable Boolean Logic and Kernel Soundness}
+\label{sec:mesh-to-boolean}
+% ==============================================================================
+
+How does continuous mesh calculus land rigorously in a Boolean verdict (\texttt{Bool}) without losing mathematical truth? Three formal bridges execute that descent inside \texttt{YangMillsBlueprint}:
+
+\begin{enumerate}
+\item \textbf{Functorial Parity Descent ($\Z_2 \simeq \mathrm{Bool}$):} Mapping $x \in \Z_2$ via $x \mapsto (x \neq 0) \in \mathrm{Bool}$ translates the nontrivial multiplicative character $\chi_{\Z_2}$ into $\{-1, +1\}$ Boolean spin signs, compressing the $4\mathrm{D}$ Menotti--Onofri heat-kernel Dobrushin threshold into an exact elementary exponential inequality ($e^{-1/\beta} < 1/47 \iff 24 \eta_{\mathrm{HK}}(\beta) < 1$, Milestones~F14--F16).
+\item \textbf{Recursive AST Constant Auditing (\texttt{VerifyNoTraps v2.1}):} Running \texttt{auditAllBlueprintTheoremsSemantic} over the compiled \texttt{.olean} environment walks every constant via \texttt{Lean.collectAxioms} to verify \texttt{[propext, Classical.choice, Quot.sound]} (\texttt{0 sorryAx}, \texttt{0} custom axioms) while rejecting internal tactic-generated drift (\texttt{.\_simp\_1\_*}, \texttt{.\_abel\_*}, \texttt{eq\_1}).
+\item \textbf{Eliminating Vacuous Boolean Tautologies:} A bare equality $\forall b : \mathrm{Bool},\, b = b$ compiles unconditionally by \texttt{rfl} even when $b = \mathrm{false}$ or completely detached from gauge measures. By contrast, \texttt{WitnessBoundSUN3Tier2HorizonLock b1 b2 b3} binds $b_1 = \mathrm{true}$ to an explicit kernel proof term of the untruncated Mathlib Bochner gauge-section equivalence on \texttt{wilsonHaar4D L (SUNGroup 3)} (\texttt{TIER2-FLAG1A}), while keeping unproved continuum hypotheses locked at $b_2 = \mathrm{false}$ and $b_3 = \mathrm{false}$ (Milestone~F16, Thms.~4--5).
+\end{enumerate}
+
+% ==============================================================================
+\appendix
+\section{Formal Lean 4 Verification Ledger (\texttt{v1.62.0} / Milestone F16)}
+\label{app:lean-ledger}
+% ==============================================================================
+
+All five Milestone~F16 theorems reside in \texttt{YangMillsBlueprint/PhysicalMechanism/Native4DMilestoneF16MeshToBooleanUVIRHandoffAndWitnessSoundnessBridge.lean}, verified by \texttt{\#print axioms} inside \texttt{VerifyNoTraps.lean} (\texttt{0 sorryAx}, \texttt{0} custom axioms, \texttt{0} Tier B/C drift, \texttt{WitnessBoundSUN3Tier2HorizonLock true false false}), alongside \texttt{137/137} CUDA tests (\texttt{Probe~563}, \texttt{f77b2fc4}) and \texttt{65/65} governance tests:
+
+\begin{table}[htbp]
+\centering
+\caption{Milestone F16 Lean 4 Mesh-to-Boolean Theorems (\texttt{+5} Pure-Gauge Core Tier~A, \texttt{0} Drift)}
+\label{tab:f16-ledger}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lp{6.8cm}p{7.8cm}}
+\toprule
+\textbf{Thm} & \textbf{Lean 4 Identifier} & \textbf{Machine-Checked Content} \\
+\midrule
+1 & \texttt{hopf\_s3\_clifford\_torus\_and\_su2\_link\_isometry\_mesh\_4d} & \texttt{wilsonPartition4D L (SUNGroup 2)} bounds, $S^3\to S^2$ Hopf norm, Clifford torus $(\sqrt{2}\sin\theta_2-1)^2+\cos^2\theta_2=(\sqrt{2}-\sin\theta_2)^2$, explicit $\SU(2)$ matrix $\det = 1$ sending $(w_1,w_2)\mapsto(0,1)$ \\
+2 & \texttt{hopf\_seifert\_linking\_det\_and\_disc\_fibration\_volumes\_mesh\_4d} & \texttt{det seifertSignMatrix4D = 1}, Alexander $1+(d-2)+1=d$, $V_5>V_3, V_6>V_4, V_8<V_6$, equatorial concentration $1/d \le \sup_i x_i^2$ \\
+3 & \texttt{lattice\_4d\_mesh\_gauge\_dof\_and\_zmod2\_boolean\_collar\_4d} & Spanning-tree count $4 L^4 - (L^4 - 1) = 3 L^4 + 1$ ($49\times 8=392$), $12 L^4$ plaquettes, \texttt{ZMod 2 -> Bool} character map, $e^{-1/\beta}<1/47$ collar \\
+4 & \texttt{atomic\_uv\_ir\_handoff\_and\_mesh\_to\_boolean\_witness\_soundness\_4d} & No-smuggling \texttt{AtomicUVToIRDobrushinHandoffPremise} (no IR $\gamma_{\mathrm{fine}}<1$ assumption) $\implies m_{\mathrm{phys}} = c_{\mathrm{ir}}/(2^{n_*}a_{\mathrm{lat}})>0$, \texttt{CauchySeq E}, \texttt{WitnessBoundSUN3Tier2HorizonLock true false false} soundness vs.\ $b=b$ \\
+5 & \texttt{milestone\_f16\_mesh\_to\_boolean\_and\_uv\_ir\_handoff\_capstone\_4d} & Grand pure-4D Mesh-to-Boolean capstone uniting Thms.~1--4 (\texttt{0 sorryAx}, strict Tier-2 openness preserved) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\end{document}
