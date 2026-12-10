@@ -116,6 +116,7 @@
     <button data-tab="s4">4. 5D KK &amp; Firewall #7</button>
     <button data-tab="s5">5. Geometry &harr; Plasma</button>
     <button data-tab="s6">6. Z30 Tunnel Tubelight Flicker</button>
+    <button data-tab="s7">7. 2D Circle &rarr; 5D Peak &rarr; 392D Squeeze</button>
   </nav>
 </header>
 
@@ -361,6 +362,55 @@
         </p>
         <div class="guard cyan">
           <strong>Exact Integral Cancellation (Nikon Z30 Fix):</strong> When exposure time <code>T<sub>exp</sub> = k / (2 f<sub>AC</sub>)</code> (e.g. <code>1/100 s</code> or <code>1/50 s</code> in 50 Hz regions; <code>1/120 s</code> or <code>1/60 s</code> in 60 Hz regions), the sinc integral <code>|sinc(2 f<sub>AC</sub> T<sub>exp</sub>)| = 0</code> vanishes identically — every row receives the exact same total plasma light and flicker disappears!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: 2D CIRCLE/DISC TOWER -> 5D PEAK -> 392D EQUATORIAL SQUEEZE -->
+  <section id="s7">
+    <div class="grid">
+      <div class="card">
+        <h2>Equatorial Squeeze sin<sup>d&minus;2</sup>(&theta;) &amp; 90&deg; Concentration (d = 2 &rarr; 400)</h2>
+        <p style="font-size:0.86rem;color:var(--muted);margin:0;">
+          Building every <code>d</code>-ball by 2D-disc fibration <code>V<sub>d</sub> = (2&pi;/d) V<sub>d&minus;2</sub></code> focuses cross-sectional weight <code>sin<sup>d&minus;2</sup>(&theta;)</code> sharply around the <code>90&deg;</code> equator, pinching typical and cube-diagonal angles inside <code>90&deg; &plusmn; &delta;<sub>d</sub></code> where <code>cos &alpha;<sub>d</sub> = 1/&radic;d</code>.
+        </p>
+        <canvas id="squeezeCanvas" width="540" height="270"></canvas>
+        <div class="preset-row">
+          <button class="preset-btn" id="pD2">2D Disc (S<sup>1</sup>)</button>
+          <button class="preset-btn" id="pD4">4D Hopf (S<sup>3</sup>)</button>
+          <button class="preset-btn" id="pD5">5D Volume Peak</button>
+          <button class="preset-btn" id="pD7">7D Area Peak</button>
+          <button class="preset-btn" id="pD100">100D</button>
+          <button class="preset-btn" id="pD392">392D (2<sup>4</sup> SU(3))</button>
+        </div>
+        <div class="controls">
+          <div class="ctrl">
+            <label><span>Dimension d</span><span id="dimVal">d = 4 (4D Hopf B&#x2074;/S&#xb3;)</span></label>
+            <input type="range" id="dimSlider" min="2" max="400" step="1" value="4" />
+          </div>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="lbl">Unit Ball Volume V<sub>d</sub></div><div class="val" id="vdKpi">4.9348</div></div>
+          <div class="kpi"><div class="lbl">Diagonal Angle arccos(1/&radic;d)</div><div class="val" id="angKpi">60.00&deg; (&plusmn;30.00&deg;)</div></div>
+          <div class="kpi"><div class="lbl">What Links S<sup>1</sup> (1+q+1=d)</div><div class="val" id="linkKpi">S&#xb2; (&part;D&#xb3;)</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Circle &times; Disc Tower &amp; 4D Yang–Mills Geometry Guard</h2>
+        <table>
+          <tr><th>d</th><th>Structure &amp; Linking (1+q+1=d)</th><th>Angle &amp; Deviation from 90&deg;</th><th>Exact Unit Volume V<sub>d</sub></th></tr>
+          <tr><td><code>2</code></td><td>Flat disc D<sup>2</sup>; linked by S<sup>0</sup> (Jordan)</td><td>45.00&deg; (&plusmn;45.00&deg;)</td><td><code>3.1416</code> (&pi;)</td></tr>
+          <tr><td><code>3</code></td><td>Stacked discs; S<sup>1</sup> &times; S<sup>1</sup> Hopf-locked</td><td>54.74&deg; (&plusmn;35.26&deg;)</td><td><code>4.1888</code> (4&pi;/3)</td></tr>
+          <tr><td><code>4</code></td><td>S<sup>3</sup> = (S<sup>1</sup>&times;D<sup>2</sup>) &cup;<sub>T&#xb2;</sub> (D<sup>2</sup>&times;S<sup>1</sup>); S<sup>1</sup> links S<sup>2</sup></td><td>60.00&deg; (&plusmn;30.00&deg;)</td><td><code>4.9348</code> (&pi;&sup2;/2)</td></tr>
+          <tr><td><code>5</code></td><td>D<sup>2</sup>-fibered B<sup>3</sup> (V<sub>5</sub> = 2&pi;/5 &middot; V<sub>3</sub>); S<sup>1</sup> links S<sup>3</sup></td><td>63.43&deg; (&plusmn;26.57&deg;)</td><td><code>5.2638</code> (Odd/Global Peak)</td></tr>
+          <tr><td><code>7</code></td><td>D<sup>2</sup>-fibered B<sup>5</sup>; S<sup>1</sup> links S<sup>5</sup></td><td>67.79&deg; (&plusmn;22.21&deg;)</td><td><code>4.7248</code> (S<sub>6</sub> = 33.0734 Area Peak)</td></tr>
+          <tr><td><code>100</code></td><td>Razor-thin equatorial belt; S<sup>1</sup> links S<sup>98</sup></td><td>84.26&deg; (&plusmn;5.74&deg;)</td><td><code>2.368 &times; 10<sup>&minus;40</sup></code></td></tr>
+          <tr><td><code>392</code></td><td>Periodic 2<sup>4</sup> SU(3) torus (49 links &times; 8 DOF)</td><td>87.10&deg; (&plusmn;2.90&deg;)</td><td><code>5.439 &times; 10<sup>&minus;269</sup></code></td></tr>
+        </table>
+        <div class="guard">
+          <strong>Two Zero-Trust Guards:</strong> (1) By exact Stirling/Gamma evaluation, <code>V<sub>392</sub> = 5.44 &times; 10<sup>&minus;269</sup></code> (not <code>10<sup>&minus;295</sup></code>), and even-dimension volumes peak slightly later at <code>V<sub>6</sub> = 5.1677 &gt; V<sub>4</sub></code> before dropping at <code>d=8</code>. (2) While <code>1+2+1=4</code> explains why 4D Wilson loops link <strong>2D 't Hooft center-vortex worldsheets</strong> rather than 1D strings, a periodic 2<sup>4</sup> <code>SU(3)</code> block is the product manifold <code>SU(3)<sup>49</sup></code> (carrying flat zero-curvature Cartan tori <code>T<sup>2</sup></code>), NOT a round sphere <code>S<sup>391</sup></code> — so <code>TIER2-FLAG2</code> stays strictly OPEN.
         </div>
       </div>
     </div>
@@ -689,13 +739,98 @@ function drawZ30() {
   requestAnimationFrame(drawZ30);
 }
 
+// 7. 2D Circle -> 5D Peak -> 392D Equatorial Squeeze
+function logGamma(z) {
+  const g = 7;
+  const p = [
+    0.99999999999980993, 676.5203681218851, -1259.1392167224028,
+    771.32342877765313, -176.61502916214059, 12.507343278686905,
+    -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7
+  ];
+  if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
+  z -= 1;
+  let x = p[0];
+  for (let i = 1; i < g + 2; i++) x += p[i] / (z + i);
+  const t = z + g + 0.5;
+  return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+}
+function formatBallVolume(d) {
+  const log10V = ((d / 2) * Math.log(Math.PI) - logGamma(d / 2 + 1)) / Math.LN10;
+  if (log10V > -4 && log10V < 4) return Math.pow(10, log10V).toFixed(4);
+  const exp = Math.floor(log10V);
+  const mant = Math.pow(10, log10V - exp);
+  return mant.toFixed(3) + 'e' + exp;
+}
+function drawSqueeze() {
+  const c = document.getElementById('squeezeCanvas');
+  const ctx = c.getContext('2d');
+  const d = parseInt(document.getElementById('dimSlider').value, 10);
+
+  const angRad = Math.acos(1 / Math.sqrt(d));
+  const angDeg = angRad * 180 / Math.PI;
+  const devDeg = 90 - angDeg;
+  let labelExtra = d === 4 ? ' (4D Hopf B⁴/S³)' : (d === 5 ? ' (Global Volume Peak)' : (d === 7 ? ' (Surface Area Peak)' : (d === 392 ? ' (2⁴ SU(3) Torus DOF)' : '')));
+  document.getElementById('dimVal').textContent = 'd = ' + d + labelExtra;
+  document.getElementById('vdKpi').textContent = formatBallVolume(d);
+  document.getElementById('angKpi').textContent = angDeg.toFixed(2) + '° (±' + devDeg.toFixed(2) + '°)';
+  document.getElementById('linkKpi').textContent = 'S^' + (d - 2) + ' (∂D^' + (d - 1) + ')';
+
+  const W = c.width, H = c.height;
+  ctx.clearRect(0, 0, W, H);
+  // Axes & grid
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(45, H - 32); ctx.lineTo(W - 20, H - 32); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(45, 22); ctx.lineTo(45, H - 32); ctx.stroke();
+
+  const x0 = 45, xW = W - 65, yBase = H - 32, yTop = 26, yH = yBase - yTop;
+  // Shaded 90 +/- devDeg band
+  const xLow = x0 + ((90 - devDeg) / 180) * xW;
+  const xHigh = x0 + ((90 + devDeg) / 180) * xW;
+  ctx.fillStyle = 'rgba(245, 158, 11, 0.14)';
+  ctx.fillRect(xLow, yTop, Math.max(2, xHigh - xLow), yH);
+  ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)'; ctx.setLineDash([4, 3]);
+  ctx.beginPath(); ctx.moveTo(x0 + xW / 2, yTop); ctx.lineTo(x0 + xW / 2, yBase); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Plot sin^(d-2)(theta)
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  const N = 260;
+  for (let i = 0; i <= N; i++) {
+    const th = (i / N) * Math.PI;
+    const s = Math.sin(th);
+    const val = d === 2 ? 1.0 : Math.pow(Math.max(0, s), d - 2);
+    const px = x0 + (i / N) * xW;
+    const py = yBase - val * (yH - 6);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  ctx.fillStyle = '#94a3b8'; ctx.font = '11px monospace';
+  ctx.fillText('0° (North Pole)', x0, H - 12);
+  ctx.fillText('90° Equator', x0 + xW / 2 - 36, H - 12);
+  ctx.fillText('180° (South)', W - 92, H - 12);
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillText('sin^(' + (d - 2) + ')(θ) equatorial slice weight', 60, 20);
+  ctx.fillStyle = '#f59e0b';
+  ctx.fillText('90° ± ' + devDeg.toFixed(2) + '° band', Math.min(W - 135, xHigh + 6), 44);
+}
+
 function drawAllStatic() {
-  drawGamow(); drawCRT(); drawRG(); drawKK(); drawLens();
+  drawGamow(); drawCRT(); drawRG(); drawKK(); drawLens(); drawSqueeze();
 }
 ['tcSlider'].forEach(id => document.getElementById(id).addEventListener('input', drawGamow));
 ['vSlider','bSlider'].forEach(id => document.getElementById(id).addEventListener('input', drawCRT));
 ['nSlider','rSlider'].forEach(id => document.getElementById(id).addEventListener('input', drawKK));
 ['freqSlider','neSlider'].forEach(id => document.getElementById(id).addEventListener('input', drawLens));
+['dimSlider'].forEach(id => document.getElementById(id).addEventListener('input', drawSqueeze));
+
+document.getElementById('pD2').onclick = () => { document.getElementById('dimSlider').value = 2; drawSqueeze(); };
+document.getElementById('pD4').onclick = () => { document.getElementById('dimSlider').value = 4; drawSqueeze(); };
+document.getElementById('pD5').onclick = () => { document.getElementById('dimSlider').value = 5; drawSqueeze(); };
+document.getElementById('pD7').onclick = () => { document.getElementById('dimSlider').value = 7; drawSqueeze(); };
+document.getElementById('pD100').onclick = () => { document.getElementById('dimSlider').value = 100; drawSqueeze(); };
+document.getElementById('pD392').onclick = () => { document.getElementById('dimSlider').value = 392; drawSqueeze(); };
 
 document.getElementById('pFlicker').onclick = () => {
   document.getElementById('acSlider').value = 50;
