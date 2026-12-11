@@ -3405,3 +3405,30 @@ def test_142_milestone_f21_sd_elitzur_and_channels_4d():
     assert res["checks"]["su3_sd_floor_ok"] is True
     assert res["checks"]["elitzur_bifurcation_ok"] is True
     assert res["checks"]["channel_split_ok"] is True
+
+
+def test_143_milestone_f22_bochner_haar_ibp_and_dispersion_4d():
+    """Verify F22 4D SU(3) Bochner-Haar Lie-derivative IBP and finite-L 4pi/L vs massive plateau split."""
+    from ymmg.su3_lattice_4d import run_probe_569_milestone_f22_bochner_haar_ibp_and_dispersion_split_4d
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    res = run_probe_569_milestone_f22_bochner_haar_ibp_and_dispersion_split_4d(
+        ibp_Ls=(4, 6),
+        ibp_beta=5.7,
+        u1_Ls=(6, 8, 12),
+        u1_beta=4.0,
+        su3_Ls=(6, 8),
+        su3_beta=5.4,
+        n_therm_su3=10,
+        n_therm_u1=20,
+        n_cfg_ibp=4,
+        n_cfg_u1=24,
+        n_cfg_su3_by_L=(16, 16),
+        n_sep_su3=1,
+        n_sep_u1=2,
+        device=device,
+    )
+    assert res["all_checks_pass"] is True
+    assert res["vram_under_600mb"] is True
+    assert res["checks"]["ibp_4d_ok"] is True
+    assert res["checks"]["dispersion_split_ok"] is True
