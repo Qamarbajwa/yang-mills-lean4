@@ -3376,3 +3376,32 @@ def test_141_milestone_f20_log_diffusion_mcrg_and_jackknife_4d() -> None:
 
 
 
+
+
+def test_142_milestone_f21_sd_elitzur_and_channels_4d():
+    """Verify F21 spectral-free SD floor, L=1 trap, Elitzur erasure, U(1) 1/|x|^4 vs 1/|x|^8 split, and Milnor Ricci."""
+    from ymmg.su3_lattice_4d import run_probe_568_milestone_f21_sd_elitzur_and_u1_vs_su3_channels_4d
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    res = run_probe_568_milestone_f21_sd_elitzur_and_u1_vs_su3_channels_4d(
+        L_sd=4,
+        L_corr_su3=8,
+        L_corr_u1=12,
+        sd_betas=(0.0, 2.0, 5.7, 9.0),
+        u1_beta=4.0,
+        su3_beta=5.7,
+        n_therm_su3=8,
+        n_therm_u1=20,
+        n_cfg_sd=3,
+        n_cfg_su3=6,
+        n_cfg_u1=12,
+        n_sep_su3=1,
+        n_sep_u1=2,
+        device=device,
+    )
+    assert res["all_checks_pass"] is True
+    assert res["vram_under_600mb"] is True
+    assert res["checks"]["milnor_curvature_ok"] is True
+    assert res["checks"]["su3_sd_floor_ok"] is True
+    assert res["checks"]["elitzur_bifurcation_ok"] is True
+    assert res["checks"]["channel_split_ok"] is True

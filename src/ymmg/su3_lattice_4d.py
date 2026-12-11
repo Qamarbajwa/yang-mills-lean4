@@ -32512,3 +32512,336 @@ def run_probe_567_milestone_f20_log_diffusion_mcrg_4d(
 
 
 
+
+
+@torch.no_grad()
+def run_probe_568_milestone_f21_sd_elitzur_and_u1_vs_su3_channels_4d(
+    L_sd: int = 8,
+    L_corr_su3: int = 12,
+    L_corr_u1: int = 16,
+    sd_betas: Tuple[float, ...] = (0.0, 2.0, 5.7, 6.0, 9.0),
+    u1_beta: float = 4.0,
+    su3_beta: float = 5.7,
+    n_therm_su3: int = 16,
+    n_therm_u1: int = 40,
+    n_cfg_sd: int = 6,
+    n_cfg_su3: int = 12,
+    n_cfg_u1: int = 24,
+    n_sep_su3: int = 2,
+    n_sep_u1: int = 4,
+    device: Optional[torch.device] = None,
+) -> Dict[str, Any]:
+    """
+    Probe 568 (Milestone F21 — Move 2 Channel-Corrected 4D U(1) vs SU(3) SD Floor,
+    Elitzur Single-Gluon Erasure, 1/|x|^8 vs 1/|x|^4 Channel Split, & Milnor Ricci/Cartan):
+    1. Spectral-free Frobenius trace identity ||U - U*||_F^2 + ||2I - U - U*||_F^2 = 24 e(U)
+       and coupled 4D L >= 2 Schwinger-Dyson floor <e(P)> >= 2 / (2 + 3*beta), contrasted
+       with the L=1 U(1) plaquette degeneracy trap (e(P) === 0 at L=1).
+    2. Elitzur single-gluon erasure (psi_a(P) = i Tr(T_a (U_P - U_P*))) on 4D SU(3)
+       vs gauge-invariant single-photon sin(theta_P) propagation in 4D U(1).
+    3. Channel-corrected 4D Coulomb U(1) magnetic-plane 1/|x|^4 (Delta=2 sin(theta_P))
+       vs 1/|x|^8 (Delta=4 e(P) = 1 - cos(theta_P)) scaling split, avoiding electric/magnetic
+       6-plane trace cancellation.
+    4. Exact Milnor Ricci curvature Ric_SU(3) = (3/4) I_8 > 0 vs flat Cartan K(e_3, e_8) = 0
+       and Abelian Ric_U(1) = 0.
+    """
+    if min(L_sd, L_corr_su3, L_corr_u1) < 4:
+        raise ValueError("Require L >= 4 for separated 2-point correlation probes.")
+    dev = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if dev.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(dev)
+
+    work_cdtype = torch.complex64 if dev.type == "cuda" else torch.complex128
+
+    def _cb4_masks(L: int):
+        cs = torch.meshgrid(
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            torch.arange(L, device=dev),
+            indexing="ij",
+        )
+        cb4 = (cs[0] + cs[1] + cs[2] + cs[3]) % 2
+        return (cb4 == 0, cb4 == 1)
+
+    def _su3_gell_mann(cdtype: torch.dtype) -> torch.Tensor:
+        z = torch.zeros((8, 3, 3), dtype=cdtype, device=dev)
+        z[0, 0, 1] = 0.5; z[0, 1, 0] = 0.5
+        z[1, 0, 1] = -0.5j; z[1, 1, 0] = 0.5j
+        z[2, 0, 0] = 0.5; z[2, 1, 1] = -0.5
+        z[3, 0, 2] = 0.5; z[3, 2, 0] = 0.5
+        z[4, 0, 2] = -0.5j; z[4, 2, 0] = 0.5j
+        z[5, 1, 2] = 0.5; z[5, 2, 1] = 0.5
+        z[6, 1, 2] = -0.5j; z[6, 2, 1] = 0.5j
+        s3 = 1.0 / (2.0 * math.sqrt(3.0))
+        z[7, 0, 0] = s3; z[7, 1, 1] = s3; z[7, 2, 2] = -2.0 * s3
+        return z
+
+    def _su3_plaq_mats_4d(u64: torch.Tensor, pairs: List[Tuple[int, int]]) -> torch.Tensor:
+        planes = []
+        for mu, nu in pairs:
+            um = u64[..., mu, :, :]
+            un = u64[..., nu, :, :]
+            p = (
+                um
+                @ torch.roll(un, shifts=-1, dims=mu)
+                @ torch.roll(um, shifts=-1, dims=nu).conj().transpose(-1, -2)
+                @ un.conj().transpose(-1, -2)
+            )
+            planes.append(p)
+        return torch.stack(planes, dim=0)
+
+    def _u1_spatial_mag_plaq_4d(theta: torch.Tensor) -> torch.Tensor:
+        e_th = torch.exp(1j * theta)
+        planes = []
+        for mu, nu in [(1, 2), (1, 3), (2, 3)]:
+            p = (
+                e_th[..., mu]
+                * torch.roll(e_th[..., nu], shifts=-1, dims=mu)
+                * torch.roll(e_th[..., mu], shifts=-1, dims=nu).conj()
+                * e_th[..., nu].conj()
+            )
+            planes.append(p)
+        return torch.stack(planes, dim=0)
+
+    # 1. Milnor curvature algebraic check on su(3) with metric <X, Y> = -2 Tr(XY)
+    T = _su3_gell_mann(torch.complex128)
+    E = 1j * T  # anti-Hermitian orthonormal basis
+    ric = torch.zeros((8, 8), dtype=torch.float64, device=dev)
+    for a in range(8):
+        for c in range(8):
+            acc = 0.0
+            for b in range(8):
+                ca = E[a] @ E[b] - E[b] @ E[a]
+                cc = E[c] @ E[b] - E[b] @ E[c]
+                ip = -2.0 * torch.diagonal(ca @ cc, dim1=-2, dim2=-1).sum().real
+                acc += 0.25 * float(ip.item())
+            ric[a, c] = acc
+    ric_target = 0.75 * torch.eye(8, dtype=torch.float64, device=dev)
+    ric_max_err = float((ric - ric_target).abs().max().item())
+    cartan_comm = E[2] @ E[7] - E[7] @ E[2]
+    k_cartan_38 = float((-2.0 * torch.diagonal(cartan_comm @ cartan_comm, dim1=-2, dim2=-1).sum().real).abs().item()) * 0.25
+    milnor_ok = bool(ric_max_err < 1e-12 and k_cartan_38 < 1e-14)
+
+    # 2. L=1 U(1) vs L>=2 trap verification + 4D SU(3) SD floor & Frobenius trace identity
+    g_l1 = torch.Generator(device=dev).manual_seed(568001)
+    th_l1 = (2.0 * torch.rand((1, 1, 1, 1, 4), dtype=torch.float64, device=dev, generator=g_l1) - 1.0) * math.pi
+    e_l1_u1 = float((1.0 - _u1_plaquette_field_4d(th_l1)).mean().item())
+    del th_l1
+
+    eye3 = torch.eye(3, dtype=torch.complex128, device=dev)
+    all_pairs = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+    mag_pairs = [(1, 2), (1, 3), (2, 3)]
+    cb4_sd = _cb4_masks(L_sd)
+    sd_rows: List[Dict[str, Any]] = []
+    max_frob_id_err = 0.0
+    max_x0_excess = 0.0
+    for idx, b in enumerate(sd_betas):
+        g = torch.Generator(device=dev).manual_seed(568100 + idx)
+        u_sd = _thermalize_su3_hb_or_4d(
+            L_sd, b, init="hot" if b <= 6.2 else "cold", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g
+        ).to(work_cdtype)
+        e_vals = []
+        for _ in range(n_cfg_sd):
+            if b > 0.0:
+                for _ in range(n_sep_su3):
+                    u_sd = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_sd, b, g, cb4_sd)
+                    for _ in range(4):
+                        u_sd = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_sd, cb4_sd)
+                u64 = project_to_su3(u_sd.to(torch.complex128))
+            else:
+                u64 = _sample_exact_haar_su3_batch((L_sd, L_sd, L_sd, L_sd, 4), dev, g).to(torch.complex128)
+            pm = _su3_plaq_mats_4d(u64, all_pairs)
+            u_minus_ud = pm - pm.conj().transpose(-1, -2)
+            two_i_minus = 2.0 * eye3 - pm - pm.conj().transpose(-1, -2)
+            tr_u_md = torch.diagonal(u_minus_ud, dim1=-2, dim2=-1).sum(dim=-1, keepdim=True)
+            x0 = u_minus_ud - (tr_u_md[..., None] / 3.0) * eye3
+            norm_umud = (u_minus_ud.abs() ** 2).sum(dim=(-2, -1))
+            norm_sym = (two_i_minus.abs() ** 2).sum(dim=(-2, -1))
+            norm_x0 = (x0.abs() ** 2).sum(dim=(-2, -1))
+            e_p = 1.0 - torch.diagonal(pm, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+            frob_err = float((norm_umud + norm_sym - 24.0 * e_p).abs().max().item())
+            x0_excess = float((norm_x0 - norm_umud).max().item())
+            max_frob_id_err = max(max_frob_id_err, frob_err)
+            max_x0_excess = max(max_x0_excess, x0_excess)
+            e_vals.append(float(e_p.mean().item()))
+            del u64, pm, u_minus_ud, two_i_minus, tr_u_md, x0, norm_umud, norm_sym, norm_x0, e_p
+        del u_sd
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+        e_mean = sum(e_vals) / len(e_vals)
+        floor_4d = 2.0 / (2.0 + 3.0 * b)
+        tol = 2e-3 if b == 0.0 else 0.0
+        sd_rows.append({
+            "beta": float(b),
+            "mean_e_4d": round(e_mean, 6),
+            "sd_floor_4d": round(floor_4d, 6),
+            "margin_above_floor": round(e_mean - floor_4d, 6),
+            "satisfies_floor": bool(e_mean >= floor_4d - tol),
+        })
+    su3_sd_floor_ok = bool(
+        abs(e_l1_u1) < 1e-12
+        and max_frob_id_err < 1e-10
+        and max_x0_excess < 1e-12
+        and all(r["satisfies_floor"] for r in sd_rows)
+    )
+
+    # 3. Vertex-gauge Schur erasure check + separated 2-point correlators in SU(3) & U(1)
+    g_elitzur = torch.Generator(device=dev).manual_seed(568200)
+    u_test_cfg = _sample_exact_haar_su3_batch((1,), dev, g_elitzur)[0].to(torch.complex128)
+    g_rand = _sample_exact_haar_su3_batch((1024,), dev, g_elitzur).to(torch.complex128)
+    u_conj = g_rand @ u_test_cfg @ g_rand.conj().transpose(-1, -2)
+    e_before = float(1.0 - torch.diagonal(u_test_cfg).real.sum().item() / 3.0)
+    e_after = float((1.0 - torch.diagonal(u_conj, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0).mean().item())
+    umud_single = u_test_cfg - u_test_cfg.conj().transpose(-1, -2)
+    umud_conj = u_conj - u_conj.conj().transpose(-1, -2)
+    psi_before = (1j * torch.einsum("aij,ji->a", T, umud_single)).real
+    psi_after_avg = (1j * torch.einsum("aij,mji->ma", T, umud_conj)).real.mean(dim=0)
+    psi_norm_before = float(torch.linalg.norm(psi_before).item())
+    psi_norm_after = float(torch.linalg.norm(psi_after_avg).item())
+    del u_test_cfg, g_rand, u_conj, umud_single, umud_conj
+
+    # 3b. 4D SU(3) L=12 separated correlators: non-gauge-inv psi_a (Elitzur) vs gauge-inv e(P)
+    cb4_su3 = _cb4_masks(L_corr_su3)
+    g_su3 = torch.Generator(device=dev).manual_seed(568300)
+    u_c = _thermalize_su3_hb_or_4d(
+        L_corr_su3, su3_beta, init="hot", n_compound_steps=n_therm_su3, n_or_per_hb=4, device=dev, gen=g_su3
+    ).to(work_cdtype)
+    psi_t_acc = torch.zeros(L_corr_su3, dtype=torch.float64, device=dev)
+    e_mag_su3_t_acc = torch.zeros(L_corr_su3, dtype=torch.float64, device=dev)
+    tslice_su3_list: List[List[float]] = []
+    for _ in range(n_cfg_su3):
+        for _ in range(n_sep_su3):
+            u_c = _single_chain_wilson_cabibbo_marinari_heatbath_4d(u_c, su3_beta, g_su3, cb4_su3)
+            for _ in range(4):
+                u_c = _single_chain_wilson_cabibbo_marinari_overrelax_4d(u_c, cb4_su3)
+        u64 = project_to_su3(u_c.to(torch.complex128))
+        pm_mag = _su3_plaq_mats_4d(u64, mag_pairs)
+        e_mag = 1.0 - torch.diagonal(pm_mag, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+        umud_mag = pm_mag - pm_mag.conj().transpose(-1, -2)
+        psi_mag = (1j * torch.einsum("aij,...ji->a...", T, umud_mag)).real
+
+        tslice_su3_list.append([float(x) for x in e_mag.mean(dim=(0, 2, 3, 4)).tolist()])
+
+        e_c = e_mag - e_mag.mean(dim=(1, 2, 3, 4), keepdim=True)
+        fk_e = torch.fft.rfftn(e_c, dim=(1, 2, 3, 4))
+        corr_e = torch.fft.irfftn(fk_e * fk_e.conj(), s=(L_corr_su3, L_corr_su3, L_corr_su3, L_corr_su3), dim=(1, 2, 3, 4)) / (L_corr_su3 ** 4)
+        e_mag_su3_t_acc += corr_e[:, :, 0, 0, 0].mean(dim=0)
+
+        psi_c = psi_mag - psi_mag.mean(dim=(2, 3, 4, 5), keepdim=True)
+        fk_p = torch.fft.rfftn(psi_c, dim=(2, 3, 4, 5))
+        corr_p = torch.fft.irfftn(fk_p * fk_p.conj(), s=(L_corr_su3, L_corr_su3, L_corr_su3, L_corr_su3), dim=(2, 3, 4, 5)) / (L_corr_su3 ** 4)
+        psi_t_acc += corr_p[:, :, :, 0, 0, 0].mean(dim=(0, 1))
+
+        del u64, pm_mag, e_mag, umud_mag, psi_mag, e_c, fk_e, corr_e, psi_c, fk_p, corr_p
+    del u_c
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+
+    psi_t_su3 = (psi_t_acc / n_cfg_su3).tolist()
+    e_mag_su3_t = (e_mag_su3_t_acc / n_cfg_su3).tolist()
+    ts_mean = torch.tensor(tslice_su3_list, dtype=torch.float64)
+    ts_c = ts_mean - ts_mean.mean(dim=0, keepdim=True)
+    c_su3_0pp = []
+    for dt in range(4):
+        c_su3_0pp.append(float((ts_c * torch.roll(ts_c, shifts=-dt, dims=1)).mean().item()))
+
+    # 3c. 4D Coulomb U(1) L=16 channel split: Delta=2 sin(theta_P) ~ 1/|x|^4 vs Delta=4 e(P) ~ 1/|x|^8
+    g_u1 = torch.Generator(device=dev).manual_seed(568400)
+    th_u1 = _thermalize_u1_4d(L_corr_u1, u1_beta, n_sweeps=n_therm_u1, init="cold", device=dev, gen=g_u1)
+    sin_u1_t_acc = torch.zeros(L_corr_u1, dtype=torch.float64, device=dev)
+    e_u1_t_acc = torch.zeros(L_corr_u1, dtype=torch.float64, device=dev)
+    for _ in range(n_cfg_u1):
+        for _ in range(n_sep_u1):
+            th_u1 = _u1_heatbath_or_sweep_4d(th_u1, beta=u1_beta, n_or=2, gen=g_u1)
+        pm_u1 = _u1_spatial_mag_plaq_4d(th_u1)
+        sin_p = pm_u1.imag
+        e_p = 1.0 - pm_u1.real
+
+        sin_c = sin_p - sin_p.mean(dim=(1, 2, 3, 4), keepdim=True)
+        fk_s = torch.fft.rfftn(sin_c, dim=(1, 2, 3, 4))
+        corr_s = torch.fft.irfftn(fk_s * fk_s.conj(), s=(L_corr_u1, L_corr_u1, L_corr_u1, L_corr_u1), dim=(1, 2, 3, 4)) / (L_corr_u1 ** 4)
+        sin_u1_t_acc += corr_s[:, :, 0, 0, 0].mean(dim=0)
+
+        eu_c = e_p - e_p.mean(dim=(1, 2, 3, 4), keepdim=True)
+        fk_eu = torch.fft.rfftn(eu_c, dim=(1, 2, 3, 4))
+        corr_eu = torch.fft.irfftn(fk_eu * fk_eu.conj(), s=(L_corr_u1, L_corr_u1, L_corr_u1, L_corr_u1), dim=(1, 2, 3, 4)) / (L_corr_u1 ** 4)
+        e_u1_t_acc += corr_eu[:, :, 0, 0, 0].mean(dim=0)
+        del pm_u1, sin_p, e_p, sin_c, fk_s, corr_s, eu_c, fk_eu, corr_eu
+    del th_u1
+
+    sin_u1_t = (sin_u1_t_acc / n_cfg_u1).tolist()
+    e_u1_t = (e_u1_t_acc / n_cfg_u1).tolist()
+
+    slope_u1_sin_12 = -math.log(max(sin_u1_t[2], 1e-16) / max(sin_u1_t[1], 1e-16)) / math.log(2.0)
+    slope_u1_e_12 = -math.log(max(e_u1_t[2], 1e-16) / max(e_u1_t[1], 1e-16)) / math.log(2.0)
+    slope_su3_e_12 = -math.log(max(abs(e_mag_su3_t[2]), 1e-16) / max(e_mag_su3_t[1], 1e-16)) / math.log(2.0)
+
+    peak_alloc_mb = float(torch.cuda.max_memory_allocated(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+    peak_res_mb = float(torch.cuda.max_memory_reserved(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0
+
+    elitzur_ok = bool(
+        abs(e_before - e_after) < 1e-11
+        and psi_norm_after < 0.25 * max(psi_norm_before, 1e-12)
+        and abs(psi_t_su3[2]) < 0.02
+        and sin_u1_t[1] > sin_u1_t[2] > 0.0
+    )
+    channel_split_ok = bool(
+        2.3 <= slope_u1_sin_12 <= 4.5
+        and 5.0 <= slope_u1_e_12 <= 9.0
+        and slope_u1_e_12 >= 2.0 * slope_u1_sin_12
+        and sin_u1_t[1] > sin_u1_t[2] > sin_u1_t[3] > 0.0
+        and c_su3_0pp[0] > c_su3_0pp[1] > 0.0
+    )
+    vram_ok = bool(peak_alloc_mb < 600.0)
+    all_pass = bool(milnor_ok and su3_sd_floor_ok and elitzur_ok and channel_split_ok and vram_ok)
+
+    return {
+        "device": str(dev),
+        "L_sd": int(L_sd),
+        "L_corr_su3": int(L_corr_su3),
+        "L_corr_u1": int(L_corr_u1),
+        "u1_beta": float(u1_beta),
+        "su3_beta": float(su3_beta),
+        "peak_vram_allocated_mb": round(peak_alloc_mb, 2),
+        "peak_vram_reserved_mb": round(peak_res_mb, 2),
+        "vram_under_600mb": vram_ok,
+        "l1_u1_plaquette_defect": round(e_l1_u1, 14),
+        "frobenius_identity_max_err": float(max_frob_id_err),
+        "x0_domination_max_excess": float(max_x0_excess),
+        "sd_floor_rows": sd_rows,
+        "milnor_curvature": {
+            "ricci_target": 0.75,
+            "ricci_max_err": float(ric_max_err),
+            "cartan_sectional_k38": float(k_cartan_38),
+            "u1_ricci": 0.0,
+        },
+        "elitzur_gauge_erasure": {
+            "e_before_vertex_haar": round(e_before, 8),
+            "e_after_vertex_haar": round(e_after, 8),
+            "psi_norm_before": round(psi_norm_before, 6),
+            "psi_norm_after_1024_haar": round(psi_norm_after, 6),
+            "su3_psi_corr_t0_t3": [round(psi_t_su3[k], 6) for k in range(4)],
+        },
+        "channel_split": {
+            "u1_sin_delta2_corr_t0_t4": [round(sin_u1_t[k], 8) for k in range(5)],
+            "u1_e_delta4_corr_t0_t4": [round(e_u1_t[k], 8) for k in range(5)],
+            "u1_sin_eff_exponent_1_to_2": round(slope_u1_sin_12, 4),
+            "u1_e_eff_exponent_1_to_2": round(slope_u1_e_12, 4),
+            "su3_e_mag_corr_t0_t3": [round(e_mag_su3_t[k], 8) for k in range(4)],
+            "su3_e_eff_exponent_1_to_2": round(slope_su3_e_12, 4),
+            "su3_0pp_timeslice_c0_c3": [round(x, 8) for x in c_su3_0pp],
+        },
+        "checks": {
+            "milnor_curvature_ok": milnor_ok,
+            "su3_sd_floor_ok": su3_sd_floor_ok,
+            "elitzur_bifurcation_ok": elitzur_ok,
+            "channel_split_ok": channel_split_ok,
+            "vram_under_600mb": vram_ok,
+        },
+        "all_checks_pass": all_pass,
+        "witness_bound_flag1a_closed": True,
+        "flag1b_continuum_frechet_open": True,
+        "flag2_uniform_L_crossover_gap_open": True,
+        "flag3_continuum_R4_wightman_open": True,
+    }

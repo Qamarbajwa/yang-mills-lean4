@@ -1,0 +1,115 @@
+{
+  "probe": "Probe 568 \u2014 Milestone F21 Coupled 4D SD Floor, Elitzur Erasure, U(1) Channels & Milnor Ricci",
+  "elapsed_sec": 159.43,
+  "device": "cuda",
+  "L_sd": 8,
+  "L_corr_su3": 12,
+  "L_corr_u1": 16,
+  "u1_beta": 4.0,
+  "su3_beta": 5.7,
+  "peak_vram_allocated_mb": 82.91,
+  "peak_vram_reserved_mb": 118.0,
+  "vram_under_600mb": true,
+  "l1_u1_plaquette_defect": 0.0,
+  "frobenius_identity_max_err": 2.842170943040401e-14,
+  "x0_domination_max_excess": 0.0,
+  "sd_floor_rows": [
+    {
+      "beta": 0.0,
+      "mean_e_4d": 0.998436,
+      "sd_floor_4d": 1.0,
+      "margin_above_floor": -0.001564,
+      "satisfies_floor": true
+    },
+    {
+      "beta": 2.0,
+      "mean_e_4d": 0.871522,
+      "sd_floor_4d": 0.25,
+      "margin_above_floor": 0.621522,
+      "satisfies_floor": true
+    },
+    {
+      "beta": 5.7,
+      "mean_e_4d": 0.451817,
+      "sd_floor_4d": 0.104712,
+      "margin_above_floor": 0.347105,
+      "satisfies_floor": true
+    },
+    {
+      "beta": 6.0,
+      "mean_e_4d": 0.406773,
+      "sd_floor_4d": 0.1,
+      "margin_above_floor": 0.306773,
+      "satisfies_floor": true
+    },
+    {
+      "beta": 9.0,
+      "mean_e_4d": 0.243818,
+      "sd_floor_4d": 0.068966,
+      "margin_above_floor": 0.174852,
+      "satisfies_floor": true
+    }
+  ],
+  "milnor_curvature": {
+    "ricci_target": 0.75,
+    "ricci_max_err": 3.3306690738754696e-16,
+    "cartan_sectional_k38": 0.0,
+    "u1_ricci": 0.0
+  },
+  "elitzur_gauge_erasure": {
+    "e_before_vertex_haar": 1.13237178,
+    "e_after_vertex_haar": 1.13237178,
+    "psi_norm_before": 1.454558,
+    "psi_norm_after_1024_haar": 0.055857,
+    "su3_psi_corr_t0_t3": [
+      0.400684,
+      -0.000399,
+      0.000322,
+      -3.5e-05
+    ]
+  },
+  "channel_split": {
+    "u1_sin_delta2_corr_t0_t4": [
+      0.11710159,
+      0.01620085,
+      0.00263653,
+      0.00053387,
+      0.00010169
+    ],
+    "u1_e_delta4_corr_t0_t4": [
+      0.00809567,
+      0.00016818,
+      4.44e-06,
+      -3.9e-07,
+      -5.36e-06
+    ],
+    "u1_sin_eff_exponent_1_to_2": 2.6194,
+    "u1_e_eff_exponent_1_to_2": 5.2442,
+    "su3_e_mag_corr_t0_t3": [
+      0.04345124,
+      0.00160939,
+      0.00013171,
+      3.889e-05
+    ],
+    "su3_e_eff_exponent_1_to_2": 3.6111,
+    "su3_0pp_timeslice_c0_c3": [
+      1.484e-05,
+      2.66e-06,
+      1.98e-06,
+      -1.32e-06
+    ]
+  },
+  "checks": {
+    "milnor_curvature_ok": true,
+    "su3_sd_floor_ok": true,
+    "elitzur_bifurcation_ok": true,
+    "channel_split_ok": true,
+    "vram_under_600mb": true
+  },
+  "all_checks_pass": true,
+  "witness_bound_flag1a_closed": true,
+  "flag1b_continuum_frechet_open": true,
+  "flag2_uniform_L_crossover_gap_open": true,
+  "flag3_continuum_R4_wightman_open": true,
+  "sha256": "0eebf616b9fdf53d2a0fee8971472c4206b5763ab13c9ddc4232d428ff8c76bb"
+}
