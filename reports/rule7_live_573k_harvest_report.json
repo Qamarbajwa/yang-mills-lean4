@@ -1,0 +1,391 @@
+{
+  "schema": "rule7_live_573k_harvest_report_v1",
+  "generated_at_utc": "2026-12-13T13:45:02Z",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "elapsed_sec": 9090.95,
+  "roots": {
+    "external_math": "scanned",
+    "external_downloads": "scanned",
+    "external_benchmarks": "scanned"
+  },
+  "scan_stats": {
+    "entries_visited": 785506,
+    "dirs_pruned": 13,
+    "binaries_pruned": 11,
+    "formal_files_parsed": 642521,
+    "nonformal_files_scanned": 18728
+  },
+  "graph_stats": {
+    "total_classified_files": 661214,
+    "resolved_import_edges": 42253,
+    "scc_count": 661214,
+    "max_scc_size": 1,
+    "depth2_block_count": 121
+  },
+  "tier_file_counts": {
+    "V1": 635047,
+    "V2": 24344,
+    "V3": 1584,
+    "V4": 239
+  },
+  "tier_block_counts": {
+    "V1": 3,
+    "V2": 86,
+    "V3": 21,
+    "V4": 11
+  },
+  "top_v1_clean_blocks": [
+    {
+      "block": "external_math/openai_math/lean",
+      "file_count": 192536,
+      "v1_clean_file_count": 190786,
+      "worst_package_tier": 4,
+      "worst_witness_path": [
+        "external_math/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/Curve/TangentBoundedChoices.lean"
+      ]
+    },
+    {
+      "block": "external_benchmarks/alpoge_claude_rh_2026/src",
+      "file_count": 175151,
+      "v1_clean_file_count": 175151,
+      "worst_package_tier": 1,
+      "worst_witness_path": []
+    },
+    {
+      "block": "external_benchmarks/openai_math/lean",
+      "file_count": 163765,
+      "v1_clean_file_count": 162173,
+      "worst_package_tier": 4,
+      "worst_witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/Curve/TangentBoundedChoices.lean"
+      ]
+    },
+    {
+      "block": "external_math/google_deepmind_formal_papers/PaperLib",
+      "file_count": 84003,
+      "v1_clean_file_count": 79360,
+      "worst_package_tier": 4,
+      "worst_witness_path": [
+        "external_math/google_deepmind_formal_papers/PaperLib/Algebra/ArithmeticGroups/WellRoundedRetract/WellRoundedSynthesis.lean"
+      ]
+    },
+    {
+      "block": "external_downloads/yang-mills-group-YM/submissions",
+      "file_count": 9653,
+      "v1_clean_file_count": 9510,
+      "worst_package_tier": 4,
+      "worst_witness_path": [
+        "external_downloads/yang-mills-group-YM/submissions/openai-20261028/submission/YM/Next/RANK/Flux/Forest.lean"
+      ]
+    },
+    {
+      "block": "external_downloads/humanise-yang-mills/Lean",
+      "file_count": 9489,
+      "v1_clean_file_count": 9441,
+      "worst_package_tier": 4,
+      "worst_witness_path": [
+        "external_downloads/humanise-yang-mills/Lean/YM/Next/RANK/Flux/Forest.lean"
+      ]
+    },
+    {
+      "block": "external_math/anthropics_formal_math/lattices",
+      "file_count": 4344,
+      "v1_clean_file_count": 4310,
+      "worst_package_tier": 2,
+      "worst_witness_path": [
+        "external_math/anthropics_formal_math/lattices/Challenge/Machine.lean"
+      ]
+    },
+    {
+      "block": "external_benchmarks/openai_navier_stokes_euler/Euler",
+      "file_count": 1839,
+      "v1_clean_file_count": 1838,
+      "worst_package_tier": 2,
+      "worst_witness_path": [
+        "external_benchmarks/openai_navier_stokes_euler/Euler/BaseInductionStageNoOptions.lean"
+      ]
+    },
+    {
+      "block": "external_math/anthropics_formal_math/eth",
+      "file_count": 1057,
+      "v1_clean_file_count": 972,
+      "worst_package_tier": 2,
+      "worst_witness_path": [
+        "external_math/anthropics_formal_math/eth/Challenge.lean"
+      ]
+    },
+    {
+      "block": "external_math/anthropics_formal_math/3sum-apsp",
+      "file_count": 447,
+      "v1_clean_file_count": 431,
+      "worst_package_tier": 2,
+      "worst_witness_path": [
+        "external_math/anthropics_formal_math/3sum-apsp/Challenge/EndStatement.lean"
+      ]
+    },
+    {
+      "block": "external_math/anthropics_formal_math/vp-vnp",
+      "file_count": 328,
+      "v1_clean_file_count": 323,
+      "worst_package_tier": 2,
+      "worst_witness_path": [
+        "external_math/anthropics_formal_math/vp-vnp/Challenge.lean"
+      ]
+    },
+    {
+      "block": "external_math/anthropics_formal_math/zeta23",
+      "file_count": 332,
+      "v1_clean_file_count": 311,
+      "worst_package_tier": 2,
+      "worst_witness_path": [
+        "external_math/anthropics_formal_math/zeta23/AUDIT.md"
+      ]
+    },
+    {
+      "block": "external_benchmarks/openai_navier_stokes_euler/NavierStokes",
+      "file_count": 816,
+      "v1_clean_file_count": 246,
+      "worst_package_tier": 2,
+      "worst_witness_path": [
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/ActiveAnnulusWeight.lean",
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/TerminalEdgeFactor.lean",
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/TerminalStress.lean",
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/LeadingStress.lean",
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/SlowExpansionResidual.lean",
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/AxisymmetricResidual.lean",
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/AxisymmetricFields.lean",
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/SpatialCurl.lean",
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/ProblemStatement.lean"
+      ]
+    },
+    {
+      "block": "external_downloads/humanise-yang-mills/blueprint",
+      "file_count": 1332,
+      "v1_clean_file_count": 94,
+      "worst_package_tier": 4,
+      "worst_witness_path": [
+        "external_downloads/humanise-yang-mills/blueprint/unit-plan.md"
+      ]
+    },
+    {
+      "block": "external_downloads/yang-mills-group-submissions/reviews",
+      "file_count": 173,
+      "v1_clean_file_count": 83,
+      "worst_package_tier": 3,
+      "worst_witness_path": [
+        "external_downloads/yang-mills-group-submissions/reviews/openai-20261104/docs/existence/november-existence-summary.tex"
+      ]
+    },
+    {
+      "block": "external_math/anthropics_formal_math/isp-hilbert-spaces",
+      "file_count": 22,
+      "v1_clean_file_count": 15,
+      "worst_package_tier": 2,
+      "worst_witness_path": [
+        "external_math/anthropics_formal_math/isp-hilbert-spaces/Challenge.lean"
+      ]
+    },
+    {
+      "block": "external_benchmarks/openai_navier_stokes_euler/Euler.lean",
+      "file_count": 1,
+      "v1_clean_file_count": 1,
+      "worst_package_tier": 1,
+      "worst_witness_path": []
+    },
+    {
+      "block": "external_math/google_deepmind_formal_papers/PaperLib.lean",
+      "file_count": 1,
+      "v1_clean_file_count": 1,
+      "worst_package_tier": 1,
+      "worst_witness_path": []
+    },
+    {
+      "block": "external_math/google_deepmind_formal_papers/scripts",
+      "file_count": 8,
+      "v1_clean_file_count": 1,
+      "worst_package_tier": 3,
+      "worst_witness_path": [
+        "external_math/google_deepmind_formal_papers/scripts/schema/formalization.v0.4.schema.json"
+      ]
+    }
+  ],
+  "v4_taint_witnesses_sample": [
+    {
+      "file": "external_benchmarks/openai_math/history.md",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/history.md"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/Curve/TangentBoundedChoices.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/Curve/TangentBoundedChoices.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/Etale/RefinementHelpers.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/Etale/RefinementHelpers.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/CurveTangentStep.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/CurveTangentStep.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/DerivationNaturality.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/DerivationNaturality.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/FrameCenterSmooth.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/FrameCenterSmooth.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/FrameCoefficientStep.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/FrameCoefficientStep.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/GeneratedFrame.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/GeneratedFrame.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/HorizontalDerivation.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/HorizontalDerivation.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/IntrinsicTangentBoundCover.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/IntrinsicTangentBoundCover.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/NormalDerivation.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/NormalDerivation.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/PersistentCoefficientStep.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/PersistentCoefficientStep.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/PrincipalCenterSmooth.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/PrincipalCenterSmooth.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/RatioRetraction.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/RatioRetraction.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/ReferenceBase.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/ReferenceBase.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/RefinementCoefficientData.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/RefinementCoefficientData.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/RefinementReferenceBase.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/RefinementReferenceBase.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/RetractionStep.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/EtaleLine/RetractionStep.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/Global/BoundaryCoefficientSequenceLift.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/Global/BoundaryCoefficientSequenceLift.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/Global/RetractedCoefficientBlowupChart.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/Global/RetractedCoefficientBlowupChart.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/Global/RetractedCoefficientCoverTransform.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/Global/RetractedCoefficientCoverTransform.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/GlobalCoefficient/Chart.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/GlobalCoefficient/Chart.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/GlobalCoefficient/SequenceLift.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/GlobalCoefficient/SequenceLift.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/GlobalCoefficient/Terminal.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/GlobalCoefficient/Terminal.lean"
+      ]
+    },
+    {
+      "file": "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/InitialRetractedCoefficientCover.lean",
+      "local_reason": "withdrawn_or_axiom_false",
+      "witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/InitialRetractedCoefficientCover.lean"
+      ]
+    }
+  ],
+  "sha256": "0e9b83c211e72cce1dda92183b163eab40b37f1c8b9cfa3f1f2ff8a7a6b3f11c"
+}

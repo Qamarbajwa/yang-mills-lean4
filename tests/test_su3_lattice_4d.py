@@ -3495,3 +3495,52 @@ def test_146_milestone_f26_os1_isotropy_and_ursell_cumulants_4d() -> None:
     )
     assert res["all_checks_pass"] is True, f"Probe 572 Test #146 failed: {res['checks']}"
     assert len(res["sha256"]) == 64
+
+
+def test_147_milestone_f27_centerless_g2_toron_and_mass_gap_4d() -> None:
+    import json
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    scripts_dir = str(root / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from probe_573_egroupgen_centerless_g2_lattice_gpu import (
+        build_g2_generators,
+        build_octonion_3form,
+    )
+
+    phi = build_octonion_3form()
+    T_np, alg_diag = build_g2_generators(phi)
+    assert T_np.shape == (14, 7, 7)
+    assert alg_diag["dim_g2"] == 14 and alg_diag["rank_g2"] == 2
+    assert alg_diag["cartan_commutator_err"] < 1e-14
+    assert alg_diag["lie_closure_max_err"] < 1e-13
+    assert alg_diag["group_orthogonality_max_err"] < 1e-11
+    assert alg_diag["three_form_invariance_max_err"] < 1e-11
+
+    dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    T_gen = torch.from_numpy(T_np).to(device=dev, dtype=torch.float64)
+    torch.manual_seed(147573)
+    n_mc = 1024
+    U_mc = torch.eye(7, dtype=torch.float64, device=dev).expand(n_mc, 7, 7).clone()
+    for _ in range(5):
+        xi = torch.randn((n_mc, 14), dtype=torch.float64, device=dev) * 0.65
+        X = torch.einsum("na,aij->nij", xi, T_gen)
+        U_mc = torch.linalg.matrix_exp(X) @ U_mc
+    H_cart = 0.7 * T_gen[0] + 0.714142842854285 * T_gen[1]
+    H_orb = U_mc @ H_cart @ U_mc.transpose(-1, -2)
+    c_cart = 0.5 * torch.einsum("nij,aij->na", H_orb, T_gen[:2])
+    c_root = 0.5 * torch.einsum("nij,aij->na", H_orb, T_gen[2:])
+    r_flag_mc = float(((c_root ** 2).sum(dim=1) / ((c_cart ** 2).sum(dim=1) + (c_root ** 2).sum(dim=1))).mean().item())
+    assert abs(r_flag_mc - (6.0 / 7.0)) < 0.02, f"Kostant G2 flag check failed: {r_flag_mc}"
+
+    rep_path = root / "reports" / "probe_573_egroupgen_centerless_g2_lattice_gpu.json"
+    assert rep_path.exists(), "Missing signed Probe 573 JSON report"
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    assert rep["ALL_PASS"] is True, f"Probe 573 checks failed: {rep['checks']}"
+    assert 0.81 <= rep["pinned_cartan_wall_8x4"]["r_flag_bulk_x4"] <= 0.90
+    assert rep["unpinned_centerless_g2_8x4"]["polyakov_abs_mean"] > 1e-3
+    assert rep["unpinned_centerless_g2_8x4"]["a_delta_eff_g2"] > 0.15
+    assert len(rep["sha256"]) == 64

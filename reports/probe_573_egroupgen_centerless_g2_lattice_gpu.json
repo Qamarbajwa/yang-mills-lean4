@@ -1,0 +1,90 @@
+{
+  "ALL_PASS": true,
+  "algebra_diagnostics": {
+    "cartan_commutator_err": 0.0,
+    "cartan_pairs_0idx": [
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "dim_g2": 14,
+    "gram_orthonormality_err": 7.884588805207606e-15,
+    "group_orthogonality_max_err": 5.10702591327572e-15,
+    "lie_closure_max_err": 5.856426454897701e-15,
+    "rank_g2": 2,
+    "three_form_invariance_max_err": 2.30744243157055e-14
+  },
+  "author": "Qamar Munawer",
+  "checks": {
+    "centerless_polyakov_nonzero": true,
+    "g2_dim_14_rank_2": true,
+    "glueball_correlator_positive_decay": true,
+    "glueball_effective_mass_above_015": true,
+    "group_orth_and_3form_below_1e11": true,
+    "kostant_haar_6_over_7_within_0_01": true,
+    "lie_closure_below_1e13": true,
+    "pinned_wall_bulk_x4_r_flag_in_081_090": true,
+    "vram_below_3500_mb": true
+  },
+  "device": "cuda",
+  "elapsed_seconds": 84.29853649999859,
+  "final_lattice_orthogonality_drift": 5.040412531798211e-14,
+  "kostant_flag_law": {
+    "abs_err": 0.0019301672232315825,
+    "exact_6_over_7": 0.8571428571428571,
+    "haar_mc_r_flag": 0.8552126899196255
+  },
+  "lattice_size": [
+    8,
+    8,
+    8,
+    8
+  ],
+  "methodology_note": "ai is being used as a tool",
+  "milestone": "F27",
+  "peak_vram_mb": 47.10986328125,
+  "pinned_cartan_wall_8x4": {
+    "acceptance": 0.22227260044642858,
+    "avg_plaquette": 0.3415513613746324,
+    "beta_7": 8.0,
+    "r_flag_bulk_x4": 0.8584437183933303,
+    "r_flag_by_x_slice": [
+      0.8520953509933957,
+      0.8574714655281345,
+      0.858579495974159,
+      0.8576268300025419,
+      0.8584437183933303,
+      0.8583751229897948,
+      0.855902557495348,
+      0.8610030808581083
+    ]
+  },
+  "probe": "probe_573_egroupgen_centerless_g2_lattice_gpu",
+  "sha256": "416c04e02dc029dd6e48e71b274a4670a2cc15d7ab32fd218ce7fff89ba383be",
+  "timestamp_utc": "2026-12-13T11:33:27.105714+00:00",
+  "unpinned_centerless_g2_8x4": {
+    "a_delta_eff_g2": 1.1532271917643808,
+    "acceptance": 0.4029947916666667,
+    "avg_plaquette": 0.5166554042275737,
+    "beta_7": 9.5,
+    "glueball_C_BB": [
+      4.0752116408167724e-05,
+      1.2862043155399837e-05,
+      1.4866067396008153e-05,
+      1.0385233926195637e-05,
+      1.4648552675654378e-05
+    ],
+    "n_meas": 80,
+    "polyakov_abs_mean": 0.015729591614067992,
+    "polyakov_mean": 0.015729591614067992
+  }
+}
