@@ -3477,3 +3477,21 @@ def test_145_flag2_divided_56_toron_stress_4d() -> None:
     )
     assert res["all_checks_pass"] is True, f"Probe 571 Test #145 failed: {res['checks']}"
     assert len(res["sha256"]) == 64
+
+
+def test_146_milestone_f26_os1_isotropy_and_ursell_cumulants_4d() -> None:
+    import sys
+    from pathlib import Path
+    scripts_dir = str(Path(__file__).resolve().parents[1] / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from probe_572_flag3_os1_isotropy_and_ursell_cumulants_gpu import (
+        run_probe_572_milestone_f26_os1_isotropy_and_ursell_4d,
+    )
+
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    res = run_probe_572_milestone_f26_os1_isotropy_and_ursell_4d(
+        device=dev, l_size=8, betas=(5.70,), n_therm=8, n_meas=4, stout_steps=6
+    )
+    assert res["all_checks_pass"] is True, f"Probe 572 Test #146 failed: {res['checks']}"
+    assert len(res["sha256"]) == 64

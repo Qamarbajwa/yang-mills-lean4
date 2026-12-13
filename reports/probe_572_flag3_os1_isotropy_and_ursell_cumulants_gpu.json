@@ -1,0 +1,95 @@
+{
+  "probe_id": "probe_572_flag3_os1_isotropy_and_ursell_cumulants_gpu",
+  "cuda_test": "test_146_milestone_f26_os1_isotropy_and_ursell_cumulants_4d",
+  "milestone": "F26",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "L": 12,
+  "stout_steps": 8,
+  "elapsed_sec": 436.76,
+  "peak_vram_allocated_mb": 107.28,
+  "all_checks_pass": true,
+  "checks": {
+    "os1_radial_isotropy_and_stout_monotone_ok": true,
+    "pearson_inequality_machine_precision_ok": true,
+    "ym_nongaussian_vs_gaussian_control_ok": true,
+    "vram_under_3500mb_ok": true
+  },
+  "betas": {
+    "beta_5.70": {
+      "unflowed_k0": {
+        "C_111": 0.0020859445661432444,
+        "C_200": 0.0007428989439888635,
+        "C_210": 0.000381429412729185
+      },
+      "flowed_k6": {
+        "C_111": 0.0004458465426988958,
+        "C_200": 0.00024871746263958406,
+        "C_210": 0.00015357427442012122
+      },
+      "radial_monotone_ok": true,
+      "ym_cumulants": {
+        "v2": 0.0019868431900222183,
+        "v3": 0.00023976955566312234,
+        "v4": 5.916105070799422e-05,
+        "s3_conn": 0.00023976955566312234,
+        "s4_conn": 4.731841312278122e-05,
+        "skewness": 2.7073764709603174,
+        "excess_kurtosis": 11.986792498454266,
+        "pearson_margin": 5.221113627815245e-08
+      },
+      "gaussian_control_cumulants": {
+        "v2": 0.00198451938505651,
+        "v3": 3.5817141400739293e-07,
+        "v4": 1.1810881375822177e-05,
+        "s3_conn": 3.5817141400739293e-07,
+        "s4_conn": -4.070193173026247e-09,
+        "skewness": 0.004051425928466135,
+        "excess_kurtosis": -0.0010334853636744263,
+        "pearson_margin": 1.5623127950768597e-08
+      },
+      "pearson_ok": true,
+      "nongaussian_ok": true,
+      "pass": true
+    },
+    "beta_6.00": {
+      "unflowed_k0": {
+        "C_111": 0.001839100817543957,
+        "C_200": 0.0006268335287283394,
+        "C_210": 0.00037259570050764417
+      },
+      "flowed_k6": {
+        "C_111": 0.0002917764570493644,
+        "C_200": 0.00018267045978728774,
+        "C_210": 0.00012416463684564497
+      },
+      "radial_monotone_ok": true,
+      "ym_cumulants": {
+        "v2": 0.0011189666481085528,
+        "v3": 0.00011972493048003903,
+        "v4": 2.6094982721098617e-05,
+        "s3_conn": 0.00011972493048003903,
+        "s4_conn": 2.2338723642360747e-05,
+        "skewness": 3.198592247562514,
+        "excess_kurtosis": 17.841200386422802,
+        "pearson_margin": 1.3464313492507269e-08
+      },
+      "gaussian_control_cumulants": {
+        "v2": 0.0011185403384110701,
+        "v3": 1.908022695669037e-07,
+        "v4": 3.7378865605694647e-06,
+        "s3_conn": 1.908022695669037e-07,
+        "s4_conn": -1.5510905388788717e-08,
+        "skewness": 0.005100421408331764,
+        "excess_kurtosis": -0.012397492295553146,
+        "pearson_margin": 2.7814983356407557e-09
+      },
+      "pearson_ok": true,
+      "nongaussian_ok": true,
+      "pass": true
+    }
+  },
+  "witness_bound_flag1a_closed": true,
+  "flag3_continuum_R4_wightman_open": true,
+  "sha256": "f247f3f16bc52a09db73b0fdfb59ab5acc6b55fc2d8d9769078030174426711c"
+}
