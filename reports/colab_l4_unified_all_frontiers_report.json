@@ -1,0 +1,255 @@
+{
+  "ALL_PASS": true,
+  "author": "Qamar Munawer",
+  "checks": {
+    "hodge_426d_projector_orth_ok": true,
+    "ns_3d_energy_decay_ok": true,
+    "probe_574_pearson_nonnegative": true,
+    "probe_575_e8_240_roots_kostant_30_31_ok": true,
+    "probe_575_f4_dim52_rank4_closure": true,
+    "probe_575_f4_kostant_12_13_ok": true,
+    "probe_577_kostant_3_4_within_005": true,
+    "rh_nb_antitone_ok": true
+  },
+  "device": "cuda",
+  "elapsed_sec": 1396.41,
+  "epistemic_lock": "WitnessBound...Tier2HorizonLock true false false (all Clay Millennium horizons STRICTLY OPEN)",
+  "gpu_name": "Tesla T4",
+  "hodge_period_svd": {
+    "dim_426": {
+      "ambient_dim": 426,
+      "idempotent_err": 5.551115123125783e-16,
+      "neg_dim": 213,
+      "orthogonal_projector_err": 2.914335439641036e-16,
+      "pos_dim": 213
+    },
+    "dim_70": {
+      "ambient_dim": 70,
+      "idempotent_err": 4.440892098500626e-16,
+      "neg_dim": 35,
+      "orthogonal_projector_err": 3.5797378241757886e-16,
+      "pos_dim": 35
+    }
+  },
+  "methodology_note": "ai is being used as a tool.",
+  "mode": "colab",
+  "ns_3d_spectral": {
+    "bkm_vorticity_inf_peak": 2.0000016689300537,
+    "critical_L3_peak": 0.5482428159383104,
+    "dt": 0.0025,
+    "energy_end": 0.12425114959478378,
+    "energy_monotone_decay_ok": true,
+    "energy_start": 0.12499994039535522,
+    "enstrophy_peak": 0.3749998211860657,
+    "grid_N": 128,
+    "n_steps": 80,
+    "nu": 0.005
+  },
+  "peak_vram_mb": 2903.44,
+  "probe_574_matched_flow_su3": {
+    "L16_beta_5.70": {
+      "C_111": 0.002682595265120738,
+      "C_200": 0.0002936017027702157,
+      "C_210": 5.129437838509246e-05,
+      "L": 16,
+      "beta": 5.7,
+      "excess_kurtosis": 0.4748025380502791,
+      "pearson_margin": 1.9945062575152999,
+      "r0_over_a": 2.922,
+      "r_flow_over_r0": 0.503,
+      "radial_order_ok": true,
+      "skewness": 0.6930341121005366,
+      "stout_steps": 3
+    },
+    "L24_beta_6.00": {
+      "C_111": 0.0006491780911149594,
+      "C_200": 0.00032129119199450143,
+      "C_210": 0.00018619802210731283,
+      "L": 24,
+      "beta": 6.0,
+      "excess_kurtosis": 6.775190269165581,
+      "pearson_margin": 4.20317805864026,
+      "r0_over_a": 5.368,
+      "r_flow_over_r0": 0.4999,
+      "radial_order_ok": true,
+      "skewness": 2.13822641703944,
+      "stout_steps": 10
+    },
+    "L32_beta_6.20": {
+      "C_111": 0.0001307390678351736,
+      "C_200": 9.442495018816252e-05,
+      "C_210": 6.846948904497698e-05,
+      "L": 32,
+      "beta": 6.2,
+      "excess_kurtosis": 18.51696171300259,
+      "pearson_margin": 12.405275224917931,
+      "r0_over_a": 7.38,
+      "r_flow_over_r0": 0.5012,
+      "radial_order_ok": true,
+      "skewness": 2.8481022608194144,
+      "stout_steps": 19
+    }
+  },
+  "probe_575_exceptional_f4_e8": {
+    "e8_diagnostics": {
+      "dim_e8": 248,
+      "dual_coxeter_h_dual": 30,
+      "kostant_abs_err": 0.00048400229409129025,
+      "kostant_exact_30_over_31": 0.967741935483871,
+      "kostant_mc_r_flag": 0.9682259377779623,
+      "n_roots": 240,
+      "rank_e8": 8,
+      "root_gram_60_I8_max_err": 0.0,
+      "root_norm_sq_max_err": 0.0
+    },
+    "f4_4d_lattice_L": 6,
+    "f4_algebra": {
+      "cartan_commutator_max_err": 2.411265631607762e-16,
+      "dim_f4": 52,
+      "kostant_exact_12_over_13": 0.9230769230769231,
+      "lie_closure_max_err": 6.019490461639521e-16,
+      "rank_f4": 4,
+      "rep_dim": 26
+    },
+    "f4_kostant_abs_err": 0.002938668136375222,
+    "f4_kostant_mc_r_flag": 0.9201382549405479,
+    "f4_orthogonality_err": 1.2878587085651816e-14,
+    "f4_polyakov_abs_mean": 0.6485298022876513
+  },
+  "probe_577_pinned_cartan_wall": {
+    "beta_5.70": {
+      "L": 16,
+      "abs_err_from_3_over_4": 0.0008431175395652302,
+      "avg_plaquette": 0.47291548217466844,
+      "kostant_exact_3_over_4": 0.75,
+      "r_flag_bulk_mid": 0.7508431175395652,
+      "r_flag_by_x": [
+        0.74523,
+        0.75011,
+        0.75031,
+        0.75077,
+        0.75068,
+        0.74943,
+        0.74874,
+        0.7506,
+        0.75084,
+        0.75058,
+        0.75004,
+        0.74958,
+        0.74918,
+        0.74999,
+        0.75043,
+        0.74981
+      ]
+    },
+    "beta_6.00": {
+      "L": 16,
+      "abs_err_from_3_over_4": 0.00032984853894668653,
+      "avg_plaquette": 0.49781289072917445,
+      "kostant_exact_3_over_4": 0.75,
+      "r_flag_bulk_mid": 0.7496701514610533,
+      "r_flag_by_x": [
+        0.73978,
+        0.74892,
+        0.75065,
+        0.75006,
+        0.74906,
+        0.74992,
+        0.75092,
+        0.7503,
+        0.74967,
+        0.75091,
+        0.74923,
+        0.74968,
+        0.74989,
+        0.75015,
+        0.75078,
+        0.7504
+      ]
+    },
+    "beta_6.20": {
+      "L": 16,
+      "abs_err_from_3_over_4": 0.0010427755481531298,
+      "avg_plaquette": 0.5123247020785697,
+      "kostant_exact_3_over_4": 0.75,
+      "r_flag_bulk_mid": 0.7489572244518469,
+      "r_flag_by_x": [
+        0.74175,
+        0.74976,
+        0.75017,
+        0.74955,
+        0.75077,
+        0.74941,
+        0.75079,
+        0.74993,
+        0.74896,
+        0.75077,
+        0.7506,
+        0.7488,
+        0.75042,
+        0.74901,
+        0.75059,
+        0.75083
+      ]
+    },
+    "beta_6.50": {
+      "L": 16,
+      "abs_err_from_3_over_4": 0.0009567784195217977,
+      "avg_plaquette": 0.533306539315756,
+      "kostant_exact_3_over_4": 0.75,
+      "r_flag_bulk_mid": 0.7509567784195218,
+      "r_flag_by_x": [
+        0.73482,
+        0.75004,
+        0.74876,
+        0.75081,
+        0.74969,
+        0.74928,
+        0.75005,
+        0.74943,
+        0.75096,
+        0.74862,
+        0.7503,
+        0.75044,
+        0.7509,
+        0.74848,
+        0.75116,
+        0.74988
+      ]
+    }
+  },
+  "rh_nyman_beurling": {
+    "cutoffs": {
+      "N_1024": {
+        "D_N_sq": 1.9019019692478878e-10,
+        "D_N_sq_times_log_N": 1.3182979876855811e-09,
+        "N": 1024,
+        "bblr_asymptotic_const": 0.04619141793224202
+      },
+      "N_128": {
+        "D_N_sq": 0.009501554413249402,
+        "D_N_sq_times_log_N": 0.046101829567365096,
+        "N": 128,
+        "bblr_asymptotic_const": 0.04619141793224202
+      },
+      "N_256": {
+        "D_N_sq": 0.007072319419720752,
+        "D_N_sq_times_log_N": 0.0392172661263903,
+        "N": 256,
+        "bblr_asymptotic_const": 0.04619141793224202
+      },
+      "N_512": {
+        "D_N_sq": 0.0026719072769031404,
+        "D_N_sq_times_log_N": 0.016668224961327114,
+        "N": 512,
+        "bblr_asymptotic_const": 0.04619141793224202
+      }
+    },
+    "monotone_antitone_ok": true,
+    "n_quad": 65536
+  },
+  "sha256": "352c9f7fe9aab703dab3d64f15eee028f7ebbae471fc7c22f79def2ed5a1e938",
+  "suite": "colab_l4_unified_all_frontiers",
+  "timestamp_utc": "2026-12-13T16:29:26.094894+00:00",
+  "total_vram_gb": 14.56
+}
