@@ -5,7 +5,7 @@ import YangMillsBlueprint.Certificates.YM265_ConcreteSUNHaarFubiniOS3AndHilbertC
 import YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF40ThetaInvolutionDisintegrationSupremumAndHorizonReductionBridge
 
 /-!
-# Milestone F41 (`v1.81.0` — Wave 4: `1,161` Total Tier A: `1,141` Core + `20` Bridge):
+# Milestone F41 (`v1.81.0` — Wave 4: `+5` Pure Tier A-Core Theorems on `wilsonExpect4D`):
 # Continuity-Resolution Engines E4–E6 on Native 4D `SU(3)` `wilsonExpect4D` —
 # Dense Character Globalization, Patched Unique-Cluster-Point Full `Tendsto`,
 # Smooth Weighted Multi-Scale Averaging, & Additive Log-Coordinate Weyl Repulsion
