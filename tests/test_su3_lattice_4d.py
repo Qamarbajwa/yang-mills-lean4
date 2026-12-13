@@ -3617,3 +3617,28 @@ def test_150_probe_578_wall1_crossover_desert_o3_su2_su3_u1_4d() -> None:
     assert res["gates"]["su3_f37_haar_weyl_15_and_kappa3_pos_1_108_verified"] is True, res["gates"]
     assert res["gates"]["su3_ir_melts_faster_than_uv_femtovolume"] is True, res["gates"]
     assert len(res["sha256"]) == 64
+
+
+def test_151_probe_579_milestone_f41_continuity_engines_chebyshev_globalization_4d() -> None:
+    """
+    Test 151 (Wave 4 — Milestone F41 Continuity-Resolution Engines E4-E6 on Native 4D SU(3)):
+    Verifies on RTX CUDA/CPU that:
+      - Engine E4: wilsonExpect4D Cauchy-Schwarz & uniform polynomial globalization pass across all (beta, R);
+      - Engine E5: compact envelopes chi_3 in [-1/2, 1], |Delta|^2 in [0, 27], and L=6 vs L=8 cluster stability hold;
+      - Engine E6: Chebyshev-weighted multi-scale linearity (< 1e-11) and stability ratio <= 1 pass;
+      - Haar calibration reproduces |Delta|^2 ~ 15.0, IR beta=5.70 melts faster than UV beta=6.20,
+        additive log-coordinate Weyl repulsion V_Weyl = -log(|Delta|^2/27) > 0 relaxes in IR vs UV,
+        and bare UV wire static is cleanly separated from spatially APE-smeared signal.
+    """
+    import sys
+    from pathlib import Path
+
+    scripts_dir = str(Path(__file__).resolve().parents[1] / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from probe_579_milestone_f41_continuity_engines_chebyshev_globalization_gpu import run_probe_579
+
+    res = run_probe_579(quick=True)
+    assert res["all_gates_pass"] is True, res["gates"]
+    assert res["epistemic_lock"]["WitnessBoundSUN3Tier2HorizonLock"] == [True, False, False]
+    assert len(res["sha256"]) == 64
