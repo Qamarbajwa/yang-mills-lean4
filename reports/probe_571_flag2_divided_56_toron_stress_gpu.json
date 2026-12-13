@@ -1,0 +1,69 @@
+{
+  "probe_id": "probe_571_flag2_divided_56_toron_stress_gpu",
+  "cuda_test": "test_145_flag2_divided_56_toron_stress_4d",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "L": 12,
+  "elapsed_sec": 424.76,
+  "peak_vram_allocated_mb": 83.88,
+  "all_checks_pass": true,
+  "checks": {
+    "c145a_divided_56_and_weingarten_ok": true,
+    "c145b_commutator_shear_toron_ok": true,
+    "c145c_u1_sq_frozen_ok": true,
+    "c145c_su3_buffer_ignition_and_core_restoration_ok": true,
+    "vram_under_3500mb_ok": true
+  },
+  "c145a": {
+    "partition_max_err": 1.2212453270876722e-15,
+    "haar_means": {
+      "p5_plus": 0.05527180024502418,
+      "p5_minus": 0.05593339451374864,
+      "p6_cartan": 0.2213428493962365,
+      "p6_flag": 0.6674519558449906
+    },
+    "R_flag_haar": 0.7509629353243553,
+    "z3_vortex": [
+      0.25,
+      0.75,
+      0.0,
+      0.0
+    ]
+  },
+  "c145b": {
+    "K_AB_haar_vs_cartan_toron": 1.001177933767486
+  },
+  "c145c_u1_sq": {
+    "max_p6_flag": 7.947286206899662e-08,
+    "max_K_AB": 4.76837158203125e-07
+  },
+  "c145c_su3": {
+    "beta_5.70": {
+      "R_flag_wall_x0": 0.0,
+      "R_flag_buffer_x1": 0.749559,
+      "K_AB_buffer_x1": 0.569288,
+      "R_flag_core_x6": 0.753389,
+      "K_AB_core_x6": 0.521617,
+      "pass": true
+    },
+    "beta_6.20": {
+      "R_flag_wall_x0": 0.0,
+      "R_flag_buffer_x1": 0.748888,
+      "K_AB_buffer_x1": 0.473379,
+      "R_flag_core_x6": 0.747354,
+      "K_AB_core_x6": 0.432034,
+      "pass": true
+    },
+    "beta_6.80": {
+      "R_flag_wall_x0": 0.0,
+      "R_flag_buffer_x1": 0.749489,
+      "K_AB_buffer_x1": 0.398148,
+      "R_flag_core_x6": 0.748447,
+      "K_AB_core_x6": 0.355137,
+      "pass": true
+    }
+  },
+  "witness_bound_flag1a_closed": true,
+  "flag2_uniform_L_crossover_gap_open": true,
+  "sha256": "93613f02c7d6f9d87a2e7a8988f14c35e1b1651d20338890fdf3f04fab26a15d"
+}

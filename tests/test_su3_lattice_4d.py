@@ -3461,3 +3461,19 @@ def test_144_milestone_f23_rank8_spinodal_and_sd_star_4d() -> None:
         > 1.75 * res["sun_bulk_spinodal_sweep"]["groups"]["SU(3)"]["max_step_cliff_slope"]
     )
     assert len(res["sha256"]) == 64
+
+
+def test_145_flag2_divided_56_toron_stress_4d() -> None:
+    import sys
+    from pathlib import Path
+    scripts_dir = str(Path(__file__).resolve().parents[1] / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from probe_571_flag2_divided_56_toron_stress_gpu import run_probe_571_flag2_divided_56_toron_stress_4d
+
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    res = run_probe_571_flag2_divided_56_toron_stress_4d(
+        device=dev, l_size=8, betas=(5.70, 6.20), n_therm=10, n_meas=4
+    )
+    assert res["all_checks_pass"] is True, f"Probe 571 Test #145 failed: {res['checks']}"
+    assert len(res["sha256"]) == 64
