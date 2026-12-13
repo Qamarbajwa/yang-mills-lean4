@@ -33230,3 +33230,701 @@ def run_probe_569_milestone_f22_bochner_haar_ibp_and_dispersion_split_4d(
         "flag2_uniform_L_crossover_gap_open": True,
         "flag3_continuum_R4_wightman_open": True,
     }
+
+
+import hashlib
+import json
+import math
+import time
+from typing import Any
+
+import numpy as np
+import torch
+
+
+def _f23_project_sun_batch(u: torch.Tensor) -> torch.Tensor:
+    """Exact left-SU(N)-equivariant Haar/unitary projection onto SU(N)."""
+    n_color = u.shape[-1]
+    flat = u.reshape(-1, n_color, n_color)
+    q, r = torch.linalg.qr(flat)
+    diag_r = torch.diagonal(r, dim1=-2, dim2=-1)
+    abs_r = diag_r.abs()
+    ph = torch.where(abs_r > 1e-15, diag_r / abs_r.clamp_min(1e-30), torch.ones_like(diag_r))
+    q = q * ph.unsqueeze(-2)
+    det_q = torch.linalg.det(q)
+    phase_fix = torch.exp(-1j * (torch.angle(det_q) / float(n_color))).to(torch.complex128)
+    q = q * phase_fix.unsqueeze(-1).unsqueeze(-1)
+    return q.reshape(u.shape)
+
+
+def _f23_sample_haar_sun(
+    batch_shape: tuple[int, ...],
+    n_color: int,
+    device: torch.device,
+    gen: torch.Generator,
+) -> torch.Tensor:
+    flat_n = int(math.prod(batch_shape))
+    re = torch.randn((flat_n, n_color, n_color), dtype=torch.float64, device=device, generator=gen)
+    im = torch.randn((flat_n, n_color, n_color), dtype=torch.float64, device=device, generator=gen)
+    z = torch.complex(re, im) / math.sqrt(2.0)
+    return _f23_project_sun_batch(z).reshape(*batch_shape, n_color, n_color)
+
+
+def _f23_sun_weyl_quartet(n_color: int, device: torch.device) -> list[torch.Tensor]:
+    omega = cmath_exp_2pi_over_n = math.cos(2.0 * math.pi / n_color) + 1j * math.sin(2.0 * math.pi / n_color)
+    alpha = 1.0 + 0.0j if (n_color % 2 == 1) else (math.cos(math.pi / n_color) + 1j * math.sin(math.pi / n_color))
+    diag_vals = torch.tensor([omega ** j for j in range(n_color)], dtype=torch.complex128, device=device)
+    c_mat = torch.diag(diag_vals)
+    s_mat = torch.roll(torch.eye(n_color, dtype=torch.complex128, device=device), shifts=1, dims=1)
+    alpha_t = torch.tensor(alpha, dtype=torch.complex128, device=device)
+    return [alpha_t * c_mat, alpha_t * s_mat, c_mat @ s_mat, alpha_t * (c_mat @ c_mat) @ s_mat]
+
+
+def _f23_gell_mann_generators_and_flows(device: torch.device):
+    c3 = 1.0 / (2.0 * math.sqrt(3.0))
+    z = torch.zeros((8, 3, 3), dtype=torch.complex128, device=device)
+    z[0, 0, 1] = z[0, 1, 0] = 0.5
+    z[1, 0, 1], z[1, 1, 0] = -0.5j, 0.5j
+    z[2, 0, 0], z[2, 1, 1] = 0.5, -0.5
+    z[3, 0, 2] = z[3, 2, 0] = 0.5
+    z[4, 0, 2], z[4, 2, 0] = -0.5j, 0.5j
+    z[5, 1, 2] = z[5, 2, 1] = 0.5
+    z[6, 1, 2], z[6, 2, 1] = -0.5j, 0.5j
+    z[7, 0, 0] = z[7, 1, 1] = c3
+    z[7, 2, 2] = -2.0 * c3
+
+    def trig_flow(a_idx: int, eps: float) -> torch.Tensor:
+        g = torch.zeros((3, 3), dtype=torch.complex128, device=device)
+        ch, sh = math.cos(0.5 * eps), math.sin(0.5 * eps)
+        if a_idx == 0:
+            g[0, 0] = g[1, 1] = ch
+            g[0, 1] = g[1, 0] = 1j * sh
+            g[2, 2] = 1.0
+        elif a_idx == 1:
+            g[0, 0] = g[1, 1] = ch
+            g[0, 1], g[1, 0] = sh, -sh
+            g[2, 2] = 1.0
+        elif a_idx == 2:
+            g[0, 0], g[1, 1], g[2, 2] = ch + 1j * sh, ch - 1j * sh, 1.0
+        elif a_idx == 3:
+            g[0, 0] = g[2, 2] = ch
+            g[0, 2] = g[2, 0] = 1j * sh
+            g[1, 1] = 1.0
+        elif a_idx == 4:
+            g[0, 0] = g[2, 2] = ch
+            g[0, 2], g[2, 0] = sh, -sh
+            g[1, 1] = 1.0
+        elif a_idx == 5:
+            g[1, 1] = g[2, 2] = ch
+            g[1, 2] = g[2, 1] = 1j * sh
+            g[0, 0] = 1.0
+        elif a_idx == 6:
+            g[1, 1] = g[2, 2] = ch
+            g[1, 2], g[2, 1] = sh, -sh
+            g[0, 0] = 1.0
+        else:
+            eta = eps * c3
+            g[0, 0] = g[1, 1] = math.cos(eta) + 1j * math.sin(eta)
+            g[2, 2] = math.cos(2.0 * eta) - 1j * math.sin(2.0 * eta)
+        return g
+
+    return z, trig_flow
+
+
+def _f23_staples_for_dir_4d(u_lat: torch.Tensor, mu: int) -> list[torch.Tensor]:
+    """Returns the 6 right-hand staples W_k(x) such that U_tilde_k(x) = U_mu(x) @ W_k(x)."""
+    u_mu = u_lat[..., mu, :, :]
+    staples: list[torch.Tensor] = []
+    for nu in range(4):
+        if nu == mu:
+            continue
+        u_nu = u_lat[..., nu, :, :]
+        u_nu_xp_mu = torch.roll(u_nu, shifts=-1, dims=mu)
+        u_mu_xp_nu = torch.roll(u_mu, shifts=-1, dims=nu)
+        w_fwd = u_nu_xp_mu @ u_mu_xp_nu.mH @ u_nu.mH
+
+        u_nu_xm_nu = torch.roll(u_nu, shifts=1, dims=nu)
+        u_nu_xp_mu_xm_nu = torch.roll(u_nu_xm_nu, shifts=-1, dims=mu)
+        u_mu_xm_nu = torch.roll(u_mu, shifts=1, dims=nu)
+        w_bwd = u_nu_xp_mu_xm_nu.mH @ u_mu_xm_nu.mH @ u_nu_xm_nu
+        staples.extend((w_fwd, w_bwd))
+    return staples
+
+
+def _f23_mean_plaquette_deficit_4d(u_lat: torch.Tensor) -> float:
+    n_color = u_lat.shape[-1]
+    tot = torch.zeros((), dtype=torch.float64, device=u_lat.device)
+    for mu in range(4):
+        u_mu = u_lat[..., mu, :, :]
+        for nu in range(mu + 1, 4):
+            u_nu = u_lat[..., nu, :, :]
+            u_p = (
+                u_mu
+                @ torch.roll(u_nu, shifts=-1, dims=mu)
+                @ torch.roll(u_mu, shifts=-1, dims=nu).mH
+                @ u_nu.mH
+            )
+            re_tr = torch.diagonal(u_p, dim1=-2, dim2=-1).real.sum(dim=-1) / float(n_color)
+            tot = tot + (1.0 - re_tr).mean()
+    return float((tot / 6.0).item())
+
+
+def _f23_extract_su2_unit_quat(v_2x2: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    w0 = (v_2x2[:, 0, 0] + v_2x2[:, 1, 1]).real
+    w1 = -(v_2x2[:, 0, 1] + v_2x2[:, 1, 0]).imag
+    w2 = (v_2x2[:, 1, 0] - v_2x2[:, 0, 1]).real
+    w3 = -(v_2x2[:, 0, 0] - v_2x2[:, 1, 1]).imag
+    w_norm = torch.sqrt((w0 * w0 + w1 * w1 + w2 * w2 + w3 * w3).clamp_min(1e-30))
+    valid = w_norm > 1e-12
+    inv_w = torch.where(valid, 1.0 / w_norm, torch.zeros_like(w_norm))
+    u0 = torch.where(valid, w0 * inv_w, torch.ones_like(w0))
+    u1, u2, u3 = w1 * inv_w, w2 * inv_w, w3 * inv_w
+
+    u_bar = torch.empty_like(v_2x2)
+    u_bar[:, 0, 0] = torch.complex(u0, u3)
+    u_bar[:, 0, 1] = torch.complex(u2, u1)
+    u_bar[:, 1, 0] = torch.complex(-u2, u1)
+    u_bar[:, 1, 1] = torch.complex(u0, -u3)
+    return u_bar, w_norm, valid
+
+
+def _f23_su2_heatbath_matrix(
+    v_2x2: torch.Tensor,
+    beta_over_n: float,
+    gen: torch.Generator,
+) -> torch.Tensor:
+    m_batch = v_2x2.shape[0]
+    dev = v_2x2.device
+    u_bar, w_norm, valid = _f23_extract_su2_unit_quat(v_2x2)
+    alpha = beta_over_n * torch.where(valid, w_norm, torch.zeros_like(w_norm))
+
+    x0 = torch.ones(m_batch, dtype=torch.float64, device=dev)
+    accepted = torch.zeros(m_batch, dtype=torch.bool, device=dev)
+    low_mask = alpha < 1.2
+
+    for _ in range(16):
+        rem = ~accepted
+        if not bool(rem.any()):
+            break
+        n_rem = int(rem.sum().item())
+        rem_alpha = alpha[rem]
+        rem_low = low_mask[rem]
+
+        # Low-alpha exact 4D Gaussian rejection + High-alpha Kennedy-Pendleton
+        g4 = torch.randn((n_rem, 4), dtype=torch.float64, device=dev, generator=gen)
+        c0_low = g4[:, 0] / g4.norm(dim=-1).clamp_min(1e-30)
+        u_acc = torch.rand(n_rem, dtype=torch.float64, device=dev, generator=gen)
+        ok_low = u_acc <= torch.exp(rem_alpha * (c0_low - 1.0))
+
+        r1 = torch.rand(n_rem, dtype=torch.float64, device=dev, generator=gen).clamp_min(1e-30)
+        r2 = torch.rand(n_rem, dtype=torch.float64, device=dev, generator=gen)
+        r3 = torch.rand(n_rem, dtype=torch.float64, device=dev, generator=gen).clamp_min(1e-30)
+        r4 = torch.rand(n_rem, dtype=torch.float64, device=dev, generator=gen)
+        c2 = torch.cos(2.0 * math.pi * r2)
+        lam_sq = (-torch.log(r1) - (c2 * c2) * torch.log(r3)) / (2.0 * rem_alpha.clamp_min(1.2))
+        ok_kp = (lam_sq <= 1.0) & ((r4 * r4) <= (1.0 - lam_sq))
+        c0_kp = 1.0 - 2.0 * lam_sq
+
+        c0_prop = torch.where(rem_low, c0_low, c0_kp)
+        ok_prop = torch.where(rem_low, ok_low, ok_kp)
+
+        rem_idx = torch.nonzero(rem, as_tuple=False).squeeze(-1)
+        hit_idx = rem_idx[ok_prop]
+        x0[hit_idx] = c0_prop[ok_prop]
+        accepted[hit_idx] = True
+
+    g3 = torch.randn((m_batch, 3), dtype=torch.float64, device=dev, generator=gen)
+    g3 = g3 / g3.norm(dim=-1, keepdim=True).clamp_min(1e-30)
+    rad = torch.sqrt((1.0 - x0 * x0).clamp_min(0.0)).unsqueeze(-1)
+    xyz = rad * g3
+
+    x_mat = torch.empty_like(v_2x2)
+    x_mat[:, 0, 0] = torch.complex(x0, xyz[:, 2])
+    x_mat[:, 0, 1] = torch.complex(xyz[:, 1], xyz[:, 0])
+    x_mat[:, 1, 0] = torch.complex(-xyz[:, 1], xyz[:, 0])
+    x_mat[:, 1, 1] = torch.complex(x0, -xyz[:, 2])
+
+    eye2 = torch.eye(2, dtype=torch.complex128, device=dev).unsqueeze(0).expand(m_batch, -1, -1)
+    return torch.where(accepted[:, None, None], x_mat @ u_bar, eye2)
+
+
+def _f23_cabibbo_marinari_sweep_4d(
+    u_lat: torch.Tensor,
+    beta: float,
+    parity_masks: tuple[torch.Tensor, torch.Tensor],
+    gen: torch.Generator,
+    n_overrelax: int = 2,
+) -> None:
+    """In-place checkerboard Cabibbo-Marinari SU(2)-subgroup HB + OR sweep for 4D SU(N)."""
+    n_color = u_lat.shape[-1]
+    beta_over_n = float(beta) / float(n_color)
+    pairs = [(p, q) for p in range(n_color) for q in range(p + 1, n_color)]
+
+    for mu in range(4):
+        for parity in (0, 1):
+            mask = parity_masks[parity]
+            staples = _f23_staples_for_dir_4d(u_lat, mu)
+            w_sum = staples[0] + staples[1] + staples[2] + staples[3] + staples[4] + staples[5]
+
+            u_act = u_lat[..., mu, :, :][mask]
+            w_act = w_sum[mask]
+            v_act = u_act @ w_act
+
+            # 1 Heatbath pass across all N(N-1)/2 SU(2) subgroups
+            for p, q in pairs:
+                idx = [p, q]
+                v_sub = v_act[:, idx, :][:, :, idx]
+                r_hb = _f23_su2_heatbath_matrix(v_sub, beta_over_n, gen)
+                u_act[:, idx, :] = r_hb @ u_act[:, idx, :]
+                v_act[:, idx, :] = r_hb @ v_act[:, idx, :]
+
+            # Microcanonical Overrelaxation passes (exact on H (+) iH)
+            for _ in range(n_overrelax):
+                for p, q in pairs:
+                    idx = [p, q]
+                    v_sub = v_act[:, idx, :][:, :, idx]
+                    u_bar, _, valid = _f23_extract_su2_unit_quat(v_sub)
+                    r_or = u_bar @ u_bar
+                    eye2 = torch.eye(2, dtype=torch.complex128, device=u_lat.device).unsqueeze(0)
+                    r_or = torch.where(valid[:, None, None], r_or, eye2)
+                    u_act[:, idx, :] = r_or @ u_act[:, idx, :]
+                    v_act[:, idx, :] = r_or @ v_act[:, idx, :]
+
+            u_lat[..., mu, :, :][mask] = _f23_project_sun_batch(u_act)
+
+
+def _f23_parity_masks_4d(l_size: int, device: torch.device) -> tuple[torch.Tensor, torch.Tensor]:
+    if l_size % 2 != 0:
+        raise ValueError(f"Checkerboard 4D gauge updates require even L, got L={l_size}")
+    c = torch.arange(l_size, device=device)
+    g0, g1, g2, g3 = torch.meshgrid(c, c, c, c, indexing="ij")
+    p = (g0 + g1 + g2 + g3) % 2
+    return (p == 0), (p == 1)
+
+
+def _f23_eval_su3_link_star_sd_observables(
+    u_lat: torch.Tensor,
+    beta: float,
+    t_gen: torch.Tensor,
+) -> dict[str, float]:
+    """Evaluates 8-generator 6-plaquette link-star SD LHS, RHS, and upper bound across all 4*L^4 links."""
+    lhs_all: list[torch.Tensor] = []
+    rhs_all: list[torch.Tensor] = []
+    estar_all: list[torch.Tensor] = []
+    max_excess = 0.0
+
+    for mu in range(4):
+        u_mu = u_lat[..., mu, :, :]
+        staples = _f23_staples_for_dir_4d(u_lat, mu)
+        u_tilde = torch.stack([u_mu @ w for w in staples], dim=-3)  # (..., 6, 3, 3)
+
+        re_tr = torch.diagonal(u_tilde, dim1=-2, dim2=-1).real.sum(dim=-1) / 3.0
+        e_star = (1.0 - re_tr).mean(dim=-1)  # (...)
+        lhs = 48.0 * (1.0 - e_star)
+
+        a_mat = (u_tilde - u_tilde.mH).sum(dim=-3)  # (..., 3, 3)
+        # psi_a = Im Tr(T_a A), sum_a psi_a * dS_a = (beta / 6) * sum_a psi_a^2
+        tr_ta_a = torch.einsum("aij,...ji->...a", t_gen, a_mat)
+        psi = tr_ta_a.imag
+        rhs = (float(beta) / 6.0) * (psi * psi).sum(dim=-1)
+
+        ub = 72.0 * float(beta) * e_star
+        excess = float((rhs - ub).max().item())
+        max_excess = max(max_excess, excess)
+
+        lhs_all.append(lhs)
+        rhs_all.append(rhs)
+        estar_all.append(e_star)
+
+    lhs_t = torch.stack(lhs_all, dim=0)
+    rhs_t = torch.stack(rhs_all, dim=0)
+    estar_t = torch.stack(estar_all, dim=0)
+    return {
+        "e_star_mean": float(estar_t.mean().item()),
+        "lhs_mean": float(lhs_t.mean().item()),
+        "rhs_mean": float(rhs_t.mean().item()),
+        "max_excess": max_excess,
+        "link0_lhs": float(lhs_all[0][0, 0, 0, 0].item()),
+        "link0_rhs": float(rhs_all[0][0, 0, 0, 0].item()),
+    }
+
+
+def run_probe_570_milestone_f23_rank8_spinodal_and_sd_star_4d(
+    device: str = "cuda",
+    seed: int = 20261211,
+    sd_L: int = 8,
+    sd_betas: tuple[float, ...] = (2.0, 5.7, 6.0, 9.0),
+    sd_therm_sweeps: int = 45,
+    sd_n_meas: int = 40,
+    sd_meas_interval: int = 2,
+    sun_L: int = 6,
+    sun_b_grid: tuple[float, ...] = (0.295, 0.315, 0.326, 0.333, 0.340, 0.352, 0.365),
+    sun_therm_per_b: int = 28,
+    sun_meas_per_b: int = 16,
+) -> dict[str, Any]:
+    """Milestone F23 companion GPU probe:
+    1) 4D x SU(N) rank-8 Weyl clock-shift saturation & spectral-gap erosion (N = 3, 4, 5),
+    2) Z_N center cosine spinodal curvature sign flip (N = 3, 4, 5),
+    3) 8 Gell-Mann trigonometric SU(3) flows, Casimir (4/3)I_3, Fierz, and 4D action Lie FD,
+    4) 4D SU(3) 8-generator link-star Schwinger-Dyson IBP balance & 2/(2+3*beta) floor,
+    5) 4D SU(N) (N = 3, 4, 5) thermal hysteresis & bulk spinodal cliff benchmark across b = beta/(2N^2).
+    """
+    dev = torch.device(device if (device != "cuda" or torch.cuda.is_available()) else "cpu")
+    if dev.type == "cuda":
+        torch.cuda.synchronize(dev)
+        torch.cuda.reset_peak_memory_stats(dev)
+    t0 = time.perf_counter()
+    gen = torch.Generator(device=dev)
+    gen.manual_seed(int(seed))
+
+    # -------------------------------------------------------------------------
+    # Part A: 4D x SU(N) Rank-8 Weyl Clock-Shift Saturation & Gap Sweep (N=3,4,5)
+    # -------------------------------------------------------------------------
+    nk_map = {3: 12, 4: 16, 5: 20}
+    weyl_report: dict[str, Any] = {}
+    max_unit_err = 0.0
+    max_det_err = 0.0
+    max_gram_err = 0.0
+    gaps_4d: dict[int, float] = {}
+
+    for n_col in (3, 4, 5):
+        quartet = _f23_sun_weyl_quartet(n_col, dev)
+        eye_n = torch.eye(n_col, dtype=torch.complex128, device=dev)
+        for u_m in quartet:
+            max_unit_err = max(max_unit_err, float(torch.linalg.norm(u_m.mH @ u_m - eye_n).item()))
+            max_det_err = max(max_det_err, float(abs(torch.linalg.det(u_m).item() - 1.0)))
+
+        b8 = [m for u_m in quartet for m in (u_m, u_m.mH)]
+        g8 = torch.empty((8, 8), dtype=torch.complex128, device=dev)
+        for a_i in range(8):
+            for b_i in range(8):
+                g8[a_i, b_i] = torch.trace(b8[a_i].mH @ b8[b_i]) / float(n_col)
+        eye8 = torch.eye(8, dtype=torch.complex128, device=dev)
+        gram_err = float(torch.linalg.norm(g8 - eye8).item())
+        max_gram_err = max(max_gram_err, gram_err)
+
+        nk = nk_map[n_col]
+        k1d = torch.linspace(-math.pi, math.pi * (1.0 - 2.0 / nk), nk, dtype=torch.float64, device=dev)
+        k_mesh = torch.meshgrid(k1d, k1d, k1d, k1d, indexing="ij")
+        k_pts = torch.stack([g.reshape(-1) for g in k_mesh], dim=-1)
+
+        h_blk = (8.0 * eye_n).unsqueeze(0).expand(k_pts.shape[0], -1, -1).clone()
+        for mu in range(4):
+            ph = torch.exp(1j * k_pts[:, mu]).to(torch.complex128).view(-1, 1, 1)
+            h_blk = h_blk - (ph * quartet[mu].unsqueeze(0) + ph.conj() * quartet[mu].mH.unsqueeze(0))
+        min_gap = float(torch.linalg.eigvalsh(h_blk)[:, 0].min().item())
+        gaps_4d[n_col] = min_gap
+        weyl_report[f"SU({n_col})"] = {
+            "generators_dim": n_col * n_col - 1,
+            "active_step_rank": 8,
+            "coverage_ratio": 8.0 / float(n_col * n_col - 1),
+            "gram_orthonormality_err": gram_err,
+            "gap_4d": min_gap,
+        }
+
+    exact_su4_gap = 6.0 - math.sqrt(4.0 + 2.0 * math.sqrt(2.0))
+
+    # -------------------------------------------------------------------------
+    # Part B: Z_N Center Cosine Spinodal Curvature Sign Flip (N = 3, 4, 5)
+    # -------------------------------------------------------------------------
+    zn_spinodal = {
+        "N3_cos_2pi_3": math.cos(2.0 * math.pi / 3.0),
+        "N3_cos_4pi_3": math.cos(4.0 * math.pi / 3.0),
+        "N4_cos_2pi_4": math.cos(2.0 * math.pi / 4.0),
+        "N5_cos_2pi_5_k1_well": math.cos(2.0 * math.pi / 5.0),
+        "N5_cos_4pi_5_k2_cap": math.cos(4.0 * math.pi / 5.0),
+    }
+
+    # -------------------------------------------------------------------------
+    # Part C: 8 Trigonometric SU(3) Flows, Casimir, Fierz & 4D Action Lie FD
+    # -------------------------------------------------------------------------
+    t_gen, trig_flow = _f23_gell_mann_generators_and_flows(dev)
+    eye3 = torch.eye(3, dtype=torch.complex128, device=dev)
+    casimir_mat = torch.einsum("aij,ajk->ik", t_gen, t_gen)
+    casimir_err = float(torch.linalg.norm(casimir_mat - (4.0 / 3.0) * eye3).item())
+
+    eps_fd = 5e-6
+    flow_unit_err = 0.0
+    flow_det_err = 0.0
+    flow_tangent_err = 0.0
+    for a_idx in range(8):
+        gp = trig_flow(a_idx, eps_fd)
+        gm = trig_flow(a_idx, -eps_fd)
+        flow_unit_err = max(flow_unit_err, float(torch.linalg.norm(gp.mH @ gp - eye3).item()))
+        flow_det_err = max(flow_det_err, float(abs(torch.linalg.det(gp).item() - 1.0)))
+        fd_tan = (gp - gm) / (2.0 * eps_fd)
+        flow_tangent_err = max(flow_tangent_err, float(torch.linalg.norm(fd_tan - 1j * t_gen[a_idx]).item()))
+
+    u_rand6 = _f23_sample_haar_sun((256, 6), 3, dev, gen)
+    a_rand = (u_rand6 - u_rand6.mH).sum(dim=1)
+    tr_a = torch.diagonal(a_rand, dim1=-2, dim2=-1).sum(dim=-1)
+    a0_rand = a_rand - (tr_a / 3.0).view(-1, 1, 1) * eye3.unsqueeze(0)
+    fierz_lhs = (torch.einsum("aij,bji->ba", t_gen, a_rand).imag ** 2).sum(dim=-1)
+    fierz_rhs = 0.5 * (a0_rand.conj() * a0_rand).real.sum(dim=(-2, -1))
+    fierz_max_err = float((fierz_lhs - fierz_rhs).abs().max().item())
+
+    # Exact 4D L=4 coupled lattice action finite-difference Lie check on link ((0,0,0,0), mu=0)
+    u_fd = _f23_sample_haar_sun((4, 4, 4, 4, 4), 3, dev, gen)
+    beta_fd = 5.7
+    staples_fd = _f23_staples_for_dir_4d(u_fd, 0)
+    u0_orig = u_fd[0, 0, 0, 0, 0].clone()
+    u_tilde_0 = torch.stack([u0_orig @ st[0, 0, 0, 0] for st in staples_fd], dim=0)
+    a_l0 = (u_tilde_0 - u_tilde_0.mH).sum(dim=0)
+    n_plaq_l4 = 6 * (4 ** 4)
+
+    max_action_lie_fd_err = 0.0
+    max_dpsi_lie_fd_err = 0.0
+    for a_idx in range(8):
+        gp = trig_flow(a_idx, eps_fd)
+        gm = trig_flow(a_idx, -eps_fd)
+
+        u_fd[0, 0, 0, 0, 0] = gp @ u0_orig
+        ap = torch.stack([(gp @ u0_orig) @ st[0, 0, 0, 0] for st in staples_fd], dim=0)
+        s_plus = float(beta_fd) * float((1.0 - torch.diagonal(ap, dim1=-2, dim2=-1).sum(-1).real / 3.0).sum().item())
+        psi_p = float(torch.trace(t_gen[a_idx] @ (ap - ap.mH).sum(dim=0)).imag.item())
+
+        u_fd[0, 0, 0, 0, 0] = gm @ u0_orig
+        am = torch.stack([(gm @ u0_orig) @ st[0, 0, 0, 0] for st in staples_fd], dim=0)
+        s_minus = float(beta_fd) * float((1.0 - torch.diagonal(am, dim1=-2, dim2=-1).sum(-1).real / 3.0).sum().item())
+        psi_m = float(torch.trace(t_gen[a_idx] @ (am - am.mH).sum(dim=0)).imag.item())
+
+        u_fd[0, 0, 0, 0, 0] = u0_orig
+
+        ds_fd = (s_plus - s_minus) / (2.0 * eps_fd)
+        ds_exact = (float(beta_fd) / 6.0) * float(torch.trace(t_gen[a_idx] @ a_l0).imag.item())
+        max_action_lie_fd_err = max(max_action_lie_fd_err, abs(ds_fd - ds_exact))
+
+        dpsi_fd = (psi_p - psi_m) / (2.0 * eps_fd)
+        ta_sq = t_gen[a_idx] @ t_gen[a_idx]
+        dpsi_exact = float(torch.einsum("ij,kji->", ta_sq, u_tilde_0 + u_tilde_0.mH).real.item())
+        max_dpsi_lie_fd_err = max(max_dpsi_lie_fd_err, abs(dpsi_fd - dpsi_exact))
+
+    gell_mann_report = {
+        "casimir_err": casimir_err,
+        "flow_unitarity_max_err": flow_unit_err,
+        "flow_det_max_err": flow_det_err,
+        "flow_tangent_fd_max_err": flow_tangent_err,
+        "fierz_completeness_max_err": fierz_max_err,
+        "lattice_4d_action_lie_fd_max_err": max_action_lie_fd_err,
+        "lattice_4d_dpsi_lie_fd_max_err": max_dpsi_lie_fd_err,
+    }
+
+    # -------------------------------------------------------------------------
+    # Part D: 4D SU(3) Monte Carlo 8-Generator Link-Star SD Balance & Floor
+    # -------------------------------------------------------------------------
+    sd_masks = _f23_parity_masks_4d(sd_L, dev)
+    sd_results: dict[str, Any] = {}
+    sd_all_ok = True
+
+    for beta_val in sd_betas:
+        u_sd = _f23_sample_haar_sun((sd_L, sd_L, sd_L, sd_L, 4), 3, dev, gen)
+        for _ in range(sd_therm_sweeps):
+            _f23_cabibbo_marinari_sweep_4d(u_sd, float(beta_val), sd_masks, gen, n_overrelax=2)
+
+        e_samples: list[float] = []
+        lhs_samples: list[float] = []
+        rhs_samples: list[float] = []
+        l0_lhs_samples: list[float] = []
+        l0_rhs_samples: list[float] = []
+        max_ptwise_excess = 0.0
+
+        for _ in range(sd_n_meas):
+            for _ in range(sd_meas_interval):
+                _f23_cabibbo_marinari_sweep_4d(u_sd, float(beta_val), sd_masks, gen, n_overrelax=2)
+            obs = _f23_eval_su3_link_star_sd_observables(u_sd, float(beta_val), t_gen)
+            e_samples.append(obs["e_star_mean"])
+            lhs_samples.append(obs["lhs_mean"])
+            rhs_samples.append(obs["rhs_mean"])
+            l0_lhs_samples.append(obs["link0_lhs"])
+            l0_rhs_samples.append(obs["link0_rhs"])
+            max_ptwise_excess = max(max_ptwise_excess, obs["max_excess"])
+
+        e_mean = float(np.mean(e_samples))
+        lhs_mean = float(np.mean(lhs_samples))
+        rhs_mean = float(np.mean(rhs_samples))
+        rel_ibp_err = abs(lhs_mean - rhs_mean) / max(abs(lhs_mean), 1e-12)
+        floor_val = 2.0 / (2.0 + 3.0 * float(beta_val))
+        ub_72_beta = 72.0 * float(beta_val) * e_mean
+
+        beta_ok = (
+            (max_ptwise_excess <= 1e-12)
+            and (rel_ibp_err < 0.025)
+            and (rhs_mean <= ub_72_beta + 1e-12)
+            and (e_mean >= floor_val - 1e-3)
+        )
+        sd_all_ok = sd_all_ok and beta_ok
+        sd_results[f"beta_{beta_val:.2f}"] = {
+            "e_star_mean": e_mean,
+            "sd_floor_2_over_2_plus_3beta": floor_val,
+            "ibp_lhs_48_1_minus_e": lhs_mean,
+            "ibp_rhs_sum8_psi_dS": rhs_mean,
+            "upper_bound_72_beta_e": ub_72_beta,
+            "ibp_rel_err": rel_ibp_err,
+            "single_link0_lhs_mean": float(np.mean(l0_lhs_samples)),
+            "single_link0_rhs_mean": float(np.mean(l0_rhs_samples)),
+            "ptwise_72beta_max_excess": max_ptwise_excess,
+            "pass": beta_ok,
+        }
+
+    # -------------------------------------------------------------------------
+    # Part E: 4D SU(N) (N = 3, 4, 5) Thermal Cycle & Spinodal Bulk Cliff Sweep
+    # -------------------------------------------------------------------------
+    sun_masks = _f23_parity_masks_4d(sun_L, dev)
+    b_arr = np.array(sun_b_grid, dtype=np.float64)
+    sun_sweep_report: dict[str, Any] = {}
+    total_drops: dict[int, float] = {}
+    max_slopes: dict[int, float] = {}
+    hyst_areas: dict[int, float] = {}
+
+    for n_col in (3, 4, 5):
+        # 1) Hot-to-Cold Up-Sweep across b_grid
+        u_up = _f23_sample_haar_sun((sun_L, sun_L, sun_L, sun_L, 4), n_col, dev, gen)
+        e_up_curve: list[float] = []
+        cap_frac_disordered = 0.0
+        for idx_b, b_val in enumerate(sun_b_grid):
+            beta_n = 2.0 * (n_col ** 2) * float(b_val)
+            for _ in range(sun_therm_per_b):
+                _f23_cabibbo_marinari_sweep_4d(u_up, beta_n, sun_masks, gen, n_overrelax=1)
+            meas_u: list[float] = []
+            for _ in range(sun_meas_per_b):
+                _f23_cabibbo_marinari_sweep_4d(u_up, beta_n, sun_masks, gen, n_overrelax=1)
+                meas_u.append(_f23_mean_plaquette_deficit_4d(u_up))
+            e_up_curve.append(float(np.mean(meas_u)))
+            if idx_b == 0:
+                u_p01 = (
+                    u_up[..., 0, :, :]
+                    @ torch.roll(u_up[..., 1, :, :], shifts=-1, dims=0)
+                    @ torch.roll(u_up[..., 0, :, :], shifts=-1, dims=1).mH
+                    @ u_up[..., 1, :, :].mH
+                )
+                eig_dis = torch.linalg.eigvals(u_p01.reshape(-1, n_col, n_col))
+                cap_frac_disordered = float((eig_dis.real < 0.0).to(torch.float64).mean().item())
+
+        # 2) Cold-to-Hot Down-Sweep across reversed(b_grid)
+        eye_n = torch.eye(n_col, dtype=torch.complex128, device=dev)
+        u_dn = eye_n.view(1, 1, 1, 1, 1, n_col, n_col).expand(sun_L, sun_L, sun_L, sun_L, 4, -1, -1).clone()
+        e_dn_rev: list[float] = []
+        cap_frac_ordered = 0.0
+        for idx_b, b_val in enumerate(reversed(sun_b_grid)):
+            beta_n = 2.0 * (n_col ** 2) * float(b_val)
+            for _ in range(sun_therm_per_b):
+                _f23_cabibbo_marinari_sweep_4d(u_dn, beta_n, sun_masks, gen, n_overrelax=1)
+            meas_d: list[float] = []
+            for _ in range(sun_meas_per_b):
+                _f23_cabibbo_marinari_sweep_4d(u_dn, beta_n, sun_masks, gen, n_overrelax=1)
+                meas_d.append(_f23_mean_plaquette_deficit_4d(u_dn))
+            e_dn_rev.append(float(np.mean(meas_d)))
+            if idx_b == 0:
+                u_p01 = (
+                    u_dn[..., 0, :, :]
+                    @ torch.roll(u_dn[..., 1, :, :], shifts=-1, dims=0)
+                    @ torch.roll(u_dn[..., 0, :, :], shifts=-1, dims=1).mH
+                    @ u_dn[..., 1, :, :].mH
+                )
+                eig_ord = torch.linalg.eigvals(u_p01.reshape(-1, n_col, n_col))
+                cap_frac_ordered = float((eig_ord.real < 0.0).to(torch.float64).mean().item())
+
+        e_dn_curve = list(reversed(e_dn_rev))
+        up_np = np.array(e_up_curve, dtype=np.float64)
+        dn_np = np.array(e_dn_curve, dtype=np.float64)
+        mid_np = 0.5 * (up_np + dn_np)
+
+        db = np.diff(b_arr)
+        slope_up = float(np.max(np.abs(np.diff(up_np)) / db))
+        slope_dn = float(np.max(np.abs(np.diff(dn_np)) / db))
+        max_slope = max(slope_up, slope_dn)
+        tot_drop = float(mid_np[0] - mid_np[-1])
+        hyst_gap = np.abs(up_np - dn_np)
+        hyst_area = float(np.trapezoid(hyst_gap, b_arr))
+
+        total_drops[n_col] = tot_drop
+        max_slopes[n_col] = max_slope
+        hyst_areas[n_col] = hyst_area
+        sun_sweep_report[f"SU({n_col})"] = {
+            "b_grid": [float(x) for x in sun_b_grid],
+            "beta_grid": [float(2.0 * (n_col ** 2) * x) for x in sun_b_grid],
+            "e_up_hot_to_cold": [float(x) for x in e_up_curve],
+            "e_down_cold_to_hot": [float(x) for x in e_dn_curve],
+            "total_drop_across_belt": tot_drop,
+            "max_step_cliff_slope": max_slope,
+            "max_hysteresis_gap": float(np.max(hyst_gap)),
+            "hysteresis_loop_area": hyst_area,
+            "spinodal_cap_frac_disordered_b_min": cap_frac_disordered,
+            "spinodal_cap_frac_ordered_b_max": cap_frac_ordered,
+        }
+
+    checks = {
+        "weyl_su3_4_5_unitary_and_det1_ok": bool((max_unit_err < 1e-13) and (max_det_err < 1e-13)),
+        "weyl_rank8_orthonormal_ok": bool(
+            (max_gram_err < 1e-13) and (abs(weyl_report["SU(3)"]["coverage_ratio"] - 1.0) < 1e-15)
+        ),
+        "gap_4d_su3_peak_and_erosion_ok": bool(
+            (abs(gaps_4d[3] - 4.0) < 1e-12)
+            and (abs(gaps_4d[4] - exact_su4_gap) < 1e-12)
+            and (gaps_4d[5] < 3.0)
+            and (gaps_4d[3] > gaps_4d[4] > gaps_4d[5])
+        ),
+        "zn_spinodal_sign_flip_ok": bool(
+            (abs(zn_spinodal["N3_cos_2pi_3"] + 0.5) < 1e-14)
+            and (abs(zn_spinodal["N3_cos_4pi_3"] + 0.5) < 1e-14)
+            and (abs(zn_spinodal["N4_cos_2pi_4"]) < 1e-14)
+            and (zn_spinodal["N5_cos_2pi_5_k1_well"] > 0.30)
+            and (zn_spinodal["N5_cos_4pi_5_k2_cap"] < -0.80)
+        ),
+        "gell_mann_trig_flows_casimir_fierz_ok": bool(
+            (casimir_err < 1e-13)
+            and (flow_unit_err < 1e-13)
+            and (flow_det_err < 1e-13)
+            and (flow_tangent_err < 1e-9)
+            and (fierz_max_err < 1e-13)
+            and (max_action_lie_fd_err < 1e-9)
+            and (max_dpsi_lie_fd_err < 1e-9)
+        ),
+        "su3_sd_star_ibp_and_floor_ok": bool(sd_all_ok),
+        "sun_spinodal_cliff_and_hysteresis_ok": bool(
+            (total_drops[5] > total_drops[4] > total_drops[3])
+            and (max_slopes[5] > 1.75 * max_slopes[3])
+            and (hyst_areas[5] > hyst_areas[3])
+            and (
+                sun_sweep_report["SU(5)"]["spinodal_cap_frac_disordered_b_min"]
+                > sun_sweep_report["SU(5)"]["spinodal_cap_frac_ordered_b_max"] + 0.15
+            )
+        ),
+    }
+
+    if dev.type == "cuda":
+        torch.cuda.synchronize(dev)
+        peak_vram_mb = float(torch.cuda.max_memory_allocated(dev) / (1024.0 * 1024.0))
+    else:
+        peak_vram_mb = 0.0
+    elapsed_sec = float(time.perf_counter() - t0)
+
+    payload: dict[str, Any] = {
+        "probe_id": "probe_570_milestone_f23_rank8_spinodal_and_sd_star_gpu",
+        "milestone": "F23",
+        "device": str(dev),
+        "gpu_name": torch.cuda.get_device_name(dev) if dev.type == "cuda" else "cpu",
+        "seed": int(seed),
+        "elapsed_sec": round(elapsed_sec, 4),
+        "peak_vram_allocated_mb": round(peak_vram_mb, 3),
+        "all_checks_pass": bool(all(checks.values())),
+        "checks": checks,
+        "weyl_rank8_saturation": weyl_report,
+        "zn_spinodal_curvature": zn_spinodal,
+        "gell_mann_flows_casimir_fierz": gell_mann_report,
+        "su3_link_star_sd_balance": {
+            "L": int(sd_L),
+            "therm_sweeps": int(sd_therm_sweeps),
+            "n_meas": int(sd_n_meas),
+            "betas": sd_results,
+        },
+        "sun_bulk_spinodal_sweep": {
+            "L": int(sun_L),
+            "therm_per_b": int(sun_therm_per_b),
+            "meas_per_b": int(sun_meas_per_b),
+            "groups": sun_sweep_report,
+        },
+    }
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    payload["sha256"] = hashlib.sha256(canonical).hexdigest()
+    return payload

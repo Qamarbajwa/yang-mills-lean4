@@ -1,0 +1,241 @@
+{
+  "probe_id": "probe_570_milestone_f23_rank8_spinodal_and_sd_star_gpu",
+  "milestone": "F23",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "seed": 20261211,
+  "elapsed_sec": 442.3589,
+  "peak_vram_allocated_mb": 2732.238,
+  "all_checks_pass": true,
+  "checks": {
+    "weyl_su3_4_5_unitary_and_det1_ok": true,
+    "weyl_rank8_orthonormal_ok": true,
+    "gap_4d_su3_peak_and_erosion_ok": true,
+    "zn_spinodal_sign_flip_ok": true,
+    "gell_mann_trig_flows_casimir_fierz_ok": true,
+    "su3_sd_star_ibp_and_floor_ok": true,
+    "sun_spinodal_cliff_and_hysteresis_ok": true
+  },
+  "weyl_rank8_saturation": {
+    "SU(3)": {
+      "generators_dim": 8,
+      "active_step_rank": 8,
+      "coverage_ratio": 1.0,
+      "gram_orthonormality_err": 7.461264995821603e-16,
+      "gap_4d": 3.999999999999997
+    },
+    "SU(4)": {
+      "generators_dim": 15,
+      "active_step_rank": 8,
+      "coverage_ratio": 0.5333333333333333,
+      "gram_orthonormality_err": 5.184104569756679e-16,
+      "gap_4d": 3.386874070247245
+    },
+    "SU(5)": {
+      "generators_dim": 24,
+      "active_step_rank": 8,
+      "coverage_ratio": 0.3333333333333333,
+      "gram_orthonormality_err": 1.840683846944622e-16,
+      "gap_4d": 2.9141332963833273
+    }
+  },
+  "zn_spinodal_curvature": {
+    "N3_cos_2pi_3": -0.4999999999999998,
+    "N3_cos_4pi_3": -0.5000000000000004,
+    "N4_cos_2pi_4": 6.123233995736766e-17,
+    "N5_cos_2pi_5_k1_well": 0.30901699437494745,
+    "N5_cos_4pi_5_k2_cap": -0.8090169943749473
+  },
+  "gell_mann_flows_casimir_fierz": {
+    "casimir_err": 2.220446049250313e-16,
+    "flow_unitarity_max_err": 2.50310138765609e-22,
+    "flow_det_max_err": 2.5891264283521093e-22,
+    "flow_tangent_fd_max_err": 8.143510254492533e-13,
+    "fierz_completeness_max_err": 7.105427357601002e-15,
+    "lattice_4d_action_lie_fd_max_err": 4.439364431618742e-10,
+    "lattice_4d_dpsi_lie_fd_max_err": 9.234335518470971e-11
+  },
+  "su3_link_star_sd_balance": {
+    "L": 4,
+    "therm_sweeps": 24,
+    "n_meas": 20,
+    "betas": {
+      "beta_2.00": {
+        "e_star_mean": 0.8708340007866366,
+        "sd_floor_2_over_2_plus_3beta": 0.25,
+        "ibp_lhs_48_1_minus_e": 6.199967962241442,
+        "ibp_rhs_sum8_psi_dS": 6.156187604857853,
+        "upper_bound_72_beta_e": 125.40009611327568,
+        "ibp_rel_err": 0.007061384453954765,
+        "single_link0_lhs_mean": 6.22721762726008,
+        "single_link0_rhs_mean": 7.582975811282924,
+        "ptwise_72beta_max_excess": 0.0,
+        "pass": true
+      },
+      "beta_5.70": {
+        "e_star_mean": 0.43361335547367225,
+        "sd_floor_2_over_2_plus_3beta": 0.10471204188481674,
+        "ibp_lhs_48_1_minus_e": 27.186558937263737,
+        "ibp_rhs_sum8_psi_dS": 27.185514842319776,
+        "upper_bound_72_beta_e": 177.9549210863951,
+        "ibp_rel_err": 3.840482152853148e-05,
+        "single_link0_lhs_mean": 27.347290530094927,
+        "single_link0_rhs_mean": 28.46864947774346,
+        "ptwise_72beta_max_excess": 0.0,
+        "pass": true
+      },
+      "beta_6.00": {
+        "e_star_mean": 0.40745435925677,
+        "sd_floor_2_over_2_plus_3beta": 0.1,
+        "ibp_lhs_48_1_minus_e": 28.442190755675036,
+        "ibp_rhs_sum8_psi_dS": 28.48596055869148,
+        "upper_bound_72_beta_e": 176.02028319892463,
+        "ibp_rel_err": 0.0015389040665832738,
+        "single_link0_lhs_mean": 28.760110302155603,
+        "single_link0_rhs_mean": 29.612324298208495,
+        "ptwise_72beta_max_excess": 0.0,
+        "pass": true
+      }
+    }
+  },
+  "sun_bulk_spinodal_sweep": {
+    "L": 4,
+    "therm_per_b": 16,
+    "meas_per_b": 10,
+    "groups": {
+      "SU(3)": {
+        "b_grid": [
+          0.295,
+          0.315,
+          0.326,
+          0.333,
+          0.34,
+          0.352,
+          0.365
+        ],
+        "beta_grid": [
+          5.31,
+          5.67,
+          5.868,
+          5.994000000000001,
+          6.12,
+          6.335999999999999,
+          6.57
+        ],
+        "e_up_hot_to_cold": [
+          0.5500387654119049,
+          0.45156357409878806,
+          0.413189875404822,
+          0.3961279225179587,
+          0.38920378070939604,
+          0.3718180734469476,
+          0.3540536382028186
+        ],
+        "e_down_cold_to_hot": [
+          0.545621826762295,
+          0.4458564254194661,
+          0.41683976241866755,
+          0.3998619626253469,
+          0.3902779456098291,
+          0.37721005516439293,
+          0.3554787888257548
+        ],
+        "total_drop_across_belt": 0.19306408257281327,
+        "max_step_cliff_slope": 4.988270067141441,
+        "max_hysteresis_gap": 0.005707148679321983,
+        "hysteresis_loop_area": 0.0002784852719731829,
+        "spinodal_cap_frac_disordered_b_min": 0.19270833333333331,
+        "spinodal_cap_frac_ordered_b_max": 0.04427083333333333
+      },
+      "SU(4)": {
+        "b_grid": [
+          0.295,
+          0.315,
+          0.326,
+          0.333,
+          0.34,
+          0.352,
+          0.365
+        ],
+        "beta_grid": [
+          9.44,
+          10.08,
+          10.432,
+          10.656,
+          10.88,
+          11.264,
+          11.68
+        ],
+        "e_up_hot_to_cold": [
+          0.6309633173094082,
+          0.5717173876468136,
+          0.5086295222054394,
+          0.45303235540557124,
+          0.42620702307613023,
+          0.40915289470389793,
+          0.38591335043945724
+        ],
+        "e_down_cold_to_hot": [
+          0.6181088090177557,
+          0.5092820869713325,
+          0.4643596126095801,
+          0.44457968814035287,
+          0.4293050676813698,
+          0.4070252391984191,
+          0.3854948869134715
+        ],
+        "total_drop_across_belt": 0.23883194448711753,
+        "max_step_cliff_slope": 7.942452399981165,
+        "max_hysteresis_gap": 0.06243530067548109,
+        "hysteresis_loop_area": 0.001612637231092915,
+        "spinodal_cap_frac_disordered_b_min": 0.287109375,
+        "spinodal_cap_frac_ordered_b_max": 0.080078125
+      },
+      "SU(5)": {
+        "b_grid": [
+          0.295,
+          0.315,
+          0.326,
+          0.333,
+          0.34,
+          0.352,
+          0.365
+        ],
+        "beta_grid": [
+          14.75,
+          15.75,
+          16.3,
+          16.650000000000002,
+          17.0,
+          17.599999999999998,
+          18.25
+        ],
+        "e_up_hot_to_cold": [
+          0.661827252968593,
+          0.6248168741705553,
+          0.5938597001753197,
+          0.5664936064890996,
+          0.5129967535483102,
+          0.43947024837301046,
+          0.3999880587804222
+        ],
+        "e_down_cold_to_hot": [
+          0.6622010892426131,
+          0.6205855710581322,
+          0.5281650920602969,
+          0.45820649162584515,
+          0.4485895856907927,
+          0.4246241469357491,
+          0.39881347561445
+        ],
+        "total_drop_across_belt": 0.262613403908167,
+        "max_step_cliff_slope": 9.994085776350246,
+        "max_hysteresis_gap": 0.10828711486325449,
+        "hysteresis_loop_area": 0.0022236639912517485,
+        "spinodal_cap_frac_disordered_b_min": 0.321875,
+        "spinodal_cap_frac_ordered_b_max": 0.09062500000000001
+      }
+    }
+  },
+  "sha256": "36a54e3199e92f856a294b5f13a49b540104d17dbfde73ddd2e83248c5d1b133"
+}

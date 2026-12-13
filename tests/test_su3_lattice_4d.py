@@ -3432,3 +3432,32 @@ def test_143_milestone_f22_bochner_haar_ibp_and_dispersion_4d():
     assert res["vram_under_600mb"] is True
     assert res["checks"]["ibp_4d_ok"] is True
     assert res["checks"]["dispersion_split_ok"] is True
+
+
+def test_144_milestone_f23_rank8_spinodal_and_sd_star_4d() -> None:
+    from ymmg.su3_lattice_4d import run_probe_570_milestone_f23_rank8_spinodal_and_sd_star_4d
+
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    res = run_probe_570_milestone_f23_rank8_spinodal_and_sd_star_4d(
+        device=dev,
+        seed=20261211,
+        sd_L=4,
+        sd_betas=(2.0, 5.7, 6.0),
+        sd_therm_sweeps=24,
+        sd_n_meas=20,
+        sd_meas_interval=2,
+        sun_L=4,
+        sun_b_grid=(0.295, 0.315, 0.326, 0.333, 0.340, 0.352, 0.365),
+        sun_therm_per_b=16,
+        sun_meas_per_b=10,
+    )
+    assert res["all_checks_pass"] is True, f"F23 Test #144 failed checks: {res['checks']}"
+    assert abs(res["weyl_rank8_saturation"]["SU(3)"]["gap_4d"] - 4.0) < 1e-12
+    assert res["weyl_rank8_saturation"]["SU(5)"]["gap_4d"] < 3.0
+    assert res["gell_mann_flows_casimir_fierz"]["casimir_err"] < 1e-13
+    assert res["gell_mann_flows_casimir_fierz"]["fierz_completeness_max_err"] < 1e-13
+    assert (
+        res["sun_bulk_spinodal_sweep"]["groups"]["SU(5)"]["max_step_cliff_slope"]
+        > 1.75 * res["sun_bulk_spinodal_sweep"]["groups"]["SU(3)"]["max_step_cliff_slope"]
+    )
+    assert len(res["sha256"]) == 64
