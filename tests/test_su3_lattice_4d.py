@@ -3563,3 +3563,30 @@ def test_148_milestone_f28_minlos_bakry_emery_and_aav_4d() -> None:
     )
     assert res["ALL_PASS"] is True, f"Probe 576 Test #148 failed: {res['checks']}"
     assert len(res["sha256"]) == 64
+
+
+def test_149_milestone_f29_real_quantum_time_and_two_clocks_4d() -> None:
+    """
+    Test 149 (Milestone F29 — Real-Quantum-Time Bridge):
+    Verifies jackknife vacuum-subtracted 0++ GEVP OS3 positivity, thermal cosh mass extraction,
+    exact cosine Mandelstam-Tamm |A(t)| >= cos(sigma_E |t|), vacuum-excited quantum clock beat,
+    universal Theorem 3 3-slice temporal-leakage factorization -(1-x)(1+x)^2(10+14x+7x^2+x^3)/256 < 0,
+    and 4D isotropic APE OS3 Hankel determinant violation.
+    """
+    import sys
+    from pathlib import Path
+
+    scripts_dir = str(Path(__file__).resolve().parents[1] / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from probe_577_milestone_f29_real_quantum_time_and_two_clocks_gpu import (
+        run_probe_577_f29_real_quantum_time_and_two_clocks,
+    )
+
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    res = run_probe_577_f29_real_quantum_time_and_two_clocks(
+        device=dev, l_sp=6, l_t=10, betas=(5.70,), n_therm=10, n_conf=16, n_skip=2
+    )
+    assert res["ALL_PASS"] is True, f"Probe 577 Test #149 failed: {res['checks']}"
+    assert res["epistemic_lock"]["WitnessBoundSUN3Tier2HorizonLock"] == [True, False, False]
+    assert len(res["sha256"]) == 64
