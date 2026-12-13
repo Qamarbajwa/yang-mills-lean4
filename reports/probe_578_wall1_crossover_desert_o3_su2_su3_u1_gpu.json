@@ -1,0 +1,290 @@
+{
+  "probe_id": "probe_578_wall1_crossover_desert_o3_su2_su3_u1_gpu",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "timestamp_utc": "2026-12-13T18:35:39.343110+00:00",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 97.982,
+  "epistemic_tier": "Tier 1A (verified-finite GPU empirical stress test; Clay Tier 2 STRICTLY OPEN)",
+  "models": {
+    "u1_4d": {
+      "model": "4D_U1_Abelian_Coulomb_Control",
+      "L": 8,
+      "beta": 1.15,
+      "b0": 0.0,
+      "by_R": {
+        "1": {
+          "mean_cos_smeared": 0.9937875612695313,
+          "theta_disorder": 0.006212438730468589,
+          "kappa4": 0.002796738884523594
+        },
+        "2": {
+          "mean_cos_smeared": 0.9420318700180708,
+          "theta_disorder": 0.057968129981929226,
+          "kappa4": 0.014343060082624568
+        },
+        "3": {
+          "mean_cos_smeared": 0.8399413038066001,
+          "theta_disorder": 0.1600586961933999,
+          "kappa4": 0.02987529677015193
+        },
+        "4": {
+          "mean_cos_smeared": 0.7375465411086982,
+          "theta_disorder": 0.26245345889130156,
+          "kappa4": 0.052528982897677615
+        }
+      }
+    },
+    "o3_2d": {
+      "model": "2D_O3_Centerless_Heisenberg_SigmaModel",
+      "L": 64,
+      "center_symmetry": "NONE (centerless S^2)",
+      "exact_haar_kappa4_z": -0.13333333333333333,
+      "runs": {
+        "beta_1.20": {
+          "beta": 1.2,
+          "by_R": {
+            "1": {
+              "mean_block_dot": 0.47001852193850047,
+              "theta_o3_disorder": 0.5299814780614995,
+              "beta_eff_langevin": 1.6478794290706786,
+              "kappa4_z": -0.12917707484251628
+            },
+            "2": {
+              "mean_block_dot": 0.4428489623909848,
+              "theta_o3_disorder": 0.5571510376090151,
+              "beta_eff_langevin": 1.5221671089354816,
+              "kappa4_z": -0.12767190669080603
+            },
+            "4": {
+              "mean_block_dot": 0.33064351770045464,
+              "theta_o3_disorder": 0.6693564822995455,
+              "beta_eff_langevin": 1.0664426527303952,
+              "kappa4_z": -0.1258150199507257
+            },
+            "8": {
+              "mean_block_dot": 0.2005770476592589,
+              "theta_o3_disorder": 0.799422952340741,
+              "beta_eff_langevin": 0.6203351923805571,
+              "kappa4_z": -0.11915060445183485
+            },
+            "16": {
+              "mean_block_dot": 0.10409218547429026,
+              "theta_o3_disorder": 0.8959078145257099,
+              "beta_eff_langevin": 0.3619843929828148,
+              "kappa4_z": -0.1063462430142343
+            }
+          }
+        },
+        "beta_1.50": {
+          "beta": 1.5,
+          "by_R": {
+            "1": {
+              "mean_block_dot": 0.5986621066960607,
+              "theta_o3_disorder": 0.4013378933039392,
+              "beta_eff_langevin": 2.39150445966031,
+              "kappa4_z": -0.1080905539736415
+            },
+            "2": {
+              "mean_block_dot": 0.626209979637457,
+              "theta_o3_disorder": 0.37379002036254316,
+              "beta_eff_langevin": 2.6016423226897816,
+              "kappa4_z": -0.09733688177411959
+            },
+            "4": {
+              "mean_block_dot": 0.5709855600485191,
+              "theta_o3_disorder": 0.4290144399514809,
+              "beta_eff_langevin": 2.2154011251098904,
+              "kappa4_z": -0.08337010392769006
+            },
+            "8": {
+              "mean_block_dot": 0.45330320693387305,
+              "theta_o3_disorder": 0.546696793066127,
+              "beta_eff_langevin": 1.5848178303634275,
+              "kappa4_z": -0.06612422260786739
+            },
+            "16": {
+              "mean_block_dot": 0.3163896281627281,
+              "theta_o3_disorder": 0.6836103718372719,
+              "beta_eff_langevin": 1.045385663575231,
+              "kappa4_z": -0.036750292415316424
+            }
+          }
+        }
+      }
+    },
+    "su2_4d": {
+      "model": "4D_SU2_Lattice_Gauge_Theory_F38_Anchor",
+      "L": 8,
+      "exact_haar_weyl_sq": 3.0,
+      "exact_haar_kappa4": -0.0625,
+      "runs": {
+        "beta_0.00": {
+          "beta": 0.0,
+          "by_R": {
+            "1": {
+              "mean_chi2": 0.00037402774735573055,
+              "weyl_sq_mean": 2.999322883913486,
+              "theta_su2_weyl": 0.9997742946378285,
+              "kappa4": -0.06269969262976657
+            },
+            "2": {
+              "mean_chi2": -0.0005984674997213315,
+              "weyl_sq_mean": 2.9979673867553127,
+              "theta_su2_weyl": 0.999322462251771,
+              "kappa4": -0.0629695905295522
+            },
+            "3": {
+              "mean_chi2": 0.00046416980702773295,
+              "weyl_sq_mean": 2.9993586662832192,
+              "theta_su2_weyl": 0.9997862220944065,
+              "kappa4": -0.06275654170870597
+            },
+            "4": {
+              "mean_chi2": 0.0016693400774804087,
+              "weyl_sq_mean": 2.9973849407067745,
+              "theta_su2_weyl": 0.9991283135689251,
+              "kappa4": -0.06299868444270504
+            }
+          }
+        },
+        "beta_2.30": {
+          "beta": 2.3,
+          "by_R": {
+            "1": {
+              "mean_chi2": 0.9736125857695909,
+              "weyl_sq_mean": 0.20295201144327843,
+              "theta_su2_weyl": 0.06765067048109283,
+              "kappa4": 0.0003386649229324709
+            },
+            "2": {
+              "mean_chi2": 0.7496408857507626,
+              "weyl_sq_mean": 1.5647795373518083,
+              "theta_su2_weyl": 0.5215931791172694,
+              "kappa4": 0.010539335862850096
+            },
+            "3": {
+              "mean_chi2": 0.37774733811807476,
+              "weyl_sq_mean": 2.7368587730563734,
+              "theta_su2_weyl": 0.9122862576854578,
+              "kappa4": -0.0026436717123669838
+            },
+            "4": {
+              "mean_chi2": 0.12170505556843914,
+              "weyl_sq_mean": 2.979962091237308,
+              "theta_su2_weyl": 0.9933206970791024,
+              "kappa4": -0.051533249362167896
+            }
+          }
+        }
+      }
+    },
+    "su3_4d": {
+      "model": "4D_SU3_Lattice_Gauge_Theory_F37_F6_Anchor",
+      "L": 8,
+      "exact_haar_weyl_sq": 15.0,
+      "exact_haar_kappa3": 0.009259259259259259,
+      "runs": {
+        "beta_0.00": {
+          "beta": 0.0,
+          "by_R": {
+            "1": {
+              "mean_chi3": 0.0002537817979015166,
+              "weyl_sq_mean": 15.02844074746713,
+              "theta_su3_weyl": 1.0018960498311418,
+              "kappa3": 0.009247950454463099
+            },
+            "2": {
+              "mean_chi3": -0.00047118326856203895,
+              "weyl_sq_mean": 14.992844616333791,
+              "theta_su3_weyl": 0.9995229744222527,
+              "kappa3": 0.009220413542564525
+            },
+            "3": {
+              "mean_chi3": -0.0006880506691140368,
+              "weyl_sq_mean": 15.04101390058355,
+              "theta_su3_weyl": 1.0027342600389035,
+              "kappa3": 0.00922906779113208
+            },
+            "4": {
+              "mean_chi3": 0.0006873102125714305,
+              "weyl_sq_mean": 14.978150540229455,
+              "theta_su3_weyl": 0.9985433693486303,
+              "kappa3": 0.009243897788842567
+            }
+          }
+        },
+        "beta_5.70": {
+          "beta": 5.7,
+          "by_R": {
+            "1": {
+              "mean_chi3": 0.9766972150480009,
+              "weyl_sq_mean": 0.00444559444215347,
+              "theta_su3_weyl": 0.0002963729628102313,
+              "kappa3": -2.612604861723219e-05
+            },
+            "2": {
+              "mean_chi3": 0.7810124355891404,
+              "weyl_sq_mean": 1.1743153335958547,
+              "theta_su3_weyl": 0.07828768890639032,
+              "kappa3": -0.0017505133692962555
+            },
+            "3": {
+              "mean_chi3": 0.4596505154692304,
+              "weyl_sq_mean": 8.152795291975025,
+              "theta_su3_weyl": 0.5435196861316682,
+              "kappa3": -0.00444929112383986
+            },
+            "4": {
+              "mean_chi3": 0.22605018481487318,
+              "weyl_sq_mean": 13.371121445318472,
+              "theta_su3_weyl": 0.8914080963545647,
+              "kappa3": 0.0012707267670967759
+            }
+          }
+        },
+        "beta_6.20": {
+          "beta": 6.2,
+          "by_R": {
+            "1": {
+              "mean_chi3": 0.9852429402063211,
+              "weyl_sq_mean": 0.0006760199593919018,
+              "theta_su3_weyl": 4.506799729279345e-05,
+              "kappa3": -1.7029334638930548e-06
+            },
+            "2": {
+              "mean_chi3": 0.8531822093796613,
+              "weyl_sq_mean": 0.3973571382997519,
+              "theta_su3_weyl": 0.026490475886650128,
+              "kappa3": -0.0004642475889828811
+            },
+            "3": {
+              "mean_chi3": 0.6123252701687623,
+              "weyl_sq_mean": 4.298780904917297,
+              "theta_su3_weyl": 0.2865853936611531,
+              "kappa3": -0.00325638714228064
+            },
+            "4": {
+              "mean_chi3": 0.4056594350123758,
+              "weyl_sq_mean": 9.62685569737236,
+              "theta_su3_weyl": 0.641790379824824,
+              "kappa3": -0.0034366806658359794
+            }
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "u1_coulomb_stays_frozen_cold_vs_nonabelian": true,
+    "o3_centerless_melts_across_desert": true,
+    "su2_f38_haar_weyl_3_and_kappa4_neg_1_16_verified": true,
+    "su2_crossover_melts_and_recovers_negative_kappa4": true,
+    "su3_f37_haar_weyl_15_and_kappa3_pos_1_108_verified": true,
+    "su3_ir_melts_faster_than_uv_femtovolume": true,
+    "su3_ir_baryon_cubic_flips_positive_at_r4": true
+  },
+  "all_gates_pass": true,
+  "sha256": "e3fc2a66c2c3cf006074c2608d41cfa2a4cd7fc33365ccb8f0c0c80ac3a857bb"
+}

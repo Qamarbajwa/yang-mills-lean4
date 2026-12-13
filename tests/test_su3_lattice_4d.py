@@ -3590,3 +3590,30 @@ def test_149_milestone_f29_real_quantum_time_and_two_clocks_4d() -> None:
     assert res["ALL_PASS"] is True, f"Probe 577 Test #149 failed: {res['checks']}"
     assert res["epistemic_lock"]["WitnessBoundSUN3Tier2HorizonLock"] == [True, False, False]
     assert len(res["sha256"]) == 64
+
+
+def test_150_probe_578_wall1_crossover_desert_o3_su2_su3_u1_4d() -> None:
+    """
+    Test 150 (Direction 3 — Wall #1 Crossover Desert Stress Test, Milestones F37 & F38 Anchor):
+    Verifies on RTX CUDA/CPU that:
+      - 4D U(1) Coulomb control (beta=1.15) stays frozen cold (< 0.5x non-Abelian) with kappa4 > 0;
+      - 2D O(3) centerless Heisenberg melts across blocking scales R=1..16 with ZERO Z_N center;
+      - 4D SU(2) reproduces F38 Haar Weyl=3.0 & kappa4=-1/16, and melts at beta=2.30 with negative kappa4;
+      - 4D SU(3) reproduces F6/F37 Haar Weyl=15.0 & kappa3=+1/108, and melts faster at beta=5.70 than 6.20.
+    """
+    import sys
+    from pathlib import Path
+
+    scripts_dir = str(Path(__file__).resolve().parents[1] / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from probe_578_wall1_crossover_desert_o3_su2_su3_u1_gpu import run_probe_578
+
+    res = run_probe_578(quick=True)
+    assert res["gates"]["u1_coulomb_stays_frozen_cold_vs_nonabelian"] is True, res["gates"]
+    assert res["gates"]["o3_centerless_melts_across_desert"] is True, res["gates"]
+    assert res["gates"]["su2_f38_haar_weyl_3_and_kappa4_neg_1_16_verified"] is True, res["gates"]
+    assert res["gates"]["su2_crossover_melts_and_recovers_negative_kappa4"] is True, res["gates"]
+    assert res["gates"]["su3_f37_haar_weyl_15_and_kappa3_pos_1_108_verified"] is True, res["gates"]
+    assert res["gates"]["su3_ir_melts_faster_than_uv_femtovolume"] is True, res["gates"]
+    assert len(res["sha256"]) == 64
