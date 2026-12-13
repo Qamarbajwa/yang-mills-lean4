@@ -1,0 +1,83 @@
+{
+  "ALL_PASS": true,
+  "L": 8,
+  "aav_weak_value_repayment": {
+    "P_S": 0.92,
+    "P_T": 0.08,
+    "conservation_err": 0.0,
+    "tau_S_repaid": 0.6147826086956522,
+    "tau_T_negative": -0.82,
+    "tau_unc": 0.5,
+    "tau_unc_over_PS": 0.5434782608695652
+  },
+  "author": "Qamar Munawer",
+  "betas": {
+    "beta_5.70": {
+      "bakry_emery_flow_variances": {
+        "k0": 0.04431415239297038,
+        "k2": 0.01757204368339724,
+        "k4": 0.0066857108347700535,
+        "k6": 0.0030850973080891616
+      },
+      "bakry_emery_kappa_eff": 1.8505006208000117,
+      "bakry_emery_monotone_ok": true,
+      "bochner_min_eig": 1.2379580196224555e-09,
+      "bochner_psd_ok": true,
+      "equicontinuity_min_margin": 0.0,
+      "equicontinuity_ok": true,
+      "minlos_markov_bound": 0.11111111111111112,
+      "minlos_markov_emp_tail": 0.021433512369791668,
+      "minlos_tail_ok": true,
+      "transfer_C0": 0.00017351348128972263,
+      "transfer_C1": 0.00010345659933704526,
+      "transfer_contraction_ok": true,
+      "transfer_lam_eff": 0.5962453094022101
+    },
+    "beta_6.00": {
+      "bakry_emery_flow_variances": {
+        "k0": 0.036178930303140594,
+        "k2": 0.008006166205261471,
+        "k4": 0.0022544259278989,
+        "k6": 0.0009408914556205868
+      },
+      "bakry_emery_kappa_eff": 2.53430861780529,
+      "bakry_emery_monotone_ok": true,
+      "bochner_min_eig": 7.094262775918466e-11,
+      "bochner_psd_ok": true,
+      "equicontinuity_min_margin": 0.0,
+      "equicontinuity_ok": true,
+      "minlos_markov_bound": 0.11111111111111113,
+      "minlos_markov_emp_tail": 0.017690022786458332,
+      "minlos_tail_ok": true,
+      "transfer_C0": 0.0001221942019955985,
+      "transfer_C1": 9.498976590694237e-05,
+      "transfer_contraction_ok": true,
+      "transfer_lam_eff": 0.7773672101918874
+    }
+  },
+  "checks": {
+    "aav_weak_value_positivity_repayment_ok": true,
+    "bakry_emery_monotone_contraction_ok": true,
+    "bochner_psd_and_equicontinuity_ok": true,
+    "polymer_peierls_suppression_ok": true,
+    "transfer_contraction_ok": true,
+    "vram_under_3500mb_ok": true
+  },
+  "cuda_test": "test_148_milestone_f28_minlos_bakry_emery_and_aav_4d",
+  "device": "cuda",
+  "elapsed_sec": 206.31,
+  "methodology_note": "ai is being used as a tool.",
+  "milestone": "F28",
+  "peak_vram_mb": 26.03,
+  "polymer_peierls": {
+    "K_branch": 24.0,
+    "alpha_peierls": 4.787491742782046,
+    "beta_sc": 0.15,
+    "r_polymer": 0.20000000000000004
+  },
+  "probe_id": "probe_576_milestone_f28_minlos_bakry_emery_aav_gpu",
+  "sha256": "fcfa80e4814d16074f2136b2052a7d47004c7a6bed7ce2e28a48c6ed08bce234",
+  "tier2_flags_1b_2_3_open": true,
+  "timestamp_utc": "2026-12-13T14:54:34.798501+00:00",
+  "witness_bound_flag1a_closed": true
+}

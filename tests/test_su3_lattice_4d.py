@@ -3544,3 +3544,22 @@ def test_147_milestone_f27_centerless_g2_toron_and_mass_gap_4d() -> None:
     assert rep["unpinned_centerless_g2_8x4"]["polyakov_abs_mean"] > 1e-3
     assert rep["unpinned_centerless_g2_8x4"]["a_delta_eff_g2"] > 0.15
     assert len(rep["sha256"]) == 64
+
+
+def test_148_milestone_f28_minlos_bakry_emery_and_aav_4d() -> None:
+    import sys
+    from pathlib import Path
+
+    scripts_dir = str(Path(__file__).resolve().parents[1] / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from probe_576_milestone_f28_minlos_bakry_emery_aav_gpu import (
+        run_probe_576_f28_minlos_bakry_emery_aav,
+    )
+
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    res = run_probe_576_f28_minlos_bakry_emery_aav(
+        device=dev, l_size=6, betas=(5.70,), n_therm=10, n_meas=16
+    )
+    assert res["ALL_PASS"] is True, f"Probe 576 Test #148 failed: {res['checks']}"
+    assert len(res["sha256"]) == 64

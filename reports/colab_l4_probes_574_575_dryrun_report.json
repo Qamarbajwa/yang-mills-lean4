@@ -1,0 +1,74 @@
+{
+  "ALL_PASS": true,
+  "author": "Qamar Munawer",
+  "checks": {
+    "probe_574_pearson_nonnegative": true,
+    "probe_575_e8_240_roots_kostant_30_31_ok": true,
+    "probe_575_f4_dim52_rank4_closure": true,
+    "probe_575_f4_kostant_12_13_ok": true
+  },
+  "device": "cuda",
+  "elapsed_sec": 25.39,
+  "methodology_note": "ai is being used as a tool.",
+  "mode": "dry-run",
+  "peak_vram_mb": 32.52,
+  "probe_574_matched_flow_su3": {
+    "L8_beta_5.70": {
+      "C_111": 0.002218392828671313,
+      "C_200": -0.00043908921386339,
+      "C_210": -0.00021324509962059062,
+      "L": 8,
+      "beta": 5.7,
+      "excess_kurtosis": 0.15455604883111204,
+      "pearson_margin": 1.9416821622126108,
+      "r0_over_a": 2.922,
+      "r_flow_over_r0": 0.503,
+      "radial_order_ok": false,
+      "skewness": 0.4613825816158442,
+      "stout_steps": 3
+    },
+    "L8_beta_6.00": {
+      "C_111": 0.0010833450332082542,
+      "C_200": 0.0004529756936360194,
+      "C_210": 0.0002437498004193835,
+      "L": 8,
+      "beta": 6.0,
+      "excess_kurtosis": 4.103407475255042,
+      "pearson_margin": 3.155897236119655,
+      "r0_over_a": 5.368,
+      "r_flow_over_r0": 0.4999,
+      "radial_order_ok": true,
+      "skewness": 1.7168314533277247,
+      "stout_steps": 10
+    }
+  },
+  "probe_575_exceptional_f4_e8": {
+    "e8_diagnostics": {
+      "dim_e8": 248,
+      "dual_coxeter_h_dual": 30,
+      "kostant_abs_err": 0.00039231676132933657,
+      "kostant_exact_30_over_31": 0.967741935483871,
+      "kostant_mc_r_flag": 0.9673496187225417,
+      "n_roots": 240,
+      "rank_e8": 8,
+      "root_gram_60_I8_max_err": 0.0,
+      "root_norm_sq_max_err": 0.0
+    },
+    "f4_4d_lattice_L": 4,
+    "f4_algebra": {
+      "cartan_commutator_max_err": 4.119968255444917e-16,
+      "dim_f4": 52,
+      "kostant_exact_12_over_13": 0.9230769230769231,
+      "lie_closure_max_err": 6.730727086790012e-16,
+      "rank_f4": 4,
+      "rep_dim": 26
+    },
+    "f4_kostant_abs_err": 0.0017851814211411465,
+    "f4_kostant_mc_r_flag": 0.921291741655782,
+    "f4_orthogonality_err": 1.1324274851176597e-14,
+    "f4_polyakov_abs_mean": 0.825653490945236
+  },
+  "sha256": "d48e357204679a2ff951edd7390e00cb5cc291a34ba21de94119c907e4407928",
+  "suite": "colab_l4_probes_574_575_matched_flow_and_f4_e8",
+  "timestamp_utc": "2026-12-13T14:05:32.139788+00:00"
+}

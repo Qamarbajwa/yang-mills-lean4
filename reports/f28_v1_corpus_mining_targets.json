@@ -1,0 +1,341 @@
+{
+  "source_harvest_sha256": "0e9b83c211e72cce1dda92183b163eab40b37f1c8b9cfa3f1f2ff8a7a6b3f11c",
+  "tier_file_counts": {
+    "V1": 635047,
+    "V2": 24344,
+    "V3": 1584,
+    "V4": 239
+  },
+  "tier_block_counts": {
+    "V1": 3,
+    "V2": 86,
+    "V3": 21,
+    "V4": 11
+  },
+  "top_v1_clean_blocks": [
+    {
+      "block": "external_math/openai_math/lean",
+      "file_count": 192536,
+      "v1_clean_file_count": 190786,
+      "worst_package_tier": 4,
+      "worst_witness_path": [
+        "external_math/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/Curve/TangentBoundedChoices.lean"
+      ]
+    },
+    {
+      "block": "external_benchmarks/alpoge_claude_rh_2026/src",
+      "file_count": 175151,
+      "v1_clean_file_count": 175151,
+      "worst_package_tier": 1,
+      "worst_witness_path": []
+    },
+    {
+      "block": "external_benchmarks/openai_math/lean",
+      "file_count": 163765,
+      "v1_clean_file_count": 162173,
+      "worst_package_tier": 4,
+      "worst_witness_path": [
+        "external_benchmarks/openai_math/lean/OAI/AlgebraicGeometry/Resolution/Blowups/Curve/TangentBoundedChoices.lean"
+      ]
+    },
+    {
+      "block": "external_math/google_deepmind_formal_papers/PaperLib",
+      "file_count": 84003,
+      "v1_clean_file_count": 79360,
+      "worst_package_tier": 4,
+      "worst_witness_path": [
+        "external_math/google_deepmind_formal_papers/PaperLib/Algebra/ArithmeticGroups/WellRoundedRetract/WellRoundedSynthesis.lean"
+      ]
+    },
+    {
+      "block": "external_downloads/yang-mills-group-YM/submissions",
+      "file_count": 9653,
+      "v1_clean_file_count": 9510,
+      "worst_package_tier": 4,
+      "worst_witness_path": [
+        "external_downloads/yang-mills-group-YM/submissions/openai-20261028/submission/YM/Next/RANK/Flux/Forest.lean"
+      ]
+    },
+    {
+      "block": "external_downloads/humanise-yang-mills/Lean",
+      "file_count": 9489,
+      "v1_clean_file_count": 9441,
+      "worst_package_tier": 4,
+      "worst_witness_path": [
+        "external_downloads/humanise-yang-mills/Lean/YM/Next/RANK/Flux/Forest.lean"
+      ]
+    },
+    {
+      "block": "external_math/anthropics_formal_math/lattices",
+      "file_count": 4344,
+      "v1_clean_file_count": 4310,
+      "worst_package_tier": 2,
+      "worst_witness_path": [
+        "external_math/anthropics_formal_math/lattices/Challenge/Machine.lean"
+      ]
+    },
+    {
+      "block": "external_benchmarks/openai_navier_stokes_euler/Euler",
+      "file_count": 1839,
+      "v1_clean_file_count": 1838,
+      "worst_package_tier": 2,
+      "worst_witness_path": [
+        "external_benchmarks/openai_navier_stokes_euler/Euler/BaseInductionStageNoOptions.lean"
+      ]
+    },
+    {
+      "block": "external_math/anthropics_formal_math/eth",
+      "file_count": 1057,
+      "v1_clean_file_count": 972,
+      "worst_package_tier": 2,
+      "worst_witness_path": [
+        "external_math/anthropics_formal_math/eth/Challenge.lean"
+      ]
+    },
+    {
+      "block": "external_math/anthropics_formal_math/3sum-apsp",
+      "file_count": 447,
+      "v1_clean_file_count": 431,
+      "worst_package_tier": 2,
+      "worst_witness_path": [
+        "external_math/anthropics_formal_math/3sum-apsp/Challenge/EndStatement.lean"
+      ]
+    },
+    {
+      "block": "external_math/anthropics_formal_math/vp-vnp",
+      "file_count": 328,
+      "v1_clean_file_count": 323,
+      "worst_package_tier": 2,
+      "worst_witness_path": [
+        "external_math/anthropics_formal_math/vp-vnp/Challenge.lean"
+      ]
+    },
+    {
+      "block": "external_math/anthropics_formal_math/zeta23",
+      "file_count": 332,
+      "v1_clean_file_count": 311,
+      "worst_package_tier": 2,
+      "worst_witness_path": [
+        "external_math/anthropics_formal_math/zeta23/AUDIT.md"
+      ]
+    },
+    {
+      "block": "external_benchmarks/openai_navier_stokes_euler/NavierStokes",
+      "file_count": 816,
+      "v1_clean_file_count": 246,
+      "worst_package_tier": 2,
+      "worst_witness_path": [
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/ActiveAnnulusWeight.lean",
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/TerminalEdgeFactor.lean",
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/TerminalStress.lean",
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/LeadingStress.lean",
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/SlowExpansionResidual.lean",
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/AxisymmetricResidual.lean",
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/AxisymmetricFields.lean",
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/SpatialCurl.lean",
+        "external_benchmarks/openai_navier_stokes_euler/NavierStokes/ProblemStatement.lean"
+      ]
+    },
+    {
+      "block": "external_downloads/humanise-yang-mills/blueprint",
+      "file_count": 1332,
+      "v1_clean_file_count": 94,
+      "worst_package_tier": 4,
+      "worst_witness_path": [
+        "external_downloads/humanise-yang-mills/blueprint/unit-plan.md"
+      ]
+    },
+    {
+      "block": "external_downloads/yang-mills-group-submissions/reviews",
+      "file_count": 173,
+      "v1_clean_file_count": 83,
+      "worst_package_tier": 3,
+      "worst_witness_path": [
+        "external_downloads/yang-mills-group-submissions/reviews/openai-20261104/docs/existence/november-existence-summary.tex"
+      ]
+    }
+  ],
+  "f28_v1_candidates_total": 3689,
+  "f28_v1_candidates_top30": [
+    {
+      "file": "external_benchmarks/alpoge_claude_rh_2026/src/Formalism/HermitianCurvature/HermitianCurvatureProofs/TransferRtt.lean",
+      "v1_clean": true,
+      "theorems": 228,
+      "bytes": 91014
+    },
+    {
+      "file": "external_benchmarks/alpoge_claude_rh_2026/src/Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts/HermitianETransportInvariant.lean",
+      "v1_clean": true,
+      "theorems": 171,
+      "bytes": 97495
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Algebra/ClusterAlgebra/GeneralizedIce.lean",
+      "v1_clean": true,
+      "theorems": 139,
+      "bytes": 87952
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Analysis/LocallyCompactQuantumGroups/FiniteQuantumGroup/HaarDensity.lean",
+      "v1_clean": true,
+      "theorems": 136,
+      "bytes": 72862
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/RingTheory/GeneralizedInverse/StarMatrixInterop/RingMatrixTransfer.lean",
+      "v1_clean": true,
+      "theorems": 130,
+      "bytes": 72851
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/NumericalAnalysis/Approximation/HaarWavelet/Basic.lean",
+      "v1_clean": true,
+      "theorems": 126,
+      "bytes": 76632
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Combinatorics/GraphCurvature/BakryEmery.lean",
+      "v1_clean": true,
+      "theorems": 125,
+      "bytes": 71910
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Dynamics/Circle/ExpandingTransferOperator.lean",
+      "v1_clean": true,
+      "theorems": 121,
+      "bytes": 87739
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Combinatorics/SimpleGraph/ClusteringCoefficient.lean",
+      "v1_clean": true,
+      "theorems": 118,
+      "bytes": 74866
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Optimization/Control/MIMOTransfer/Basic.lean",
+      "v1_clean": true,
+      "theorems": 116,
+      "bytes": 75627
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Algebra/ClusterAlgebra/Seed.lean",
+      "v1_clean": true,
+      "theorems": 113,
+      "bytes": 52449
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/NumericalAnalysis/LinearAlgebra/ClusterTree.lean",
+      "v1_clean": true,
+      "theorems": 110,
+      "bytes": 66405
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Statistics/Estimation/FrechetMean/Basic.lean",
+      "v1_clean": true,
+      "theorems": 110,
+      "bytes": 47372
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/NumericalAnalysis/LinearAlgebra/BochnerMatrix.lean",
+      "v1_clean": true,
+      "theorems": 106,
+      "bytes": 77124
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Probability/StatisticalMechanics/DirectedPolymer/Basic.lean",
+      "v1_clean": true,
+      "theorems": 105,
+      "bytes": 94451
+    },
+    {
+      "file": "external_benchmarks/alpoge_claude_rh_2026/src/Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts/ConcreteLevelAdelicSubset.lean",
+      "v1_clean": true,
+      "theorems": 103,
+      "bytes": 71507
+    },
+    {
+      "file": "external_benchmarks/alpoge_claude_rh_2026/src/Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts/BunExists.lean",
+      "v1_clean": true,
+      "theorems": 102,
+      "bytes": 70689
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Probability/StatisticalMechanics/DirectedPolymer/LatticePolymer.lean",
+      "v1_clean": true,
+      "theorems": 102,
+      "bytes": 46478
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Dynamics/Circle/TwistedTransferOperator.lean",
+      "v1_clean": true,
+      "theorems": 101,
+      "bytes": 86634
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Algebra/ClusterAlgebra/Pentagon.lean",
+      "v1_clean": true,
+      "theorems": 100,
+      "bytes": 46765
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Probability/Percolation/SharpRandomCluster.lean",
+      "v1_clean": true,
+      "theorems": 100,
+      "bytes": 87361
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Statistics/Clustering/GeneralizedVoronoi.lean",
+      "v1_clean": true,
+      "theorems": 100,
+      "bytes": 55732
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Algebra/ClusterScattering/SpeciesCategory.lean",
+      "v1_clean": true,
+      "theorems": 98,
+      "bytes": 55198
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Analysis/Fourier/DiscreteHaar.lean",
+      "v1_clean": true,
+      "theorems": 98,
+      "bytes": 87439
+    },
+    {
+      "file": "external_benchmarks/alpoge_claude_rh_2026/src/Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts/BesselFrame.lean",
+      "v1_clean": true,
+      "theorems": 97,
+      "bytes": 56608
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Algebra/ClusterAlgebra/Duality.lean",
+      "v1_clean": true,
+      "theorems": 97,
+      "bytes": 72299
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/AlgebraicTopology/Equivariant/SubgroupTransfer/SingleRestriction.lean",
+      "v1_clean": true,
+      "theorems": 97,
+      "bytes": 60630
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Analysis/Complex/MeromorphicCluster.lean",
+      "v1_clean": true,
+      "theorems": 97,
+      "bytes": 87222
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Probability/EastModel/SpectralGap.lean",
+      "v1_clean": true,
+      "theorems": 97,
+      "bytes": 94598
+    },
+    {
+      "file": "external_math/google_deepmind_formal_papers/PaperLib/Topology/Semicontinuity/TransferContinuity.lean",
+      "v1_clean": true,
+      "theorems": 97,
+      "bytes": 54524
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+[
+  {
+    "workspace": "01_Hodge_Conjecture",
+    "path": "D:\\Comfy UI\\hodge conjecture",
+    "exists": true,
+    "branch": "main",
+    "head": "517bf93",
+    "latest_tag": "v1.9.0",
+    "dirty_entries_count": 1,
+    "lean_toolchains": [
+      {
+        "path": "mathlib_bridge/lean-toolchain",
+        "version": "leanprover/lean4:v4.35.0"
+      },
+      {
+        "path": "dist/dual_repo_staging/hodge-cy4-spin8-lean4/lean-toolchain",
+        "version": "leanprover/lean4:v4.35.0"
+      },
+      {
+        "path": "examples/math_gov/LeanDemoProject/lean-toolchain",
+        "version": "leanprover/lean4:v4.35.0"
+      },
+      {
+        "path": "examples/math_gov/LeanMillenniumExt/lean-toolchain",
+        "version": "leanprover/lean4:v4.35.0"
+      },
+      {
+        "path": "math_gov_candidate_source/MATH_GOV_v0_6_PROJECT_GOVERNANCE_ADOPTION_CANDIDATE/components/v0_5/examples/LeanDemoProject/lean-toolchain",
+        "version": "leanprover/lean4:v4.35.0"
+      }
+    ],
+    "project_lean_file_count": 189,
+    "verify_no_traps_files": [
+      "mathlib_bridge/VerifyNoTraps.lean"
+    ],
+    "horizon_lock_samples": [
+      "WitnessBoundHodgeTier2HorizonLock true false false",
+      "WitnessBoundHodgeTier2HorizonLock",
+      "WitnessBoundHodgeTier2HorizonLock true false false :=",
+      "WitnessBoundHodgeTier2HorizonLock\" ]"
+    ]
+  },
+  {
+    "workspace": "02_Yang_Mills_4D",
+    "path": "D:\\Comfy UI\\yang mills and the mass gap",
+    "exists": true,
+    "branch": "release/v1.10.0-ym176",
+    "head": "e0ab649",
+    "latest_tag": "v1.73.0-ym-milestones-f26-f27-flag3-g2-live-harvest-v8.28",
+    "dirty_entries_count": 64,
+    "lean_toolchains": [
+      {
+        "path": "formal/lean4/lean-toolchain",
+        "version": "leanprover/lean4:v4.8.0"
+      },
+      {
+        "path": "formal/yang_mills_blueprint/lean-toolchain",
+        "version": "leanprover/lean4:v4.35.0"
+      },
+      {
+        "path": "governance/math_gov/examples/LeanDemoProject/lean-toolchain",
+        "version": "leanprover/lean4:v4.35.0"
+      }
+    ],
+    "project_lean_file_count": 1074,
+    "verify_no_traps_files": [
+      "formal/yang_mills_blueprint/YangMillsBlueprint/VerifyNoTraps.lean",
+      "formal/yang_mills_blueprint/YangMillsBlueprint/PhysicalMechanism/Native4DMilestoneF12VerifyNoTrapsV22OS0PrimeWickBoxMarginalAndMenottiOnofriBridge.lean"
+    ],
+    "horizon_lock_samples": [
+      "WitnessBoundLockAndOSRepeatedSquaringQuartetXXXCapstoneBridge",
+      "WitnessBoundLockAndOSRepeatedSquaringQuartetXXXCapstoneBridge.native_wilson_quartet30_vertical_pressing_and_strong_coupling_transfer_master_synthesis_4d",
+      "WitnessBoundLockAndOSRepeatedSquaringQuartetXXXCapstoneBridge.native_wilson_quartet30_os_repeated_squaring_and_four_replica_lebowitz_master_synthesis_4d",
+      "WitnessBoundLockAndOSRepeatedSquaringQuartetXXXCapstoneBridge.native_wilson_eleven_stage_tier2_roadmap_master_lyapunov_telescoping_4d"
+    ]
+  },
+  {
+    "workspace": "03_Riemann_Hypothesis",
+    "path": "D:\\Comfy UI\\rheihman hypothesis",
+    "exists": true,
+    "branch": "main",
+    "head": "3da5a83",
+    "latest_tag": "v3.7.0",
+    "dirty_entries_count": 2,
+    "lean_toolchains": [
+      {
+        "path": "lean-toolchain",
+        "version": "leanprover/lean4:v4.35.0"
+      },
+      {
+        "path": "math_gov_candidate_v0_6/MATH_GOV_v0_6_PROJECT_GOVERNANCE_ADOPTION_CANDIDATE/components/v0_5/examples/LeanDemoProject/lean-toolchain",
+        "version": "leanprover/lean4:v4.35.0"
+      },
+      {
+        "path": "research/interactive_lab/formal_lean4/SemilocalWeil/lean-toolchain",
+        "version": "leanprover/lean4:v4.35.0"
+      }
+    ],
+    "project_lean_file_count": 678,
+    "verify_no_traps_files": [
+      "RiemannBlueprint/VerifyNoTraps.lean",
+      "RiemannBlueprint/VerifyNoTrapsV21.lean",
+      "research/interactive_lab/monograph_additive_multiplicative/PAPER_I_SUBMISSION_PACKAGE/VerifyNoTraps.lean",
+      "research/interactive_lab/monograph_additive_multiplicative/GITHUB_PAPERS_AND_BENCHMARKS_REPO/02_classical_theorems_lean4/paper_a_littlewood_tauberian/VerifyNoTraps.lean",
+      "research/interactive_lab/monograph_additive_multiplicative/GITHUB_PAPERS_AND_BENCHMARKS_REPO/02_classical_theorems_lean4/paper_c_zero_free_region/VerifyNoTraps.lean",
+      "research/interactive_lab/monograph_additive_multiplicative/GITHUB_PAPERS_AND_BENCHMARKS_REPO/02_classical_theorems_lean4/paper_d_hardy_critical_line_zeros/VerifyNoTraps.lean",
+      "research/interactive_lab/monograph_additive_multiplicative/GITHUB_PAPERS_AND_BENCHMARKS_REPO/03_nyman_beurling_baez_duarte_wavelets/paper_b_titchmarsh_vasyunin_criterion/VerifyNoTraps.lean",
+      "research/interactive_lab/monograph_additive_multiplicative/GITHUB_PAPERS_AND_BENCHMARKS_REPO/04_spectral_diagnostics_and_audits/paper_i_prime_composite_partition/VerifyNoTraps.lean"
+    ],
+    "horizon_lock_samples": [
+      "WitnessBoundRiemannTier2HorizonLock true false false",
+      "WitnessBoundRiemannTier2HorizonLock",
+      "WitnessBoundRiemannTier2HorizonLock true false false :=",
+      "WitnessBoundRiemannTier2HorizonLock\" ]"
+    ]
+  },
+  {
+    "workspace": "04_Navier_Stokes_3D",
+    "path": "D:\\Comfy UI\\tubulance",
+    "exists": true,
+    "branch": "main",
+    "head": "d6d69a9",
+    "latest_tag": "v2.4.0-contemporary",
+    "dirty_entries_count": 0,
+    "lean_toolchains": [
+      {
+        "path": "mathlib_bridge/lean-toolchain",
+        "version": "leanprover/lean4:v4.35.0"
+      }
+    ],
+    "project_lean_file_count": 216,
+    "verify_no_traps_files": [
+      "formal/VerifyNoTraps.lean",
+      "mathlib_bridge/VerifyNoTraps.lean"
+    ],
+    "horizon_lock_samples": [
+      "WitnessBoundNavierStokesTier2HorizonLock true false false",
+      "WitnessBoundNavierStokesTier2HorizonLock",
+      "WitnessBoundNavierStokesTier2HorizonLock true false false :=",
+      "WitnessBoundNavierStokesTier2HorizonLock\" ]"
+    ]
+  },
+  {
+    "workspace": "05_Birch_Swinnerton_Dyer",
+    "path": "D:\\Comfy UI\\birch and swinnerton dyer",
+    "exists": true,
+    "branch": "main",
+    "head": "2d6ac88",
+    "latest_tag": "v1.3.0",
+    "dirty_entries_count": 1,
+    "lean_toolchains": [
+      {
+        "path": "lean-toolchain",
+        "version": "leanprover/lean4:v4.35.0"
+      },
+      {
+        "path": "mathlib_bridge/lean-toolchain",
+        "version": "leanprover/lean4:v4.35.0"
+      }
+    ],
+    "project_lean_file_count": 22,
+    "verify_no_traps_files": [
+      "formal/VerifyNoTrapsCore.lean",
+      "mathlib_bridge/VerifyNoTraps.lean"
+    ],
+    "horizon_lock_samples": [
+      "WitnessBoundBSDTier2HorizonLock true false false",
+      "WitnessBoundBSDTier2HorizonLock\" ]"
+    ]
+  }
+]
