@@ -1,0 +1,174 @@
+{
+  "probe": "probe_594_layer4_stride_stout_uniform_L6_L8_L10_scaling_gpu",
+  "dag_node": "L4-LEAF-01A",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_tier": "Tier 1A (verified-finite GPU Layer-4 volume scaling); Tier 2 FLAG2 strictly OPEN",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "beta": 5.7,
+  "rho_stout": 0.14,
+  "safe_cone_uniform_L6_L8_L10": true,
+  "diffusion_cone_overlap_growth_at_s6": true,
+  "volumes": [
+    {
+      "L": 6,
+      "M_at_b2": 3,
+      "n_sublattice_b2": 27,
+      "rows": [
+        {
+          "s": 0,
+          "r_smear_sq_8rhos": 0.0,
+          "diffusion_ratio_8rhos_over_b2sq": 0.0,
+          "mean_spatial_plaquette": 0.596388700311741,
+          "b1_kappa_over_c0": 0.671178170990119,
+          "b2_kappa_over_c0": 0.5784445494496264,
+          "b2_contractive_lt_1": true
+        },
+        {
+          "s": 1,
+          "r_smear_sq_8rhos": 1.12,
+          "diffusion_ratio_8rhos_over_b2sq": 0.28,
+          "mean_spatial_plaquette": 0.8747689854149693,
+          "b1_kappa_over_c0": 0.9584397369768856,
+          "b2_kappa_over_c0": 0.6459842117385423,
+          "b2_contractive_lt_1": true
+        },
+        {
+          "s": 2,
+          "r_smear_sq_8rhos": 2.24,
+          "diffusion_ratio_8rhos_over_b2sq": 0.56,
+          "mean_spatial_plaquette": 0.9526159119523522,
+          "b1_kappa_over_c0": 1.5990141695318174,
+          "b2_kappa_over_c0": 0.7457592827652446,
+          "b2_contractive_lt_1": true
+        },
+        {
+          "s": 4,
+          "r_smear_sq_8rhos": 4.48,
+          "diffusion_ratio_8rhos_over_b2sq": 1.12,
+          "mean_spatial_plaquette": 0.9875525224023525,
+          "b1_kappa_over_c0": 2.7558514285628526,
+          "b2_kappa_over_c0": 0.8168561285811315,
+          "b2_contractive_lt_1": true
+        },
+        {
+          "s": 6,
+          "r_smear_sq_8rhos": 6.72,
+          "diffusion_ratio_8rhos_over_b2sq": 1.68,
+          "mean_spatial_plaquette": 0.9947966281406069,
+          "b1_kappa_over_c0": 3.710185850216859,
+          "b2_kappa_over_c0": 1.3964597815732223,
+          "b2_contractive_lt_1": false
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "M_at_b2": 4,
+      "n_sublattice_b2": 64,
+      "rows": [
+        {
+          "s": 0,
+          "r_smear_sq_8rhos": 0.0,
+          "diffusion_ratio_8rhos_over_b2sq": 0.0,
+          "mean_spatial_plaquette": 0.5960268662383646,
+          "b1_kappa_over_c0": 0.5961953748834548,
+          "b2_kappa_over_c0": 0.5169280441034,
+          "b2_contractive_lt_1": true
+        },
+        {
+          "s": 1,
+          "r_smear_sq_8rhos": 1.12,
+          "diffusion_ratio_8rhos_over_b2sq": 0.28,
+          "mean_spatial_plaquette": 0.8728814690218062,
+          "b1_kappa_over_c0": 0.9596475043845513,
+          "b2_kappa_over_c0": 0.6080620060163759,
+          "b2_contractive_lt_1": true
+        },
+        {
+          "s": 2,
+          "r_smear_sq_8rhos": 2.24,
+          "diffusion_ratio_8rhos_over_b2sq": 0.56,
+          "mean_spatial_plaquette": 0.951167532503348,
+          "b1_kappa_over_c0": 1.622630479248471,
+          "b2_kappa_over_c0": 0.6653416307603635,
+          "b2_contractive_lt_1": true
+        },
+        {
+          "s": 4,
+          "r_smear_sq_8rhos": 4.48,
+          "diffusion_ratio_8rhos_over_b2sq": 1.12,
+          "mean_spatial_plaquette": 0.9869781563535678,
+          "b1_kappa_over_c0": 2.867934000788499,
+          "b2_kappa_over_c0": 0.9291664448601151,
+          "b2_contractive_lt_1": true
+        },
+        {
+          "s": 6,
+          "r_smear_sq_8rhos": 6.72,
+          "diffusion_ratio_8rhos_over_b2sq": 1.68,
+          "mean_spatial_plaquette": 0.9943645245278578,
+          "b1_kappa_over_c0": 3.823057590171792,
+          "b2_kappa_over_c0": 1.4087124075561936,
+          "b2_contractive_lt_1": false
+        }
+      ]
+    },
+    {
+      "L": 10,
+      "M_at_b2": 5,
+      "n_sublattice_b2": 125,
+      "rows": [
+        {
+          "s": 0,
+          "r_smear_sq_8rhos": 0.0,
+          "diffusion_ratio_8rhos_over_b2sq": 0.0,
+          "mean_spatial_plaquette": 0.6059372680531021,
+          "b1_kappa_over_c0": 0.6033521426839972,
+          "b2_kappa_over_c0": 0.5319139049250798,
+          "b2_contractive_lt_1": true
+        },
+        {
+          "s": 1,
+          "r_smear_sq_8rhos": 1.12,
+          "diffusion_ratio_8rhos_over_b2sq": 0.28,
+          "mean_spatial_plaquette": 0.8812185705560954,
+          "b1_kappa_over_c0": 0.9702193361065519,
+          "b2_kappa_over_c0": 0.5988057710870643,
+          "b2_contractive_lt_1": true
+        },
+        {
+          "s": 2,
+          "r_smear_sq_8rhos": 2.24,
+          "diffusion_ratio_8rhos_over_b2sq": 0.56,
+          "mean_spatial_plaquette": 0.9561633767557709,
+          "b1_kappa_over_c0": 1.6973357991102183,
+          "b2_kappa_over_c0": 0.6462504936196042,
+          "b2_contractive_lt_1": true
+        },
+        {
+          "s": 4,
+          "r_smear_sq_8rhos": 4.48,
+          "diffusion_ratio_8rhos_over_b2sq": 1.12,
+          "mean_spatial_plaquette": 0.9888660738132066,
+          "b1_kappa_over_c0": 2.950815549878129,
+          "b2_kappa_over_c0": 0.9333797562225263,
+          "b2_contractive_lt_1": true
+        },
+        {
+          "s": 6,
+          "r_smear_sq_8rhos": 6.72,
+          "diffusion_ratio_8rhos_over_b2sq": 1.68,
+          "mean_spatial_plaquette": 0.9953197990315655,
+          "b1_kappa_over_c0": 3.8307435123934064,
+          "b2_kappa_over_c0": 1.2965386220868595,
+          "b2_contractive_lt_1": false
+        }
+      ]
+    }
+  ],
+  "peak_gpu_alloc_mb": 32.0068,
+  "elapsed_sec": 13.9164,
+  "status": "PASS",
+  "sha256": "9f4964b1ed323c59716c153dd393a9a471a07c5ce02aa70084e587a2547874a7"
+}

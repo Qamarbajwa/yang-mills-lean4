@@ -245,7 +245,7 @@
       "parent": "L3-LEAF-01",
       "priority": 95,
       "title": "Uniform-in-L Scaling of Stride-b Spatial-Stout Gershgorin Contraction (L=6,8,10)",
-      "status": "OPEN_LEAF",
+      "status": "FULL_BEDROCK",
       "hypothesis_to_test": "Test whether stride b=2 and b=3 spatial-stout (Delta_t=0) Gershgorin ratio kappa(b)/c0 stays strictly < 1 uniformly across L=6,8,10 without antipodal wrap-around bias, and identify the exact diffusion-cone threshold s/b^2 where smearing overlap overtakes spatial decay.",
       "short_slug": "StrideStoutUniformVolumeAndDiffusionBridge",
       "probe_slug": "layer4_stride_stout_uniform_L6_L8_L10_scaling_gpu",
@@ -255,8 +255,11 @@
       "provides_seams": [
         "uniform_L_stride_stout_diffusion_cone"
       ],
-      "refutes_seams": [],
-      "evidence": ""
+      "refutes_seams": [
+        "over_smeared_diffusion_cone_breach_8rhos_gt_b2"
+      ],
+      "evidence": "Native4DMilestoneF54StrideStoutUniformVolumeAndDiffusionBridge.lean (.olean verified) + scripts/probe_594_layer4_stride_stout_uniform_L6_L8_L10_scaling_gpu_receipt.json (sha256=9f4964b1ed323c59...) | Confirmed uniform-in-L contraction across L=6,8,10 (M=3,4,5, no antipodal collapse) for b=2 inside safe cone 8*rho*s < b^2 (0.52-0.75 < 1); confirmed exact over-smearing No-Go breach at s=6 (1.30-1.41 > 1 on all L)",
+      "completed_utc": "2026-12-14T01:47:37.439110+00:00"
     }
   ],
   "synthesis_bridges": [
