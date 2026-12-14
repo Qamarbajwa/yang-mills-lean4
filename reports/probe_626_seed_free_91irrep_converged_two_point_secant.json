@@ -1,0 +1,73 @@
+{
+  "probe_id": "YM Phase-20 Probe 626 (Step 1 \u2014 91-Irrep Converged Two-Point Secant)",
+  "title": "Seed-Free 91-Irrep (p+q<=12) Convergence Verification of Two-Point Secant Crossover Bound",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "rng_calls": 0,
+  "elapsed_seconds": 13.487600499996915,
+  "status": "PASS",
+  "n_irreps": 91,
+  "ortho_err": 5.377670754866218e-16,
+  "beta_crit_45irrep_probe623": 8.7982,
+  "beta_crit_91irrep_probe626": 8.79793701171875,
+  "convergence_shift": 0.0002629882812499318,
+  "max_tail_weight_shell12": 3.4224395715746053e-06,
+  "rows": [
+    {
+      "beta2": 8.0,
+      "beta1_opt": 5.0,
+      "u_two_point_secant_91irrep": 0.6461748578611898,
+      "f_chain_lower": -6.0914677681681315,
+      "u_var": 0.2885176653601462,
+      "kl_site": 7.566652890573923,
+      "tail_weight_shell12": 4.81838371156768e-08,
+      "below_0_55": false
+    },
+    {
+      "beta2": 8.5,
+      "beta1_opt": 5.848101265822785,
+      "u_two_point_secant_91irrep": 0.5863270837753699,
+      "f_chain_lower": -6.230520155289971,
+      "u_var": 0.2681465579712825,
+      "kl_site": 7.902548825068141,
+      "tail_weight_shell12": 1.7632295387504774e-07,
+      "below_0_55": false
+    },
+    {
+      "beta2": 8.8,
+      "beta1_opt": 6.3873417721519,
+      "u_two_point_secant_91irrep": 0.5497382245948499,
+      "f_chain_lower": -6.309328651039067,
+      "u_var": 0.2573026793373807,
+      "kl_site": 8.090130145740233,
+      "tail_weight_shell12": 3.5225595245245433e-07,
+      "below_0_55": true
+    },
+    {
+      "beta2": 9.0,
+      "beta1_opt": 6.872151898734177,
+      "u_two_point_secant_91irrep": 0.524543929336695,
+      "f_chain_lower": -6.360123673156951,
+      "u_var": 0.2505916901649907,
+      "kl_site": 8.209596923344069,
+      "tail_weight_shell12": 5.411928298209182e-07,
+      "below_0_55": true
+    },
+    {
+      "beta2": 10.0,
+      "beta1_opt": 9.9,
+      "u_two_point_secant_91irrep": -0.0765408645311541,
+      "f_chain_lower": -6.595793893947784,
+      "u_var": 0.22188487526449863,
+      "kl_site": 8.753890282605596,
+      "tail_weight_shell12": 3.4224395715746053e-06,
+      "below_0_55": true
+    }
+  ],
+  "tier2_epistemic_lock": {
+    "flag1a_gauge_invariance": true,
+    "flag2_uniform_L_crossover_mass_gap": false,
+    "flag3_continuum_os_mass_gap": false
+  },
+  "sha256": "0f2187081673e3945f2c9a6c80c9f06fdab94d70fa44f55930186fee25a7485a"
+}

@@ -1,0 +1,84 @@
+{
+  "probe_id": "YM Phase-20 Probe 627 (Step 2 \u2014 All-Hexagon Torus m x m Scaling Sweep)",
+  "title": "Seed-Free Verification of Exact 8*sin^2(pi/m) Spectral Gap & chi=0, Betti_1=2 Across m=2..12",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "rng_calls": 0,
+  "elapsed_seconds": 0.027495899994391948,
+  "status": "PASS",
+  "max_gap_err": 6.661338147750939e-15,
+  "continuum_limit_m2_lam1": 78.95683520871486,
+  "rows": [
+    {
+      "m": 2,
+      "V": 8,
+      "E": 12,
+      "F": 4,
+      "chi": 0,
+      "B1_B2_max": 0,
+      "beta_1": 2,
+      "lambda1_numeric": 7.9999999999999964,
+      "lambda1_exact_8sin2": 8.0,
+      "abs_err": 3.552713678800501e-15,
+      "m2_times_lambda1": 31.999999999999986
+    },
+    {
+      "m": 4,
+      "V": 32,
+      "E": 48,
+      "F": 16,
+      "chi": 0,
+      "B1_B2_max": 0,
+      "beta_1": 2,
+      "lambda1_numeric": 3.9999999999999942,
+      "lambda1_exact_8sin2": 4.000000000000001,
+      "abs_err": 6.661338147750939e-15,
+      "m2_times_lambda1": 63.99999999999991
+    },
+    {
+      "m": 6,
+      "V": 72,
+      "E": 108,
+      "F": 36,
+      "chi": 0,
+      "B1_B2_max": 0,
+      "beta_1": 2,
+      "lambda1_numeric": 1.9999999999999933,
+      "lambda1_exact_8sin2": 1.9999999999999996,
+      "abs_err": 6.217248937900877e-15,
+      "m2_times_lambda1": 71.99999999999976
+    },
+    {
+      "m": 8,
+      "V": 128,
+      "E": 192,
+      "F": 64,
+      "chi": 0,
+      "B1_B2_max": 0,
+      "beta_1": 2,
+      "lambda1_numeric": 1.1715728752538053,
+      "lambda1_exact_8sin2": 1.17157287525381,
+      "abs_err": 4.6629367034256575e-15,
+      "m2_times_lambda1": 74.98066401624354
+    },
+    {
+      "m": 12,
+      "V": 288,
+      "E": 432,
+      "F": 144,
+      "chi": 0,
+      "B1_B2_max": 0,
+      "beta_1": null,
+      "lambda1_numeric": 0.5358983848622434,
+      "lambda1_exact_8sin2": 0.5358983848622453,
+      "abs_err": 1.887379141862766e-15,
+      "m2_times_lambda1": 77.16936742016304
+    }
+  ],
+  "tier2_epistemic_lock": {
+    "flag1a_gauge_invariance": true,
+    "flag2_uniform_L_crossover_mass_gap": false,
+    "flag3_continuum_os_mass_gap": false
+  },
+  "sha256": "cc6c925787aaa39e96cd7f04f37e9d1235896e9e1a7cc2fbe4e7baffe0478d77"
+}
