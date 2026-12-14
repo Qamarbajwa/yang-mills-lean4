@@ -1,0 +1,1060 @@
+{
+  "probe_id": "Probe_590",
+  "title": "Phase-3 Well-Thermalized 4D SU(3) Spatial-RG Quantum Calculation, Standard Value vs. Randomness Noise & 6-Matrix Vulnerability Tracker",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "epistemic_lock": {
+    "tier_1a_finite_verified": true,
+    "tier_2_clay_continuum_gap_proved": false,
+    "horizon_lock": "true / false / false (TIER2-FLAG1B/2/3 STRICTLY OPEN)"
+  },
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "total_elapsed_s": 91.84,
+  "ensembles": {
+    "haar_beta0.00_L8": {
+      "beta": 0.0,
+      "L": 8,
+      "a_fm": 0.0,
+      "L_phys_fm": 0.0,
+      "therm_sweeps": 0,
+      "n_cfg": 48,
+      "sep_sweeps": 1,
+      "elapsed_s": 5.7,
+      "tau_int_plaq": 0.5,
+      "plaquette": {
+        "calc_mean": -0.0003978604809162789,
+        "calc_err": 0.00027199699872988155,
+        "standard_ref": 0.0,
+        "diff_from_std": -0.0003978604809162789,
+        "intrinsic_single_site_randomness_std": 0.2355485325679183,
+        "exact_haar_std_1_over_sqrt18": 0.23570226039551587
+      },
+      "weyl_bakry_emery": {
+        "global_min_lambda_weyl": 1.80096435546875,
+        "f48_analytical_floor": 1.5,
+        "above_f48_floor": true,
+        "mean_lambda_weyl_k0": 2.299779772758484,
+        "mean_wdet_k0": 15.039228598276773,
+        "intrinsic_wdet_std_k0": 7.428752978642781,
+        "exact_haar_wdet_ref": 15.0,
+        "blocked_lambda_weyl_means": {
+          "0": 2.299779772758484,
+          "4": 9.275540192921957,
+          "8": 26.20657761891683,
+          "12": 51.22008832295736
+        },
+        "blocked_wdet_means": {
+          "0": 15.039228598276773,
+          "4": 1.7423232396443684,
+          "8": 0.20482338964939117,
+          "12": 0.031973566549519696
+        }
+      },
+      "spatial_rg_glueball_0pp": {
+        "depths": [
+          0,
+          4,
+          8,
+          12
+        ],
+        "m_diag_01_by_depth": [
+          27.631021115928547,
+          27.631021115928547,
+          27.631021115928547,
+          27.631021115928547
+        ],
+        "m_diag_01_err_by_depth": [
+          0.0,
+          0.0,
+          0.0,
+          19.98572734511428
+        ],
+        "monotone_descent_k0_to_k12": null,
+        "am_gevp_01": 2.888114834859056,
+        "am_gevp_01_err": 1.6164418568724708,
+        "m0pp_gev_calc": 0.0,
+        "m0pp_gev_err": 0.0,
+        "m0pp_gev_standard_continuum": 1.653,
+        "m0pp_gev_missing_shift": 0.0,
+        "os3_spatial_by_depth": {
+          "0": {
+            "H2_norm": -0.03914251889190022,
+            "H2_norm_err": 0.05151503428736637,
+            "H2_snr": 0.7598270957862799
+          },
+          "4": {
+            "H2_norm": 0.00026667704067177166,
+            "H2_norm_err": 0.04004530226318338,
+            "H2_snr": 0.006659383887756234
+          },
+          "8": {
+            "H2_norm": 0.04590737572155936,
+            "H2_norm_err": 0.05503261565819037,
+            "H2_snr": 0.834184876958998
+          },
+          "12": {
+            "H2_norm": 0.08820246219643409,
+            "H2_norm_err": 0.06049428450655059,
+            "H2_snr": 1.4580296786034908
+          }
+        },
+        "os3_4d_control": {
+          "H2_norm": 0.0002130598464893915,
+          "H2_norm_err": 0.043625212508187454,
+          "H2_snr": 0.004883869538730729
+        }
+      },
+      "signal_vs_randomness_tau_curve": [
+        {
+          "tau": 0,
+          "signal_norm": 1.0,
+          "sampling_noise_norm": 0.06679694394768727,
+          "intrinsic_quantum_randomness_norm": 0.494314906431122,
+          "snr": 14.970744781125923,
+          "gevp_lambda0": 1.0000000000000004,
+          "gevp_lambda0_err": 3.6183520782179874e-15,
+          "gevp_lambda1": 0.9999999999999994,
+          "gevp_lambda1_err": 3.7253524906046706e-15
+        },
+        {
+          "tau": 1,
+          "signal_norm": -0.027471558767939365,
+          "sampling_noise_norm": 0.05847322728305982,
+          "intrinsic_quantum_randomness_norm": 0.3915280382571142,
+          "snr": 0.46981430723763223,
+          "gevp_lambda0": 0.05568108176694467,
+          "gevp_lambda0_err": 0.06814653844820186,
+          "gevp_lambda1": -0.007009690464112646,
+          "gevp_lambda1_err": 0.04753888180801103
+        },
+        {
+          "tau": 2,
+          "signal_norm": 0.08895714873757443,
+          "sampling_noise_norm": 0.06382429257856106,
+          "intrinsic_quantum_randomness_norm": 0.40282380833793213,
+          "snr": 1.3937819777332814,
+          "gevp_lambda0": 0.1011820881657344,
+          "gevp_lambda0_err": 0.05849301976398446,
+          "gevp_lambda1": -0.009245601866777082,
+          "gevp_lambda1_err": 0.027763956842869284
+        },
+        {
+          "tau": 3,
+          "signal_norm": -0.05631992021901452,
+          "sampling_noise_norm": 0.0732668819412646,
+          "intrinsic_quantum_randomness_norm": 0.3872310664531923,
+          "snr": 0.7686954695869841,
+          "gevp_lambda0": 0.05821078332608001,
+          "gevp_lambda0_err": 0.03702516681158943,
+          "gevp_lambda1": 0.03640328121206141,
+          "gevp_lambda1_err": 0.04167503780805094
+        },
+        {
+          "tau": 4,
+          "signal_norm": 0.05864404613133904,
+          "sampling_noise_norm": 0.05184963170233539,
+          "intrinsic_quantum_randomness_norm": 0.3445966118064183,
+          "snr": 1.1310407462103076,
+          "gevp_lambda0": 0.1322137325172461,
+          "gevp_lambda0_err": 0.06466208915477224,
+          "gevp_lambda1": 0.06188692389352841,
+          "gevp_lambda1_err": 0.0683745245914652
+        }
+      ],
+      "parisi_lepage_snr_wall_tau": 1,
+      "real_time_quantum_W_t": [
+        {
+          "t_lat": 0.0,
+          "re_W": 1.0,
+          "err_re_W": 0.0
+        },
+        {
+          "t_lat": 0.25,
+          "re_W": 0.4951514065594699,
+          "err_re_W": 0.22701803767261183
+        },
+        {
+          "t_lat": 0.5,
+          "re_W": 0.22912210088614035,
+          "err_re_W": 0.6814777137297868
+        },
+        {
+          "t_lat": 0.75,
+          "re_W": -0.5654851549285081,
+          "err_re_W": 0.8532244372843548
+        },
+        {
+          "t_lat": 1.0,
+          "re_W": -0.7754184531687551,
+          "err_re_W": 0.34455482085956074
+        },
+        {
+          "t_lat": 1.25,
+          "re_W": -0.7597957778387558,
+          "err_re_W": 0.7755986168136905
+        },
+        {
+          "t_lat": 1.5,
+          "re_W": -0.36019883004147996,
+          "err_re_W": 1.9137780711271897
+        },
+        {
+          "t_lat": 1.75,
+          "re_W": 0.3714836825799326,
+          "err_re_W": 2.2653566348645677
+        },
+        {
+          "t_lat": 2.0,
+          "re_W": 0.6230757033991425,
+          "err_re_W": 1.3341798542657386
+        },
+        {
+          "t_lat": 2.25,
+          "re_W": 0.9722730015525578,
+          "err_re_W": 0.6597725444896739
+        },
+        {
+          "t_lat": 2.5,
+          "re_W": 0.353333468088849,
+          "err_re_W": 2.7680296653872465
+        },
+        {
+          "t_lat": 2.75,
+          "re_W": 0.06859731542989894,
+          "err_re_W": 3.763701011014773
+        },
+        {
+          "t_lat": 3.0,
+          "re_W": -0.7391614289720037,
+          "err_re_W": 2.8409785022648233
+        },
+        {
+          "t_lat": 3.25,
+          "re_W": -0.7582750777329902,
+          "err_re_W": 0.1714511981415399
+        },
+        {
+          "t_lat": 3.5,
+          "re_W": -0.7090750706356526,
+          "err_re_W": 3.037343028731509
+        },
+        {
+          "t_lat": 3.75,
+          "re_W": -0.1355183565256065,
+          "err_re_W": 5.082308610002109
+        },
+        {
+          "t_lat": 4.0,
+          "re_W": 0.49131703866245263,
+          "err_re_W": 4.66550233538155
+        },
+        {
+          "t_lat": 4.25,
+          "re_W": 0.7297912114151351,
+          "err_re_W": 1.6803193966138925
+        },
+        {
+          "t_lat": 4.5,
+          "re_W": 0.8908786344607876,
+          "err_re_W": 2.578287656900338
+        },
+        {
+          "t_lat": 4.75,
+          "re_W": 0.20460844440405923,
+          "err_re_W": 5.9628319156397716
+        },
+        {
+          "t_lat": 5.0,
+          "re_W": -0.10406288362457528,
+          "err_re_W": 6.556089620300958
+        }
+      ],
+      "matrix_vulnerability_ranking": [
+        {
+          "id": "M5_OS3_Hankel_2x2",
+          "name": "OS3 Reflection-Positivity Hankel H_2(tau) (2x2)",
+          "dim": "2x2",
+          "role": "Quantum positivity certificate det(H_2) >= 0",
+          "sampling_noise_rel_base_pct": 12.341028840160503,
+          "sampling_noise_rel_shift_pct": 92.5895997628946,
+          "det_rel_noise_base_pct": 76.1527935678534,
+          "det_rel_noise_shift_pct": 184.7685905511053,
+          "sampling_noise_rel_pct": 184.7685905511053,
+          "condition_number": 11.356326223164437,
+          "vulnerability_metric": 184.7685905511053,
+          "note": "Determinant det(H_2) = C(tau)C(tau+2) - C(tau+1)^2 suffers catastrophic cancellation & quadratic decay exp(-2 m tau) at tau>=1.",
+          "vulnerability_rank": 1
+        },
+        {
+          "id": "M4_GEVP_Corr_4x4",
+          "name": "Spatial-RG Correlation Matrix C_ij(tau) (4x4)",
+          "dim": "4x4",
+          "role": "Multi-depth (k=0,4,8,12) vacuum-subtracted glueball correlator",
+          "sampling_noise_rel_tau1_pct": 111.2523515963321,
+          "sampling_noise_rel_tau2_pct": 142.300358384651,
+          "sampling_noise_rel_pct": 142.300358384651,
+          "condition_number": 43.63940483143468,
+          "vulnerability_metric": 142.300358384651,
+          "note": "High condition number (strongly correlated APE levels k=4,8,12) + Parisi-Lepage exponential signal decay at tau>=2.",
+          "vulnerability_rank": 2
+        },
+        {
+          "id": "M2_Plaquette_SU3",
+          "name": "Plaquette Loop Matrix U_p (3x3 SU(3))",
+          "dim": "3x3",
+          "role": "Local field-strength holonomy (<chi_3>)",
+          "intrinsic_randomness_frob": 1.7320499822752975,
+          "signal_frob": 0.0016908282414078712,
+          "sampling_noise_rel_pct": 135.6966460719367,
+          "condition_number": 1.0,
+          "vulnerability_metric": 135.6966460719367,
+          "note": "Rock-solid self-averaging over 3*L^4 plaquettes; tiny sampling noise (<0.2%) at beta=5.70/6.00.",
+          "vulnerability_rank": 3
+        },
+        {
+          "id": "M6_Transfer_GEVP_4x4",
+          "name": "GEVP Transfer Matrix T_eff = C(0)^(-1/2) C(tau) C(0)^(-1/2) (4x4)",
+          "dim": "4x4",
+          "role": "Real-time quantum Hamiltonian generator H = -(1/a) ln T_eff",
+          "sampling_noise_rel_tau1_pct": 107.79819261691446,
+          "sampling_noise_rel_tau2_pct": 115.16915710166838,
+          "excited_eval_rel_noise_tau1_pct": [
+            122.38723869164727,
+            678.1880320021943,
+            110.75849402559047,
+            31.191183654281318
+          ],
+          "sampling_noise_rel_pct": 115.16915710166838,
+          "condition_number": 43.63940483143468,
+          "vulnerability_metric": 115.16915710166838,
+          "note": "MOST SENSITIVE OPERATOR MATRIX: C(0)^(-1/2) whitening amplifies statistical noise by cond(C(0)) while excited eigenvalues decay as exp(-E_n tau).",
+          "vulnerability_rank": 4
+        },
+        {
+          "id": "M3_Weyl_Hessian_2x2",
+          "name": "Weyl Bakry-Emery Hessian H_Weyl (2x2 Cartan)",
+          "dim": "2x2",
+          "role": "Curved entropic curvature barrier (floor >= 1.5)",
+          "global_min_lambda": 1.80096435546875,
+          "mean_lambda_min": 2.299779772758484,
+          "sampling_noise_rel_pct": 2.214966987751562,
+          "condition_number": 6.930621862411499,
+          "vulnerability_metric": 2.214966987751562,
+          "note": "Strictly protected from below by F48 floor >= 1.5; heavy upper tail when APE blocking pushes eigenvalues toward Weyl walls (2/alpha^2).",
+          "vulnerability_rank": 5
+        },
+        {
+          "id": "M1_Link_SU3",
+          "name": "Link Gauge Matrix U_mu(x) (3x3 SU(3))",
+          "dim": "3x3",
+          "role": "Microscopic gauge transport (non-gauge-invariant)",
+          "unitarity_error": 2.3634663974074024e-07,
+          "intrinsic_randomness_frob": 1.7320495728183056,
+          "signal_frob": 0.0020681634183678504,
+          "sampling_noise_rel_pct": 100.0,
+          "condition_number": 1.0,
+          "vulnerability_metric": 2.3634663974074023e-05,
+          "note": "Exact unitarity (cond=1.0); zero gauge-fixed mean (<U>=0 by Elitzur's theorem) -> 100% intrinsic Haar orbit randomness.",
+          "vulnerability_rank": 6
+        }
+      ]
+    },
+    "phys_beta5.70_L8": {
+      "beta": 5.7,
+      "L": 8,
+      "a_fm": 0.171,
+      "L_phys_fm": 1.368,
+      "therm_sweeps": 120,
+      "n_cfg": 112,
+      "sep_sweeps": 3,
+      "elapsed_s": 38.72,
+      "tau_int_plaq": 3.645,
+      "plaquette": {
+        "calc_mean": 0.5463184847363404,
+        "calc_err": 0.0006579194185767472,
+        "standard_ref": 0.5492,
+        "diff_from_std": -0.002881515263659651,
+        "intrinsic_single_site_randomness_std": 0.21004966726260527,
+        "exact_haar_std_1_over_sqrt18": 0.23570226039551587
+      },
+      "weyl_bakry_emery": {
+        "global_min_lambda_weyl": 1.8011322021484375,
+        "f48_analytical_floor": 1.5,
+        "above_f48_floor": true,
+        "mean_lambda_weyl_k0": 3.676238707133702,
+        "mean_wdet_k0": 5.969731058393206,
+        "intrinsic_wdet_std_k0": 5.983313049588885,
+        "exact_haar_wdet_ref": 15.0,
+        "blocked_lambda_weyl_means": {
+          "0": 3.676238707133702,
+          "4": 54.60088184901646,
+          "8": 134.27583476475306,
+          "12": 217.2598648071289
+        },
+        "blocked_wdet_means": {
+          "0": 5.969731058393206,
+          "4": 0.019134253396519592,
+          "8": 0.001427205345992531,
+          "12": 0.00031221280369209126
+        }
+      },
+      "spatial_rg_glueball_0pp": {
+        "depths": [
+          0,
+          4,
+          8,
+          12
+        ],
+        "m_diag_01_by_depth": [
+          1.5517239947487138,
+          1.2547674163623797,
+          1.1910719274060988,
+          1.2228701740701833
+        ],
+        "m_diag_01_err_by_depth": [
+          0.22389722581603244,
+          0.171933781031276,
+          0.15386094257785207,
+          0.16393716870491745
+        ],
+        "monotone_descent_k0_to_k12": true,
+        "am_gevp_01": 1.0956936420883299,
+        "am_gevp_01_err": 0.14697928922092346,
+        "m0pp_gev_calc": 1.2643854844255464,
+        "m0pp_gev_err": 0.16960806621814672,
+        "m0pp_gev_standard_continuum": 1.653,
+        "m0pp_gev_missing_shift": -0.3886145155744536,
+        "os3_spatial_by_depth": {
+          "0": {
+            "H2_norm": -0.0770970336604275,
+            "H2_norm_err": 0.02594089528900497,
+            "H2_snr": 2.9720267092364008
+          },
+          "4": {
+            "H2_norm": -0.044810259959696626,
+            "H2_norm_err": 0.026553993853948202,
+            "H2_snr": 1.6875148878229471
+          },
+          "8": {
+            "H2_norm": -0.0442423789475658,
+            "H2_norm_err": 0.022641022247655195,
+            "H2_snr": 1.9540804502388465
+          },
+          "12": {
+            "H2_norm": -0.05415468118512252,
+            "H2_norm_err": 0.020461685785116434,
+            "H2_snr": 2.646638295292069
+          }
+        },
+        "os3_4d_control": {
+          "H2_norm": -0.18233076900665976,
+          "H2_norm_err": 0.029813228402137373,
+          "H2_snr": 6.115767354923162
+        }
+      },
+      "signal_vs_randomness_tau_curve": [
+        {
+          "tau": 0,
+          "signal_norm": 1.0,
+          "sampling_noise_norm": 0.08706938746290016,
+          "intrinsic_quantum_randomness_norm": 0.5883834827074991,
+          "snr": 11.485092856844721,
+          "gevp_lambda0": 1.0000000000000095,
+          "gevp_lambda0_err": 1.624590531730463e-14,
+          "gevp_lambda1": 1.0000000000000024,
+          "gevp_lambda1_err": 2.635318458831944e-15
+        },
+        {
+          "tau": 1,
+          "signal_norm": 0.2943840198297705,
+          "sampling_noise_norm": 0.0657893316962999,
+          "intrinsic_quantum_randomness_norm": 0.3821670493362756,
+          "snr": 4.474646758667822,
+          "gevp_lambda0": 0.33430763665849705,
+          "gevp_lambda0_err": 0.047935492402511874,
+          "gevp_lambda1": 0.12610353744719335,
+          "gevp_lambda1_err": 0.03510257080712655
+        },
+        {
+          "tau": 2,
+          "signal_norm": 0.03250726994601221,
+          "sampling_noise_norm": 0.024895087683159595,
+          "intrinsic_quantum_randomness_norm": 0.28388076348751934,
+          "snr": 1.3057704539840571,
+          "gevp_lambda0": 0.05481854737642538,
+          "gevp_lambda0_err": 0.02494577108569893,
+          "gevp_lambda1": -0.01747991368122139,
+          "gevp_lambda1_err": 0.0352056716131346
+        },
+        {
+          "tau": 3,
+          "signal_norm": -0.08115075728486144,
+          "sampling_noise_norm": 0.05094021134036574,
+          "intrinsic_quantum_randomness_norm": 0.3678295987613493,
+          "snr": 1.593058904735176,
+          "gevp_lambda0": 0.018937969007023034,
+          "gevp_lambda0_err": 0.02575984746908343,
+          "gevp_lambda1": 0.003996788757274167,
+          "gevp_lambda1_err": 0.025526022467469583
+        },
+        {
+          "tau": 4,
+          "signal_norm": -0.18907281080016963,
+          "sampling_noise_norm": 0.07850472499280625,
+          "intrinsic_quantum_randomness_norm": 0.5468018231519582,
+          "snr": 2.4084258726783037,
+          "gevp_lambda0": -0.00970057551944615,
+          "gevp_lambda0_err": 0.0361106811476229,
+          "gevp_lambda1": -0.04610616943040166,
+          "gevp_lambda1_err": 0.05003096579499167
+        }
+      ],
+      "parisi_lepage_snr_wall_tau": 2,
+      "real_time_quantum_W_t": [
+        {
+          "t_lat": 0.0,
+          "re_W": 1.0,
+          "err_re_W": 0.0
+        },
+        {
+          "t_lat": 0.25,
+          "re_W": 0.9486561396940597,
+          "err_re_W": 0.008448885680768532
+        },
+        {
+          "t_lat": 0.5,
+          "re_W": 0.8021376261020094,
+          "err_re_W": 0.032535542976515765
+        },
+        {
+          "t_lat": 0.75,
+          "re_W": 0.5814579250407523,
+          "err_re_W": 0.06862090241818779
+        },
+        {
+          "t_lat": 1.0,
+          "re_W": 0.3169204682074588,
+          "err_re_W": 0.11109560269453451
+        },
+        {
+          "t_lat": 1.25,
+          "re_W": 0.04223020354752996,
+          "err_re_W": 0.15301588831844834
+        },
+        {
+          "t_lat": 1.5,
+          "re_W": -0.21168287668782873,
+          "err_re_W": 0.18690298291949695
+        },
+        {
+          "t_lat": 1.75,
+          "re_W": -0.4217077484886358,
+          "err_re_W": 0.2056253339012468
+        },
+        {
+          "t_lat": 2.0,
+          "re_W": -0.5753704032161597,
+          "err_re_W": 0.20327374019030106
+        },
+        {
+          "t_lat": 2.25,
+          "re_W": -0.6709289261541819,
+          "err_re_W": 0.17593850556670967
+        },
+        {
+          "t_lat": 2.5,
+          "re_W": -0.7149573389576855,
+          "err_re_W": 0.12230557480436148
+        },
+        {
+          "t_lat": 2.75,
+          "re_W": -0.7182655450512465,
+          "err_re_W": 0.04400448788389092
+        },
+        {
+          "t_lat": 3.0,
+          "re_W": -0.6914003115133277,
+          "err_re_W": 0.054336432582016585
+        },
+        {
+          "t_lat": 3.25,
+          "re_W": -0.6410304809448808,
+          "err_re_W": 0.1653449513193292
+        },
+        {
+          "t_lat": 3.5,
+          "re_W": -0.5682271077460864,
+          "err_re_W": 0.27945757237921
+        },
+        {
+          "t_lat": 3.75,
+          "re_W": -0.469087135743908,
+          "err_re_W": 0.3857285453236595
+        },
+        {
+          "t_lat": 4.0,
+          "re_W": -0.33746975309821636,
+          "err_re_W": 0.472827750776267
+        },
+        {
+          "t_lat": 4.25,
+          "re_W": -0.16900060415501672,
+          "err_re_W": 0.5301395079983349
+        },
+        {
+          "t_lat": 4.5,
+          "re_W": 0.03488401059952456,
+          "err_re_W": 0.5488614335679024
+        },
+        {
+          "t_lat": 4.75,
+          "re_W": 0.2641287915335442,
+          "err_re_W": 0.5229985002728413
+        },
+        {
+          "t_lat": 5.0,
+          "re_W": 0.49946033483412233,
+          "err_re_W": 0.45015299223567373
+        }
+      ],
+      "matrix_vulnerability_ranking": [
+        {
+          "id": "M6_Transfer_GEVP_4x4",
+          "name": "GEVP Transfer Matrix T_eff = C(0)^(-1/2) C(tau) C(0)^(-1/2) (4x4)",
+          "dim": "4x4",
+          "role": "Real-time quantum Hamiltonian generator H = -(1/a) ln T_eff",
+          "sampling_noise_rel_tau1_pct": 30.60639334650284,
+          "sampling_noise_rel_tau2_pct": 104.2196539522241,
+          "excited_eval_rel_noise_tau1_pct": [
+            14.338736883680312,
+            27.83630936747193,
+            50.02902254402781,
+            149.98997165836136
+          ],
+          "sampling_noise_rel_pct": 104.2196539522241,
+          "condition_number": 1716.904235572576,
+          "vulnerability_metric": 104.2196539522241,
+          "note": "MOST SENSITIVE OPERATOR MATRIX: C(0)^(-1/2) whitening amplifies statistical noise by cond(C(0)) while excited eigenvalues decay as exp(-E_n tau).",
+          "vulnerability_rank": 1
+        },
+        {
+          "id": "M4_GEVP_Corr_4x4",
+          "name": "Spatial-RG Correlation Matrix C_ij(tau) (4x4)",
+          "dim": "4x4",
+          "role": "Multi-depth (k=0,4,8,12) vacuum-subtracted glueball correlator",
+          "sampling_noise_rel_tau1_pct": 25.918093927971587,
+          "sampling_noise_rel_tau2_pct": 97.21827197761779,
+          "sampling_noise_rel_pct": 97.21827197761779,
+          "condition_number": 1716.904235572576,
+          "vulnerability_metric": 97.21827197761779,
+          "note": "High condition number (strongly correlated APE levels k=4,8,12) + Parisi-Lepage exponential signal decay at tau>=2.",
+          "vulnerability_rank": 2
+        },
+        {
+          "id": "M5_OS3_Hankel_2x2",
+          "name": "OS3 Reflection-Positivity Hankel H_2(tau) (2x2)",
+          "dim": "2x2",
+          "role": "Quantum positivity certificate det(H_2) >= 0",
+          "sampling_noise_rel_base_pct": 11.980909140371464,
+          "sampling_noise_rel_shift_pct": 29.2570906249411,
+          "det_rel_noise_base_pct": 47.00709199678306,
+          "det_rel_noise_shift_pct": 71.69054854037884,
+          "sampling_noise_rel_pct": 71.69054854037884,
+          "condition_number": 21.63945959727871,
+          "vulnerability_metric": 71.69054854037884,
+          "note": "Determinant det(H_2) = C(tau)C(tau+2) - C(tau+1)^2 suffers catastrophic cancellation & quadratic decay exp(-2 m tau) at tau>=1.",
+          "vulnerability_rank": 3
+        },
+        {
+          "id": "M3_Weyl_Hessian_2x2",
+          "name": "Weyl Bakry-Emery Hessian H_Weyl (2x2 Cartan)",
+          "dim": "2x2",
+          "role": "Curved entropic curvature barrier (floor >= 1.5)",
+          "global_min_lambda": 1.8011322021484375,
+          "mean_lambda_min": 3.676238707133702,
+          "sampling_noise_rel_pct": 2.2438809116219787,
+          "condition_number": 9.702612468174525,
+          "vulnerability_metric": 2.2438809116219787,
+          "note": "Strictly protected from below by F48 floor >= 1.5; heavy upper tail when APE blocking pushes eigenvalues toward Weyl walls (2/alpha^2).",
+          "vulnerability_rank": 4
+        },
+        {
+          "id": "M2_Plaquette_SU3",
+          "name": "Plaquette Loop Matrix U_p (3x3 SU(3))",
+          "dim": "3x3",
+          "role": "Local field-strength holonomy (<chi_3>)",
+          "intrinsic_randomness_frob": 1.4507279479178616,
+          "signal_frob": 0.9462522268295288,
+          "sampling_noise_rel_pct": 0.3607442314099141,
+          "condition_number": 1.0,
+          "vulnerability_metric": 0.3607442314099141,
+          "note": "Rock-solid self-averaging over 3*L^4 plaquettes; tiny sampling noise (<0.2%) at beta=5.70/6.00.",
+          "vulnerability_rank": 5
+        },
+        {
+          "id": "M1_Link_SU3",
+          "name": "Link Gauge Matrix U_mu(x) (3x3 SU(3))",
+          "dim": "3x3",
+          "role": "Microscopic gauge transport (non-gauge-invariant)",
+          "unitarity_error": 5.862643539395711e-06,
+          "intrinsic_randomness_frob": 1.73204860450435,
+          "signal_frob": 0.002972625077877705,
+          "sampling_noise_rel_pct": 0.0,
+          "condition_number": 1.0,
+          "vulnerability_metric": 0.0005862643539395711,
+          "note": "Exact unitarity (cond=1.0); zero gauge-fixed mean (<U>=0 by Elitzur's theorem) -> 100% intrinsic Haar orbit randomness.",
+          "vulnerability_rank": 6
+        }
+      ]
+    },
+    "phys_beta6.00_L10": {
+      "beta": 6.0,
+      "L": 10,
+      "a_fm": 0.093,
+      "L_phys_fm": 0.93,
+      "therm_sweeps": 140,
+      "n_cfg": 96,
+      "sep_sweeps": 3,
+      "elapsed_s": 47.37,
+      "tau_int_plaq": 2.655,
+      "plaquette": {
+        "calc_mean": 0.5937101300805807,
+        "calc_err": 0.0004022728979892411,
+        "standard_ref": 0.5937,
+        "diff_from_std": 1.0130080580705858e-05,
+        "intrinsic_single_site_randomness_std": 0.18893695824469128,
+        "exact_haar_std_1_over_sqrt18": 0.23570226039551587
+      },
+      "weyl_bakry_emery": {
+        "global_min_lambda_weyl": 1.8031387329101562,
+        "f48_analytical_floor": 1.5,
+        "above_f48_floor": true,
+        "mean_lambda_weyl_k0": 4.013183355331421,
+        "mean_wdet_k0": 4.748359600702922,
+        "intrinsic_wdet_std_k0": 5.120024561882019,
+        "exact_haar_wdet_ref": 15.0,
+        "blocked_lambda_weyl_means": {
+          "0": 4.013183355331421,
+          "4": 84.57932345072429,
+          "8": 242.3191680908203,
+          "12": 440.04902903238934
+        },
+        "blocked_wdet_means": {
+          "0": 4.748359600702922,
+          "4": 0.002808828556832547,
+          "8": 5.7234195082855877e-05,
+          "12": 9.01149708928036e-06
+        }
+      },
+      "spatial_rg_glueball_0pp": {
+        "depths": [
+          0,
+          4,
+          8,
+          12
+        ],
+        "m_diag_01_by_depth": [
+          2.373624282494249,
+          1.32078282309211,
+          1.00885131866434,
+          0.8621688641862036
+        ],
+        "m_diag_01_err_by_depth": [
+          0.41570103740625614,
+          0.2228989189742012,
+          0.15427618333835302,
+          0.12884752229125648
+        ],
+        "monotone_descent_k0_to_k12": true,
+        "am_gevp_01": 0.8153284693188778,
+        "am_gevp_01_err": 0.1170549099230571,
+        "m0pp_gev_calc": 1.729960267579013,
+        "m0pp_gev_err": 0.24836657974312742,
+        "m0pp_gev_standard_continuum": 1.653,
+        "m0pp_gev_missing_shift": 0.07696026757901286,
+        "os3_spatial_by_depth": {
+          "0": {
+            "H2_norm": 0.012940406197551768,
+            "H2_norm_err": 0.041936012684709874,
+            "H2_snr": 0.30857502583382035
+          },
+          "4": {
+            "H2_norm": 0.020012405929502642,
+            "H2_norm_err": 0.038302546034181234,
+            "H2_snr": 0.5224823935109575
+          },
+          "8": {
+            "H2_norm": 0.05596795329083833,
+            "H2_norm_err": 0.03582057673583729,
+            "H2_snr": 1.562452601017009
+          },
+          "12": {
+            "H2_norm": 0.0820269503046348,
+            "H2_norm_err": 0.03255109412391982,
+            "H2_snr": 2.5199444907247583
+          }
+        },
+        "os3_4d_control": {
+          "H2_norm": -0.07812719570939712,
+          "H2_norm_err": 0.03449373717261137,
+          "H2_snr": 2.2649675597178107
+        }
+      },
+      "signal_vs_randomness_tau_curve": [
+        {
+          "tau": 0,
+          "signal_norm": 1.0,
+          "sampling_noise_norm": 0.08746246544942582,
+          "intrinsic_quantum_randomness_norm": 0.5417885950928011,
+          "snr": 11.433476004380859,
+          "gevp_lambda0": 1.0000000000000149,
+          "gevp_lambda0_err": 1.1153287188446802e-14,
+          "gevp_lambda1": 1.0000000000000013,
+          "gevp_lambda1_err": 3.0969551373968003e-15
+        },
+        {
+          "tau": 1,
+          "signal_norm": 0.42224529578456776,
+          "sampling_noise_norm": 0.08553769604776047,
+          "intrinsic_quantum_randomness_norm": 0.4856446471647216,
+          "snr": 4.936365079891848,
+          "gevp_lambda0": 0.4424939577990184,
+          "gevp_lambda0_err": 0.050859289265115334,
+          "gevp_lambda1": 0.13831482611852158,
+          "gevp_lambda1_err": 0.04016336830103493
+        },
+        {
+          "tau": 2,
+          "signal_norm": 0.26031804011683196,
+          "sampling_noise_norm": 0.08122142004252202,
+          "intrinsic_quantum_randomness_norm": 0.4581397072136186,
+          "snr": 3.2050417239756106,
+          "gevp_lambda0": 0.31325255528109747,
+          "gevp_lambda0_err": 0.053977508070222315,
+          "gevp_lambda1": 0.056204883801478464,
+          "gevp_lambda1_err": 0.029662131603042124
+        },
+        {
+          "tau": 3,
+          "signal_norm": 0.1625133046588457,
+          "sampling_noise_norm": 0.06557176274215504,
+          "intrinsic_quantum_randomness_norm": 0.42892790227280636,
+          "snr": 2.478403780265747,
+          "gevp_lambda0": 0.19505522208283266,
+          "gevp_lambda0_err": 0.05567400003163639,
+          "gevp_lambda1": 0.06757009254326884,
+          "gevp_lambda1_err": 0.030651990388084086
+        },
+        {
+          "tau": 4,
+          "signal_norm": 0.13469202176333103,
+          "sampling_noise_norm": 0.0612492831814953,
+          "intrinsic_quantum_randomness_norm": 0.3925929407071896,
+          "snr": 2.1990791527177307,
+          "gevp_lambda0": 0.16179328201587018,
+          "gevp_lambda0_err": 0.06281138977090336,
+          "gevp_lambda1": 0.04998554363443068,
+          "gevp_lambda1_err": 0.03590656278351833
+        }
+      ],
+      "parisi_lepage_snr_wall_tau": null,
+      "real_time_quantum_W_t": [
+        {
+          "t_lat": 0.0,
+          "re_W": 1.0,
+          "err_re_W": 0.0
+        },
+        {
+          "t_lat": 0.25,
+          "re_W": 0.9644303015864889,
+          "err_re_W": 0.005035118531548495
+        },
+        {
+          "t_lat": 0.5,
+          "re_W": 0.8627568490662795,
+          "err_re_W": 0.019723527225742582
+        },
+        {
+          "t_lat": 0.75,
+          "re_W": 0.7090242551817709,
+          "err_re_W": 0.042840280211216684
+        },
+        {
+          "t_lat": 1.0,
+          "re_W": 0.5233477504675804,
+          "err_re_W": 0.07242868760703262
+        },
+        {
+          "t_lat": 1.25,
+          "re_W": 0.32778525064516073,
+          "err_re_W": 0.1059227160145431
+        },
+        {
+          "t_lat": 1.5,
+          "re_W": 0.14198039214624422,
+          "err_re_W": 0.14030875314594365
+        },
+        {
+          "t_lat": 1.75,
+          "re_W": -0.02041782300091266,
+          "err_re_W": 0.17231774012584325
+        },
+        {
+          "t_lat": 2.0,
+          "re_W": -0.15374743889659379,
+          "err_re_W": 0.19863692759928298
+        },
+        {
+          "t_lat": 2.25,
+          "re_W": -0.2603134838067493,
+          "err_re_W": 0.2161293246834569
+        },
+        {
+          "t_lat": 2.5,
+          "re_W": -0.3484172510441835,
+          "err_re_W": 0.22204834767098902
+        },
+        {
+          "t_lat": 2.75,
+          "re_W": -0.4289659119145776,
+          "err_re_W": 0.21423527159097627
+        },
+        {
+          "t_lat": 3.0,
+          "re_W": -0.5115329445992453,
+          "err_re_W": 0.1912878425231257
+        },
+        {
+          "t_lat": 3.25,
+          "re_W": -0.6008683523651005,
+          "err_re_W": 0.152689788918534
+        },
+        {
+          "t_lat": 3.5,
+          "re_W": -0.6947444666350671,
+          "err_re_W": 0.09889291124219536
+        },
+        {
+          "t_lat": 3.75,
+          "re_W": -0.7836956304035123,
+          "err_re_W": 0.031345837312308084
+        },
+        {
+          "t_lat": 4.0,
+          "re_W": -0.852747025595422,
+          "err_re_W": 0.04753371234206091
+        },
+        {
+          "t_lat": 4.25,
+          "re_W": -0.8847406856435736,
+          "err_re_W": 0.1344433358169836
+        },
+        {
+          "t_lat": 4.5,
+          "re_W": -0.8644725165735275,
+          "err_re_W": 0.22533419260278
+        },
+        {
+          "t_lat": 4.75,
+          "re_W": -0.7826478816945027,
+          "err_re_W": 0.3155972914579391
+        },
+        {
+          "t_lat": 5.0,
+          "re_W": -0.6386949102731788,
+          "err_re_W": 0.40028933815773327
+        }
+      ],
+      "matrix_vulnerability_ranking": [
+        {
+          "id": "M5_OS3_Hankel_2x2",
+          "name": "OS3 Reflection-Positivity Hankel H_2(tau) (2x2)",
+          "dim": "2x2",
+          "role": "Quantum positivity certificate det(H_2) >= 0",
+          "sampling_noise_rel_base_pct": 14.239363184128791,
+          "sampling_noise_rel_shift_pct": 27.003936604791573,
+          "det_rel_noise_base_pct": 47.41148896797906,
+          "det_rel_noise_shift_pct": 1591.4994540291582,
+          "sampling_noise_rel_pct": 1591.4994540291582,
+          "condition_number": 17.30660500852533,
+          "vulnerability_metric": 1591.4994540291582,
+          "note": "Determinant det(H_2) = C(tau)C(tau+2) - C(tau+1)^2 suffers catastrophic cancellation & quadratic decay exp(-2 m tau) at tau>=1.",
+          "vulnerability_rank": 1
+        },
+        {
+          "id": "M4_GEVP_Corr_4x4",
+          "name": "Spatial-RG Correlation Matrix C_ij(tau) (4x4)",
+          "dim": "4x4",
+          "role": "Multi-depth (k=0,4,8,12) vacuum-subtracted glueball correlator",
+          "sampling_noise_rel_tau1_pct": 43.173977765348006,
+          "sampling_noise_rel_tau2_pct": 186.91348351786544,
+          "sampling_noise_rel_pct": 186.91348351786544,
+          "condition_number": 6174.754163767671,
+          "vulnerability_metric": 186.91348351786544,
+          "note": "High condition number (strongly correlated APE levels k=4,8,12) + Parisi-Lepage exponential signal decay at tau>=2.",
+          "vulnerability_rank": 2
+        },
+        {
+          "id": "M6_Transfer_GEVP_4x4",
+          "name": "GEVP Transfer Matrix T_eff = C(0)^(-1/2) C(tau) C(0)^(-1/2) (4x4)",
+          "dim": "4x4",
+          "role": "Real-time quantum Hamiltonian generator H = -(1/a) ln T_eff",
+          "sampling_noise_rel_tau1_pct": 28.46485470613782,
+          "sampling_noise_rel_tau2_pct": 41.19067556159134,
+          "excited_eval_rel_noise_tau1_pct": [
+            11.493781636723664,
+            29.037645079797198,
+            49.81023388464264,
+            64.82843069191577
+          ],
+          "sampling_noise_rel_pct": 41.19067556159134,
+          "condition_number": 6174.754163767671,
+          "vulnerability_metric": 41.19067556159134,
+          "note": "MOST SENSITIVE OPERATOR MATRIX: C(0)^(-1/2) whitening amplifies statistical noise by cond(C(0)) while excited eigenvalues decay as exp(-E_n tau).",
+          "vulnerability_rank": 3
+        },
+        {
+          "id": "M3_Weyl_Hessian_2x2",
+          "name": "Weyl Bakry-Emery Hessian H_Weyl (2x2 Cartan)",
+          "dim": "2x2",
+          "role": "Curved entropic curvature barrier (floor >= 1.5)",
+          "global_min_lambda": 1.8031387329101562,
+          "mean_lambda_min": 4.013183355331421,
+          "sampling_noise_rel_pct": 4.350001239037357,
+          "condition_number": 11.45041267077128,
+          "vulnerability_metric": 4.350001239037357,
+          "note": "Strictly protected from below by F48 floor >= 1.5; heavy upper tail when APE blocking pushes eigenvalues toward Weyl walls (2/alpha^2).",
+          "vulnerability_rank": 4
+        },
+        {
+          "id": "M2_Plaquette_SU3",
+          "name": "Plaquette Loop Matrix U_p (3x3 SU(3))",
+          "dim": "3x3",
+          "role": "Local field-strength holonomy (<chi_3>)",
+          "intrinsic_randomness_frob": 1.3937486448844056,
+          "signal_frob": 1.0283362865447998,
+          "sampling_noise_rel_pct": 0.2016609922869686,
+          "condition_number": 1.0,
+          "vulnerability_metric": 0.2016609922869686,
+          "note": "Rock-solid self-averaging over 3*L^4 plaquettes; tiny sampling noise (<0.2%) at beta=5.70/6.00.",
+          "vulnerability_rank": 5
+        },
+        {
+          "id": "M1_Link_SU3",
+          "name": "Link Gauge Matrix U_mu(x) (3x3 SU(3))",
+          "dim": "3x3",
+          "role": "Microscopic gauge transport (non-gauge-invariant)",
+          "unitarity_error": 6.246818941235688e-06,
+          "intrinsic_randomness_frob": 1.7320507387879214,
+          "signal_frob": 0.0016899412807840628,
+          "sampling_noise_rel_pct": 0.0,
+          "condition_number": 1.0,
+          "vulnerability_metric": 0.0006246818941235688,
+          "note": "Exact unitarity (cond=1.0); zero gauge-fixed mean (<U>=0 by Elitzur's theorem) -> 100% intrinsic Haar orbit randomness.",
+          "vulnerability_rank": 6
+        }
+      ]
+    }
+  },
+  "sha256": "64deeabf1e2c79a44019d5562641f323b7285718319ae3cc2c26ccb9649d2ed1"
+}
