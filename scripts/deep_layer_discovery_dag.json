@@ -445,6 +445,26 @@
       "refutes_seams": [],
       "evidence": "Native4DMilestoneF68FourDEnergy3DNullCenterOrbitBridge.lean (.olean verified, 4764 jobs) + scripts/probe_607_4d_energy_to_3d_null_space_center_and_orbit_receipt.json (RNG=0, E_min=1.653 GeV, excess_err=1.11e-16, sphere_err=0.00e+00, sha256=50a3d5d382dbe99c...)",
       "completed_utc": "2026-12-14T04:50:00.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-13",
+      "depth": 4,
+      "parent": "L4-LEAF-11",
+      "priority": 100,
+      "title": "Coupled 4D SU(3) Free-Energy Monotonicity, Global Action-Range Bound & Exact Midpoint Log-Convexity on wilsonPartition4D",
+      "status": "PARTIAL_DISCOVERY",
+      "hypothesis_to_test": "Prove unconditionally on native wilsonPartition4D L (SUNGroup 3) (sunChar 3) beta: (1) monotonicity Z_4D(beta2) <= Z_4D(beta1); (2) global coupled-4D free-energy increment bound 0 <= ln Z_4D(beta-t) - ln Z_4D(beta) <= t*(32*L^4); (3) exact midpoint log-convexity (Z_4D((beta1+beta2)/2))^2 <= Z_4D(beta1)*Z_4D(beta2); and measure coupled 4D Chessboard block closure on RTX A2000 GPU.",
+      "short_slug": "Coupled4DFreeEnergyLogConvexityBridge",
+      "probe_slug": "coupled_4d_free_energy_log_convexity_and_secant_gpu",
+      "requires_seams": [
+        "proved_bochner_cauchy_schwarz_and_dyadic_chessboard_tiling_engine"
+      ],
+      "provides_seams": [
+        "unconditional_coupled_4d_wilson_partition_log_convexity_and_monotonicity"
+      ],
+      "refutes_seams": [],
+      "evidence": "Native4DMilestoneF69Coupled4DFreeEnergyLogConvexityBridge.lean (.olean verified, 4766 jobs) + scripts/probe_608_coupled_4d_free_energy_log_convexity_receipt.json (GPU PASS, u_4D strictly decreasing 0.647 -> 0.403, convexity sandwich=True, coupled 4D beta=5.7 closes at N*=94 & beta=6.0 at N*=52 inside 2^4 hypercube N=96, sha256=21a297a02c44baba...)",
+      "completed_utc": "2026-12-14T05:02:00.000000+00:00"
     }
   ],
   "synthesis_bridges": [

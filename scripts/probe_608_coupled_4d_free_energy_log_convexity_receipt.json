@@ -1,0 +1,74 @@
+{
+  "probe_id": "Probe 608",
+  "title": "Coupled 4D SU(3) Free-Energy Log-Convexity Sandwich & Chessboard Block Closure on RTX A2000",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 10.105,
+  "peak_gpu_mb": 13.92,
+  "status": "PASS",
+  "tier2_epistemic_lock": {
+    "FLAG1A_compact_4d_gauge_invariance": true,
+    "FLAG1B_continuum_measure_tightness": false,
+    "FLAG2_uniform_in_L_crossover_mass_gap": false,
+    "FLAG3_continuum_wightman_mass_gap": false,
+    "note": "Milestone F69 proves exact coupled 4D monotonicity, global 2*t bound, and midpoint log-convexity directly on wilsonPartition4D; proving a sharp non-Monte-Carlo upper bound on u_4D(beta-t) < Delta_cut in the crossover window + analytic in-basin kappa_+ < V_+ remains OPEN."
+  },
+  "assertions": {
+    "coupled_4d_u_strictly_decreasing": true,
+    "all_convexity_sandwiches_hold": true,
+    "all_coupled_4d_close_within_N96": true
+  },
+  "beta_curve": [
+    {
+      "beta": 4.5,
+      "u_4D": 0.6472743940022256
+    },
+    {
+      "beta": 4.8,
+      "u_4D": 0.5861412576503223
+    },
+    {
+      "beta": 5.1,
+      "u_4D": 0.5111865790353881
+    },
+    {
+      "beta": 5.4,
+      "u_4D": 0.46585339349177146
+    },
+    {
+      "beta": 5.7,
+      "u_4D": 0.42982360513673884
+    },
+    {
+      "beta": 6.0,
+      "u_4D": 0.4026264072292381
+    }
+  ],
+  "chessboard_4d": [
+    {
+      "beta": 5.7,
+      "u_4D": 0.42982360513673884,
+      "delta_cut": 0.55,
+      "best_t": 0.9000000000000004,
+      "coupled_4D_rate_I": 0.04949327882379301,
+      "N_star_below_p_crit": 94,
+      "p_block_N96": 0.008639982107287388,
+      "convexity_sandwich_holds": true,
+      "closes_within_N96": true
+    },
+    {
+      "beta": 6.0,
+      "u_4D": 0.4026264072292381,
+      "delta_cut": 0.55,
+      "best_t": 1.2000000000000002,
+      "coupled_4D_rate_I": 0.0896257769688964,
+      "N_star_below_p_crit": 52,
+      "p_block_N96": 0.0001833571644372417,
+      "convexity_sandwich_holds": true,
+      "closes_within_N96": true
+    }
+  ],
+  "sha256": "21a297a02c44baba6a600b33b9824e1ac19be108033e59f28e6a2aa62c2b4ce2"
+}
