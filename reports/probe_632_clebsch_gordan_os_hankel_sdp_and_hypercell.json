@@ -1,0 +1,142 @@
+{
+  "probe_id": "Probe_632",
+  "title": "0-RNG Full Clebsch-Gordan + OS Reflection-Positive Gram SDP & Track 2 Hypercell Audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "rng_calls": 0,
+  "beta_crit_probe631_baseline": 11.7431,
+  "beta_crit_probe632_new": 11.743066,
+  "delta_vs_11_7431": -3.4e-05,
+  "track1_cg_os_sdp_rows": [
+    {
+      "beta": 0.5,
+      "w_lo_cg_os": 0.0,
+      "w_up_cg_os": 0.189972,
+      "u_min_cg_os": 0.810028,
+      "u_max_cg_os": 1.0
+    },
+    {
+      "beta": 1.0,
+      "w_lo_cg_os": 0.0,
+      "w_up_cg_os": 0.487319,
+      "u_min_cg_os": 0.512681,
+      "u_max_cg_os": 1.0
+    },
+    {
+      "beta": 1.5,
+      "w_lo_cg_os": 0.0,
+      "w_up_cg_os": 0.654472,
+      "u_min_cg_os": 0.345528,
+      "u_max_cg_os": 1.0
+    },
+    {
+      "beta": 2.0,
+      "w_lo_cg_os": 0.0,
+      "w_up_cg_os": 0.743854,
+      "u_min_cg_os": 0.256146,
+      "u_max_cg_os": 1.0
+    },
+    {
+      "beta": 4.5,
+      "w_lo_cg_os": 0.0,
+      "w_up_cg_os": 0.877885,
+      "u_min_cg_os": 0.122115,
+      "u_max_cg_os": 1.0
+    },
+    {
+      "beta": 5.7,
+      "w_lo_cg_os": 0.0,
+      "w_up_cg_os": 0.902481,
+      "u_min_cg_os": 0.097519,
+      "u_max_cg_os": 1.0
+    },
+    {
+      "beta": 6.0,
+      "w_lo_cg_os": 0.0,
+      "w_up_cg_os": 0.907196,
+      "u_min_cg_os": 0.092804,
+      "u_max_cg_os": 1.0
+    },
+    {
+      "beta": 8.0,
+      "w_lo_cg_os": 0.0,
+      "w_up_cg_os": 0.929707,
+      "u_min_cg_os": 0.070293,
+      "u_max_cg_os": 1.0
+    },
+    {
+      "beta": 8.7979,
+      "w_lo_cg_os": 0.0,
+      "w_up_cg_os": 0.935941,
+      "u_min_cg_os": 0.064059,
+      "u_max_cg_os": 1.0
+    },
+    {
+      "beta": 10.0,
+      "w_lo_cg_os": 0.0,
+      "w_up_cg_os": 0.943484,
+      "u_min_cg_os": 0.056516,
+      "u_max_cg_os": 1.0
+    },
+    {
+      "beta": 11.75,
+      "w_lo_cg_os": 0.0,
+      "w_up_cg_os": 0.951779,
+      "u_min_cg_os": 0.048221,
+      "u_max_cg_os": 1.0
+    }
+  ],
+  "track2_hypercell_rows": [
+    {
+      "beta1": 0.8,
+      "f_up_F72": -0.739887,
+      "f_up_Track1_SDP": -0.675756,
+      "f_up_Track2_Ladder": -0.739887,
+      "best_f_up": -0.739887
+    },
+    {
+      "beta1": 1.2,
+      "f_up_F72": -1.058606,
+      "f_up_Track1_SDP": -0.886437,
+      "f_up_Track2_Ladder": -1.058606,
+      "best_f_up": -1.058606
+    },
+    {
+      "beta1": 1.6,
+      "f_up_F72": -1.340763,
+      "f_up_Track1_SDP": -1.036151,
+      "f_up_Track2_Ladder": -1.340763,
+      "best_f_up": -1.340763
+    },
+    {
+      "beta1": 2.0,
+      "f_up_F72": -1.588037,
+      "f_up_Track1_SDP": -1.149565,
+      "f_up_Track2_Ladder": -1.588037,
+      "best_f_up": -1.588037
+    },
+    {
+      "beta1": 2.15,
+      "f_up_F72": -1.672508,
+      "f_up_Track1_SDP": -1.18628,
+      "f_up_Track2_Ladder": -1.672508,
+      "best_f_up": -1.672508
+    },
+    {
+      "beta1": 2.5,
+      "f_up_F72": -1.853981,
+      "f_up_Track1_SDP": -1.26546,
+      "f_up_Track2_Ladder": -1.853981,
+      "best_f_up": -1.853981
+    },
+    {
+      "beta1": 3.0,
+      "f_up_F72": -2.080534,
+      "f_up_Track1_SDP": -1.362687,
+      "f_up_Track2_Ladder": -2.080534,
+      "best_f_up": -2.080534
+    }
+  ],
+  "elapsed_seconds": 23.0484,
+  "sha256": "961f70a562506aa949b8294faca3a32eb227e296f2d46ef7d76c9242af1eb21b"
+}
