@@ -1,0 +1,63 @@
+{
+  "probe_id": "YM Phase-19 Probe 625 (All-Hexagon Torus Matrices)",
+  "title": "Seed-Free Periodic All-Hexagon Torus (T^2, chi=0) Chain Complex, Hodge Laplacians, Schur TARE & SU(3) A_2 Matrix",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "rng_calls": 0,
+  "elapsed_seconds": 0.0032433999876957387,
+  "status": "PASS",
+  "torus_topology": {
+    "grid": [
+      4,
+      4
+    ],
+    "V": 32,
+    "E": 48,
+    "F": 16,
+    "euler_chi": 0,
+    "vertex_degree": 3,
+    "face_sides": 6,
+    "B1_B2_max_abs": 0
+  },
+  "betti_numbers": {
+    "beta_0": 1,
+    "beta_1_donut_cycles": 2,
+    "beta_2": 1,
+    "alt_sum_chi": 0
+  },
+  "hex_face_laplacian_L_hex": {
+    "shape": [
+      16,
+      16
+    ],
+    "null_dim": 1,
+    "first_nonzero_gap_lambda1": 3.9999999999999942,
+    "max_eigenvalue": 8.000000000000004,
+    "schur_tare_residual_face0": 1.7763568394002505e-15,
+    "tared_reduced_min_eval": 0.3542486889354115,
+    "tared_reduced_max_eval": 8.000000000000005
+  },
+  "su3_a2_cartan_matrix": {
+    "matrix": [
+      [
+        2,
+        -1
+      ],
+      [
+        -1,
+        2
+      ]
+    ],
+    "det": 2.9999999999999996,
+    "eigenvalues": [
+      1.0,
+      3.0
+    ]
+  },
+  "tier2_epistemic_lock": {
+    "flag1a_gauge_invariance": true,
+    "flag2_uniform_L_crossover_mass_gap": false,
+    "flag3_continuum_os_mass_gap": false
+  },
+  "sha256": "a9442e76fb904d000580eb177efc6a9e6458faa3e0127f03017ad12f463b0d47"
+}
