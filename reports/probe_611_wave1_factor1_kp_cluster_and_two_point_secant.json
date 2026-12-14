@@ -1,0 +1,100 @@
+{
+  "probe_id": "Probe_611",
+  "title": "Wave 1 Seed-Free Exact Parseval Kotecky-Preiss Factor-1 Cluster Upper Bound & 2-Point Secant",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "zero_random_numbers": true,
+  "exact_parseval_no_irrep_truncation": true,
+  "beta_kp_factor1_max": 0.17962037527846403,
+  "R_L2_at_beta_kp_max": 0.042985085255862726,
+  "eps_kp_at_beta_kp_max": 0.2499999999891468,
+  "f_kp_at_beta_kp_max": 0.07128477360942706,
+  "beta_crit_probe609": 13.2282,
+  "beta_crit_probe610": 11.9369,
+  "beta_crit_probe611_wave1": 11.937629637075588,
+  "all_probe608_mc_bounded_above": true,
+  "elapsed_s": 1.3479,
+  "beta_ladder": [
+    {
+      "beta2": 5.1,
+      "u_two_point_wave1_upper": 0.9974037735519938,
+      "best_beta1": 0.05,
+      "upper_method": "kp_cluster_factor1",
+      "f_low_beta2": -5.086774454889836,
+      "u_4D_probe608_mc": 0.5111865790353881,
+      "strictly_bounds_mc": true,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 5.4,
+      "u_two_point_wave1_upper": 0.96907641747065,
+      "best_beta1": 0.1615,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -5.235774999595655,
+      "u_4D_probe608_mc": 0.46585339349177146,
+      "strictly_bounds_mc": true,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 5.7,
+      "u_two_point_wave1_upper": 0.9407678157795966,
+      "best_beta1": 0.3103,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -5.37232001728074,
+      "u_4D_probe608_mc": 0.42982360513673884,
+      "strictly_bounds_mc": true,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 6.0,
+      "u_two_point_wave1_upper": 0.9129600821617823,
+      "best_beta1": 0.459,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -5.498831488414577,
+      "u_4D_probe608_mc": 0.4026264072292381,
+      "strictly_bounds_mc": true,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 8.0,
+      "u_two_point_wave1_upper": 0.7521190481876181,
+      "best_beta1": 1.2026,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -6.173012158330277,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 10.0,
+      "u_two_point_wave1_upper": 0.6342913783252135,
+      "best_beta1": 1.7429,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -6.670349089129053,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 11.5,
+      "u_two_point_wave1_upper": 0.5670142915945624,
+      "best_beta1": 2.0043,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -6.97471542241945,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 12.0,
+      "u_two_point_wave1_upper": 0.5476587025722046,
+      "best_beta1": 2.0914,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -7.066544766267839,
+      "below_delta_cut_0_55": true
+    },
+    {
+      "beta2": 15.0,
+      "u_two_point_wave1_upper": 0.4548643637248447,
+      "best_beta1": 2.6143,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -7.542728719282257,
+      "below_delta_cut_0_55": true
+    }
+  ],
+  "sha256": "b57427c53b78b4e39b232edc0530df8d931918bfc1e8698c17be72f0c7d6a056"
+}
