@@ -1,0 +1,75 @@
+{
+  "probe_id": "Probe_618",
+  "title": "4D Euclidean Mobius-Klein Sheet Matrix, Self-Interaction, 4D->3D Projection Seam & Universal Null-Space Projector",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "zero_random_numbers": true,
+  "R": 3.0,
+  "r": 1.0,
+  "monodromy_Z2_matrix_err": 4.440892098500626e-15,
+  "klein_gluing_err": 4.440892098500626e-15,
+  "min_dist_4d_distant_points": 0.374525,
+  "min_dist_3d_distant_points": 0.0,
+  "exact_seam_dist_3d": 0.0,
+  "exact_seam_dist_4d": 2.0,
+  "min_det_G4_global": 4.0,
+  "min_det_G3_global": 0.0,
+  "P_null_idempotence_max_err": 3.3306690738754696e-16,
+  "P_T_P_null_orthogonality_max_err": 3.3150768374934816e-16,
+  "sample_points": [
+    {
+      "point": "origin_theta0_phi0",
+      "det_G4": 16.0,
+      "det_G3": 16.0,
+      "null_fiber_deficit_det_G4_minus_det_G3": 0.0,
+      "gram_schur_identity_err": 0.0,
+      "P_null_eigenvalues": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "point": "quarter_twist_theta_pi2_phi_pi2",
+      "det_G4": 9.25,
+      "det_G3": 9.125,
+      "null_fiber_deficit_det_G4_minus_det_G3": 0.125,
+      "gram_schur_identity_err": 2.7755575615628914e-17,
+      "P_null_eigenvalues": [
+        -0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "point": "seam_theta_pi_phi0",
+      "det_G4": 16.0,
+      "det_G3": 0.0,
+      "null_fiber_deficit_det_G4_minus_det_G3": 16.0,
+      "gram_schur_identity_err": 0.0,
+      "P_null_eigenvalues": [
+        -0.0,
+        -0.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "point": "seam_theta_pi_phi_pi2",
+      "det_G4": 9.25,
+      "det_G3": 9.25,
+      "null_fiber_deficit_det_G4_minus_det_G3": 0.0,
+      "gram_schur_identity_err": 3.749399456654644e-33,
+      "P_null_eigenvalues": [
+        -0.0,
+        -0.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "elapsed_s": 0.0975,
+  "sha256": "96630c0c1105dd90201cfcf089c726c3e80a72e159658ed9b6861e1cee88e5d9"
+}
