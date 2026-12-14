@@ -294,6 +294,30 @@
       ],
       "evidence": "Native4DMilestoneF60Tier2HierarchicalSchurAttackBridge.lean (.olean verified, 4751 jobs) + scripts/probe_599_tier2_hierarchical_triple_tare_attack_receipt.json (sha256=3206fd21c8b86f6c...) | Tared Gershgorin drops from 0.964 -> 0.393 at b=1 (L=10, beta=5.7) and < 0.111 at b=2 across all L=6,8,10 and beta=6.0; S_phys/D steady at 14.2%-16.5%; formalizes exact 2-inequality Tier-2 reduction + over-taring No-Go while preserving WitnessBoundSUN3Tier2HorizonLock true false false",
       "completed_utc": "2026-12-14T02:14:00.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-06",
+      "depth": 4,
+      "parent": "L4-LEAF-05",
+      "priority": 100,
+      "title": "Analytic Two-Basin Peierls-Schur Closure: Unclipped L^inf Peak-to-RMS No-Go vs. Bounded tanh-Clipped Closure",
+      "status": "PARTIAL_DISCOVERY",
+      "hypothesis_to_test": "Test whether analytic two-basin L^inf Peierls-Schur bounds close on unclipped 3-scale residuals vs. bounded gauge-invariant Delta_t=0 OS3-exact tanh-clipped residuals R_clip = K*sigma*tanh(R/(K*sigma)) across L=6,8,10 (beta=5.7) and beta=6.0, and formalize the Law-of-Total-Variance floor, analytic p_minus threshold, and unclipped peak-to-RMS No-Go.",
+      "short_slug": "TwoBasinPeierlsTanhClippedSchurBridge",
+      "probe_slug": "analytic_two_basin_peierls_schur_bound_gpu",
+      "requires_seams": [
+        "hierarchical_triple_tare_uniform_L_contraction",
+        "boltzmann_weighted_saddle_suppression"
+      ],
+      "provides_seams": [
+        "bounded_tanh_clipped_two_basin_linf_closure",
+        "single_peierls_rare_event_flag2_reduction"
+      ],
+      "refutes_seams": [
+        "unclipped_residual_linf_two_basin_bound"
+      ],
+      "evidence": "Native4DMilestoneF61TwoBasinPeierlsTanhClippedSchurBridge.lean (.olean verified, 4753 jobs) + scripts/probe_600_analytic_two_basin_peierls_schur_bound_receipt.json (sha256=6b5dc80b4151f9d4...) | Refuted unclipped L^inf two-basin bound (Peak^2/Var = 288-1215, ratio 4.80-7.96 > 1); verified bounded tanh-clipped compression (<10.4) closing analytic L^inf ratio strictly < 1 across ALL runs (0.152, 0.342, 0.285, 0.162 at d=0.35)",
+      "completed_utc": "2026-12-14T02:35:00.000000+00:00"
     }
   ],
   "synthesis_bridges": [
