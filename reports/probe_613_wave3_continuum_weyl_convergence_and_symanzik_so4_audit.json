@@ -1,0 +1,126 @@
+{
+  "probe_id": "Probe_613",
+  "title": "Wave 3 Seed-Free SU(3) Stone-Weierstrass Weyl Convergence & Symanzik O(a^2) SO(4) Isotropy Audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "zero_random_numbers": true,
+  "elapsed_s": 0.0229,
+  "stone_weierstrass_su3_weyl": [
+    {
+      "function": "exp_2chi3",
+      "convergence": {
+        "deg_2": {
+          "sup_err": 0.3798304933049961,
+          "weyl_int_err": 0.11161670420710397
+        },
+        "deg_4": {
+          "sup_err": 0.009129525605158229,
+          "weyl_int_err": 0.0010950355116329472
+        },
+        "deg_8": {
+          "sup_err": 8.371556683428594e-07,
+          "weyl_int_err": 1.2599317174217627e-08
+        },
+        "deg_12": {
+          "sup_err": 1.4563461547822953e-11,
+          "weyl_int_err": 8.789318616156819e-14
+        },
+        "deg_16": {
+          "sup_err": 4.529709940470639e-14,
+          "weyl_int_err": 2.9708819885970017e-16
+        }
+      }
+    },
+    {
+      "function": "cos_3chi3",
+      "convergence": {
+        "deg_2": {
+          "sup_err": 0.34533199932960246,
+          "weyl_int_err": 0.08332839383406572
+        },
+        "deg_4": {
+          "sup_err": 0.022195474810442706,
+          "weyl_int_err": 0.0026703776126767165
+        },
+        "deg_8": {
+          "sup_err": 1.1635782162677799e-05,
+          "weyl_int_err": 1.6574652772944118e-07
+        },
+        "deg_12": {
+          "sup_err": 1.0728913313329258e-09,
+          "weyl_int_err": 5.502227001634237e-12
+        },
+        "deg_16": {
+          "sup_err": 3.7636560534792807e-14,
+          "weyl_int_err": 1.8381520508319425e-16
+        }
+      }
+    },
+    {
+      "function": "resolvent_inv_2_minus_chi3",
+      "convergence": {
+        "deg_2": {
+          "sup_err": 0.022823330515638007,
+          "weyl_int_err": 0.005603362701099297
+        },
+        "deg_4": {
+          "sup_err": 0.001157104286999111,
+          "weyl_int_err": 9.62229406933743e-05
+        },
+        "deg_8": {
+          "sup_err": 2.9733550377386564e-06,
+          "weyl_int_err": 2.6645844443083433e-08
+        },
+        "deg_12": {
+          "sup_err": 7.640483579152146e-09,
+          "weyl_int_err": 2.1904226384411933e-11
+        },
+        "deg_16": {
+          "sup_err": 1.963773588187223e-11,
+          "weyl_int_err": 9.901512003528984e-14
+        }
+      }
+    }
+  ],
+  "symanzik_so4_restoration_r0_50fm": [
+    {
+      "beta": 5.7,
+      "a_fm": 0.171,
+      "a_over_r_phys": 0.342,
+      "symanzik_O_a2_anisotropy": 0.029241
+    },
+    {
+      "beta": 6.0,
+      "a_fm": 0.093,
+      "a_over_r_phys": 0.186,
+      "symanzik_O_a2_anisotropy": 0.008649
+    },
+    {
+      "beta": 6.28,
+      "a_fm": 0.06,
+      "a_over_r_phys": 0.12,
+      "symanzik_O_a2_anisotropy": 0.0036
+    },
+    {
+      "beta": 6.5,
+      "a_fm": 0.045,
+      "a_over_r_phys": 0.09,
+      "symanzik_O_a2_anisotropy": 0.002025
+    },
+    {
+      "beta": 6.8,
+      "a_fm": 0.032,
+      "a_over_r_phys": 0.064,
+      "symanzik_O_a2_anisotropy": 0.001024
+    }
+  ],
+  "all_deg16_sup_err_below_1e_12": false,
+  "epistemic_lock": {
+    "FLAG1A": true,
+    "FLAG1B": false,
+    "FLAG2": false,
+    "FLAG3": false,
+    "note": "Stone-Weierstrass continuous class-function transfer & Symanzik O(a^2) scaling verified; full continuum Hypothesis 4.1 & OS->Wightman reconstruction remain OPEN."
+  },
+  "sha256": "f91c7e00f2e0a358c753b18890df27d7ab04faa5ae833fdb49d60a40ee5407eb"
+}
