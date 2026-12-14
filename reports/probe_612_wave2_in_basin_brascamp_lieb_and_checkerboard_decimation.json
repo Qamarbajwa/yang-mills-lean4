@@ -1,0 +1,109 @@
+{
+  "probe_id": "Probe_612",
+  "title": "Wave 2 Seed-Free Analytic In-Basin Brascamp-Lieb Contraction & 4D Checkerboard Decimation",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "zero_random_numbers": true,
+  "elapsed_s": 0.0019,
+  "checkerboard_4d_disjointness": [
+    {
+      "L": 2,
+      "total_sites": 16,
+      "black_mu0_links": 8,
+      "exact_half_density": true,
+      "shared_plaquette_collisions": 0,
+      "disjoint_verified": true
+    },
+    {
+      "L": 4,
+      "total_sites": 256,
+      "black_mu0_links": 128,
+      "exact_half_density": true,
+      "shared_plaquette_collisions": 0,
+      "disjoint_verified": true
+    },
+    {
+      "L": 6,
+      "total_sites": 1296,
+      "black_mu0_links": 648,
+      "exact_half_density": true,
+      "shared_plaquette_collisions": 0,
+      "disjoint_verified": true
+    },
+    {
+      "L": 8,
+      "total_sites": 4096,
+      "black_mu0_links": 2048,
+      "exact_half_density": true,
+      "shared_plaquette_collisions": 0,
+      "disjoint_verified": true
+    }
+  ],
+  "in_basin_brascamp_lieb_contraction": [
+    {
+      "c_cpl": 0.01,
+      "lambda_weyl_floor": 1.5,
+      "kappa_plus_upper": 0.006667,
+      "V_plus_floor": 0.045,
+      "ratio_kappa_over_V": 0.148148,
+      "in_basin_contraction_closed": true
+    },
+    {
+      "c_cpl": 0.02,
+      "lambda_weyl_floor": 1.5,
+      "kappa_plus_upper": 0.013333,
+      "V_plus_floor": 0.045,
+      "ratio_kappa_over_V": 0.296296,
+      "in_basin_contraction_closed": true
+    },
+    {
+      "c_cpl": 0.03,
+      "lambda_weyl_floor": 1.5,
+      "kappa_plus_upper": 0.02,
+      "V_plus_floor": 0.045,
+      "ratio_kappa_over_V": 0.444444,
+      "in_basin_contraction_closed": true
+    },
+    {
+      "c_cpl": 0.04,
+      "lambda_weyl_floor": 1.5,
+      "kappa_plus_upper": 0.026667,
+      "V_plus_floor": 0.045,
+      "ratio_kappa_over_V": 0.592593,
+      "in_basin_contraction_closed": true
+    },
+    {
+      "c_cpl": 0.05,
+      "lambda_weyl_floor": 1.5,
+      "kappa_plus_upper": 0.033333,
+      "V_plus_floor": 0.045,
+      "ratio_kappa_over_V": 0.740741,
+      "in_basin_contraction_closed": true
+    },
+    {
+      "c_cpl": 0.06,
+      "lambda_weyl_floor": 1.5,
+      "kappa_plus_upper": 0.04,
+      "V_plus_floor": 0.045,
+      "ratio_kappa_over_V": 0.888889,
+      "in_basin_contraction_closed": true
+    }
+  ],
+  "unconditional_no_mc_ladder": {
+    "F2_ising_dobrushin": 0.05555555555555555,
+    "F5A_su3_haar_variance_dobrushin": 0.1656,
+    "F72_exact_parseval_kp_factor1": 0.1796,
+    "F50_coupled_cartan_bakry_emery_lsi": 0.25,
+    "F71_F72_two_point_secant_weak_coupling_onset": 11.9369,
+    "remaining_open_crossover_belt_lo": 0.25,
+    "remaining_open_crossover_belt_hi": 11.9369
+  },
+  "epistemic_lock": {
+    "FLAG1A": true,
+    "FLAG1B": false,
+    "FLAG2": false,
+    "FLAG3": false,
+    "note": "Exact 4D bipartite checkerboard disjointness & analytic Brascamp-Lieb threshold c_cpl < lambda_weyl * V_+ verified; full coupled non-Cartan 4D crossover belt (0.25, 11.94] remains OPEN."
+  },
+  "sha256": "fcb57d6de7c8edb4d8ef66f700175b79a0717ed8765b75714dbf32159484e4f8"
+}
