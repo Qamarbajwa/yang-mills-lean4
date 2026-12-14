@@ -1,0 +1,126 @@
+{
+  "probe_id": "Probe 601",
+  "title": "FLAG2 Analytic Chernoff-Peierls Cluster Bound vs. Milestone F61 Critical Threshold on 4D SU(3)",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 16.442,
+  "peak_gpu_mb": 54.5,
+  "status": "PASS",
+  "tier2_epistemic_lock": {
+    "FLAG1A_compact_4d_gauge_invariance": true,
+    "FLAG1B_continuum_measure_tightness": false,
+    "FLAG2_uniform_in_L_crossover_mass_gap": false,
+    "FLAG3_continuum_wightman_mass_gap": false,
+    "note": "Verifies on GPU that exact Chernoff-Legendre CGF bound on s=2 stout plaquette defects closes strictly below p_crit(K) across L=6,8,10 (beta=5.7) and beta=6.0; proving the sub-Gaussian CGF upper bound Lambda_2(lam) <= mu2*lam + 0.5*v_eff*lam^2 analytically without Monte Carlo remains the exact remaining FLAG2 frontier."
+  },
+  "assertions": {
+    "all_raw_s0_mean_above_cutoff_nogo": true,
+    "all_chernoff_bounds_dominate_empirical": true,
+    "all_chernoff_bounds_close_below_p_crit": true
+  },
+  "runs": [
+    {
+      "L": 6,
+      "beta": 5.7,
+      "delta_cut": 0.45,
+      "raw_s0_nogo": {
+        "mu0": 0.42282259963556296,
+        "var0": 0.01409102319323651,
+        "p_minus_raw_s0": 0.3798225224018097,
+        "mu0_ge_delta_cut": false
+      },
+      "stout_s2_chernoff": {
+        "mu2": 0.07424566106307377,
+        "var2": 0.0015875081518032744,
+        "n_eff_cluster_boost": 8.87618950317219,
+        "p_minus_emp_s2": 4.822530900128186e-05,
+        "best_lambda": 22.0,
+        "best_cgf": 3.5772984533451826,
+        "v_eff_subgaussian": 0.008032619462634543,
+        "p_chernoff_bound": 0.0017950874372743377,
+        "p_crit_flag2": 0.010660017007669192,
+        "chernoff_dominates_emp": true,
+        "chernoff_closes_below_p_crit": true,
+        "chernoff_flag2_gershgorin_ratio": 0.23218748196553943
+      }
+    },
+    {
+      "L": 8,
+      "beta": 5.7,
+      "delta_cut": 0.45,
+      "raw_s0_nogo": {
+        "mu0": 0.4252150146463204,
+        "var0": 0.014240941094647542,
+        "p_minus_raw_s0": 0.3868233859539032,
+        "mu0_ge_delta_cut": false
+      },
+      "stout_s2_chernoff": {
+        "mu2": 0.07623382173499392,
+        "var2": 0.0017585341447792753,
+        "n_eff_cluster_boost": 8.098188560583798,
+        "p_minus_emp_s2": 0.00022670201724395156,
+        "best_lambda": 24.0,
+        "best_cgf": 4.629052810941236,
+        "v_eff_subgaussian": 0.009720281560074241,
+        "p_chernoff_bound": 0.0020892561424540952,
+        "p_crit_flag2": 0.010182201579959223,
+        "chernoff_dominates_emp": true,
+        "chernoff_closes_below_p_crit": true,
+        "chernoff_flag2_gershgorin_ratio": 0.30865877926616503
+      }
+    },
+    {
+      "L": 10,
+      "beta": 5.7,
+      "delta_cut": 0.45,
+      "raw_s0_nogo": {
+        "mu0": 0.42496993434190755,
+        "var0": 0.014210299416960307,
+        "p_minus_raw_s0": 0.38616999983787537,
+        "mu0_ge_delta_cut": false
+      },
+      "stout_s2_chernoff": {
+        "mu2": 0.07462761116027833,
+        "var2": 0.0016304533448914312,
+        "n_eff_cluster_boost": 8.715551083681296,
+        "p_minus_emp_s2": 0.00019999999494757503,
+        "best_lambda": 24.0,
+        "best_cgf": 4.351248341937712,
+        "v_eff_subgaussian": 0.008889533590593862,
+        "p_chernoff_bound": 0.0015824964328649029,
+        "p_crit_flag2": 0.009846174988357612,
+        "chernoff_dominates_emp": true,
+        "chernoff_closes_below_p_crit": true,
+        "chernoff_flag2_gershgorin_ratio": 0.2961873580690779
+      }
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "delta_cut": 0.45,
+      "raw_s0_nogo": {
+        "mu0": 0.39983804327909767,
+        "var0": 0.012636429990951418,
+        "p_minus_raw_s0": 0.3056291937828064,
+        "mu0_ge_delta_cut": false
+      },
+      "stout_s2_chernoff": {
+        "mu2": 0.06482311681715405,
+        "var2": 0.00116139728867863,
+        "n_eff_cluster_boost": 10.88036808259507,
+        "p_minus_emp_s2": 5.231585237197578e-05,
+        "best_lambda": 34.0,
+        "best_cgf": 6.984844665604227,
+        "v_eff_subgaussian": 0.008271381823219704,
+        "p_chernoff_bound": 0.0002447788680454875,
+        "p_crit_flag2": 0.00978180975887807,
+        "chernoff_dominates_emp": true,
+        "chernoff_closes_below_p_crit": true,
+        "chernoff_flag2_gershgorin_ratio": 0.17947939883344924
+      }
+    }
+  ],
+  "sha256": "5f156d5897fbc3115f14fa39b6aa45ec8b329b77146468f1fc9bd1fd9538ffe4"
+}

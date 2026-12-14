@@ -318,6 +318,30 @@
       ],
       "evidence": "Native4DMilestoneF61TwoBasinPeierlsTanhClippedSchurBridge.lean (.olean verified, 4753 jobs) + scripts/probe_600_analytic_two_basin_peierls_schur_bound_receipt.json (sha256=6b5dc80b4151f9d4...) | Refuted unclipped L^inf two-basin bound (Peak^2/Var = 288-1215, ratio 4.80-7.96 > 1); verified bounded tanh-clipped compression (<10.4) closing analytic L^inf ratio strictly < 1 across ALL runs (0.152, 0.342, 0.285, 0.162 at d=0.35)",
       "completed_utc": "2026-12-14T02:35:00.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-07",
+      "depth": 4,
+      "parent": "L4-LEAF-06",
+      "priority": 100,
+      "title": "FLAG2 Analytic Chernoff-Peierls Cluster Bound: Raw s=0 No-Go vs. 2-Step Stout CGF Closure Below p_crit",
+      "status": "PARTIAL_DISCOVERY",
+      "hypothesis_to_test": "Test whether the exact exponential Markov (Chernoff-Legendre) CGF bound on the 2-step spatial stout plaquette defect d_2 = 1 - P_mid closes strictly below Milestone F61's critical threshold p_crit(K=2.0, Delta_cut=0.45) across L=6,8,10 (beta=5.7) and beta=6.0, while confirming the raw unsmeared s=0 Chernoff No-Go, and formalize the full Chernoff -> Two-Basin -> Gershgorin FLAG2 chain in Lean 4.",
+      "short_slug": "Flag2ChernoffPeierlsClusterBridge",
+      "probe_slug": "flag2_chernoff_peierls_cluster_bound_gpu",
+      "requires_seams": [
+        "bounded_tanh_clipped_two_basin_linf_closure",
+        "single_peierls_rare_event_flag2_reduction"
+      ],
+      "provides_seams": [
+        "chernoff_peierls_s2_cluster_flag2_closure_chain",
+        "single_analytic_subgaussian_cgf_flag2_target"
+      ],
+      "refutes_seams": [
+        "raw_unsmeared_s0_single_plaquette_chernoff_flag2"
+      ],
+      "evidence": "Native4DMilestoneF62Flag2ChernoffPeierlsClusterBridge.lean (.olean verified, 4755 jobs) + scripts/probe_601_flag2_chernoff_peierls_cluster_bound_receipt.json (sha256=5f156d5897fbc311...) | Refuted raw s=0 Chernoff (p0- = 0.306-0.387 > 30x p_crit); verified s=2 stout cluster boost N_eff = 8.1x-10.9x closing exact Chernoff-Legendre bound strictly below p_crit across ALL runs (0.00180/0.01066, 0.00209/0.01018, 0.00158/0.00985, 0.00024/0.00978 -> FLAG2 ratio 0.179-0.309 < 1)",
+      "completed_utc": "2026-12-14T02:49:00.000000+00:00"
     }
   ],
   "synthesis_bridges": [
