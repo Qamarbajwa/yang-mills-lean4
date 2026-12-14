@@ -1,0 +1,101 @@
+{
+  "probe_id": "Probe_623",
+  "title": "Seed-Free 2-Point Full-Chain Transfer Secant + 3D/4D/8D UV Criticality & Light-vs-Gluon Mirror",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "zero_random_numbers": true,
+  "weyl_normalization_error": 2.220446049250313e-16,
+  "delta_cut": 0.55,
+  "beta_crit_progression_2pt": {
+    "probe_609_0b": 13.2282,
+    "probe_621_dimer_0b": 13.1421,
+    "probe_622_full_chain_0b": 13.066693782806396,
+    "probe_610_1link_2pt": 11.9369,
+    "probe_621_dimer_2pt": 11.8439,
+    "probe_623_full_chain_2pt": 11.76475923798238
+  },
+  "dimensional_uv_scaling": {
+    "d3_sum_2_neg_k_1000": 1.0,
+    "d4_sum_g2_1000_diverges": 46.94695902836877,
+    "d4_sum_g4_1000_converges": 9.765484289557097,
+    "d8_1step_factor": 16.0,
+    "d8_10step_blowup": 1099511627776.0,
+    "planes_4d": 6,
+    "planes_8d": 28,
+    "staples_4d": 6,
+    "staples_8d": 14,
+    "middle_forms_8d": 70
+  },
+  "light_vs_gluon_mirror": {
+    "b0_u1": 0.0,
+    "b0_su3": 0.06965831375410722,
+    "u1_massless_null_ds2": 0.0,
+    "su3_glueball_gap_gev": 1.653
+  },
+  "secant_rows": [
+    {
+      "beta": 6.0,
+      "u_0b_full_chain_probe622": 0.897009159136713,
+      "u_2pt_full_chain": 0.8916471587857506,
+      "b1_opt": 0.5750000000000001,
+      "below_0_55": false
+    },
+    {
+      "beta": 8.0,
+      "u_0b_full_chain_probe622": 0.7614399132816041,
+      "u_2pt_full_chain": 0.7400965868640339,
+      "b1_opt": 1.25,
+      "below_0_55": false
+    },
+    {
+      "beta": 10.0,
+      "u_0b_full_chain_probe622": 0.6596525227384191,
+      "u_2pt_full_chain": 0.6253467765457035,
+      "b1_opt": 1.7750000000000001,
+      "below_0_55": false
+    },
+    {
+      "beta": 11.0,
+      "u_0b_full_chain_probe622": 0.6188858380412832,
+      "u_2pt_full_chain": 0.5799673462215548,
+      "b1_opt": 1.975,
+      "below_0_55": false
+    },
+    {
+      "beta": 12.0,
+      "u_0b_full_chain_probe622": 0.583283182532186,
+      "u_2pt_full_chain": 0.5407820121540438,
+      "b1_opt": 2.2,
+      "below_0_55": true
+    },
+    {
+      "beta": 12.5,
+      "u_0b_full_chain_probe622": 0.5671327626927187,
+      "u_2pt_full_chain": 0.5231678032162534,
+      "b1_opt": 2.3000000000000003,
+      "below_0_55": true
+    },
+    {
+      "beta": 13.0,
+      "u_0b_full_chain_probe622": 0.5519553951619893,
+      "u_2pt_full_chain": 0.5067152651625662,
+      "b1_opt": 2.4000000000000004,
+      "below_0_55": true
+    },
+    {
+      "beta": 13.5,
+      "u_0b_full_chain_probe622": 0.5376682836890198,
+      "u_2pt_full_chain": 0.4913218739844364,
+      "b1_opt": 2.5,
+      "below_0_55": true
+    }
+  ],
+  "elapsed_s": 0.0346,
+  "epistemic_lock": {
+    "FLAG1A": true,
+    "FLAG1B": false,
+    "FLAG2": false,
+    "FLAG3": false
+  },
+  "sha256": "c5e2ef0dcb8b2bedaa8631b3911ad22beba1831b5cd05e2781ca2f43e8a659e3"
+}
