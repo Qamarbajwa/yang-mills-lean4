@@ -1,0 +1,80 @@
+{
+  "probe_id": "Probe_601",
+  "title": "Phase-7 Seed-Free 4D SU(3) Trace-Anomaly Bag Pressure vs. Cosmic Dark-Energy Expansion & Earth Atmospheric Pressure",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "epistemic_lock": {
+    "zero_random_numbers": true,
+    "tier_1a_trace_anomaly_pressure_verified": true,
+    "tier_2_clay_continuum_gap_proved": false,
+    "cosmological_constant_problem_open": true,
+    "horizon_lock": "true / false / false (TIER2-FLAG1B/2/3 STRICTLY OPEN)"
+  },
+  "elapsed_s": 0.001,
+  "plaquette_renormalon_diagnostics_beta6": {
+    "P_4D_probe595": 0.5930564297821931,
+    "P_MC_probe590": 0.5937101300805807,
+    "P_pert_4loop": 0.611776388888889,
+    "P_pert_all_order_rakow": 0.5955,
+    "delta_P_4loop_det": 0.018719959106695883,
+    "delta_P_rakow_det": 0.002443570217806945,
+    "delta_P_rakow_mc": 0.001789869919419318,
+    "B_rakow_mc_MeV": 461.8173601986743,
+    "B_svz_MeV": 253.42881227935715,
+    "B_probe595_MeV": 248.37610732399776,
+    "G2_probe595_GeV4": 0.011071247469783111
+  },
+  "earth_tidal_check": {
+    "g_earth_m_s2": 9.80665,
+    "a_cosmic_earth_m_s2": 3.2787069032935974e-29,
+    "ratio_g_to_cosmic": 2.9910114838715262e+29
+  },
+  "ratios": {
+    "p_YM_over_abs_p_Lambda": 1.4805581145791324e+44,
+    "log10_p_YM_over_abs_p_Lambda": 44.170425458902415,
+    "p_atm_over_abs_p_Lambda": 189039179104477.6
+  },
+  "pressure_ladder": [
+    {
+      "id": "Cosmic_Dark_Energy",
+      "name": "Cosmic Dark-Energy Vacuum (p_Lambda = -rho_Lambda)",
+      "pressure_pa": -5.36e-10,
+      "abs_pressure_pa": 5.36e-10,
+      "pressure_atm": -5.289908709597829e-15,
+      "eos_w": -1.0,
+      "direction": "OUTWARD (Expansion Tension)",
+      "scale_eV": 0.0022516633119579075
+    },
+    {
+      "id": "Earth_Atmosphere",
+      "name": "Earth Sea-Level Atmosphere (1 atm, Gravity-Held Gas)",
+      "pressure_pa": 101325.0,
+      "abs_pressure_pa": 101325.0,
+      "pressure_atm": 1.0,
+      "eos_w": 1e-12,
+      "direction": "INWARD (Gravity-Held Hydrostatic)",
+      "scale_eV": 8.34913353714005
+    },
+    {
+      "id": "PSR_J0435_NS_Core",
+      "name": "Neutron Star Core (PSR J0435+3233 Benchmark)",
+      "pressure_pa": 1e+34,
+      "abs_pressure_pa": 1e+34,
+      "pressure_atm": 9.869232667160128e+28,
+      "eos_w": 0.33,
+      "direction": "INWARD (Degenerate Nuclear Matter)",
+      "scale_eV": 147983145.43488157
+    },
+    {
+      "id": "YM_Bag_Probe595",
+      "name": "4D SU(3) Yang-Mills Bag Vacuum (Probe 595, B^(1/4)=248.4 MeV)",
+      "pressure_pa": 7.93579149414415e+34,
+      "abs_pressure_pa": 7.93579149414415e+34,
+      "pressure_atm": 7.832017265377893e+29,
+      "eos_w": -1.0,
+      "direction": "INWARD (Confining Vacuum Pressure +B)",
+      "scale_eV": 248376107.32399777
+    }
+  ],
+  "sha256": "cd1e6b17f4bc1bb0310ddc4253a0e6d66f3841870bb1c25a32fca8a1dfd19b4f"
+}
