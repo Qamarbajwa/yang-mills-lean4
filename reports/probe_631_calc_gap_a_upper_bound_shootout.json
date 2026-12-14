@@ -1,0 +1,304 @@
+{
+  "probe_id": "Probe_631",
+  "title": "0-RNG Calc Gap A Upper-Bound Shootout (Engines A, B, C vs 8.7979 / 11.7432 Baselines)",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "rng_calls": 0,
+  "engine_b_lp_monotone_verified": true,
+  "engine_b_lp_norms": [
+    {
+      "L": 2,
+      "lp_norm": 1.590723106
+    },
+    {
+      "L": 3,
+      "lp_norm": 1.2531050273
+    },
+    {
+      "L": 4,
+      "lp_norm": 1.135136746
+    },
+    {
+      "L": 8,
+      "lp_norm": 1.0210876973
+    },
+    {
+      "L": 16,
+      "lp_norm": 1.0010032818
+    },
+    {
+      "L": 32,
+      "lp_norm": 1.0000040857
+    }
+  ],
+  "engine_b_torus_audit": [
+    {
+      "beta": 0.2,
+      "c_tilde_3": 0.011296,
+      "L0_2_self_wrap_c4": 2e-08,
+      "L0_3_non_self_wrap_c9": 0.0,
+      "closed_3d_cube_c6": 0.0
+    },
+    {
+      "beta": 0.5,
+      "c_tilde_3": 0.028932,
+      "L0_2_self_wrap_c4": 7e-07,
+      "L0_3_non_self_wrap_c9": 0.0,
+      "closed_3d_cube_c6": 0.0
+    },
+    {
+      "beta": 1.0,
+      "c_tilde_3": 0.060127,
+      "L0_2_self_wrap_c4": 1.307e-05,
+      "L0_3_non_self_wrap_c9": 0.0,
+      "closed_3d_cube_c6": 5e-08
+    },
+    {
+      "beta": 2.0,
+      "c_tilde_3": 0.128628,
+      "L0_2_self_wrap_c4": 0.00027374,
+      "L0_3_non_self_wrap_c9": 1e-08,
+      "closed_3d_cube_c6": 4.53e-06
+    },
+    {
+      "beta": 4.0,
+      "c_tilde_3": 0.279619,
+      "L0_2_self_wrap_c4": 0.00611319,
+      "L0_3_non_self_wrap_c9": 1.045e-05,
+      "closed_3d_cube_c6": 0.00047797
+    },
+    {
+      "beta": 5.7,
+      "c_tilde_3": 0.402717,
+      "L0_2_self_wrap_c4": 0.02630257,
+      "L0_3_non_self_wrap_c9": 0.00027861,
+      "closed_3d_cube_c6": 0.00426577
+    }
+  ],
+  "engine_a_dual_samples": {
+    "s=0.5": {
+      "w_up_SDP": 0.261792,
+      "eq_duals": [
+        -0.075472,
+        -0.0
+      ],
+      "active_ub_count": 4
+    },
+    "s=1.0": {
+      "w_up_SDP": 0.554988,
+      "eq_duals": [
+        -0.035629,
+        -0.0
+      ],
+      "active_ub_count": 8
+    },
+    "s=1.5": {
+      "w_up_SDP": 0.673796,
+      "eq_duals": [
+        -0.025268,
+        -0.0
+      ],
+      "active_ub_count": 8
+    }
+  },
+  "beta_crit_f83b_f85_reference": 8.7979,
+  "beta_crit_f86_probe626_f72_only": 11.7432,
+  "beta_crit_combined_ABC": 11.743072,
+  "delta_vs_11_7432": -0.000128,
+  "delta_vs_8_7979": 2.945172,
+  "f_up_comparison_sample": [
+    {
+      "beta1": 0.0,
+      "f_up_F72": 0.0,
+      "f_up_EngineA_SDP": 0.0,
+      "f_up_EngineC_Cube": 0.0,
+      "m_kp": 0.0,
+      "best_engine": "F72_dual_plane",
+      "best_f_up": 0.0
+    },
+    {
+      "beta1": 0.25,
+      "f_up_F72": -0.244576,
+      "f_up_EngineA_SDP": -0.235811,
+      "f_up_EngineC_Cube": -0.248047,
+      "m_kp": 0.245379,
+      "best_engine": "Engine_C_6face_cube",
+      "best_f_up": -0.248047
+    },
+    {
+      "beta1": 0.5,
+      "f_up_F72": -0.477461,
+      "f_up_EngineA_SDP": -0.438941,
+      "f_up_EngineC_Cube": -0.471819,
+      "m_kp": 0.50072,
+      "best_engine": "F72_dual_plane",
+      "best_f_up": -0.477461
+    },
+    {
+      "beta1": 0.75,
+      "f_up_F72": -0.697504,
+      "f_up_EngineA_SDP": -0.602727,
+      "f_up_EngineC_Cube": -0.159032,
+      "m_kp": 0.765881,
+      "best_engine": "F72_dual_plane",
+      "best_f_up": -0.697504
+    },
+    {
+      "beta1": 1.0,
+      "f_up_F72": -0.903812,
+      "f_up_EngineA_SDP": -0.726411,
+      "f_up_EngineC_Cube": null,
+      "m_kp": 1.04061,
+      "best_engine": "F72_dual_plane",
+      "best_f_up": -0.903812
+    },
+    {
+      "beta1": 1.25,
+      "f_up_F72": -1.095867,
+      "f_up_EngineA_SDP": -0.828753,
+      "f_up_EngineC_Cube": null,
+      "m_kp": 1.324545,
+      "best_engine": "F72_dual_plane",
+      "best_f_up": -1.095867
+    },
+    {
+      "beta1": 1.5,
+      "f_up_F72": -1.273605,
+      "f_up_EngineA_SDP": -0.916513,
+      "f_up_EngineC_Cube": null,
+      "m_kp": 1.617204,
+      "best_engine": "F72_dual_plane",
+      "best_f_up": -1.273605
+    },
+    {
+      "beta1": 1.75,
+      "f_up_F72": -1.437407,
+      "f_up_EngineA_SDP": -0.992846,
+      "f_up_EngineC_Cube": null,
+      "m_kp": 1.917983,
+      "best_engine": "F72_dual_plane",
+      "best_f_up": -1.437407
+    },
+    {
+      "beta1": 2.0,
+      "f_up_F72": -1.588037,
+      "f_up_EngineA_SDP": -1.060677,
+      "f_up_EngineC_Cube": null,
+      "m_kp": 2.22616,
+      "best_engine": "F72_dual_plane",
+      "best_f_up": -1.588037
+    },
+    {
+      "beta1": 2.25,
+      "f_up_F72": -1.726511,
+      "f_up_EngineA_SDP": -1.121645,
+      "f_up_EngineC_Cube": null,
+      "m_kp": 2.540899,
+      "best_engine": "F72_dual_plane",
+      "best_f_up": -1.726511
+    },
+    {
+      "beta1": 2.5,
+      "f_up_F72": -1.853981,
+      "f_up_EngineA_SDP": -1.176103,
+      "f_up_EngineC_Cube": null,
+      "m_kp": 2.861257,
+      "best_engine": "F72_dual_plane",
+      "best_f_up": -1.853981
+    }
+  ],
+  "shootout_rows": [
+    {
+      "beta2": 4.5,
+      "f_low_91irrep": -4.160407,
+      "u_secant_F72_only": 0.920625,
+      "u_secant_combined_ABC": 0.919343,
+      "best_beta1": 0.4,
+      "best_engine": "Engine_C_6face_cube",
+      "below_0_55_combined": false
+    },
+    {
+      "beta2": 5.1,
+      "f_low_91irrep": -4.658595,
+      "u_secant_F72_only": 0.908942,
+      "u_secant_combined_ABC": 0.907978,
+      "best_beta1": 0.4,
+      "best_engine": "Engine_C_6face_cube",
+      "below_0_55_combined": false
+    },
+    {
+      "beta2": 5.7,
+      "f_low_91irrep": -5.265033,
+      "u_secant_F72_only": 0.920601,
+      "u_secant_combined_ABC": 0.91961,
+      "best_beta1": 0.4,
+      "best_engine": "Engine_C_6face_cube",
+      "below_0_55_combined": false
+    },
+    {
+      "beta2": 6.0,
+      "f_low_91irrep": -5.398227,
+      "u_secant_F72_only": 0.894623,
+      "u_secant_combined_ABC": 0.89413,
+      "best_beta1": 0.4,
+      "best_engine": "Engine_C_6face_cube",
+      "below_0_55_combined": false
+    },
+    {
+      "beta2": 7.0,
+      "f_low_91irrep": -5.778014,
+      "u_secant_F72_only": 0.812287,
+      "u_secant_combined_ABC": 0.812287,
+      "best_beta1": 0.95,
+      "best_engine": "F72_dual_plane",
+      "below_0_55_combined": false
+    },
+    {
+      "beta2": 8.0,
+      "f_low_91irrep": -6.091468,
+      "u_secant_F72_only": 0.740089,
+      "u_secant_combined_ABC": 0.740089,
+      "best_beta1": 1.25,
+      "best_engine": "F72_dual_plane",
+      "below_0_55_combined": false
+    },
+    {
+      "beta2": 8.7979,
+      "f_low_91irrep": -6.308788,
+      "u_secant_F72_only": 0.689938,
+      "u_secant_combined_ABC": 0.689938,
+      "best_beta1": 1.45,
+      "best_engine": "F72_dual_plane",
+      "below_0_55_combined": false
+    },
+    {
+      "beta2": 9.0,
+      "f_low_91irrep": -6.360124,
+      "u_secant_F72_only": 0.678202,
+      "u_secant_combined_ABC": 0.678202,
+      "best_beta1": 1.5,
+      "best_engine": "F72_dual_plane",
+      "below_0_55_combined": false
+    },
+    {
+      "beta2": 10.5,
+      "f_low_91irrep": -6.703703,
+      "u_secant_F72_only": 0.601674,
+      "u_secant_combined_ABC": 0.601674,
+      "best_beta1": 1.9,
+      "best_engine": "F72_dual_plane",
+      "below_0_55_combined": false
+    },
+    {
+      "beta2": 11.75,
+      "f_low_91irrep": -6.94998,
+      "u_secant_F72_only": 0.549737,
+      "u_secant_combined_ABC": 0.549737,
+      "best_beta1": 2.15,
+      "best_engine": "F72_dual_plane",
+      "below_0_55_combined": true
+    }
+  ],
+  "elapsed_seconds": 35.1229,
+  "sha256": "dd409c23c2a12ba0958aa8f22758147a9e3ab7f36c7e97aa8edb01866af73153"
+}
