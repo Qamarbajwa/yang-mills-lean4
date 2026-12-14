@@ -1,0 +1,136 @@
+{
+  "probe_id": "Probe 603",
+  "title": "100% Seed-Free Analytic Chessboard Reflection-Positivity CGF Bound for FLAG2",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "rng_calls": 0,
+  "elapsed_seconds": 0.6392,
+  "status": "PASS",
+  "tier2_epistemic_lock": {
+    "FLAG1A_compact_4d_gauge_invariance": true,
+    "FLAG1B_continuum_measure_tightness": false,
+    "FLAG2_uniform_in_L_crossover_mass_gap": false,
+    "FLAG3_continuum_wightman_mass_gap": false,
+    "note": "Zero-RNG deterministic SU(3) Weyl quadrature verifies exact Jensen CGF convexity (CGF(t) >= t*u), exact below-mean No-Go (I_CB = 0 when d_cut <= u), and exact Chessboard block-size closure N* <= 96 below p_crit = 0.010; replacing the single-plaquette free energy with a coupled 4D upper bound on f_4D(beta) - f_4D(beta - t) + analytic in-basin kappa_+ < V_+ remains strictly OPEN."
+  },
+  "assertions": {
+    "zero_rng_haar_mean_err_lt_1e12": true,
+    "haar_mean_err": 0.0,
+    "all_jensen_cgf_convexity_hold": true,
+    "below_mean_nogo_rate_exact_zero": true,
+    "all_above_mean_close_within_2_to_4_hypercube_N96": true
+  },
+  "runs": [
+    {
+      "beta": 5.7,
+      "delta_cut": 0.45,
+      "p_crit": 0.01,
+      "jensen_cgf_ge_tu_holds": true,
+      "exact_su3_single_plaquette": {
+        "f_beta": 4.587914552731974,
+        "u_mean_defect": 0.5972833926838281,
+        "c_V_specific_heat": 0.06719871364300861
+      },
+      "chessboard_legendre": {
+        "optimal_t": 0.0,
+        "cgf_at_t": 0.0,
+        "exact_rate_I_CB": 0.0,
+        "quadratic_proxy_I_quad": 0.0,
+        "N_star_plaquettes_below_p_crit": 1000000000,
+        "p_block_24": 1.0,
+        "p_block_81": 1.0,
+        "p_block_96": 1.0,
+        "closes_at_N96": false
+      }
+    },
+    {
+      "beta": 5.7,
+      "delta_cut": 0.72,
+      "p_crit": 0.01,
+      "jensen_cgf_ge_tu_holds": true,
+      "exact_su3_single_plaquette": {
+        "f_beta": 4.587914552731974,
+        "u_mean_defect": 0.5972833926838281,
+        "c_V_specific_heat": 0.06719871364300861
+      },
+      "chessboard_legendre": {
+        "optimal_t": 1.692105263157895,
+        "cgf_at_t": 1.112148114602951,
+        "exact_rate_I_CB": 0.10616767487073342,
+        "quadratic_proxy_I_quad": 0.11205099692230719,
+        "N_star_plaquettes_below_p_crit": 44,
+        "p_block_24": 0.07823609250702585,
+        "p_block_81": 0.00018418282776333598,
+        "p_block_96": 3.746524751549779e-05,
+        "closes_at_N96": true
+      }
+    },
+    {
+      "beta": 6.0,
+      "delta_cut": 0.72,
+      "p_crit": 0.01,
+      "jensen_cgf_ge_tu_holds": true,
+      "exact_su3_single_plaquette": {
+        "f_beta": 4.764109908403078,
+        "u_mean_defect": 0.5774682603500165,
+        "c_V_specific_heat": 0.06488048337556981
+      },
+      "chessboard_legendre": {
+        "optimal_t": 2.0018796992481205,
+        "cgf_at_t": 1.295382549030379,
+        "exact_rate_I_CB": 0.14597083442826775,
+        "quadratic_proxy_I_quad": 0.15655938234964054,
+        "N_star_plaquettes_below_p_crit": 32,
+        "p_block_24": 0.030097895510134143,
+        "p_block_81": 7.329248371785405e-06,
+        "p_block_96": 8.206245788353732e-07,
+        "closes_at_N96": true
+      }
+    },
+    {
+      "beta": 9.35,
+      "delta_cut": 0.55,
+      "p_crit": 0.01,
+      "jensen_cgf_ge_tu_holds": true,
+      "exact_su3_single_plaquette": {
+        "f_beta": 6.386006420958252,
+        "u_mean_defect": 0.4056757567724948,
+        "c_V_specific_heat": 0.0387047405506831
+      },
+      "chessboard_legendre": {
+        "optimal_t": 2.924686716791979,
+        "cgf_at_t": 1.382056585373447,
+        "exact_rate_I_CB": 0.2265211088621415,
+        "quadratic_proxy_I_quad": 0.26908186034623194,
+        "N_star_plaquettes_below_p_crit": 21,
+        "p_block_24": 0.004354669276378626,
+        "p_block_81": 1.0751615465167774e-08,
+        "p_block_96": 3.5960084957955717e-10,
+        "closes_at_N96": true
+      }
+    },
+    {
+      "beta": 10.0,
+      "delta_cut": 0.55,
+      "p_crit": 0.01,
+      "jensen_cgf_ge_tu_holds": true,
+      "exact_su3_single_plaquette": {
+        "f_beta": 6.641805179571661,
+        "u_mean_defect": 0.38182426103248623,
+        "c_V_specific_heat": 0.034763689615532625
+      },
+      "chessboard_legendre": {
+        "optimal_t": 3.5733082706766908,
+        "cgf_at_t": 1.637096423797316,
+        "exact_rate_I_CB": 0.3282231250748642,
+        "quadratic_proxy_I_quad": 0.40679052612171945,
+        "N_star_plaquettes_below_p_crit": 15,
+        "p_block_24": 0.00037923480676766303,
+        "p_block_81": 2.843250627738871e-12,
+        "p_block_96": 2.0683915882267822e-14,
+        "closes_at_N96": true
+      }
+    }
+  ],
+  "sha256": "4cc87a0de3bf422f793a890fce6d8f66ea2d2d43293bf793974dfae3b7e106c9"
+}

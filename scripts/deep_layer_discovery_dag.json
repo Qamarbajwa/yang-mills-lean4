@@ -342,6 +342,30 @@
       ],
       "evidence": "Native4DMilestoneF62Flag2ChernoffPeierlsClusterBridge.lean (.olean verified, 4755 jobs) + scripts/probe_601_flag2_chernoff_peierls_cluster_bound_receipt.json (sha256=5f156d5897fbc311...) | Refuted raw s=0 Chernoff (p0- = 0.306-0.387 > 30x p_crit); verified s=2 stout cluster boost N_eff = 8.1x-10.9x closing exact Chernoff-Legendre bound strictly below p_crit across ALL runs (0.00180/0.01066, 0.00209/0.01018, 0.00158/0.00985, 0.00024/0.00978 -> FLAG2 ratio 0.179-0.309 < 1)",
       "completed_utc": "2026-12-14T02:49:00.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-08",
+      "depth": 4,
+      "parent": "L4-LEAF-07",
+      "priority": 100,
+      "title": "FLAG2 Seed-Free Chessboard Reflection-Positivity CGF & Block-Size Closure vs. Adversarial Boundary DLR No-Go",
+      "status": "PARTIAL_DISCOVERY",
+      "hypothesis_to_test": "Refute worst-case adversarial boundary 1-link DLR conditioning for FLAG2 CGF bounds and replace it with the global Osterwalder-Seiler 4D Chessboard reflection-positivity block bound; compute 100% seed-free (0 RNG) SU(3) Weyl free-energy Legendre rates and verify finite block-size closure N* <= 96 below p_crit = 0.010.",
+      "short_slug": "ChessboardReflectionPositivityCGFBridge",
+      "probe_slug": "seed_free_chessboard_cgf_flag2_block_bound",
+      "requires_seams": [
+        "chernoff_peierls_s2_cluster_flag2_closure_chain",
+        "spatial_delta_t_zero_os3_preservation"
+      ],
+      "provides_seams": [
+        "seed_free_chessboard_block_size_threshold_below_pcrit",
+        "global_free_energy_cgf_flag2_reduction"
+      ],
+      "refutes_seams": [
+        "worst_case_adversarial_boundary_1link_dlr_flag2"
+      ],
+      "evidence": "Native4DMilestoneF64ChessboardReflectionPositivityCGFBridge.lean (.olean verified, 4758 jobs) + scripts/probe_603_seed_free_chessboard_cgf_flag2_block_bound_receipt.json (RNG=0, haar_err=0.00e+00, sha256=4cc87a0de3bf422f...) | Refuted adversarial-boundary DLR & below-mean d_cut=0.45 (I_CB=0); verified exact Jensen CGF convexity & zero-RNG Chessboard closure within N*=15-44 plaquettes (<= 2^4 hypercube N=96) below p_crit=0.010",
+      "completed_utc": "2026-12-14T03:38:00.000000+00:00"
     }
   ],
   "synthesis_bridges": [
