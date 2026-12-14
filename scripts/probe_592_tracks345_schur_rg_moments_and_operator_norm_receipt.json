@@ -1,0 +1,96 @@
+{
+  "probe": "probe_592_tracks345_schur_rg_moments_and_operator_norm_gpu",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_tier": "Tier 1A (verified-finite GPU); Tier 2 FLAG1B/FLAG2/FLAG3 strictly OPEN",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "beta": 5.7,
+  "track3_multiscale_rg_folding": [
+    {
+      "rg_step": 0,
+      "M": 8,
+      "n_blocks": 4096,
+      "c0": 0.007598511770281917,
+      "kappa": 0.013811735868681495,
+      "kappa_over_c0": 1.8176896063647288
+    },
+    {
+      "rg_step": 1,
+      "M": 4,
+      "n_blocks": 256,
+      "c0": 0.0006786636828892523,
+      "kappa": 0.0014621158514657366,
+      "kappa_over_c0": 2.1544041449825624
+    },
+    {
+      "rg_step": 2,
+      "M": 2,
+      "n_blocks": 16,
+      "c0": 5.44049334182339e-05,
+      "kappa": 0.00012515525168771278,
+      "kappa_over_c0": 2.300439387097325
+    }
+  ],
+  "track4_trace_moments": [
+    {
+      "k": 1,
+      "m_k": 0.125,
+      "m_k_pow_1_over_k": 0.125,
+      "ratio_mk_over_mk_minus_1": null,
+      "lam_max_exact": 0.38418959991659607
+    },
+    {
+      "k": 2,
+      "m_k": 0.03278523674178648,
+      "m_k_pow_1_over_k": 0.18106693994704412,
+      "ratio_mk_over_mk_minus_1": 0.26228189393429185,
+      "lam_max_exact": 0.38418959991659607
+    },
+    {
+      "k": 3,
+      "m_k": 0.010621214948561379,
+      "m_k_pow_1_over_k": 0.21981537505406293,
+      "ratio_mk_over_mk_minus_1": 0.3239633446057777,
+      "lam_max_exact": 0.38418959991659607
+    },
+    {
+      "k": 4,
+      "m_k": 0.0036898032612263003,
+      "m_k_pow_1_over_k": 0.24646247341083052,
+      "ratio_mk_over_mk_minus_1": 0.3473993586511566,
+      "lam_max_exact": 0.38418959991659607
+    },
+    {
+      "k": 5,
+      "m_k": 0.0013213817436854628,
+      "m_k_pow_1_over_k": 0.2655862949977128,
+      "ratio_mk_over_mk_minus_1": 0.3581171271571546,
+      "lam_max_exact": 0.38418959991659607
+    },
+    {
+      "k": 6,
+      "m_k": 0.00048154432421557977,
+      "m_k_pow_1_over_k": 0.2799664849961128,
+      "ratio_mk_over_mk_minus_1": 0.36442483522778635,
+      "lam_max_exact": 0.38418959991659607
+    }
+  ],
+  "track4_ratios_bounded_by_lam_max": true,
+  "track5_kernel_op_norm_diff_L8_vs_L6": 0.27264641784783766,
+  "track5_K8_eigs": [
+    0.041569056302684496,
+    0.10154376249102857,
+    0.14727464056701808,
+    0.32687599716140925
+  ],
+  "track5_K6_eigs": [
+    -3.8163916471498384e-17,
+    0.1486369334499518,
+    0.24747136165286196,
+    0.3805131339081287
+  ],
+  "peak_gpu_alloc_mb": 16.5322,
+  "elapsed_sec": 6.7173,
+  "status": "PASS",
+  "sha256": "8bf05a024f2091695e821ace869e2aee87bc01f2b5af230a01f9b3ddddb1788b"
+}
