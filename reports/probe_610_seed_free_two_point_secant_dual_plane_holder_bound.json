@@ -1,0 +1,140 @@
+{
+  "probe_id": "Probe_610",
+  "title": "Seed-Free 2-Point Convexity Secant [beta_1, beta_2] with Dual-Plane Holder & Timelike-Drop Upper Bounds",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "zero_random_numbers": true,
+  "delta_cut": 0.55,
+  "beta_crit_probe609_zero_anchor": 13.2282,
+  "beta_crit_probe610_two_point": 11.936905340058729,
+  "all_probe608_mc_bounded_above": true,
+  "elapsed_s": 0.6932,
+  "beta_ladder": [
+    {
+      "beta2": 5.1,
+      "u_zero_anchor": 0.9974067558607522,
+      "u_two_point_no_mc_upper": 0.9974067558607522,
+      "best_beta1": 0.0,
+      "upper_method": "zero_anchor",
+      "f_low_beta2": -5.086774454889836,
+      "u_4D_probe608_mc": 0.5111865790353881,
+      "strictly_bounds_mc": true,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 5.4,
+      "u_zero_anchor": 0.9695879628880842,
+      "u_two_point_no_mc_upper": 0.9692245707625933,
+      "best_beta1": 0.27,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -5.235774999595655,
+      "u_4D_probe608_mc": 0.46585339349177146,
+      "strictly_bounds_mc": true,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 5.7,
+      "u_zero_anchor": 0.9425122837334631,
+      "u_two_point_no_mc_upper": 0.9407913218305961,
+      "best_beta1": 0.3691,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -5.37232001728074,
+      "u_4D_probe608_mc": 0.42982360513673884,
+      "strictly_bounds_mc": true,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 6.0,
+      "u_zero_anchor": 0.9164719147357628,
+      "u_two_point_no_mc_upper": 0.9129595761380053,
+      "best_beta1": 0.4769,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -5.498831488414577,
+      "u_4D_probe608_mc": 0.4026264072292381,
+      "strictly_bounds_mc": true,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 6.5,
+      "u_zero_anchor": 0.875634377884424,
+      "u_two_point_no_mc_upper": 0.8684649423029144,
+      "best_beta1": 0.7084,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -5.691623456248756,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 7.0,
+      "u_zero_anchor": 0.838014986107635,
+      "u_two_point_no_mc_upper": 0.8267238813684873,
+      "best_beta1": 0.8661,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -5.866104902753445,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 7.5,
+      "u_zero_anchor": 0.8034318662056472,
+      "u_two_point_no_mc_upper": 0.7879617702769115,
+      "best_beta1": 1.0386,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -6.025738996542354,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 8.0,
+      "u_zero_anchor": 0.7716265197912846,
+      "u_two_point_no_mc_upper": 0.752134141267582,
+      "best_beta1": 1.2258,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -6.173012158330277,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 8.5,
+      "u_zero_anchor": 0.7423288392761892,
+      "u_two_point_no_mc_upper": 0.7190583870807211,
+      "best_beta1": 1.3024,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -6.309795133847608,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 9.0,
+      "u_zero_anchor": 0.715282490998717,
+      "u_two_point_no_mc_upper": 0.6885362037212901,
+      "best_beta1": 1.5117,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -6.437542418988453,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 10.0,
+      "u_zero_anchor": 0.6670349089129053,
+      "u_two_point_no_mc_upper": 0.6343080443467982,
+      "best_beta1": 1.6797,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -6.670349089129053,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 12.0,
+      "u_zero_anchor": 0.5888787305223199,
+      "u_two_point_no_mc_upper": 0.5476284114653167,
+      "best_beta1": 2.1925,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -7.066544766267839,
+      "below_delta_cut_0_55": true
+    },
+    {
+      "beta2": 15.0,
+      "u_zero_anchor": 0.5028485812854838,
+      "u_two_point_no_mc_upper": 0.4547833009757716,
+      "best_beta1": 2.7407,
+      "upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -7.542728719282257,
+      "below_delta_cut_0_55": true
+    }
+  ],
+  "sha256": "3208cac58039a6fb72b184d97502fed5035101bcd59fcd2bfbad5ad014d53f69"
+}
