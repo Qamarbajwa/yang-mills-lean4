@@ -1,0 +1,74 @@
+{
+  "probe": "probe_583_four_engine_collar_entropy_bootstrap_color_lie_gpu",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "engine1_harmonic_collar": [
+    {
+      "k": 1,
+      "shells": 4,
+      "collar_sum": 1.2833333333333332,
+      "lower_bound_k_over_3": 0.3333333333333333,
+      "ratio": 3.8499999999999996
+    },
+    {
+      "k": 2,
+      "shells": 8,
+      "collar_sum": 1.828968253968254,
+      "lower_bound_k_over_3": 0.6666666666666666,
+      "ratio": 2.743452380952381
+    },
+    {
+      "k": 3,
+      "shells": 16,
+      "collar_sum": 2.439552522640758,
+      "lower_bound_k_over_3": 1.0,
+      "ratio": 2.439552522640758
+    },
+    {
+      "k": 4,
+      "shells": 32,
+      "collar_sum": 3.0887982257395508,
+      "lower_bound_k_over_3": 1.3333333333333333,
+      "ratio": 2.316598669304663
+    },
+    {
+      "k": 5,
+      "shells": 64,
+      "collar_sum": 3.7592755190903846,
+      "lower_bound_k_over_3": 1.6666666666666667,
+      "ratio": 2.2555653114542307
+    },
+    {
+      "k": 6,
+      "shells": 128,
+      "collar_sum": 4.440899030573668,
+      "lower_bound_k_over_3": 2.0,
+      "ratio": 2.220449515286834
+    },
+    {
+      "k": 7,
+      "shells": 256,
+      "collar_sum": 5.128236013400938,
+      "lower_bound_k_over_3": 2.3333333333333335,
+      "ratio": 2.1978154343146876
+    },
+    {
+      "k": 8,
+      "shells": 512,
+      "collar_sum": 5.818465852288514,
+      "lower_bound_k_over_3": 2.6666666666666665,
+      "ratio": 2.181924694608193
+    }
+  ],
+  "engine2_entropy_additivity_err": 0.0,
+  "engine3_bootstrap_mesh_floor": 16,
+  "engine3_survival_margin": 0.5,
+  "engine4_su3_batch": 4096,
+  "engine4_max_jacobi_err": 2.864289338439558e-14,
+  "engine4_max_trace_err": 3.66205343881779e-15,
+  "peak_gpu_alloc_mb": 12.6553,
+  "elapsed_sec": 0.4932,
+  "status": "PASS",
+  "sha256": "9760e8facb470d395c22fee6a7a4d255201815698714ac4b4a17acfccc002709"
+}
