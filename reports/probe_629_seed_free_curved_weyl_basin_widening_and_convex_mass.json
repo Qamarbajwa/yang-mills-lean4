@@ -1,0 +1,125 @@
+{
+  "probe_id": "Probe_629",
+  "title": "Seed-Free Global Curved Weyl Alcove Basin Widening (2,178x > F77 Flat r_BL) & Curved Brascamp-Lieb Mass",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "zero_random_numbers": true,
+  "weyl_normalization_error": 0.0,
+  "global_weyl_hessian_floor": 1.5004570189374817,
+  "hex_basin_inscribed_radius": 1.923824745242796,
+  "hex_basin_vertex_radius": 2.221441469079183,
+  "f77_flat_r_bl_beta57": 0.001022,
+  "widening_factor_inscribed_vs_f77": 1882.4116881044972,
+  "widening_factor_vertex_vs_f77": 2173.6217897056586,
+  "all_betas_floor_ge_1_5": true,
+  "all_curved_BL_valid": true,
+  "elapsed_s": 0.0417,
+  "epistemic_lock": {
+    "FLAG1A": true,
+    "FLAG1B": false,
+    "FLAG2": false,
+    "FLAG3": false
+  },
+  "rows": [
+    {
+      "beta": 1.0,
+      "min_lam_H_eff_on_C_pi2": 1.8361174707702048,
+      "prob_mass_in_C_pi2": 0.12126410889200129,
+      "tail_outside_C_pi2": 0.8787358911079988,
+      "prob_mass_in_exact_convex": 1.0,
+      "tail_outside_exact_convex": 0.0,
+      "var_exact_on_C_pi2": 0.012504938562239606,
+      "var_curved_BL_upper_on_C_pi2": 0.08489807629561139,
+      "curved_BL_tightness_ratio": 6.789163807007648
+    },
+    {
+      "beta": 2.0,
+      "min_lam_H_eff_on_C_pi2": 1.9146729089331984,
+      "prob_mass_in_C_pi2": 0.18715749319626768,
+      "tail_outside_C_pi2": 0.8128425068037324,
+      "prob_mass_in_exact_convex": 1.0,
+      "tail_outside_exact_convex": 0.0,
+      "var_exact_on_C_pi2": 0.013549472831020672,
+      "var_curved_BL_upper_on_C_pi2": 0.07929862284144226,
+      "curved_BL_tightness_ratio": 5.852524583826835
+    },
+    {
+      "beta": 4.0,
+      "min_lam_H_eff_on_C_pi2": 1.9999999999999996,
+      "prob_mass_in_C_pi2": 0.37324412185054673,
+      "tail_outside_C_pi2": 0.6267558781494533,
+      "prob_mass_in_exact_convex": 1.0,
+      "tail_outside_exact_convex": 0.0,
+      "var_exact_on_C_pi2": 0.015545182780223522,
+      "var_curved_BL_upper_on_C_pi2": 0.06819473944099763,
+      "curved_BL_tightness_ratio": 4.386872795587487
+    },
+    {
+      "beta": 5.4,
+      "min_lam_H_eff_on_C_pi2": 2.0,
+      "prob_mass_in_C_pi2": 0.5244325913895329,
+      "tail_outside_C_pi2": 0.4755674086104671,
+      "prob_mass_in_exact_convex": 0.9999999999999999,
+      "tail_outside_exact_convex": 1.1102230246251565e-16,
+      "var_exact_on_C_pi2": 0.016706280883991332,
+      "var_curved_BL_upper_on_C_pi2": 0.0605967728677842,
+      "curved_BL_tightness_ratio": 3.627185086170232
+    },
+    {
+      "beta": 5.7,
+      "min_lam_H_eff_on_C_pi2": 2.0,
+      "prob_mass_in_C_pi2": 0.5562052858791596,
+      "tail_outside_C_pi2": 0.4437947141208404,
+      "prob_mass_in_exact_convex": 0.9999999999999998,
+      "tail_outside_exact_convex": 2.220446049250313e-16,
+      "var_exact_on_C_pi2": 0.016914281654645962,
+      "var_curved_BL_upper_on_C_pi2": 0.059000231732156364,
+      "curved_BL_tightness_ratio": 3.488190213265744
+    },
+    {
+      "beta": 6.0,
+      "min_lam_H_eff_on_C_pi2": 1.9999999999999996,
+      "prob_mass_in_C_pi2": 0.5872398900495154,
+      "tail_outside_C_pi2": 0.4127601099504846,
+      "prob_mass_in_exact_convex": 0.9999999999999998,
+      "tail_outside_exact_convex": 2.220446049250313e-16,
+      "var_exact_on_C_pi2": 0.017105083169308092,
+      "var_curved_BL_upper_on_C_pi2": 0.057417744630117645,
+      "curved_BL_tightness_ratio": 3.3567650073250253
+    },
+    {
+      "beta": 8.0,
+      "min_lam_H_eff_on_C_pi2": 1.9999999999999998,
+      "prob_mass_in_C_pi2": 0.7642753474452305,
+      "tail_outside_C_pi2": 0.2357246525547695,
+      "prob_mass_in_exact_convex": 1.0,
+      "tail_outside_exact_convex": 0.0,
+      "var_exact_on_C_pi2": 0.01786502902241647,
+      "var_curved_BL_upper_on_C_pi2": 0.04732848819006779,
+      "curved_BL_tightness_ratio": 2.64922537381168
+    },
+    {
+      "beta": 10.0,
+      "min_lam_H_eff_on_C_pi2": 2.0,
+      "prob_mass_in_C_pi2": 0.8791004360310261,
+      "tail_outside_C_pi2": 0.12089956396897394,
+      "prob_mass_in_exact_convex": 1.0,
+      "tail_outside_exact_convex": 0.0,
+      "var_exact_on_C_pi2": 0.017632823357985813,
+      "var_curved_BL_upper_on_C_pi2": 0.03831233360348931,
+      "curved_BL_tightness_ratio": 2.172784971848417
+    },
+    {
+      "beta": 12.0,
+      "min_lam_H_eff_on_C_pi2": 1.9999999999999998,
+      "prob_mass_in_C_pi2": 0.9425594073090148,
+      "tail_outside_C_pi2": 0.057440592690985226,
+      "prob_mass_in_exact_convex": 0.9990076741942591,
+      "tail_outside_exact_convex": 0.0009923258057409345,
+      "var_exact_on_C_pi2": 0.016496603016668353,
+      "var_curved_BL_upper_on_C_pi2": 0.030644167319831044,
+      "curved_BL_tightness_ratio": 1.8576047013356527
+    }
+  ],
+  "sha256": "af906021c6caeba87dba3cb83e219102bea3c4f9ac8f8062021e988f29bd9c81"
+}
