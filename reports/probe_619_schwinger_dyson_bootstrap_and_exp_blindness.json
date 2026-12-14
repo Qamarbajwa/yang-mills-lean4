@@ -1,0 +1,201 @@
+{
+  "probe_id": "Probe_619",
+  "title": "Seed-Free Infinite-Volume 4D SU(3) Schwinger-Dyson Positivity Bootstrap & Exponential-Field Taylor-Blindness Audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "zero_random_numbers": true,
+  "su3_lie_derivative_checks": {
+    "cayley_hamilton_err": 1.9361503536667616e-15,
+    "sd_same_orientation_err": 1.2412670766236366e-16,
+    "sd_opp_orientation_err": 5.413511669981727e-16,
+    "sd_self_plaquette_err": 1.6653345369377348e-16,
+    "sd_self_clean_1_2x_3x2_y2_err": 9.020562075079397e-17
+  },
+  "all_probe608_mc_in_pure_sd_bracket": true,
+  "all_probe608_mc_in_pos_corr_sd_bracket": true,
+  "sd_bootstrap_ladder": [
+    {
+      "beta": 1.0,
+      "pure_sd_bracket": [
+        0.346886,
+        1.5
+      ],
+      "pos_corr_sd_bracket": [
+        0.411666,
+        1.0
+      ]
+    },
+    {
+      "beta": 2.0,
+      "pure_sd_bracket": [
+        0.20419,
+        1.5
+      ],
+      "pos_corr_sd_bracket": [
+        0.235698,
+        1.0
+      ]
+    },
+    {
+      "beta": 4.5,
+      "pure_sd_bracket": [
+        0.10016,
+        1.5
+      ],
+      "pos_corr_sd_bracket": [
+        0.117094,
+        1.0
+      ],
+      "u_4D_probe608_mc": 0.64727,
+      "mc_in_pure_bracket": true,
+      "mc_in_pos_corr_bracket": true
+    },
+    {
+      "beta": 4.8,
+      "pure_sd_bracket": [
+        0.094338,
+        1.5
+      ],
+      "pos_corr_sd_bracket": [
+        0.11041,
+        1.0
+      ],
+      "u_4D_probe608_mc": 0.58614,
+      "mc_in_pure_bracket": true,
+      "mc_in_pos_corr_bracket": true
+    },
+    {
+      "beta": 5.1,
+      "pure_sd_bracket": [
+        0.089212,
+        1.5
+      ],
+      "pos_corr_sd_bracket": [
+        0.104427,
+        1.0
+      ],
+      "u_4D_probe608_mc": 0.51119,
+      "mc_in_pure_bracket": true,
+      "mc_in_pos_corr_bracket": true
+    },
+    {
+      "beta": 5.4,
+      "pure_sd_bracket": [
+        0.084615,
+        1.5
+      ],
+      "pos_corr_sd_bracket": [
+        0.09904,
+        1.0
+      ],
+      "u_4D_probe608_mc": 0.46585,
+      "mc_in_pure_bracket": true,
+      "mc_in_pos_corr_bracket": true
+    },
+    {
+      "beta": 5.7,
+      "pure_sd_bracket": [
+        0.080462,
+        1.5
+      ],
+      "pos_corr_sd_bracket": [
+        0.094166,
+        1.0
+      ],
+      "u_4D_probe608_mc": 0.42982,
+      "mc_in_pure_bracket": true,
+      "mc_in_pos_corr_bracket": true
+    },
+    {
+      "beta": 6.0,
+      "pure_sd_bracket": [
+        0.076692,
+        1.5
+      ],
+      "pos_corr_sd_bracket": [
+        0.089809,
+        1.0
+      ],
+      "u_4D_probe608_mc": 0.40263,
+      "mc_in_pure_bracket": true,
+      "mc_in_pos_corr_bracket": true
+    },
+    {
+      "beta": 8.0,
+      "pure_sd_bracket": [
+        0.058354,
+        1.5
+      ],
+      "pos_corr_sd_bracket": [
+        0.068568,
+        1.0
+      ]
+    },
+    {
+      "beta": 10.0,
+      "pure_sd_bracket": [
+        0.047148,
+        1.5
+      ],
+      "pos_corr_sd_bracket": [
+        0.055358,
+        1.0
+      ]
+    },
+    {
+      "beta": 12.0,
+      "pure_sd_bracket": [
+        0.039552,
+        1.5
+      ],
+      "pos_corr_sd_bracket": [
+        0.046503,
+        1.0
+      ]
+    }
+  ],
+  "exponential_taylor_blindness": [
+    {
+      "pert_order_N": 0,
+      "exp_over_g_pow_Nplus1": {
+        "g=0.5": 6.788139851739309e-13,
+        "g=0.3": 7.691163407342507e-35,
+        "g=0.2": 5.8341140409083e-78
+      }
+    },
+    {
+      "pert_order_N": 1,
+      "exp_over_g_pow_Nplus1": {
+        "g=0.5": 1.3576279703478617e-12,
+        "g=0.3": 2.5637211357808355e-34,
+        "g=0.2": 2.9170570204541498e-77
+      }
+    },
+    {
+      "pert_order_N": 2,
+      "exp_over_g_pow_Nplus1": {
+        "g=0.5": 2.7152559406957234e-12,
+        "g=0.3": 8.545737119269452e-34,
+        "g=0.2": 1.4585285102270747e-76
+      }
+    },
+    {
+      "pert_order_N": 4,
+      "exp_over_g_pow_Nplus1": {
+        "g=0.5": 1.0861023762782894e-11,
+        "g=0.3": 9.495263465854948e-33,
+        "g=0.2": 3.646321275567687e-75
+      }
+    },
+    {
+      "pert_order_N": 6,
+      "exp_over_g_pow_Nplus1": {
+        "g=0.5": 4.3444095051131574e-11,
+        "g=0.3": 1.0550292739838832e-31,
+        "g=0.2": 9.115803188919217e-74
+      }
+    }
+  ],
+  "elapsed_s": 0.06,
+  "sha256": "13c45d429480f3407a483044c7b2883668cdb4e7890e7d226398ebb7723c61d0"
+}
