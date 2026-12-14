@@ -1,0 +1,72 @@
+{
+  "probe_id": "Probe 607",
+  "title": "Seed-Free 4D Energy -> 3D Null-Space Minimum Center & Orbital Movement Audit",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "rng_calls": 0,
+  "elapsed_seconds": 0.0001,
+  "status": "PASS",
+  "tier2_epistemic_lock": {
+    "FLAG1A_compact_4d_gauge_invariance": true,
+    "FLAG1B_continuum_measure_tightness": false,
+    "FLAG2_uniform_in_L_crossover_mass_gap": false,
+    "FLAG3_continuum_wightman_mass_gap": false
+  },
+  "assertions": {
+    "center_is_unique_global_minimum": true,
+    "all_bound_states_strictly_above_null_cone": true,
+    "max_orbital_excess_identity_err": 1.1102230246251565e-16,
+    "max_3d_spherical_orbit_invariance_err": 0.0
+  },
+  "orbit_trace": [
+    {
+      "p_mag": 0.0,
+      "E_3D": 1.653,
+      "excess_above_center": 0.0,
+      "excess_identity_err": 0.0,
+      "minkowski_4d_invariant": 2.732409,
+      "above_null_cone": true
+    },
+    {
+      "p_mag": 0.25,
+      "E_3D": 1.6717981337470142,
+      "excess_above_center": 0.018798133747014223,
+      "excess_identity_err": 1.0408340855860843e-16,
+      "minkowski_4d_invariant": 2.7324089999999996,
+      "above_null_cone": true
+    },
+    {
+      "p_mag": 0.5,
+      "E_3D": 1.7269652573227987,
+      "excess_above_center": 0.07396525732279868,
+      "excess_identity_err": 8.326672684688674e-17,
+      "minkowski_4d_invariant": 2.7324090000000005,
+      "above_null_cone": true
+    },
+    {
+      "p_mag": 1.0,
+      "E_3D": 1.9319443573767854,
+      "excess_above_center": 0.27894435737678536,
+      "excess_identity_err": 0.0,
+      "minkowski_4d_invariant": 2.732409,
+      "above_null_cone": true
+    },
+    {
+      "p_mag": 2.0,
+      "E_3D": 2.594688613302182,
+      "excess_above_center": 0.941688613302182,
+      "excess_identity_err": 1.1102230246251565e-16,
+      "minkowski_4d_invariant": 2.7324090000000005,
+      "above_null_cone": true
+    },
+    {
+      "p_mag": 5.0,
+      "E_3D": 5.266156947908028,
+      "excess_above_center": 3.613156947908028,
+      "excess_identity_err": 0.0,
+      "minkowski_4d_invariant": 2.732408999999997,
+      "above_null_cone": true
+    }
+  ],
+  "sha256": "50a3d5d382dbe99cb6cf299849f848debdd74a1fd1f3e6da70edebb712fd171b"
+}

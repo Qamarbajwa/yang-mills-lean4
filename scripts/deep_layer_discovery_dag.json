@@ -427,6 +427,24 @@
       "refutes_seams": [],
       "evidence": "Native4DMilestoneF67OsterwalderSeilerChessboardBochnerBridge.lean (.olean verified, 4762 jobs) + scripts/probe_606_seed_free_osterwalder_seiler_chessboard_tiling_receipt.json (RNG=0, all steps_ok=True across L=2..32, asymp_err=7.56e-16, sha256=5fc428df64370d4c...)",
       "completed_utc": "2026-12-14T04:36:00.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-12",
+      "depth": 4,
+      "parent": "L1-FLAG3",
+      "priority": 90,
+      "title": "4D Original Energy -> 3D Null-Space Minimum Center & Constant-Radius Orbital Movement Bridge",
+      "status": "FULL_BEDROCK",
+      "hypothesis_to_test": "Verify seed-free (0 RNG) and formalize in Lean 4: (1) 4D mass-shell projection E >= Delta*c^2 with unique rest center p=0 and exact orbital excess E - Delta*c^2 = |p|^2 c^2 / (E + Delta*c^2); (2) null-cone Delta=0 vs bound Delta>0 separation; (3) 3D minimum-energy center and constant-radius spherical orbit invariance; (4) native 4D wilsonExpect4D GNS null-space quotient invariance.",
+      "short_slug": "FourDEnergy3DNullCenterOrbitBridge",
+      "probe_slug": "4d_energy_to_3d_null_space_center_and_orbit",
+      "requires_seams": [],
+      "provides_seams": [
+        "four_d_energy_to_3d_null_center_and_orbital_excess_bridge"
+      ],
+      "refutes_seams": [],
+      "evidence": "Native4DMilestoneF68FourDEnergy3DNullCenterOrbitBridge.lean (.olean verified, 4764 jobs) + scripts/probe_607_4d_energy_to_3d_null_space_center_and_orbit_receipt.json (RNG=0, E_min=1.653 GeV, excess_err=1.11e-16, sphere_err=0.00e+00, sha256=50a3d5d382dbe99c...)",
+      "completed_utc": "2026-12-14T04:50:00.000000+00:00"
     }
   ],
   "synthesis_bridges": [
