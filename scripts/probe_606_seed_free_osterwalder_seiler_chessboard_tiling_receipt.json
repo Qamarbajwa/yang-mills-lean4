@@ -1,0 +1,86 @@
+{
+  "probe_id": "Probe 606",
+  "title": "Seed-Free Exact Osterwalder-Seiler Dyadic 2^k Reflection-Positivity Chessboard Tiling Audit",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "rng_calls": 0,
+  "elapsed_seconds": 0.0008,
+  "status": "PASS",
+  "tier2_epistemic_lock": {
+    "FLAG1A_compact_4d_gauge_invariance": true,
+    "FLAG1B_continuum_measure_tightness": false,
+    "FLAG2_uniform_in_L_crossover_mass_gap": false,
+    "FLAG3_continuum_wightman_mass_gap": false,
+    "note": "Exact seed-free transfer-matrix verification of dyadic 2^k Chessboard tiling (E_0)^{2^k} <= E_k; coupled 4D SU(3) free-energy bound and analytic in-basin kappa_+ < V_+ remain OPEN."
+  },
+  "assertions": {
+    "transfer_matrices_symmetric_psd": true,
+    "all_dyadic_reflection_steps_hold": true,
+    "all_dyadic_chessboard_tilings_hold": true,
+    "asymptotic_cgf_convergence_lt_1e6": true,
+    "asymptotic_cgf": 0.042937729214707884
+  },
+  "dyadic_results": [
+    {
+      "k": 1,
+      "L": 2,
+      "E_0_single_site_mgf": 1.050540195975874,
+      "ln_E_0": 0.04930450423187667,
+      "per_site_ln_E_k": 0.050960177870165616,
+      "tiling_gap_per_site": 0.0016556736382889459,
+      "min_reflection_step_margin": 0.00366057514221918,
+      "all_steps_hold": true,
+      "tiling_holds": true,
+      "err_to_asymptotic_cgf": 0.008022448655457731
+    },
+    {
+      "k": 2,
+      "L": 4,
+      "E_0_single_site_mgf": 1.0432119529503947,
+      "ln_E_0": 0.042304370090862055,
+      "per_site_ln_E_k": 0.04354765060165786,
+      "tiling_gap_per_site": 0.0012432805107958078,
+      "min_reflection_step_margin": 0.0012098413438372813,
+      "all_steps_hold": true,
+      "tiling_holds": true,
+      "err_to_asymptotic_cgf": 0.0006099213869499784
+    },
+    {
+      "k": 3,
+      "L": 8,
+      "E_0_single_site_mgf": 1.0426750164205218,
+      "ln_E_0": 0.04178954205883855,
+      "per_site_ln_E_k": 0.042941982141002005,
+      "tiling_gap_per_site": 0.0011524400821634542,
+      "min_reflection_step_margin": 0.0011355328751145866,
+      "all_steps_hold": true,
+      "tiling_holds": true,
+      "err_to_asymptotic_cgf": 4.2529262941209955e-06
+    },
+    {
+      "k": 4,
+      "L": 16,
+      "E_0_single_site_mgf": 1.0426718973429072,
+      "ln_E_0": 0.04178655063559473,
+      "per_site_ln_E_k": 0.04293772943153492,
+      "tiling_gap_per_site": 0.0011511787959401915,
+      "min_reflection_step_margin": 0.0011351469889242516,
+      "all_steps_hold": true,
+      "tiling_holds": true,
+      "err_to_asymptotic_cgf": 2.1682703549297244e-10
+    },
+    {
+      "k": 5,
+      "L": 32,
+      "E_0_single_site_mgf": 1.0426718972369333,
+      "ln_E_0": 0.04178655053395787,
+      "per_site_ln_E_k": 0.04293772921470713,
+      "tiling_gap_per_site": 0.0011511786807492583,
+      "min_reflection_step_margin": 0.00113514697582362,
+      "all_steps_hold": true,
+      "tiling_holds": true,
+      "err_to_asymptotic_cgf": 7.563394355258879e-16
+    }
+  ],
+  "sha256": "5fc428df64370d4ca4ef73ee3a0a9ab2ef7cdf253d7a48aafe3054d045d1fcd8"
+}

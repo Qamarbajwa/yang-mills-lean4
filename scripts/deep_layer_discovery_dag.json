@@ -407,6 +407,26 @@
       ],
       "evidence": "Native4DMilestoneF66CyclicEkpyroticShearBounceAndClockBridge.lean (.olean verified, 4760 jobs) + scripts/probe_605_cyclic_ekpyrotic_shear_suppression_and_bounce_receipt.json (RNG=0, H2_turn=0, Shear(w=3)=1e-24 vs BKL(w=1/3)=1e+8, Bounce a_ddot/a=6.00, sha256=7c3f2f04607a31bc...)",
       "completed_utc": "2026-12-14T04:22:00.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-11",
+      "depth": 4,
+      "parent": "L4-LEAF-08",
+      "priority": 100,
+      "title": "Osterwalder-Seiler Reflection-Positivity Bochner Cauchy-Schwarz & Inductive Dyadic 2^k Chessboard Tiling on wilsonExpect4D",
+      "status": "FULL_BEDROCK",
+      "hypothesis_to_test": "Prove directly on Mathlib MeasureTheory.integral and native 4D wilsonExpect4D: (1) weighted Bochner Cauchy-Schwarz; (2) normalized single-reflection Chessboard step (Z_f1/Z_11)^2 <= Z_ff/Z_11; (3) inductive dyadic 2^k tiling (E 0)^(2^k) <= E k and ln(E 0) <= ln(E k)/2^k; (4) seed-free transfer-matrix verification across L=2..32 to <1e-15.",
+      "short_slug": "OsterwalderSeilerChessboardBochnerBridge",
+      "probe_slug": "seed_free_osterwalder_seiler_chessboard_tiling",
+      "requires_seams": [
+        "seed_free_chessboard_block_size_threshold_below_pcrit"
+      ],
+      "provides_seams": [
+        "proved_bochner_cauchy_schwarz_and_dyadic_chessboard_tiling_engine"
+      ],
+      "refutes_seams": [],
+      "evidence": "Native4DMilestoneF67OsterwalderSeilerChessboardBochnerBridge.lean (.olean verified, 4762 jobs) + scripts/probe_606_seed_free_osterwalder_seiler_chessboard_tiling_receipt.json (RNG=0, all steps_ok=True across L=2..32, asymp_err=7.56e-16, sha256=5fc428df64370d4c...)",
+      "completed_utc": "2026-12-14T04:36:00.000000+00:00"
     }
   ],
   "synthesis_bridges": [
