@@ -1,0 +1,72 @@
+{
+  "probe_id": "Probe_616",
+  "title": "Attack 2: Exact Seed-Free 4D SU(3) Lie-Algebra Staple Hessian on Gauge-Fixed 2^4 Balaban Block",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "zero_random_numbers": true,
+  "su3_algebra_checks": {
+    "gram_half_delta_err": 1.1102230246251565e-16,
+    "casimir_CF_4_3_err": 2.220446049250313e-16,
+    "casimir_CA_3_err": 1.3322676295501878e-15
+  },
+  "periodic_2_4_torus": {
+    "sites": 16,
+    "links": 64,
+    "tree_links": 15,
+    "active_links": 49,
+    "plaquettes": 96,
+    "polyakov_zero_modes": 4,
+    "lam_min_nonzero": 0.25462758,
+    "lam_max": 15.41440551
+  },
+  "open_2_4_balaban_block": {
+    "sites": 16,
+    "links": 32,
+    "tree_links": 15,
+    "active_links": 17,
+    "plaquettes": 24,
+    "zero_modes": 0,
+    "lam_min_strictly_positive": 0.25894342,
+    "lam_max": 7.47721661,
+    "r_coercivity_ceiling": 0.02491684
+  },
+  "brascamp_lieb_contraction_window": [
+    {
+      "beta": 5.7,
+      "lam_eff_at_r0": 0.245996,
+      "r_coercivity_ceiling": 0.024917,
+      "r_brascamp_lieb_max": 0.001022,
+      "strictly_positive_basin": true
+    },
+    {
+      "beta": 6.0,
+      "lam_eff_at_r0": 0.258943,
+      "r_coercivity_ceiling": 0.024917,
+      "r_brascamp_lieb_max": 0.001073,
+      "strictly_positive_basin": true
+    },
+    {
+      "beta": 8.0,
+      "lam_eff_at_r0": 0.345258,
+      "r_coercivity_ceiling": 0.024917,
+      "r_brascamp_lieb_max": 0.00141,
+      "strictly_positive_basin": true
+    },
+    {
+      "beta": 10.0,
+      "lam_eff_at_r0": 0.431572,
+      "r_coercivity_ceiling": 0.024917,
+      "r_brascamp_lieb_max": 0.001738,
+      "strictly_positive_basin": true
+    },
+    {
+      "beta": 12.0,
+      "lam_eff_at_r0": 0.517887,
+      "r_coercivity_ceiling": 0.024917,
+      "r_brascamp_lieb_max": 0.002057,
+      "strictly_positive_basin": true
+    }
+  ],
+  "elapsed_s": 0.0023,
+  "sha256": "d119642167461a8b00662e38943ecc1438b9c90683276eea27d4ebe7559aeeb5"
+}

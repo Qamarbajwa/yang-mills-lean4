@@ -1,0 +1,222 @@
+{
+  "probe_id": "Probe_614",
+  "title": "Seed-Free 4D SU(3) Upper-Bound Tournament (Timelike-Drop, Nested Checkerboard, Time-Space Holder) & 2-Point Secant",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "zero_random_numbers": true,
+  "weyl_norm_err": 4.440892098500626e-16,
+  "beta_crit_probe609": 13.2282,
+  "beta_crit_probe610_611": 11.9369,
+  "beta_crit_probe614": 11.937564,
+  "improvement_over_probe610": -0.000664,
+  "all_probe608_mc_bounded_above": true,
+  "elapsed_s": 14.9419,
+  "upper_bound_tournament": [
+    {
+      "beta1": 0.5,
+      "best_method": "dual_plane_holder_p3",
+      "best_f_up": -0.477461,
+      "all_methods": {
+        "dual_plane_holder_p3": -0.477461,
+        "timelike_drop_exact": -0.246432,
+        "nested_checkerboard_6_4_1": -0.464508,
+        "time_space_holder": -0.471312
+      }
+    },
+    {
+      "beta1": 1.0,
+      "best_method": "dual_plane_holder_p3",
+      "best_f_up": -0.903812,
+      "all_methods": {
+        "dual_plane_holder_p3": -0.903812,
+        "timelike_drop_exact": -0.485345,
+        "nested_checkerboard_6_4_1": -0.847964,
+        "time_space_holder": -0.876844
+      }
+    },
+    {
+      "beta1": 2.0,
+      "best_method": "dual_plane_holder_p3",
+      "best_f_up": -1.588037,
+      "all_methods": {
+        "dual_plane_holder_p3": -1.588037,
+        "timelike_drop_exact": -0.938468,
+        "nested_checkerboard_6_4_1": -1.408082,
+        "time_space_holder": -1.494769
+      }
+    },
+    {
+      "beta1": 3.0,
+      "best_method": "dual_plane_holder_p3",
+      "best_f_up": -2.080534,
+      "all_methods": {
+        "dual_plane_holder_p3": -2.080534,
+        "timelike_drop_exact": -1.355718,
+        "nested_checkerboard_6_4_1": -1.807529,
+        "time_space_holder": -1.939219
+      }
+    },
+    {
+      "beta1": 4.0,
+      "best_method": "dual_plane_holder_p3",
+      "best_f_up": -2.447611,
+      "all_methods": {
+        "dual_plane_holder_p3": -2.447611,
+        "timelike_drop_exact": -1.735041,
+        "nested_checkerboard_6_4_1": -2.121731,
+        "time_space_holder": -2.288217
+      }
+    },
+    {
+      "beta1": 5.0,
+      "best_method": "dual_plane_holder_p3",
+      "best_f_up": -2.736836,
+      "all_methods": {
+        "dual_plane_holder_p3": -2.736836,
+        "timelike_drop_exact": -2.076472,
+        "nested_checkerboard_6_4_1": -2.382095,
+        "time_space_holder": -2.578732
+      }
+    },
+    {
+      "beta1": 6.0,
+      "best_method": "dual_plane_holder_p3",
+      "best_f_up": -2.97488,
+      "all_methods": {
+        "dual_plane_holder_p3": -2.97488,
+        "timelike_drop_exact": -2.382055,
+        "nested_checkerboard_6_4_1": -2.604103,
+        "time_space_holder": -2.829182
+      }
+    },
+    {
+      "beta1": 8.0,
+      "best_method": "dual_plane_holder_p3",
+      "best_f_up": -3.352585,
+      "all_methods": {
+        "dual_plane_holder_p3": -3.352585,
+        "timelike_drop_exact": -2.900141,
+        "nested_checkerboard_6_4_1": -2.966908,
+        "time_space_holder": -3.248575
+      }
+    },
+    {
+      "beta1": 10.0,
+      "best_method": "dual_plane_holder_p3",
+      "best_f_up": -3.646792,
+      "all_methods": {
+        "dual_plane_holder_p3": -3.646792,
+        "timelike_drop_exact": -3.320903,
+        "nested_checkerboard_6_4_1": -3.254953,
+        "time_space_holder": -3.594616
+      }
+    }
+  ],
+  "secant_ladder": [
+    {
+      "beta2": 5.1,
+      "u_secant_upper": 0.997407,
+      "best_beta1": 0.0,
+      "best_upper_method": "zero_secant",
+      "f_low_beta2": -5.086774,
+      "below_delta_cut_0_55": false,
+      "u_4D_probe608_mc": 0.511187,
+      "strictly_bounds_mc": true
+    },
+    {
+      "beta2": 5.4,
+      "u_secant_upper": 0.969075,
+      "best_beta1": 0.1654,
+      "best_upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -5.235775,
+      "below_delta_cut_0_55": false,
+      "u_4D_probe608_mc": 0.465853,
+      "strictly_bounds_mc": true
+    },
+    {
+      "beta2": 5.7,
+      "u_secant_upper": 0.940765,
+      "best_beta1": 0.3421,
+      "best_upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -5.37232,
+      "below_delta_cut_0_55": false,
+      "u_4D_probe608_mc": 0.429824,
+      "strictly_bounds_mc": true
+    },
+    {
+      "beta2": 6.0,
+      "u_secant_upper": 0.912959,
+      "best_beta1": 0.4648,
+      "best_upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -5.498831,
+      "below_delta_cut_0_55": false,
+      "u_4D_probe608_mc": 0.402626,
+      "strictly_bounds_mc": true
+    },
+    {
+      "beta2": 7.0,
+      "u_secant_upper": 0.826724,
+      "best_beta1": 0.8698,
+      "best_upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -5.866105,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 8.0,
+      "u_secant_upper": 0.752122,
+      "best_beta1": 1.1792,
+      "best_upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -6.173012,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 9.0,
+      "u_secant_upper": 0.688516,
+      "best_beta1": 1.4836,
+      "best_upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -6.437542,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 10.0,
+      "u_secant_upper": 0.63429,
+      "best_beta1": 1.7025,
+      "best_upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -6.670349,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 10.5,
+      "u_secant_upper": 0.610166,
+      "best_beta1": 1.8491,
+      "best_upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -6.777128,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 11.0,
+      "u_secant_upper": 0.587791,
+      "best_beta1": 1.934,
+      "best_upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -6.878405,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 11.5,
+      "u_secant_upper": 0.567014,
+      "best_beta1": 2.0189,
+      "best_upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -6.974835,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 12.0,
+      "u_secant_upper": 0.547657,
+      "best_beta1": 2.178,
+      "best_upper_method": "dual_plane_holder_p3",
+      "f_low_beta2": -7.066897,
+      "below_delta_cut_0_55": true
+    }
+  ],
+  "sha256": "982a2d3ee96a80e6d5118c06883edb1fc6fefe20b167b0fd9782e4da2402413c"
+}

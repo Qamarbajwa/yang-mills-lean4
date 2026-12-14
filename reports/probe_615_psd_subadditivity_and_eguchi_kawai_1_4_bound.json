@@ -1,0 +1,234 @@
+{
+  "probe_id": "Probe_615",
+  "title": "Attack 1: Osterwalder-Seiler PSD Transfer-Matrix Subadditivity & Eguchi-Kawai 1^4 Commutator Upper Bound",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "psd_subadditivity_monotone_verified": true,
+  "psd_dyadic_ladder": [
+    {
+      "k": 0,
+      "L_dyadic": 1,
+      "ln_Tr_over_L": 1.291983681649,
+      "le_k0_ceiling": true
+    },
+    {
+      "k": 1,
+      "L_dyadic": 2,
+      "ln_Tr_over_L": 0.435772190231,
+      "le_k0_ceiling": true
+    },
+    {
+      "k": 2,
+      "L_dyadic": 4,
+      "ln_Tr_over_L": 0.11413064484,
+      "le_k0_ceiling": true
+    },
+    {
+      "k": 3,
+      "L_dyadic": 8,
+      "ln_Tr_over_L": 0.01695997862,
+      "le_k0_ceiling": true
+    },
+    {
+      "k": 4,
+      "L_dyadic": 16,
+      "ln_Tr_over_L": 0.000648636042,
+      "le_k0_ceiling": true
+    },
+    {
+      "k": 5,
+      "L_dyadic": 32,
+      "ln_Tr_over_L": 1.700232e-06,
+      "le_k0_ceiling": true
+    }
+  ],
+  "ek_1_4_haar_samples": 200000,
+  "beta_crit_probe610_dual_plane": 11.9369,
+  "beta_crit_probe615_ek_1_4": 11.937414,
+  "improvement_over_dual_plane": -0.000514,
+  "all_probe608_mc_bounded_above": true,
+  "elapsed_s": 1.8231,
+  "ek_vs_dual_plane_table": [
+    {
+      "beta1": 0.25,
+      "f_ek_1_4_mean": -0.218112,
+      "f_ek_1_4_se": 6.2e-05,
+      "f_ek_1_4_ucb999": -0.217909,
+      "f_dual_plane_p3": -0.244576,
+      "ek_beats_dual_plane": false,
+      "margin_below_dual": -0.026667
+    },
+    {
+      "beta1": 0.5,
+      "f_ek_1_4_mean": -0.427546,
+      "f_ek_1_4_se": 0.000126,
+      "f_ek_1_4_ucb999": -0.427131,
+      "f_dual_plane_p3": -0.477461,
+      "ek_beats_dual_plane": false,
+      "margin_below_dual": -0.050329
+    },
+    {
+      "beta1": 1.0,
+      "f_ek_1_4_mean": -0.817862,
+      "f_ek_1_4_se": 0.000454,
+      "f_ek_1_4_ucb999": -0.816363,
+      "f_dual_plane_p3": -0.903812,
+      "ek_beats_dual_plane": false,
+      "margin_below_dual": -0.08745
+    },
+    {
+      "beta1": 1.5,
+      "f_ek_1_4_mean": -1.167257,
+      "f_ek_1_4_se": 0.001357,
+      "f_ek_1_4_ucb999": -1.162778,
+      "f_dual_plane_p3": -1.273605,
+      "ek_beats_dual_plane": false,
+      "margin_below_dual": -0.110827
+    },
+    {
+      "beta1": 2.0,
+      "f_ek_1_4_mean": -1.474901,
+      "f_ek_1_4_se": 0.003045,
+      "f_ek_1_4_ucb999": -1.464853,
+      "f_dual_plane_p3": -1.588037,
+      "ek_beats_dual_plane": false,
+      "margin_below_dual": -0.123183
+    },
+    {
+      "beta1": 2.5,
+      "f_ek_1_4_mean": -1.742851,
+      "f_ek_1_4_se": 0.005524,
+      "f_ek_1_4_ucb999": -1.724622,
+      "f_dual_plane_p3": -1.853981,
+      "ek_beats_dual_plane": false,
+      "margin_below_dual": -0.129359
+    },
+    {
+      "beta1": 3.0,
+      "f_ek_1_4_mean": -1.975184,
+      "f_ek_1_4_se": 0.008783,
+      "f_ek_1_4_ucb999": -1.946199,
+      "f_dual_plane_p3": -2.080534,
+      "ek_beats_dual_plane": false,
+      "margin_below_dual": -0.134335
+    },
+    {
+      "beta1": 3.5,
+      "f_ek_1_4_mean": -2.177226,
+      "f_ek_1_4_se": 0.013296,
+      "f_ek_1_4_ucb999": -2.133349,
+      "f_dual_plane_p3": -2.276163,
+      "ek_beats_dual_plane": false,
+      "margin_below_dual": -0.142813
+    },
+    {
+      "beta1": 4.0,
+      "f_ek_1_4_mean": -2.355043,
+      "f_ek_1_4_se": 0.01985,
+      "f_ek_1_4_ucb999": -2.289537,
+      "f_dual_plane_p3": -2.447611,
+      "ek_beats_dual_plane": false,
+      "margin_below_dual": -0.158073
+    },
+    {
+      "beta1": 5.0,
+      "f_ek_1_4_mean": -2.661476,
+      "f_ek_1_4_se": 0.039232,
+      "f_ek_1_4_ucb999": -2.532011,
+      "f_dual_plane_p3": -2.736836,
+      "ek_beats_dual_plane": false,
+      "margin_below_dual": -0.204825
+    }
+  ],
+  "secant_ladder": [
+    {
+      "beta2": 5.1,
+      "u_secant_upper": 0.997407,
+      "best_beta1": 0.0,
+      "best_method": "zero_secant",
+      "f_low_beta2": -5.086774,
+      "below_delta_cut_0_55": false,
+      "u_4D_probe608_mc": 0.511187,
+      "strictly_bounds_mc": true
+    },
+    {
+      "beta2": 5.4,
+      "u_secant_upper": 0.96908,
+      "best_beta1": 0.1987,
+      "best_method": "dual_plane_p3",
+      "f_low_beta2": -5.235775,
+      "below_delta_cut_0_55": false,
+      "u_4D_probe608_mc": 0.465853,
+      "strictly_bounds_mc": true
+    },
+    {
+      "beta2": 5.7,
+      "u_secant_upper": 0.940768,
+      "best_beta1": 0.3468,
+      "best_method": "dual_plane_p3",
+      "f_low_beta2": -5.37232,
+      "below_delta_cut_0_55": false,
+      "u_4D_probe608_mc": 0.429824,
+      "strictly_bounds_mc": true
+    },
+    {
+      "beta2": 6.0,
+      "u_secant_upper": 0.912968,
+      "best_beta1": 0.4456,
+      "best_method": "dual_plane_p3",
+      "f_low_beta2": -5.498831,
+      "below_delta_cut_0_55": false,
+      "u_4D_probe608_mc": 0.402626,
+      "strictly_bounds_mc": true
+    },
+    {
+      "beta2": 7.0,
+      "u_secant_upper": 0.826732,
+      "best_beta1": 0.8899,
+      "best_method": "dual_plane_p3",
+      "f_low_beta2": -5.866105,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 8.0,
+      "u_secant_upper": 0.752119,
+      "best_beta1": 1.1861,
+      "best_method": "dual_plane_p3",
+      "f_low_beta2": -6.173012,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 9.0,
+      "u_secant_upper": 0.688516,
+      "best_beta1": 1.4823,
+      "best_method": "dual_plane_p3",
+      "f_low_beta2": -6.437542,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 10.0,
+      "u_secant_upper": 0.634286,
+      "best_beta1": 1.7291,
+      "best_method": "dual_plane_p3",
+      "f_low_beta2": -6.670349,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 11.0,
+      "u_secant_upper": 0.587793,
+      "best_beta1": 1.9266,
+      "best_method": "dual_plane_p3",
+      "f_low_beta2": -6.8784,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta2": 12.0,
+      "u_secant_upper": 0.54765,
+      "best_beta1": 2.1734,
+      "best_method": "dual_plane_p3",
+      "f_low_beta2": -7.066842,
+      "below_delta_cut_0_55": true
+    }
+  ],
+  "sha256": "b2aadfa026d7ff72209c7fe578f2deda0a2c8e9843fc50135f4a57f61ee5a1c1"
+}

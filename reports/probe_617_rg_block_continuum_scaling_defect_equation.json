@@ -1,0 +1,81 @@
+{
+  "probe_id": "Probe_617",
+  "title": "Attack 3: Exact 2-Loop 4D SU(3) Asymptotic-Freedom RG-Block Scaling Defect Equation",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "zero_random_numbers": true,
+  "b0_SU3": 0.06965831375410722,
+  "b1_SU3": 0.00409035230460079,
+  "two_loop_exponent": -0.42148760330578516,
+  "delta_beta_for_factor_2_rg_step": 0.57940157,
+  "monotone_a_shrinking_verified": true,
+  "tier2_epistemic_status": "STRICTLY OPEN (WitnessBoundSUN3Tier2HorizonLock true false false)",
+  "elapsed_s": 0.0,
+  "scaling_ladder": [
+    {
+      "beta": 5.7,
+      "a_Lambda_1loop": 0.0010928138401359881,
+      "a_Lambda_2loop": 0.0032872256544173232,
+      "rg_step_1loop_ratio": 2.0,
+      "required_m_lat_floor_c0_160": 0.5259561,
+      "m_phys_over_Lambda_if_floor_met": 160.0
+    },
+    {
+      "beta": 6.0,
+      "a_Lambda_1loop": 0.0007632735210301798,
+      "a_Lambda_2loop": 0.0023461336668890785,
+      "rg_step_1loop_ratio": 2.0,
+      "required_m_lat_floor_c0_160": 0.37538139,
+      "m_phys_over_Lambda_if_floor_met": 160.0
+    },
+    {
+      "beta": 6.28,
+      "a_Lambda_1loop": 0.0005460158782066142,
+      "a_Lambda_2loop": 0.0017109086410025257,
+      "rg_step_1loop_ratio": 2.0,
+      "required_m_lat_floor_c0_160": 0.27374538,
+      "m_phys_over_Lambda_if_floor_met": 160.0
+    },
+    {
+      "beta": 6.5,
+      "a_Lambda_1loop": 0.000419665768671023,
+      "a_Lambda_2loop": 0.0013342213878679006,
+      "rg_step_1loop_ratio": 2.0,
+      "required_m_lat_floor_c0_160": 0.21347542,
+      "m_phys_over_Lambda_if_floor_met": 160.0
+    },
+    {
+      "beta": 6.8,
+      "a_Lambda_1loop": 0.0002931146707196787,
+      "a_Lambda_2loop": 0.0009497760018446226,
+      "rg_step_1loop_ratio": 2.0,
+      "required_m_lat_floor_c0_160": 0.15196416,
+      "m_phys_over_Lambda_if_floor_met": 160.0
+    },
+    {
+      "beta": 8.0,
+      "a_Lambda_1loop": 6.975471926459027e-05,
+      "a_Lambda_2loop": 0.00024205066442425563,
+      "rg_step_1loop_ratio": 2.0,
+      "required_m_lat_floor_c0_160": 0.03872811,
+      "m_phys_over_Lambda_if_floor_met": 160.0
+    },
+    {
+      "beta": 10.0,
+      "a_Lambda_1loop": 6.374806312047367e-06,
+      "a_Lambda_2loop": 2.4302225537183044e-05,
+      "rg_step_1loop_ratio": 2.0,
+      "required_m_lat_floor_c0_160": 0.00388836,
+      "m_phys_over_Lambda_if_floor_met": 160.0
+    },
+    {
+      "beta": 12.0,
+      "a_Lambda_1loop": 5.825864679058083e-07,
+      "a_Lambda_2loop": 2.3983544061823524e-06,
+      "rg_step_1loop_ratio": 2.0,
+      "required_m_lat_floor_c0_160": 0.00038374,
+      "m_phys_over_Lambda_if_floor_met": 160.0
+    }
+  ],
+  "sha256": "c212273b2c726941c3c848726a6d54841b66c1080d78d01e3bf1520146dc640c"
+}
