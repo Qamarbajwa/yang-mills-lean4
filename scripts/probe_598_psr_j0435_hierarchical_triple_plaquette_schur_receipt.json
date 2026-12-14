@@ -1,0 +1,55 @@
+{
+  "probe": "probe_598_psr_j0435_hierarchical_triple_plaquette_schur_gpu",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_tier": "Tier 1A (verified-finite GPU 3-scale Schur TARE); Tier 2 FLAG2 strictly OPEN",
+  "psr_j0435_3233_reference": {
+    "P_sec": 0.0032,
+    "Pdot_obs": 4.88e-17,
+    "Pdot_outer_doppler_tare": 4.8312e-17,
+    "Pdot_intrinsic_after_tare": 4.88e-19,
+    "inner_orbit_days": 8.0,
+    "outer_orbit_years": 73.5
+  },
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "L": 8,
+  "beta": 5.7,
+  "n_samples": 12288,
+  "mean_plaquettes_fast_mid_outer": [
+    0.5843228892633602,
+    0.943816002596702,
+    0.9838267752380077
+  ],
+  "cov_3x3": [
+    [
+      0.013642390619800722,
+      0.002183805656314521,
+      0.0003925006080116491
+    ],
+    [
+      0.002183805656314521,
+      0.0011090302016770743,
+      0.00029698775331469905
+    ],
+    [
+      0.0003925006080116491,
+      0.00029698775331469905,
+      0.00011643122791406495
+    ]
+  ],
+  "D_mid_raw": 0.0011090302016770743,
+  "D_mid_after_outer_tare": 0.0003514866525872023,
+  "S_phys_after_both_tares_2step": 0.00023795536363382486,
+  "S_phys_joint_elimination": 0.00023795536363382486,
+  "crabtree_haynsworth_quotient_err": 0.0,
+  "variance_budget": {
+    "outer_scale3_fraction": 0.683068457418306,
+    "fast_uv_scale1_fraction": 0.10236988026267954,
+    "intrinsic_mid_scale2_fraction": 0.21456166231901438
+  },
+  "monotone_positivity_ok": true,
+  "peak_gpu_alloc_mb": 20.1421,
+  "elapsed_sec": 6.3927,
+  "status": "PASS",
+  "sha256": "03d565268aebfda4e6a4dce308614a098425cf4c6c13c9ae9085cf7fae19fd58"
+}
