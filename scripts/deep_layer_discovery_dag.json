@@ -1,0 +1,283 @@
+{
+  "protocol_version": "1.0.0",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "tier2_horizon_lock": {
+    "FLAG1A_compact_4d_gauge_invariance": true,
+    "FLAG1B_continuum_measure_tightness": false,
+    "FLAG2_uniform_in_L_crossover_mass_gap": false,
+    "FLAG3_continuum_wightman_mass_gap": false,
+    "status": "STRICTLY_OPEN"
+  },
+  "nodes": [
+    {
+      "id": "L0-ROOT",
+      "depth": 0,
+      "parent": null,
+      "title": "4D SU(3) Continuum Yang-Mills Existence & Mass Gap",
+      "status": "TIER2_OPEN_HORIZON",
+      "requires_seams": [
+        "seam_flag2_uniform_L_gap",
+        "seam_flag1b_continuum_measure",
+        "seam_flag3_wightman_transfer"
+      ],
+      "provides_seams": [],
+      "refutes_seams": [],
+      "evidence": "EndStatement.lean + WitnessBoundSUN3Tier2HorizonLock true false false"
+    },
+    {
+      "id": "L1-FLAG2",
+      "depth": 1,
+      "parent": "L0-ROOT",
+      "title": "Uniform-in-L 4D SU(3) Lattice Mass Gap Across Crossover Window",
+      "status": "PARTIAL_DISCOVERY",
+      "requires_seams": [
+        "seam_crossover_covariant_rg_contraction"
+      ],
+      "provides_seams": [
+        "seam_flag2_uniform_L_gap"
+      ],
+      "refutes_seams": [],
+      "evidence": "Milestones F44, F51, F52 (conditional on kappa^(k*) < c0^(k*))"
+    },
+    {
+      "id": "L1-FLAG1B",
+      "depth": 1,
+      "parent": "L0-ROOT",
+      "title": "Continuum Limit Measure Tightness & Non-Gaussian Survival (a -> 0)",
+      "status": "PARTIAL_DISCOVERY",
+      "requires_seams": [
+        "seam_distributional_gradient_flow_tightness"
+      ],
+      "provides_seams": [
+        "seam_flag1b_continuum_measure"
+      ],
+      "refutes_seams": [],
+      "evidence": "Milestones F37, F38, F40, F45 (L^inf ceiling & finite-L kurtosis closed)"
+    },
+    {
+      "id": "L1-FLAG3",
+      "depth": 1,
+      "parent": "L0-ROOT",
+      "title": "OS Reflection Positivity to Continuum Relativistic Wightman Gap",
+      "status": "PARTIAL_DISCOVERY",
+      "requires_seams": [
+        "seam_continuum_so4_isotropy_and_operator_convergence"
+      ],
+      "provides_seams": [
+        "seam_flag3_wightman_transfer"
+      ],
+      "refutes_seams": [],
+      "evidence": "Milestones F46, F47, F49, F52 (spatial OS3 & norm-limit gap preservation closed)"
+    },
+    {
+      "id": "L2-BROKEN-GRIFFITHS",
+      "depth": 2,
+      "parent": "L1-FLAG2",
+      "title": "Ferromagnetic Griffiths Positivity on Non-Abelian SU(3)",
+      "status": "BROKEN_COUNTEREXAMPLE",
+      "requires_seams": [],
+      "provides_seams": [],
+      "refutes_seams": [
+        "griffiths_ferromagnetic_monotonicity"
+      ],
+      "evidence": "Milestone F46: exact SU(3) Haar correlations give -1/36 < 0 and -1/54 < 0"
+    },
+    {
+      "id": "L2-BROKEN-TEMPORAL-RG",
+      "depth": 2,
+      "parent": "L1-FLAG3",
+      "title": "Isotropic 4D Block-Spin RG Spanning Multiple Time Slices (Delta_t > 0)",
+      "status": "BROKEN_COUNTEREXAMPLE",
+      "requires_seams": [],
+      "provides_seams": [],
+      "refutes_seams": [
+        "temporal_multislice_block_rg_os3"
+      ],
+      "evidence": "Milestone F46: 3-slice temporal averaging bleeds across t=0 reflection plane, breaking OS3"
+    },
+    {
+      "id": "L2-BROKEN-GLOBAL-SUB",
+      "depth": 2,
+      "parent": "L1-FLAG2",
+      "title": "Global Volume-Extensive Difference-of-Grams Subtraction (G_+ - G_-)",
+      "status": "BROKEN_COUNTEREXAMPLE",
+      "requires_seams": [],
+      "provides_seams": [],
+      "refutes_seams": [
+        "global_volume_difference_of_grams"
+      ],
+      "evidence": "Probe 581: TARE cancellation ratio diverges exponentially (~1.67e6 at c_max=3.6)"
+    },
+    {
+      "id": "L2-BROKEN-LINEAR-GERSH",
+      "depth": 2,
+      "parent": "L1-FLAG2",
+      "title": "Bare Linear Plaquette-Averaged 2^4-Block Gershgorin Contraction",
+      "status": "BROKEN_COUNTEREXAMPLE",
+      "requires_seams": [],
+      "provides_seams": [],
+      "refutes_seams": [
+        "bare_linear_plaquette_gershgorin"
+      ],
+      "evidence": "Probes 591-592: kappa/c0 in [1.72, 2.39] > 1 across L=4,6,8 and RG k=0,1,2"
+    },
+    {
+      "id": "L2-FULL-SPATIAL-OS3",
+      "depth": 2,
+      "parent": "L1-FLAG3",
+      "title": "Strictly Spatial (Delta_t = 0) Blocking Preserves Exact OS3 Reflection Positivity",
+      "status": "FULL_BEDROCK",
+      "requires_seams": [],
+      "provides_seams": [
+        "spatial_delta_t_zero_os3_preservation"
+      ],
+      "refutes_seams": [],
+      "evidence": "Milestones F46 & F49"
+    },
+    {
+      "id": "L2-FULL-WEYL-LSI-WINDOW",
+      "depth": 2,
+      "parent": "L1-FLAG2",
+      "title": "SU(3) Weyl Entropic Potential Hessian >= 3/2 & Log-Concavity Window beta in [0, 3/2)",
+      "status": "FULL_BEDROCK",
+      "requires_seams": [],
+      "provides_seams": [
+        "weyl_hessian_strong_window_lsi"
+      ],
+      "refutes_seams": [],
+      "evidence": "Milestones F48 & F50"
+    },
+    {
+      "id": "L2-FULL-BLOCK-GERSHGORIN",
+      "depth": 2,
+      "parent": "L1-FLAG2",
+      "title": "Uniform-in-L Block-Matrix Gershgorin & k-Step Schur-TARE RG Contraction Criterion",
+      "status": "FULL_BEDROCK",
+      "requires_seams": [],
+      "provides_seams": [
+        "conditional_block_gershgorin_engine"
+      ],
+      "refutes_seams": [],
+      "evidence": "Milestones F44, F51, F52"
+    },
+    {
+      "id": "L3-LEAF-01",
+      "depth": 3,
+      "parent": "L2-BROKEN-LINEAR-GERSH",
+      "priority": 100,
+      "title": "Spatial Gauge-Covariant APE Smearing (Delta_t=0): Un-Decimated Overlap No-Go vs. Stride-b Decimation Contraction",
+      "status": "PARTIAL_DISCOVERY",
+      "hypothesis_to_test": "Test on 4D SU(3) (L=8, beta=5.7): (A) Un-decimated spatial (Delta_t=0) gauge-covariant APE link smearing smooths UV noise (boosting time-slice transfer signal) MUST INCREASE nearest-neighbor spatial overlap kappa_stride1/c0 > 1 (relative counterexample to un-decimated smearing Gershgorin); (B) Pairing spatial APE smearing with stride-b spatial decimation (b >= 2,3,4) suppresses inter-block coupling kappa(b)/c0; formalize both the un-decimated overlap No-Go counterexample and the exact finite stride threshold b_* > log(Z_nb * C0 / c0) / m that forces kappa(b) < c0.",
+      "short_slug": "SpatialSmearingNoGoAndStrideRGBridge",
+      "probe_slug": "spatial_ape_undecimated_nogo_and_stride_decimation_gpu",
+      "requires_seams": [
+        "spatial_delta_t_zero_os3_preservation",
+        "conditional_block_gershgorin_engine"
+      ],
+      "provides_seams": [
+        "stride_decimated_spatial_ape_threshold"
+      ],
+      "refutes_seams": [
+        "undecimated_spatial_smearing_and_row_gram_schmidt"
+      ],
+      "evidence": "Native4DMilestoneF53SpatialSmearingNoGoAndStrideRGBridge.lean (.olean verified) + scripts/probe_593_spatial_ape_undecimated_nogo_and_stride_decimation_gpu_receipt.json (sha256=b178631b70e9b83e...) | Refuted row Gram-Schmidt left-gauge equivariance (0.5174) & un-decimated b=1 smearing Gershgorin (2.798 > 1); verified Morningstar-Peardon stout gauge covariance (8.3e-7) & stride b=2,4 contraction (< 0.73, < 0.27)",
+      "completed_utc": "2026-12-14T01:42:43.349400+00:00"
+    },
+    {
+      "id": "L3-LEAF-02",
+      "depth": 3,
+      "parent": "L2-FULL-WEYL-LSI-WINDOW",
+      "priority": 90,
+      "title": "Crossover Saddle Escape (beta >= 3/2): Worst-Case Pointwise Bakry-Emery Breakdown vs. Boltzmann Saddle Weight Suppression",
+      "status": "OPEN_LEAF",
+      "hypothesis_to_test": "Drill into why global pointwise Bakry-Emery curvature (3/2 - beta) breaks at beta >= 3/2: (A) Prove explicit counterexample that pointwise Hessian curvature turns negative at anti-center saddles for beta > 3/2; (B) Measure & formalize the exact Boltzmann action penalty exp(-beta * DeltaS_saddle) that exponentially suppresses the negative-curvature saddle volume relative to the positive-curvature identity basin.",
+      "short_slug": "CrossoverSaddleNoGoAndBoltzmannBasinBridge",
+      "probe_slug": "crossover_bakry_emery_nogo_and_boltzmann_basin_gpu",
+      "requires_seams": [
+        "weyl_hessian_strong_window_lsi"
+      ],
+      "provides_seams": [
+        "boltzmann_weighted_saddle_suppression"
+      ],
+      "refutes_seams": [],
+      "evidence": ""
+    },
+    {
+      "id": "L3-LEAF-03",
+      "depth": 3,
+      "parent": "L1-FLAG2",
+      "priority": 80,
+      "title": "Parisi-Lepage Large-tau SNR Breakdown vs. Time-Slice Schur Ratio Estimator Variance",
+      "status": "OPEN_LEAF",
+      "hypothesis_to_test": "Test on 4D SU(3): (A) Formalize & measure the Parisi-Lepage exponential SNR collapse of raw large-tau glueball correlators (var(C(tau)) ~ const while E[C(tau)] ~ exp(-m*tau)); (B) Formalize & measure local 2-slice GEVP / spatial-APE variational Schur bounds at tau=1,2 that upper-bound m_0++ before SNR collapse.",
+      "short_slug": "ParisiLepageSNRNoGoAndVariationalGEVPBridge",
+      "probe_slug": "parisi_lepage_snr_nogo_and_variational_gevp_gpu",
+      "requires_seams": [
+        "spatial_delta_t_zero_os3_preservation"
+      ],
+      "provides_seams": [
+        "short_time_variational_gevp_witness"
+      ],
+      "refutes_seams": [],
+      "evidence": ""
+    },
+    {
+      "id": "L3-LEAF-04",
+      "depth": 3,
+      "parent": "L1-FLAG1B",
+      "priority": 70,
+      "title": "Smooth Continuum Connection Measure-Zero Breakdown vs. Luscher Gradient-Flowed Loop-Space Tightness",
+      "status": "OPEN_LEAF",
+      "hypothesis_to_test": "Drill into FLAG1B: (A) Formalize why un-flowed UV plaquette fluctuations diverge as 1/beta ~ g^2 (zero-point pucker floor from F21 prevents naive C^0 convergence without UV renormalization/smoothing); (B) Measure & formalize gradient-flowed (t_flow > 0 fixed in physical units) observable equicontinuity and uniform moment bounds across lattice spacings.",
+      "short_slug": "UnflowedUVRoughnessNoGoAndFlowTightnessBridge",
+      "probe_slug": "unflowed_uv_roughness_nogo_and_flow_tightness_gpu",
+      "requires_seams": [],
+      "provides_seams": [
+        "flowed_physical_scale_moment_tightness"
+      ],
+      "refutes_seams": [],
+      "evidence": ""
+    },
+    {
+      "id": "L4-LEAF-01A",
+      "depth": 4,
+      "parent": "L3-LEAF-01",
+      "priority": 95,
+      "title": "Uniform-in-L Scaling of Stride-b Spatial-Stout Gershgorin Contraction (L=6,8,10)",
+      "status": "OPEN_LEAF",
+      "hypothesis_to_test": "Test whether stride b=2 and b=3 spatial-stout (Delta_t=0) Gershgorin ratio kappa(b)/c0 stays strictly < 1 uniformly across L=6,8,10 without antipodal wrap-around bias, and identify the exact diffusion-cone threshold s/b^2 where smearing overlap overtakes spatial decay.",
+      "short_slug": "StrideStoutUniformVolumeAndDiffusionBridge",
+      "probe_slug": "layer4_stride_stout_uniform_L6_L8_L10_scaling_gpu",
+      "requires_seams": [
+        "stride_decimated_spatial_ape_threshold"
+      ],
+      "provides_seams": [
+        "uniform_L_stride_stout_diffusion_cone"
+      ],
+      "refutes_seams": [],
+      "evidence": ""
+    }
+  ],
+  "synthesis_bridges": [
+    {
+      "id": "SYN-BRIDGE-01",
+      "title": "Finite-Stride Spatial-APE + Boltzmann Basin + GEVP Crossover Witness Package",
+      "target_parent": "L1-FLAG2",
+      "required_seams": [
+        "spatial_delta_t_zero_os3_preservation",
+        "conditional_block_gershgorin_engine",
+        "stride_decimated_spatial_ape_threshold",
+        "boltzmann_weighted_saddle_suppression",
+        "short_time_variational_gevp_witness"
+      ],
+      "forbidden_refuted_seams": [
+        "griffiths_ferromagnetic_monotonicity",
+        "temporal_multislice_block_rg_os3",
+        "global_volume_difference_of_grams",
+        "bare_linear_plaquette_gershgorin"
+      ],
+      "status": "PARTIALLY_ASSEMBLED"
+    }
+  ]
+}
