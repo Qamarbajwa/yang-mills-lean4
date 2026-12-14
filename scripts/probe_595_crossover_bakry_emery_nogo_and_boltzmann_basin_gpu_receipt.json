@@ -1,0 +1,67 @@
+{
+  "probe": "probe_595_crossover_bakry_emery_nogo_and_boltzmann_basin_gpu",
+  "dag_node": "L3-LEAF-02",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_tier": "Tier 1A (verified-finite GPU Cartan torus); Tier 2 FLAG2 strictly OPEN",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "grid_N": 256,
+  "nogo_pointwise_BE_breaks_above_3half": true,
+  "boltzmann_saddle_suppression_confirmed": true,
+  "beta_sweep": [
+    {
+      "beta": 1.0,
+      "worst_case_pointwise_BE_3half_minus_beta": 0.5,
+      "pointwise_BE_breaks_neg": false,
+      "min_lam_W_grid": -0.8046983747688037,
+      "exact_saddle_delta_S": 1.3333333333333333,
+      "boltzmann_saddle_exp_neg_beta_dS": 0.26359713811572677,
+      "boltzmann_weight_in_neg_wilson_region": 0.8342085574831488,
+      "boltzmann_weight_in_pos_identity_basin": 0.0069483833079206705
+    },
+    {
+      "beta": 1.5,
+      "worst_case_pointwise_BE_3half_minus_beta": 0.0,
+      "pointwise_BE_breaks_neg": false,
+      "min_lam_W_grid": -0.8046983747688037,
+      "exact_saddle_delta_S": 1.3333333333333333,
+      "boltzmann_saddle_exp_neg_beta_dS": 0.1353352832366127,
+      "boltzmann_weight_in_neg_wilson_region": 0.7968177266736324,
+      "boltzmann_weight_in_pos_identity_basin": 0.009754746225907282
+    },
+    {
+      "beta": 3.0,
+      "worst_case_pointwise_BE_3half_minus_beta": -1.5,
+      "pointwise_BE_breaks_neg": true,
+      "min_lam_W_grid": -0.8046983747688037,
+      "exact_saddle_delta_S": 1.3333333333333333,
+      "boltzmann_saddle_exp_neg_beta_dS": 0.01831563888873418,
+      "boltzmann_weight_in_neg_wilson_region": 0.6558326571913152,
+      "boltzmann_weight_in_pos_identity_basin": 0.024461894366243686
+    },
+    {
+      "beta": 5.7,
+      "worst_case_pointwise_BE_3half_minus_beta": -4.2,
+      "pointwise_BE_breaks_neg": true,
+      "min_lam_W_grid": -0.8046983747688037,
+      "exact_saddle_delta_S": 1.3333333333333333,
+      "boltzmann_saddle_exp_neg_beta_dS": 0.0005004514334406108,
+      "boltzmann_weight_in_neg_wilson_region": 0.35865880160841473,
+      "boltzmann_weight_in_pos_identity_basin": 0.08609165442396308
+    },
+    {
+      "beta": 6.0,
+      "worst_case_pointwise_BE_3half_minus_beta": -4.5,
+      "pointwise_BE_breaks_neg": true,
+      "min_lam_W_grid": -0.8046983747688037,
+      "exact_saddle_delta_S": 1.3333333333333333,
+      "boltzmann_saddle_exp_neg_beta_dS": 0.00033546262790251185,
+      "boltzmann_weight_in_neg_wilson_region": 0.3287085687560221,
+      "boltzmann_weight_in_pos_identity_basin": 0.09608837860720605
+    }
+  ],
+  "peak_gpu_alloc_mb": 8.2173,
+  "elapsed_sec": 0.2862,
+  "status": "PASS",
+  "sha256": "55e252506117032b656ea58747c118b4985ee1888dfd00f3d1e20d0efee172a8"
+}

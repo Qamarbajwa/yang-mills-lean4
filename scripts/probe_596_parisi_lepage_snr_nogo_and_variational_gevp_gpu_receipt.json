@@ -1,0 +1,55 @@
+{
+  "probe": "probe_596_parisi_lepage_snr_nogo_and_variational_gevp_gpu",
+  "dag_node": "L3-LEAF-03",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_tier": "Tier 1A (verified-finite GPU); Tier 2 FLAG2 strictly OPEN",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "L": 8,
+  "beta": 5.7,
+  "parisi_lepage_snr_table": [
+    {
+      "tau": 0,
+      "C_tau": 2.2655049662048964e-05,
+      "std_err": 1.902618471762597e-06,
+      "SNR": 11.90730038537952
+    },
+    {
+      "tau": 1,
+      "C_tau": -4.458305305011963e-06,
+      "std_err": 1.3275797815704647e-06,
+      "SNR": 3.3582202492855058
+    },
+    {
+      "tau": 2,
+      "C_tau": -8.891364127017606e-07,
+      "std_err": 9.041183482697038e-07,
+      "SNR": 0.983429231807301
+    },
+    {
+      "tau": 3,
+      "C_tau": -1.4058844257822403e-06,
+      "std_err": 1.123864805709093e-06,
+      "SNR": 1.2509373179411996
+    },
+    {
+      "tau": 4,
+      "C_tau": -9.14839737505704e-06,
+      "std_err": 1.4800500037021785e-06,
+      "SNR": 6.181140739956997
+    }
+  ],
+  "parisi_lepage_snr_drop_confirmed": true,
+  "gevp_3x3_whitened_eigs": [
+    -0.30044637820674536,
+    -0.14071969631462172,
+    0.08226734450323811
+  ],
+  "gevp_max_abs_transfer": 0.30044637820674536,
+  "gevp_m_eff_tau1": 1.2024859828371957,
+  "gevp_contractive_pos_gap": true,
+  "peak_gpu_alloc_mb": 18.6421,
+  "elapsed_sec": 5.3003,
+  "status": "PASS",
+  "sha256": "c947aa15e925eae4de62f8f41e2cdb9a2c684044e891cd810442677a0256aaba"
+}

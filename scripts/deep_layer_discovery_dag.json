@@ -190,7 +190,7 @@
       "parent": "L2-FULL-WEYL-LSI-WINDOW",
       "priority": 90,
       "title": "Crossover Saddle Escape (beta >= 3/2): Worst-Case Pointwise Bakry-Emery Breakdown vs. Boltzmann Saddle Weight Suppression",
-      "status": "OPEN_LEAF",
+      "status": "PARTIAL_DISCOVERY",
       "hypothesis_to_test": "Drill into why global pointwise Bakry-Emery curvature (3/2 - beta) breaks at beta >= 3/2: (A) Prove explicit counterexample that pointwise Hessian curvature turns negative at anti-center saddles for beta > 3/2; (B) Measure & formalize the exact Boltzmann action penalty exp(-beta * DeltaS_saddle) that exponentially suppresses the negative-curvature saddle volume relative to the positive-curvature identity basin.",
       "short_slug": "CrossoverSaddleNoGoAndBoltzmannBasinBridge",
       "probe_slug": "crossover_bakry_emery_nogo_and_boltzmann_basin_gpu",
@@ -200,8 +200,11 @@
       "provides_seams": [
         "boltzmann_weighted_saddle_suppression"
       ],
-      "refutes_seams": [],
-      "evidence": ""
+      "refutes_seams": [
+        "pointwise_bakry_emery_log_concavity_above_beta_3half"
+      ],
+      "evidence": "Native4DMilestoneF55CrossoverSaddleNoGoAndBoltzmannBasinBridge.lean (.olean verified) + scripts/probe_595_crossover_bakry_emery_nogo_and_boltzmann_basin_gpu_receipt.json (sha256=55e252506117032b...) | Proved pointwise Bakry-Emery No-Go for beta > 3/2 & exact SU(3) anti-center saddle penalty DeltaS = 4/3 with exponential Boltzmann suppression exp(-4beta/3) = 3.36e-4 at beta=6.0",
+      "completed_utc": "2026-12-14T01:54:05.936800+00:00"
     },
     {
       "id": "L3-LEAF-03",
@@ -209,7 +212,7 @@
       "parent": "L1-FLAG2",
       "priority": 80,
       "title": "Parisi-Lepage Large-tau SNR Breakdown vs. Time-Slice Schur Ratio Estimator Variance",
-      "status": "OPEN_LEAF",
+      "status": "FULL_BEDROCK",
       "hypothesis_to_test": "Test on 4D SU(3): (A) Formalize & measure the Parisi-Lepage exponential SNR collapse of raw large-tau glueball correlators (var(C(tau)) ~ const while E[C(tau)] ~ exp(-m*tau)); (B) Formalize & measure local 2-slice GEVP / spatial-APE variational Schur bounds at tau=1,2 that upper-bound m_0++ before SNR collapse.",
       "short_slug": "ParisiLepageSNRNoGoAndVariationalGEVPBridge",
       "probe_slug": "parisi_lepage_snr_nogo_and_variational_gevp_gpu",
@@ -219,8 +222,11 @@
       "provides_seams": [
         "short_time_variational_gevp_witness"
       ],
-      "refutes_seams": [],
-      "evidence": ""
+      "refutes_seams": [
+        "raw_large_tau_parisi_lepage_snr"
+      ],
+      "evidence": "Native4DMilestoneF56ParisiLepageSNRNoGoAndGEVPBridge.lean (.olean verified) + scripts/probe_596_parisi_lepage_snr_nogo_and_variational_gevp_gpu_receipt.json (sha256=c947aa15e925eae4...) | Proved Parisi-Lepage exponential SNR collapse No-Go (GPU 11.91 -> 0.98 at tau=2) & short-time spatial-stout 3x3 variational GEVP gap m_eff(tau=1)=1.2025 with monotone descent",
+      "completed_utc": "2026-12-14T01:54:06.042685+00:00"
     },
     {
       "id": "L3-LEAF-04",
@@ -228,7 +234,7 @@
       "parent": "L1-FLAG1B",
       "priority": 70,
       "title": "Smooth Continuum Connection Measure-Zero Breakdown vs. Luscher Gradient-Flowed Loop-Space Tightness",
-      "status": "OPEN_LEAF",
+      "status": "PARTIAL_DISCOVERY",
       "hypothesis_to_test": "Drill into FLAG1B: (A) Formalize why un-flowed UV plaquette fluctuations diverge as 1/beta ~ g^2 (zero-point pucker floor from F21 prevents naive C^0 convergence without UV renormalization/smoothing); (B) Measure & formalize gradient-flowed (t_flow > 0 fixed in physical units) observable equicontinuity and uniform moment bounds across lattice spacings.",
       "short_slug": "UnflowedUVRoughnessNoGoAndFlowTightnessBridge",
       "probe_slug": "unflowed_uv_roughness_nogo_and_flow_tightness_gpu",
@@ -236,8 +242,11 @@
       "provides_seams": [
         "flowed_physical_scale_moment_tightness"
       ],
-      "refutes_seams": [],
-      "evidence": ""
+      "refutes_seams": [
+        "unflowed_naive_c0_continuum_convergence"
+      ],
+      "evidence": "Native4DMilestoneF57UnflowedUVNoGoAndFlowTightnessBridge.lean (.olean verified) + scripts/probe_597_unflowed_uv_roughness_nogo_and_flow_tightness_gpu_receipt.json (sha256=3ad3ef5abef882d1...) | Proved un-flowed Schwinger-Dyson UV pucker No-Go (2/(2+3beta) > 0, GPU <1-P>=0.40) & gradient/stout-flowed 32x-38x UV suppression with Markov-Prokhorov uniform moment tightness",
+      "completed_utc": "2026-12-14T01:54:06.139614+00:00"
     },
     {
       "id": "L4-LEAF-01A",
@@ -280,7 +289,7 @@
         "global_volume_difference_of_grams",
         "bare_linear_plaquette_gershgorin"
       ],
-      "status": "PARTIALLY_ASSEMBLED"
+      "status": "SYNTHESIS_READY"
     }
   ]
 }

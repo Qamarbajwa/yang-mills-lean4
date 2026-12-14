@@ -1,0 +1,56 @@
+{
+  "probe": "probe_597_unflowed_uv_roughness_nogo_and_flow_tightness_gpu",
+  "dag_node": "L3-LEAF-04",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "epistemic_tier": "Tier 1A (verified-finite GPU); Tier 2 FLAG1B strictly OPEN",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "uv_roughness_nogo_confirmed": true,
+  "flow_tightness_confirmed": true,
+  "sweeps": [
+    {
+      "L": 6,
+      "beta": 5.7,
+      "sd_theoretical_floor": 0.10471204188481674,
+      "unflowed_mean_defect_1mP": 0.4015407337341187,
+      "unflowed_2nd_moment": 0.16145990849466632,
+      "flowed_s4_mean_defect_1mP": 0.011923602903190639,
+      "flowed_s4_2nd_moment": 0.00014692851675602957,
+      "uv_suppression_factor": 33.67612432200928
+    },
+    {
+      "L": 6,
+      "beta": 6.0,
+      "sd_theoretical_floor": 0.1,
+      "unflowed_mean_defect_1mP": 0.37954458184994094,
+      "unflowed_2nd_moment": 0.1442090976879937,
+      "flowed_s4_mean_defect_1mP": 0.01001584848420789,
+      "flowed_s4_2nd_moment": 0.00010273416243730654,
+      "uv_suppression_factor": 37.8944013029324
+    },
+    {
+      "L": 8,
+      "beta": 5.7,
+      "sd_theoretical_floor": 0.10471204188481674,
+      "unflowed_mean_defect_1mP": 0.4015479796185074,
+      "unflowed_2nd_moment": 0.1615018552922847,
+      "flowed_s4_mean_defect_1mP": 0.012421764427840392,
+      "flowed_s4_2nd_moment": 0.00015990215638127055,
+      "uv_suppression_factor": 32.32616283710343
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "sd_theoretical_floor": 0.1,
+      "unflowed_mean_defect_1mP": 0.38142428908448106,
+      "unflowed_2nd_moment": 0.14565261249831885,
+      "flowed_s4_mean_defect_1mP": 0.010819862611415845,
+      "flowed_s4_2nd_moment": 0.00012073526936412095,
+      "uv_suppression_factor": 35.25223034551724
+    }
+  ],
+  "peak_gpu_alloc_mb": 17.8608,
+  "elapsed_sec": 11.7288,
+  "status": "PASS",
+  "sha256": "3ad3ef5abef882d15d8d7b3cf817a5ccedde529930fff5ba660b9852f461d229"
+}
