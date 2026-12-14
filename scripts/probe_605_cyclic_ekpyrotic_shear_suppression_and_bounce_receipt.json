@@ -1,0 +1,62 @@
+{
+  "probe_id": "Probe 605",
+  "title": "Seed-Free 4-Stage Cyclic Ekpyrotic Quantum Cosmology Audit (Turnaround, w>1 BKL Shear Ironing & LQC Bounce)",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "rng_calls": 0,
+  "elapsed_seconds": 0.0,
+  "status": "PASS",
+  "tier2_epistemic_lock": {
+    "FLAG1A_compact_4d_gauge_invariance": true,
+    "FLAG1B_continuum_measure_tightness": false,
+    "FLAG2_uniform_in_L_crossover_mass_gap": false,
+    "FLAG3_continuum_wightman_mass_gap": false,
+    "unsolved_foundational_frontiers": [
+      "Open Frontier A: Deriving chiral 4D gauge matter directly from 4D null-cone / spin-network edge modes without extra dimensions",
+      "Open Frontier B: Micro-physical mechanism for macroscopic non-equilibrium observer clocks & definite measurement histories under unitary dynamics",
+      "Clay 4D SU(3) Yang-Mills Continuum Mass Gap (FLAG1B/2/3)"
+    ]
+  },
+  "assertions": {
+    "rigid_lambda_forbids_turnaround": true,
+    "negative_V_hits_exact_turnaround": true,
+    "ekpyrotic_w3_shear_ratio_at_a1e_4": 1.0000000000000003e-24,
+    "radiation_bkl_shear_blowup_at_a1e_4": 99999999.99999999,
+    "ekpyrotic_comoving_hubble_at_a1e_4": 1.0000000000000002e-20,
+    "lqc_bounce_halts_at_rhoc": true,
+    "lqc_bounce_repulsive_accel_w3": 6.0
+  },
+  "contraction_trace": [
+    {
+      "a": 1.0,
+      "shear_over_ekpyrotic_w3": 1.0,
+      "shear_over_radiation_w1_3": 1.0,
+      "comoving_hubble_radius_ekp": 1.0
+    },
+    {
+      "a": 0.1,
+      "shear_over_ekpyrotic_w3": 1.0000000000000004e-06,
+      "shear_over_radiation_w1_3": 99.99999999999999,
+      "comoving_hubble_radius_ekp": 1.0000000000000003e-05
+    },
+    {
+      "a": 0.01,
+      "shear_over_ekpyrotic_w3": 1.0000000000000002e-12,
+      "shear_over_radiation_w1_3": 10000.0,
+      "comoving_hubble_radius_ekp": 1.0000000000000002e-10
+    },
+    {
+      "a": 0.001,
+      "shear_over_ekpyrotic_w3": 1e-18,
+      "shear_over_radiation_w1_3": 1000000.0,
+      "comoving_hubble_radius_ekp": 1e-15
+    },
+    {
+      "a": 0.0001,
+      "shear_over_ekpyrotic_w3": 1.0000000000000003e-24,
+      "shear_over_radiation_w1_3": 99999999.99999999,
+      "comoving_hubble_radius_ekp": 1.0000000000000002e-20
+    }
+  ],
+  "sha256": "7c3f2f04607a31bc82c74247d4cc789a88d723717091e28612afbccdc5eb1285"
+}
