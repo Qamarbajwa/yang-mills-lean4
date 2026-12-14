@@ -1,0 +1,164 @@
+{
+  "probe_id": "Probe_631",
+  "title": "0-RNG Calc Gap A Shootout: Closed 3D Bianchi Cube vs Level-2 Schwinger-Dyson + Gram/Schur SDP",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "rng_calls": 0,
+  "baseline_beta_crit_f83b_f85_f88": 8.7979,
+  "elapsed_seconds": 0.1205,
+  "shootout_rows": [
+    {
+      "beta": 4.5,
+      "f_up_dual_plane": -2.599926,
+      "f_up_bianchi_cube": -2.599926,
+      "bianchi_beats_dual_plane": false,
+      "level1_os3_sd_bracket": [
+        0.121961,
+        1.0
+      ],
+      "level2_os3_sd_bracket": [
+        0.121961,
+        1.0
+      ],
+      "u_4D_probe608_mc": 0.64727,
+      "mc_in_level2_bracket": true
+    },
+    {
+      "beta": 4.8,
+      "f_up_dual_plane": -2.683725,
+      "f_up_bianchi_cube": -2.683725,
+      "bianchi_beats_dual_plane": false,
+      "level1_os3_sd_bracket": [
+        0.114827,
+        1.0
+      ],
+      "level2_os3_sd_bracket": [
+        0.114827,
+        1.0
+      ],
+      "u_4D_probe608_mc": 0.58614,
+      "mc_in_level2_bracket": true
+    },
+    {
+      "beta": 5.1,
+      "f_up_dual_plane": -2.762627,
+      "f_up_bianchi_cube": -2.762627,
+      "bianchi_beats_dual_plane": false,
+      "level1_os3_sd_bracket": [
+        0.108435,
+        1.0
+      ],
+      "level2_os3_sd_bracket": [
+        0.108435,
+        1.0
+      ],
+      "u_4D_probe608_mc": 0.51119,
+      "mc_in_level2_bracket": true
+    },
+    {
+      "beta": 5.4,
+      "f_up_dual_plane": -2.837163,
+      "f_up_bianchi_cube": -2.837163,
+      "bianchi_beats_dual_plane": false,
+      "level1_os3_sd_bracket": [
+        0.102676,
+        1.0
+      ],
+      "level2_os3_sd_bracket": [
+        0.102676,
+        1.0
+      ],
+      "u_4D_probe608_mc": 0.46585,
+      "mc_in_level2_bracket": true
+    },
+    {
+      "beta": 5.7,
+      "f_up_dual_plane": -2.907786,
+      "f_up_bianchi_cube": -2.907786,
+      "bianchi_beats_dual_plane": false,
+      "level1_os3_sd_bracket": [
+        0.097459,
+        1.0
+      ],
+      "level2_os3_sd_bracket": [
+        0.097459,
+        1.0
+      ],
+      "u_4D_probe608_mc": 0.42982,
+      "mc_in_level2_bracket": true
+    },
+    {
+      "beta": 6.0,
+      "f_up_dual_plane": -2.97488,
+      "f_up_bianchi_cube": -2.97488,
+      "bianchi_beats_dual_plane": false,
+      "level1_os3_sd_bracket": [
+        0.092733,
+        1.0
+      ],
+      "level2_os3_sd_bracket": [
+        0.092733,
+        1.0
+      ],
+      "u_4D_probe608_mc": 0.40263,
+      "mc_in_level2_bracket": true
+    },
+    {
+      "beta": 7.0,
+      "f_up_dual_plane": -3.177004,
+      "f_up_bianchi_cube": -3.177004,
+      "bianchi_beats_dual_plane": false,
+      "level1_os3_sd_bracket": [
+        0.079861,
+        1.0
+      ],
+      "level2_os3_sd_bracket": [
+        0.079861,
+        1.0
+      ]
+    },
+    {
+      "beta": 8.0,
+      "f_up_dual_plane": -3.352585,
+      "f_up_bianchi_cube": -3.352585,
+      "bianchi_beats_dual_plane": false,
+      "level1_os3_sd_bracket": [
+        0.070148,
+        1.0
+      ],
+      "level2_os3_sd_bracket": [
+        0.070148,
+        1.0
+      ]
+    },
+    {
+      "beta": 8.7979,
+      "f_up_dual_plane": -3.477825,
+      "f_up_bianchi_cube": -3.477825,
+      "bianchi_beats_dual_plane": false,
+      "level1_os3_sd_bracket": [
+        0.063989,
+        1.0
+      ],
+      "level2_os3_sd_bracket": [
+        0.063989,
+        1.0
+      ]
+    },
+    {
+      "beta": 10.0,
+      "f_up_dual_plane": -3.646792,
+      "f_up_bianchi_cube": -3.646792,
+      "bianchi_beats_dual_plane": false,
+      "level1_os3_sd_bracket": [
+        0.056457,
+        1.0
+      ],
+      "level2_os3_sd_bracket": [
+        0.056457,
+        1.0
+      ]
+    }
+  ],
+  "sha256": "f842ca5a4e3ce2e679bf278be18de9e5593aa6f6a564ca961f3a856fb45808ac"
+}
