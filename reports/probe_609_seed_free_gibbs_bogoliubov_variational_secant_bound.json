@@ -1,0 +1,164 @@
+{
+  "probe_id": "Probe_609",
+  "title": "Seed-Free Unconditional Gibbs-Bogoliubov Variational Secant Upper Bound on 4D SU(3) u_4D(beta)",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "zero_random_numbers": true,
+  "weyl_normalization_error": 2.220446049250313e-16,
+  "delta_cut": 0.55,
+  "beta_crit_no_mc_crossing_0_55": 13.228185572297662,
+  "all_probe608_mc_bounded_above": true,
+  "elapsed_s": 0.6114,
+  "epistemic_lock": {
+    "FLAG1A": true,
+    "FLAG1B": false,
+    "FLAG2": false,
+    "FLAG3": false,
+    "note": "Unconditional zero-MC upper bound u_4D(beta) <= u_var + KL/(2 beta) holds for all L >= 1 and beta > 0, closing the weak-coupling half beta > beta_crit unconditionally without Monte Carlo; tightening beta_crit below 5.7 remains OPEN."
+  },
+  "beta_ladder": [
+    {
+      "beta": 4.5,
+      "h_opt": 2.608163539698606e-07,
+      "v_opt": 1.4489797734573123e-08,
+      "kl_1link": 1.920275432446775e-15,
+      "u_var_saddle": 0.9999999999999999,
+      "u_4D_no_mc_upper": 1.0,
+      "f_var_lower_per_site": -27.0,
+      "u_4D_probe608_mc": 0.6472743940022256,
+      "strictly_bounds_mc": true,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta": 4.8,
+      "h_opt": 2.67962631088925e-07,
+      "v_opt": 1.4886813146036694e-08,
+      "kl_1link": 2.027756972412337e-15,
+      "u_var_saddle": 0.9999999999999999,
+      "u_4D_no_mc_upper": 1.0,
+      "f_var_lower_per_site": -28.799999999999997,
+      "u_4D_probe608_mc": 0.5861412576503223,
+      "strictly_bounds_mc": true,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta": 5.1,
+      "h_opt": 17.34676522004162,
+      "v_opt": 0.7738462323928955,
+      "kl_1link": 4.856518059507119,
+      "u_var_saddle": 0.5212775343404464,
+      "u_4D_no_mc_upper": 0.9974067558607522,
+      "f_var_lower_per_site": -30.520646729339017,
+      "u_4D_probe608_mc": 0.5111865790353881,
+      "strictly_bounds_mc": true,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta": 5.4,
+      "h_opt": 19.726583130381044,
+      "v_opt": 0.8005235828660054,
+      "kl_1link": 5.349711330163366,
+      "u_var_saddle": 0.4742443212062908,
+      "u_4D_no_mc_upper": 0.9695879628880839,
+      "f_var_lower_per_site": -31.414649997573925,
+      "u_4D_probe608_mc": 0.46585339349177146,
+      "strictly_bounds_mc": true,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta": 5.7,
+      "h_opt": 21.930590783035996,
+      "v_opt": 0.8201985927280523,
+      "kl_1link": 5.758768190272908,
+      "u_var_saddle": 0.4373571793235588,
+      "u_4D_no_mc_upper": 0.942512283733463,
+      "f_var_lower_per_site": -32.23392010368443,
+      "u_4D_probe608_mc": 0.42982360513673884,
+      "strictly_bounds_mc": true,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta": 6.0,
+      "h_opt": 24.03539249869884,
+      "v_opt": 0.8356908987411115,
+      "kl_1link": 6.1143403439009845,
+      "u_var_saddle": 0.4069435527440144,
+      "u_4D_no_mc_upper": 0.9164719147357631,
+      "f_var_lower_per_site": -32.99298893048747,
+      "u_4D_probe608_mc": 0.4026264072292381,
+      "strictly_bounds_mc": true,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta": 7.0,
+      "h_opt": 30.68706599494282,
+      "v_opt": 0.8708884315190766,
+      "kl_1link": 7.068025780671917,
+      "u_var_saddle": 0.3331560017739268,
+      "u_4D_no_mc_upper": 0.8380149861076351,
+      "f_var_lower_per_site": -35.19662941652068,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta": 8.0,
+      "h_opt": 37.067961648406495,
+      "v_opt": 0.8929141814824542,
+      "kl_1link": 7.809834119276381,
+      "u_var_saddle": 0.2835118873365112,
+      "u_4D_no_mc_upper": 0.771626519791285,
+      "f_var_lower_per_site": -37.03807294998168,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta": 9.0,
+      "h_opt": 43.32191404426361,
+      "v_opt": 0.9082599850716018,
+      "kl_1link": 8.424188256112366,
+      "u_var_saddle": 0.24727203232580797,
+      "u_4D_no_mc_upper": 0.7152824909987172,
+      "f_var_lower_per_site": -38.62525451393073,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta": 10.0,
+      "h_opt": 49.50456180215643,
+      "v_opt": 0.9196465305854511,
+      "kl_1link": 8.951121838137404,
+      "u_var_saddle": 0.21947881700603533,
+      "u_4D_no_mc_upper": 0.6670349089129055,
+      "f_var_lower_per_site": -40.02209453477433,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta": 12.0,
+      "h_opt": 61.751073812414944,
+      "v_opt": 0.9355058247351333,
+      "kl_1link": 9.826237771776754,
+      "u_var_saddle": 0.17945215669828884,
+      "u_4D_no_mc_upper": 0.5888787305223202,
+      "f_var_lower_per_site": -42.399268597607055,
+      "below_delta_cut_0_55": false
+    },
+    {
+      "beta": 15.0,
+      "h_opt": 79.97080554881947,
+      "v_opt": 0.9501470639162782,
+      "kl_1link": 10.85230992700751,
+      "u_var_saddle": 0.1411049170519001,
+      "u_4D_no_mc_upper": 0.5028485812854837,
+      "f_var_lower_per_site": -45.25637231569353,
+      "below_delta_cut_0_55": true
+    },
+    {
+      "beta": 20.0,
+      "h_opt": 110.1688913333152,
+      "v_opt": 0.9637778731654597,
+      "kl_1link": 12.12635382617539,
+      "u_var_saddle": 0.10416842106013124,
+      "u_4D_no_mc_upper": 0.40732726671451597,
+      "f_var_lower_per_site": -48.87927200574192,
+      "below_delta_cut_0_55": true
+    }
+  ],
+  "sha256": "dd0e3542dce052bea1b8e77408816ee85634916bd768d795922631c959db6ece"
+}
