@@ -1,0 +1,108 @@
+{
+  "probe_id": "YM Phase-14 Probe 620 (Stage 3)",
+  "title": "Seed-Free 2-Parameter Fundamental+Adjoint Euclidean-Tensor Variational Secant Bound",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "rng_calls": 0,
+  "elapsed_seconds": 1.7433068999962416,
+  "status": "PASS",
+  "weyl_norm_err": 2.220446049250313e-16,
+  "delta_cut": 0.55,
+  "beta_crit_1param": 13.22818557289429,
+  "beta_crit_2param_tensor": 13.22818557289429,
+  "beta_crit_reduction": 0.0,
+  "euclidean_triplet_mean_width": {
+    "w_base": 0.79,
+    "c_map": 0.75,
+    "w_contracted": 0.5925,
+    "monotone_ok": true
+  },
+  "tier2_epistemic_lock": {
+    "flag1a_gauge_invariance": true,
+    "flag2_uniform_L_crossover_mass_gap": false,
+    "flag3_continuum_os_mass_gap": false
+  },
+  "rows": [
+    {
+      "beta": 5.5,
+      "u_upper_1param": 0.9604603479425895,
+      "h1_1param": 20.47564100501397,
+      "u_upper_2param_tensor": 0.9604603479425893,
+      "h1_2param": 20.475641481851127,
+      "h2_2param": -4.76837158203125e-07,
+      "delta_gain": 2.220446049250313e-16,
+      "strictly_dominates": true
+    },
+    {
+      "beta": 6.0,
+      "u_upper_1param": 0.9164719147357631,
+      "h1_1param": 24.035392257206844,
+      "u_upper_2param_tensor": 0.9164719147357626,
+      "h1_2param": 24.03538832330029,
+      "h2_2param": 1.9073486328125e-06,
+      "delta_gain": 4.440892098500626e-16,
+      "strictly_dominates": true
+    },
+    {
+      "beta": 8.0,
+      "u_upper_1param": 0.7716265197912846,
+      "h1_1param": 37.06795896563683,
+      "u_upper_2param_tensor": 0.7716265197912846,
+      "h1_2param": 37.06795896563683,
+      "h2_2param": 0.0,
+      "delta_gain": 0.0,
+      "strictly_dominates": true
+    },
+    {
+      "beta": 10.0,
+      "u_upper_1param": 0.6670349089129053,
+      "h1_1param": 49.50456100552846,
+      "u_upper_2param_tensor": 0.6670349089129046,
+      "h1_2param": 49.50456100552846,
+      "h2_2param": 9.5367431640625e-07,
+      "delta_gain": 6.661338147750939e-16,
+      "strictly_dominates": true
+    },
+    {
+      "beta": 12.0,
+      "u_upper_1param": 0.5888787305223198,
+      "h1_1param": 61.75106817252743,
+      "u_upper_2param_tensor": 0.5888787305223195,
+      "h1_2param": 61.75106811292279,
+      "h2_2param": 0.0,
+      "delta_gain": 2.220446049250313e-16,
+      "strictly_dominates": true
+    },
+    {
+      "beta": 13.0,
+      "u_upper_1param": 0.5567932513301472,
+      "h1_1param": 67.83843576702462,
+      "u_upper_2param_tensor": 0.5567932513301469,
+      "h1_2param": 67.83843338283883,
+      "h2_2param": 0.0,
+      "delta_gain": 3.3306690738754696e-16,
+      "strictly_dominates": true
+    },
+    {
+      "beta": 13.5,
+      "u_upper_1param": 0.5421414768655777,
+      "h1_1param": 70.87609117238675,
+      "u_upper_2param_tensor": 0.5421414768655768,
+      "h1_2param": 70.87608735768949,
+      "h2_2param": 0.0,
+      "delta_gain": 8.881784197001252e-16,
+      "strictly_dominates": true
+    },
+    {
+      "beta": 15.0,
+      "u_upper_1param": 0.5028485812854838,
+      "h1_1param": 79.97080900349495,
+      "u_upper_2param_tensor": 0.502848581285483,
+      "h1_2param": 79.97080518879768,
+      "h2_2param": 9.5367431640625e-07,
+      "delta_gain": 7.771561172376096e-16,
+      "strictly_dominates": true
+    }
+  ],
+  "sha256": "a1dffb088f472ff709f11a1a8e648f4d0a979c74039719f27b6fb77d2dae74c1"
+}
