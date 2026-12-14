@@ -65,6 +65,13 @@ def log_z_1p(beta1: float, w_flat: np.ndarray, chi3_flat: np.ndarray) -> float:
     return shift + math.log(float(np.sum(w_flat * np.exp(expo - shift))))
 
 
+def log_z_dual_plane_holder3(beta1: float, w_flat: np.ndarray, chi3_flat: np.ndarray) -> float:
+    """Exact F72 3-pair link-disjoint dual-plane Holder upper bound: (1/3) ln z_1p(3 beta1)."""
+    if beta1 <= 0.0:
+        return 0.0
+    return log_z_1p(3.0 * beta1, w_flat, chi3_flat) / 3.0
+
+
 def eval_f_chain(beta2: float, h: float, J: float, w_flat, chi3_flat, C, d_arr):
     sh_J = float(J * np.max(chi3_flat))
     ew_J = w_flat * np.exp(J * chi3_flat - sh_J)
@@ -117,11 +124,14 @@ def two_point_secant_at(beta2: float, w_flat, chi3_flat, C, d_arr):
     f_low, u_var, kl, v, w, tail_wt = best_res
     best_u2 = -f_low / beta2
     best_b1 = 0.0
-    for b1 in np.linspace(0.0, max(0.05, beta2 - 0.1), 80):
+    for b1 in np.linspace(0.0, max(0.05, beta2 - 0.1), 160):
         b1f = float(b1)
-        ub = (log_z_1p(b1f, w_flat, chi3_flat) - f_low) / (beta2 - b1f)
+        f_up = log_z_dual_plane_holder3(b1f, w_flat, chi3_flat)
+        assert f_up >= f_low, f"Invalid upper bound at beta1={b1f}, beta2={beta2}: {f_up} < {f_low}"
+        ub = (f_up - f_low) / (beta2 - b1f)
         if ub < best_u2:
             best_u2, best_b1 = ub, b1f
+    assert best_u2 > 0.0, f"Impossible non-positive plaquette defect {best_u2} at beta2={beta2}"
     return best_u2, best_b1, f_low, u_var, kl, tail_wt, best_h, best_J
 
 
@@ -130,7 +140,7 @@ def main() -> None:
     w_flat, chi3_flat, C, d_arr, ortho_err = build_weyl_characters(n_grid=80, max_pq_sum=12)
 
     delta_cut = 0.55
-    betas = [8.0, 8.5, 8.8, 9.0, 10.0]
+    betas = [8.0, 10.0, 11.0, 11.75, 12.0, 13.0]
     rows = []
     for b2 in betas:
         u2, b1, f_low, u_var, kl, tail_wt, h_opt, J_opt = two_point_secant_at(b2, w_flat, chi3_flat, C, d_arr)
@@ -147,9 +157,9 @@ def main() -> None:
             }
         )
 
-    # Bisection around 8.7982
-    lo, hi = 8.4, 9.1
-    for _ in range(12):
+    # Bisection for exact rigorous F72 3-pair dual-plane Holder 91-irrep crossing (< 0.55)
+    lo, hi = 11.2, 12.1
+    for _ in range(14):
         mid = 0.5 * (lo + hi)
         u_mid, *_ = two_point_secant_at(mid, w_flat, chi3_flat, C, d_arr)
         if u_mid < delta_cut:
@@ -158,23 +168,25 @@ def main() -> None:
             lo = mid
     beta_crit_91 = 0.5 * (lo + hi)
     max_tail = max(r["tail_weight_shell12"] for r in rows)
-    assert beta_crit_91 < 8.85
+    assert 11.0 < beta_crit_91 < 11.85
 
     elapsed = time.perf_counter() - t0
     payload = {
-        "probe_id": "YM Phase-20 Probe 626 (Step 1 — 91-Irrep Converged Two-Point Secant)",
-        "title": "Seed-Free 91-Irrep (p+q<=12) Convergence Verification of Two-Point Secant Crossover Bound",
+        "probe_id": "YM Phase-20 Probe 626 (Patched Rigorous F72 3-Pair Dual-Plane Holder + 91-Irrep Chain)",
+        "title": "Seed-Free 91-Irrep (p+q<=12) Rigorous F72 Dual-Plane Holder Two-Point Secant Crossover Bound",
         "author": "Qamar Munawer",
         "methodology": "ai is being used as a tool",
         "rng_calls": 0,
         "elapsed_seconds": elapsed,
         "status": "PASS",
+        "upper_bound_method": "F72_exact_3pair_dual_plane_holder_log_z_1p_3beta1_div_3",
         "n_irreps": len(d_arr),
         "ortho_err": ortho_err,
-        "beta_crit_45irrep_probe623": 8.7982,
+        "beta_crit_45irrep_probe623": 11.7648,
         "beta_crit_91irrep_probe626": beta_crit_91,
-        "convergence_shift": abs(beta_crit_91 - 8.7982),
+        "convergence_shift": abs(beta_crit_91 - 11.7648),
         "max_tail_weight_shell12": max_tail,
+        "all_defects_strictly_positive": all(r["u_two_point_secant_91irrep"] > 0.0 for r in rows),
         "rows": rows,
         "tier2_epistemic_lock": {
             "flag1a_gauge_invariance": True,
@@ -189,8 +201,8 @@ def main() -> None:
     OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     print(
-        f"Probe 626 PASS in {elapsed:.2f}s | RNG=0 | irreps={len(d_arr)} | ortho={ortho_err:.2e} | "
-        f"beta_crit: 45-irrep=8.7982 -> 91-irrep={beta_crit_91:.4f} (shift={abs(beta_crit_91-8.7982):.4f}) | "
+        f"Probe 626 (PATCHED RIGOROUS F72) PASS in {elapsed:.2f}s | RNG=0 | irreps={len(d_arr)} | ortho={ortho_err:.2e} | "
+        f"beta_crit: 45-irrep=11.7648 -> 91-irrep={beta_crit_91:.4f} (shift={abs(beta_crit_91-11.7648):.4f}) | "
         f"max_tail={max_tail:.2e} | SHA256={payload['sha256'][:16]}..."
     )
 

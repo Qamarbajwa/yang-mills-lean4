@@ -1,0 +1,157 @@
+{
+  "probe_id": "Probe_628",
+  "title": "Seed-Free Weighted 3+3 Space/Time Holder vs. F72 3-Pair Dual-Plane Holder Rigorous Upper-Bound Audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "zero_random_numbers": true,
+  "beta_crit_probe626_patched_F72": 11.743191528320313,
+  "beta_crit_weighted_3plus3_best": 11.743424312524716,
+  "all_defects_strictly_positive": true,
+  "b1_upper_bound_comparison": [
+    {
+      "beta1": 0.5,
+      "f_up_F72_dual_plane_p3": -0.47746079182379614,
+      "f_up_weighted_3plus3": -0.4713212283442739,
+      "p_opt_3plus3": 2.8,
+      "f_up_timelike_drop": -0.2464315014457336,
+      "weighted_3plus3_beats_F72": false,
+      "gain_over_F72": -0.006139563479522214
+    },
+    {
+      "beta1": 1.0,
+      "f_up_F72_dual_plane_p3": -0.9038120300518125,
+      "f_up_weighted_3plus3": -0.8769113620580148,
+      "p_opt_3plus3": 2.7800000000000002,
+      "f_up_timelike_drop": -0.4853452897635399,
+      "weighted_3plus3_beats_F72": false,
+      "gain_over_F72": -0.026900667993797756
+    },
+    {
+      "beta1": 1.5,
+      "f_up_F72_dual_plane_p3": -1.273604590475786,
+      "f_up_weighted_3plus3": -1.2144628389538767,
+      "p_opt_3plus3": 2.68,
+      "f_up_timelike_drop": -0.7161911877356942,
+      "weighted_3plus3_beats_F72": false,
+      "gain_over_F72": -0.05914175152190926
+    },
+    {
+      "beta1": 2.0,
+      "f_up_F72_dual_plane_p3": -1.5880366361343592,
+      "f_up_weighted_3plus3": -1.4947822177508119,
+      "p_opt_3plus3": 2.52,
+      "f_up_timelike_drop": -0.9384680500415766,
+      "weighted_3plus3_beats_F72": false,
+      "gain_over_F72": -0.09325441838354731
+    },
+    {
+      "beta1": 2.5,
+      "f_up_F72_dual_plane_p3": -1.853981215972967,
+      "f_up_weighted_3plus3": -1.7325052418592986,
+      "p_opt_3plus3": 2.3600000000000003,
+      "f_up_timelike_drop": -1.1517511612257167,
+      "weighted_3plus3_beats_F72": false,
+      "gain_over_F72": -0.1214759741136684
+    },
+    {
+      "beta1": 3.0,
+      "f_up_F72_dual_plane_p3": -2.080534191935721,
+      "f_up_weighted_3plus3": -1.9392221043309683,
+      "p_opt_3plus3": 2.2199999999999998,
+      "f_up_timelike_drop": -1.3557180450777189,
+      "weighted_3plus3_beats_F72": false,
+      "gain_over_F72": -0.1413120876047529
+    },
+    {
+      "beta1": 4.0,
+      "f_up_F72_dual_plane_p3": -2.4476105373652706,
+      "f_up_weighted_3plus3": -2.28828728313482,
+      "p_opt_3plus3": 1.98,
+      "f_up_timelike_drop": -1.7350407966073664,
+      "weighted_3plus3_beats_F72": false,
+      "gain_over_F72": -0.15932325423045057
+    },
+    {
+      "beta1": 5.0,
+      "f_up_F72_dual_plane_p3": -2.736836022102169,
+      "f_up_weighted_3plus3": -2.5787577147922107,
+      "p_opt_3plus3": 1.8,
+      "f_up_timelike_drop": -2.076471597292281,
+      "weighted_3plus3_beats_F72": false,
+      "gain_over_F72": -0.1580783073099581
+    },
+    {
+      "beta1": 6.0,
+      "f_up_F72_dual_plane_p3": -2.97488043428036,
+      "f_up_weighted_3plus3": -2.8292123194249434,
+      "p_opt_3plus3": 1.6800000000000002,
+      "f_up_timelike_drop": -2.382054954201539,
+      "weighted_3plus3_beats_F72": false,
+      "gain_over_F72": -0.14566811485541642
+    }
+  ],
+  "secant_comparison": [
+    {
+      "beta2": 8.0,
+      "f_chain_lower_91irrep": -6.0914677681681315,
+      "u_2pt_F72_p3": 0.7400889515922263,
+      "u_2pt_weighted_3plus3_best": 0.7400889515922263,
+      "b1_opt": 1.25,
+      "strict_improvement": 0.0,
+      "below_0_55": false
+    },
+    {
+      "beta2": 10.0,
+      "f_chain_lower_91irrep": -6.595793893947785,
+      "u_2pt_F72_p3": 0.6252589594350779,
+      "u_2pt_weighted_3plus3_best": 0.6252589594350779,
+      "b1_opt": 1.75,
+      "strict_improvement": 0.0,
+      "below_0_55": false
+    },
+    {
+      "beta2": 11.0,
+      "f_chain_lower_91irrep": -6.805958012172997,
+      "u_2pt_F72_p3": 0.5797690417820709,
+      "u_2pt_weighted_3plus3_best": 0.5797690417820709,
+      "b1_opt": 2.0,
+      "strict_improvement": 0.0,
+      "below_0_55": false
+    },
+    {
+      "beta2": 11.75,
+      "f_chain_lower_91irrep": -6.949980131867772,
+      "u_2pt_F72_p3": 0.5497366888439084,
+      "u_2pt_weighted_3plus3_best": 0.5497366888439084,
+      "b1_opt": 2.15,
+      "strict_improvement": 0.0,
+      "below_0_55": true
+    },
+    {
+      "beta2": 12.0,
+      "f_chain_lower_91irrep": -6.995732542844078,
+      "u_2pt_F72_p3": 0.540407966486477,
+      "u_2pt_weighted_3plus3_best": 0.540407966486477,
+      "b1_opt": 2.2,
+      "strict_improvement": 0.0,
+      "below_0_55": true
+    },
+    {
+      "beta2": 13.0,
+      "f_chain_lower_91irrep": -7.168802245556433,
+      "u_2pt_F72_p3": 0.5060909357711106,
+      "u_2pt_weighted_3plus3_best": 0.5060909357711106,
+      "b1_opt": 2.4000000000000004,
+      "strict_improvement": 0.0,
+      "below_0_55": true
+    }
+  ],
+  "elapsed_s": 2.3942,
+  "epistemic_lock": {
+    "FLAG1A": true,
+    "FLAG1B": false,
+    "FLAG2": false,
+    "FLAG3": false
+  },
+  "sha256": "1364fc41fa524c9b4b356c8cafd360c23cd9a2d287a5ec079d641c715456745b"
+}

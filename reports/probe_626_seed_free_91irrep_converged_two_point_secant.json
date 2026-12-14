@@ -1,66 +1,78 @@
 {
-  "probe_id": "YM Phase-20 Probe 626 (Step 1 \u2014 91-Irrep Converged Two-Point Secant)",
-  "title": "Seed-Free 91-Irrep (p+q<=12) Convergence Verification of Two-Point Secant Crossover Bound",
+  "probe_id": "YM Phase-20 Probe 626 (Patched Rigorous F72 3-Pair Dual-Plane Holder + 91-Irrep Chain)",
+  "title": "Seed-Free 91-Irrep (p+q<=12) Rigorous F72 Dual-Plane Holder Two-Point Secant Crossover Bound",
   "author": "Qamar Munawer",
   "methodology": "ai is being used as a tool",
   "rng_calls": 0,
-  "elapsed_seconds": 13.487600499996915,
+  "elapsed_seconds": 16.35487660000217,
   "status": "PASS",
+  "upper_bound_method": "F72_exact_3pair_dual_plane_holder_log_z_1p_3beta1_div_3",
   "n_irreps": 91,
-  "ortho_err": 5.377670754866218e-16,
-  "beta_crit_45irrep_probe623": 8.7982,
-  "beta_crit_91irrep_probe626": 8.79793701171875,
-  "convergence_shift": 0.0002629882812499318,
-  "max_tail_weight_shell12": 3.4224395715746053e-06,
+  "ortho_err": 5.417894403261469e-16,
+  "beta_crit_45irrep_probe623": 11.7648,
+  "beta_crit_91irrep_probe626": 11.743191528320313,
+  "convergence_shift": 0.021608471679686048,
+  "max_tail_weight_shell12": 0.00013039542547520262,
+  "all_defects_strictly_positive": true,
   "rows": [
     {
       "beta2": 8.0,
-      "beta1_opt": 5.0,
-      "u_two_point_secant_91irrep": 0.6461748578611898,
+      "beta1_opt": 1.2421383647798743,
+      "u_two_point_secant_91irrep": 0.7400892864729975,
       "f_chain_lower": -6.0914677681681315,
-      "u_var": 0.2885176653601462,
-      "kl_site": 7.566652890573923,
-      "tail_weight_shell12": 4.81838371156768e-08,
+      "u_var": 0.28851766536014556,
+      "kl_site": 7.566652890573934,
+      "tail_weight_shell12": 4.818383711567677e-08,
       "below_0_55": false
-    },
-    {
-      "beta2": 8.5,
-      "beta1_opt": 5.848101265822785,
-      "u_two_point_secant_91irrep": 0.5863270837753699,
-      "f_chain_lower": -6.230520155289971,
-      "u_var": 0.2681465579712825,
-      "kl_site": 7.902548825068141,
-      "tail_weight_shell12": 1.7632295387504774e-07,
-      "below_0_55": false
-    },
-    {
-      "beta2": 8.8,
-      "beta1_opt": 6.3873417721519,
-      "u_two_point_secant_91irrep": 0.5497382245948499,
-      "f_chain_lower": -6.309328651039067,
-      "u_var": 0.2573026793373807,
-      "kl_site": 8.090130145740233,
-      "tail_weight_shell12": 3.5225595245245433e-07,
-      "below_0_55": true
-    },
-    {
-      "beta2": 9.0,
-      "beta1_opt": 6.872151898734177,
-      "u_two_point_secant_91irrep": 0.524543929336695,
-      "f_chain_lower": -6.360123673156951,
-      "u_var": 0.2505916901649907,
-      "kl_site": 8.209596923344069,
-      "tail_weight_shell12": 5.411928298209182e-07,
-      "below_0_55": true
     },
     {
       "beta2": 10.0,
-      "beta1_opt": 9.9,
-      "u_two_point_secant_91irrep": -0.0765408645311541,
-      "f_chain_lower": -6.595793893947784,
-      "u_var": 0.22188487526449863,
-      "kl_site": 8.753890282605596,
-      "tail_weight_shell12": 3.4224395715746053e-06,
+      "beta1_opt": 1.7433962264150944,
+      "u_two_point_secant_91irrep": 0.6252619123054084,
+      "f_chain_lower": -6.595793893947785,
+      "u_var": 0.22188487526449652,
+      "kl_site": 8.753890282605639,
+      "tail_weight_shell12": 3.422439571574606e-06,
+      "below_0_55": false
+    },
+    {
+      "beta2": 11.0,
+      "beta1_opt": 1.9880503144654087,
+      "u_two_point_secant_91irrep": 0.579767535290219,
+      "f_chain_lower": -6.805958012172997,
+      "u_var": 0.19924147443342255,
+      "kl_site": 9.2286035868107,
+      "tail_weight_shell12": 1.4769769057014381e-05,
+      "below_0_55": false
+    },
+    {
+      "beta2": 11.75,
+      "beta1_opt": 2.1248427672955974,
+      "u_two_point_secant_91irrep": 0.5497410586003602,
+      "f_chain_lower": -6.949980131867772,
+      "u_var": 0.1851474390005341,
+      "kl_site": 9.548995447222993,
+      "tail_weight_shell12": 3.6800012701641246e-05,
+      "below_0_55": true
+    },
+    {
+      "beta2": 12.0,
+      "beta1_opt": 2.170440251572327,
+      "u_two_point_secant_91irrep": 0.5404147756932128,
+      "f_chain_lower": -6.995732542844078,
+      "u_var": 0.18092858442420368,
+      "kl_site": 9.649179059507269,
+      "tail_weight_shell12": 4.842434387508872e-05,
+      "below_0_55": true
+    },
+    {
+      "beta2": 13.0,
+      "beta1_opt": 2.433962264150943,
+      "u_two_point_secant_91irrep": 0.5061016493171827,
+      "f_chain_lower": -7.168802245556433,
+      "u_var": 0.1655864067777173,
+      "kl_site": 10.032357914892216,
+      "tail_weight_shell12": 0.00013039542547520262,
       "below_0_55": true
     }
   ],
@@ -69,5 +81,5 @@
     "flag2_uniform_L_crossover_mass_gap": false,
     "flag3_continuum_os_mass_gap": false
   },
-  "sha256": "0f2187081673e3945f2c9a6c80c9f06fdab94d70fa44f55930186fee25a7485a"
+  "sha256": "984233a386482db2e0f601fbde21b77d1cc1445389a88a9cd5154ef2ba147f77"
 }
