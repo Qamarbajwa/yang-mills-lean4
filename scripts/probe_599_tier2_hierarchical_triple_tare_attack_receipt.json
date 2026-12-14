@@ -1,0 +1,181 @@
+{
+  "probe_id": "Probe 599",
+  "title": "Tier-2 Attack: PSR J0435+3233 3-Scale Hierarchical Schur TARE Across L=6,8,10 & beta=5.7,6.0",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 17.616,
+  "peak_gpu_mb": 54.5,
+  "status": "PASS",
+  "tier2_epistemic_lock": {
+    "FLAG1A_compact_4d_gauge_invariance": true,
+    "FLAG1B_continuum_measure_tightness": false,
+    "FLAG2_uniform_in_L_crossover_mass_gap": false,
+    "FLAG3_continuum_wightman_mass_gap": false,
+    "note": "Monte Carlo GPU verification confirms uniform-in-L contraction of 3-scale tared residuals; analytic non-perturbative proof of S_phys(L,beta) > kappa_tared(L,beta) remains strictly OPEN."
+  },
+  "assertions": {
+    "all_S_phys_positive": true,
+    "max_schur_vs_direct_err": 1.8765470058933198e-08,
+    "all_b1_gershgorin_reduced": true,
+    "all_b2_gershgorin_reduced": true,
+    "all_tared_b2_contractive_lt_1": true,
+    "all_tared_b1_contractive_lt_1": true
+  },
+  "runs": [
+    {
+      "L": 6,
+      "beta": 5.7,
+      "n_meas": 16,
+      "means": {
+        "P_fast_s0": 0.5690125823020935,
+        "P_mid_s2": 0.3113246560096741,
+        "P_outer_s4": 0.03390142694115639
+      },
+      "schur_variance_stripping": {
+        "D_raw": 0.02475140430033207,
+        "D_outer_tared": 0.00818070379814946,
+        "S_phys_intrinsic": 0.004080572997913784,
+        "intrinsic_fraction": 0.16486228209116355,
+        "outer_removed_fraction": 0.6694852664161884,
+        "fast_uv_removed_fraction": 0.16565245149264798,
+        "alpha_fast": 0.5636242573626297,
+        "alpha_outer": 0.6105007711380048,
+        "var_R_int_direct": 0.004080575425177813,
+        "schur_vs_direct_err": 2.4272640286593372e-09
+      },
+      "flag2_spatial_gershgorin": {
+        "raw_stride_b1": 0.7508684324140216,
+        "tared_stride_b1": 0.45882415109536506,
+        "raw_stride_b2": 0.37301227089733224,
+        "tared_stride_b2": 0.07160046824241305,
+        "b1_reduction_factor": 1.6365059045419692,
+        "b2_reduction_factor": 5.209634518512488
+      },
+      "flag3_temporal_transfer": {
+        "raw_C0": 0.001619594870135188,
+        "raw_C1": 0.0014141928404569626,
+        "raw_m_eff_tau1": 0.13561710024036444,
+        "tared_C0": 7.446849485859275e-05,
+        "tared_C1": 4.054052260471508e-05,
+        "tared_m_eff_tau1": 0.6080741161101743
+      }
+    },
+    {
+      "L": 8,
+      "beta": 5.7,
+      "n_meas": 14,
+      "means": {
+        "P_fast_s0": 0.5716518759727478,
+        "P_mid_s2": 0.31329700350761414,
+        "P_outer_s4": 0.03533308207988739
+      },
+      "schur_variance_stripping": {
+        "D_raw": 0.0246791522949934,
+        "D_outer_tared": 0.007876416734969003,
+        "S_phys_intrinsic": 0.004040028573265345,
+        "intrinsic_fraction": 0.1637020804026942,
+        "outer_removed_fraction": 0.680847354851533,
+        "fast_uv_removed_fraction": 0.15545056474577276,
+        "alpha_fast": 0.5552545037554582,
+        "alpha_outer": 0.6184273427245427,
+        "var_R_int_direct": 0.004040009807795286,
+        "schur_vs_direct_err": 1.8765470058933198e-08
+      },
+      "flag2_spatial_gershgorin": {
+        "raw_stride_b1": 0.6748047740302704,
+        "tared_stride_b1": 0.37532643036334745,
+        "raw_stride_b2": 0.24802378188399005,
+        "tared_stride_b2": 0.08191282372169659,
+        "b1_reduction_factor": 1.7979143471910646,
+        "b2_reduction_factor": 3.027899303369943
+      },
+      "flag3_temporal_transfer": {
+        "raw_C0": 0.0010736309923231602,
+        "raw_C1": 0.0009850275237113237,
+        "raw_m_eff_tau1": 0.08613204982807625,
+        "tared_C0": 6.70660738251172e-05,
+        "tared_C1": 5.805048203910701e-05,
+        "tared_m_eff_tau1": 0.14436529796266795
+      }
+    },
+    {
+      "L": 10,
+      "beta": 5.7,
+      "n_meas": 10,
+      "means": {
+        "P_fast_s0": 0.5759670734405518,
+        "P_mid_s2": 0.34206366539001465,
+        "P_outer_s4": 0.08859510719776154
+      },
+      "schur_variance_stripping": {
+        "D_raw": 0.02541666477918625,
+        "D_outer_tared": 0.006940796087590614,
+        "S_phys_intrinsic": 0.0035996347499966186,
+        "intrinsic_fraction": 0.14162498428764603,
+        "outer_removed_fraction": 0.7269194779137802,
+        "fast_uv_removed_fraction": 0.13145553779857375,
+        "alpha_fast": 0.529501346576803,
+        "alpha_outer": 0.608014161564577,
+        "var_R_int_direct": 0.003599624615162611,
+        "schur_vs_direct_err": 1.013483400761489e-08
+      },
+      "flag2_spatial_gershgorin": {
+        "raw_stride_b1": 0.9635661085424113,
+        "tared_stride_b1": 0.39349143805379855,
+        "raw_stride_b2": 0.39866110674987476,
+        "tared_stride_b2": 0.09743408022628323,
+        "b1_reduction_factor": 2.4487600373420872,
+        "b2_reduction_factor": 4.091598194635949
+      },
+      "flag3_temporal_transfer": {
+        "raw_C0": 0.0015928299399092793,
+        "raw_C1": 0.0015557637671008706,
+        "raw_m_eff_tau1": 0.023545677020100866,
+        "tared_C0": 4.4667864131042734e-05,
+        "tared_C1": 3.9810638554627076e-05,
+        "tared_m_eff_tau1": 0.11512014288786312
+      }
+    },
+    {
+      "L": 8,
+      "beta": 6.0,
+      "n_meas": 14,
+      "means": {
+        "P_fast_s0": 0.5988709926605225,
+        "P_mid_s2": 0.344889372587204,
+        "P_outer_s4": 0.0722193494439125
+      },
+      "schur_variance_stripping": {
+        "D_raw": 0.024597611278295517,
+        "D_outer_tared": 0.007366329541660364,
+        "S_phys_intrinsic": 0.003999128711256091,
+        "intrinsic_fraction": 0.16258199489414848,
+        "outer_removed_fraction": 0.7005266300732105,
+        "fast_uv_removed_fraction": 0.13689137503264107,
+        "alpha_fast": 0.546633154781691,
+        "alpha_outer": 0.6065822168845377,
+        "var_R_int_direct": 0.00399911729618907,
+        "schur_vs_direct_err": 1.1415067020965897e-08
+      },
+      "flag2_spatial_gershgorin": {
+        "raw_stride_b1": 0.8262579320615178,
+        "tared_stride_b1": 0.398109117226878,
+        "raw_stride_b2": 0.3601537060661723,
+        "tared_stride_b2": 0.11131678860272991,
+        "b1_reduction_factor": 2.0754559398614387,
+        "b2_reduction_factor": 3.235394324494014
+      },
+      "flag3_temporal_transfer": {
+        "raw_C0": 0.00159785570576787,
+        "raw_C1": 0.0015364927239716053,
+        "raw_m_eff_tau1": 0.03916017938001897,
+        "tared_C0": 6.88319414621219e-05,
+        "tared_C1": 5.8143021306023e-05,
+        "tared_m_eff_tau1": 0.16876204281085383
+      }
+    }
+  ],
+  "sha256": "3206fd21c8b86f6c29fc31c40e8fb1ee59f516d0e335bae435cafe69a7a385af"
+}

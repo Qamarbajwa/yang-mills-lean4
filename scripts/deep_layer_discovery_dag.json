@@ -269,6 +269,31 @@
       ],
       "evidence": "Native4DMilestoneF54StrideStoutUniformVolumeAndDiffusionBridge.lean (.olean verified) + scripts/probe_594_layer4_stride_stout_uniform_L6_L8_L10_scaling_gpu_receipt.json (sha256=9f4964b1ed323c59...) | Confirmed uniform-in-L contraction across L=6,8,10 (M=3,4,5, no antipodal collapse) for b=2 inside safe cone 8*rho*s < b^2 (0.52-0.75 < 1); confirmed exact over-smearing No-Go breach at s=6 (1.30-1.41 > 1 on all L)",
       "completed_utc": "2026-12-14T01:47:37.439110+00:00"
+    },
+    {
+      "id": "L4-LEAF-05",
+      "depth": 4,
+      "parent": "L1-FLAG2",
+      "priority": 100,
+      "title": "Tier-2 Attack: PSR J0435+3233 3-Scale Hierarchical Triple Schur TARE Uniform-in-L Contraction & Over-Taring No-Go",
+      "status": "PARTIAL_DISCOVERY",
+      "hypothesis_to_test": "Test whether 3-scale hierarchical Schur TARE (stripping slow s=4 outer drift and fast s=0 UV jitter from mid-scale s=2 spatial stout plaquettes) forces uniform-in-L spatial Gershgorin contraction kappa_tared(b)/S_phys < 1 across L=6,8,10 (beta=5.7) and beta=6.0 while preserving positive intrinsic stiffness S_phys > 0 and temporal m_eff(tau=1) > 0, and formalize the conditional Tier-2 FLAG2/FLAG3 reduction plus the over-taring collinearity No-Go.",
+      "short_slug": "Tier2HierarchicalSchurAttackBridge",
+      "probe_slug": "tier2_hierarchical_triple_tare_attack_gpu",
+      "requires_seams": [
+        "spatial_delta_t_zero_os3_preservation",
+        "conditional_block_gershgorin_engine",
+        "uniform_L_stride_stout_diffusion_cone"
+      ],
+      "provides_seams": [
+        "hierarchical_triple_tare_uniform_L_contraction",
+        "conditional_tier2_two_inequality_reduction"
+      ],
+      "refutes_seams": [
+        "over_taring_collinear_signal_cancellation"
+      ],
+      "evidence": "Native4DMilestoneF60Tier2HierarchicalSchurAttackBridge.lean (.olean verified, 4751 jobs) + scripts/probe_599_tier2_hierarchical_triple_tare_attack_receipt.json (sha256=3206fd21c8b86f6c...) | Tared Gershgorin drops from 0.964 -> 0.393 at b=1 (L=10, beta=5.7) and < 0.111 at b=2 across all L=6,8,10 and beta=6.0; S_phys/D steady at 14.2%-16.5%; formalizes exact 2-inequality Tier-2 reduction + over-taring No-Go while preserving WitnessBoundSUN3Tier2HorizonLock true false false",
+      "completed_utc": "2026-12-14T02:14:00.000000+00:00"
     }
   ],
   "synthesis_bridges": [
