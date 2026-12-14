@@ -1,0 +1,159 @@
+{
+  "probe": "Probe_589_Phase2_Sprint2C_Weyl_BakryEmery_Hessian_And_Matched_Spatial_RG_GPU",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 62.46,
+  "haar_beta0_hessian": {
+    "lam_min_weyl_global_min": 1.800751,
+    "lam_min_weyl_mean": 2.306138,
+    "lam_min_weyl_median": 2.021763,
+    "lam_min_total_beta1_global_min": 1.716591,
+    "weyl_delta_sq_mean": 15.057245,
+    "cartan_valley_P_lt_005": 0.0
+  },
+  "beta_5.70_L8": {
+    "L": 8,
+    "beta": 5.7,
+    "bare_hessian": {
+      "lam_min_weyl_global_min": 1.800354,
+      "lam_min_weyl_mean": 3.5605,
+      "lam_min_total_beta1_global_min": 1.714539,
+      "weyl_delta_sq_mean": 6.4415,
+      "cartan_valley_P_lt_005": 0.009391
+    },
+    "spatial_rg": {
+      "k_4": {
+        "C0": 8.814759348751977e-05,
+        "C1": 7.811277464497834e-05,
+        "C2": 7.616799848619848e-05,
+        "H2_norm": 0.07880843436765207,
+        "os3_positive": true,
+        "m_eff_0_1": 0.12085899700561639,
+        "hessian": {
+          "lam_min_weyl_global_min": 1.856104,
+          "lam_min_weyl_mean": 44.0851,
+          "lam_min_total_beta1_global_min": 1.786647,
+          "weyl_delta_sq_mean": 0.0546,
+          "cartan_valley_P_lt_005": 0.905452
+        }
+      },
+      "k_8": {
+        "C0": 1.9759556380449794e-05,
+        "C1": 1.606996556802187e-05,
+        "C2": 1.5723033357062377e-05,
+        "H2_norm": 0.13395759650742226,
+        "os3_positive": true,
+        "m_eff_0_1": 0.20668520456313721,
+        "hessian": {
+          "lam_min_weyl_global_min": 2.138366,
+          "lam_min_weyl_mean": 99.6162,
+          "lam_min_total_beta1_global_min": 2.21308,
+          "weyl_delta_sq_mean": 0.0069,
+          "cartan_valley_P_lt_005": 0.988843
+        }
+      },
+      "k_12": {
+        "C0": 6.749078693246702e-06,
+        "C1": 4.898091901850421e-06,
+        "C2": 4.725918643089244e-06,
+        "H2_norm": 0.16980197225213642,
+        "os3_positive": true,
+        "m_eff_0_1": 0.32056028418741633,
+        "hessian": {
+          "lam_min_weyl_global_min": 3.199385,
+          "lam_min_weyl_mean": 160.3141,
+          "lam_min_total_beta1_global_min": 3.331945,
+          "weyl_delta_sq_mean": 0.0013,
+          "cartan_valley_P_lt_005": 0.998128
+        }
+      }
+    },
+    "ctrl_4d": {
+      "C0": 0.0003495916898828,
+      "C1": 0.00033655899460427463,
+      "C2": 0.00032325024949386716,
+      "H2_norm": -0.002179397876270587,
+      "os3_positive": false,
+      "m_eff_0_1": 0.03799242113333236
+    }
+  },
+  "beta_5.85_L10": {
+    "L": 10,
+    "beta": 5.85,
+    "bare_hessian": {
+      "lam_min_weyl_global_min": 1.800293,
+      "lam_min_weyl_mean": 3.6861,
+      "lam_min_total_beta1_global_min": 1.714813,
+      "weyl_delta_sq_mean": 5.9393,
+      "cartan_valley_P_lt_005": 0.010433
+    },
+    "spatial_rg": {
+      "k_4": {
+        "C0": 0.00012178620818303898,
+        "C1": 0.00011820013605756685,
+        "C2": 0.00011784059461206198,
+        "H2_norm": 0.025624626566502252,
+        "os3_positive": true,
+        "m_eff_0_1": 0.02988785950545778,
+        "hessian": {
+          "lam_min_weyl_global_min": 1.838123,
+          "lam_min_weyl_mean": 50.1638,
+          "lam_min_total_beta1_global_min": 1.768144,
+          "weyl_delta_sq_mean": 0.0387,
+          "cartan_valley_P_lt_005": 0.93134
+        }
+      },
+      "k_8": {
+        "C0": 2.810649311868474e-05,
+        "C1": 2.679245881154202e-05,
+        "C2": 2.664190651557874e-05,
+        "H2_norm": 0.039160169064664185,
+        "os3_positive": true,
+        "m_eff_0_1": 0.047880161195174444,
+        "hessian": {
+          "lam_min_weyl_global_min": 2.03905,
+          "lam_min_weyl_mean": 114.5727,
+          "lam_min_total_beta1_global_min": 2.101087,
+          "weyl_delta_sq_mean": 0.0047,
+          "cartan_valley_P_lt_005": 0.992074
+        }
+      },
+      "k_12": {
+        "C0": 9.314614544564392e-06,
+        "C1": 8.63635796122253e-06,
+        "C2": 8.573153536417522e-06,
+        "H2_norm": 0.06003668034319862,
+        "os3_positive": true,
+        "m_eff_0_1": 0.07560366143804992,
+        "hessian": {
+          "lam_min_weyl_global_min": 3.234791,
+          "lam_min_weyl_mean": 182.8891,
+          "lam_min_total_beta1_global_min": 3.405277,
+          "weyl_delta_sq_mean": 0.0007,
+          "cartan_valley_P_lt_005": 0.998714
+        }
+      }
+    },
+    "ctrl_4d": {
+      "C0": 0.00046437859418801963,
+      "C1": 0.000460708950413391,
+      "C2": 0.0004582628607749939,
+      "H2_norm": 0.0025723625202669614,
+      "os3_positive": true,
+      "m_eff_0_1": 0.007933655672243889
+    }
+  },
+  "gates": {
+    "haar_weyl_hessian_ge_1p50_exact_f48_floor": true,
+    "beta570_bare_weyl_hessian_ge_1p50_exact_f48_floor": true,
+    "beta585_bare_weyl_hessian_ge_1p50_exact_f48_floor": true,
+    "total_cartan_hessian_at_beta1_ge_0p50_exact_f48_floor": true,
+    "beta570_all_spatial_rg_depths_preserve_os3": true,
+    "beta585_all_spatial_rg_depths_preserve_os3": true,
+    "control_4d_isotropic_flow_breaks_os3_both_betas": false,
+    "variational_0pp_gap_monotone_descent_observed": false
+  },
+  "all_gates_pass": false,
+  "sha256": "faf0a68d4737ceef3ca54f18ba779976ab4622b5b6170b0790b507fdad03878a"
+}
