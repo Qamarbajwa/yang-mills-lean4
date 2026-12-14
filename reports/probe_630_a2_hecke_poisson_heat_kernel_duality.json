@@ -1,0 +1,124 @@
+{
+  "probe_id": "Probe_630",
+  "title": "0-RNG SU(3) Hecke-Poisson A2 S-Dual Heat-Kernel Duality & Calc Gap A Boundary Delta",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "rng_calls": 0,
+  "max_rel_err_vs_5050_irreps": 4.422583236072326e-16,
+  "all_duality_checks_below_1e_14": true,
+  "beta_crit_45irrep_f83b": 8.7982,
+  "beta_crit_91irrep_f85": 8.7979,
+  "beta_crit_a2_s_dual_exact": 8.7979,
+  "delta_beta_crit_s_dual_vs_8_7979": 0.0,
+  "delta_beta_crit_45_to_a2_s_dual": -0.0003,
+  "calc_gap_a_remaining_window": "(1.5, 8.7979]",
+  "duality_checks": [
+    {
+      "t": 0.15,
+      "n_irreps_direct": 5050,
+      "k_dual_shell": 3,
+      "z_hk_direct": 12487.906434406543,
+      "z_hk_s_dual": 12487.906434406541,
+      "rel_err": 1.4566007625859503e-16
+    },
+    {
+      "t": 0.5,
+      "n_irreps_direct": 5050,
+      "k_dual_shell": 3,
+      "z_hk_direct": 143.54158044457552,
+      "z_hk_s_dual": 143.54158044457554,
+      "rel_err": 1.9800331961217496e-16
+    },
+    {
+      "t": 1.0,
+      "n_irreps_direct": 5050,
+      "k_dual_shell": 3,
+      "z_hk_direct": 14.791253556793713,
+      "z_hk_s_dual": 14.791253556793713,
+      "rel_err": 0.0
+    },
+    {
+      "t": 2.5,
+      "n_irreps_direct": 5050,
+      "k_dual_shell": 3,
+      "z_hk_direct": 1.6956284508439183,
+      "z_hk_s_dual": 1.695628450843918,
+      "rel_err": 2.619024289366213e-16
+    },
+    {
+      "t": 6.283185,
+      "n_irreps_direct": 5050,
+      "k_dual_shell": 3,
+      "z_hk_direct": 1.0041398570588713,
+      "z_hk_s_dual": 1.0041398570588709,
+      "rel_err": 4.422583236072326e-16
+    }
+  ],
+  "beta_ladder_comparison": [
+    {
+      "beta": 5.5,
+      "t_hk_matched": 0.707883,
+      "z_hk_s_dual": 43.984004,
+      "z_hk_91irrep": 43.984004,
+      "s_dual_missing_irrep_fraction": 1.429679590469905e-13
+    },
+    {
+      "beta": 6.0,
+      "t_hk_matched": 0.646118,
+      "z_hk_s_dual": 59.575617,
+      "z_hk_91irrep": 59.575617,
+      "s_dual_missing_irrep_fraction": 3.3359084567207895e-12
+    },
+    {
+      "beta": 7.0,
+      "t_hk_matched": 0.545325,
+      "z_hk_s_dual": 106.150085,
+      "z_hk_91irrep": 106.150085,
+      "s_dual_missing_irrep_fraction": 5.327771688832876e-10
+    },
+    {
+      "beta": 8.0,
+      "t_hk_matched": 0.46806,
+      "z_hk_s_dual": 181.042183,
+      "z_hk_91irrep": 181.042179,
+      "s_dual_missing_irrep_fraction": 2.4165421800940406e-08
+    },
+    {
+      "beta": 8.7979,
+      "t_hk_matched": 0.419036,
+      "z_hk_s_dual": 268.341891,
+      "z_hk_91irrep": 268.341822,
+      "s_dual_missing_irrep_fraction": 2.603353550658692e-07
+    },
+    {
+      "beta": 9.5,
+      "t_hk_matched": 0.383046,
+      "z_hk_s_dual": 370.731816,
+      "z_hk_91irrep": 370.731277,
+      "s_dual_missing_irrep_fraction": 1.4522008285605275e-06
+    },
+    {
+      "beta": 10.5,
+      "t_hk_matched": 0.340754,
+      "z_hk_s_dual": 567.458042,
+      "z_hk_91irrep": 567.452039,
+      "s_dual_missing_irrep_fraction": 1.0579881774548042e-05
+    },
+    {
+      "beta": 11.7432,
+      "t_hk_matched": 0.299205,
+      "z_hk_s_dual": 915.749366,
+      "z_hk_91irrep": 915.68409,
+      "s_dual_missing_irrep_fraction": 7.128200216761808e-05
+    },
+    {
+      "beta": 12.0,
+      "t_hk_matched": 0.291819,
+      "z_hk_s_dual": 1004.59805,
+      "z_hk_91irrep": 1004.498054,
+      "s_dual_missing_irrep_fraction": 9.953780536393166e-05
+    }
+  ],
+  "elapsed_seconds": 0.2801,
+  "sha256": "90d73cda2bd6fa3110ead3970bc231f6c8b415fbd0c10e62f48d2c542eb3788c"
+}
