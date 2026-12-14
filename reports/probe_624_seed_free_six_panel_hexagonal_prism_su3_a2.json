@@ -1,0 +1,54 @@
+{
+  "probe_id": "YM Phase-18 Probe 624 (6-Panel SU(3) A_2 Hexagonal Prism)",
+  "title": "Seed-Free Verification of 6-Panel Hexagonal Prism, A_2 Root Hexagon (Spread 3/4), and Closed-Cell Bianchi Excess",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool",
+  "rng_calls": 0,
+  "elapsed_seconds": 0.07313549998798408,
+  "status": "PASS",
+  "a2_root_hexagon": {
+    "num_roots": 6,
+    "all_radii_eq_1": true,
+    "all_edges_eq_1": true,
+    "adjacent_root_spread_exact_Q": "3/4",
+    "honeycomb_neighbor_dist": 1.7320508075688772
+  },
+  "six_panel_hexagonal_prism": {
+    "vertices": 12,
+    "edges": 18,
+    "faces": 8,
+    "euler_chi": 2
+  },
+  "bianchi_closed_6panel_rows": [
+    {
+      "beta": 2.0,
+      "log_z1p_per_plaq": -1.876936100083153,
+      "log_z6panel_closed_per_plaq": -1.8769225131556466,
+      "bianchi_binding_excess_per_plaq": 1.3586927506340865e-05
+    },
+    {
+      "beta": 4.0,
+      "log_z1p_per_plaq": -3.4700815932147324,
+      "log_z6panel_closed_per_plaq": -3.468651664379897,
+      "bianchi_binding_excess_per_plaq": 0.0014299288348353183
+    },
+    {
+      "beta": 6.0,
+      "log_z1p_per_plaq": -4.764109908403078,
+      "log_z6panel_closed_per_plaq": -4.7476109764919086,
+      "bianchi_binding_excess_per_plaq": 0.01649893191116843
+    },
+    {
+      "beta": 8.8,
+      "log_z1p_per_plaq": -6.156848005861999,
+      "log_z6panel_closed_per_plaq": -6.068539425618592,
+      "bianchi_binding_excess_per_plaq": 0.08830858024340671
+    }
+  ],
+  "tier2_epistemic_lock": {
+    "flag1a_gauge_invariance": true,
+    "flag2_uniform_L_crossover_mass_gap": false,
+    "flag3_continuum_os_mass_gap": false
+  },
+  "sha256": "e49a91fcad98b033aed3365a068a7f83cdc1fc426abc0050c53225be6b1d7ac1"
+}
