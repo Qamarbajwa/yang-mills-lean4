@@ -1,0 +1,104 @@
+{
+  "probe_id": "probe_586_stage3_rh_weil_krein_gue_and_berry_keating_audit",
+  "stage": "Stage 3 \u2014 Riemann Hypothesis Missing Sign & Function Dissection",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "timestamp_utc": "2026-12-14T00:14:14.738835+00:00",
+  "elapsed_seconds": 0.008,
+  "epistemic_lock": {
+    "tier": "Tier 1A",
+    "NO_RH_PROOF": true
+  },
+  "test_3a_weil_krein_sign_flip": {
+    "basis_dim": 12,
+    "n_riemann_zeros": 30,
+    "delta_scan": {
+      "delta_0.00": {
+        "delta": 0.0,
+        "lambda_min": -2.5814433451052738e-21,
+        "lambda_max": 2.0631737124190364e-05,
+        "n_negative_eigs": 0,
+        "krein_buckled": false
+      },
+      "delta_0.02": {
+        "delta": 0.02,
+        "lambda_min": -5.564767431163243e-09,
+        "lambda_max": 2.061972450168716e-05,
+        "n_negative_eigs": 2,
+        "krein_buckled": true
+      },
+      "delta_0.05": {
+        "delta": 0.05,
+        "lambda_min": -3.4861412829003265e-08,
+        "lambda_max": 2.055665802182198e-05,
+        "n_negative_eigs": 2,
+        "krein_buckled": true
+      },
+      "delta_0.10": {
+        "delta": 0.1,
+        "lambda_min": -1.405943460611806e-07,
+        "lambda_max": 2.0331421104681953e-05,
+        "n_negative_eigs": 2,
+        "krein_buckled": true
+      },
+      "delta_0.20": {
+        "delta": 0.2,
+        "lambda_min": -5.79905647119597e-07,
+        "lambda_max": 1.9430711105347036e-05,
+        "n_negative_eigs": 2,
+        "krein_buckled": true
+      }
+    },
+    "tiny_delta_0_02_horizon_scan": {
+      "logX_0.5": {
+        "X_approx": 1.65,
+        "lambda_min": -2.4525575105803393e-10,
+        "relative_negativity": -1.2123350165755948e-05
+      },
+      "logX_1.0": {
+        "X_approx": 2.72,
+        "lambda_min": -7.291354406121337e-10,
+        "relative_negativity": -4.001631372987381e-05
+      },
+      "logX_2.0": {
+        "X_approx": 7.39,
+        "lambda_min": -3.6413801205653347e-09,
+        "relative_negativity": -0.00018890942507742236
+      },
+      "logX_4.0": {
+        "X_approx": 54.6,
+        "lambda_min": -1.4086846227894371e-08,
+        "relative_negativity": -0.0007305357734668906
+      }
+    }
+  },
+  "test_3b_gue_zero_repulsion": {
+    "n_spacings": 49,
+    "min_unfolded_spacing": 0.388,
+    "spacing_variance_actual": 0.1116,
+    "spacing_variance_poisson": 1.0,
+    "spacing_variance_gue_theory": 0.178,
+    "frac_s_lt_0_25_actual": 0.0,
+    "frac_s_lt_0_25_poisson": 0.2212,
+    "frac_s_lt_0_25_gue_theory": 0.0169,
+    "frac_s_lt_0_40_actual": 0.0204,
+    "strong_gue_repulsion_verified": true
+  },
+  "test_3c_berry_keating_xp": {
+    "grid_N": 128,
+    "hermitian_error": 0.0,
+    "all_eigenvalues_strictly_real": true,
+    "xp_spectral_picket_fence_variance": 0.0,
+    "xp_central_diff_fermion_doubled_variance": 1.086208,
+    "riemann_zero_spacing_variance_target": 0.178,
+    "obstruction_exposed": "Spectral Hermitian xp guarantees real eigenvalues (0 Krein negative signs) but produces a rigid picket-fence spectrum (var = 0.0), while finite-difference xp suffers Nielsen-Ninomiya fermion doubling (var ~ 1.09) \u2014 neither produces prime-encoded GUE chaos (var ~ 0.178)."
+  },
+  "gates": {
+    "test_3a_online_weil_matrix_strictly_psd": true,
+    "test_3a_offline_zero_triggers_krein_negative_eig": true,
+    "test_3b_real_riemann_zeros_obey_gue_repulsion": true,
+    "test_3c_berry_keating_xp_real_but_lacks_prime_chaos": true
+  },
+  "all_gates_pass": true,
+  "sha256": "cf3a9e880d9ee259fbbe076c38e46923bd7d463fb1be0fc525a8daf1c51e166e"
+}

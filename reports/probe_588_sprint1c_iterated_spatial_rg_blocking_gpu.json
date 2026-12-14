@@ -1,0 +1,114 @@
+{
+  "probe_id": "probe_588_sprint1c_iterated_spatial_rg_blocking_gpu",
+  "sprint": "Sprint 1C \u2014 Gate H2.2 Iterated Multi-Step Spatial Delta_t = 0 RG Blocking",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "timestamp_utc": "2026-12-14T00:33:05.877667+00:00",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 388.224,
+  "epistemic_lock": {
+    "tier": "Tier 1A",
+    "WitnessBoundSUN3Tier2HorizonLock": [
+      true,
+      false,
+      false
+    ]
+  },
+  "volumes": {
+    "beta_5.70_L8": {
+      "L": 8,
+      "beta": 5.7,
+      "a_fm": 0.171,
+      "L_phys_fm": 1.368,
+      "R_probe": 4,
+      "R_phys_fm": 0.684,
+      "spatial_rg_depths": {
+        "spatial_k_0": {
+          "H2_norm": 0.083631,
+          "os3_positive": true,
+          "m_eff_0_1": 1.1561,
+          "weyl_theta_R": 0.99941,
+          "cartan_valley_P_lt_005": 0.000285
+        },
+        "spatial_k_4": {
+          "H2_norm": 0.134749,
+          "os3_positive": true,
+          "m_eff_0_1": 0.6268,
+          "weyl_theta_R": 0.92256,
+          "cartan_valley_P_lt_005": 0.000554
+        },
+        "spatial_k_8": {
+          "H2_norm": 0.172468,
+          "os3_positive": true,
+          "m_eff_0_1": 0.5276,
+          "weyl_theta_R": 0.66573,
+          "cartan_valley_P_lt_005": 0.002843
+        },
+        "spatial_k_12": {
+          "H2_norm": 0.180747,
+          "os3_positive": true,
+          "m_eff_0_1": 0.4953,
+          "weyl_theta_R": 0.41822,
+          "cartan_valley_P_lt_005": 0.0109
+        }
+      },
+      "control_4d_isotropic_k4": {
+        "H2_norm": -0.01835,
+        "os3_positive": false,
+        "m_eff_0_1": 0.2248
+      }
+    },
+    "beta_6.00_L10": {
+      "L": 10,
+      "beta": 6.0,
+      "a_fm": 0.093,
+      "L_phys_fm": 0.93,
+      "R_probe": 5,
+      "R_phys_fm": 0.465,
+      "spatial_rg_depths": {
+        "spatial_k_0": {
+          "H2_norm": -0.004202,
+          "os3_positive": false,
+          "m_eff_0_1": 1.7914,
+          "weyl_theta_R": 1.00023,
+          "cartan_valley_P_lt_005": 0.00025
+        },
+        "spatial_k_4": {
+          "H2_norm": 0.047384,
+          "os3_positive": true,
+          "m_eff_0_1": 1.402,
+          "weyl_theta_R": 0.92929,
+          "cartan_valley_P_lt_005": 0.000611
+        },
+        "spatial_k_8": {
+          "H2_norm": 0.035627,
+          "os3_positive": true,
+          "m_eff_0_1": 0.9409,
+          "weyl_theta_R": 0.68001,
+          "cartan_valley_P_lt_005": 0.00225
+        },
+        "spatial_k_12": {
+          "H2_norm": 0.02558,
+          "os3_positive": true,
+          "m_eff_0_1": 0.7696,
+          "weyl_theta_R": 0.41861,
+          "cartan_valley_P_lt_005": 0.007997
+        }
+      },
+      "control_4d_isotropic_k4": {
+        "H2_norm": -0.116867,
+        "os3_positive": false,
+        "m_eff_0_1": 0.4408
+      }
+    }
+  },
+  "gates": {
+    "beta570_all_spatial_rg_depths_preserve_os3": true,
+    "beta600_all_spatial_rg_depths_preserve_os3": false,
+    "beta570_0pp_gap_survives_across_all_spatial_depths": true,
+    "control_4d_isotropic_flow_breaks_os3": true
+  },
+  "all_gates_pass": false,
+  "sha256": "cd817881e0c97300217d916a198e85a29e7238419b5ede7bb49425e0e49c6aa2"
+}

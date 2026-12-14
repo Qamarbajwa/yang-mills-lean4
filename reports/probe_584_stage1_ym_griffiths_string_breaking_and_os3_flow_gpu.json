@@ -1,0 +1,117 @@
+{
+  "probe_id": "probe_584_stage1_ym_griffiths_string_breaking_and_os3_flow_gpu",
+  "stage": "Stage 1 \u2014 4D Yang-Mills Missing Sign & Function Dissection",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "timestamp_utc": "2026-12-14T00:12:55.514287+00:00",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 135.261,
+  "epistemic_lock": {
+    "tier": "Tier 1A",
+    "WitnessBoundSUN3Tier2HorizonLock": [
+      true,
+      false,
+      false
+    ]
+  },
+  "test_1a_griffiths_sign_failure": {
+    "n_haar_samples": 120000,
+    "su3_z3_frustrated_cov_chi1_chi2": -0.045939,
+    "su3_noncenter_diag_m1m1p1_cov": -0.033129,
+    "ferromagnetic_ising_cov_positive_control": 0.001341,
+    "griffiths_sign_violated_in_su3": true,
+    "physical_meaning": "In SU(3), positive Boltzmann couplings beta_1, beta_2 > 0 produce NEGATIVE correlation Cov(chi_3(U S1), chi_3(U S2)) < 0 \u2014 breaking Griffiths monotonicity."
+  },
+  "test_1b_fund_vs_adj_loops_beta570": {
+    "by_R": {
+      "1": {
+        "fund_chi3": 0.97457,
+        "adj_chi8": 0.94399,
+        "weyl_theta": 0.00048
+      },
+      "2": {
+        "fund_chi3": 0.76283,
+        "adj_chi8": 0.54867,
+        "weyl_theta": 0.09747
+      },
+      "3": {
+        "fund_chi3": 0.42254,
+        "adj_chi8": 0.15066,
+        "weyl_theta": 0.60622
+      },
+      "4": {
+        "fund_chi3": 0.18723,
+        "adj_chi8": 0.02584,
+        "weyl_theta": 0.92102
+      }
+    },
+    "casimir_scaling_ratio_R1_expected_2_25": 2.2377
+  },
+  "test_1c_os3_hankel_comparison": {
+    "bare_0pp": {
+      "C_tau_0_to_4": [
+        5.217e-05,
+        1.51e-06,
+        -2e-08,
+        -1.36e-06,
+        4.5e-06
+      ],
+      "hankel_H2_C0C2_minus_C1sq": -0.0,
+      "hankel_normalized": -0.001149,
+      "m_eff_0_to_1": 3.5422,
+      "m_eff_1_to_2": null,
+      "os3_hankel_positive": false
+    },
+    "spatial_only_DeltaT_eq_0_APE": {
+      "C_tau_0_to_4": [
+        5.46e-06,
+        1.46e-06,
+        7.8e-07,
+        9.9e-07,
+        1.06e-06
+      ],
+      "hankel_H2_C0C2_minus_C1sq": 0.0,
+      "hankel_normalized": 0.071527,
+      "m_eff_0_to_1": 1.319,
+      "m_eff_1_to_2": 0.6257,
+      "os3_hankel_positive": true
+    },
+    "isotropic_4D_APE_flow": {
+      "C_tau_0_to_4": [
+        8.48e-06,
+        5.56e-06,
+        3.25e-06,
+        2.52e-06,
+        2.3e-06
+      ],
+      "hankel_H2_C0C2_minus_C1sq": -0.0,
+      "hankel_normalized": -0.046718,
+      "m_eff_0_to_1": 0.4218,
+      "m_eff_1_to_2": 0.5367,
+      "os3_hankel_positive": false
+    },
+    "three_slice_temporal_bleed_F29": {
+      "C_tau_0_to_4": [
+        2.87e-06,
+        2.26e-06,
+        1.31e-06,
+        9.9e-07,
+        9.9e-07
+      ],
+      "hankel_H2_C0C2_minus_C1sq": -0.0,
+      "hankel_normalized": -0.161565,
+      "m_eff_0_to_1": 0.2403,
+      "m_eff_1_to_2": 0.543,
+      "os3_hankel_positive": false
+    }
+  },
+  "gates": {
+    "test_1a_griffiths_sign_violated_in_su3": true,
+    "test_1b_adj_decays_faster_than_fund_and_0pp_gap_positive": true,
+    "test_1c_spatial_only_preserves_os3_hankel_positive": true,
+    "test_1c_temporal_bleeding_breaks_os3_hankel_negative": true
+  },
+  "all_gates_pass": true,
+  "sha256": "9ee01b0aa2e9a6eb001fd248a05d3fba667bec4cc0e2126573a0f9c664ef39ea"
+}

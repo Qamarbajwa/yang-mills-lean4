@@ -1,0 +1,101 @@
+{
+  "probe_id": "probe_587_stage4_hodge_non_cm_sign_and_bsd_rank0_to_3_audit",
+  "stage": "Stage 4 \u2014 Hodge & BSD Missing Sign & Function Dissection",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "timestamp_utc": "2026-12-14T00:14:15.863824+00:00",
+  "elapsed_seconds": 0.91,
+  "epistemic_lock": {
+    "tier": "Tier 1A",
+    "HODGE_MILLENNIUM_001": "STRICTLY OPEN",
+    "BSD_RANK_GE_2": "STRICTLY OPEN"
+  },
+  "test_4a_hodge_non_cm": {
+    "cohomology_dim": 70,
+    "signature_plus_minus": [
+      35,
+      35
+    ],
+    "Q_cm_cycle": 288.0,
+    "Q_non_cm_hodge_class": 288.0,
+    "Q_anti_self_dual": -288.0,
+    "Q_cross_cm_vs_non_cm": 0.0,
+    "arakelov_seesaw_floor": 65.305556,
+    "sign_indistinguishable_between_cm_and_non_cm": true,
+    "obstruction_exposed": "Both CM algebraic cycles and orthogonal non-CM rational (2,2)-classes satisfy Q > 0 with identical Hodge-Riemann bilinear sign; linear sign invariants alone cannot construct algebraic subvarieties for non-CM Mumford 4-folds."
+  },
+  "test_4b_bsd_edsac2": {
+    "max_prime": 4000,
+    "curves": {
+      "11a1": {
+        "true_rank": 0,
+        "root_number_w": 1,
+        "parity_lock_(-1)^r_eq_w": true,
+        "euler_product_at_X": {
+          "100": 6.4235,
+          "300": 5.9567,
+          "1000": 5.797,
+          "2500": 6.1164,
+          "4000": 6.9467
+        },
+        "P_at_4000": 6.9467,
+        "edsac2_fitted_loglog_slope": 0.06,
+        "heegner_status": "Rank 0: L(E,1) != 0 (Gross-Zagier/Kolyvagin PROVED)"
+      },
+      "37a1": {
+        "true_rank": 1,
+        "root_number_w": -1,
+        "parity_lock_(-1)^r_eq_w": true,
+        "euler_product_at_X": {
+          "100": 29.9672,
+          "300": 49.2053,
+          "1000": 47.858,
+          "2500": 71.9072,
+          "4000": 67.4938
+        },
+        "P_at_4000": 67.4938,
+        "edsac2_fitted_loglog_slope": 1.355,
+        "heegner_status": "Rank 1: L(E,1)=0, L'(E,1)!=0 (Heegner point non-torsion, PROVED)"
+      },
+      "389a1": {
+        "true_rank": 2,
+        "root_number_w": 1,
+        "parity_lock_(-1)^r_eq_w": true,
+        "euler_product_at_X": {
+          "100": 158.9293,
+          "300": 171.0422,
+          "1000": 308.7633,
+          "2500": 362.0576,
+          "4000": 310.8985
+        },
+        "P_at_4000": 310.8985,
+        "edsac2_fitted_loglog_slope": 1.459,
+        "heegner_status": "Rank 2: L(E,1)=L'(E,1)=0, L''(E,1)!=0 (Heegner points VANISH \u2014 BSD OPEN!)"
+      },
+      "5077a1": {
+        "true_rank": 3,
+        "root_number_w": -1,
+        "parity_lock_(-1)^r_eq_w": true,
+        "euler_product_at_X": {
+          "100": 422.7995,
+          "300": 659.6463,
+          "1000": 1873.1624,
+          "2500": 2035.6065,
+          "4000": 2511.1298
+        },
+        "P_at_4000": 2511.1298,
+        "edsac2_fitted_loglog_slope": 3.183,
+        "heegner_status": "Rank 3: ord_{s=1} L(E,s)=3 (Heegner points VANISH \u2014 BSD OPEN!)"
+      }
+    },
+    "strict_edsac2_rank_ordering_P4000": true,
+    "all_root_number_parities_match": true
+  },
+  "gates": {
+    "test_4a_hodge_70d_non_cm_sign_indistinguishable": true,
+    "test_4b_bsd_edsac2_strict_rank_0_1_2_3_ordering": true,
+    "test_4b_bsd_root_number_parity_lock_all_4_curves": true
+  },
+  "all_gates_pass": true,
+  "sha256": "698366985b79fc9921eaad5d3d5ebdc07be89899a21f1fbcd88ebaee7ec67557"
+}

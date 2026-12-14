@@ -1,0 +1,88 @@
+{
+  "probe_id": "probe_585_stage2_ns_biot_savart_sign_tao_and_l3_gpu",
+  "stage": "Stage 2 \u2014 3D Navier-Stokes Missing Sign & Function Dissection",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "timestamp_utc": "2026-12-14T00:13:44.686916+00:00",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "elapsed_seconds": 3.901,
+  "epistemic_lock": {
+    "tier": "Tier 1A",
+    "NS_CLAY_AB": "STRICTLY OPEN"
+  },
+  "test_2a_3d_pseudospectral_ns": {
+    "grid": "32^3",
+    "nu": 0.005,
+    "t_final": 2.4,
+    "l2_strictly_monotone_decreasing": true,
+    "l3_scale_critical_rises_non_monotonically": false,
+    "l3_initial": 0.64441,
+    "l3_max": 0.64441,
+    "peak_enstrophy_snapshot": {
+      "l2": 0.55088,
+      "l3": 0.58647,
+      "enstrophy": 2.28299,
+      "net_stretch": 0.57862,
+      "cancel_ratio_vs_ceil": 0.20798,
+      "pos_neg_cancel_ratio": 0.80534,
+      "frac_negative_stretch": 0.28754,
+      "align_e1_max_stretch": 0.38746,
+      "align_e2_intermediate": 0.78838,
+      "align_e3_compressing": 0.20243,
+      "t": 2.4
+    },
+    "final_snapshot": {
+      "l2": 0.55088,
+      "l3": 0.58647,
+      "enstrophy": 2.28299,
+      "net_stretch": 0.57862,
+      "cancel_ratio_vs_ceil": 0.20798,
+      "pos_neg_cancel_ratio": 0.80534,
+      "frac_negative_stretch": 0.28754,
+      "align_e1_max_stretch": 0.38746,
+      "align_e2_intermediate": 0.78838,
+      "align_e3_compressing": 0.20243,
+      "t": 2.4
+    }
+  },
+  "test_2b_tao_sign_counterfactual": {
+    "tao_sign_stripped": {
+      "sign_mode": "tao_positive",
+      "initial_energy": 2.125,
+      "max_enstrophy": 60.96,
+      "hit_high_shell_blowup_or_explosion": true,
+      "final_energy": null
+    },
+    "naive_alternating_sign_falsified": {
+      "sign_mode": "sign_alternating_gauge_equiv",
+      "initial_energy": 2.125,
+      "max_enstrophy": 8943520821209076.0,
+      "hit_high_shell_blowup_or_explosion": true,
+      "final_energy": null
+    },
+    "true_beltrami_homochiral_100pct": {
+      "homochiral_energy_fraction": 1.0,
+      "initial_energy": 2.125,
+      "max_enstrophy": 5.0,
+      "hit_high_shell_blowup_or_explosion": false,
+      "final_energy": 2.1242
+    },
+    "true_beltrami_mixed_85_15": {
+      "homochiral_energy_fraction": 0.85,
+      "initial_energy": 2.125,
+      "max_enstrophy": 13.7449,
+      "hit_high_shell_blowup_or_explosion": false,
+      "final_energy": 2.124
+    },
+    "key_discovery": "Naive (-1)^n sign alternation is gauge-equivalent (v_n = s_n u_n) to Tao positive blow-up and ALSO explodes! True 3D Biot-Savart stabilization requires ZERO homochiral self-stretching (u+ u- heterochiral coupling) plus geometric depletion."
+  },
+  "gates": {
+    "test_2a_strong_vortex_stretching_depletion_under_35pct_ceiling": true,
+    "test_2a_preferential_intermediate_eigenvector_e2_alignment": true,
+    "test_2b_tao_and_naive_alt_explode_while_homochiral_beltrami_stays_smooth": true,
+    "test_2c_l2_monotone_verified": true
+  },
+  "all_gates_pass": true,
+  "sha256": "cf661f42897dd422dcc8d2c94d488af4817505a26f8c36228bd95d2a6c49f3a7"
+}
