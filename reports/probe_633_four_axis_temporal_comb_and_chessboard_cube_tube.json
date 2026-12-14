@@ -1,0 +1,196 @@
+{
+  "probe_id": "Probe_633",
+  "title": "0-RNG Four-Axis Temporal-Comb (k=2), 3D-Cube-Tube (k=12/7), and Haar Variance Floor SDP",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "rng_calls": 0,
+  "track1_k2_temporal_comb": {
+    "legendre_margin_k3": 0.49001,
+    "opt_beta1_k3": 2.1451,
+    "legendre_margin_k2": 0.735015,
+    "opt_beta1_k2": 3.2176,
+    "legendre_ratio_k2_over_k3": 1.5,
+    "beta_crit_k3_baseline": 11.743072,
+    "beta_crit_k2": 11.059663,
+    "delta_k2_vs_k3": -0.683409,
+    "peeling_rows": [
+      {
+        "beta1": 1.0,
+        "L2": -0.469234,
+        "L3": -0.625645,
+        "L4": -0.703851,
+        "k2_limit": -0.938468,
+        "k3_F72": -0.903812
+      },
+      {
+        "beta1": 2.15,
+        "L2": -0.920695,
+        "L3": -1.227594,
+        "L4": -1.381043,
+        "k2_limit": -1.841391,
+        "k3_F72": -1.672508
+      },
+      {
+        "beta1": 3.225,
+        "L2": -1.254381,
+        "L3": -1.672508,
+        "L4": -1.881571,
+        "k2_limit": -2.508762,
+        "k3_F72": -2.171948
+      },
+      {
+        "beta1": 4.0,
+        "L2": -1.45007,
+        "L3": -1.933427,
+        "L4": -2.175106,
+        "k2_limit": -2.900141,
+        "k3_F72": -2.447611
+      }
+    ]
+  },
+  "track2_k12_7_cube_tube": {
+    "beta_crit_tube_only": 10.74035,
+    "beta_crit_combined_best": 10.74035,
+    "delta_best_vs_k2": -0.319313,
+    "sample_rows": [
+      {
+        "beta1": 1.0,
+        "f_up_tube_12_7": -0.947948,
+        "f_up_k2_comb": -0.938468,
+        "tube_minus_k2": -0.00948,
+        "tail_rem": 0.0
+      },
+      {
+        "beta1": 2.15,
+        "f_up_tube_12_7": -1.889525,
+        "f_up_k2_comb": -1.841391,
+        "tube_minus_k2": -0.048134,
+        "tail_rem": 2.661e-21
+      },
+      {
+        "beta1": 3.2,
+        "f_up_tube_12_7": -2.595555,
+        "f_up_k2_comb": -2.494996,
+        "tube_minus_k2": -0.100559,
+        "tail_rem": 3.49e-21
+      },
+      {
+        "beta1": 4.0,
+        "f_up_tube_12_7": -3.037514,
+        "f_up_k2_comb": -2.900141,
+        "tube_minus_k2": -0.137373,
+        "tail_rem": 4.439e-20
+      },
+      {
+        "beta1": 5.0,
+        "f_up_tube_12_7": -3.491306,
+        "f_up_k2_comb": -3.320903,
+        "tube_minus_k2": -0.170404,
+        "tail_rem": 3.444e-19
+      }
+    ]
+  },
+  "track3_haar_variance_floor_sdp": {
+    "all_beta_strictly_below_1": true,
+    "rows": [
+      {
+        "beta": 0.5,
+        "w_lo_haar_sdp": 0.007137,
+        "w_up_haar_sdp": 0.189972,
+        "u_min_haar_sdp": 0.810028,
+        "u_max_haar_sdp": 0.992863,
+        "fake_point_eliminated": true
+      },
+      {
+        "beta": 1.0,
+        "w_lo_haar_sdp": 0.014655,
+        "w_up_haar_sdp": 0.487319,
+        "u_min_haar_sdp": 0.512681,
+        "u_max_haar_sdp": 0.985345,
+        "fake_point_eliminated": true
+      },
+      {
+        "beta": 1.5,
+        "w_lo_haar_sdp": 0.022539,
+        "w_up_haar_sdp": 0.654472,
+        "u_min_haar_sdp": 0.345528,
+        "u_max_haar_sdp": 0.977461,
+        "fake_point_eliminated": true
+      },
+      {
+        "beta": 2.0,
+        "w_lo_haar_sdp": 0.030766,
+        "w_up_haar_sdp": 0.743854,
+        "u_min_haar_sdp": 0.256146,
+        "u_max_haar_sdp": 0.969234,
+        "fake_point_eliminated": true
+      },
+      {
+        "beta": 4.5,
+        "w_lo_haar_sdp": 0.075465,
+        "w_up_haar_sdp": 0.877885,
+        "u_min_haar_sdp": 0.122115,
+        "u_max_haar_sdp": 0.924535,
+        "fake_point_eliminated": true
+      },
+      {
+        "beta": 5.7,
+        "w_lo_haar_sdp": 0.07631,
+        "w_up_haar_sdp": 0.902481,
+        "u_min_haar_sdp": 0.097519,
+        "u_max_haar_sdp": 0.92369,
+        "fake_point_eliminated": true
+      },
+      {
+        "beta": 6.0,
+        "w_lo_haar_sdp": 0.100295,
+        "w_up_haar_sdp": 0.907196,
+        "u_min_haar_sdp": 0.092804,
+        "u_max_haar_sdp": 0.899705,
+        "fake_point_eliminated": true
+      },
+      {
+        "beta": 8.0,
+        "w_lo_haar_sdp": 0.238567,
+        "w_up_haar_sdp": 0.929707,
+        "u_min_haar_sdp": 0.070293,
+        "u_max_haar_sdp": 0.761433,
+        "fake_point_eliminated": true
+      },
+      {
+        "beta": 8.7979,
+        "w_lo_haar_sdp": 0.282921,
+        "w_up_haar_sdp": 0.935941,
+        "u_min_haar_sdp": 0.064059,
+        "u_max_haar_sdp": 0.717079,
+        "fake_point_eliminated": true
+      },
+      {
+        "beta": 10.0,
+        "w_lo_haar_sdp": 0.340421,
+        "w_up_haar_sdp": 0.943484,
+        "u_min_haar_sdp": 0.056516,
+        "u_max_haar_sdp": 0.659579,
+        "fake_point_eliminated": true
+      },
+      {
+        "beta": 10.85,
+        "w_lo_haar_sdp": 0.375499,
+        "w_up_haar_sdp": 0.947852,
+        "u_min_haar_sdp": 0.052148,
+        "u_max_haar_sdp": 0.624501,
+        "fake_point_eliminated": true
+      },
+      {
+        "beta": 11.75,
+        "w_lo_haar_sdp": 0.408512,
+        "w_up_haar_sdp": 0.951779,
+        "u_min_haar_sdp": 0.048221,
+        "u_max_haar_sdp": 0.591488,
+        "fake_point_eliminated": true
+      }
+    ]
+  },
+  "elapsed_seconds": 95.3687,
+  "sha256": "b67b7bc122460cb0024d60b5dd853b4de7907806514b7c2e26d6a29f3da18d5c"
+}
