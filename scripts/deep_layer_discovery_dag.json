@@ -366,6 +366,25 @@
       ],
       "evidence": "Native4DMilestoneF64ChessboardReflectionPositivityCGFBridge.lean (.olean verified, 4758 jobs) + scripts/probe_603_seed_free_chessboard_cgf_flag2_block_bound_receipt.json (RNG=0, haar_err=0.00e+00, sha256=4cc87a0de3bf422f...) | Refuted adversarial-boundary DLR & below-mean d_cut=0.45 (I_CB=0); verified exact Jensen CGF convexity & zero-RNG Chessboard closure within N*=15-44 plaquettes (<= 2^4 hypercube N=96) below p_crit=0.010",
       "completed_utc": "2026-12-14T03:38:00.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-09",
+      "depth": 4,
+      "parent": "L1-FLAG3",
+      "priority": 90,
+      "title": "Primordial Singularity Repulsion (LQC Bounce), Holographic Expansion-as-QG (Padmanabhan) & Thermal/Bag Cleavage",
+      "status": "FULL_BEDROCK",
+      "hypothesis_to_test": "Verify seed-free (0 RNG) and formalize in Lean 4: (1) LQC modified Friedmann bounce H^2 = kappa_G*rho*(1 - rho/rho_c) halts collapse at rho=rho_c with repulsive acceleration; (2) Padmanabhan holographic expansion dV/dt = L_P^2*(N_sur - N_bulk) matches FRW to <1e-13; (3) thermal cleavage V(phi)-V_min = (lam/4)*(phi^2-v^2)^2 >= 0; (4) local cleaved bag shielding (+44.17 decades over cosmic dark-energy pressure), strictly keeping UV quantum gravity & Clay Tier 2 OPEN.",
+      "short_slug": "PrimordialBounceCleavageAndExpansionQGBridge",
+      "probe_slug": "primordial_singularity_cleavage_and_expansion_qg",
+      "requires_seams": [],
+      "provides_seams": [
+        "lqc_bounce_and_padmanabhan_holographic_expansion_bridge",
+        "primordial_thermal_cleavage_and_bag_shielding_lock"
+      ],
+      "refutes_seams": [],
+      "evidence": "Native4DMilestoneF65PrimordialBounceCleavageAndExpansionQGBridge.lean (.olean verified, 4759 jobs) + scripts/probe_604_primordial_singularity_cleavage_and_expansion_qg_receipt.json (RNG=0, LQC H^2(rho_c)=0, Padmanabhan-FRW err=7.11e-15, Bag shield=44.17 decades, sha256=e3f5bde241b49605...)",
+      "completed_utc": "2026-12-14T03:51:00.000000+00:00"
     }
   ],
   "synthesis_bridges": [
