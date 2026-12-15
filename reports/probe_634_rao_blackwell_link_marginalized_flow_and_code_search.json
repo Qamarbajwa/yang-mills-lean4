@@ -1,0 +1,130 @@
+{
+  "probe_id": "Probe_634",
+  "title": "0-RNG Rao-Blackwellized Plaquette-Disjoint Link Marginalization & T_4^4 Code Search",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "rng_calls": 0,
+  "track1_code_search_T4": {
+    "L": 4,
+    "total_links": 1024,
+    "total_plaquettes": 1536,
+    "I3_parity_code": {
+      "num_links": 128,
+      "density_per_L4": 0.5,
+      "max_links_per_plaquette": 1,
+      "plaquette_disjoint": true,
+      "plaquettes_touched": 768,
+      "plaquette_coverage": 0.5
+    },
+    "best_4axis_Z2_linear_code": {
+      "num_links": 128,
+      "density_per_L4": 0.5,
+      "max_links_per_plaquette": 1,
+      "plaquette_disjoint": true,
+      "plaquettes_touched": 768,
+      "plaquette_coverage": 0.5,
+      "desc": "single-axis I_3: (x0+x1+x3)%2==0 on mu=2"
+    },
+    "greedy_lexicographic": {
+      "num_links": 160,
+      "density_per_L4": 0.625,
+      "max_links_per_plaquette": 1,
+      "plaquette_disjoint": true,
+      "plaquettes_touched": 960,
+      "plaquette_coverage": 0.625
+    },
+    "best_mod4_multi_axis": {
+      "num_links": 156,
+      "density_per_L4": 0.609375,
+      "max_links_per_plaquette": 1,
+      "plaquette_disjoint": true,
+      "plaquettes_touched": 936,
+      "plaquette_coverage": 0.609375,
+      "desc": "greedy_coset_mod4 w=(1, 2, 0) shift=0"
+    },
+    "max_density_found": 0.625
+  },
+  "track2_rao_blackwell_flow": {
+    "beta_crit_tube_plus_91": 10.740355,
+    "beta_crit_tube_plus_RB_I3": 10.949067,
+    "beta_crit_tube_plus_RB_best": 11.499986,
+    "beta_crit_tube_plus_max_91_RB": 10.740355,
+    "delta_vs_10_7403": 0.0,
+    "rows": [
+      {
+        "beta": 6.0,
+        "f_low_91": -5.398227,
+        "f_low_RB_I3": -5.498832,
+        "f_low_RB_best_code": -5.848151,
+        "delta_RB_I3_vs_91": -0.100604,
+        "delta_RB_best_vs_91": -0.449924
+      },
+      {
+        "beta": 7.0,
+        "f_low_91": -5.778014,
+        "f_low_RB_I3": -5.866107,
+        "f_low_RB_best_code": -6.215792,
+        "delta_RB_I3_vs_91": -0.088093,
+        "delta_RB_best_vs_91": -0.437778
+      },
+      {
+        "beta": 8.0,
+        "f_low_91": -6.091468,
+        "f_low_RB_I3": -6.173014,
+        "f_low_RB_best_code": -6.527171,
+        "delta_RB_I3_vs_91": -0.081547,
+        "delta_RB_best_vs_91": -0.435703
+      },
+      {
+        "beta": 8.7979,
+        "f_low_91": -6.308788,
+        "f_low_RB_I3": -6.386916,
+        "f_low_RB_best_code": -6.747611,
+        "delta_RB_I3_vs_91": -0.078128,
+        "delta_RB_best_vs_91": -0.438823
+      },
+      {
+        "beta": 9.5,
+        "f_low_91": -6.481544,
+        "f_low_RB_I3": -6.557415,
+        "f_low_RB_best_code": -6.924775,
+        "delta_RB_I3_vs_91": -0.075872,
+        "delta_RB_best_vs_91": -0.443232
+      },
+      {
+        "beta": 10.0,
+        "f_low_91": -6.595794,
+        "f_low_RB_I3": -6.670349,
+        "f_low_RB_best_code": -7.042677,
+        "delta_RB_I3_vs_91": -0.074556,
+        "delta_RB_best_vs_91": -0.446883
+      },
+      {
+        "beta": 10.5,
+        "f_low_91": -6.703703,
+        "f_low_RB_I3": -6.777129,
+        "f_low_RB_best_code": -7.154474,
+        "delta_RB_I3_vs_91": -0.073426,
+        "delta_RB_best_vs_91": -0.450771
+      },
+      {
+        "beta": 10.7403,
+        "f_low_91": -6.753515,
+        "f_low_RB_I3": -6.826451,
+        "f_low_RB_best_code": -7.206204,
+        "delta_RB_I3_vs_91": -0.072936,
+        "delta_RB_best_vs_91": -0.45269
+      },
+      {
+        "beta": 11.0,
+        "f_low_91": -6.805958,
+        "f_low_RB_I3": -6.878405,
+        "f_low_RB_best_code": -7.260742,
+        "delta_RB_I3_vs_91": -0.072446,
+        "delta_RB_best_vs_91": -0.454784
+      }
+    ]
+  },
+  "elapsed_seconds": 53.1722,
+  "sha256": "faecbacbfd759bf32c25caee177df1753be4f5e1b1b77d34b2e9bad96d22100f"
+}
