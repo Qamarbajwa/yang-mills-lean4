@@ -1,0 +1,85 @@
+{
+  "probe_id": "Probe_635",
+  "title": "0-RNG Period-4 Moat Block Coverage & Entangled vs RB Lower-Bound Audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "rng_calls": 0,
+  "track1_rectangular_block_cover_audit": [
+    {
+      "block_size": "1x1",
+      "period_P": 2,
+      "single_parity_spatial_cov": 0.25,
+      "note": "Checkerboard m=1 fits 2 disjoint blocks per 2x2 (50%); m>=2 leaves L-moat (< 50% unless non-rectangular)"
+    },
+    {
+      "block_size": "2x2",
+      "period_P": 3,
+      "single_parity_spatial_cov": 0.444444,
+      "note": "Checkerboard m=1 fits 2 disjoint blocks per 2x2 (50%); m>=2 leaves L-moat (< 50% unless non-rectangular)"
+    },
+    {
+      "block_size": "3x3",
+      "period_P": 4,
+      "single_parity_spatial_cov": 0.5625,
+      "note": "Checkerboard m=1 fits 2 disjoint blocks per 2x2 (50%); m>=2 leaves L-moat (< 50% unless non-rectangular)"
+    },
+    {
+      "block_size": "4x4",
+      "period_P": 5,
+      "single_parity_spatial_cov": 0.64,
+      "note": "Checkerboard m=1 fits 2 disjoint blocks per 2x2 (50%); m>=2 leaves L-moat (< 50% unless non-rectangular)"
+    },
+    {
+      "block_size": "5x5",
+      "period_P": 6,
+      "single_parity_spatial_cov": 0.694444,
+      "note": "Checkerboard m=1 fits 2 disjoint blocks per 2x2 (50%); m>=2 leaves L-moat (< 50% unless non-rectangular)"
+    }
+  ],
+  "track2_f91_vs_rb_1link_rows": [
+    {
+      "beta": 6.0,
+      "f_low_91": -5.398227,
+      "f_low_RB_1link": -5.498872,
+      "gap_91_minus_RB": 0.100645
+    },
+    {
+      "beta": 7.0,
+      "f_low_91": -5.778014,
+      "f_low_RB_1link": -5.866107,
+      "gap_91_minus_RB": 0.088093
+    },
+    {
+      "beta": 8.0,
+      "f_low_91": -6.091468,
+      "f_low_RB_1link": -6.173059,
+      "gap_91_minus_RB": 0.081592
+    },
+    {
+      "beta": 8.7979,
+      "f_low_91": -6.308788,
+      "f_low_RB_1link": -6.386954,
+      "gap_91_minus_RB": 0.078166
+    },
+    {
+      "beta": 9.5,
+      "f_low_91": -6.481544,
+      "f_low_RB_1link": -6.557426,
+      "gap_91_minus_RB": 0.075882
+    },
+    {
+      "beta": 10.0,
+      "f_low_91": -6.595794,
+      "f_low_RB_1link": -6.670367,
+      "gap_91_minus_RB": 0.074574
+    },
+    {
+      "beta": 10.7404,
+      "f_low_91": -6.753535,
+      "f_low_RB_1link": -6.826489,
+      "gap_91_minus_RB": 0.072954
+    }
+  ],
+  "elapsed_seconds": 9.5901,
+  "sha256": "5f2da4fe12c76ee14e790ed46cf7c0afb4c496f0013e75cb2c1df425720156e1"
+}

@@ -1,0 +1,62 @@
+{
+  "probe_id": "Probe_636",
+  "title": "0-RNG Entangled 91-Irrep I^c + 1-Staple SVD Quadrature Rao-Blackwellized f_low",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "rng_calls": 0,
+  "beta_crit_91_baseline": 10.74035,
+  "beta_crit_RB_entangled_SVD": 10.808923,
+  "delta_vs_10_7404": 0.068573,
+  "rows": [
+    {
+      "beta": 6.0,
+      "f_low_91": -5.398227,
+      "f_low_RB_entangled_SVD": -5.416615,
+      "delta_RB_ent_vs_91": -0.018388
+    },
+    {
+      "beta": 7.0,
+      "f_low_91": -5.778014,
+      "f_low_RB_entangled_SVD": -5.793709,
+      "delta_RB_ent_vs_91": -0.015695
+    },
+    {
+      "beta": 8.0,
+      "f_low_91": -6.091468,
+      "f_low_RB_entangled_SVD": -6.106222,
+      "delta_RB_ent_vs_91": -0.014754
+    },
+    {
+      "beta": 8.7979,
+      "f_low_91": -6.308788,
+      "f_low_RB_entangled_SVD": -6.324754,
+      "delta_RB_ent_vs_91": -0.015966
+    },
+    {
+      "beta": 9.5,
+      "f_low_91": -6.481544,
+      "f_low_RB_entangled_SVD": -6.499912,
+      "delta_RB_ent_vs_91": -0.018368
+    },
+    {
+      "beta": 10.0,
+      "f_low_91": -6.595794,
+      "f_low_RB_entangled_SVD": -6.616003,
+      "delta_RB_ent_vs_91": -0.020209
+    },
+    {
+      "beta": 10.5,
+      "f_low_91": -6.703703,
+      "f_low_RB_entangled_SVD": -6.726022,
+      "delta_RB_ent_vs_91": -0.022319
+    },
+    {
+      "beta": 10.7404,
+      "f_low_91": -6.753535,
+      "f_low_RB_entangled_SVD": -6.776945,
+      "delta_RB_ent_vs_91": -0.02341
+    }
+  ],
+  "elapsed_seconds": 70.906,
+  "sha256": "06ce998b756ef92c677d770dd8f137d57b06cffb59cb8dd7cf4b865ffc720caf"
+}
