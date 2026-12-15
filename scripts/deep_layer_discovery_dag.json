@@ -583,6 +583,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF103BCC6HermiteMajorantAndE12DVSub974Bridge.lean (.olean verified, 4802 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_647_bcc6_hermite_majorant_and_e12_dv_sub974.json (0 RNG, BCC6 96L_r subgraphs 3/4 > 17/24 [k=4/3], global Hermite majorant Q_0>=g on (-inf,3], 80000-sample Halton + 144x144 Weyl I_3 supremum verified, LegMargin_BCC6=0.95909563, 171/16 sin^10 & 683/32 cos^12 + O(8) e10^2<=e8*e12 gives LHS@9.7431=0.95774543 < RHS=0.95909563 [margin=0.00135020] & LHS@9.740=0.95875351 < RHS=0.95909563 [margin=0.00034212], beta_crit_647=9.738948 [-0.055648 vs F102; -2.004152 vs F72], sha256=b919b38ba3731508...)",
       "completed_utc": "2026-12-15T20:07:02.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-21",
+      "layer": 4,
+      "title": "Milestone F104 + 0-RNG Probe 648: Shifted Hermite Q_{u0} (w_3->0, 80.6% in 6+8) + Double-Tangent P_4(u) ({p+q<=4} Pos SU(3), LegMargin=0.96849429) & 27-Mode Peter-Weyl DV + O(8) e14 + Orthogonal/Young Sub-9.700 Crossing (beta_crit_648 = 9.698000)",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF104ShiftedHermiteBCC6And27ModeYoungSub970Bridge.lean (.olean verified, 4803 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_648_shifted_hermite_bcc6_and_27mode_young_dv_sub970.json (0 RNG, Q_{u0} w_3->0 frontier 80.59% in 6+8, P_4 double-tangent {p+q<=4} 40000-sample Halton 8/8 irrep I_3 supremum + 96/144/192 Weyl verified giving LegMargin_BCC6_P4=0.96849429, 27-mode PW basis (1<=p+q<=7) + 2731/64 14th cap + O(8) e14 + orthogonal/Young rem_split@init=0.00840891 < 0.0085 gives LHS@9.700=0.96784693 < RHS=0.96849429 [margin=0.00064736], beta_crit_648=9.698000 [-0.040948 vs F103; -2.045100 vs F72], sha256=e35971e7cf43f10d...)",
+      "completed_utc": "2026-12-16T00:35:56.000000+00:00"
     }
   ],
   "synthesis_bridges": [
