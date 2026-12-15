@@ -509,6 +509,31 @@
       "refutes_seams": [],
       "evidence": "Native4DMilestoneF98SchurStapleProductAndSingletTraceDropBridge.lean (.olean verified, 4797 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_642_schur_staple_bregman_and_bcc4_singlet_trace_drop.json (0 RNG, schur_err=2.78e-17, tr_H4_upper=2.2360647 < 2.53991175, LegMargin=0.937439, 3.3622x spatial staple variance boost, beta_crit_642=10.173001 vs 10.403866 [-0.230865], sha256=b570eb13a7ae9283...)",
       "completed_utc": "2026-12-15T05:45:00.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-16",
+      "depth": 4,
+      "parent": "L4-LEAF-15",
+      "priority": 100,
+      "title": "Non-Singlet 1/8 BCC4 & 0.75 Maximal Spatial Code + DV Unitary Rotation Breaking beta_crit < 10.000 (9.935218)",
+      "status": "PARTIAL_DISCOVERY",
+      "hypothesis_to_test": "Refine BCC 4-prism non-singlet sector bound via d_S >= 8 (LegMargin 0.93758547) and pair maximal 0.75*L^4 plaquette-disjoint code in {U_1,U_2,U_3} with Donsker-Varadhan unitary rotation W(K_l)=exp(i*eta*A_tilde_l) and exact Peter-Weyl 3-link cross cancellation to drop beta_crit below 10.000 and formalize Milestone F99 (+5 Tier A-Core).",
+      "short_slug": "Maximal075CodeDVUnitaryRotationSub10Bridge",
+      "probe_slug": "maximal_075_code_and_dv_unitary_rotation_sub10_drop",
+      "requires_seams": [
+        "bcc_4prism_anisotropic_singlet_trace_bound",
+        "schur_three_link_staple_variance_amplification",
+        "zero_rng_crossover_threshold_10_1730"
+      ],
+      "provides_seams": [
+        "bcc_4prism_nonsinglet_eighth_sector_bound",
+        "maximal_075_spatial_code_6staple_independence",
+        "dv_unitary_rotation_exact_peter_weyl_cross_gain",
+        "zero_rng_crossover_threshold_09_9352_sub10"
+      ],
+      "refutes_seams": [],
+      "evidence": "Native4DMilestoneF99Maximal075CodeDVUnitaryRotationSub10Bridge.lean (.olean verified, 4798 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_643_maximal_075_code_and_dv_unitary_rotation_sub10_drop.json (0 RNG, L=4/8/12 6-staple independence 100%, LegMargin=0.93758547, lhs@beta10=0.91629027 < 0.93758547, beta_crit_643=9.935218 [-0.237783 vs F98; -1.807882 vs F72], sha256=c858719d3bf1f27d...)",
+      "completed_utc": "2026-12-15T06:20:00.000000+00:00"
     }
   ],
   "synthesis_bridges": [
