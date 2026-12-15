@@ -1,0 +1,154 @@
+{
+  "probe_id": "Probe_642",
+  "title": "0-RNG BCC 4-Prism Singlet Tr(H^4) + Anisotropic Weights & Exact Schur 3-Link Staple Variance on Pure Scalar Bregman Anchor",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "rng_calls": 0,
+  "schur_single_site_identity_err": 2.7755575615628914e-17,
+  "track1_bcc4_singlet_aniso": {
+    "f97_probe641_leg_margin": 0.932119,
+    "best_leg_margin_642": 0.937439,
+    "margin_gain_vs_f97": 0.00532,
+    "optimal_beta1": 3.875,
+    "optimal_ratio_s": 0.94,
+    "f_up_at_opt": -3.0686893,
+    "diagnostics": {
+      "beta1": 3.875,
+      "ratio_s": 0.94,
+      "gamma_t": 5.92875,
+      "gamma_s": 5.46375,
+      "tr_H2_upper": 1.59371006,
+      "tr_H2_singlet": 1.50015796,
+      "tr_H4_singlet": 2.22731223,
+      "tr_H2_perp": 0.0935521,
+      "tr_H4_upper": 2.2360647,
+      "hs_naive_tr_H2_sq": 2.53991175,
+      "tr_H2_tail_rem": 1.3879352374176988e-14,
+      "f_up_BCC4_642": -3.0686893
+    }
+  },
+  "track2_exact_schur_staple_flow": [
+    {
+      "beta": 6.0,
+      "f_low_scalar_old_var": -5.401139,
+      "f_low_642_exact_schur": -5.322739,
+      "delta_f_low": 0.0784,
+      "y0_st_old": 0.129413,
+      "y0_st_exact": 0.555854,
+      "amplification_ratio": 4.2952,
+      "kappa_hull_scaled_cert": 1.164,
+      "params_opt": {
+        "h": 12.35,
+        "J": 6.0,
+        "h3": 20.925
+      }
+    },
+    {
+      "beta": 8.0,
+      "f_low_scalar_old_var": -6.08138,
+      "f_low_642_exact_schur": -5.999135,
+      "delta_f_low": 0.082245,
+      "y0_st_old": 0.128125,
+      "y0_st_exact": 0.461511,
+      "amplification_ratio": 3.602,
+      "kappa_hull_scaled_cert": 1.08881,
+      "params_opt": {
+        "h": 20.8,
+        "J": 8.0,
+        "h3": 32.3375
+      }
+    },
+    {
+      "beta": 8.7979,
+      "f_low_scalar_old_var": -6.296023,
+      "f_low_642_exact_schur": -6.212583,
+      "delta_f_low": 0.08344,
+      "y0_st_old": 0.123122,
+      "y0_st_exact": 0.429676,
+      "amplification_ratio": 3.4899,
+      "kappa_hull_scaled_cert": 1.0745,
+      "params_opt": {
+        "h": 23.949,
+        "J": 8.7979,
+        "h3": 36.6122
+      }
+    },
+    {
+      "beta": 9.5,
+      "f_low_scalar_old_var": -6.466922,
+      "f_low_642_exact_schur": -6.38257,
+      "delta_f_low": 0.084352,
+      "y0_st_old": 0.118476,
+      "y0_st_exact": 0.404754,
+      "amplification_ratio": 3.4163,
+      "kappa_hull_scaled_cert": 1.065,
+      "params_opt": {
+        "h": 26.6687,
+        "J": 9.5,
+        "h3": 40.2875
+      }
+    },
+    {
+      "beta": 10.0,
+      "f_low_scalar_old_var": -6.580058,
+      "f_low_642_exact_schur": -6.49512,
+      "delta_f_low": 0.084937,
+      "y0_st_old": 0.115103,
+      "y0_st_exact": 0.388471,
+      "amplification_ratio": 3.375,
+      "kappa_hull_scaled_cert": 1.05944,
+      "params_opt": {
+        "h": 28.5938,
+        "J": 10.0,
+        "h3": 42.9062
+      }
+    },
+    {
+      "beta": 10.173,
+      "f_low_scalar_old_var": -6.617716,
+      "f_low_642_exact_schur": -6.53259,
+      "delta_f_low": 0.085126,
+      "y0_st_old": 0.113974,
+      "y0_st_exact": 0.383206,
+      "amplification_ratio": 3.3622,
+      "kappa_hull_scaled_cert": 1.05772,
+      "params_opt": {
+        "h": 29.2431,
+        "J": 10.173,
+        "h3": 43.7908
+      }
+    },
+    {
+      "beta": 10.4039,
+      "f_low_scalar_old_var": -6.666879,
+      "f_low_642_exact_schur": -6.581506,
+      "delta_f_low": 0.085373,
+      "y0_st_old": 0.112415,
+      "y0_st_exact": 0.376118,
+      "amplification_ratio": 3.3458,
+      "kappa_hull_scaled_cert": 1.0555,
+      "params_opt": {
+        "h": 30.1511,
+        "J": 10.4039,
+        "h3": 45.018
+      }
+    }
+  ],
+  "track3_crossing_results": {
+    "beta_crit_f97_probe641": 10.403866,
+    "beta_crit_track1_only": 10.425351,
+    "beta_crit_642_full": 10.173001,
+    "delta_vs_f97": -0.230865,
+    "cumulative_delta_vs_f72_11_7431": -1.570099,
+    "f_low_at_beta_crit_642": -6.53259035,
+    "c_all_at_beta_crit_642": 4.831118,
+    "kappa_hull_scaled_cert_at_crit": 1.05772,
+    "params_at_beta_crit_642": {
+      "h": 29.2431,
+      "J": 10.173,
+      "h3": 43.7908
+    }
+  },
+  "elapsed_seconds": 127.6385,
+  "sha256": "b570eb13a7ae92835d9aeae7f144fe6d98189f083121ae53922a54bab1e4bf06"
+}

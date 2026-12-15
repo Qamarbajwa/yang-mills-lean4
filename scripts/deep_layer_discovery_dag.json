@@ -486,6 +486,29 @@
       "refutes_seams": [],
       "evidence": "Native4DMilestoneF97BCCFourPrismSchattenBridgeAndCrossingDrop.lean (.olean verified, 4796 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_641_bcc_4prism_k32_upper_and_entangled_u3_flow.json (0 RNG, L=4/6 100% spatial partition, Tr(H^2)=1.59161681, Parseval tail=4.44e-15, LegMargin=0.932119 vs F91 0.84524, beta_crit_641=10.403866 vs 10.6603 [-0.2564], sha256=2d89dc18060ad9ae...)",
       "completed_utc": "2026-12-15T05:20:00.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-15",
+      "depth": 4,
+      "parent": "L4-LEAF-14",
+      "priority": 100,
+      "title": "BCC 4-Prism Anisotropic Singlet Tr(H^4) & Schur 3-Link Staple Variance Drop to beta_crit = 10.173001",
+      "status": "PARTIAL_DISCOVERY",
+      "hypothesis_to_test": "Certify 0-RNG Ad_{SU(3)}-singlet spectral block bound Tr(H_1^4) + (Tr(H^2)-Tr(H_1^2))^2 with anisotropic weights (LegMargin 0.937439) and exact Schur-Peter-Weyl 3-link spatial staple variance (A B C^dag) on the pure scalar Bregman anchor to drop beta_crit below 10.4039 and formalize Milestone F98 (+5 Tier A-Core).",
+      "short_slug": "SchurStapleProductAndSingletTraceDropBridge",
+      "probe_slug": "schur_staple_bregman_and_bcc4_singlet_trace_drop",
+      "requires_seams": [
+        "bcc_4prism_k32_open_prism_schatten_hs_upper_bound",
+        "zero_rng_crossover_threshold_10_4039"
+      ],
+      "provides_seams": [
+        "bcc_4prism_anisotropic_singlet_trace_bound",
+        "schur_three_link_staple_variance_amplification",
+        "zero_rng_crossover_threshold_10_1730"
+      ],
+      "refutes_seams": [],
+      "evidence": "Native4DMilestoneF98SchurStapleProductAndSingletTraceDropBridge.lean (.olean verified, 4797 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_642_schur_staple_bregman_and_bcc4_singlet_trace_drop.json (0 RNG, schur_err=2.78e-17, tr_H4_upper=2.2360647 < 2.53991175, LegMargin=0.937439, 3.3622x spatial staple variance boost, beta_crit_642=10.173001 vs 10.403866 [-0.230865], sha256=b570eb13a7ae9283...)",
+      "completed_utc": "2026-12-15T05:45:00.000000+00:00"
     }
   ],
   "synthesis_bridges": [
