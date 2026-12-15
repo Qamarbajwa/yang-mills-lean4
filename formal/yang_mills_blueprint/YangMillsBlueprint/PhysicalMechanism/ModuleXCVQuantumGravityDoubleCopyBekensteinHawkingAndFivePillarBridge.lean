@@ -5,6 +5,8 @@ import YangMillsBlueprint.PhysicalMechanism.ModuleXCIVMonsterLeechOrbifoldThreeS
 # Cross-Domain Module XCV (`CrossDomainAnalogs`): 5-Pillar Quantum Gravity Structural Bridge — KLT/BCJ Double-Copy 3-Sector Tensor Decomposition, Spin-1 Wobble to Spin-2 Quadrupole Spiral `m = 1 + 1 = 2`, Bekenstein–Hawking / Rademacher `4π` Microstate Dominance & Hawking–Page Modular Balance
 
 Author: Qamar Munawer
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Methodology note: ai is being used as a tool.
 
 This module is strictly isolated in `CrossDomainAnalogs` and is NOT imported into the pure-gauge

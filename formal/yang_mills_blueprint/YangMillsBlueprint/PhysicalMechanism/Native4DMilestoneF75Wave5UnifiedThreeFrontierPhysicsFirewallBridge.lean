@@ -12,6 +12,8 @@ import YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF40ThetaInvolutionD
 # Local Bag Exponential Exterior Shielding, Sakharov + 4D SSB Transition & De Sitter `time = 1` Ceiling
 
 **Author:** Qamar Munawer
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 **Methodology note:** ai is being used as a tool.
 
 Synthesizes the three open physics frontiers (Cosmological Constant Cancellation, Matter Inception /

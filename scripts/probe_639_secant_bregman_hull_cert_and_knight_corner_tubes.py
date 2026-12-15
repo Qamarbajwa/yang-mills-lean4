@@ -10,6 +10,8 @@ Probe 639 (0-RNG): Zero-Trust Audit & Follow-Through on Post-F95 (HEAD @ 5788bfd
      and Width-w Diagonal Staircase Ribbon k = 12*(w+1)/(7w+6) Verification
   3. Concentration Splitting Around c * I_3 (s_* in [4.9, 5.4] vs 6.0)
 
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Author: Qamar Munawer
 Methodology note: ai is being used as a tool.
 

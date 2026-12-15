@@ -9,6 +9,8 @@ import YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF55Deterministic4DA
 # Orthogonal-Plane Doppler/Schur Taring, & GR-Precession / Weyl-Curvature Collapse Shielding
 
 Author: Qamar Munawer
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Methodology note: ai is being used as a tool.
 
 Formalizes the exact mathematical isomorphism between the hierarchical triple millisecond pulsar

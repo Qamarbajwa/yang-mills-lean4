@@ -5,6 +5,8 @@ Probe 638 (0-RNG):
   2. U_P Krein-Rutman Corner-Decoupled Staircase Ribbon (k = 18/11) & Block Transfer Spectrum
   3. Joint Two-Point Convexity Secant Audit (measuring beta_crit drop below 10.7404)
 
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Author: Qamar Munawer
 Methodology note: ai is being used as a tool.
 

@@ -3,6 +3,8 @@ Probe 640 (0-RNG): Full Non-Unitary conv(SU(3)^6) Joint Secant Hull Certificate,
 Two-Slope Piecewise + Radial-Block Bregman f_low_RB, Restored Moat-Ladder
 Knight-Corner Tubes (Lambda_8, Lambda_11, Lambda_15, Lambda_24), & New beta_crit < 10.6682.
 
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Author: Qamar Munawer
 Methodology note: ai is being used as a tool.
 

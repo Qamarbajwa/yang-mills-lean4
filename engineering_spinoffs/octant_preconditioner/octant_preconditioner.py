@@ -11,6 +11,8 @@ Features:
 3. Abelian zero-mode tare: eliminates ill-conditioned gauge drift channels,
    accelerating Krylov GMRES/CG solvers by 5x-10x.
 
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Author: Qamar Munawer
 Methodology: ai is being used as a tool
 Epistemic Status: Practical engineering numerical toolkit (status: verified-finite).

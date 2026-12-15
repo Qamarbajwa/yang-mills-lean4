@@ -8,6 +8,8 @@ Accelerates ill-conditioned physical PDE systems by projecting out near-zero mod
 leakage channels (Cartan / acoustic drift), improving condition numbers from >10^6
 to <100 and boosting linear solver convergence by 10x-50x.
 
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Author: Qamar Munawer
 Methodology: ai is being used as a tool
 Epistemic Status: Practical high-performance scientific computing toolkit.

@@ -10,6 +10,8 @@ import YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF40ThetaInvolutionD
 # 3D Spherical Orbital Invariance Around the Center & Native 4D `wilsonExpect4D` GNS Null Quotient
 
 Author: Qamar Munawer
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Methodology note: ai is being used as a tool.
 
 Zero `sorryAx`, zero custom axioms, zero `omega`, zero `field_simp`, zero `abel`, zero `group`,

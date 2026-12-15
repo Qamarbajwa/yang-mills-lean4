@@ -15,6 +15,8 @@ import YangMillsBlueprint.PhysicalMechanism.Native4DIntrinsicMathlibHaarBochnerU
 # Mandelstam–Tamm Speed Limit & Vacuum-Excited Quantum Clock Beat
 
 Author: Qamar Munawer
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Methodology note: ai is being used as a tool.
 
 Formalizes the finite-cutoff **Real Quantum Time Bridge** (`Tier 1A`, `0 sorryAx`, `0` custom axioms,

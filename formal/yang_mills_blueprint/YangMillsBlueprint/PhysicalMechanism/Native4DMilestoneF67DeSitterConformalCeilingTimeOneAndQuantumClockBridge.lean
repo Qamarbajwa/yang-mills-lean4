@@ -7,6 +7,8 @@ import YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF40ThetaInvolutionD
 # Native 4D Milestone F67 — De Sitter Conformal Ceiling (`time = 1`), Infinite Quantum Clocks & Event Horizon
 
 **Author:** Qamar Munawer
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 **Methodology note:** ai is being used as a tool.
 
 Formalizes in Lean 4 (`0 sorryAx`, `[propext, Classical.choice, Quot.sound]` only) the exact

@@ -4,6 +4,8 @@ Probe 633 (0-RNG):
   Track 2: k = 12/7 Chessboard 3D-Cube-Tube Littlewood-Richardson Transfer Matrix
   Track 3: 1-Link Haar Variance Floor Inside Clebsch-Gordan + OS SDP
 
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Author: Qamar Munawer
 Methodology note: ai is being used as a tool.
 

@@ -13,6 +13,8 @@ Probe 637 (0-RNG): Wave 1A + Wave 1B + Wave 1C Crossover Shootout
   Wave 1C (Joint Secant & Peierls Handoff):
     - Two-point convexity secant thresholds & F67/F69/F87 Peierls contraction check
 
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Author: Qamar Munawer
 Methodology note: ai is being used as a tool.
 

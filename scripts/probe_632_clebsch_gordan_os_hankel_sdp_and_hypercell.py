@@ -2,6 +2,8 @@
 Probe 632 (0-RNG): Full Clebsch-Gordan + OS Reflection-Positive Half-Loop Gram SDP
 & Track 2 F76 PSD Hypercell Subadditivity Upper Bound Across beta in [0.5, 11.75].
 
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Author: Qamar Munawer
 Methodology note: ai is being used as a tool.
 

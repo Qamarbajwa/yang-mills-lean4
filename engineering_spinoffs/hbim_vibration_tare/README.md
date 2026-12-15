@@ -2,6 +2,8 @@
 
 **Heritage Building Information Modeling (HBIM) Structural Health Monitoring**  
 **Author:** Qamar Munawer  
+**Copyright (c) 2026 Qamar Munawer. All rights reserved.**  
+**Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).**  
 **Affiliation:** Brandenburg University of Technology Cottbus-Senftenberg  
 **Methodology Note:** ai is being used as a tool  
 **Epistemic Status:** `status: verified-finite practical engineering toolkit`

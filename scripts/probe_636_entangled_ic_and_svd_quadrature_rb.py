@@ -2,6 +2,8 @@
 Probe 636 (0-RNG): Entangled 91-Irrep I^c + 1-Staple SVD Quadrature Rao-Blackwellized
                    f_low_RB(beta) Paired with k = 12/7 Cube-Tube Upper Bound
 
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Author: Qamar Munawer
 Methodology note: ai is being used as a tool.
 

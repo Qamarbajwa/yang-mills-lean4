@@ -1,6 +1,8 @@
 """
 Probe 630: 0-RNG SU(3) Hecke-Poisson A2 S-Dual Heat-Kernel Duality & Calc Gap A Delta.
 
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Author: Qamar Munawer
 Methodology note: ai is being used as a tool.
 

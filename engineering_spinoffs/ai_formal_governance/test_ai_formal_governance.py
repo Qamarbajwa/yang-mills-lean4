@@ -1,5 +1,7 @@
 ﻿"""
 Test Suite for AI Formal Governance Sandbox
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Author: Qamar Munawer
 Methodology: ai is being used as a tool
 """

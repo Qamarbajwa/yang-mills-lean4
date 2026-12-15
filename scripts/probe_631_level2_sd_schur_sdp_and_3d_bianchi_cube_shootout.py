@@ -5,6 +5,8 @@ Probe 631: 0-RNG Diagnostic Shootout for Part 3 / Calc Gap A (beta in (1.5, 8.79
   3. Engine 2: Level-2 4D SU(3) Schwinger-Dyson + 3x3 / 4x4 Gram-Schur Positivity SDP
                with explicit dual Lagrange multipliers (SOS certificate check).
 
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Author: Qamar Munawer
 Methodology note: ai is being used as a tool.
 

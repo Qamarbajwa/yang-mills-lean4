@@ -2,6 +2,8 @@
 Probe 631 (Calc Gap A Upper-Bound Shootout): 0-RNG, L-Uniform Analytical Upper-Bound
 Upgrades Against the F83B/F85 (8.7979) and Patched F86/Probe 626 (11.7432) Baselines.
 
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Author: Qamar Munawer
 Methodology note: ai is being used as a tool.
 

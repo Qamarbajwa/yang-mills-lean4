@@ -1,5 +1,6 @@
 /-
 Copyright (c) 2026 Qamar Munawer. All rights reserved.
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Qamar Munawer
 Methodology Note: ai is being used as a tool.

@@ -3,6 +3,8 @@
 High-performance scientific computing toolkit implementing the Three-Split 8-Octant domain decomposition for accelerated fluid dynamics and electromagnetic solvers.
 
 Author: Qamar Munawer  
+Copyright (c) 2026 Qamar Munawer. All rights reserved.  
+Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).  
 Affiliation: Brandenburg University of Technology Cottbus-Senftenberg  
 Methodology: ai is being used as a tool  
 Epistemic Status: Practical engineering numerical toolkit (`status: verified-finite`). All Clay Millennium Problems remain strictly OPEN.

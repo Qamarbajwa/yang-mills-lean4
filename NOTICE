@@ -1,0 +1,27 @@
+YangMillsBlueprint & Associated Formal Verification / Computational Archives
+Copyright (c) 2026 Qamar Munawer. All rights reserved.
+
+Patent Notice:
+Patent Pending — This work includes subject matter of associated patent
+application(s) by Qamar Munawer (filing/application serial number to be appended
+upon formal recordation), including without limitation:
+  1. Gravity, Exterior Exponential Bag Shielding, De Sitter `time = 1` Conformal
+     Ceiling, Double-Copy Spin-2 Tensor Decomposition, & Relational Identity of Time
+     (`ModuleXCV`, `F29`, `F60`, `F65`, `F67`, `F68`, `F75`, `F82`);
+  2. Deterministic `0`-RNG 4D SU(3) Crossover Bounds, Ad_{SU(3)} Tangent Bregman
+     Duality, Dual-Plane Holder Bounds, & Lattice U-Channel Transfer Mechanisms
+     (`F88`–`F96`, `Probes 630–640`);
+  3. Engineering Spinoff Solvers & Harvesters (`engineering_spinoffs/`:
+     `ai_formal_governance`, `hbim_vibration_tare`, `multi_wavelength_torus_harvester`,
+     `octant_preconditioner`, and `subtractive_solver`).
+
+License & Patent Rights Boundary:
+- Source code and formal Lean 4 modules carry the express open-source license
+  specified per component (`Apache-2.0` for `YangMillsBlueprint` modules as noted in
+  individual headers; `MIT` in `.zenodo.json` where stated).
+- Nothing in this repository grants any implied or express license under pending
+  patent application(s) of Qamar Munawer beyond the explicit terms of the
+  applicable express written license attached to each file.
+
+Author: Qamar Munawer
+Methodology Note: ai is being used as a tool.

@@ -1,6 +1,8 @@
 # Multi-Wavelength Orthogonal Torus Harvester & Strang-Feshbach Time Engine
 
 **Author:** Qamar Munawer  
+**Copyright (c) 2026 Qamar Munawer. All rights reserved.**  
+**Patent Notice: Includes subject matter of associated patent application(s) by Qamar Munawer (Patent Pending; see root NOTICE).**  
 **Affiliation:** Brandenburg University of Technology Cottbus-Senftenberg  
 **Methodology Note:** `ai is being used as a tool`  
 **Formal Companion:** `YM211`–`YM213` (`status: verified-finite`)
