@@ -1,0 +1,151 @@
+{
+  "probe_id": "Probe_639",
+  "title": "0-RNG Secant Bregman Hull Certificate, Knight-Corner Tube Lattices & Concentration Splitting Audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "rng_calls": 0,
+  "bregman_secant_hull_audit": [
+    {
+      "beta": 6.0,
+      "c_anchor": 4.4,
+      "beta_c_sq": 116.16,
+      "lam_su3_at_6": 0.88977,
+      "min_secant_ratio_on_sV_locus": 1.1023,
+      "global_sV_hull_holds": true,
+      "worst_sV_point": {
+        "s": 6.0,
+        "chi3_V": 0.9104,
+        "y0_sq": 0.1671
+      },
+      "M_rot_D_psi": 41.019,
+      "M_rot_rhs_secant": 3.559,
+      "M_rot_safety_factor": 11.53,
+      "U0_radial_wall_D_psi": 41.019
+    },
+    {
+      "beta": 8.7979,
+      "c_anchor": 4.75,
+      "beta_c_sq": 198.5,
+      "lam_su3_at_6": 1.35578,
+      "min_secant_ratio_on_sV_locus": 1.0661,
+      "global_sV_hull_holds": true,
+      "worst_sV_point": {
+        "s": 6.0,
+        "chi3_V": 0.9444,
+        "y0_sq": 0.1065
+      },
+      "M_rot_D_psi": 63.808,
+      "M_rot_rhs_secant": 5.423,
+      "M_rot_safety_factor": 11.77,
+      "U0_radial_wall_D_psi": 63.808
+    },
+    {
+      "beta": 10.6682,
+      "c_anchor": 4.85,
+      "beta_c_sq": 250.94,
+      "lam_su3_at_6": 1.66739,
+      "min_secant_ratio_on_sV_locus": 1.0556,
+      "global_sV_hull_holds": true,
+      "worst_sV_point": {
+        "s": 6.0,
+        "chi3_V": 0.954,
+        "y0_sq": 0.0888
+      },
+      "M_rot_D_psi": 78.879,
+      "M_rot_rhs_secant": 6.67,
+      "M_rot_safety_factor": 11.83,
+      "U0_radial_wall_D_psi": 78.879
+    }
+  ],
+  "knight_corner_tube_lattices": [
+    {
+      "a": 2,
+      "knight_det": 8,
+      "knight_rho_sp_exact": 0.5,
+      "knight_formula_a_over_a2": 0.5,
+      "rect_moat_rho_sp": 0.444444,
+      "max_blocks_per_edge_interior": 2,
+      "rho_walls": 0.75,
+      "inc_out_of_12": 6.0,
+      "k_eff": 2.0
+    },
+    {
+      "a": 3,
+      "knight_det": 15,
+      "knight_rho_sp_exact": 0.6,
+      "knight_formula_a_over_a2": 0.6,
+      "rect_moat_rho_sp": 0.5625,
+      "max_blocks_per_edge_interior": 2,
+      "rho_walls": 0.8,
+      "inc_out_of_12": 6.4,
+      "k_eff": 1.875
+    },
+    {
+      "a": 4,
+      "knight_det": 24,
+      "knight_rho_sp_exact": 0.666667,
+      "knight_formula_a_over_a2": 0.666667,
+      "rect_moat_rho_sp": 0.64,
+      "max_blocks_per_edge_interior": 2,
+      "rho_walls": 0.833333,
+      "inc_out_of_12": 6.666667,
+      "k_eff": 1.8
+    }
+  ],
+  "diagonal_staircase_ribbons": [
+    {
+      "width_w": 1,
+      "rho_sp": 0.5,
+      "rho_walls": 1.0,
+      "shared_edges_on_L": 0,
+      "k_actual_inc": 1.714286,
+      "k_formula_12w1_over_7w6": 1.846154
+    },
+    {
+      "width_w": 2,
+      "rho_sp": 0.666667,
+      "rho_walls": 1.0,
+      "shared_edges_on_L": 96,
+      "k_actual_inc": 1.636364,
+      "k_formula_12w1_over_7w6": 1.8
+    },
+    {
+      "width_w": 3,
+      "rho_sp": 0.75,
+      "rho_walls": 1.0,
+      "shared_edges_on_L": 144,
+      "k_actual_inc": 1.6,
+      "k_formula_12w1_over_7w6": 1.777778
+    },
+    {
+      "width_w": 4,
+      "rho_sp": 0.8,
+      "rho_walls": 1.0,
+      "shared_edges_on_L": 120,
+      "k_actual_inc": 1.578947,
+      "k_formula_12w1_over_7w6": 1.764706
+    }
+  ],
+  "concentration_splitting_5_1_vs_6_0": [
+    {
+      "beta": 6.0,
+      "lam_su3_at_6_0": 0.88977,
+      "lam_su3_at_5_1": 1.02415,
+      "pct_gain_from_conc_split": 15.1
+    },
+    {
+      "beta": 8.7979,
+      "lam_su3_at_6_0": 1.35578,
+      "lam_su3_at_5_1": 1.57224,
+      "pct_gain_from_conc_split": 15.97
+    },
+    {
+      "beta": 10.6682,
+      "lam_su3_at_6_0": 1.66739,
+      "lam_su3_at_5_1": 1.93878,
+      "pct_gain_from_conc_split": 16.28
+    }
+  ],
+  "elapsed_seconds": 0.0137,
+  "sha256": "04064da006ec59c431b130e486115d953ceb166ffa860e0bba8710c951ca155d"
+}

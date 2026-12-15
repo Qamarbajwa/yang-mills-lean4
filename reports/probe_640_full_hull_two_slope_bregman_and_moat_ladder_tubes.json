@@ -1,0 +1,124 @@
+{
+  "probe_id": "Probe_640",
+  "title": "0-RNG Full Non-Unitary conv(SU(3)^6) Hull Certificate, Two-Block Bregman f_low & Knight-Corner Moat-Ladders",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "rng_calls": 0,
+  "certified_global_kappa_hull": 1.0556,
+  "track1_nonunitary_hull": {
+    "psi_qmc_3": 0.2873,
+    "psi_exact_3": 0.2886,
+    "rows": [
+      {
+        "beta": 6.0,
+        "c_anchor": 4.4,
+        "lam_su3_at_6": 0.88977,
+        "lam_rad_at_6": 0.10924,
+        "min_kappa_sV_locus": 1.1023,
+        "max_sigma1_plus_sigma3_det1_cap": 10.3218,
+        "so3_interior_chord_kappa": 1.1109,
+        "certified_kappa_hull": 1.1023
+      },
+      {
+        "beta": 8.7979,
+        "c_anchor": 4.75,
+        "lam_su3_at_6": 1.35578,
+        "lam_rad_at_6": 0.10991,
+        "min_kappa_sV_locus": 1.0661,
+        "max_sigma1_plus_sigma3_det1_cap": 10.7033,
+        "so3_interior_chord_kappa": 1.0973,
+        "certified_kappa_hull": 1.0661
+      },
+      {
+        "beta": 10.6682,
+        "c_anchor": 4.85,
+        "lam_su3_at_6": 1.66739,
+        "lam_rad_at_6": 0.11015,
+        "min_kappa_sV_locus": 1.0556,
+        "max_sigma1_plus_sigma3_det1_cap": 10.8107,
+        "so3_interior_chord_kappa": 1.0926,
+        "certified_kappa_hull": 1.0556
+      }
+    ]
+  },
+  "track2_knight_corner_moat_ladders": [
+    {
+      "name": "1x1 Checkerboard (F91)",
+      "cell_area_V": 2,
+      "rho_sp": 0.5,
+      "k_restored_6_over_3_plus_rhosp": 1.714286,
+      "ideal_1p_at_beta1_3_75": -2.920017
+    },
+    {
+      "name": "2x2 Knight-Square (Lambda_8)",
+      "cell_area_V": 8,
+      "rho_sp": 0.5,
+      "k_restored_6_over_3_plus_rhosp": 1.714286,
+      "ideal_1p_at_beta1_3_75": -2.920017
+    },
+    {
+      "name": "2x3 Knight-Rectangle (Lambda_11)",
+      "cell_area_V": 11,
+      "rho_sp": 0.545455,
+      "k_restored_6_over_3_plus_rhosp": 1.692308,
+      "ideal_1p_at_beta1_3_75": -2.93101
+    },
+    {
+      "name": "3x3 Knight-Square (Lambda_15)",
+      "cell_area_V": 15,
+      "rho_sp": 0.6,
+      "k_restored_6_over_3_plus_rhosp": 1.666667,
+      "ideal_1p_at_beta1_3_75": -2.943882
+    },
+    {
+      "name": "4x4 Knight-Square (Lambda_24)",
+      "cell_area_V": 24,
+      "rho_sp": 0.666667,
+      "k_restored_6_over_3_plus_rhosp": 1.636364,
+      "ideal_1p_at_beta1_3_75": -2.959156
+    }
+  ],
+  "track3_flow_comparison": [
+    {
+      "beta": 6.0,
+      "f_low_91": -5.398227,
+      "f_low_P640_hull_plus_rad": -5.383377,
+      "delta_vs_91": 0.01485
+    },
+    {
+      "beta": 8.0,
+      "f_low_91": -6.091468,
+      "f_low_P640_hull_plus_rad": -6.066762,
+      "delta_vs_91": 0.024706
+    },
+    {
+      "beta": 8.7979,
+      "f_low_91": -6.308788,
+      "f_low_P640_hull_plus_rad": -6.28212,
+      "delta_vs_91": 0.026668
+    },
+    {
+      "beta": 9.5,
+      "f_low_91": -6.481544,
+      "f_low_P640_hull_plus_rad": -6.453752,
+      "delta_vs_91": 0.027792
+    },
+    {
+      "beta": 10.0,
+      "f_low_91": -6.595794,
+      "f_low_P640_hull_plus_rad": -6.567841,
+      "delta_vs_91": 0.027953
+    },
+    {
+      "beta": 10.6682,
+      "f_low_91": -6.738702,
+      "f_low_P640_hull_plus_rad": -6.71114,
+      "delta_vs_91": 0.027562
+    }
+  ],
+  "beta_crit_probe638_baseline": 10.6682,
+  "beta_crit_probe640_new": 10.660319,
+  "delta_vs_10_6682": -0.007881,
+  "elapsed_seconds": 46.2129,
+  "sha256": "3d56e49d806b19610b1b6882e96a621d8f993f98796155bc105a7a9188517ff0"
+}
