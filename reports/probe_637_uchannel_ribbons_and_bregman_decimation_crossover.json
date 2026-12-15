@@ -1,0 +1,269 @@
+{
+  "probe_id": "Probe_637",
+  "title": "0-RNG Wave 1A/1B/1C: Sublattice Tilings, Bregman Hessian Floor, SVD RB & Chessboard-Peierls Handoff",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "rng_calls": 0,
+  "wave1a_sublattice_tilings": [
+    {
+      "name": "1x1 Checkerboard (Baseline k=12/7)",
+      "L_sp": 12,
+      "num_active_squares": 72,
+      "spatial_coverage_rho_sp": 0.5,
+      "wall_coverage_rho_walls": 1.0,
+      "shared_internal_edges": 0,
+      "incidence_out_of_12": 7.0,
+      "effective_holder_k": 1.714286,
+      "beats_12_7": false
+    },
+    {
+      "name": "2x2 Corner/L-Moat P=3",
+      "L_sp": 12,
+      "num_active_squares": 64,
+      "spatial_coverage_rho_sp": 0.444444,
+      "wall_coverage_rho_walls": 0.666667,
+      "shared_internal_edges": 64,
+      "incidence_out_of_12": 5.555556,
+      "effective_holder_k": 2.16,
+      "beats_12_7": false
+    },
+    {
+      "name": "3x3 Moat P=4",
+      "L_sp": 12,
+      "num_active_squares": 81,
+      "spatial_coverage_rho_sp": 0.5625,
+      "wall_coverage_rho_walls": 0.75,
+      "shared_internal_edges": 108,
+      "incidence_out_of_12": 6.125,
+      "effective_holder_k": 1.959184,
+      "beats_12_7": false
+    },
+    {
+      "name": "Sheared Ribbon (x+y)%3 in {0,1}",
+      "L_sp": 12,
+      "num_active_squares": 96,
+      "spatial_coverage_rho_sp": 0.666667,
+      "wall_coverage_rho_walls": 1.0,
+      "shared_internal_edges": 96,
+      "incidence_out_of_12": 7.333333,
+      "effective_holder_k": 1.636364,
+      "beats_12_7": true
+    },
+    {
+      "name": "Sheared Ribbon (x+y)%4 in {0,1,2}",
+      "L_sp": 12,
+      "num_active_squares": 108,
+      "spatial_coverage_rho_sp": 0.75,
+      "wall_coverage_rho_walls": 1.0,
+      "shared_internal_edges": 144,
+      "incidence_out_of_12": 7.5,
+      "effective_holder_k": 1.6,
+      "beats_12_7": true
+    },
+    {
+      "name": "Corner-Touching Domino (x+2y)%4 in {0,1}",
+      "L_sp": 12,
+      "num_active_squares": 72,
+      "spatial_coverage_rho_sp": 0.5,
+      "wall_coverage_rho_walls": 0.875,
+      "shared_internal_edges": 36,
+      "incidence_out_of_12": 6.5,
+      "effective_holder_k": 1.846154,
+      "beats_12_7": false
+    },
+    {
+      "name": "Corner-Touching Domino (2x+3y)%6 in {0..3}",
+      "L_sp": 12,
+      "num_active_squares": 96,
+      "spatial_coverage_rho_sp": 0.666667,
+      "wall_coverage_rho_walls": 1.0,
+      "shared_internal_edges": 96,
+      "incidence_out_of_12": 7.333333,
+      "effective_holder_k": 1.636364,
+      "beats_12_7": true
+    },
+    {
+      "name": "3-Cube Shear Slice (x+y)%5 in {0,1,2}",
+      "L_sp": 10,
+      "num_active_squares": 60,
+      "spatial_coverage_rho_sp": 0.6,
+      "wall_coverage_rho_walls": 0.8,
+      "shared_internal_edges": 80,
+      "incidence_out_of_12": 6.4,
+      "effective_holder_k": 1.875,
+      "beats_12_7": false
+    }
+  ],
+  "wave1a_ribbon_comparisons": [
+    {
+      "beta1": 1.0,
+      "f_up_checkerboard_12_7": -0.947948,
+      "f_up_staircase_18_11_ideal_1p": -0.9505,
+      "f_up_ribbon_8_5_ideal_1p": -0.951684
+    },
+    {
+      "beta1": 2.15,
+      "f_up_checkerboard_12_7": -1.889525,
+      "f_up_staircase_18_11_ideal_1p": -1.903073,
+      "f_up_ribbon_8_5_ideal_1p": -1.909176
+    },
+    {
+      "beta1": 3.75,
+      "f_up_checkerboard_12_7": -2.907741,
+      "f_up_staircase_18_11_ideal_1p": -2.959156,
+      "f_up_ribbon_8_5_ideal_1p": -2.977569
+    },
+    {
+      "beta1": 5.0,
+      "f_up_checkerboard_12_7": -3.491306,
+      "f_up_staircase_18_11_ideal_1p": -3.595715,
+      "f_up_ribbon_8_5_ideal_1p": -3.625176
+    }
+  ],
+  "wave1b_bregman_curvatures": [
+    {
+      "beta": 6.0,
+      "min_curv": 0.109237,
+      "max_curv": 0.425524
+    },
+    {
+      "beta": 7.0,
+      "min_curv": 0.109551,
+      "max_curv": 0.429349
+    },
+    {
+      "beta": 8.0,
+      "min_curv": 0.109776,
+      "max_curv": 0.431889
+    },
+    {
+      "beta": 8.7979,
+      "min_curv": 0.109913,
+      "max_curv": 0.433376
+    },
+    {
+      "beta": 9.5,
+      "min_curv": 0.110013,
+      "max_curv": 0.434422
+    },
+    {
+      "beta": 10.0,
+      "min_curv": 0.110074,
+      "max_curv": 0.435054
+    },
+    {
+      "beta": 10.7403,
+      "min_curv": 0.110154,
+      "max_curv": 0.435856
+    }
+  ],
+  "wave1b_bregman_svd_flow": [
+    {
+      "beta": 6.0,
+      "f_low_91": -5.398227,
+      "f_low_Bregman_SVD": -5.416552,
+      "delta_vs_91": -0.018325
+    },
+    {
+      "beta": 7.0,
+      "f_low_91": -5.778014,
+      "f_low_Bregman_SVD": -5.793662,
+      "delta_vs_91": -0.015649
+    },
+    {
+      "beta": 8.0,
+      "f_low_91": -6.091468,
+      "f_low_Bregman_SVD": -6.106183,
+      "delta_vs_91": -0.014715
+    },
+    {
+      "beta": 8.7979,
+      "f_low_91": -6.308788,
+      "f_low_Bregman_SVD": -6.324717,
+      "delta_vs_91": -0.015929
+    },
+    {
+      "beta": 9.5,
+      "f_low_91": -6.481544,
+      "f_low_Bregman_SVD": -6.499877,
+      "delta_vs_91": -0.018334
+    },
+    {
+      "beta": 10.0,
+      "f_low_91": -6.595794,
+      "f_low_Bregman_SVD": -6.615969,
+      "delta_vs_91": -0.020175
+    },
+    {
+      "beta": 10.7403,
+      "f_low_91": -6.753515,
+      "f_low_Bregman_SVD": -6.776892,
+      "delta_vs_91": -0.023377
+    }
+  ],
+  "wave1b_finite_L_tree_budget": [
+    {
+      "L": 2,
+      "fixed_tree_links": 15,
+      "active_links": 49,
+      "ratio_vs_3L4": 1.02083333
+    },
+    {
+      "L": 4,
+      "fixed_tree_links": 255,
+      "active_links": 769,
+      "ratio_vs_3L4": 1.00130208
+    },
+    {
+      "L": 8,
+      "fixed_tree_links": 4095,
+      "active_links": 12289,
+      "ratio_vs_3L4": 1.00008138
+    },
+    {
+      "L": 16,
+      "fixed_tree_links": 65535,
+      "active_links": 196609,
+      "ratio_vs_3L4": 1.00000509
+    },
+    {
+      "L": 32,
+      "fixed_tree_links": 1048575,
+      "active_links": 3145729,
+      "ratio_vs_3L4": 1.00000032
+    }
+  ],
+  "wave1c_certified_beta_crit_tube_f91": 10.740355,
+  "wave1c_chessboard_peierls_handoff": [
+    {
+      "beta": 10.75,
+      "opt_beta1": 3.6,
+      "u_secant_upper": 0.549534,
+      "margin_below_0_55": 0.000466,
+      "peierls_N_star_p01": 9884
+    },
+    {
+      "beta": 10.85,
+      "opt_beta1": 3.65,
+      "u_secant_upper": 0.544732,
+      "margin_below_0_55": 0.005268,
+      "peierls_N_star_p01": 875
+    },
+    {
+      "beta": 11.06,
+      "opt_beta1": 3.75,
+      "u_secant_upper": 0.534902,
+      "margin_below_0_55": 0.015098,
+      "peierls_N_star_p01": 306
+    },
+    {
+      "beta": 11.75,
+      "opt_beta1": 4.0,
+      "u_secant_upper": 0.504834,
+      "margin_below_0_55": 0.045166,
+      "peierls_N_star_p01": 102
+    }
+  ],
+  "elapsed_seconds": 45.6783,
+  "sha256": "3a8dea658bea8867f9680b06cf8b1394643d33660136b911d0cfd010bd12ee8c"
+}
