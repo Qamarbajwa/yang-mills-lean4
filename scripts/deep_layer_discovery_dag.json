@@ -567,6 +567,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF101SectorSplitBCC5AndCycRotatedAltDVBridge.lean (.olean verified, 4800 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_645_sector_split_bcc5_and_cyc_rotated_alt_dv_drop.json (0 RNG, 4x4x4 brick MILP=8/160-of-192=83.33% refuted vs k=24/17, L=4,8 8/8 cyc_cols & (8,0,-8) invariance verified, W_I(S^(0)) split + 4-aligned W_A(cyc) at eta_A=0.0794 gives df_low=+0.02174, LHS@9.835=0.94259989 < RHS=0.94409731, beta_crit_645=9.830430 [-0.066680 vs F100; -1.912670 vs F72], sha256=3ecadafc19626796...)",
       "completed_utc": "2026-12-15T07:24:05.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-19",
+      "layer": 4,
+      "title": "Milestone F102 + 0-RNG Probe 646: 2x1x1 Dimer Gomory Vertex No-Go, {1, 8, 10+10bar, 27, >=35} BCC5 Split, 66-Irrep Multi-Casimir DV Tilt & O(8) 10th-Moment + Ad-Invariant Pythagorean Schur Sub-9.800 Crossing (beta_crit_646 = 9.794596)",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF102MulticasimirPythagoreanSchurAndSub980Bridge.lean (.olean verified, 4801 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_646_bcc5_sector_dimer_audit_and_multicasimir_e10_dv_sub980.json (0 RNG, Gomory deg-4 cut 8*N<=L^3 caps L=4,6,8 edges<=5/6 & faces 33/48<34/48 BCC5, SU(3) 11/144 discriminant identity + Schur Herm fraction + O(8) e8^2<=e6*e10, 66-irrep multi-Casimir tilt + Pythagorean Ad-Schur rem_split=0.01324864 gives LHS@9.800=0.94233079 < RHS_144_BCC5=0.94409731 [margin=0.00176652], beta_crit_646=9.794596 [-0.035834 vs F101; -1.948504 vs F72], sha256=4b7f3e48cbdd1f9f...)",
+      "completed_utc": "2026-12-15T14:25:00.000000+00:00"
     }
   ],
   "synthesis_bridges": [
