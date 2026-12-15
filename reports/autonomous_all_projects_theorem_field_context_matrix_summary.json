@@ -1,9 +1,9 @@
 {
   "matrix_id": "Autonomous_All_Projects_Theorem_Field_Context_Patent_Matrix",
-  "generated_utc": "2026-12-15T02:57:18.439224+00:00",
+  "generated_utc": "2026-12-15T03:03:58.046706+00:00",
   "author": "Qamar Munawer",
   "methodology_note": "ai is being used as a tool.",
-  "patent_status": "Patent Pending (Copyright (c) 2026 Qamar Munawer)",
+  "patent_status": "Dual-Track IP: Defensive Publication (Open Prior Art) + Patent Pending Applications (Copyright (c) 2026 Qamar Munawer)",
   "total_lean_files": 2273,
   "total_theorems_indexed": 14530,
   "total_multi_field_theorems": 13031,
@@ -345,6 +345,9 @@
     {
       "code": "PF-01",
       "name": "Subtractive Quotient & Guyan-Schur Drift-Taring Engine",
+      "ip_strategy": "BOTH (Defensive Prior Art: Lean 4 Schur math + Zenodo DOIs; Patent Claim: HBIM/CFD/F60 hardware/solver pipelines)",
+      "defensive_prior_art": "Abstract Schur identity S = D - B^T A^{-1} B, Lean 4 F60 clock identity & Zenodo DOIs (open prior art)",
+      "patent_claim_gate": "FILE-BEFORE-DISCLOSE: HBIM 0.00001-3 Hz drift filter, FEM/CFD Schur preconditioner & F60 navigation filter apparatus",
       "apparatus": "subtractive_solver.py, hbim_schur_tare.py, F60 multi-clock pulsar/navigation filter",
       "technical_effect": "Projects out bulk/thermal/gauge drift (cond(A) > 10^6 -> cond(S) < 100; >= 100x clock-drift recovery)",
       "paper_topics": [
@@ -369,6 +372,9 @@
     {
       "code": "PF-02",
       "name": "Orthogonal Multi-Wavelength Toroidal Optical Harvester & Strang-Trotter Time Engine",
+      "ip_strategy": "BOTH (Defensive Prior Art: YM211-YM213 orthogonal rate math; Patent Claim: Physical toroidal P-N waveguide device)",
+      "defensive_prior_art": "YM211-YM213 coupled-mode rate identity & Strang-Trotter unitary algebra (open math prior art)",
+      "patent_claim_gate": "FILE-BEFORE-DISCLOSE: Toroidal semiconductor waveguide photovoltaic device & real-time coupled-mode tuning controller",
       "apparatus": "torus_harvester_and_time_engine.py, toroidal waveguide P-N extractor, coupled-mode tuner",
       "technical_effect": "Decouples optical path from radial carrier collection d < L_d, overcoming planar mu*L_d cap (eta -> 1.0)",
       "paper_topics": [
@@ -389,6 +395,9 @@
     {
       "code": "PF-03",
       "name": "Three-Split 8-Octant Chiral Domain Preconditioner & Turbulence Filter",
+      "ip_strategy": "BOTH (Defensive Prior Art: Cl(3,0) chiral split & F42-F44 algebra; Patent Claim: Parallel CFD/EM Krylov preconditioner pipeline)",
+      "defensive_prior_art": "Chiral F+/F- splitting theorems, SO(4) Cartan-Killing orthogonalization & homochiral vanishing (open math prior art)",
+      "patent_claim_gate": "FILE-BEFORE-DISCLOSE: Parallel 8-octant projector preconditioner software/ASIC pipeline for CFD/EM solvers",
       "apparatus": "octant_preconditioner.py, filter_homochiral_fluid_modes, Krylov/GMRES zero-mode deflator",
       "technical_effect": "25% turbulent state DOF reduction with zero helical-vorticity loss & Abelian zero-mode deflation",
       "paper_topics": [
@@ -409,6 +418,9 @@
     {
       "code": "PF-04",
       "name": "Neuro-Symbolic Zero-Trust 'Premise A -> Verdict' AI Formal Governance Gateway",
+      "ip_strategy": "BOTH (Defensive Prior Art: Epistemic lock definitions & Lean 4 audit theorems; Patent Claim: Automated BIM/CAD/AI gating architecture)",
+      "defensive_prior_art": "Three-Tier Epistemic Lock & VerifyNoTraps v2.1 axiom-allowlist specification (open prior art)",
+      "patent_claim_gate": "FILE-BEFORE-DISCLOSE: Deterministic SHA-256 BIM/CAD/AI compliance gateway blocking uncertified LLM outputs in runtime",
       "apparatus": "premise_a_bridge_harness.py, VerifyNoTraps v2.1 AST kernel verifier, BIM/CAD compliance firewall",
       "technical_effect": "Deterministic SHA-256 gating blocking unverified axioms, hallucinations & horizon leaks pre-execution",
       "paper_topics": [
@@ -433,6 +445,9 @@
     {
       "code": "PF-05",
       "name": "Relational Conformal Timebase, Exterior Exponential Shielding & A2 / Tangent-Bregman Spectral Engines",
+      "ip_strategy": "BOTH (Defensive Prior Art: Lean 4 F29/F75/F88/F95-F96 theorems; Patent Claim: Conformal clock watchdog, shield sizer & A2/Bregman estimator)",
+      "defensive_prior_art": "Abstract conformal time map 1-e^-Ht, A2 Ramanujan-Hecke identity & Ad_SU(3) Bregman proofs (open prior art)",
+      "patent_claim_gate": "FILE-BEFORE-DISCLOSE: Overflow-free conformal clock controller, metamaterial r>ln(1/eps)/Delta barrier sizer & fast S-dual state estimator",
       "apparatus": "Conformal timebase Watchdog, F75 exponential barrier sizing engine, 49-pt A2 Poisson S-dual & Ad_SU(3) Bregman filter",
       "technical_effect": "Overflow-free timebase, 49-pt vs 5,050-irrep (4.42e-16) heat-kernel speed, 337x-1151x Bregman separation",
       "paper_topics": [
@@ -457,6 +472,9 @@
     {
       "code": "PF-06",
       "name": "Heavy-Hex Quantum Circuit Topology Mapper, Hopf S3 Entanglement Controller & Boolean Witness Compiler",
+      "ip_strategy": "BOTH (Defensive Prior Art: Hopf Clifford-torus entanglement & spanning-tree math; Patent Claim: Heavy-hex QPU compiler & parity controller)",
+      "defensive_prior_art": "Hopf S^3->S^2 entanglement geometry & spanning-tree witness reduction theorems (open prior art)",
+      "patent_claim_gate": "FILE-BEFORE-DISCLOSE: Heavy-hex QPU Kogut-Susskind transpiler, photonic fusion parity gate & Boolean circuit witness compiler",
       "apparatus": "IBM Heron r2 156q heavy-hex Kogut-Susskind mapper, Hopf Clifford-torus state synthesizer, spanning-tree compiler",
       "technical_effect": "Hardware-native non-Abelian gauge simulation, Bell/CHSH 2.7363 control & decidable witness extraction",
       "paper_topics": [
@@ -477,6 +495,9 @@
     {
       "code": "PF-07",
       "name": "Thermal-MHD Core Potential Harvester, Split-Disc Silicon Chip Architecture & Geoid Clock Gradiometer",
+      "ip_strategy": "BOTH (Defensive Prior Art: Core thermal-MHD & WGS84 isochrone proofs; Patent Claim: Thermal-airflow MHD generator & split-disc chip layout)",
+      "defensive_prior_art": "Boundary thermal/airflow MHD dynamo & geoid proper-time cancellation equations (open prior art)",
+      "patent_claim_gate": "FILE-BEFORE-DISCLOSE: Toroidal thermal-airflow MHD magnetic energy converter, split-disc silicon die & entangled clock gradiometer",
       "apparatus": "Thermal-airflow-MHD core magnetic generator, split-disc silicon strain-tared die, WGS84 geoid optical-clock gradiometer",
       "technical_effect": "Converts boundary/thermal potential differentials into stabilized magnetic flux, silicon dissipation & orbital time sync",
       "paper_topics": [
@@ -499,6 +520,9 @@
     {
       "code": "PF-08",
       "name": "Zero-RNG Certified Crossover & Lattice Transfer Preconditioner (Comb, Knight-Corner & Clebsch-Gordan SDP)",
+      "ip_strategy": "BOTH (Defensive Prior Art: F88-F96 & Probe 630-640 0-RNG bounds; Patent Claim: Deterministic industrial SDP optimization & QA solver engine)",
+      "defensive_prior_art": "4-axis temporal-comb Haar peeling & sheared Knight-Corner moat-ladder theorems (open math prior art)",
+      "patent_claim_gate": "FILE-BEFORE-DISCLOSE: 0-RNG deterministic SDP dual-certificate engine for automated physical simulation & QA verification",
       "apparatus": "Temporal-comb Haar peeler, Knight-Corner moat-ladder spectral solver, Clebsch-Gordan + OS SDP dual certificate generator",
       "technical_effect": "Replaces stochastic Monte Carlo with 0-RNG L-uniform convex/SDP certificates across crossover regimes",
       "paper_topics": [
@@ -863,6 +887,6 @@
       }
     }
   ],
-  "elapsed_seconds": 12.7592,
-  "sha256": "e134f823ce5f318d6d91eb35f1c3593a734d529849c6b106238829d02097dd76"
+  "elapsed_seconds": 3.5407,
+  "sha256": "b622740d797cdcaab07eb3d0a8991c334b9e982a318854f156504cb04fe08026"
 }

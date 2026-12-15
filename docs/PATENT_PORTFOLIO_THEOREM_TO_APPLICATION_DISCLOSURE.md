@@ -111,5 +111,13 @@ Every active canonical manuscript topic in our 6-workspace ecosystem maps direct
 
 ---
 
+## Dual-Track IP Strategy — Defensive Publication (`Open Prior Art`) + Patent Application (`File-First`)
+
+This portfolio executes **both** complementary IP tracks in strict separation so fundamental mathematics stays open while concrete industrial apparatuses remain patent-eligible:
+1. **Track A — Defensive Publication Layer (`OPEN PRIOR ART`):** Pure Lean 4 formal theorems (`0 sorryAx`), abstract equations, and timestamped Zenodo DOIs / GitHub records establish indisputable prior art blocking third parties from monopolizing underlying mathematical identities while preserving freedom to operate.
+2. **Track B — Patent Application Layer (`FILE-BEFORE-DISCLOSE` / `Patent Pending`):** Concrete physical devices, semiconductor/toroidal waveguide geometries, thermal-MHD magnetic energy harvesters, Krylov/SDP solver engines, QPU compilers, and SHA-256 governance gateways are held behind a **file-before-enabling-disclosure gate** prior to publishing industrial schematics (see [DUAL_TRACK_DEFENSIVE_PUBLICATION_AND_PATENT_REGISTRY.md](DUAL_TRACK_DEFENSIVE_PUBLICATION_AND_PATENT_REGISTRY.md)).
+
+---
+
 ## Associated IP Summary (`F88–F96` + `ModuleXCV` + `F29`, `F60`, `F65`, `F67`, `F68`, `F75`, `F82` + `Probes 630–640` + `engineering_spinoffs/`)
 All files enumerated in the root [NOTICE](../NOTICE) carry matching `Copyright (c) 2026 Qamar Munawer. All rights reserved.` and `Patent Pending` notices linking back to this disclosure.
