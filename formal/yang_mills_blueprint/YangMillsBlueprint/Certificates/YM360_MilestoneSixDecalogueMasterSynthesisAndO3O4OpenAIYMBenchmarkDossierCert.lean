@@ -10,7 +10,7 @@ import YangMillsBlueprint.Certificates.YM359_OffDiagonalCountertermCovarianceRen
 set_option linter.style.longLine false
 
 /-!
-# YM360: Milestone 360 (`Probe 110`) — Grand Six-Decalogue Master Synthesis (`YM301`–`YM360`, 60 Certificates, `4,073` Lean 4 Build Jobs) and Complete `O(3)`/`O(4)` + `OpenAI-YM` Benchmark Alignment Dossier
+# YM360: Milestone 360 (`Probe 110`) — Grand Six-Decalogue Master Synthesis (`YM301`–`YM360`, 60 Certificates, `4,073` Lean 4 Build Jobs) and Complete `O(3)`/`O(4)` + `External-YM` Benchmark Alignment Dossier
 
 This milestone certificate synthesizes all six decalogues (`YM301`–`YM360`, 60 formal Lean 4
 certificates, `Probes 51`–`110`) while locking the complete two-tier epistemic boundary:

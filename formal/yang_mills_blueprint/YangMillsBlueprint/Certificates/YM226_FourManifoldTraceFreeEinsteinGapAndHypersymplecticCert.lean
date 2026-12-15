@@ -8,7 +8,7 @@ import Mathlib.Tactic.Positivity
 Certificate YM226: Four-Manifold Trace-Free Einstein-Ricci `L^2` Gap, Unique 4D Scale Invariance,
 and Donaldson Hypersymplectic-to-Hyperkähler Triple Orthogonalization (`0` `sorry`, `0` custom axioms).
 
-Bridges 4D Riemannian Einstein curvature (`openai_math` `einstein-gap.pdf`), self-dual curvature
+Bridges 4D Riemannian Einstein curvature (`external_math_archive` `einstein-gap.pdf`), self-dual curvature
 projections (`YM156`), and hypersymplectic-to-hyperkähler Gram diagonalization (`P2_HODGE`):
 1. Four-Manifold Trace-Free Einstein Decomposition `E_g = Ric_g - (Scal_g / 4) g`:
    Exact trace cancellation, orthogonal norm split `|Ric|^2 = |E|^2 + Scal^2 / 4`, characterization

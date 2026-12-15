@@ -11,7 +11,7 @@ import YangMillsBlueprint.PhysicalMechanism.Native4DDobrushinWuConditionalVarian
 Author: Qamar Munawer
 Methodology note: ai is being used as a tool.
 
-Inspired by `google-deepmind/formal-papers` `DobrushinPoincare.lean` and `DobrushinWuTensorization.lean`,
+Inspired by `external-formal-archive/formal-papers` `DobrushinPoincare.lean` and `DobrushinWuTensorization.lean`,
 every theorem in this module directly binds Mathlib's intrinsic `Measure.haar` on the compact
 4D gauge group `GaugeField4D L (SUNGroup 3)` (`wilsonHaar4D`, `wilsonBoltzmannWeight4D`,
 `wilsonPartition4D`, `wilsonExpect4D`), `Finset (Site4D L)`, `gaugeTransform4D`,

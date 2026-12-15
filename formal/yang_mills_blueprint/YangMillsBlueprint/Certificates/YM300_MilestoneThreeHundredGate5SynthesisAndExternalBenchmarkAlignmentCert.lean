@@ -13,7 +13,7 @@ import YangMillsBlueprint.Certificates.YM299_SU3CasimirEigenvalueTransferFormFac
 
 Milestone `YM300` consolidates the entire `YM290`–`YM299` continuum-wall architecture over concrete
 `4D` `SU(3)` `wilsonHaar4D L (SUNGroup 3)` and formally aligns our verified-finite scope with the
-November 2026 international constructive-QFT benchmarks (`yang-mills-group/YM` / `OpenAI-YM-20261028`
+November 2026 international constructive-QFT benchmarks (`yang-mills-group/YM` / `External-YM-20261028`
 David Gross-Arthur Jaffe validation report and Piazza-Shen `arXiv:2610.35286` `2D` all-`β` LSI):
 
 1. **External Benchmark Dimensional & Crossover Scope Alignment
@@ -22,7 +22,7 @@ David Gross-Arthur Jaffe validation report and Piazza-Shen `arXiv:2610.35286` `2
      3-cube Bianchi frustration on `[0, 1]²` (`N_bianchi = 0`, single-block LSI `= 3 / 2` independent
      of `β`), whereas `4D` `SU(3)` on `[0, 1]⁴` carries `24 - 17 = 7` independent Bianchi constraints
      after `d₃ ∘ d₂ = 0` reduction (`47` on `𝕋⁴₂`).
-   - Formalizes why UV scaling-limit compactness alone (`OpenAI-YM-20261028` checkpoints `A1`–`A8`,
+   - Formalizes why UV scaling-limit compactness alone (`External-YM-20261028` checkpoints `A1`–`A8`,
      giving subsequential existence with spectral floor `Δ_subseq ≥ 0`) is strictly weaker than a
      positive mass gap `0 < Δ_phys`, requiring uniform `5`-shell infrared crossover coercivity and
      `ℤ₃` center-vortex purity `u₀(M₀) < 1 / 6` to exclude `Δ_subseq = 0`.

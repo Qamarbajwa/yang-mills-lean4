@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import YangMillsBlueprint.PhysicalMechanism.CubicOhGlueballProjectorsAnd3DStandingWaveMasses
 
 /-!
-# Left-Hand-Side Physical Mechanism VII: Anthropic ETH Singlet-SWAP 9x9 Matrix Rank Factorization, OpenAI Tanner-Graph 72-Check / 45-Loop Multi-Block Decoupling & Seven-Module Bochner Synthesis
+# Left-Hand-Side Physical Mechanism VII: External Benchmark ETH Singlet-SWAP 9x9 Matrix Rank Factorization, External Benchmark Tanner-Graph 72-Check / 45-Loop Multi-Block Decoupling & Seven-Module Bochner Synthesis
 
 Authors: Qamar Munawer
 Methodology: ai is being used as a tool

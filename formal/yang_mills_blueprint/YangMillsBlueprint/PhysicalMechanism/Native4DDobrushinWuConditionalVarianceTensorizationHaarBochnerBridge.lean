@@ -11,7 +11,7 @@ Author: Qamar Munawer
 Methodology note: ai is being used as a tool.
 
 Inspired by the general measurable-space Dobrushin–Wu variance tensorization architecture
-(`google-deepmind/formal-papers` `DobrushinWuTensorization.lean`), every theorem in this module
+(`external-formal-archive/formal-papers` `DobrushinWuTensorization.lean`), every theorem in this module
 directly binds Mathlib's intrinsic `Measure.haar` on the compact 4D gauge group
 `GaugeField4D L (SUNGroup 3)` (`wilsonHaar4D`, `wilsonBoltzmannWeight4D`, `wilsonPartition4D`,
 `wilsonExpect4D`), `Finset (Site4D L)`, `gaugeTransform4D`, `plaquetteHolonomy4D`, and `sunChar 3`

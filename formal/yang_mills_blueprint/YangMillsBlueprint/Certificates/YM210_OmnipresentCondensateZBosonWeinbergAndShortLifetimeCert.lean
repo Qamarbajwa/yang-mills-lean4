@@ -75,7 +75,7 @@ theorem ym210_mexican_hat_omnipresent_condensate_and_radial_curvature :
 /-- 2. `Z^0`-PHOTON `2×2` WEINBERG-CAYLEY MIXING & INVISIBLE-WIDTH TARING (`0` HYPOTHESES):
        (a) For `g, g', v > 0`, the `2×2` neutral gauge squared-mass matrix `(v^2/4) [[g^2, -g*g'], [-g*g', g'^2]]`
            has zero determinant (massless photon), positive trace `m_Z^2 = v^2*(g^2+g'^2)/4 > m_W^2 = v^2*g^2/4 > 0`,
-           exact photon null-mode `(g', g)`, exact `Z^0` eigenmode `(g, -g')`, and Alpöge-Claude Cayley unit-circle
+           exact photon null-mode `(g', g)`, exact `Z^0` eigenmode `(g, -g')`, and Alpoge-Chained-RH Cayley unit-circle
            parametrization `((1 - t^2)/(1 + t^2))^2 + (2*t/(1 + t^2))^2 = 1`;
        (b) Subtracting visible decay width `Γ_vis` from total `Z^0` width `Γ_tot` (`Seeing Negatively`) isolates
            the dark neutrino sector `N_ν = (Γ_tot - Γ_vis) / Γ_ν` (`= 3` on `(24952, 19963, 1663)`). -/

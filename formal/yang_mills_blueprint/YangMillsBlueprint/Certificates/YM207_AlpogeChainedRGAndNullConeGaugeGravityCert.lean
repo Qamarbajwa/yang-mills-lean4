@@ -3,7 +3,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
-# YM207: Unconditional Alpöge-Claude Chained Running-Coupling Telescoping Bound
+# YM207: Unconditional Alpoge-Chained-RH Chained Running-Coupling Telescoping Bound
 #        and Coupled `SU(3)` Yang-Mills Null-Cone Gravity Focusing & Finite-`G_N` Resummation
 #        (`0` `sorry`, `0` Custom Axioms, Direct Extension of `arXiv:2611.34924`)
 
@@ -19,7 +19,7 @@ set_option linter.unusedSimpArgs false
 open scoped BigOperators Matrix
 open MeasureTheory Filter Topology Set
 
-/-- 1. UNCONDITIONAL ALPÖGE-CLAUDE `K`-STEP RUNNING-COUPLING TELESCOPING REMAINDER BOUND (`0` HYPOTHESES):
+/-- 1. UNCONDITIONAL Alpoge-Chained-RH `K`-STEP RUNNING-COUPLING TELESCOPING REMAINDER BOUND (`0` HYPOTHESES):
        Along the asymptotic-freedom running coupling trajectory `β_k = β_0 + Δβ * k` (`0 < β_0`, `0 < Δβ`),
        proves across ALL chain lengths `K : ℕ` that cumulative two-loop remainders `C_2 / (β_k * β_{k+1})`
        telescope identically to `(C_2 / Δβ) * (1 / β_0 - 1 / (β_0 + Δβ * K)) <= C_2 / (β_0 * Δβ)`! -/

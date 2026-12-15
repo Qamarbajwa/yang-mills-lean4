@@ -15,7 +15,7 @@ import Mathlib.Tactic
 # YM272: Variational Minimum-Roughness Survival, Feshbach–Schur Complex Resonance Poles
 # `z = E_ren - i Γ / 2`, Relativistic Medium Ceiling `v_g < c`, and Topological Floor Lock `Γ = 0`
 
-Completes the four-part continuum-medium synthesis (`YM267`, `NS-OpenAI Bridge`, `YM271`, `YM272`):
+Completes the four-part continuum-medium synthesis (`YM267`, `NS-External Bridge`, `YM271`, `YM272`):
 
 1. **Roughness Dies First & Rayleigh–Ritz Fundamental Mode Survival (`ym272_rayleigh_ritz_roughness_suppression`):**
    For any discrete spectrum `0 ≤ λ₀ < λ_k` (`k ≥ 1`) evolving under `exp(-λ_k t)` (`t > 0`),

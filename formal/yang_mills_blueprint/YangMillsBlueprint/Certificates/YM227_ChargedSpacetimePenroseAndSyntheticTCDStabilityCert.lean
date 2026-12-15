@@ -3,7 +3,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
 /-!
-Certificate YM227: Charged Spacetime Penrose Horizon Rigidity (`openai_math`) and `C^0` Synthetic
+Certificate YM227: Charged Spacetime Penrose Horizon Rigidity (`external_math_archive`) and `C^0` Synthetic
 Timelike Curvature-Dimension `TCD` Shockwave Limit Stability (`Cavalletti-Mondino`)
 (`0` `sorry`, `0` `admit`, `0` custom axioms).
 

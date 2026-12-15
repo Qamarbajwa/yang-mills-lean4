@@ -14,7 +14,7 @@ Author: Qamar Munawer
 Methodology note: ai is being used as a tool.
 
 Distilled from Rule 7 `V1` zero-sorry corpus targets (`PaperLib` `BochnerMatrix`,
-`HaarDensity`, `BakryEmery`, `LatticePolymer`; `alpoge_claude_rh_2026` `TransferRtt`).
+`HaarDensity`, `BakryEmery`, `LatticePolymer`; `external_chained_rh_2026` `TransferRtt`).
 Zero `sorryAx`, zero custom axioms, zero `omega`, zero `field_simp`, zero standalone
 helper `def`s, zero `lemma` declarations, `+5` exact Tier A-Core (`+0` Tier B/C drift),
 preserving `WitnessBoundSUN3Tier2HorizonLock true false false`.

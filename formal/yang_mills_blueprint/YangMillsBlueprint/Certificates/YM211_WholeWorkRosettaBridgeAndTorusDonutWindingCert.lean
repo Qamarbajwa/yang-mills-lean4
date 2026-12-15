@@ -31,7 +31,7 @@ private lemma ym211_trace_cubic_comm_ring {R : Type*} [CommRing R] (M : Matrix (
            `2 * (Tr(M^3) - 3 * det M) = Tr(M) * (3 * Tr(M^2) - (Tr M)^2)`;
        (b) In 4D `SU(3)` (`Tr U = 0 ∧ det U = 1` over `ℂ`), `Tr(U^3) = 3` even when `Tr U = 0`;
            in 3D incompressible Navier-Stokes (`Tr S = 0` over `ℝ`), `Tr(S^3) = 3 * det S`;
-       (c) Alpöge-Claude `growthLoc` `3×3` entry floor: if `det M = 1` (`M : Matrix (Fin 3) (Fin 3) ℂ`)
+       (c) Alpoge-Chained-RH `growthLoc` `3×3` entry floor: if `det M = 1` (`M : Matrix (Fin 3) (Fin 3) ℂ`)
            and `∀ i j, ‖M i j‖ ≤ B` (`0 ≤ B`), then `1 ≤ 6 * B^3` (`B^3 ≥ 1 / 6`). -/
 theorem ym211_universal_3x3_trace_null_cubic_and_entry_floor :
     (∀ {R : Type*} [CommRing R] (M : Matrix (Fin 3) (Fin 3) R),

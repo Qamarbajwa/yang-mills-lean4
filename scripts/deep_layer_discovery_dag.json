@@ -465,6 +465,27 @@
       "refutes_seams": [],
       "evidence": "Native4DMilestoneF69Coupled4DFreeEnergyLogConvexityBridge.lean (.olean verified, 4766 jobs) + scripts/probe_608_coupled_4d_free_energy_log_convexity_receipt.json (GPU PASS, u_4D strictly decreasing 0.647 -> 0.403, convexity sandwich=True, coupled 4D beta=5.7 closes at N*=94 & beta=6.0 at N*=52 inside 2^4 hypercube N=96, sha256=21a297a02c44baba...)",
       "completed_utc": "2026-12-14T05:02:00.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-14",
+      "depth": 4,
+      "parent": "L4-LEAF-13",
+      "priority": 100,
+      "title": "48L-Subgraph 3D BCC 4-Prism k=3/2 Upper Bound, Schatten-4/Parseval Remainder & Two-Slope/NNN f_low_RB Crossover Drop to beta_crit = 10.4039",
+      "status": "PARTIAL_DISCOVERY",
+      "hypothesis_to_test": "Certify 0-RNG L-uniform spatial-edge BCC sublattice partition (k = 6L/(4L-3) -> 3/2) + Parseval Weyl-torus remainder bound + two-slope/NNN f_low_RB to drop beta_crit below 10.6603 and formalize Milestone F97 (+5 Tier A-Core).",
+      "short_slug": "BCCFourPrismSchattenBridgeAndCrossingDrop",
+      "probe_slug": "bcc_4prism_k32_upper_and_entangled_u3_flow",
+      "requires_seams": [
+        "unconditional_coupled_4d_wilson_partition_log_convexity_and_monotonicity"
+      ],
+      "provides_seams": [
+        "bcc_4prism_k32_open_prism_schatten_hs_upper_bound",
+        "zero_rng_crossover_threshold_10_4039"
+      ],
+      "refutes_seams": [],
+      "evidence": "Native4DMilestoneF97BCCFourPrismSchattenBridgeAndCrossingDrop.lean (.olean verified, 4796 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_641_bcc_4prism_k32_upper_and_entangled_u3_flow.json (0 RNG, L=4/6 100% spatial partition, Tr(H^2)=1.59161681, Parseval tail=4.44e-15, LegMargin=0.932119 vs F91 0.84524, beta_crit_641=10.403866 vs 10.6603 [-0.2564], sha256=2d89dc18060ad9ae...)",
+      "completed_utc": "2026-12-15T05:20:00.000000+00:00"
     }
   ],
   "synthesis_bridges": [

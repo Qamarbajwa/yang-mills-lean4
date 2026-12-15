@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 
 /-!
 Certificate YM230: Four-Dimensional Ricci-Flow Chern-Gauss-Bonnet Orthogonal Curvature Split,
-Root-Scale Neck Persistence (`openai_math`), Causal-Diamond Transport Curvature Recovery (`arXiv:2606.04910`),
+Root-Scale Neck Persistence (`external_math_archive`), Causal-Diamond Transport Curvature Recovery (`arXiv:2606.04910`),
 and SU(3) Gauge-Orbit Bakry-Emery Spectral Contraction (`0` `sorry`, `0` custom axioms).
 
 Author: Qamar Munawer

@@ -1,0 +1,157 @@
+{
+  "probe_id": "Probe_641",
+  "title": "0-RNG 48L-Subgraph 3D BCC 4-Prism k=3/2 Upper Bound, Parseval Remainder & Two-Slope + NNN f_low_RB",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "rng_calls": 0,
+  "track1a_bcc_combinatorics": [
+    {
+      "L": 4,
+      "bcc_cubes": 16,
+      "spatial_edges_covered": 192,
+      "spatial_edges_total": 192,
+      "max_spatial_edge_overlap": 1,
+      "subgraphs_48L": 192,
+      "uniform_plaq_hits": 104,
+      "exact_plaq_check": true,
+      "rho_4prism": 0.54166667,
+      "k_4prism": 1.84615385
+    },
+    {
+      "L": 6,
+      "bcc_cubes": 54,
+      "spatial_edges_covered": 648,
+      "spatial_edges_total": 648,
+      "max_spatial_edge_overlap": 1,
+      "subgraphs_48L": 288,
+      "uniform_plaq_hits": 168,
+      "exact_plaq_check": true,
+      "rho_4prism": 0.58333333,
+      "k_4prism": 1.71428571
+    }
+  ],
+  "track1b_bcc_4prism_legendre": {
+    "f91_cube_tube_legendre_margin": 0.84524,
+    "bcc_4prism_optimal_beta1": 3.85,
+    "bcc_4prism_f_up_at_opt": -3.04961903,
+    "bcc_4prism_legendre_margin": 0.932119,
+    "legendre_margin_gain_vs_f91": 0.086879,
+    "diagnostics_at_opt": {
+      "gamma": 5.775,
+      "parseval_total": 7.9239353938114485,
+      "tail_l2_sq": 4.440892098500626e-15,
+      "tr_H2_kept": 1.59161681,
+      "tail_rem_exact": 3.076456585044053e-14,
+      "f_up_BCC4": -3.04961903
+    }
+  },
+  "track2_flow_upgrade": [
+    {
+      "beta": 6.0,
+      "f_low_base640": -5.383377,
+      "f_low_two_slope": -5.383377,
+      "f_low_two_slope_plus_nnn": -5.383383,
+      "delta_vs_base640": -6e-06,
+      "params_opt": {
+        "h": 13.175,
+        "J": 6.0,
+        "h3": 19.875,
+        "K3": 0.125,
+        "s_star": 5.5
+      }
+    },
+    {
+      "beta": 8.0,
+      "f_low_base640": -6.066762,
+      "f_low_two_slope": -6.066762,
+      "f_low_two_slope_plus_nnn": -6.066793,
+      "delta_vs_base640": -3e-05,
+      "params_opt": {
+        "h": 22.4,
+        "J": 8.0,
+        "h3": 30.5,
+        "K3": 0.5,
+        "s_star": 5.5
+      }
+    },
+    {
+      "beta": 8.7979,
+      "f_low_base640": -6.28212,
+      "f_low_two_slope": -6.28212,
+      "f_low_two_slope_plus_nnn": -6.282246,
+      "delta_vs_base640": -0.000125,
+      "params_opt": {
+        "h": 25.0331,
+        "J": 8.7979,
+        "h3": 33.9947,
+        "K3": 0.8,
+        "s_star": 5.5
+      }
+    },
+    {
+      "beta": 9.5,
+      "f_low_base640": -6.453752,
+      "f_low_two_slope": -6.453752,
+      "f_low_two_slope_plus_nnn": -6.453379,
+      "delta_vs_base640": 0.000373,
+      "params_opt": {
+        "h": 28.85,
+        "J": 9.5,
+        "h3": 37.25,
+        "K3": 1.1,
+        "s_star": 5.5
+      }
+    },
+    {
+      "beta": 10.0,
+      "f_low_base640": -6.567841,
+      "f_low_two_slope": -6.567841,
+      "f_low_two_slope_plus_nnn": -6.566926,
+      "delta_vs_base640": 0.000915,
+      "params_opt": {
+        "h": 30.5,
+        "J": 10.0,
+        "h3": 38.5,
+        "K3": 1.4,
+        "s_star": 5.5
+      }
+    },
+    {
+      "beta": 10.35,
+      "f_low_base640": -6.644132,
+      "f_low_two_slope": -6.644132,
+      "f_low_two_slope_plus_nnn": -6.642809,
+      "delta_vs_base640": 0.001324,
+      "params_opt": {
+        "h": 31.655,
+        "J": 10.35,
+        "h3": 39.375,
+        "K3": 1.4,
+        "s_star": 5.5
+      }
+    },
+    {
+      "beta": 10.6603,
+      "f_low_base640": -6.709502,
+      "f_low_two_slope": -6.709502,
+      "f_low_two_slope_plus_nnn": -6.707844,
+      "delta_vs_base640": 0.001658,
+      "params_opt": {
+        "h": 32.679,
+        "J": 10.6603,
+        "h3": 40.1508,
+        "K3": 1.4,
+        "s_star": 5.5
+      }
+    }
+  ],
+  "track3_crossing_results": {
+    "beta_crit_probe640_f96_baseline": 10.6603,
+    "beta_crit_bcc_4prism_plus_base640": 10.40797,
+    "beta_crit_641_full": 10.403866,
+    "delta_vs_10_6603": -0.256434,
+    "f_low_at_beta_crit_641": -6.65424521
+  },
+  "elapsed_seconds": 38.8671,
+  "sha256": "2d89dc18060ad9ae279b78730ac521ebf7de1a4536b32a5cc6cacaf4c8ce462e"
+}

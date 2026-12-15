@@ -28,3 +28,23 @@ def test_no_preaccepted_proof_claim():
     state = load_yaml(ROOT, "governance/project-governance.yaml")
     assert state["current_state"]["proof_status"] == "NO_CANDIDATE_PROOF"
     assert state["current_state"]["original_verified_lemmas"] == 0
+
+
+def test_no_vendor_names_in_blueprint_theorem_headers():
+    import os
+    import re
+    bp_dir = ROOT / "formal" / "yang_mills_blueprint" / "YangMillsBlueprint"
+    decl_pat = re.compile(r"^\s*(?:private\s+|protected\s+)?(?:theorem|lemma)\s+([A-Za-z0-9_']+)", re.MULTILINE)
+    vendor_pat = re.compile(r"(openai|open_ai|claude|anthropic|deepmind|gpt[-_\s]?[456o]|gemini)", re.IGNORECASE)
+    leaks = []
+    for r, dirs, files in os.walk(bp_dir):
+        dirs[:] = [d for d in dirs if not d.startswith(".")]
+        for f in files:
+            if not f.endswith(".lean"):
+                continue
+            txt = (Path(r) / f).read_text(encoding="utf-8", errors="ignore")
+            for m in decl_pat.finditer(txt):
+                name = m.group(1)
+                if vendor_pat.search(name):
+                    leaks.append(f"{f}:{name}")
+    assert not leaks, f"Vendor names found in theorem declarations: {leaks}"
