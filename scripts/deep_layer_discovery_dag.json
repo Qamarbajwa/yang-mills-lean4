@@ -534,6 +534,31 @@
       "refutes_seams": [],
       "evidence": "Native4DMilestoneF99Maximal075CodeDVUnitaryRotationSub10Bridge.lean (.olean verified, 4798 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_643_maximal_075_code_and_dv_unitary_rotation_sub10_drop.json (0 RNG, L=4/8/12 6-staple independence 100%, LegMargin=0.93758547, lhs@beta10=0.91629027 < 0.93758547, beta_crit_643=9.935218 [-0.237783 vs F98; -1.807882 vs F72], sha256=c858719d3bf1f27d...)",
       "completed_utc": "2026-12-15T06:20:00.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-17",
+      "depth": 4,
+      "parent": "L4-LEAF-16",
+      "priority": 100,
+      "title": "5-Face BCC k=24/17 & Exact E[||S||^8] DV Rotation Breaking beta_crit < 9.900 (9.89711)",
+      "status": "PARTIAL_DISCOVERY",
+      "hypothesis_to_test": "Upgrade BCC 4-prism to 5-face BCC k=24/17 (LegMargin 0.94409758) via 96*L cover + Schur bottom-edge integration + 1/8 non-singlet sector, paired with exact 45-irrep Ad_8 E[||S||^8]-tightened DV rotation and sharp (43/8) traceless 8th-power SOS to drop beta_crit below 9.900 and formalize Milestone F100 (+5 Tier A-Core).",
+      "short_slug": "FiveFaceBCCAndExactE8DVSub990Bridge",
+      "probe_slug": "five_face_bcc_and_exact_e8_dv_sub990_drop",
+      "requires_seams": [
+        "bcc_4prism_nonsinglet_eighth_sector_bound",
+        "maximal_075_spatial_code_6staple_independence",
+        "zero_rng_crossover_threshold_09_9352_sub10"
+      ],
+      "provides_seams": [
+        "bcc_5face_k24_17_schatten_ring_bound",
+        "su3_ad8_sextic_octahedral_rem4_contraction",
+        "traceless_43_8_eighth_power_sos",
+        "zero_rng_crossover_threshold_09_8971_sub990"
+      ],
+      "refutes_seams": [],
+      "evidence": "Native4DMilestoneF100FiveFaceBCCAndExactE8DVSub990Bridge.lean (.olean verified, 4799 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_644_five_face_bcc_and_exact_e8_dv_sub990_drop.json (0 RNG, 262144-state O(8) diff<=1.78e-15, LegMargin=0.94409758, lhs@9.90=0.94314896 < 0.94409758, beta_crit_644=9.89711 [-0.038108 vs F99; -1.84599 vs F72], sha256=e5ae813a67f41640...)",
+      "completed_utc": "2026-12-15T06:48:00.000000+00:00"
     }
   ],
   "synthesis_bridges": [
