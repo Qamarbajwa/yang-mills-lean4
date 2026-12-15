@@ -1,0 +1,105 @@
+{
+  "probe_id": "Probe_638",
+  "title": "0-RNG Blockwise 8+8+1+1 su(3) Tangent Bregman Floor & Two-Point Secant Audit",
+  "author": "Qamar Munawer",
+  "methodology_note": "ai is being used as a tool.",
+  "rng_calls": 0,
+  "ad_invariant_hessian_blocks": [
+    {
+      "beta": 6.0,
+      "lam_su3_at_5": 1.04156,
+      "lam_su3_at_6": 0.88977,
+      "lam_R_I3_at_6": 0.10924,
+      "lam_iR_I3_at_6": 0.002641,
+      "ratio_su3_over_iR_I3": 336.9
+    },
+    {
+      "beta": 8.0,
+      "lam_su3_at_5": 1.44112,
+      "lam_su3_at_6": 1.22286,
+      "lam_R_I3_at_6": 0.10978,
+      "lam_iR_I3_at_6": 0.001968,
+      "ratio_su3_over_iR_I3": 621.3
+    },
+    {
+      "beta": 8.7979,
+      "lam_su3_at_5": 1.60059,
+      "lam_su3_at_6": 1.35578,
+      "lam_R_I3_at_6": 0.10991,
+      "lam_iR_I3_at_6": 0.001787,
+      "ratio_su3_over_iR_I3": 758.9
+    },
+    {
+      "beta": 10.7403,
+      "lam_su3_at_5": 1.98887,
+      "lam_su3_at_6": 1.6794,
+      "lam_R_I3_at_6": 0.11015,
+      "lam_iR_I3_at_6": 0.001459,
+      "ratio_su3_over_iR_I3": 1151.3
+    }
+  ],
+  "bregman_su3_tangent_flow_rows": [
+    {
+      "beta": 6.0,
+      "f_low_91": -5.398227,
+      "f_low_RB_SVD_base": -5.416615,
+      "f_low_RB_su3_tangent": -5.385296,
+      "tangent_lift": 0.03132,
+      "delta_tang_vs_91": 0.012931
+    },
+    {
+      "beta": 7.0,
+      "f_low_91": -5.778014,
+      "f_low_RB_SVD_base": -5.793709,
+      "f_low_RB_su3_tangent": -5.759075,
+      "tangent_lift": 0.034633,
+      "delta_tang_vs_91": 0.018939
+    },
+    {
+      "beta": 8.0,
+      "f_low_91": -6.091468,
+      "f_low_RB_SVD_base": -6.106222,
+      "f_low_RB_su3_tangent": -6.068952,
+      "tangent_lift": 0.03727,
+      "delta_tang_vs_91": 0.022516
+    },
+    {
+      "beta": 8.7979,
+      "f_low_91": -6.308788,
+      "f_low_RB_SVD_base": -6.324754,
+      "f_low_RB_su3_tangent": -6.284414,
+      "tangent_lift": 0.040339,
+      "delta_tang_vs_91": 0.024374
+    },
+    {
+      "beta": 9.5,
+      "f_low_91": -6.481544,
+      "f_low_RB_SVD_base": -6.499912,
+      "f_low_RB_su3_tangent": -6.456231,
+      "tangent_lift": 0.043681,
+      "delta_tang_vs_91": 0.025313
+    },
+    {
+      "beta": 10.0,
+      "f_low_91": -6.595794,
+      "f_low_RB_SVD_base": -6.616003,
+      "f_low_RB_su3_tangent": -6.570422,
+      "tangent_lift": 0.045581,
+      "delta_tang_vs_91": 0.025372
+    },
+    {
+      "beta": 10.7403,
+      "f_low_91": -6.753515,
+      "f_low_RB_SVD_base": -6.776924,
+      "f_low_RB_su3_tangent": -6.728748,
+      "tangent_lift": 0.048176,
+      "delta_tang_vs_91": 0.024767
+    }
+  ],
+  "beta_crit_tube12_7_plus_f91": 10.74035,
+  "beta_crit_tube12_7_plus_RB_su3_tangent": 10.668225,
+  "beta_crit_tube12_7_plus_max_flow": 10.668225,
+  "delta_vs_10_7404": -0.072124,
+  "elapsed_seconds": 100.2241,
+  "sha256": "b2f71ec3b691fc0a5e826ad00f978e3cb563ce06735030a2ee3f31b373b7009f"
+}
