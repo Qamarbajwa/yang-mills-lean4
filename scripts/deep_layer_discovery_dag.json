@@ -575,6 +575,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF102MulticasimirPythagoreanSchurAndSub980Bridge.lean (.olean verified, 4801 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_646_bcc5_sector_dimer_audit_and_multicasimir_e10_dv_sub980.json (0 RNG, Gomory deg-4 cut 8*N<=L^3 caps L=4,6,8 edges<=5/6 & faces 33/48<34/48 BCC5, SU(3) 11/144 discriminant identity + Schur Herm fraction + O(8) e8^2<=e6*e10, 66-irrep multi-Casimir tilt + Pythagorean Ad-Schur rem_split=0.01324864 gives LHS@9.800=0.94233079 < RHS_144_BCC5=0.94409731 [margin=0.00176652], beta_crit_646=9.794596 [-0.035834 vs F101; -1.948504 vs F72], sha256=4b7f3e48cbdd1f9f...)",
       "completed_utc": "2026-12-15T14:25:00.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-20",
+      "layer": 4,
+      "title": "Milestone F103 + 0-RNG Probe 647: BCC6 Global Hermite Quadratic Majorant ({1,3,6,8} Positive SU(3) Expansion, k=4/3) & O(8) 10th/12th-Moment DV Drop Below 9.7400 and -2.0000 Cumulative (beta_crit_647 = 9.738948)",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF103BCC6HermiteMajorantAndE12DVSub974Bridge.lean (.olean verified, 4802 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_647_bcc6_hermite_majorant_and_e12_dv_sub974.json (0 RNG, BCC6 96L_r subgraphs 3/4 > 17/24 [k=4/3], global Hermite majorant Q_0>=g on (-inf,3], 80000-sample Halton + 144x144 Weyl I_3 supremum verified, LegMargin_BCC6=0.95909563, 171/16 sin^10 & 683/32 cos^12 + O(8) e10^2<=e8*e12 gives LHS@9.7431=0.95774543 < RHS=0.95909563 [margin=0.00135020] & LHS@9.740=0.95875351 < RHS=0.95909563 [margin=0.00034212], beta_crit_647=9.738948 [-0.055648 vs F102; -2.004152 vs F72], sha256=b919b38ba3731508...)",
+      "completed_utc": "2026-12-15T20:07:02.000000+00:00"
     }
   ],
   "synthesis_bridges": [
