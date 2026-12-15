@@ -1,12 +1,521 @@
 {
-  "matrix_id": "Autonomous_All_Projects_Theorem_Field_Context_Matrix",
-  "generated_utc": "2026-12-15T02:48:21.995723+00:00",
+  "matrix_id": "Autonomous_All_Projects_Theorem_Field_Context_Patent_Matrix",
+  "generated_utc": "2026-12-15T02:57:18.439224+00:00",
   "author": "Qamar Munawer",
   "methodology_note": "ai is being used as a tool.",
+  "patent_status": "Patent Pending (Copyright (c) 2026 Qamar Munawer)",
   "total_lean_files": 2273,
   "total_theorems_indexed": 14530,
   "total_multi_field_theorems": 13031,
   "total_multi_context_theorems": 8463,
+  "total_multi_paper_theorems": 9588,
+  "total_multi_patent_theorems": 1778,
+  "active_research_paper_topics_count": 12,
+  "compiled_paper_pdfs_count": 12,
+  "total_compiled_paper_pages": 230,
+  "patent_families_count": 8,
+  "paper_topics": [
+    {
+      "code": "P1_YM",
+      "topic": "4D SU(N) Yang-Mills Block-Spectral Architecture & Mass Gap",
+      "home_project": "02_Yang_Mills_4D",
+      "tex_path": "D:/Comfy UI/yang mills and the mass gap/paper/YANG_MILLS_UNIFIED_PIPELINE_MONOGRAPH.tex",
+      "pdf_path": "D:/Comfy UI/yang mills and the mass gap/paper/YANG_MILLS_UNIFIED_PIPELINE_MONOGRAPH.pdf",
+      "tex_exists": true,
+      "pdf_exists": true,
+      "pdf_pages": 33,
+      "tex_lines": 1264,
+      "patent_families": [
+        "PF-01",
+        "PF-03",
+        "PF-04",
+        "PF-05",
+        "PF-08"
+      ],
+      "linked_theorems_total": 7198,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 85,
+        "02_Yang_Mills_4D": 4225,
+        "03_Riemann_Hypothesis": 2151,
+        "04_Navier_Stokes_3D": 366,
+        "05_Birch_Swinnerton_Dyer": 39,
+        "06_Unit_Distance_Complexity": 332
+      },
+      "tex_uri": "file:///D:/Comfy%20UI/yang%20mills%20and%20the%20mass%20gap/paper/YANG_MILLS_UNIFIED_PIPELINE_MONOGRAPH.tex",
+      "pdf_uri": "file:///D:/Comfy%20UI/yang%20mills%20and%20the%20mass%20gap/paper/YANG_MILLS_UNIFIED_PIPELINE_MONOGRAPH.pdf"
+    },
+    {
+      "code": "P2_HODGE",
+      "topic": "Projective Fourfolds Hodge Pipeline, Spin(8) Triality & Apolarity",
+      "home_project": "01_Hodge_Conjecture",
+      "tex_path": "D:/Comfy UI/hodge conjecture/paper/HODGE_UNIFIED_CHIRAL_SPIN8_SYZYGY_AND_MODULI_PIPELINE.tex",
+      "pdf_path": "D:/Comfy UI/hodge conjecture/paper/HODGE_UNIFIED_CHIRAL_SPIN8_SYZYGY_AND_MODULI_PIPELINE.pdf",
+      "tex_exists": true,
+      "pdf_exists": true,
+      "pdf_pages": 20,
+      "tex_lines": 929,
+      "patent_families": [
+        "PF-01",
+        "PF-03",
+        "PF-04"
+      ],
+      "linked_theorems_total": 1040,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 615,
+        "02_Yang_Mills_4D": 111,
+        "03_Riemann_Hypothesis": 119,
+        "04_Navier_Stokes_3D": 151,
+        "05_Birch_Swinnerton_Dyer": 33,
+        "06_Unit_Distance_Complexity": 11
+      },
+      "tex_uri": "file:///D:/Comfy%20UI/hodge%20conjecture/paper/HODGE_UNIFIED_CHIRAL_SPIN8_SYZYGY_AND_MODULI_PIPELINE.tex",
+      "pdf_uri": "file:///D:/Comfy%20UI/hodge%20conjecture/paper/HODGE_UNIFIED_CHIRAL_SPIN8_SYZYGY_AND_MODULI_PIPELINE.pdf"
+    },
+    {
+      "code": "P3_RH",
+      "topic": "Riemann Zeta Exterior Wedge Dispersion, Vasyunin & Weil Positivity",
+      "home_project": "03_Riemann_Hypothesis",
+      "tex_path": "D:/Comfy UI/rheihman hypothesis/paper/RIEMANN_UNIFIED_EXTERIOR_WEDGE_DISPERSION_AND_WEIL_PIPELINE.tex",
+      "pdf_path": "D:/Comfy UI/rheihman hypothesis/paper/RIEMANN_UNIFIED_EXTERIOR_WEDGE_DISPERSION_AND_WEIL_PIPELINE.pdf",
+      "tex_exists": true,
+      "pdf_exists": true,
+      "pdf_pages": 20,
+      "tex_lines": 1000,
+      "patent_families": [
+        "PF-01",
+        "PF-04",
+        "PF-05"
+      ],
+      "linked_theorems_total": 8608,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 119,
+        "02_Yang_Mills_4D": 386,
+        "03_Riemann_Hypothesis": 6933,
+        "04_Navier_Stokes_3D": 1025,
+        "05_Birch_Swinnerton_Dyer": 54,
+        "06_Unit_Distance_Complexity": 91
+      },
+      "tex_uri": "file:///D:/Comfy%20UI/rheihman%20hypothesis/paper/RIEMANN_UNIFIED_EXTERIOR_WEDGE_DISPERSION_AND_WEIL_PIPELINE.tex",
+      "pdf_uri": "file:///D:/Comfy%20UI/rheihman%20hypothesis/paper/RIEMANN_UNIFIED_EXTERIOR_WEDGE_DISPERSION_AND_WEIL_PIPELINE.pdf"
+    },
+    {
+      "code": "P4_NS",
+      "topic": "3D Navier-Stokes Cl(3,0) Helical Triad, Enstrophy & Silicon Schur",
+      "home_project": "04_Navier_Stokes_3D",
+      "tex_path": "D:/Comfy UI/tubulance/paper/NAVIER_STOKES_PFAFFIAN_AND_SILICON_SCHUR_UNIFIED_PIPELINE.tex",
+      "pdf_path": "D:/Comfy UI/tubulance/paper/NAVIER_STOKES_PFAFFIAN_AND_SILICON_SCHUR_UNIFIED_PIPELINE.pdf",
+      "tex_exists": true,
+      "pdf_exists": true,
+      "pdf_pages": 22,
+      "tex_lines": 944,
+      "patent_families": [
+        "PF-01",
+        "PF-03",
+        "PF-04",
+        "PF-07"
+      ],
+      "linked_theorems_total": 2078,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 7,
+        "02_Yang_Mills_4D": 105,
+        "03_Riemann_Hypothesis": 50,
+        "04_Navier_Stokes_3D": 1908,
+        "05_Birch_Swinnerton_Dyer": 7,
+        "06_Unit_Distance_Complexity": 1
+      },
+      "tex_uri": "file:///D:/Comfy%20UI/tubulance/paper/NAVIER_STOKES_PFAFFIAN_AND_SILICON_SCHUR_UNIFIED_PIPELINE.tex",
+      "pdf_uri": "file:///D:/Comfy%20UI/tubulance/paper/NAVIER_STOKES_PFAFFIAN_AND_SILICON_SCHUR_UNIFIED_PIPELINE.pdf"
+    },
+    {
+      "code": "P5_BSD",
+      "topic": "Birch-Swinnerton-Dyer Kummer-Selmer Schur Taring & Cassels-Tate Pfaffian",
+      "home_project": "05_Birch_Swinnerton_Dyer",
+      "tex_path": "D:/Comfy UI/birch and swinnerton dyer/paper/BSD_UNIFIED_MODULAR_SELMER_AND_CASSELS_TATE_PIPELINE.tex",
+      "pdf_path": "D:/Comfy UI/birch and swinnerton dyer/paper/BSD_UNIFIED_MODULAR_SELMER_AND_CASSELS_TATE_PIPELINE.pdf",
+      "tex_exists": true,
+      "pdf_exists": true,
+      "pdf_pages": 20,
+      "tex_lines": 810,
+      "patent_families": [
+        "PF-01",
+        "PF-04"
+      ],
+      "linked_theorems_total": 1260,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 38,
+        "02_Yang_Mills_4D": 378,
+        "03_Riemann_Hypothesis": 441,
+        "04_Navier_Stokes_3D": 110,
+        "05_Birch_Swinnerton_Dyer": 183,
+        "06_Unit_Distance_Complexity": 110
+      },
+      "tex_uri": "file:///D:/Comfy%20UI/birch%20and%20swinnerton%20dyer/paper/BSD_UNIFIED_MODULAR_SELMER_AND_CASSELS_TATE_PIPELINE.tex",
+      "pdf_uri": "file:///D:/Comfy%20UI/birch%20and%20swinnerton%20dyer/paper/BSD_UNIFIED_MODULAR_SELMER_AND_CASSELS_TATE_PIPELINE.pdf"
+    },
+    {
+      "code": "P6_UDC",
+      "topic": "Unit-Distance Relational Clock Rigidity, Shell Algebra & Split-Disc Chip",
+      "home_project": "06_Unit_Distance_Complexity",
+      "tex_path": "D:/Comfy UI/unit distance complexity/paper/UDC_UNIFIED_RELATIONAL_CLOCK_RIGIDITY_AND_CHIP_PIPELINE.tex",
+      "pdf_path": "D:/Comfy UI/unit distance complexity/paper/UDC_UNIFIED_RELATIONAL_CLOCK_RIGIDITY_AND_CHIP_PIPELINE.pdf",
+      "tex_exists": true,
+      "pdf_exists": true,
+      "pdf_pages": 22,
+      "tex_lines": 910,
+      "patent_families": [
+        "PF-02",
+        "PF-05",
+        "PF-07"
+      ],
+      "linked_theorems_total": 1336,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 16,
+        "02_Yang_Mills_4D": 276,
+        "03_Riemann_Hypothesis": 370,
+        "04_Navier_Stokes_3D": 7,
+        "05_Birch_Swinnerton_Dyer": 1,
+        "06_Unit_Distance_Complexity": 666
+      },
+      "tex_uri": "file:///D:/Comfy%20UI/unit%20distance%20complexity/paper/UDC_UNIFIED_RELATIONAL_CLOCK_RIGIDITY_AND_CHIP_PIPELINE.tex",
+      "pdf_uri": "file:///D:/Comfy%20UI/unit%20distance%20complexity/paper/UDC_UNIFIED_RELATIONAL_CLOCK_RIGIDITY_AND_CHIP_PIPELINE.pdf"
+    },
+    {
+      "code": "P7_TIME_GRAVITY",
+      "topic": "Time & Gravity: Confined Virial Mass, S3-to-Torus Foliation & Modular Clocks",
+      "home_project": "Cross-Project Synthesis",
+      "tex_path": "D:/Comfy UI/yang mills and the mass gap/paper/TIME_AND_GRAVITY_UNIFIED_PIPELINE_MONOGRAPH.tex",
+      "pdf_path": "D:/Comfy UI/yang mills and the mass gap/paper/TIME_AND_GRAVITY_UNIFIED_PIPELINE_MONOGRAPH.pdf",
+      "tex_exists": true,
+      "pdf_exists": true,
+      "pdf_pages": 20,
+      "tex_lines": 935,
+      "patent_families": [
+        "PF-01",
+        "PF-05",
+        "PF-07"
+      ],
+      "linked_theorems_total": 814,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 22,
+        "02_Yang_Mills_4D": 449,
+        "03_Riemann_Hypothesis": 167,
+        "04_Navier_Stokes_3D": 78,
+        "05_Birch_Swinnerton_Dyer": 16,
+        "06_Unit_Distance_Complexity": 82
+      },
+      "tex_uri": "file:///D:/Comfy%20UI/yang%20mills%20and%20the%20mass%20gap/paper/TIME_AND_GRAVITY_UNIFIED_PIPELINE_MONOGRAPH.tex",
+      "pdf_uri": "file:///D:/Comfy%20UI/yang%20mills%20and%20the%20mass%20gap/paper/TIME_AND_GRAVITY_UNIFIED_PIPELINE_MONOGRAPH.pdf"
+    },
+    {
+      "code": "P8_GRAVITY_MAGNETISM",
+      "topic": "Gravity & Magnetism: Maxwell-Weyl Double Copy, Dynamos & Blandford-Znajek",
+      "home_project": "Cross-Project Synthesis",
+      "tex_path": "D:/Comfy UI/yang mills and the mass gap/paper/GRAVITY_AND_MAGNETISM_UNIFIED_PIPELINE_MONOGRAPH.tex",
+      "pdf_path": "D:/Comfy UI/yang mills and the mass gap/paper/GRAVITY_AND_MAGNETISM_UNIFIED_PIPELINE_MONOGRAPH.pdf",
+      "tex_exists": true,
+      "pdf_exists": true,
+      "pdf_pages": 20,
+      "tex_lines": 938,
+      "patent_families": [
+        "PF-02",
+        "PF-05",
+        "PF-07"
+      ],
+      "linked_theorems_total": 885,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 19,
+        "02_Yang_Mills_4D": 663,
+        "03_Riemann_Hypothesis": 85,
+        "04_Navier_Stokes_3D": 36,
+        "05_Birch_Swinnerton_Dyer": 3,
+        "06_Unit_Distance_Complexity": 79
+      },
+      "tex_uri": "file:///D:/Comfy%20UI/yang%20mills%20and%20the%20mass%20gap/paper/GRAVITY_AND_MAGNETISM_UNIFIED_PIPELINE_MONOGRAPH.tex",
+      "pdf_uri": "file:///D:/Comfy%20UI/yang%20mills%20and%20the%20mass%20gap/paper/GRAVITY_AND_MAGNETISM_UNIFIED_PIPELINE_MONOGRAPH.pdf"
+    },
+    {
+      "code": "P9_QG_SCIENTIFIC",
+      "topic": "Structural Laws of Quantum-Gravitational Regimes (Scientific Synthesis)",
+      "home_project": "Cross-Project Synthesis",
+      "tex_path": "D:/Comfy UI/yang mills and the mass gap/paper/STRUCTURAL_LAWS_OF_QUANTUM_GRAVITATIONAL_REGIMES.tex",
+      "pdf_path": "D:/Comfy UI/yang mills and the mass gap/paper/STRUCTURAL_LAWS_OF_QUANTUM_GRAVITATIONAL_REGIMES.pdf",
+      "tex_exists": true,
+      "pdf_exists": true,
+      "pdf_pages": 20,
+      "tex_lines": 949,
+      "patent_families": [
+        "PF-01",
+        "PF-05",
+        "PF-06"
+      ],
+      "linked_theorems_total": 2468,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 134,
+        "02_Yang_Mills_4D": 1130,
+        "03_Riemann_Hypothesis": 794,
+        "04_Navier_Stokes_3D": 241,
+        "05_Birch_Swinnerton_Dyer": 52,
+        "06_Unit_Distance_Complexity": 117
+      },
+      "tex_uri": "file:///D:/Comfy%20UI/yang%20mills%20and%20the%20mass%20gap/paper/STRUCTURAL_LAWS_OF_QUANTUM_GRAVITATIONAL_REGIMES.tex",
+      "pdf_uri": "file:///D:/Comfy%20UI/yang%20mills%20and%20the%20mass%20gap/paper/STRUCTURAL_LAWS_OF_QUANTUM_GRAVITATIONAL_REGIMES.pdf"
+    },
+    {
+      "code": "P10_COMMON_READER",
+      "topic": "How Energy, Time, Magnetism & Gravity Fit Together (Public Synthesis)",
+      "home_project": "Cross-Project Synthesis",
+      "tex_path": "D:/Comfy UI/yang mills and the mass gap/paper/HOW_ENERGY_TIME_MAGNETISM_AND_GRAVITY_FIT_TOGETHER_FOR_EVERYONE.tex",
+      "pdf_path": "D:/Comfy UI/yang mills and the mass gap/paper/HOW_ENERGY_TIME_MAGNETISM_AND_GRAVITY_FIT_TOGETHER_FOR_EVERYONE.pdf",
+      "tex_exists": true,
+      "pdf_exists": true,
+      "pdf_pages": 20,
+      "tex_lines": 896,
+      "patent_families": [
+        "PF-02",
+        "PF-05",
+        "PF-07"
+      ],
+      "linked_theorems_total": 2291,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 56,
+        "02_Yang_Mills_4D": 914,
+        "03_Riemann_Hypothesis": 817,
+        "04_Navier_Stokes_3D": 291,
+        "05_Birch_Swinnerton_Dyer": 27,
+        "06_Unit_Distance_Complexity": 186
+      },
+      "tex_uri": "file:///D:/Comfy%20UI/yang%20mills%20and%20the%20mass%20gap/paper/HOW_ENERGY_TIME_MAGNETISM_AND_GRAVITY_FIT_TOGETHER_FOR_EVERYONE.tex",
+      "pdf_uri": "file:///D:/Comfy%20UI/yang%20mills%20and%20the%20mass%20gap/paper/HOW_ENERGY_TIME_MAGNETISM_AND_GRAVITY_FIT_TOGETHER_FOR_EVERYONE.pdf"
+    },
+    {
+      "code": "P11_QC_HOPF",
+      "topic": "Quantum Computation: Non-Abelian Bell Commutators, Hopf Tori & Heavy-Hex QPU",
+      "home_project": "Cross-Project Synthesis",
+      "tex_path": "D:/Comfy UI/yang mills and the mass gap/paper/QUANTUM_COMPUTATION_UNIFIED_PIPELINE_MONOGRAPH.tex",
+      "pdf_path": "D:/Comfy UI/yang mills and the mass gap/paper/QUANTUM_COMPUTATION_UNIFIED_PIPELINE_MONOGRAPH.pdf",
+      "tex_exists": true,
+      "pdf_exists": true,
+      "pdf_pages": 6,
+      "tex_lines": 235,
+      "patent_families": [
+        "PF-04",
+        "PF-06"
+      ],
+      "linked_theorems_total": 362,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 25,
+        "02_Yang_Mills_4D": 274,
+        "03_Riemann_Hypothesis": 22,
+        "04_Navier_Stokes_3D": 30,
+        "05_Birch_Swinnerton_Dyer": 2,
+        "06_Unit_Distance_Complexity": 9
+      },
+      "tex_uri": "file:///D:/Comfy%20UI/yang%20mills%20and%20the%20mass%20gap/paper/QUANTUM_COMPUTATION_UNIFIED_PIPELINE_MONOGRAPH.tex",
+      "pdf_uri": "file:///D:/Comfy%20UI/yang%20mills%20and%20the%20mass%20gap/paper/QUANTUM_COMPUTATION_UNIFIED_PIPELINE_MONOGRAPH.pdf"
+    },
+    {
+      "code": "P12_MESH_BOOLEAN",
+      "topic": "From Geometric Meshes & 4D Gauge Lattices to Decidable Boolean Witnesses",
+      "home_project": "Cross-Project Synthesis",
+      "tex_path": "D:/Comfy UI/yang mills and the mass gap/paper/MESH_TO_BOOLEAN_UNIFIED_PIPELINE_MONOGRAPH.tex",
+      "pdf_path": "D:/Comfy UI/yang mills and the mass gap/paper/MESH_TO_BOOLEAN_UNIFIED_PIPELINE_MONOGRAPH.pdf",
+      "tex_exists": true,
+      "pdf_exists": true,
+      "pdf_pages": 7,
+      "tex_lines": 245,
+      "patent_families": [
+        "PF-04",
+        "PF-06",
+        "PF-08"
+      ],
+      "linked_theorems_total": 2623,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 104,
+        "02_Yang_Mills_4D": 860,
+        "03_Riemann_Hypothesis": 1217,
+        "04_Navier_Stokes_3D": 204,
+        "05_Birch_Swinnerton_Dyer": 29,
+        "06_Unit_Distance_Complexity": 209
+      },
+      "tex_uri": "file:///D:/Comfy%20UI/yang%20mills%20and%20the%20mass%20gap/paper/MESH_TO_BOOLEAN_UNIFIED_PIPELINE_MONOGRAPH.tex",
+      "pdf_uri": "file:///D:/Comfy%20UI/yang%20mills%20and%20the%20mass%20gap/paper/MESH_TO_BOOLEAN_UNIFIED_PIPELINE_MONOGRAPH.pdf"
+    }
+  ],
+  "patent_families": [
+    {
+      "code": "PF-01",
+      "name": "Subtractive Quotient & Guyan-Schur Drift-Taring Engine",
+      "apparatus": "subtractive_solver.py, hbim_schur_tare.py, F60 multi-clock pulsar/navigation filter",
+      "technical_effect": "Projects out bulk/thermal/gauge drift (cond(A) > 10^6 -> cond(S) < 100; >= 100x clock-drift recovery)",
+      "paper_topics": [
+        "P1_YM",
+        "P2_HODGE",
+        "P3_RH",
+        "P4_NS",
+        "P5_BSD",
+        "P7_TIME_GRAVITY",
+        "P9_QG_SCIENTIFIC"
+      ],
+      "linked_theorems_total": 1191,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 203,
+        "02_Yang_Mills_4D": 444,
+        "03_Riemann_Hypothesis": 254,
+        "04_Navier_Stokes_3D": 192,
+        "05_Birch_Swinnerton_Dyer": 41,
+        "06_Unit_Distance_Complexity": 57
+      }
+    },
+    {
+      "code": "PF-02",
+      "name": "Orthogonal Multi-Wavelength Toroidal Optical Harvester & Strang-Trotter Time Engine",
+      "apparatus": "torus_harvester_and_time_engine.py, toroidal waveguide P-N extractor, coupled-mode tuner",
+      "technical_effect": "Decouples optical path from radial carrier collection d < L_d, overcoming planar mu*L_d cap (eta -> 1.0)",
+      "paper_topics": [
+        "P6_UDC",
+        "P8_GRAVITY_MAGNETISM",
+        "P10_COMMON_READER"
+      ],
+      "linked_theorems_total": 348,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 1,
+        "02_Yang_Mills_4D": 231,
+        "03_Riemann_Hypothesis": 39,
+        "04_Navier_Stokes_3D": 21,
+        "05_Birch_Swinnerton_Dyer": 0,
+        "06_Unit_Distance_Complexity": 56
+      }
+    },
+    {
+      "code": "PF-03",
+      "name": "Three-Split 8-Octant Chiral Domain Preconditioner & Turbulence Filter",
+      "apparatus": "octant_preconditioner.py, filter_homochiral_fluid_modes, Krylov/GMRES zero-mode deflator",
+      "technical_effect": "25% turbulent state DOF reduction with zero helical-vorticity loss & Abelian zero-mode deflation",
+      "paper_topics": [
+        "P1_YM",
+        "P2_HODGE",
+        "P4_NS"
+      ],
+      "linked_theorems_total": 453,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 58,
+        "02_Yang_Mills_4D": 153,
+        "03_Riemann_Hypothesis": 96,
+        "04_Navier_Stokes_3D": 117,
+        "05_Birch_Swinnerton_Dyer": 15,
+        "06_Unit_Distance_Complexity": 14
+      }
+    },
+    {
+      "code": "PF-04",
+      "name": "Neuro-Symbolic Zero-Trust 'Premise A -> Verdict' AI Formal Governance Gateway",
+      "apparatus": "premise_a_bridge_harness.py, VerifyNoTraps v2.1 AST kernel verifier, BIM/CAD compliance firewall",
+      "technical_effect": "Deterministic SHA-256 gating blocking unverified axioms, hallucinations & horizon leaks pre-execution",
+      "paper_topics": [
+        "P1_YM",
+        "P2_HODGE",
+        "P3_RH",
+        "P4_NS",
+        "P5_BSD",
+        "P11_QC_HOPF",
+        "P12_MESH_BOOLEAN"
+      ],
+      "linked_theorems_total": 3739,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 298,
+        "02_Yang_Mills_4D": 1650,
+        "03_Riemann_Hypothesis": 1056,
+        "04_Navier_Stokes_3D": 426,
+        "05_Birch_Swinnerton_Dyer": 99,
+        "06_Unit_Distance_Complexity": 210
+      }
+    },
+    {
+      "code": "PF-05",
+      "name": "Relational Conformal Timebase, Exterior Exponential Shielding & A2 / Tangent-Bregman Spectral Engines",
+      "apparatus": "Conformal timebase Watchdog, F75 exponential barrier sizing engine, 49-pt A2 Poisson S-dual & Ad_SU(3) Bregman filter",
+      "technical_effect": "Overflow-free timebase, 49-pt vs 5,050-irrep (4.42e-16) heat-kernel speed, 337x-1151x Bregman separation",
+      "paper_topics": [
+        "P1_YM",
+        "P3_RH",
+        "P6_UDC",
+        "P7_TIME_GRAVITY",
+        "P8_GRAVITY_MAGNETISM",
+        "P9_QG_SCIENTIFIC",
+        "P10_COMMON_READER"
+      ],
+      "linked_theorems_total": 8969,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 77,
+        "02_Yang_Mills_4D": 2076,
+        "03_Riemann_Hypothesis": 5417,
+        "04_Navier_Stokes_3D": 1167,
+        "05_Birch_Swinnerton_Dyer": 30,
+        "06_Unit_Distance_Complexity": 202
+      }
+    },
+    {
+      "code": "PF-06",
+      "name": "Heavy-Hex Quantum Circuit Topology Mapper, Hopf S3 Entanglement Controller & Boolean Witness Compiler",
+      "apparatus": "IBM Heron r2 156q heavy-hex Kogut-Susskind mapper, Hopf Clifford-torus state synthesizer, spanning-tree compiler",
+      "technical_effect": "Hardware-native non-Abelian gauge simulation, Bell/CHSH 2.7363 control & decidable witness extraction",
+      "paper_topics": [
+        "P9_QG_SCIENTIFIC",
+        "P11_QC_HOPF",
+        "P12_MESH_BOOLEAN"
+      ],
+      "linked_theorems_total": 510,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 27,
+        "02_Yang_Mills_4D": 335,
+        "03_Riemann_Hypothesis": 55,
+        "04_Navier_Stokes_3D": 37,
+        "05_Birch_Swinnerton_Dyer": 2,
+        "06_Unit_Distance_Complexity": 54
+      }
+    },
+    {
+      "code": "PF-07",
+      "name": "Thermal-MHD Core Potential Harvester, Split-Disc Silicon Chip Architecture & Geoid Clock Gradiometer",
+      "apparatus": "Thermal-airflow-MHD core magnetic generator, split-disc silicon strain-tared die, WGS84 geoid optical-clock gradiometer",
+      "technical_effect": "Converts boundary/thermal potential differentials into stabilized magnetic flux, silicon dissipation & orbital time sync",
+      "paper_topics": [
+        "P4_NS",
+        "P6_UDC",
+        "P7_TIME_GRAVITY",
+        "P8_GRAVITY_MAGNETISM",
+        "P10_COMMON_READER"
+      ],
+      "linked_theorems_total": 417,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 3,
+        "02_Yang_Mills_4D": 217,
+        "03_Riemann_Hypothesis": 33,
+        "04_Navier_Stokes_3D": 30,
+        "05_Birch_Swinnerton_Dyer": 2,
+        "06_Unit_Distance_Complexity": 132
+      }
+    },
+    {
+      "code": "PF-08",
+      "name": "Zero-RNG Certified Crossover & Lattice Transfer Preconditioner (Comb, Knight-Corner & Clebsch-Gordan SDP)",
+      "apparatus": "Temporal-comb Haar peeler, Knight-Corner moat-ladder spectral solver, Clebsch-Gordan + OS SDP dual certificate generator",
+      "technical_effect": "Replaces stochastic Monte Carlo with 0-RNG L-uniform convex/SDP certificates across crossover regimes",
+      "paper_topics": [
+        "P1_YM",
+        "P12_MESH_BOOLEAN"
+      ],
+      "linked_theorems_total": 1207,
+      "project_breakdown": {
+        "01_Hodge_Conjecture": 28,
+        "02_Yang_Mills_4D": 714,
+        "03_Riemann_Hypothesis": 249,
+        "04_Navier_Stokes_3D": 87,
+        "05_Birch_Swinnerton_Dyer": 29,
+        "06_Unit_Distance_Complexity": 100
+      }
+    }
+  ],
   "projects": [
     {
       "project": "01_Hodge_Conjecture",
@@ -14,6 +523,8 @@
       "theorem_count": 615,
       "multi_field_count": 488,
       "multi_context_count": 416,
+      "multi_paper_count": 394,
+      "multi_patent_count": 68,
       "field_counts": {
         "Algebraic Geometry, Hodge Theory & Elliptic Curves": 615,
         "Spectral Theory, Gram/Schur Positivity & Operator Algebras": 332,
@@ -37,6 +548,30 @@
         "Relational Time, Cosmology & Gravity Projection": 22,
         "Crossover Belt & Two-Point Secant Optimization": 28,
         "Thermodynamics, MHD & Exterior Shielding": 6
+      },
+      "paper_counts": {
+        "P2_HODGE": 615,
+        "P12_MESH_BOOLEAN": 104,
+        "P1_YM": 85,
+        "P9_QG_SCIENTIFIC": 134,
+        "P10_COMMON_READER": 56,
+        "P5_BSD": 38,
+        "P7_TIME_GRAVITY": 22,
+        "P3_RH": 119,
+        "P8_GRAVITY_MAGNETISM": 19,
+        "P11_QC_HOPF": 25,
+        "P6_UDC": 16,
+        "P4_NS": 7
+      },
+      "patent_counts": {
+        "PF-01": 203,
+        "PF-04": 298,
+        "PF-03": 58,
+        "PF-05": 77,
+        "PF-08": 28,
+        "PF-06": 27,
+        "PF-07": 3,
+        "PF-02": 1
       }
     },
     {
@@ -45,6 +580,8 @@
       "theorem_count": 4225,
       "multi_field_count": 3826,
       "multi_context_count": 3687,
+      "multi_paper_count": 2991,
+      "multi_patent_count": 1177,
       "field_counts": {
         "Lattice Gauge Theory & SU(N) Measure Theory": 4225,
         "Differential Geometry, Algebraic Topology & Holonomy": 644,
@@ -69,6 +606,30 @@
         "Relational Time, Cosmology & Gravity Projection": 423,
         "Exponential-Family Duality & Convexity Inequalities": 292,
         "Thermodynamics, MHD & Exterior Shielding": 312
+      },
+      "paper_counts": {
+        "P1_YM": 4225,
+        "P12_MESH_BOOLEAN": 860,
+        "P10_COMMON_READER": 914,
+        "P8_GRAVITY_MAGNETISM": 663,
+        "P9_QG_SCIENTIFIC": 1130,
+        "P7_TIME_GRAVITY": 449,
+        "P3_RH": 386,
+        "P5_BSD": 378,
+        "P6_UDC": 276,
+        "P4_NS": 105,
+        "P2_HODGE": 111,
+        "P11_QC_HOPF": 274
+      },
+      "patent_counts": {
+        "PF-05": 2076,
+        "PF-04": 1650,
+        "PF-01": 444,
+        "PF-07": 217,
+        "PF-08": 714,
+        "PF-03": 153,
+        "PF-06": 335,
+        "PF-02": 231
       }
     },
     {
@@ -77,6 +638,8 @@
       "theorem_count": 6933,
       "multi_field_count": 6247,
       "multi_context_count": 2751,
+      "multi_paper_count": 3913,
+      "multi_patent_count": 236,
       "field_counts": {
         "Analytic Number Theory & Zeta / L-Functions": 6933,
         "Differential Geometry, Algebraic Topology & Holonomy": 680,
@@ -101,6 +664,30 @@
         "Crossover Belt & Two-Point Secant Optimization": 246,
         "Thermodynamics, MHD & Exterior Shielding": 27,
         "Exponential-Family Duality & Convexity Inequalities": 24
+      },
+      "paper_counts": {
+        "P3_RH": 6933,
+        "P5_BSD": 441,
+        "P10_COMMON_READER": 817,
+        "P1_YM": 2151,
+        "P7_TIME_GRAVITY": 167,
+        "P12_MESH_BOOLEAN": 1217,
+        "P2_HODGE": 119,
+        "P9_QG_SCIENTIFIC": 794,
+        "P4_NS": 50,
+        "P8_GRAVITY_MAGNETISM": 85,
+        "P11_QC_HOPF": 22,
+        "P6_UDC": 370
+      },
+      "patent_counts": {
+        "PF-04": 1056,
+        "PF-05": 5417,
+        "PF-01": 254,
+        "PF-03": 96,
+        "PF-08": 249,
+        "PF-07": 33,
+        "PF-06": 55,
+        "PF-02": 39
       }
     },
     {
@@ -109,6 +696,8 @@
       "theorem_count": 1908,
       "multi_field_count": 1681,
       "multi_context_count": 935,
+      "multi_paper_count": 1556,
+      "multi_patent_count": 140,
       "field_counts": {
         "Fluid Dynamics, PDEs & Turbulence (3D Navier\u2013Stokes)": 1908,
         "Spectral Theory, Gram/Schur Positivity & Operator Algebras": 994,
@@ -133,6 +722,30 @@
         "Exponential-Family Duality & Convexity Inequalities": 10,
         "Tier 2: Epistemic Horizon Lock / No-Go Firewall": 253,
         "Thermodynamics, MHD & Exterior Shielding": 10
+      },
+      "paper_counts": {
+        "P4_NS": 1908,
+        "P12_MESH_BOOLEAN": 204,
+        "P10_COMMON_READER": 291,
+        "P1_YM": 366,
+        "P7_TIME_GRAVITY": 78,
+        "P5_BSD": 110,
+        "P9_QG_SCIENTIFIC": 241,
+        "P3_RH": 1025,
+        "P2_HODGE": 151,
+        "P8_GRAVITY_MAGNETISM": 36,
+        "P11_QC_HOPF": 30,
+        "P6_UDC": 7
+      },
+      "patent_counts": {
+        "PF-05": 1167,
+        "PF-03": 117,
+        "PF-04": 426,
+        "PF-02": 21,
+        "PF-06": 37,
+        "PF-08": 87,
+        "PF-01": 192,
+        "PF-07": 30
       }
     },
     {
@@ -141,6 +754,8 @@
       "theorem_count": 183,
       "multi_field_count": 173,
       "multi_context_count": 152,
+      "multi_paper_count": 155,
+      "multi_patent_count": 32,
       "field_counts": {
         "Algebraic Geometry, Hodge Theory & Elliptic Curves": 183,
         "Spectral Theory, Gram/Schur Positivity & Operator Algebras": 122,
@@ -164,6 +779,29 @@
         "Cross-Project Pattern Isomorphism": 49,
         "Relational Time, Cosmology & Gravity Projection": 16,
         "Thermodynamics, MHD & Exterior Shielding": 7
+      },
+      "paper_counts": {
+        "P2_HODGE": 33,
+        "P5_BSD": 183,
+        "P12_MESH_BOOLEAN": 29,
+        "P9_QG_SCIENTIFIC": 52,
+        "P1_YM": 39,
+        "P8_GRAVITY_MAGNETISM": 3,
+        "P3_RH": 54,
+        "P4_NS": 7,
+        "P10_COMMON_READER": 27,
+        "P7_TIME_GRAVITY": 16,
+        "P6_UDC": 1,
+        "P11_QC_HOPF": 2
+      },
+      "patent_counts": {
+        "PF-04": 99,
+        "PF-03": 15,
+        "PF-05": 30,
+        "PF-08": 29,
+        "PF-01": 41,
+        "PF-07": 2,
+        "PF-06": 2
       }
     },
     {
@@ -172,6 +810,8 @@
       "theorem_count": 666,
       "multi_field_count": 616,
       "multi_context_count": 522,
+      "multi_paper_count": 579,
+      "multi_patent_count": 125,
       "field_counts": {
         "Discrete / Incidence Geometry & Complexity Theory": 666,
         "Lattice Gauge Theory & SU(N) Measure Theory": 403,
@@ -196,9 +836,33 @@
         "Crossover Belt & Two-Point Secant Optimization": 96,
         "Thermodynamics, MHD & Exterior Shielding": 19,
         "Exponential-Family Duality & Convexity Inequalities": 28
+      },
+      "paper_counts": {
+        "P6_UDC": 666,
+        "P7_TIME_GRAVITY": 82,
+        "P8_GRAVITY_MAGNETISM": 79,
+        "P9_QG_SCIENTIFIC": 117,
+        "P10_COMMON_READER": 186,
+        "P11_QC_HOPF": 9,
+        "P12_MESH_BOOLEAN": 209,
+        "P1_YM": 332,
+        "P5_BSD": 110,
+        "P2_HODGE": 11,
+        "P4_NS": 1,
+        "P3_RH": 91
+      },
+      "patent_counts": {
+        "PF-02": 56,
+        "PF-06": 54,
+        "PF-01": 57,
+        "PF-04": 210,
+        "PF-05": 202,
+        "PF-07": 132,
+        "PF-03": 14,
+        "PF-08": 100
       }
     }
   ],
-  "elapsed_seconds": 3.5002,
-  "sha256": "a376d5a7599310605ad301fd28ca11cfb3be1b056f813de66c0f64decccd4248"
+  "elapsed_seconds": 12.7592,
+  "sha256": "e134f823ce5f318d6d91eb35f1c3593a734d529849c6b106238829d02097dd76"
 }

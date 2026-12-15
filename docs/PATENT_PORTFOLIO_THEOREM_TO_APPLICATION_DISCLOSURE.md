@@ -67,5 +67,49 @@ This disclosure maps each verified theorem family in `YangMillsBlueprint` and `e
 
 ---
 
+## Patent Family 6 — Heavy-Hex Quantum Topology Mapper, Hopf $S^3$ Entanglement Controller & Boolean Witness Compiler (`PF-06`)
+- **Formal Theorem Anchors:** `YM266–YM272`, `QM01–QM10` (`QUANTUM_COMPUTATION_UNIFIED_PIPELINE_MONOGRAPH.tex`), `MESH_TO_BOOLEAN_UNIFIED_PIPELINE_MONOGRAPH.tex` (Hopf $S^3 \cong SU(2)$ Clifford-torus area `2*pi^2 * C(eta)`, Bell-CHSH `2` vs. Tsirelson `2*sqrt(2)`, spanning-tree plaquette reduction).
+- **Practical Technical Systems:** Heavy-hex (`156`-qubit Heron r2) Kogut–Susskind circuit mapper, photonic fusion parity controller, and deterministic spanning-tree Boolean witness extractor.
+- **Technical Claim Core (Method & Apparatus):** A quantum-compilation and formal-witness pipeline compiling continuous manifold/gauge topologies via Hopf Clifford-torus foliations and maximal spanning trees onto heavy-hex qubit graphs for Bell/CHSH and glueball spectral verification.
+
+---
+
+## Patent Family 7 — Thermal-MHD Core Potential Harvester, Split-Disc Silicon Chip Architecture & Geoid Clock Gradiometer (`PF-07`)
+- **Formal Theorem Anchors:** `P4_NS`, `P6_UDC` (`UDC_UNIFIED_RELATIONAL_CLOCK_RIGIDITY_AND_CHIP_PIPELINE.tex`), `P7_TIME_GRAVITY`, `P8_GRAVITY_MAGNETISM` (thermal/airflow boundary potential differentials driving MHD core magnetic generation, dielectric split-disc stress/heat tare, WGS84 geoid isochrone cancellation).
+- **Practical Technical Systems:** Thermal-airflow-MHD core magnetic energy converter, strain-tared split-disc semiconductor floorplan, and entangled geoid-to-orbit optical-clock gradiometer.
+- **Technical Claim Core (Method & Apparatus):** An energy-conversion and semiconductor/metrology architecture harnessing radial temperature/airflow potential gradients across toroidal MHD cores or split-disc silicon channels to stabilize magnetic flux and decouple thermal drift.
+
+---
+
+## Patent Family 8 — Zero-RNG Certified Crossover & Lattice Transfer Preconditioner (`PF-08`)
+- **Formal Theorem Anchors:** `F88–F96`, `Probes 630–640` (4-axis temporal-comb Haar peeling, sheared Knight-Corner moat-ladder transfer operators, Rao–Blackwellized link marginalization, Clebsch–Gordan + OS reflection-positive SDP dual certificates).
+- **Practical Technical Systems:** Deterministic `0`-RNG convex/SDP preconditioner and dual-certificate verification engine eliminating statistical Monte Carlo sampling variance across strongly coupled crossover windows.
+- **Technical Claim Core (Method & Apparatus):** A deterministic optimization and numerical lattice solver constructing factorized temporal-forest and Knight-Corner moat-ladder enclosures paired with rational SDP dual multipliers to certify observable bounds without stochastic sampling.
+
+---
+
+## Research Paper Topics (`P1`–`P12`) to Patent Family (`PF-01`–`PF-08`) Matrix
+
+Every active canonical manuscript topic in our 6-workspace ecosystem maps directly to one or more of Patent Families `PF-01`–`PF-08` (tracked live in [00_AUTONOMOUS_ALL_PROJECTS_THEOREM_FIELD_CONTEXT_MATRIX.md](file:///D:/Comfy%20UI/idea%20memory/obsidian%20brains/big%20picture/00_Big_Picture/00_AUTONOMOUS_ALL_PROJECTS_THEOREM_FIELD_CONTEXT_MATRIX.md)):
+
+| Paper ID | Research Paper Topic | Home / Scope | Patent Families |
+| :--- | :--- | :--- | :--- |
+| **`P1_YM`** | 4D $SU(N)$ Yang–Mills Block-Spectral Architecture & Mass Gap (`33` pp.) | `02_Yang_Mills_4D` | `PF-01`, `PF-03`, `PF-04`, `PF-05`, `PF-08` |
+| **`P2_HODGE`** | Projective Fourfolds Hodge Pipeline, $\mathrm{Spin}(8)$ Triality & Apolarity (`20` pp.) | `01_Hodge_Conjecture` | `PF-01`, `PF-03`, `PF-04` |
+| **`P3_RH`** | Riemann Zeta Exterior Wedge Dispersion, Vasyunin & Weil Positivity (`20` pp.) | `03_Riemann_Hypothesis` | `PF-01`, `PF-04`, `PF-05` |
+| **`P4_NS`** | 3D Navier–Stokes $\mathrm{Cl}(3,0)$ Helical Triad, Enstrophy & Silicon Schur (`22` pp.) | `04_Navier_Stokes_3D` | `PF-01`, `PF-03`, `PF-04`, `PF-07` |
+| **`P5_BSD`** | Birch–Swinnerton-Dyer Kummer–Selmer Schur Taring & Cassels–Tate Pfaffian (`20` pp.) | `05_Birch_Swinnerton_Dyer` | `PF-01`, `PF-04` |
+| **`P6_UDC`** | Unit-Distance Relational Clock Rigidity, Shell Algebra & Split-Disc Chip (`22` pp.) | `06_Unit_Distance_Complexity` | `PF-02`, `PF-05`, `PF-07` |
+| **`P7_TIME_GRAVITY`** | Time & Gravity: Confined Virial Mass, $S^3$-to-Torus & Modular Clocks (`20` pp.) | Cross-Project (`02_YM`) | `PF-01`, `PF-05`, `PF-07` |
+| **`P8_GRAVITY_MAGNETISM`** | Gravity & Magnetism: Maxwell–Weyl Double Copy, Dynamos & Blandford–Znajek (`20` pp.) | Cross-Project (`02_YM`) | `PF-02`, `PF-05`, `PF-07` |
+| **`P9_QG_SCIENTIFIC`** | Structural Laws of Quantum-Gravitational Regimes (`20` pp.) | Cross-Project (`02_YM`) | `PF-01`, `PF-05`, `PF-06` |
+| **`P10_COMMON_READER`** | How Energy, Time, Magnetism & Gravity Fit Together (`20` pp.) | Cross-Project (`02_YM`) | `PF-02`, `PF-05`, `PF-07` |
+| **`P11_QC_HOPF`** | Algebraic & Geometric Architecture of Quantum Computation & Heavy-Hex QPU (`6` pp.) | Cross-Project (`02_YM`) | `PF-04`, `PF-06` |
+| **`P12_MESH_BOOLEAN`** | Continuous Geometric Meshes & 4D Lattices to Decidable Boolean Witnesses (`7` pp.) | Cross-Project (`02_YM`) | `PF-04`, `PF-06`, `PF-08` |
+
+*(In addition to the `12` active unified pipeline monographs above—totalling `230` compiled PDF pages—`36` earlier standalone Zenodo precursor papers across the first four workspaces remain preserved immutably at their minted DOIs under Rule 5.)*
+
+---
+
 ## Associated IP Summary (`F88–F96` + `ModuleXCV` + `F29`, `F60`, `F65`, `F67`, `F68`, `F75`, `F82` + `Probes 630–640` + `engineering_spinoffs/`)
 All files enumerated in the root [NOTICE](../NOTICE) carry matching `Copyright (c) 2026 Qamar Munawer. All rights reserved.` and `Patent Pending` notices linking back to this disclosure.
