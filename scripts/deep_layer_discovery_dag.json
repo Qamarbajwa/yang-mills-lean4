@@ -559,6 +559,14 @@
       "refutes_seams": [],
       "evidence": "Native4DMilestoneF100FiveFaceBCCAndExactE8DVSub990Bridge.lean (.olean verified, 4799 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_644_five_face_bcc_and_exact_e8_dv_sub990_drop.json (0 RNG, 262144-state O(8) diff<=1.78e-15, LegMargin=0.94409758, lhs@9.90=0.94314896 < 0.94409758, beta_crit_644=9.89711 [-0.038108 vs F99; -1.84599 vs F72], sha256=e5ae813a67f41640...)",
       "completed_utc": "2026-12-15T06:48:00.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-18",
+      "layer": 4,
+      "title": "Milestone F101 + 0-RNG Probe 645: 2x1x1 Brick MILP Refutation, {1, 8, 10+10bar, >=27} 5-Face BCC Sector Split & W_I(S^(0)) Split + 4-Aligned W_A(cyc) Sub-9.850 Crossing (beta_crit_645 = 9.83043)",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF101SectorSplitBCC5AndCycRotatedAltDVBridge.lean (.olean verified, 4800 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_645_sector_split_bcc5_and_cyc_rotated_alt_dv_drop.json (0 RNG, 4x4x4 brick MILP=8/160-of-192=83.33% refuted vs k=24/17, L=4,8 8/8 cyc_cols & (8,0,-8) invariance verified, W_I(S^(0)) split + 4-aligned W_A(cyc) at eta_A=0.0794 gives df_low=+0.02174, LHS@9.835=0.94259989 < RHS=0.94409731, beta_crit_645=9.830430 [-0.066680 vs F100; -1.912670 vs F72], sha256=3ecadafc19626796...)",
+      "completed_utc": "2026-12-15T07:24:05.000000+00:00"
     }
   ],
   "synthesis_bridges": [
