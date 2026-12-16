@@ -679,6 +679,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF115Option1C3DSliceCommutatorAndRoundTripBridge.lean (.olean verified, 4814 jobs, +5 Tier A-Core -> 1423 Core / 7571 total, 0 sorryAx) + reports/probe_659_option1c_3d_slice_commutator_and_roundtrip.json (0 RNG, L=16 L*E1 U(1)=6.2429 vs SU(3)=10.1476 [var upper bound], W_comm U(1)<=4.44e-16 vs SU(3)=0.001511 & Fierz res=4.44e-16, 4-staple sigma_min=0.969375 > 0.5, 2^3 axial tree 17 links S_in=0.024738 -> S_Umin=0.000055, sha256=2f4dd002b6ce5700...)",
       "completed_utc": "2026-12-16T21:47:05.672872+00:00"
+    },
+    {
+      "id": "L4-LEAF-33",
+      "layer": 4,
+      "title": "Milestone F116 + 0-RNG Probe 660: Multi-Scale 4-Block RG Schur Oracle (4^4 & 8^4), Intra-Slice OS3 & U(1) vs SU(3)",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF116MultiScaleSchurAndOS3InvarianceBridge.lean (.olean verified, 4815 jobs, +5 Tier A-Core -> 1428 Core / 7576 total, 0 sorryAx) + reports/probe_660_multiscale_4d_schur_u1_vs_su3.json (0 RNG, 3D-hier APE bounded 0.4052->0.2514, 4^4 & 8^4 min_H_pin=2.0, tel_res<=6.94e-18, dBeta_U1=0.0 vs dBeta_SU3=-0.596376 [4^4] / -0.601074 [8^4], OS3 exact, sha256=19e7ff1e92823133...)",
+      "completed_utc": "2026-12-16T21:51:00.944746+00:00"
     }
   ],
   "synthesis_bridges": [
