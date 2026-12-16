@@ -639,6 +639,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF110DiagonalWedgeHingeAndCrossPlaneShearBridge.lean (.olean verified, 4809 jobs, +5 Tier A-Core -> 1398 Core / 7546 total, 0 sorryAx) + reports/probe_654_bcc12_diagonal_hinge_and_cross_plane_shear_dv.json (0 RNG, Gate 0 Cartan residual=6.549e-14 & Riesz=99.51%, BCC12 pure-Wilson 2x2 diagonal wedge Gram min_eig=0.003864 >= 0 & LegMargin=0.97037706 >= 0.97037640, LHS@9.640=0.94481219 < 0.96907116, rem_split=0.01121832 < 0.01372085, 144 vs 192 diff=0.0, beta_crit_654=9.562980 [-0.073014 vs F109; -2.180120 vs F72], sha256=c41a53a00abdfe9a...)",
       "completed_utc": "2026-12-16T15:53:10.152572+00:00"
+    },
+    {
+      "id": "L4-LEAF-28",
+      "layer": 4,
+      "title": "Milestone F111 + 0-RNG Probe 655: Option 2 Base Cell (BCC12 136-Irrep d_min=153 & Spin(4) Self-Dual 6-Plane Split, beta_crit_655 = 9.544029)",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF111HypercubeCornerAndBentChairBridge.lean (.olean verified, 4810 jobs, +5 Tier A-Core -> 1403 Core / 7551 total, 0 sorryAx) + reports/probe_655_hypercube_6plane_corner_and_bent_chair_dv.json (0 RNG, BCC12_136 pure-Wilson d_min=153 LegMargin=0.97054312 [+1.6606e-4 vs 654], LHS@9.640=0.93847468 < 0.94481219, 144 vs 192 diff=0.0, beta_crit_655=9.544029 [-0.018951 vs F110; -2.199071 vs F72], sha256=9419b71364f26873...)",
+      "completed_utc": "2026-12-16T16:24:55.821523+00:00"
     }
   ],
   "synthesis_bridges": [
