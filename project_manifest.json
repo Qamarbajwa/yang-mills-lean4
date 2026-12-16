@@ -1,0 +1,16 @@
+{
+  "project_id": "yang_mills_mass_gap",
+  "repo_root": "D:/Comfy UI/yang mills and the mass gap",
+  "obsidian_namespace": "02_Yang_Mills_4D",
+  "dag_path": "scripts/deep_layer_discovery_dag.json",
+  "boot_state_path": "D:/Comfy UI/idea memory/obsidian brains/big picture/00_AGENT_BOOT_STATE.md",
+  "epistemic_locks": [
+    "WitnessBoundSUN3Tier2HorizonLock true false false"
+  ],
+  "mandatory_oracles": [
+    "pytest tests/test_source_jet_finite_certificates.py tests/governance/test_rule7_harvester.py -q",
+    "lake build YangMillsBlueprint",
+    "lake env lean YangMillsBlueprint/VerifyNoTraps.lean"
+  ],
+  "zero_rng_enforced": true
+}

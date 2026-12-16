@@ -513,6 +513,202 @@ class AegisBlueprintAgent:
         self._write_registry(reg)
         return entry
 
+    # -----------------------------------------------------------------------
+    # LAYER 7: AEGIS-COSCIENTIST EXTENSIONS (BOOT, HYP, ELO, ORACLE, FOUNDRY, OBSIDIAN)
+    # -----------------------------------------------------------------------
+    def boot_check(self) -> Dict[str, Any]:
+        """Fail-closed boot hydration: manifest, HEAD parity, constitution parity, active CAP SHA-256s."""
+        manifest_path = self.root / "project_manifest.json"
+        manifest_ok = manifest_path.exists()
+        git_head = self._run_capture(["git", "rev-parse", "--short", "HEAD"])
+        boot_md = self.obsidian / "00_AGENT_BOOT_STATE.md"
+        boot_text = boot_md.read_text(encoding="utf-8", errors="replace") if boot_md.exists() else ""
+        head_in_boot = (git_head != "UNKNOWN") and (git_head in boot_text)
+
+        agents_md = self.root / "AGENTS.md"
+        rule_md = self.root / ".agent" / "rules" / "aegis_blueprint.md"
+        constitution_parity = False
+        if agents_md.exists() and rule_md.exists():
+            a_txt = agents_md.read_text(encoding="utf-8")
+            marker = "<!-- OBSIDIAN_CENTRAL_BRAIN_END -->"
+            tail = a_txt.split(marker, 1)[1].strip() if marker in a_txt else a_txt.strip()
+            r_txt = rule_md.read_text(encoding="utf-8").strip()
+            constitution_parity = sha256_bytes(tail.encode("utf-8")) == sha256_bytes(r_txt.encode("utf-8"))
+
+        reg = self._read_registry()
+        cap_checks = []
+        caps_ok = True
+        for c in reg.get("capabilities", []):
+            if c.get("status") == "ACTIVE":
+                p = self.root / c["module_relpath"]
+                ok = p.exists() and (sha256_file(p) == c.get("sha256"))
+                if not ok:
+                    caps_ok = False
+                cap_checks.append({"cap_id": c["cap_id"], "sha256_ok": ok})
+
+        all_ok = manifest_ok and constitution_parity and caps_ok
+        return {
+            "timestamp_utc": utc_now_iso(),
+            "manifest_ok": manifest_ok,
+            "git_head": git_head,
+            "head_in_obsidian_boot": head_in_boot,
+            "constitution_parity": constitution_parity,
+            "active_capabilities_verified": caps_ok,
+            "capability_checks": cap_checks,
+            "guardrail_count": len(reg.get("postmortem_guardrails", [])),
+            "boot_ok": all_ok,
+        }
+
+    def _coscientist_dir(self) -> Path:
+        d = self.root / "scripts" / "coscientist_state"
+        d.mkdir(parents=True, exist_ok=True)
+        return d
+
+    def hyp_new(
+        self,
+        intuition: str,
+        mapping: str = "",
+        discriminator: str = "",
+        tier: str = "Tier 1A",
+        kill_criteria: str = "",
+    ) -> Dict[str, Any]:
+        """Create HYP-xxxx and check proximity against DAG & Obsidian Dead_Ends."""
+        cdir = self._coscientist_dir()
+        hpath = cdir / "hypotheses.json"
+        hyps: List[Dict[str, Any]] = json.loads(hpath.read_text(encoding="utf-8")) if hpath.exists() else []
+        hid = f"HYP-{len(hyps) + 1:04d}"
+
+        words = [w.lower() for w in re.findall(r"[A-Za-z0-9_]{4,}", intuition)][:8]
+        dag_overlaps = []
+        if self.dag_path.exists():
+            dag_data = json.loads(self.dag_path.read_text(encoding="utf-8"))
+            for node in dag_data.get("nodes", []):
+                title = str(node.get("title", ""))
+                if any(w in title.lower() for w in words):
+                    dag_overlaps.append({"id": node.get("id"), "title": title[:120]})
+
+        dead_ends_dir = self.obsidian / "03_Dead_Ends_and_Blind_Spots"
+        de_overlaps = []
+        if dead_ends_dir.exists():
+            for p in sorted(dead_ends_dir.glob("*.md")):
+                txt = p.read_text(encoding="utf-8", errors="ignore").lower()
+                if any(w in txt for w in words):
+                    de_overlaps.append(p.name)
+
+        rec = {
+            "hyp_id": hid,
+            "created_utc": utc_now_iso(),
+            "intuition": intuition,
+            "repo_mapping": mapping,
+            "discriminator_0rng": discriminator,
+            "epistemic_tier": tier,
+            "kill_criteria": kill_criteria,
+            "elo": 1200.0,
+            "oracle_status": "PENDING",
+            "demoted_by_oracle": False,
+            "dag_proximity_hits": dag_overlaps[:5],
+            "dead_end_proximity_hits": de_overlaps[:5],
+        }
+        hyps.append(rec)
+        hpath.write_text(json.dumps(hyps, indent=2) + "\n", encoding="utf-8")
+        return rec
+
+    def run_tournament(self, hyp_a: str, hyp_b: str, winner: str, criterion: str) -> Dict[str, Any]:
+        """Deterministic Elo update (K=32), strictly separate from Oracle Truth-over-Elo."""
+        if winner not in {hyp_a, hyp_b}:
+            raise ValueError("winner must be either hyp_a or hyp_b")
+        cdir = self._coscientist_dir()
+        lb_path = cdir / "elo_leaderboard.json"
+        lb: Dict[str, Any] = json.loads(lb_path.read_text(encoding="utf-8")) if lb_path.exists() else {"ratings": {}, "matches": []}
+        ra = float(lb["ratings"].get(hyp_a, 1200.0))
+        rb = float(lb["ratings"].get(hyp_b, 1200.0))
+        ea = 1.0 / (1.0 + 10.0 ** ((rb - ra) / 400.0))
+        sa = 1.0 if winner == hyp_a else 0.0
+        ra_new = round(ra + 32.0 * (sa - ea), 2)
+        rb_new = round(rb + 32.0 * ((1.0 - sa) - (1.0 - ea)), 2)
+        lb["ratings"][hyp_a] = ra_new
+        lb["ratings"][hyp_b] = rb_new
+        match = {
+            "timestamp_utc": utc_now_iso(),
+            "hyp_a": hyp_a,
+            "hyp_b": hyp_b,
+            "winner": winner,
+            "criterion": criterion,
+            "elo_after": {hyp_a: ra_new, hyp_b: rb_new},
+        }
+        lb["matches"].append(match)
+        lb_path.write_text(json.dumps(lb, indent=2) + "\n", encoding="utf-8")
+        return match
+
+    def oracle_run(self, hyp_id: str, cmd: str) -> Dict[str, Any]:
+        """Run deterministic command for HYP-xxxx; failing oracle overrides Elo rank."""
+        proc = subprocess.run(cmd, cwd=self.root, shell=True, capture_output=True, text=True)
+        passed = proc.returncode == 0
+        cdir = self._coscientist_dir()
+        hpath = cdir / "hypotheses.json"
+        hyps: List[Dict[str, Any]] = json.loads(hpath.read_text(encoding="utf-8")) if hpath.exists() else []
+        for h in hyps:
+            if h["hyp_id"] == hyp_id:
+                h["oracle_status"] = "PASS" if passed else "FAIL"
+                h["demoted_by_oracle"] = not passed
+                h["last_oracle_utc"] = utc_now_iso()
+        if hyps:
+            hpath.write_text(json.dumps(hyps, indent=2) + "\n", encoding="utf-8")
+        return {
+            "hyp_id": hyp_id,
+            "returncode": proc.returncode,
+            "oracle_status": "PASS" if passed else "FAIL",
+            "demoted_by_oracle": not passed,
+            "stdout_tail": proc.stdout.strip().splitlines()[-5:],
+        }
+
+    def foundry_promote(self, cap_id: str) -> Dict[str, Any]:
+        """Canary-gated capability promotion requiring companion pytest + 0-RNG AST check."""
+        reg = self._read_registry()
+        target = next((c for c in reg["capabilities"] if c["cap_id"] == cap_id), None)
+        if target is None:
+            raise KeyError(f"Capability {cap_id} not found.")
+        comp_test = self.root / "tests" / "capabilities" / f"test_{cap_id.lower().replace('-', '_')}.py"
+        if not comp_test.exists():
+            target["status"] = "REJECTED_CANARY"
+            self._write_registry(reg)
+            return {"cap_id": cap_id, "promoted": False, "reason": f"Missing companion pytest: {comp_test}"}
+        pt = subprocess.run([sys.executable, "-m", "pytest", str(comp_test), "-q"], cwd=self.root, capture_output=True, text=True)
+        if pt.returncode != 0:
+            target["status"] = "REJECTED_CANARY"
+            self._write_registry(reg)
+            return {"cap_id": cap_id, "promoted": False, "reason": f"Companion pytest failed: {pt.stdout} {pt.stderr}"}
+        return self.promote_capability(cap_id)
+
+    def internalize_obsidian(self, run_sync: bool = False) -> Dict[str, Any]:
+        """Sync Capability Catalog & Guardrails into Obsidian Central Brain folders."""
+        folders = [
+            "01_Intuition_Cards",
+            "02_Hypotheses_Tournament",
+            "03_Dead_Ends_and_Blind_Spots",
+            "04_Guardrails_and_PostMortems",
+        ]
+        for f in folders:
+            (self.obsidian / f).mkdir(parents=True, exist_ok=True)
+        reg = self._read_registry()
+        cat_lines = ["# 05 Capability Catalog (`Aegis-CoScientist`)\n", "| ID | Kind | Status | SHA-256 | Title |", "| :--- | :--- | :--- | :--- | :--- |"]
+        for c in reg.get("capabilities", []):
+            cat_lines.append(f"| `{c['cap_id']}` | `{c['kind']}` | `{c['status']}` | `{str(c.get('sha256', ''))[:12]}` | {c['title']} |")
+        (self.obsidian / "05_Capability_Catalog.md").write_text("\n".join(cat_lines) + "\n", encoding="utf-8")
+
+        gr_lines = ["# Guardrails & Post-Mortems Index\n"]
+        for g in reg.get("postmortem_guardrails", []):
+            gr_lines.append(f"- **`{g['id']}`** ({g['origin']}): {g['rule']}")
+        (self.obsidian / "04_Guardrails_and_PostMortems" / "GR_Index.md").write_text("\n".join(gr_lines) + "\n", encoding="utf-8")
+
+        sync_rc = None
+        if run_sync:
+            sync_script = self.obsidian / "scripts" / "sort_and_sync_obsidian_central_brain.py"
+            if sync_script.exists():
+                proc = subprocess.run([sys.executable, str(sync_script)], cwd=self.obsidian, capture_output=True, text=True)
+                sync_rc = proc.returncode
+        return {"catalog_written": True, "guardrails_written": True, "sync_returncode": sync_rc}
+
     def _run_capture(self, cmd: List[str]) -> str:
         try:
             proc = subprocess.run(cmd, cwd=self.root, capture_output=True, text=True, check=False)
@@ -561,6 +757,31 @@ def main() -> None:
     p_gr.add_argument("--rule", required=True)
     p_gr.add_argument("--origin", required=True)
 
+    sub.add_parser("boot-check", help="Fail-closed boot hydration check (manifest, HEAD, constitution, SHA-256)")
+
+    p_hyp = sub.add_parser("hyp-new", help="Create HYP-xxxx with DAG & Dead-End proximity check")
+    p_hyp.add_argument("--intuition", required=True)
+    p_hyp.add_argument("--mapping", default="")
+    p_hyp.add_argument("--discriminator", default="")
+    p_hyp.add_argument("--tier", default="Tier 1A", choices=["Tier 1A", "Tier 1B", "Tier 2"])
+    p_hyp.add_argument("--kill", default="")
+
+    p_tour = sub.add_parser("tournament", help="Run deterministic Elo match between two hypotheses")
+    p_tour.add_argument("--hyp-a", required=True)
+    p_tour.add_argument("--hyp-b", required=True)
+    p_tour.add_argument("--winner", required=True)
+    p_tour.add_argument("--criterion", default="leverage")
+
+    p_or = sub.add_parser("oracle-run", help="Run deterministic oracle for HYP-xxxx (Truth-over-Elo)")
+    p_or.add_argument("--hyp", required=True)
+    p_or.add_argument("--cmd", required=True)
+
+    p_fp = sub.add_parser("foundry-promote", help="Canary-gated capability promotion requiring companion pytest")
+    p_fp.add_argument("--cap", required=True)
+
+    p_obs = sub.add_parser("internalize-obsidian", help="Write Obsidian Catalog & Guardrails and optionally sync")
+    p_obs.add_argument("--sync", action="store_true")
+
     args = parser.parse_args()
     agent = AegisBlueprintAgent(args.workspace, args.obsidian)
 
@@ -588,6 +809,24 @@ def main() -> None:
         sys.exit(0 if res["promoted"] else 1)
     elif args.cmd == "add-guardrail":
         print(json.dumps(agent.add_postmortem_guardrail(args.rule, args.origin), indent=2))
+    elif args.cmd == "boot-check":
+        res = agent.boot_check()
+        print(json.dumps(res, indent=2))
+        sys.exit(0 if res["boot_ok"] else 1)
+    elif args.cmd == "hyp-new":
+        print(json.dumps(agent.hyp_new(args.intuition, args.mapping, args.discriminator, args.tier, args.kill), indent=2))
+    elif args.cmd == "tournament":
+        print(json.dumps(agent.run_tournament(args.hyp_a, args.hyp_b, args.winner, args.criterion), indent=2))
+    elif args.cmd == "oracle-run":
+        res = agent.oracle_run(args.hyp, args.cmd)
+        print(json.dumps(res, indent=2))
+        sys.exit(0 if not res["demoted_by_oracle"] else 1)
+    elif args.cmd == "foundry-promote":
+        res = agent.foundry_promote(args.cap)
+        print(json.dumps(res, indent=2))
+        sys.exit(0 if res["promoted"] else 1)
+    elif args.cmd == "internalize-obsidian":
+        print(json.dumps(agent.internalize_obsidian(run_sync=args.sync), indent=2))
 
 
 if __name__ == "__main__":

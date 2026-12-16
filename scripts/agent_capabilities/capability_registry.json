@@ -13,7 +13,7 @@
       "status": "ACTIVE",
       "sha256": "3e6240295bb949af9e25346e77da6b77632ea35e91b2718569f0b3c9d69a5b44",
       "created_utc": "2026-12-16T18:35:33Z",
-      "promoted_utc": "2026-12-16T18:35:33Z"
+      "promoted_utc": "2026-12-16T19:47:49Z"
     }
   ],
   "postmortem_guardrails": [
@@ -31,6 +31,18 @@
       "id": "GR-003",
       "rule": "Single-matrix harmonics Im_0(U^k) lie in rank-2 Cartan module span{Im_0(U), Re_0(U)} over class functions; check 2x2 Weyl Riesz ceiling before adding higher k.",
       "origin": "F109/P653"
+    },
+    {
+      "id": "GR-004",
+      "rule": "Define scale-k coarse links V_mu^(k) directly from fine U^(0) (not iterated K_iso) so mid-link planes 2^(k-1)(2m+1) remain fine site planes preserving OS3 at every scale.",
+      "origin": "Option2-Audit-k1->k2",
+      "created_utc": "2026-12-16T19:47:34Z"
+    },
+    {
+      "id": "GR-005",
+      "rule": "Never conflate bare W(2,2) UV perimeter drop with RG coupling drain; extract physical RG flow via Creutz ratios chi(2,2) or matched U(1) control with the same blocking kernel.",
+      "origin": "Probe656-Gate0-Audit",
+      "created_utc": "2026-12-16T19:47:35Z"
     }
   ]
 }
