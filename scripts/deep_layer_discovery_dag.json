@@ -591,6 +591,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF104ShiftedHermiteBCC6And27ModeYoungSub970Bridge.lean (.olean verified, 4803 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_648_shifted_hermite_bcc6_and_27mode_young_dv_sub970.json (0 RNG, Q_{u0} w_3->0 frontier 80.59% in 6+8, P_4 double-tangent {p+q<=4} 40000-sample Halton 8/8 irrep I_3 supremum + 96/144/192 Weyl verified giving LegMargin_BCC6_P4=0.96849429, 27-mode PW basis (1<=p+q<=7) + 2731/64 14th cap + O(8) e14 + orthogonal/Young rem_split@init=0.00840891 < 0.0085 gives LHS@9.700=0.96784693 < RHS=0.96849429 [margin=0.00064736], beta_crit_648=9.698000 [-0.040948 vs F103; -2.045100 vs F72], sha256=e35971e7cf43f10d...)",
       "completed_utc": "2026-12-16T00:35:56.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-22",
+      "layer": 4,
+      "title": "Milestone F105 + 0-RNG Probe 649: SU(3) -3/2 SOS Floor + Markov-Krein M_5/P_6/M_7 (LegMargin=0.97022335) & Vieta h10/h12/h16 + O(8) e16 + 48-Mode DV + ov24=104/576 Sub-9.695 Crossing (beta_crit_649 = 9.693387)",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF105MarkovKreinBCC6AndVietaE16DVSub969Bridge.lean (.olean verified, 4804 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_649_markov_krein_bcc6_and_vieta_e16_dv_sub969.json (0 RNG, SU(3) Re Tr>=-3/2 SOS err=1.78e-15, M_5/P_6/M_7 two-endpoint Markov-Krein majorants up to 36 irreps + 20000-sample Halton deg5 I_3 supremum giving LegMargin_M7=0.97022335, Vieta SOS h10>=(81/16)h2^5 & h12>=(243/32)h2^6 & h16<=(10923/128)h2^8 + O(8) e14^2<=e12*e16 + ov24=104/576 + 48-mode DV (29+19) gives LHS@9.695=0.96970141 < RHS=0.97022335 [margin=0.00052194], beta_crit_649=9.693387 [-0.004613 vs F104; -2.049713 vs F72], sha256=62858166b23107a4...)",
+      "completed_utc": "2026-12-16T00:12:00.000000+00:00"
     }
   ],
   "synthesis_bridges": [
