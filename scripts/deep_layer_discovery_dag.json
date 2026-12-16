@@ -647,6 +647,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF111HypercubeCornerAndBentChairBridge.lean (.olean verified, 4810 jobs, +5 Tier A-Core -> 1403 Core / 7551 total, 0 sorryAx) + reports/probe_655_hypercube_6plane_corner_and_bent_chair_dv.json (0 RNG, BCC12_136 pure-Wilson d_min=153 LegMargin=0.97054312 [+1.6606e-4 vs 654], LHS@9.640=0.93847468 < 0.94481219, 144 vs 192 diff=0.0, beta_crit_655=9.544029 [-0.018951 vs F110; -2.199071 vs F72], sha256=9419b71364f26873...)",
       "completed_utc": "2026-12-16T16:24:55.821523+00:00"
+    },
+    {
+      "id": "L4-LEAF-29",
+      "layer": 4,
+      "title": "Milestone F112 + 0-RNG Probe 656: Coarse 2x2 Staircase-vs-Perimeter Diagonal Gram PSD, Two-Loop RG Drain & Symanzik DV (beta_crit_656 = 9.543773)",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF112Coarse2x2BlockAndRGSplitBridge.lean (.olean verified, 4811 jobs, +5 Tier A-Core -> 1408 Core / 7556 total, 0 sorryAx) + reports/probe_656_coarse_2x2_block_and_symanzik_dv.json (0 RNG, Gate 0 w2x2_4D=0.248345 > w2x2_2D=0.131088, 2-loop drain=0.600790 vs U(1)=0, 2x2 Gram min_eig=0.025615018637 >= 0, schur_excess=0.048495083866, BCC12_190 LegMargin=0.97054497 > 0.97054312, LHS@9.640=0.93840527 < 0.93847468, 144 vs 192 diff=0.0, beta_crit_656=9.543773 [-0.000256 vs F111; -2.199327 vs F72], sha256=9728cf3d47218695...)",
+      "completed_utc": "2026-12-16T16:51:50.810523+00:00"
     }
   ],
   "synthesis_bridges": [
