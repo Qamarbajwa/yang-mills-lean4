@@ -607,6 +607,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF106BCC6SectorAndAnisotropicStapleSub965Bridge.lean (.olean verified, 4805 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_650_bcc6_sector_split_and_anisotropic_staple_dv.json (0 RNG, Stage-0 exp-lid saturation gap 0.97025001-0.97022337=2.664e-5 nats, warm-started 27->48 monotonicity + min(d2_648,d2_649) recovers +0.000236 nats [0.96946537 < 0.96970141], 5-sector Ad(SU(3)) BCC6 {1,8,10+10bar,27,>=35}, anisotropic (eta_tm=0.195291, eta_sp=0.130932, eta_A_tm=0.058858, eta_A_sp=0.180956) gives LHS@9.650=0.96949664 < RHS=0.97022337 [margin=0.00072673], beta_crit_650=9.647749 [-0.045638 vs F105; -2.095351 vs F72], sha256=8f5a2ba8ea00e7db...)",
       "completed_utc": "2026-12-16T03:28:00.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-24",
+      "layer": 4,
+      "title": "Milestone F107 + 0-RNG Probe 651: Two-Cell BCC11 Shared-Interface Transfer + Helical P_disj (3/4 L^4) 4-Link Holonomy & Plane-Split DV (beta_crit_651 = 9.647268)",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF107BCC11InterfaceAndPlaquetteHolonomyBridge.lean (.olean verified, 4806 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_651_bcc11_interface_and_plaquette_holonomy_dv.json (0 RNG, BCC11 2-cell interface LegMargin_144=0.97037640 > LegMargin_BCC6=0.97022337 [CS parity=0.0, 144 vs 192 diff=3e-8], helical P_disj L=4/6 100% spatial links covered with max_ext_overlap=1, exact Schur Z_sq=sum d_Q^2 g_Q |f_Q|^4, LHS@9.650=0.96949470 <= 0.96949664 < RHS=0.97037640, beta_crit_651=9.647268 [-0.000481 vs F106; -2.095832 vs F72], sha256=77df28028b5f2081...)",
+      "completed_utc": "2026-12-16T12:58:00.000000+00:00"
     }
   ],
   "synthesis_bridges": [
