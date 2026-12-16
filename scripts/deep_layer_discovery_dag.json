@@ -631,6 +631,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF109ThirdHarmonicStapleAndSub9636Bridge.lean (.olean verified, 4808 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_653_exact_multiharmonic_ip_and_bcc11_m9.json (0 RNG, BCC11 M_7 RHS=0.97037640, 3-harmonic traceless generators a2_tm=-0.167989 & a2_sp=0.580395 + eta_tm=0.234318, eta_sp=0.070592 gives LHS@9.640=0.96907116 < 0.96974353 < RHS=0.97037640 [margin=0.00130524, 144 vs 192 diff=0.0], beta_crit_653=9.635994 [-0.002056 vs F108; -2.107106 vs F72], sha256=fbbe7f0d57acd4ea...)",
       "completed_utc": "2026-12-16T13:38:00.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-27",
+      "layer": 4,
+      "title": "Milestone F110 + 0-RNG Probe 654: BCC12 4-Cell 2x2 Diagonal-Wedge Hinge & Cross-Plane Shear Sub-9.563 Crossing (beta_crit_654 = 9.562980)",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF110DiagonalWedgeHingeAndCrossPlaneShearBridge.lean (.olean verified, 4809 jobs, +5 Tier A-Core -> 1398 Core / 7546 total, 0 sorryAx) + reports/probe_654_bcc12_diagonal_hinge_and_cross_plane_shear_dv.json (0 RNG, Gate 0 Cartan residual=6.549e-14 & Riesz=99.51%, BCC12 pure-Wilson 2x2 diagonal wedge Gram min_eig=0.003864 >= 0 & LegMargin=0.97037706 >= 0.97037640, LHS@9.640=0.94481219 < 0.96907116, rem_split=0.01121832 < 0.01372085, 144 vs 192 diff=0.0, beta_crit_654=9.562980 [-0.073014 vs F109; -2.180120 vs F72], sha256=c41a53a00abdfe9a...)",
+      "completed_utc": "2026-12-16T15:53:10.152572+00:00"
     }
   ],
   "synthesis_bridges": [
