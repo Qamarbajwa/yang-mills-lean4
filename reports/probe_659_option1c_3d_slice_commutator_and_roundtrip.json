@@ -1,0 +1,59 @@
+{
+  "probe": "probe_659_option1c_3d_slice_commutator_and_roundtrip",
+  "rng_count": 0,
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false untouched",
+  "patch1_finite_size_scaling": {
+    "inequality_tag": "VARIATIONAL_UPPER_BOUND_ON_M (m <= m_eff; not a Tier-2 gap proof)",
+    "m_eff_reference": 0.5,
+    "u1_asymptotic_2pi": 6.283185,
+    "scaling_table": [
+      {
+        "L": 2,
+        "u1_L_E1": 4.0,
+        "u1_ratio_pow_L": 0.018316,
+        "su3_L_E1_var": 4.123106,
+        "su3_ratio_pow_L_var": 0.016194
+      },
+      {
+        "L": 4,
+        "u1_L_E1": 5.656854,
+        "u1_ratio_pow_L": 0.003493,
+        "su3_L_E1_var": 6.0,
+        "su3_ratio_pow_L_var": 0.002479
+      },
+      {
+        "L": 8,
+        "u1_L_E1": 6.122935,
+        "u1_ratio_pow_L": 0.002192,
+        "su3_L_E1_var": 7.313708,
+        "su3_ratio_pow_L_var": 0.000666
+      },
+      {
+        "L": 16,
+        "u1_L_E1": 6.24289,
+        "u1_ratio_pow_L": 0.001944,
+        "su3_L_E1_var": 10.147595,
+        "su3_ratio_pow_L_var": 3.9e-05
+      }
+    ]
+  },
+  "patch2_commutator_pinch_and_fierz": {
+    "max_u1_comm_across_angles": 4.440892098500626e-16,
+    "su3_w_comm": 0.00151102,
+    "fierz_trace_split_residual": 4.44100340252902e-16,
+    "fierz_identity_verified": true
+  },
+  "patch3_axial_tree_roundtrip_and_4staple": {
+    "four_staple_sigma_min_sf": 0.969375,
+    "four_staple_sigma_min_gt_05": true,
+    "tree_edges_locked": 7,
+    "active_links_remaining": 17,
+    "S_3D_input": 0.0247383,
+    "S_3D_Umin": 5.463e-05,
+    "roundtrip_fluctuation_energy": 0.02468367,
+    "coarse_constraint_residual": 4.216e-05,
+    "option_1C_os3_exact": true
+  },
+  "elapsed_sec": 14.919,
+  "sha256": "2f4dd002b6ce570040c10dfbc952ef17c46137270b9b894ca19caed8838a4299"
+}

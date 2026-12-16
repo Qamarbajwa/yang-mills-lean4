@@ -671,6 +671,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF114CoherentAPEHybridOS3AndMatchedU1Bridge.lean (.olean verified, 4813 jobs, +5 Tier A-Core -> 1418 Core / 7566 total, 0 sorryAx) + reports/probe_658_coherent_ape_hybrid_and_matched_u1_creutz.json (0 RNG, Option 1A delta_beta_proj=0.007661 < 0.05 & sigma_min=0.969375 > 0.5, Option 1B transfer_os3_exact=True & anisotropy=0.007293, Option 2 spine UV var doubles 0.074960 -> 0.149920 vs APE 0.005555 -> DE-0001, matched-W11 U(1) chi22=0.041452 < SU(3) 0.066586 vs beta/8 strong-coupling 0.115868, sha256=f4d72809e9dc1328...)",
       "completed_utc": "2026-12-16T20:22:15.018061+00:00"
+    },
+    {
+      "id": "L4-LEAF-32",
+      "layer": 4,
+      "title": "Milestone F115 + 0-RNG Probe 659: Option 1C 3D-Slice Spatial APE, Finite-Size L*E1 Scaling, Zero-in-U(1) W_comm & Axial Round-Trip",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF115Option1C3DSliceCommutatorAndRoundTripBridge.lean (.olean verified, 4814 jobs, +5 Tier A-Core -> 1423 Core / 7571 total, 0 sorryAx) + reports/probe_659_option1c_3d_slice_commutator_and_roundtrip.json (0 RNG, L=16 L*E1 U(1)=6.2429 vs SU(3)=10.1476 [var upper bound], W_comm U(1)<=4.44e-16 vs SU(3)=0.001511 & Fierz res=4.44e-16, 4-staple sigma_min=0.969375 > 0.5, 2^3 axial tree 17 links S_in=0.024738 -> S_Umin=0.000055, sha256=2f4dd002b6ce5700...)",
+      "completed_utc": "2026-12-16T21:47:05.672872+00:00"
     }
   ],
   "synthesis_bridges": [
