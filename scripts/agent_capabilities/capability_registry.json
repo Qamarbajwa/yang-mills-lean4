@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "immutable_constitution_sha256": "00b0e22a0b9ad7c540e9ab6cf032a216c692f6c7b2ecda8b0d08d19a3a8cf857",
+  "intuition_ledger": [],
+  "capabilities": [
+    {
+      "cap_id": "CAP-0001",
+      "kind": "oracle",
+      "title": "Weyl 2x2 Riesz Equivariant Single-Staple Ceiling",
+      "description": "Computes exact pointwise 2x2 Cartan Riesz supremum on 144x144 alcove before adding single-matrix covariates.",
+      "module_relpath": "scripts/agent_capabilities/oracle/cap-0001_weyl_2x2_riesz_equivariant_single_staple_ceiling.py",
+      "test_command": "\"C:\\Users\\arqam\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" \"scripts/agent_capabilities/oracle/cap-0001_weyl_2x2_riesz_equivariant_single_staple_ceiling.py\" --self-test",
+      "status": "ACTIVE",
+      "sha256": "3e6240295bb949af9e25346e77da6b77632ea35e91b2718569f0b3c9d69a5b44",
+      "created_utc": "2026-12-16T18:35:33Z",
+      "promoted_utc": "2026-12-16T18:35:33Z"
+    }
+  ],
+  "postmortem_guardrails": [
+    {
+      "id": "GR-001",
+      "rule": "Anchor centered secant Bregman at scalar mean c*I_3 (kappa_hull >= 1.0556); never assert pointwise su(3) Hessian floor at non-scalar conv(SU(3)^6) points.",
+      "origin": "F95-F96"
+    },
+    {
+      "id": "GR-002",
+      "rule": "Retain complement indicator tail 1_{||K||_op > s_*} in two-slope concentration bounds; never drop tail expectation to zero.",
+      "origin": "F96"
+    },
+    {
+      "id": "GR-003",
+      "rule": "Single-matrix harmonics Im_0(U^k) lie in rank-2 Cartan module span{Im_0(U), Re_0(U)} over class functions; check 2x2 Weyl Riesz ceiling before adding higher k.",
+      "origin": "F109/P653"
+    }
+  ]
+}
