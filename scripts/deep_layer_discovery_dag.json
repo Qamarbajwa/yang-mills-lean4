@@ -655,6 +655,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF112Coarse2x2BlockAndRGSplitBridge.lean (.olean verified, 4811 jobs, +5 Tier A-Core -> 1408 Core / 7556 total, 0 sorryAx) + reports/probe_656_coarse_2x2_block_and_symanzik_dv.json (0 RNG, Gate 0 w2x2_4D=0.248345 > w2x2_2D=0.131088, 2-loop drain=0.600790 vs U(1)=0, 2x2 Gram min_eig=0.025615018637 >= 0, schur_excess=0.048495083866, BCC12_190 LegMargin=0.97054497 > 0.97054312, LHS@9.640=0.93840527 < 0.93847468, 144 vs 192 diff=0.0, beta_crit_656=9.543773 [-0.000256 vs F111; -2.199327 vs F72], sha256=9728cf3d47218695...)",
       "completed_utc": "2026-12-16T16:51:50.810523+00:00"
+    },
+    {
+      "id": "L4-LEAF-30",
+      "layer": 4,
+      "title": "Milestone F113 + 0-RNG Probe 657: Direct-From-Fine OS3 Parity, Creutz chi(2,2) Non-Abelian Excess & K_iso Noise Falsification",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF113CreutzRGCouplingAndDirectFineOS3Bridge.lean (.olean verified, 4812 jobs, +5 Tier A-Core -> 1413 Core / 7561 total, 0 sorryAx) + reports/probe_657_creutz_rg_drain_and_kiso_variance.json (0 RNG, direct-from-fine OS3 k=1,2 leak=0, Creutz@9.543773 SU(3)=0.066586 vs U(1)=0.000734 [excess=0.065853], K_iso@p0=0.50 path noise=12.676196 > 1-loop 0.579402 [ratio=21.88], sha256=82ec1f58b6709720...)",
+      "completed_utc": "2026-12-16T20:02:36.399790+00:00"
     }
   ],
   "synthesis_bridges": [

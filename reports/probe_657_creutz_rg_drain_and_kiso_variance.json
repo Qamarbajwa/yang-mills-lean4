@@ -1,0 +1,91 @@
+{
+  "probe": "probe_657_creutz_rg_drain_and_kiso_variance",
+  "rng_count": 0,
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false untouched",
+  "gate1_direct_from_fine_os3": {
+    "L": 8,
+    "all_scales_os3_midlink_exact": true,
+    "scales": [
+      {
+        "scale_k": 1,
+        "step": 2,
+        "mid_link_planes": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "spatial_tube_half_width": 0,
+        "mid_plane_leak_count": 0
+      },
+      {
+        "scale_k": 2,
+        "step": 4,
+        "mid_link_planes": [
+          2,
+          6
+        ],
+        "spatial_tube_half_width": 1,
+        "mid_plane_leak_count": 0
+      }
+    ]
+  },
+  "gate2_creutz_vs_u1_control": [
+    {
+      "beta": 9.543773,
+      "w11_su3": 0.60170483,
+      "w11_u1": 0.94606283,
+      "chi22_su3": 0.06658648,
+      "chi22_u1_control": 0.00073388,
+      "chi22_nonabelian_excess": 0.0658526,
+      "delta_beta_1loop_su3": 0.579402,
+      "delta_beta_2loop_su3": 0.600791
+    },
+    {
+      "beta": 8.0,
+      "w11_su3": 0.53575399,
+      "w11_u1": 0.93523549,
+      "chi22_su3": 0.10997036,
+      "chi22_u1_control": 0.00092545,
+      "chi22_nonabelian_excess": 0.10904491,
+      "delta_beta_1loop_su3": 0.579402,
+      "delta_beta_2loop_su3": 0.604919
+    },
+    {
+      "beta": 6.0,
+      "w11_su3": 0.42253174,
+      "w11_u1": 0.9123593,
+      "chi22_su3": 0.26642984,
+      "chi22_u1_control": 0.00136617,
+      "chi22_nonabelian_excess": 0.26506367,
+      "delta_beta_1loop_su3": 0.579402,
+      "delta_beta_2loop_su3": 0.613424
+    },
+    {
+      "beta": 4.0,
+      "w11_su3": 0.27961915,
+      "w11_u1": 0.86352261,
+      "chi22_su3": 0.84817082,
+      "chi22_u1_control": 0.00237905,
+      "chi22_nonabelian_excess": 0.84579178,
+      "delta_beta_1loop_su3": 0.579402,
+      "delta_beta_2loop_su3": 0.630435
+    }
+  ],
+  "gate3_kiso_path_selection_variance": {
+    "beta_ref": 9.543773,
+    "u1_plaq": 0.60170483,
+    "var_eP": 0.03748001,
+    "p_spine": 0.5,
+    "p_each_1x2_staple": 0.083333,
+    "single_link_path_noise": 0.33205411,
+    "coarse_plaq_path_noise": 1.32821643,
+    "delta_beta_path_noise": 12.676196,
+    "delta_beta_1loop_su3": 0.579402,
+    "subleading_to_1loop_rg": false,
+    "noise_to_1loop_ratio": 21.878084
+  },
+  "baseline_f112_beta_crit": 9.543773,
+  "elapsed_sec": 1.329,
+  "sha256": "82ec1f58b67097202662ce52dbeb40a6ed1e25d5290245ae55dacbc23e8f1c4f"
+}
