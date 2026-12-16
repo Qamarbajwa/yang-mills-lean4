@@ -1,0 +1,162 @@
+{
+  "probe": "probe_652_bcc11_sector_trace_and_live_holonomy_dv",
+  "rng_count": 0,
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false",
+  "stage0_monotonicity": {
+    "rhs_651": 0.9703764,
+    "lhs_651_9650": 0.9694947,
+    "beta_crit_651": 9.647268,
+    "rhs_652": 0.9703764,
+    "lhs_652_9650": 0.96649686,
+    "monotonicity_verified": true
+  },
+  "track1_bcc16_144_192": {
+    "144x144": {
+      "peak_beta1": 3.880999,
+      "f_up_BCC16": -3.10487351,
+      "LegMargin_BCC16": 0.97032427,
+      "LegMargin_BCC11_baseline": 0.9703764,
+      "q12": 0.04608142,
+      "q23": 0.04541708,
+      "q_top": 0.04508715
+    },
+    "192x192": {
+      "peak_beta1": 3.880999,
+      "f_up_BCC16": -3.10487349,
+      "LegMargin_BCC16": 0.97032425,
+      "LegMargin_BCC11_baseline": 0.9703764,
+      "q12": 0.04608142,
+      "q23": 0.04541708,
+      "q_top": 0.04508715
+    },
+    "weyl_144_vs_192_diff": 2e-08
+  },
+  "track2_multiharmonic_params": {
+    "J_c": 9.773211,
+    "gs": 47.570229,
+    "eta_tm": 0.199667,
+    "eta_sp": 0.090767,
+    "eta_A_tm": 0.057908,
+    "eta_A_sp": 0.198234,
+    "alpha_tm": -0.05253,
+    "alpha_sp": 0.35
+  },
+  "beta_scan_96_144_192": [
+    {
+      "beta": 9.65,
+      "lhs_96": 0.96649686,
+      "lhs_144": 0.96649686,
+      "lhs_192": 0.96649686,
+      "rhs_144_BCC16": 0.9703764,
+      "margin_144": 0.00387954,
+      "weyl_144_vs_192_diff": 0.0,
+      "diag_144": {
+        "f_low_652": -6.27399686,
+        "lhs": 0.96649686,
+        "eta_tm": 0.199667,
+        "eta_sp": 0.090767,
+        "eta_A_tm": 0.057908,
+        "eta_A_sp": 0.198234,
+        "alpha_tm": -0.05253,
+        "alpha_sp": 0.35,
+        "rem_split": 0.0134958,
+        "align_tot": 4.93571432
+      }
+    },
+    {
+      "beta": 9.645,
+      "lhs_96": 0.96812051,
+      "lhs_144": 0.96812051,
+      "lhs_192": 0.96812051,
+      "rhs_144_BCC16": 0.9703764,
+      "margin_144": 0.00225589,
+      "weyl_144_vs_192_diff": 0.0,
+      "diag_144": {
+        "f_low_652": -6.27287051,
+        "lhs": 0.96812051,
+        "eta_tm": 0.199667,
+        "eta_sp": 0.090767,
+        "eta_A_tm": 0.057908,
+        "eta_A_sp": 0.198234,
+        "alpha_tm": -0.05253,
+        "alpha_sp": 0.35,
+        "rem_split": 0.01350293,
+        "align_tot": 4.9352021
+      }
+    },
+    {
+      "beta": 9.64,
+      "lhs_96": 0.96974353,
+      "lhs_144": 0.96974353,
+      "lhs_192": 0.96974353,
+      "rhs_144_BCC16": 0.9703764,
+      "margin_144": 0.00063287,
+      "weyl_144_vs_192_diff": 0.0,
+      "diag_144": {
+        "f_low_652": -6.27174353,
+        "lhs": 0.96974353,
+        "eta_tm": 0.199667,
+        "eta_sp": 0.090767,
+        "eta_A_tm": 0.057908,
+        "eta_A_sp": 0.198234,
+        "alpha_tm": -0.05253,
+        "alpha_sp": 0.35,
+        "rem_split": 0.01351006,
+        "align_tot": 4.9346894
+      }
+    },
+    {
+      "beta": 9.635,
+      "lhs_96": 0.97136592,
+      "lhs_144": 0.97136592,
+      "lhs_192": 0.97136592,
+      "rhs_144_BCC16": 0.9703764,
+      "margin_144": -0.00098952,
+      "weyl_144_vs_192_diff": 0.0,
+      "diag_144": {
+        "f_low_652": -6.27061592,
+        "lhs": 0.97136592,
+        "eta_tm": 0.199667,
+        "eta_sp": 0.090767,
+        "eta_A_tm": 0.057908,
+        "eta_A_sp": 0.198234,
+        "alpha_tm": -0.05253,
+        "alpha_sp": 0.35,
+        "rem_split": 0.0135172,
+        "align_tot": 4.9341762
+      }
+    },
+    {
+      "beta": 9.63,
+      "lhs_96": 0.9729877,
+      "lhs_144": 0.9729877,
+      "lhs_192": 0.9729877,
+      "rhs_144_BCC16": 0.9703764,
+      "margin_144": -0.0026113,
+      "weyl_144_vs_192_diff": 0.0,
+      "diag_144": {
+        "f_low_652": -6.2694877,
+        "lhs": 0.9729877,
+        "eta_tm": 0.199667,
+        "eta_sp": 0.090767,
+        "eta_A_tm": 0.057908,
+        "eta_A_sp": 0.198234,
+        "alpha_tm": -0.05253,
+        "alpha_sp": 0.35,
+        "rem_split": 0.01352434,
+        "align_tot": 4.9336625
+      }
+    }
+  ],
+  "summary_thresholds": {
+    "beta_crit_F72_baseline": 11.7431,
+    "beta_crit_F106_probe650": 9.647749,
+    "beta_crit_F107_probe651": 9.647268,
+    "beta_crit_652_144x144": 9.63805,
+    "delta_vs_F107": -0.009218,
+    "cumulative_drop_vs_F72": -2.10505,
+    "weyl_144_vs_192_diff_at_beta_crit": 0.0
+  },
+  "elapsed_sec": 216.603,
+  "sha256": "fd5dbcb3bea995941bff0b012596ff736f9c314b63631719a64f15e7a6bb2e37"
+}
