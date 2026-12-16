@@ -149,6 +149,11 @@ class AegisBlueprintAgent:
                         "rule": "Single-matrix harmonics Im_0(U^k) lie in rank-2 Cartan module span{Im_0(U), Re_0(U)} over class functions; check 2x2 Weyl Riesz ceiling before adding higher k.",
                         "origin": "F109/P653",
                     },
+                    {
+                        "id": "GR-004",
+                        "rule": "Evaluate W_comm directly on compact 3x3 SU(3) matrices ReTr(I_3 - P_1 P_2 P_1^dag P_2^dag)/3 and benchmark against exact Weingarten identity (9 - u_2)^2 / 72; do not divide unsuppressed quartic Lie-algebra 2*sigma^4 by compact-saturated (1 - exp(-2*sigma^2/3))^2.",
+                        "origin": "F117/P661",
+                    },
                 ],
             }
             self._write_registry(initial)

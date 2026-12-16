@@ -695,6 +695,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF117FrameLockRatioJJamAndAntiScreeningBridge.lean (.olean verified, 4816 jobs, +5 Tier A-Core -> 1433 Core / 7581 total, 0 sorryAx) + reports/probe_661_frame_lock_jjam_and_anti_screening.json (0 RNG, sum(f^abc)^2=24.0, J_UV=4.5, J_IR=8/9=0.888889, k=0..4 W_comm 0.009229->0.016036, J_jam 4.6837->4.7335 >= 8/9, Trap 1 C_U1=0.3867 plateau vs C_SU3=0.013067 stiffening, sha256=95d4b7b1ce5c6811...)",
       "completed_utc": "2026-12-16T22:08:32.394064+00:00"
+    },
+    {
+      "id": "L4-LEAF-35",
+      "layer": 4,
+      "title": "Milestone F118 + 0-RNG Probe 662: Curved 4^4->2^4 U_min(V), Nielsen-Olesen Dip, 10/3:1/3 Split & Schur Decay",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF118NielsenOlesenSmallFieldBoundaryAndGhostSplitBridge.lean (.olean verified, 4817 jobs, +5 Tier A-Core -> 1438 Core / 7586 total, 0 sorryAx) + reports/probe_662_nielsen_olesen_umin_schur_and_p660_inner_shell.json (0 RNG, curved_background_quadratic_1loop_only: true, Gate 0 32^4 spherical shells -0.9387->-0.6444->-0.5685 toward -0.57940157, Gate 1 SU3_NC lam_min 0.275940->0.108747 & dBeta_UV -0.3843->-0.6167, Gate 3 SU3_NC Schur decay 2.690228->0.237489 vs U1 9.880164, Gate 4 Abrikosov beta_A=1.407812, sha256=54af85f2db302040...)",
+      "completed_utc": "2026-12-16T23:22:00+00:00"
     }
   ],
   "synthesis_bridges": [
