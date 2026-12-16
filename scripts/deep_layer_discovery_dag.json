@@ -599,6 +599,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF105MarkovKreinBCC6AndVietaE16DVSub969Bridge.lean (.olean verified, 4804 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_649_markov_krein_bcc6_and_vieta_e16_dv_sub969.json (0 RNG, SU(3) Re Tr>=-3/2 SOS err=1.78e-15, M_5/P_6/M_7 two-endpoint Markov-Krein majorants up to 36 irreps + 20000-sample Halton deg5 I_3 supremum giving LegMargin_M7=0.97022335, Vieta SOS h10>=(81/16)h2^5 & h12>=(243/32)h2^6 & h16<=(10923/128)h2^8 + O(8) e14^2<=e12*e16 + ov24=104/576 + 48-mode DV (29+19) gives LHS@9.695=0.96970141 < RHS=0.97022335 [margin=0.00052194], beta_crit_649=9.693387 [-0.004613 vs F104; -2.049713 vs F72], sha256=62858166b23107a4...)",
       "completed_utc": "2026-12-16T00:12:00.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-23",
+      "layer": 4,
+      "title": "Milestone F106 + 0-RNG Probe 650: Stage-0 Exp-Lid Ceiling & Track-2 Subspace Monotonicity + 5-Sector Ad(SU(3)) BCC6 + Anisotropic Staple Rotations Sub-9.650 Crossing (beta_crit_650 = 9.647749)",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF106BCC6SectorAndAnisotropicStapleSub965Bridge.lean (.olean verified, 4805 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_650_bcc6_sector_split_and_anisotropic_staple_dv.json (0 RNG, Stage-0 exp-lid saturation gap 0.97025001-0.97022337=2.664e-5 nats, warm-started 27->48 monotonicity + min(d2_648,d2_649) recovers +0.000236 nats [0.96946537 < 0.96970141], 5-sector Ad(SU(3)) BCC6 {1,8,10+10bar,27,>=35}, anisotropic (eta_tm=0.195291, eta_sp=0.130932, eta_A_tm=0.058858, eta_A_sp=0.180956) gives LHS@9.650=0.96949664 < RHS=0.97022337 [margin=0.00072673], beta_crit_650=9.647749 [-0.045638 vs F105; -2.095351 vs F72], sha256=8f5a2ba8ea00e7db...)",
+      "completed_utc": "2026-12-16T03:28:00.000000+00:00"
     }
   ],
   "synthesis_bridges": [
