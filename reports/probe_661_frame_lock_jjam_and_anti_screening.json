@@ -1,0 +1,72 @@
+{
+  "probe": "probe_661_frame_lock_jjam_and_anti_screening",
+  "rng_count": 0,
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false untouched",
+  "su3_uv_ir_endpoints": {
+    "su3_structure_const_sq_sum": 24.0,
+    "j_jam_uv_gaussian": 4.5,
+    "j_jam_ir_haar_ceiling": 0.88888889,
+    "cartan_u1_sq_commutator_norm": 0.0
+  },
+  "hierarchical_3d_trajectory": {
+    "beta_0": 9.543773,
+    "drain_1loop": 0.579402,
+    "strict_antiscreening_delta_W_comm_pos": true,
+    "j_jam_strictly_ge_8_9_and_bounded": true,
+    "zero_dynamical_abelianization": true,
+    "trajectory": [
+      {
+        "k": 0,
+        "beta_k": 9.543773,
+        "sigma2_3d_smeared": 0.06810724,
+        "E_W_plaq": 0.04438945,
+        "E_W_comm": 0.00922895,
+        "J_jam": 4.68373816,
+        "C_ratio_U1_massless": 0.386741,
+        "C_ratio_SU3_stiffening": 0.386741
+      },
+      {
+        "k": 1,
+        "beta_k": 8.964371,
+        "sigma2_3d_smeared": 0.07250927,
+        "E_W_plaq": 0.04718976,
+        "E_W_comm": 0.01045324,
+        "J_jam": 4.69413203,
+        "C_ratio_U1_massless": 0.386741,
+        "C_ratio_SU3_stiffening": 0.322371
+      },
+      {
+        "k": 2,
+        "beta_k": 8.38497,
+        "sigma2_3d_smeared": 0.07751966,
+        "E_W_plaq": 0.05036708,
+        "E_W_comm": 0.01193771,
+        "J_jam": 4.705734,
+        "C_ratio_U1_massless": 0.386741,
+        "C_ratio_SU3_stiffening": 0.215694
+      },
+      {
+        "k": 3,
+        "beta_k": 7.805568,
+        "sigma2_3d_smeared": 0.08327389,
+        "E_W_plaq": 0.05400304,
+        "E_W_comm": 0.01376144,
+        "J_jam": 4.71875634,
+        "C_ratio_U1_massless": 0.386741,
+        "C_ratio_SU3_stiffening": 0.089496
+      },
+      {
+        "k": 4,
+        "beta_k": 7.226167,
+        "sigma2_3d_smeared": 0.08995087,
+        "E_W_plaq": 0.05820462,
+        "E_W_comm": 0.01603591,
+        "J_jam": 4.73345905,
+        "C_ratio_U1_massless": 0.386741,
+        "C_ratio_SU3_stiffening": 0.013067
+      }
+    ]
+  },
+  "elapsed_sec": 0.003,
+  "sha256": "95d4b7b1ce5c681149bfa4b07e41634cb023fc62b59a2b46320bf7058494ce38"
+}

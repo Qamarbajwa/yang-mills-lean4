@@ -687,6 +687,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF116MultiScaleSchurAndOS3InvarianceBridge.lean (.olean verified, 4815 jobs, +5 Tier A-Core -> 1428 Core / 7576 total, 0 sorryAx) + reports/probe_660_multiscale_4d_schur_u1_vs_su3.json (0 RNG, 3D-hier APE bounded 0.4052->0.2514, 4^4 & 8^4 min_H_pin=2.0, tel_res<=6.94e-18, dBeta_U1=0.0 vs dBeta_SU3=-0.596376 [4^4] / -0.601074 [8^4], OS3 exact, sha256=19e7ff1e92823133...)",
       "completed_utc": "2026-12-16T21:51:00.944746+00:00"
+    },
+    {
+      "id": "L4-LEAF-34",
+      "layer": 4,
+      "title": "Milestone F117 + 0-RNG Probe 661: SU(3) Frame-Lock Ratio J_jam in [8/9, 9/2] UV/IR Endpoints & Trap 1-3 Anti-Screening",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF117FrameLockRatioJJamAndAntiScreeningBridge.lean (.olean verified, 4816 jobs, +5 Tier A-Core -> 1433 Core / 7581 total, 0 sorryAx) + reports/probe_661_frame_lock_jjam_and_anti_screening.json (0 RNG, sum(f^abc)^2=24.0, J_UV=4.5, J_IR=8/9=0.888889, k=0..4 W_comm 0.009229->0.016036, J_jam 4.6837->4.7335 >= 8/9, Trap 1 C_U1=0.3867 plateau vs C_SU3=0.013067 stiffening, sha256=95d4b7b1ce5c6811...)",
+      "completed_utc": "2026-12-16T22:08:32.394064+00:00"
     }
   ],
   "synthesis_bridges": [
