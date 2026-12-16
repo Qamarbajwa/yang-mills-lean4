@@ -623,6 +623,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF108MultiHarmonicStapleAndBCC16Bridge.lean (.olean verified, 4807 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_652_bcc11_sector_trace_and_live_holonomy_dv.json (0 RNG, 3-cell BCC16 benchmark, second-harmonic traceless generators alpha_tm=-0.05253 & alpha_sp=0.35 + anisotropic eta_tm=0.199667, eta_sp=0.090767 gives LHS@9.650=0.96649686 < 0.96949470 and LHS@9.640=0.96974353 < RHS=0.97037640 [margin=0.00063287, 144 vs 192 diff=0.0], beta_crit_652=9.638050 [-0.009218 vs F107; -2.105050 vs F72], sha256=fd5dbcb3bea99594...)",
       "completed_utc": "2026-12-16T13:27:00.000000+00:00"
+    },
+    {
+      "id": "L4-LEAF-26",
+      "layer": 4,
+      "title": "Milestone F109 + 0-RNG Probe 653: 3-Harmonic Traceless Staple Rotations (a2_sp=0.580395) Sub-9.636 Crossing (beta_crit_653 = 9.635994)",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF109ThirdHarmonicStapleAndSub9636Bridge.lean (.olean verified, 4808 jobs, +5 Tier A-Core, 0 sorryAx) + reports/probe_653_exact_multiharmonic_ip_and_bcc11_m9.json (0 RNG, BCC11 M_7 RHS=0.97037640, 3-harmonic traceless generators a2_tm=-0.167989 & a2_sp=0.580395 + eta_tm=0.234318, eta_sp=0.070592 gives LHS@9.640=0.96907116 < 0.96974353 < RHS=0.97037640 [margin=0.00130524, 144 vs 192 diff=0.0], beta_crit_653=9.635994 [-0.002056 vs F108; -2.107106 vs F72], sha256=fbbe7f0d57acd4ea...)",
+      "completed_utc": "2026-12-16T13:38:00.000000+00:00"
     }
   ],
   "synthesis_bridges": [
