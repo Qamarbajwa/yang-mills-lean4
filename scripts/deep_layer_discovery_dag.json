@@ -663,6 +663,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF113CreutzRGCouplingAndDirectFineOS3Bridge.lean (.olean verified, 4812 jobs, +5 Tier A-Core -> 1413 Core / 7561 total, 0 sorryAx) + reports/probe_657_creutz_rg_drain_and_kiso_variance.json (0 RNG, direct-from-fine OS3 k=1,2 leak=0, Creutz@9.543773 SU(3)=0.066586 vs U(1)=0.000734 [excess=0.065853], K_iso@p0=0.50 path noise=12.676196 > 1-loop 0.579402 [ratio=21.88], sha256=82ec1f58b6709720...)",
       "completed_utc": "2026-12-16T20:02:36.399790+00:00"
+    },
+    {
+      "id": "L4-LEAF-31",
+      "layer": 4,
+      "title": "Milestone F114 + 0-RNG Probe 658: Coherent Balaban/APE (Option 1A) & Hybrid Spatial-APE/Straight-Time (Option 1B) vs. Straight-Spine (DE-0001) + Matched U(1)",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF114CoherentAPEHybridOS3AndMatchedU1Bridge.lean (.olean verified, 4813 jobs, +5 Tier A-Core -> 1418 Core / 7566 total, 0 sorryAx) + reports/probe_658_coherent_ape_hybrid_and_matched_u1_creutz.json (0 RNG, Option 1A delta_beta_proj=0.007661 < 0.05 & sigma_min=0.969375 > 0.5, Option 1B transfer_os3_exact=True & anisotropy=0.007293, Option 2 spine UV var doubles 0.074960 -> 0.149920 vs APE 0.005555 -> DE-0001, matched-W11 U(1) chi22=0.041452 < SU(3) 0.066586 vs beta/8 strong-coupling 0.115868, sha256=f4d72809e9dc1328...)",
+      "completed_utc": "2026-12-16T20:22:15.018061+00:00"
     }
   ],
   "synthesis_bridges": [

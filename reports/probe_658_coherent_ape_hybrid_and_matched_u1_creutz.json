@@ -1,0 +1,63 @@
+{
+  "probe": "probe_658_coherent_ape_hybrid_and_matched_u1_creutz",
+  "rng_count": 0,
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false untouched",
+  "matched_stiffness_u1_creutz": {
+    "beta_su3": 9.543773,
+    "beta_u1_matched_stiffness": 1.192972,
+    "beta_u1_matched_w11": 1.522741,
+    "w11_su3": 0.60170483,
+    "w11_u1_beta8": 0.51060003,
+    "w11_u1_matched": 0.60170483,
+    "chi22_su3": 0.06658648,
+    "chi22_u1_beta8": 0.11586753,
+    "chi22_u1_matched_w11": 0.04145198,
+    "chi22_excess_beta8_proxy": -0.04928105,
+    "chi22_excess_w11_proxy": 0.0251345,
+    "note": "1-plaquette proxy lacks cross-plane commutator physics; genuine non-Abelian excess requires 4D multi-plaquette/commutator coupling"
+  },
+  "hybrid_os3_halfspace_check": {
+    "L": 8,
+    "spatial_ape_touched_x0_for_site_0": [
+      0,
+      1,
+      7
+    ],
+    "crosses_past_pi_plus_x0_2": false,
+    "crosses_past_pi_minus_x0_6": false,
+    "hybrid_transfer_os3_exact": true
+  },
+  "three_way_blocking_benchmark": {
+    "beta_ref": 9.543773,
+    "var_eP": 0.03748001,
+    "delta_beta_1loop_su3": 0.579402,
+    "option_1A_coherent_ape": {
+      "expected_W_norm_sq": 0.66794589,
+      "sigma_min_small_field": 0.969375,
+      "jacobian_shrinkage_sf": 0.030625,
+      "delta_beta_proj": 0.007661,
+      "pass_noise_lt_005": true,
+      "pass_sigma_min_gt_05": true,
+      "coarse_os3_manifest": false
+    },
+    "option_1B_hybrid_spatial_ape_straight_time": {
+      "delta_beta_proj_spatial": 0.007661,
+      "temporal_spine_uv_var_k1": 0.07496002,
+      "temporal_spine_uv_var_k2": 0.14992004,
+      "spacetime_anisotropy_est": 0.00729331,
+      "transfer_os3_exact": true
+    },
+    "option_2_pure_straight_spine": {
+      "detour_noise": 0.0,
+      "spine_uv_var_k1": 0.07496002,
+      "spine_uv_var_k2": 0.14992004,
+      "ape_uv_var_k1": 0.00535429,
+      "ape_uv_var_k2": 0.00555497,
+      "k1_to_k2_variance_grows": true,
+      "strictly_worse_than_coherent_ape": true,
+      "verdict": "RETIRED_TO_DEAD_ENDS (codimension-3 thin-line UV roughness grows with scale k)"
+    }
+  },
+  "elapsed_sec": 1.7,
+  "sha256": "f4d72809e9dc132831beae697d0f77de9411330cabd79088eca3b1b807972b9b"
+}
