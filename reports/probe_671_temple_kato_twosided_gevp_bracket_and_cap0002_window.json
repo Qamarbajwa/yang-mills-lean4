@@ -1,0 +1,184 @@
+{
+  "probe": "probe_671",
+  "dag_node": "L4-LEAF-46",
+  "milestone": "F129",
+  "rng_count": 0,
+  "flat_ast_verified": true,
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false",
+  "T12_temple_kato_bracket": {
+    "Lt": 12,
+    "energies": [
+      0.42,
+      0.95,
+      1.85,
+      2.75
+    ],
+    "cap0002_hankel_4x4_min_eig": 0.0003106771,
+    "windows": {
+      "tau0_1": {
+        "cap0002_C_tau0_min_eig": 0.27676826,
+        "cap0002_C_tau0_cond": 2.410849,
+        "mu_1": 0.6253170011,
+        "mu_2": 0.4058456819,
+        "lam_cut": 0.3867410235,
+        "lam_1_low": 0.6253170011,
+        "lam_1_true": 0.6570468198,
+        "lam_1_high": 0.6874537263,
+        "E_low": 0.3747607589,
+        "E_1_true": 0.42,
+        "E_high": 0.469496556,
+        "bracket_width": 0.094735797,
+        "enclosure_verified": true
+      },
+      "tau0_2": {
+        "cap0002_C_tau0_min_eig": 0.10389968,
+        "cap0002_C_tau0_cond": 4.040058,
+        "mu_1": 0.6491234077,
+        "mu_2": 0.4252448585,
+        "lam_cut": 0.3867410235,
+        "lam_1_low": 0.6491234077,
+        "lam_1_true": 0.6570468198,
+        "lam_1_high": 0.6639249353,
+        "E_low": 0.4095861851,
+        "E_1_true": 0.42,
+        "E_high": 0.4321324299,
+        "bracket_width": 0.0225462448,
+        "enclosure_verified": true
+      },
+      "tau0_3": {
+        "cap0002_C_tau0_min_eig": 0.040031,
+        "cap0002_C_tau0_cond": 7.08101,
+        "mu_1": 0.6551261063,
+        "mu_2": 0.4301446721,
+        "lam_cut": 0.3867410235,
+        "lam_1_low": 0.6551261063,
+        "lam_1_true": 0.6570468198,
+        "lam_1_high": 0.6586824029,
+        "E_low": 0.4175137987,
+        "E_1_true": 0.42,
+        "E_high": 0.4229275332,
+        "bracket_width": 0.0054137345,
+        "enclosure_verified": true
+      }
+    }
+  },
+  "T16_temple_kato_bracket": {
+    "Lt": 16,
+    "energies": [
+      0.42,
+      0.95,
+      1.85,
+      2.75
+    ],
+    "cap0002_hankel_4x4_min_eig": 8.87177e-05,
+    "windows": {
+      "tau0_1": {
+        "cap0002_C_tau0_min_eig": 0.27669187,
+        "cap0002_C_tau0_cond": 2.396616,
+        "mu_1": 0.6254724414,
+        "mu_2": 0.4059724563,
+        "lam_cut": 0.3867410235,
+        "lam_1_low": 0.6254724414,
+        "lam_1_true": 0.6570468198,
+        "lam_1_high": 0.6872853419,
+        "E_low": 0.3750057282,
+        "E_1_true": 0.42,
+        "E_high": 0.4692480086,
+        "bracket_width": 0.0942422804,
+        "enclosure_verified": true
+      },
+      "tau0_2": {
+        "cap0002_C_tau0_min_eig": 0.10383041,
+        "cap0002_C_tau0_cond": 3.955178,
+        "mu_1": 0.6491642125,
+        "mu_2": 0.4252781594,
+        "lam_cut": 0.3867410235,
+        "lam_1_low": 0.6491642125,
+        "lam_1_true": 0.6570468198,
+        "lam_1_high": 0.6638884624,
+        "E_low": 0.409641122,
+        "E_1_true": 0.42,
+        "E_high": 0.4320695704,
+        "bracket_width": 0.0224284484,
+        "enclosure_verified": true
+      },
+      "tau0_3": {
+        "cap0002_C_tau0_min_eig": 0.03989431,
+        "cap0002_C_tau0_cond": 6.71251,
+        "mu_1": 0.6551361193,
+        "mu_2": 0.4301528353,
+        "lam_cut": 0.3867410235,
+        "lam_1_low": 0.6551361193,
+        "lam_1_true": 0.6570468198,
+        "lam_1_high": 0.658673816,
+        "E_low": 0.4175268351,
+        "E_1_true": 0.42,
+        "E_high": 0.4229122492,
+        "bracket_width": 0.0053854141,
+        "enclosure_verified": true
+      },
+      "tau0_4": {
+        "cap0002_C_tau0_min_eig": 0.01541159,
+        "cap0002_C_tau0_cond": 11.5879,
+        "mu_1": 0.6565878034,
+        "mu_2": 0.4313365547,
+        "lam_cut": 0.3867410235,
+        "lam_1_low": 0.6565878034,
+        "lam_1_true": 0.6570468198,
+        "lam_1_high": 0.6574364742,
+        "E_low": 0.4194071367,
+        "E_1_true": 0.42,
+        "E_high": 0.4206988494,
+        "bracket_width": 0.0012917127,
+        "enclosure_verified": true
+      }
+    }
+  },
+  "curved_4p3x8_track_b_temple_kato": {
+    "su3_nc_w_comm": 8.816e-05,
+    "cap0002_curved_hessian_min_eig": 0.42004408,
+    "temple_kato_curved_T8": {
+      "Lt": 8,
+      "energies": [
+        0.42004407826449225,
+        0.9501322347934769,
+        1.85,
+        2.75
+      ],
+      "cap0002_hankel_4x4_min_eig": 0.009075614,
+      "windows": {
+        "tau0_1": {
+          "cap0002_C_tau0_min_eig": 0.27482363,
+          "cap0002_C_tau0_cond": 2.483737,
+          "mu_1": 0.6289705222,
+          "mu_2": 0.408744862,
+          "lam_cut": 0.3866898862,
+          "lam_1_low": 0.6289705222,
+          "lam_1_true": 0.657017859,
+          "lam_1_high": 0.6832090464,
+          "E_low": 0.3809543954,
+          "E_1_true": 0.4200440783,
+          "E_high": 0.4636708879,
+          "bracket_width": 0.0827164925,
+          "enclosure_verified": true
+        },
+        "tau0_2": {
+          "cap0002_C_tau0_min_eig": 0.10593714,
+          "cap0002_C_tau0_cond": 4.399347,
+          "mu_1": 0.6499863704,
+          "mu_2": 0.4259306333,
+          "lam_cut": 0.3866898862,
+          "lam_1_low": 0.6499863704,
+          "lam_1_true": 0.657017859,
+          "lam_1_high": 0.6630832091,
+          "E_low": 0.4108547927,
+          "E_1_true": 0.4200440783,
+          "E_high": 0.4308038849,
+          "bracket_width": 0.0199490922,
+          "enclosure_verified": true
+        }
+      }
+    }
+  },
+  "sha256": "112f22226419b408862262b02e50b66224c4011e6b6c439a0b186d242e4780e0"
+}
