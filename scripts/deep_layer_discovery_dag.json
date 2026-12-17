@@ -711,6 +711,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF119FeshbachPocketAndBabelonVialletCurvatureBridge.lean (.olean verified, 4818 jobs, +5 Tier A-Core -> 1443 Core / 7591 total, 0 sorryAx) + reports/probe_663_feshbach_pocket_and_babelon_viallet_curvature.json (0 RNG, Gate 1 SU3_NC mu0=-0.03960684 < 0 at min_cos=0.9461 vs U1 0.11056416 > 0, Gate 2 A_perp/S_perp SPD 0.00576332/0.018288 > 0, Gate 3 LS pocket -0.70853878 < 0 & curv 0.122661 > 0, Gate 4 full-torus (1,2,1) ker D_bg & O'Neill curv U1=0 vs SU3_Cartan 1.347e-21/3.651e-3 vs SU3_NC 5.939e-3, sha256=4dee0c8774b0b779...)",
       "completed_utc": "2026-12-17T03:24:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-37",
+      "layer": 4,
+      "title": "Milestone F120: Sideways Spatial Transfer Duality (T_x1 vs. T_0) & Disjoint-Margin Spatial OS3",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF120SidewaysTransferDualityAndDisjointMarginOS3Bridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1448 Core / 7596 total, 0 sorryAx, Tier B = 688, Tier C = 5440)",
+      "completed_utc": "2026-12-17T13:10:00+00:00"
     }
   ],
   "synthesis_bridges": [
