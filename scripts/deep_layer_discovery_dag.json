@@ -767,6 +767,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF126TelescopingConditionalVarianceAndGEVPBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1478 Core / 7626 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_668_telescoping_haar_conditional_variance_and_2ch_gevp.json (0 RNG, flat-AST, os3_time_leak=0.0, telescoping_2level_residual=0.0, contraction=[0.24847378, 0.00038056], GEVP m_eff=[0.27925831, 0.99315755], Hankel 4x4 min_eig=0.0067066059, CAP-0002 C1_min=0.23918588, sha256=7fab42d8d76914c6...)",
       "completed_utc": "2026-12-17T21:18:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-44",
+      "layer": 4,
+      "title": "Milestone F127 + 0-RNG Probe 669: Symmetric Periodic arccosh GEVP Recovery (T=8,10) & Curved 4^3x8 Channel-Coupled CAP-0002 Gap",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF127PeriodicCoshGEVPAndThreePointIdentityBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1483 Core / 7631 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_669_periodic_acosh_gevp_and_curved_channel_coupled_gap.json (0 RNG, flat-AST, T=8 max_acosh_err=1.11e-15 vs -33.51% raw bias, T=10 max_acosh_err=1.78e-15 vs -25.77% raw bias, curved 4^3x8 H_min=0.42004408, Hankel 4x4=0.0001976457, curved acosh err=1.199e-14, sha256=61a0bab1ef84c0cb...)",
+      "completed_utc": "2026-12-17T21:25:00+00:00"
     }
   ],
   "synthesis_bridges": [
