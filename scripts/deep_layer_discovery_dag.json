@@ -735,6 +735,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF122CartanValleyFeshbachSchurAndWeylRepulsionBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1458 Core / 7606 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_665_cartan_valley_feshbach_schur_and_weyl_repulsion.json (0 RNG, weyl_at_I3=0.0, s0_comm_sq=0.0 -> s1_comm_sq=0.1104889, s0_schur=0.05 -> s1_schur=0.57155844, 8^4 & 10^4 disjoint OS3 min_eig=0.26694371 > 0, sha256=ba6292448077f66c...)",
       "completed_utc": "2026-12-17T14:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-40",
+      "layer": 4,
+      "title": "Milestone F123 + 0-RNG Probe 666: Round-Trip Cycle R_k (8^4->4^4->2^4), Makeenko-Migdal Fierz Pinch & One-3D-Slice Infinite Time",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF123RoundTripCycleRkAndLoopPinchSplittingBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1463 Core / 7611 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_666_roundtrip_cycle_rk_and_loop_pinch_splitting.json (0 RNG, SU3 R_k=[0.015258, 0.05241384, 0.19938926] vs U1 k2=0.14046348, roundtrip=[0.03373065, 0.12509529], t=0 OS3 PSD all 3 scales, pinch_comm U1=0.0 vs SU3=0.0595804, Fierz res=1.776e-15, sha256=1c7b0daef6de5c51...)",
+      "completed_utc": "2026-12-17T15:15:00+00:00"
     }
   ],
   "synthesis_bridges": [
