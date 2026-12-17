@@ -703,6 +703,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF118NielsenOlesenSmallFieldBoundaryAndGhostSplitBridge.lean (.olean verified, 4817 jobs, +5 Tier A-Core -> 1438 Core / 7586 total, 0 sorryAx) + reports/probe_662_nielsen_olesen_umin_schur_and_p660_inner_shell.json (0 RNG, curved_background_quadratic_1loop_only: true, Gate 0 32^4 spherical shells -0.9387->-0.6444->-0.5685 toward -0.57940157, Gate 1 SU3_NC lam_min 0.275940->0.108747 & dBeta_UV -0.3843->-0.6167, Gate 3 SU3_NC Schur decay 2.690228->0.237489 vs U1 9.880164, Gate 4 Abrikosov beta_A=1.407812, sha256=54af85f2db302040...)",
       "completed_utc": "2026-12-16T23:22:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-36",
+      "layer": 4,
+      "title": "Milestone F119 + 0-RNG Probe 663: Positive-Cosine Crossing, Feshbach-Schur A_perp/S_perp, LS Pocket & Babelon-Viallet Curvature",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF119FeshbachPocketAndBabelonVialletCurvatureBridge.lean (.olean verified, 4818 jobs, +5 Tier A-Core -> 1443 Core / 7591 total, 0 sorryAx) + reports/probe_663_feshbach_pocket_and_babelon_viallet_curvature.json (0 RNG, Gate 1 SU3_NC mu0=-0.03960684 < 0 at min_cos=0.9461 vs U1 0.11056416 > 0, Gate 2 A_perp/S_perp SPD 0.00576332/0.018288 > 0, Gate 3 LS pocket -0.70853878 < 0 & curv 0.122661 > 0, Gate 4 full-torus (1,2,1) ker D_bg & O'Neill curv U1=0 vs SU3_Cartan 1.347e-21/3.651e-3 vs SU3_NC 5.939e-3, sha256=4dee0c8774b0b779...)",
+      "completed_utc": "2026-12-17T03:24:00+00:00"
     }
   ],
   "synthesis_bridges": [
