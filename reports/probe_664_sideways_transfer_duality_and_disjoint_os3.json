@@ -1,0 +1,161 @@
+{
+  "probe_id": "probe_664_sideways_transfer_duality_and_disjoint_os3",
+  "dag_leaf": "L4-LEAF-38",
+  "milestone": "F121",
+  "rng_count": 0,
+  "scope_fence": "finite_torus_4p4_8p4_10p4_axis_swap_disjoint_os3_and_sideways_screening_only",
+  "tier2_open_lock": "WitnessBoundSUN3Tier2HorizonLock true false false",
+  "elapsed_seconds": 0.1191,
+  "all_checks_pass": true,
+  "gate1_axis_swap_duality_4p4": {
+    "U1": {
+      "action_orig": 254.221231428835,
+      "action_swapped": 254.221231428835,
+      "action_abs_diff": 0.0,
+      "plane_01_diff": 0.0,
+      "plane_02_vs_12_diff": 0.0,
+      "plane_03_vs_13_diff": 0.0,
+      "plane_23_diff": 0.0,
+      "spec_t_vs_swapped_x1_max_diff": 0.0,
+      "spec_x1_vs_swapped_t_max_diff": 0.0,
+      "duality_exact_lt_1e12": true
+    },
+    "SU3_NC": {
+      "action_orig": 299.477669285244,
+      "action_swapped": 299.477669285244,
+      "action_abs_diff": 0.0,
+      "plane_01_diff": 0.0,
+      "plane_02_vs_12_diff": 0.0,
+      "plane_03_vs_13_diff": 0.0,
+      "plane_23_diff": 0.0,
+      "spec_t_vs_swapped_x1_max_diff": 0.0,
+      "spec_x1_vs_swapped_t_max_diff": 0.0,
+      "duality_exact_lt_1e12": true
+    }
+  },
+  "gate2_option1c_disjoint_margin_table": [
+    {
+      "L": 4,
+      "r_3d": 0,
+      "dx1": 2,
+      "d_fwd": 2,
+      "d_wrap": 2,
+      "L_gt_4r": true,
+      "fine_overlap_sites": [],
+      "strict_disjoint_margin": true,
+      "closed_site_mirror_touch": false
+    },
+    {
+      "L": 4,
+      "r_3d": 1,
+      "dx1": 2,
+      "d_fwd": 0,
+      "d_wrap": 0,
+      "L_gt_4r": false,
+      "fine_overlap_sites": [
+        1,
+        3
+      ],
+      "strict_disjoint_margin": false,
+      "closed_site_mirror_touch": true
+    },
+    {
+      "L": 8,
+      "r_3d": 1,
+      "dx1": 3,
+      "d_fwd": 1,
+      "d_wrap": 3,
+      "L_gt_4r": true,
+      "fine_overlap_sites": [],
+      "strict_disjoint_margin": true,
+      "closed_site_mirror_touch": false
+    },
+    {
+      "L": 8,
+      "r_3d": 1,
+      "dx1": 4,
+      "d_fwd": 2,
+      "d_wrap": 2,
+      "L_gt_4r": true,
+      "fine_overlap_sites": [],
+      "strict_disjoint_margin": true,
+      "closed_site_mirror_touch": false
+    },
+    {
+      "L": 8,
+      "r_3d": 2,
+      "dx1": 4,
+      "d_fwd": 0,
+      "d_wrap": 0,
+      "L_gt_4r": false,
+      "fine_overlap_sites": [
+        2,
+        6
+      ],
+      "strict_disjoint_margin": false,
+      "closed_site_mirror_touch": true
+    },
+    {
+      "L": 10,
+      "r_3d": 2,
+      "dx1": 5,
+      "d_fwd": 1,
+      "d_wrap": 1,
+      "L_gt_4r": true,
+      "fine_overlap_sites": [],
+      "strict_disjoint_margin": true,
+      "closed_site_mirror_touch": false
+    }
+  ],
+  "gate3_sideways_os3_gram_psd_8p4": {
+    "L": 8,
+    "r_3d": 1,
+    "disjoint_dx1_4": {
+      "G11": 0.430089,
+      "G12": 0.013007,
+      "G22": 0.271748,
+      "min_eig": 0.27068665,
+      "det": 0.11670664,
+      "psd_verified": true
+    },
+    "straddle_dx1_1_counterexample": {
+      "min_eig": -0.0551731,
+      "det": -0.03349063,
+      "breaks_psd": true
+    }
+  },
+  "gate4_sideways_schur_screening_8p4": {
+    "U1_massless_reg": {
+      "m2_eff": 0.02,
+      "rho_sideways": 0.86822553,
+      "normalized_G_by_dx1": {
+        "dx1_0": 1.0,
+        "dx1_1": 0.93743465,
+        "dx1_2": 0.89361798,
+        "dx1_3": 0.86767368,
+        "dx1_4": 0.85908285
+      },
+      "attenuation_0_to_4": 1.164032,
+      "f120_kl_envelope_dx4": 1.50763115,
+      "f120_kl_top_2rho": 1.73645106,
+      "ratio_le_2rho": true
+    },
+    "SU3_NC_gapped": {
+      "m2_eff": 1.65,
+      "rho_sideways": 0.29836154,
+      "normalized_G_by_dx1": {
+        "dx1_0": 1.0,
+        "dx1_1": 0.29855326,
+        "dx1_2": 0.08971941,
+        "dx1_3": 0.02892257,
+        "dx1_4": 0.01584799
+      },
+      "attenuation_0_to_4": 63.099503,
+      "f120_kl_envelope_dx4": 0.17803921,
+      "f120_kl_top_2rho": 0.59672307,
+      "ratio_le_2rho": true
+    },
+    "su3_screens_strictly_faster_than_u1": true
+  },
+  "report_sha256": "85eafa1b59014ad0035ff4726af435ffc87ced4b664d53daf10241573fa38e36"
+}
