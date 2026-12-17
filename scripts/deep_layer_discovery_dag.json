@@ -727,6 +727,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF121SidewaysOS3DisjointMarginAnd8p4ScreeningBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1453 Core / 7601 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_664_sideways_transfer_duality_and_disjoint_os3.json (0 RNG, Gate 1 action/spec diff=0.0, Gate 2 10^4 r=2 d_fwd=d_wrap=1, Gate 3 8^4 disjoint min_eig=0.27068665 vs straddle -0.0551731, Gate 4 SU3_NC 63.099503 vs U1 1.164032 >54x, sha256=85eafa1b59014ad0...)",
       "completed_utc": "2026-12-17T13:24:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-39",
+      "layer": 4,
+      "title": "Milestone F122 + 0-RNG Probe 665: Cartan Valley Feshbach-Schur 2+6 Lift, Weyl-Vandermonde 6th-Order Repulsion & Reactive OS3",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF122CartanValleyFeshbachSchurAndWeylRepulsionBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1458 Core / 7606 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_665_cartan_valley_feshbach_schur_and_weyl_repulsion.json (0 RNG, weyl_at_I3=0.0, s0_comm_sq=0.0 -> s1_comm_sq=0.1104889, s0_schur=0.05 -> s1_schur=0.57155844, 8^4 & 10^4 disjoint OS3 min_eig=0.26694371 > 0, sha256=ba6292448077f66c...)",
+      "completed_utc": "2026-12-17T14:00:00+00:00"
     }
   ],
   "synthesis_bridges": [
