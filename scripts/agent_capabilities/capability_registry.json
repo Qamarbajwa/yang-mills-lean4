@@ -14,6 +14,18 @@
       "sha256": "3e6240295bb949af9e25346e77da6b77632ea35e91b2718569f0b3c9d69a5b44",
       "created_utc": "2026-12-16T18:35:33Z",
       "promoted_utc": "2026-12-16T19:47:49Z"
+    },
+    {
+      "cap_id": "CAP-0002",
+      "kind": "oracle",
+      "title": "06_UDC Quotient-Gram Certifier",
+      "description": "Deterministic 0-RNG 4-Block Quotient-Gram and Feshbach-Schur positivity certifier across YM, Hodge, and BSD.",
+      "module_relpath": "scripts/agent_capabilities/oracle/cap-0002_06_udc_quotient_gram_certifier.py",
+      "test_command": "\"C:\\Users\\arqam\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" \"scripts/agent_capabilities/oracle/cap-0002_06_udc_quotient_gram_certifier.py\" --self-test",
+      "status": "ACTIVE",
+      "sha256": "3840bab84a6d18fc429e99ab8c775cd38a7dbe2422ff0920d2337ab736b882a6",
+      "created_utc": "2026-12-17T19:11:47Z",
+      "promoted_utc": "2026-12-17T19:12:56Z"
     }
   ],
   "postmortem_guardrails": [
@@ -43,6 +55,42 @@
       "rule": "Never conflate bare W(2,2) UV perimeter drop with RG coupling drain; extract physical RG flow via Creutz ratios chi(2,2) or matched U(1) control with the same blocking kernel.",
       "origin": "Probe656-Gate0-Audit",
       "created_utc": "2026-12-16T19:47:35Z"
+    },
+    {
+      "id": "GR-006",
+      "rule": "Separate effective-action Schur S from physical correlator S^-1 (O_B = Theta_x1 O_A^dag plus finite-torus cosh wrap-around).",
+      "origin": "GR-006 / Probe 665-667",
+      "created_utc": "2026-12-17T19:13:02Z"
+    },
+    {
+      "id": "GR-007",
+      "rule": "Define Haynsworth V_low from bare H_fine^gf <= eps_cut (never kappa-shifted A) so H_{fine,perp}^gf > 0 iff (A_perp > 0 and S_perp > 0).",
+      "origin": "GR-007 / Probe 665-667",
+      "created_utc": "2026-12-17T19:13:02Z"
+    },
+    {
+      "id": "GR-008",
+      "rule": "Use 1-step intra-slab toron pins and kappa_blk >= 0.01 floor (never 2-step temporal blocks breaking p_0-FFT / OS3 or kappa_blk = 0.0 exposing U(1) toron zero-modes).",
+      "origin": "GR-008 / Probe 665-667",
+      "created_utc": "2026-12-17T19:13:03Z"
+    },
+    {
+      "id": "GR-009",
+      "rule": "Enforce full-torus D_full (Gate 4 quotient A/G) vs. intra-block D_intra (Gates 1-3) scope and require automatic ||D_intra^dag psi_0||_2 < 1e-10 decoupling at ||grad S_aug||_2 < 1e-12.",
+      "origin": "GR-009 / Probe 663-667",
+      "created_utc": "2026-12-17T19:13:03Z"
+    },
+    {
+      "id": "GR-010",
+      "rule": "Enforce polar-aligned W_kept failing closed whenever rk < W_kept.shape[1] (plus relative SVD/leak scaling) in CAP-0002.",
+      "origin": "GR-010 / CAP-0002",
+      "created_utc": "2026-12-17T19:13:03Z"
+    },
+    {
+      "id": "GR-011",
+      "rule": "Require disjoint half-space Hankel OS3 (M_{tau1,tau2} = C(tau1 + tau2)) alongside Toeplitz (t1 - t2) plus OS4 connected-correlator check (R_conn -> 0).",
+      "origin": "GR-011 / Probe 665-667",
+      "created_utc": "2026-12-17T19:13:03Z"
     }
   ]
 }

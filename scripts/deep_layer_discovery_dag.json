@@ -743,6 +743,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF123RoundTripCycleRkAndLoopPinchSplittingBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1463 Core / 7611 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_666_roundtrip_cycle_rk_and_loop_pinch_splitting.json (0 RNG, SU3 R_k=[0.015258, 0.05241384, 0.19938926] vs U1 k2=0.14046348, roundtrip=[0.03373065, 0.12509529], t=0 OS3 PSD all 3 scales, pinch_comm U1=0.0 vs SU3=0.0595804, Fierz res=1.776e-15, sha256=1c7b0daef6de5c51...)",
       "completed_utc": "2026-12-17T15:15:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-41",
+      "layer": 4,
+      "title": "Milestone F124 + 0-RNG Probe 667: Unblocked-Time Hankel OS3 (8^3x8->4^3x8->2^3x8), Separated Weingarten Jam Scale & Haynsworth CAP-0002",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF124UnblockedTimeOS3AndWeingartenJamBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1468 Core / 7616 total, 0 sorryAx, 4823 Lake jobs, Tier B = 688, Tier C = 5440) + reports/probe_667_unblocked_time_os3_and_nonabelian_weingarten_jam.json (0 RNG, preflight=1.2347s, fd4_err=1.7379e-12, os3_time_leak=0.0, Hankel k=2/k=3 PSD all 3 scales, w_comm=8.816e-5 vs J_jam=2.6447e-4, CAP-0002 S_perp_min=0.174, sha256=eaaef16ad1d743fd...)",
+      "completed_utc": "2026-12-17T19:47:00+00:00"
     }
   ],
   "synthesis_bridges": [
