@@ -751,6 +751,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF124UnblockedTimeOS3AndWeingartenJamBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1468 Core / 7616 total, 0 sorryAx, 4823 Lake jobs, Tier B = 688, Tier C = 5440) + reports/probe_667_unblocked_time_os3_and_nonabelian_weingarten_jam.json (0 RNG, preflight=1.2347s, fd4_err=1.7379e-12, os3_time_leak=0.0, Hankel k=2/k=3 PSD all 3 scales, w_comm=8.816e-5 vs J_jam=2.6447e-4, CAP-0002 S_perp_min=0.174, sha256=eaaef16ad1d743fd...)",
       "completed_utc": "2026-12-17T19:47:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-42",
+      "layer": 4,
+      "title": "Milestone F125: Layer-1 Mathlib4 SU(3) Compact/Borel Haar, Measure.pi Fubini OS3, GNS Completion & Semigroup Quadratic Form Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF125Layer1Mathlib4SUN3HaarAndSemigroupFormBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1473 Core / 7621 total, 0 sorryAx, 4824 Lake jobs, Tier B = 688, Tier C = 5440, 77/77 pytests PASS, gate-check sha256=49527cb643ea59a9...)",
+      "completed_utc": "2026-12-17T20:33:00+00:00"
     }
   ],
   "synthesis_bridges": [
