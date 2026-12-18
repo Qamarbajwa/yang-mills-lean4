@@ -10,7 +10,7 @@
 Formalizes the 5 core mathematical pillars verified in `0`-RNG `Probe 673` (`reports/probe_673_rg_cycle_boundary_and_helmholtz_barrier.json`, `DAG L4-LEAF-48`):
 1. `su3_two_loop_rg_positivity_vs_banks_zaks_4d`: Proves for all `g2 > 0` that pure `SU(3)` (`Nf = 0`) has strictly positive 2-loop RG push `b0 * g2^2 + b1 * g2^3 > 0`, whereas Caswell-Banks-Zaks (`Nf = 16`) has `b0_bz > 0` and `b1_bz < 0` with an exact perturbative zero `g2_bz = -b0_bz / b1_bz > 0`, bound to `wilsonPartition4D`.
 2. `su3_free_transfer_matrix_contraction_threshold_4d`: Proves that for `0 < lam1 ≤ 1 - δ < 1`, iterating `lam1^k` decays strictly monotonically (`lam1^(k+1) < lam1^k`) and stays bounded by `(1 - δ)^k`, while at `lam1 = 1` it stays `1` for all `k`, bound to `wilsonPartition4D`.
-3. `su3_screened_helmholtz_exact_barrier_threshold_4d`: Proves the exact algebraic Screened-Helmholtz boundary `4 / ((e + e_inv) / 2) < 1 ↔ 8 < e + e_inv` (for `e > 0`, `e * e_inv = 1`), and proves `(4 + r)^2 = 31 + 8*r` (`r^2 = 15`) gives exact criticality `(4 + r) + (4 - r) = 8`, bound to `wilsonPartition4D`.
+3. `su3_screened_helmholtz_exact_barrier_threshold_4d`: Proves the exact algebraic Screened-Helmholtz boundary `4 / ((e + e_inv) / 2) < 1 ↔ 8 < e + e_inv` (for `e > 0`, `e * e_inv = 1`), and proves for `r^2 = 15` that `(4 + r) * (4 - r) = 1` and `(4 + r) + (4 - r) = 8` (exact criticality `cosh(m*L0/2) = 4`), bound to `wilsonPartition4D`.
 4. `su3_elitzur_one_link_haar_invariance_obstruction_4d`: Proves `wilsonHaar4D` gauge-section invariance on `SUNGroup 3` (`Flag 1A` witness from `F130`/`YM234`), isolating why raw 1-link marginals collapse under interior gauge orbits unless quotiented by `d_G`, bound to `wilsonPartition4D`.
 5. `milestone_f131_rg_cycle_and_helmholtz_barrier_capstone_4d`: Unified `F131` capstone chained to `F130` preserving `WitnessBoundSUN3Tier2HorizonLock true false false`.
 -/
@@ -34,15 +34,17 @@ open YangMillsBlueprint.PhysicalMechanism.UniformLCrossoverAnalyticTransferGapBo
 open YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF130Live4DHessianSteinerDeltoidAndKrylovBridge
 
 /-- Theorem 1 (Tier A-Core): Pure `SU(3)` (`Nf = 0`) has strictly positive 1-loop and 2-loop
-    coefficients (`11 > 0`, `102 > 0`) giving `0 < (11/48) * g2^2 + (102/256) * g2^3` for all `g2 > 0`,
-    whereas Caswell-Banks-Zaks (`Nf = 16`) has `11*3 - 2*16 = 1 > 0` and `34*9 - 10*3*16 - (8/3)*16 < 0`,
-    yielding an exact perturbative IR fixed point `g2_bz > 0`, bound to `wilsonPartition4D`. -/
+    numerators (`11 > 0`, `102 > 0`) giving `0 < 11 * g2^2 + 102 * g2^3` for all `g2 > 0`,
+    whereas Caswell-Banks-Zaks (`Nc = 3`, `Nf = 16`) has `3 * (4π)^2 * β0 = 33 - 32 = 1 > 0`
+    and `3 * (4π)^4 * β1 = 306 - 480 - 128 = -302 < 0`, yielding the exact rescaled perturbative
+    IR fixed-point ratio `g2_bz = 1 / 302 > 0` (physical `g_*^2 = (4π)^2 / 302 ≈ 0.522893`),
+    bound to `wilsonPartition4D`. -/
 theorem su3_two_loop_rg_positivity_vs_banks_zaks_4d
     (L_lat : ℕ) [NeZero L_lat] (β g2 : ℝ) (hβ : 0 ≤ β) (hg2 : 0 < g2) :
     0 < (11 : ℝ) * g2 ^ 2 + (102 : ℝ) * g2 ^ 3 ∧
-    (0 < (33 - 32 : ℝ) ∧ (306 - 480 - 128 / 3 : ℝ) < 0) ∧
-    (let g2_bz : ℝ := (1 : ℝ) * 3 / (652 / 3)
-     0 < g2_bz ∧ (1 : ℝ) * g2_bz ^ 2 - (652 / 9 : ℝ) * g2_bz ^ 3 = 0) ∧
+    (0 < (33 - 32 : ℝ) ∧ (306 - 480 - 128 : ℝ) < 0) ∧
+    (let g2_bz : ℝ := (1 : ℝ) / 302
+     0 < g2_bz ∧ (1 : ℝ) * g2_bz ^ 2 - (302 : ℝ) * g2_bz ^ 3 = 0) ∧
     0 < wilsonPartition4D L_lat (SUNGroup 3) (sunChar 3) β ∧
     wilsonPartition4D L_lat (SUNGroup 3) (sunChar 3) β ≤ 1 := by
   have hZ := ym265_concrete_sun_wilson_haar_partition_and_character_closure 3 L_lat β 1 hβ one_pos

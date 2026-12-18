@@ -2,7 +2,7 @@
 """
 Deterministic 0-RNG Probe 673 (DAG L4-LEAF-48 / Milestone F131):
 1. Free transfer-matrix iteration T^k boundary damping (massless vs gapped SU(3)).
-2. 2-loop RG doubling cycles (L_k -> 2 L_k) with 4-substep RK4 + exact closed-form
+2. 2-loop RG doubling cycles (L_k -> 2 L_k) with 16-substep RK4 + exact closed-form
    integral cross-check across 4D U(1), Caswell-Banks-Zaks (SU(3), Nf=16 -> g_*^2=0.522893),
    and pure SU(3) (Nf=0) from g0^2 in {0.05, 0.01}.
 3. Exact 4D Screened-Helmholtz barrier 4 / cosh(m*L0/2) vs harmonic Poisson = 1.0
