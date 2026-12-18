@@ -1,0 +1,101 @@
+{
+  "probe": "probe_672",
+  "dag_node": "L4-LEAF-47",
+  "milestone": "F130",
+  "rng_count": 0,
+  "flat_ast_verified": true,
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false",
+  "live_4d_hessian_and_toron_audit": {
+    "cap0002_fixture_selftest": true,
+    "stabilizer_dims_2p3x4": {
+      "vacuum": 8,
+      "cartan": 2,
+      "curved_nc": 0
+    },
+    "landau_fp_min_eig_alpha_0p08": 1.0,
+    "landau_fp_min_eig_alpha_2p80": -0.583601,
+    "cap0002_live_2p3x4_744_uv": {
+      "quotient_dim": 744,
+      "lambda_min": 0.996757,
+      "lambda_max": 7.999032,
+      "certified_spd": true,
+      "residual_null_leak": 7.708553894492935e-16
+    },
+    "slow_k0_toron_24_min_max_eigs": [
+      -0.003187,
+      0.017816
+    ],
+    "sparse_4p3x8_csr": {
+      "shape": [
+        16384,
+        16384
+      ],
+      "nnz": 2490368,
+      "fill_pct": 0.928,
+      "transverse_k_nonzero_rayleigh": 1.001871
+    }
+  },
+  "probe668_spatial_fft_audit": {
+    "8^3": {
+      "total_var": 1.2500000000000003e-06,
+      "dc_power": 1.6e-05,
+      "ac_nonzero_k_power": 1.25e-06,
+      "ac_fraction_of_8p3": 1.0
+    },
+    "4^3": {
+      "total_var": 7.468592167691149e-07,
+      "dc_power": 1.6e-05,
+      "ac_nonzero_k_power": 7.46859e-07,
+      "ac_fraction_of_8p3": 0.59748737
+    },
+    "2^3": {
+      "total_var": 2.276729345603979e-08,
+      "dc_power": 1.6e-05,
+      "ac_nonzero_k_power": 2.2767e-08,
+      "ac_fraction_of_8p3": 0.01821383
+    }
+  },
+  "luscher_flow_deltoid_and_kb": {
+    "steiner_deltoid": {
+      "D3_identity": 0.0,
+      "D3_su3_nc_sample": 0.00051,
+      "D3_impostor_2i": -61.0
+    },
+    "spatial_3d_flow": {
+      "os3_time_leak": 0.0,
+      "E_3d_tau0": 0.00023084,
+      "E_3d_tau_0p06": 0.00022934,
+      "E_u1_tau0": 0.0,
+      "D3_min_tau_0p06": 0.0
+    },
+    "isotropic_4d_flow": {
+      "E_4d_tau0": 0.00011542,
+      "E_4d_tau_0p06": 0.00011468,
+      "tau2_E_4d": 4.129e-07,
+      "D3_min_tau_0p06": -0.0
+    },
+    "krylov_bogoliubov_prior_free": {
+      "T12_tau0_3": {
+        "mu_1": 0.6551261063,
+        "mu_2": 0.4301446721,
+        "sigma_kb": 0.0308942866,
+        "kb_interval": [
+          0.6242318197,
+          0.6860203929
+        ],
+        "lam_1_true_in_kb": true
+      },
+      "T16_tau0_4": {
+        "mu_1": 0.6565878034,
+        "mu_2": 0.4313365547,
+        "sigma_kb": 0.0151331136,
+        "kb_interval": [
+          0.6414546898,
+          0.671720917
+        ],
+        "lam_1_true_in_kb": true
+      }
+    }
+  },
+  "sha256": "ea8976bfd093e7be8a780a7e5ccaf4b0c69f3429e5c37ceb18b1078166c13bc5"
+}

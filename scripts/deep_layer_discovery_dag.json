@@ -791,6 +791,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF129TempleKatoTwoSidedTransferBracketAndWindowBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1493 Core / 7641 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_671_temple_kato_twosided_gevp_bracket_and_cap0002_window.json (0 RNG, flat-AST, T=12 tau0=3 E1 in [0.4175137987, 0.4229275332], T=16 tau0=4 E1 in [0.4194071367, 0.4206988494], curved 4^3x8 E1 in [0.4108547927, 0.4308038849], sha256=112f22226419b408...)",
       "completed_utc": "2026-12-17T21:42:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-47",
+      "layer": 4,
+      "title": "Milestone F130 + 0-RNG Probe 672: Live 4D Hessian + CAP-0002 744-Mode UV SPD, Steiner Deltoid, 3D Spatial Flow & Prior-Free Krylov-Bogoliubov",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF130Live4DHessianSteinerDeltoidAndKrylovBridge.lean (.olean + VerifyNoTraps v2.1 +7 Tier A-Core -> 1500 Core / 7648 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_672_live_4d_hessian_toron_fft_and_luscher_flow.json (0 RNG, flat-AST, 2^3x4 744-mode CAP-0002 lam_min=0.996757, 4^3x8 CSR Rayleigh=1.001871, FFT 8^3->4^3->2^3 AC drop 1.0->0.5975->0.0182, Steiner D3(2i)=-61, 3D flow os3_time_leak=0.0, KB T12/T16 lam1_in_kb=true, sha256=ea8976bfd093e7be...)",
+      "completed_utc": "2026-12-18T01:28:00+00:00"
     }
   ],
   "synthesis_bridges": [
