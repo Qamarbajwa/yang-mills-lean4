@@ -799,6 +799,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF130Live4DHessianSteinerDeltoidAndKrylovBridge.lean (.olean + VerifyNoTraps v2.1 +7 Tier A-Core -> 1500 Core / 7648 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_672_live_4d_hessian_toron_fft_and_luscher_flow.json (0 RNG, flat-AST, 2^3x4 744-mode CAP-0002 lam_min=0.996757, 4^3x8 CSR Rayleigh=1.001871, FFT 8^3->4^3->2^3 AC drop 1.0->0.5975->0.0182, Steiner D3(2i)=-61, 3D flow os3_time_leak=0.0, KB T12/T16 lam1_in_kb=true, sha256=ea8976bfd093e7be...)",
       "completed_utc": "2026-12-18T01:28:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-48",
+      "layer": 4,
+      "title": "Milestone F131 + 0-RNG Probe 673: 2-Loop RG Cycle Boundary, Caswell-Banks-Zaks Contrast, Elitzur Haar Obstruction & 4D Screened-Helmholtz Barrier",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF131RGCycleBoundaryAndHelmholtzBarrierBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1505 Core / 7653 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_673_rg_cycle_boundary_and_helmholtz_barrier.json (0 RNG, flat-AST, RK4+exact-integral: U(1) stalled, CBZ Nf=16 converged to g_*^2=0.522893 in 16255 cycles, pure SU(3) 195 cycles from 0.05 / 1023 from 0.01, Helmholtz 2*acosh(4)=4.12687414)",
+      "completed_utc": "2026-12-18T22:50:00+00:00"
     }
   ],
   "synthesis_bridges": [
