@@ -1,0 +1,25 @@
+{
+  "probe": "probe_677",
+  "dag_node": "L4-LEAF-52",
+  "milestone": "F135",
+  "rng_count": 0,
+  "flat_ast_verified": true,
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false",
+  "o3_and_polar_gauge": {
+    "third_reflection_parity_err": 0.0,
+    "third_reflection_det": -1.0,
+    "gauge_covariance_commutator_err": 7.549516567451064e-15,
+    "gauge_invariance_det_err": 5.329070518200751e-15
+  },
+  "su2_and_su3_gauge_completion": {
+    "su2_double_cover_minus_I2_err": 1.7319121124709866e-16,
+    "su2_adjoint_to_I3_err": 3.463824224941973e-16,
+    "su3_num_generators": 8,
+    "su3_max_trace_norm_err": 1.1102230246251565e-16,
+    "su3_casimir_4_over_3_err": 2.220446049250313e-16,
+    "su3_ispin_vspin_overlap_err": 0.0,
+    "su3_plaquette_trace_invariance_err": 0.0,
+    "su3_plaquette_covariance_err": 1.9547031625625383e-16
+  },
+  "sha256": "7a6b4e61f288d08473a6417c3966664f1e63043d06093c4553bd12e826837e46"
+}
