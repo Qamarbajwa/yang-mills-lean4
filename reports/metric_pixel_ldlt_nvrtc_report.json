@@ -1,0 +1,163 @@
+{
+  "all_pass": true,
+  "benchmarks": [
+    {
+      "eff_bw_gbs": 49.4,
+      "fmad": true,
+      "max_g4_inv_err": 2.980232238769531e-07,
+      "max_null_err": 5.108213372295722e-07,
+      "median_ms": 0.0584,
+      "peak_vram_mb": 6.29,
+      "pivot_mode": "raw_fp16",
+      "resolution": "256x256"
+    },
+    {
+      "eff_bw_gbs": 52.4,
+      "fmad": true,
+      "max_g4_inv_err": 2.980232238769531e-07,
+      "max_null_err": 5.593366836365021e-07,
+      "median_ms": 0.055,
+      "peak_vram_mb": 6.29,
+      "pivot_mode": "log2_fp16",
+      "resolution": "256x256"
+    },
+    {
+      "eff_bw_gbs": 157.1,
+      "fmad": true,
+      "max_g4_inv_err": 3.5762786865234375e-07,
+      "max_null_err": 5.890871079827775e-07,
+      "median_ms": 0.5806,
+      "peak_vram_mb": 199.83,
+      "pivot_mode": "raw_fp16",
+      "resolution": "1080x1920"
+    },
+    {
+      "eff_bw_gbs": 156.9,
+      "fmad": true,
+      "max_g4_inv_err": 3.5762786865234375e-07,
+      "max_null_err": 6.2712274484511e-07,
+      "median_ms": 0.5816,
+      "peak_vram_mb": 199.83,
+      "pivot_mode": "log2_fp16",
+      "resolution": "1080x1920"
+    },
+    {
+      "eff_bw_gbs": 164.5,
+      "fmad": true,
+      "max_g4_inv_err": 3.5762786865234375e-07,
+      "max_null_err": 6.190142016748723e-07,
+      "median_ms": 2.218,
+      "peak_vram_mb": 797.2,
+      "pivot_mode": "raw_fp16",
+      "resolution": "2160x3840"
+    },
+    {
+      "eff_bw_gbs": 163.8,
+      "fmad": true,
+      "max_g4_inv_err": 3.5762786865234375e-07,
+      "max_null_err": 6.357658435263147e-07,
+      "median_ms": 2.2282,
+      "peak_vram_mb": 797.2,
+      "pivot_mode": "log2_fp16",
+      "resolution": "2160x3840"
+    },
+    {
+      "eff_bw_gbs": 55.2,
+      "fmad": false,
+      "max_g4_inv_err": 3.5762786865234375e-07,
+      "max_null_err": 6.034970283508301e-07,
+      "median_ms": 0.0522,
+      "peak_vram_mb": 6.29,
+      "pivot_mode": "raw_fp16",
+      "resolution": "256x256"
+    },
+    {
+      "eff_bw_gbs": 61.2,
+      "fmad": false,
+      "max_g4_inv_err": 3.5762786865234375e-07,
+      "max_null_err": 6.109476089477539e-07,
+      "median_ms": 0.0471,
+      "peak_vram_mb": 6.29,
+      "pivot_mode": "log2_fp16",
+      "resolution": "256x256"
+    },
+    {
+      "eff_bw_gbs": 157.7,
+      "fmad": false,
+      "max_g4_inv_err": 3.5762786865234375e-07,
+      "max_null_err": 6.705522537231445e-07,
+      "median_ms": 0.5786,
+      "peak_vram_mb": 199.83,
+      "pivot_mode": "raw_fp16",
+      "resolution": "1080x1920"
+    },
+    {
+      "eff_bw_gbs": 157.4,
+      "fmad": false,
+      "max_g4_inv_err": 3.5762786865234375e-07,
+      "max_null_err": 7.078051567077637e-07,
+      "median_ms": 0.5796,
+      "peak_vram_mb": 199.83,
+      "pivot_mode": "log2_fp16",
+      "resolution": "1080x1920"
+    },
+    {
+      "eff_bw_gbs": 164.4,
+      "fmad": false,
+      "max_g4_inv_err": 3.5762786865234375e-07,
+      "max_null_err": 6.92903995513916e-07,
+      "median_ms": 2.22,
+      "peak_vram_mb": 797.2,
+      "pivot_mode": "raw_fp16",
+      "resolution": "2160x3840"
+    },
+    {
+      "eff_bw_gbs": 164.8,
+      "fmad": false,
+      "max_g4_inv_err": 3.5762786865234375e-07,
+      "max_null_err": 7.37607479095459e-07,
+      "median_ms": 2.2149,
+      "peak_vram_mb": 797.2,
+      "pivot_mode": "log2_fp16",
+      "resolution": "2160x3840"
+    }
+  ],
+  "compute_capability": [
+    8,
+    6
+  ],
+  "crack_1080p_1e4": {
+    "baseline_s3_1080p": 1.5,
+    "crack_visible_in_harm_mean": true,
+    "harm_mean_root_s3_1080p": 1.489228,
+    "log2_fp16_decoded": 9.99064605570657e-05,
+    "log2_fp16_rel_err": 0.000935,
+    "raw_fp16_decoded": 0.00010001659393310547,
+    "raw_fp16_rel_err": 0.000166,
+    "root_max_theta_abs": 1.5707999467849731,
+    "root_max_x3": 0.875,
+    "root_min_lapse_n": 0.25,
+    "root_min_s3": 9.999999747378752e-05,
+    "s3_target": 0.0001
+  },
+  "crack_1080p_1e5": {
+    "baseline_s3_1080p": 1.5,
+    "crack_visible_in_harm_mean": true,
+    "harm_mean_root_s3_1080p": 1.398813,
+    "log2_fp16_decoded": 1.0001840297887912e-05,
+    "log2_fp16_rel_err": 0.000184,
+    "raw_fp16_decoded": 1.0013580322265625e-05,
+    "raw_fp16_rel_err": 0.001358,
+    "root_max_theta_abs": 1.5707999467849731,
+    "root_max_x3": 0.875,
+    "root_min_lapse_n": 0.25,
+    "root_min_s3": 9.999999747378752e-06,
+    "s3_target": 1e-05
+  },
+  "flat_ast_verified": true,
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "kernel": "metric_pixel_ldlt_nvrtc_uint4_v2",
+  "max_vram_cap_gb": 3.5,
+  "rng_calls": 0,
+  "sha256": "bed5518f3c960a95872165091f091d384344700e3aa64f62a715cb55bb54f53f"
+}
