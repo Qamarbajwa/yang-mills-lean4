@@ -1,0 +1,56 @@
+{
+  "all_pass": true,
+  "area_ratio_err": 0.0,
+  "area_ratio_t2_over_t1": 4.0,
+  "bark_z": 0.0,
+  "dag_leaf": "L4-LEAF-61",
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false",
+  "flat_ast_verified": true,
+  "max_det_err": 1.7763568394002567e-16,
+  "max_offdiag_norm_err": 2.220446049250313e-16,
+  "max_spoke_balance_err": 3.510833468576701e-16,
+  "milestone": "F144",
+  "pith_z": 1.0,
+  "probe_id": "probe_686",
+  "ring_count": 6,
+  "ring_rows": [
+    {
+      "r": 0.0,
+      "spoke_sum_err": 0.0,
+      "z": 1.0,
+      "z_sq": 1.0
+    },
+    {
+      "r": 0.2,
+      "spoke_sum_err": 2.7755575615628914e-17,
+      "z": 0.9797958971132712,
+      "z_sq": 0.96
+    },
+    {
+      "r": 0.4,
+      "spoke_sum_err": 5.551115123125783e-17,
+      "z": 0.916515138991168,
+      "z_sq": 0.84
+    },
+    {
+      "r": 0.6,
+      "spoke_sum_err": 3.510833468576701e-16,
+      "z": 0.8,
+      "z_sq": 0.6400000000000001
+    },
+    {
+      "r": 0.8,
+      "spoke_sum_err": 1.1102230246251565e-16,
+      "z": 0.5999999999999999,
+      "z_sq": 0.3599999999999998
+    },
+    {
+      "r": 1.0,
+      "spoke_sum_err": 3.510833468576701e-16,
+      "z": 0.0,
+      "z_sq": 0.0
+    }
+  ],
+  "rng_calls": 0,
+  "sha256": "0bbce417e877315b467e8bb6764fcae81cc8f1fd7f878b6033899c08333a3acb"
+}
