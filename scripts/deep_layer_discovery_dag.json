@@ -807,6 +807,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF131RGCycleBoundaryAndHelmholtzBarrierBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1505 Core / 7653 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_673_rg_cycle_boundary_and_helmholtz_barrier.json (0 RNG, flat-AST, RK4+exact-integral: U(1) stalled, CBZ Nf=16 converged to g_*^2=0.522893 in 16255 cycles, pure SU(3) 195 cycles from 0.05 / 1023 from 0.01, Helmholtz 2*acosh(4)=4.12687414)",
       "completed_utc": "2026-12-18T22:50:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-49",
+      "layer": 4,
+      "title": "Milestone F132 + 0-RNG Probe 674: Unitary Further-Division Reflection Parity, Double-Reflection Tamper Bound & Complete Dense 3x3 Sylvester-Schur Finality",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF132UnitaryReflectionParityAndDense3x3SchurFinalityBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1510 Core / 7658 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_674_unitary_reflection_parity_and_dense_3x3_schur_finality.json (0 RNG, flat-AST, KS U=1..4 Tr(Theta)=2^ceil(U/2), double-reflection err=2.72e-15, dense 3x3 Null->B1->B2->B3 + skew null-axis & hypocoercive rho=0.7463, sha256=a513f7e3c7d7afb5...)",
+      "completed_utc": "2026-12-19T01:17:00+00:00"
     }
   ],
   "synthesis_bridges": [
