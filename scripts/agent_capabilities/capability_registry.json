@@ -26,6 +26,18 @@
       "sha256": "3840bab84a6d18fc429e99ab8c775cd38a7dbe2422ff0920d2337ab736b882a6",
       "created_utc": "2026-12-17T19:11:47Z",
       "promoted_utc": "2026-12-17T19:12:56Z"
+    },
+    {
+      "cap_id": "CAP-0003",
+      "kind": "oracle",
+      "title": "Coupled 3x3 NxN Adjoint-Lift Rank-3 Schur Gradient and Reflection Oracle",
+      "description": "Deterministic 0-RNG coupled 3x3 <-> NxN Schur self-energy, rank-3 adjoint-lift matrix gradient, Sylvester-Schur pivot chain, double-reflection witness, and 3D quadric geometry oracle.",
+      "module_relpath": "scripts/agent_capabilities/oracle/cap-0003_coupled_3x3_nxn_adjoint_lift_rank_3_schur_gradie.py",
+      "test_command": "\"C:\\Users\\arqam\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" \"scripts/agent_capabilities/oracle/cap-0003_coupled_3x3_nxn_adjoint_lift_rank_3_schur_gradie.py\" --self-test",
+      "status": "ACTIVE",
+      "sha256": "e845f150c615c7fb3bf91f015b56537d84e122304c5d742e184bb17aa97763e8",
+      "created_utc": "2026-12-19T03:06:04Z",
+      "promoted_utc": "2026-12-19T03:06:44Z"
     }
   ],
   "postmortem_guardrails": [
