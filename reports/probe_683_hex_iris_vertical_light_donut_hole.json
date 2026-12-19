@@ -1,0 +1,67 @@
+{
+  "all_pass": true,
+  "centroid_err": 5.851389114294502e-17,
+  "dag_leaf": "L4-LEAF-58",
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false",
+  "flat_ast_verified": true,
+  "milestone": "F141",
+  "probe_id": "probe_683",
+  "pulse_rows": [
+    {
+      "eigs": [
+        3.7183333333333333,
+        3.831,
+        4.0
+      ],
+      "p_t": 0.0,
+      "step": 0,
+      "z_drop": 0.0
+    },
+    {
+      "eigs": [
+        3.4683333333333333,
+        3.581,
+        3.875
+      ],
+      "p_t": 0.5,
+      "step": 1,
+      "z_drop": 0.125
+    },
+    {
+      "eigs": [
+        3.2183333333333333,
+        3.331,
+        3.75
+      ],
+      "p_t": 1.0,
+      "step": 2,
+      "z_drop": 0.25
+    },
+    {
+      "eigs": [
+        3.4683333333333333,
+        3.581,
+        3.875
+      ],
+      "p_t": 0.5,
+      "step": 3,
+      "z_drop": 0.125
+    },
+    {
+      "eigs": [
+        3.7183333333333333,
+        3.831,
+        4.0
+      ],
+      "p_t": 0.0,
+      "step": 4,
+      "z_drop": 0.0
+    }
+  ],
+  "rng_calls": 0,
+  "sha256": "b4c5a0235a7abb68dca102d9b337c8cd732e5d66a4380ff0f27f8bc9a2527dd6",
+  "snap_back_return_err": 0.0,
+  "xy_isotropy_err": 7.978448700679119e-16,
+  "xy_z_cross_err": 1.7554167342883506e-16,
+  "z_drop_at_p1": 0.25
+}
