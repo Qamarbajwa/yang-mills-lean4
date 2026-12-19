@@ -815,6 +815,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF132UnitaryReflectionParityAndDense3x3SchurFinalityBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1510 Core / 7658 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_674_unitary_reflection_parity_and_dense_3x3_schur_finality.json (0 RNG, flat-AST, KS U=1..4 Tr(Theta)=2^ceil(U/2), double-reflection err=2.72e-15, dense 3x3 Null->B1->B2->B3 + skew null-axis & hypocoercive rho=0.7463, sha256=a513f7e3c7d7afb5...)",
       "completed_utc": "2026-12-19T01:17:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-50",
+      "layer": 4,
+      "title": "Milestone F133 + 0-RNG Probe 675: N-Mode Block-Schur Transfer Self-Energy, OS3 Reflection Positivity Margin & U(1) vs SU(3) Screening Acid-Test",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF133NModeSchurOS3ReflectionAndU1AcidTestBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1515 Core / 7663 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_675_nmode_schur_os3_reflection_and_u1_acid_test.json (0 RNG, flat-AST, N=4..256 Schur self-energy contraction chain err=1.78e-15, OS3 double-reflection err=3.55e-15, U(1) vs SU(3) +11/3 acid-test, sha256=683180c5af3426f5...)",
+      "completed_utc": "2026-12-19T02:55:00+00:00"
     }
   ],
   "synthesis_bridges": [
