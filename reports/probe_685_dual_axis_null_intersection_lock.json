@@ -1,0 +1,123 @@
+{
+  "all_pass": true,
+  "dag_leaf": "L4-LEAF-60",
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false",
+  "flat_ast_verified": true,
+  "max_det_err": 1.3626989424435023e-16,
+  "max_offdiag_formula_err": 2.7755575615628914e-17,
+  "max_xy_bleed": 1.1702778228589004e-16,
+  "milestone": "F143",
+  "offset_rows": [
+    {
+      "axial_drop": 0.0,
+      "delta": 0.0,
+      "det": 0.0,
+      "off_diag_norm": 0.0,
+      "z_mag": 1.0
+    },
+    {
+      "axial_drop": 5.000000080634948e-09,
+      "delta": 0.0001,
+      "det": 1.3626989424435023e-16,
+      "off_diag_norm": 0.0001414213562373095,
+      "z_mag": 0.9999999949999999
+    },
+    {
+      "axial_drop": 5.000125006249245e-05,
+      "delta": 0.01,
+      "det": -2.291675047350274e-17,
+      "off_diag_norm": 0.01414213562373095,
+      "z_mag": 0.9999499987499375
+    },
+    {
+      "axial_drop": 0.005012562893380035,
+      "delta": 0.1,
+      "det": -2.2494885019279818e-17,
+      "off_diag_norm": 0.1414213562373095,
+      "z_mag": 0.99498743710662
+    },
+    {
+      "axial_drop": 0.1339745962155614,
+      "delta": 0.5,
+      "det": 1.0358521839084687e-16,
+      "off_diag_norm": 0.7071067811865476,
+      "z_mag": 0.8660254037844386
+    },
+    {
+      "axial_drop": 1.0,
+      "delta": 1.0,
+      "det": 0.0,
+      "off_diag_norm": 1.4142135623730951,
+      "z_mag": 0.0
+    }
+  ],
+  "origin_pole_count_t0": 1,
+  "origin_rank_t0": 0,
+  "pole_rows": [
+    {
+      "pole_count": 1,
+      "pole_sep": 0.0,
+      "rank": 0,
+      "t": 0.0
+    },
+    {
+      "pole_count": 2,
+      "pole_sep": 0.5,
+      "rank": 1,
+      "t": 0.25
+    },
+    {
+      "pole_count": 2,
+      "pole_sep": 1.0,
+      "rank": 1,
+      "t": 0.5
+    },
+    {
+      "pole_count": 2,
+      "pole_sep": 2.0,
+      "rank": 1,
+      "t": 1.0
+    }
+  ],
+  "pressure_rows": [
+    {
+      "det": 0.0,
+      "p_val": 0.0,
+      "xy_bleed": 0.0,
+      "z_drop": 0.0,
+      "z_eff": 4.0
+    },
+    {
+      "det": -2.139922160430261e-34,
+      "p_val": 0.25,
+      "xy_bleed": 1.4628472785736255e-17,
+      "z_drop": 0.0625,
+      "z_eff": 3.9375
+    },
+    {
+      "det": -8.559688641721076e-34,
+      "p_val": 0.5,
+      "xy_bleed": 2.925694557147251e-17,
+      "z_drop": 0.125,
+      "z_eff": 3.875
+    },
+    {
+      "det": -3.423875456688395e-33,
+      "p_val": 1.0,
+      "xy_bleed": 5.851389114294502e-17,
+      "z_drop": 0.25,
+      "z_eff": 3.75
+    },
+    {
+      "det": -1.3695501826753629e-32,
+      "p_val": 2.0,
+      "xy_bleed": 1.1702778228589004e-16,
+      "z_drop": 0.5,
+      "z_eff": 3.5
+    }
+  ],
+  "probe_id": "probe_685",
+  "rim_z_at_delta1": 0.0,
+  "rng_calls": 0,
+  "sha256": "eb4c73afc3ab7085f3330b11b487461af23c16a1c52aa248a1d8d0d02de35152"
+}
