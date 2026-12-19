@@ -911,6 +911,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF144ConcentricRingCrossSectionBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1570 Core / 7718 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_686_concentric_ring_cross_section_and_radial_balance.json (0 RNG, flat-AST, det_err=1.78e-16, norm_err=2.22e-16, spoke_err=3.51e-16, bark_z=0.0, sha256=0bbce417e877315b...)",
       "completed_utc": "2026-12-19T20:32:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-62",
+      "layer": 4,
+      "title": "Milestone F145 + 0-RNG Probe 687: 4D Sphere Boundary S^3 ~= SU(2), Wick Rotation w <-> i*t to Minkowski Null Cone & Bloch Purity",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF145S3SU2BoundaryAndWickNullConeBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1575 Core / 7723 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_687_s3_su2_boundary_and_wick_null_cone.json (0 RNG, flat-AST, su2_err=0.0, wick_err=0.0, purity_err=0.0, bark_purity=1.0, sha256=f657f23edc1c695b...)",
+      "completed_utc": "2026-12-19T22:57:00+00:00"
     }
   ],
   "synthesis_bridges": [
