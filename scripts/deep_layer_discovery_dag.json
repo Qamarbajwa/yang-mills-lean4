@@ -855,6 +855,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF137ThreeSphereFlat4DMinkowskiAndO31ReflectionBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1535 Core / 7683 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_679_three_sphere_flat_4d_minkowski_and_o31_reflection.json (0 RNG, flat-AST, Euler gap32<=2.22e-15, M_4 Schur err<=1.30e-15, J_4^T eta_4 J_4 err<=1.30e-15, H_{e_4}=Theta_OS3 err=0.0, hyperbolic 1-eps^2 Cayley boost err<=2.72e-16, ||[H_e4, M_4]||^2=8(c-lam_1) err<=1.11e-16, O(3,1) inv err<=1.58e-15, sha256=47717010850f0484...)",
       "completed_utc": "2026-12-19T14:52:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-55",
+      "layer": 4,
+      "title": "Milestone F138 + 0-RNG Probe 680: Minimal 2x2 Null-Pivot Right/Left Complete Basis (MAT-025) & Centered (0,0) Donut 45-Degree Reflection Cage (MAT-024)",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF138TwoByTwoNullRightLeftAndDonut45DegCageBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1540 Core / 7688 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_680_2x2_null_right_left_and_donut_45deg_cage.json (0 RNG, flat-AST, R^2=L^2=0, basis rank=4/4, Gram det=1.0, reconstruction/Pauli/center_inv err=0.0, Weyl-Minkowski det err<=1.78e-15, donut 32-tick return err=0.0, sha256=93c46fa9900768e8...)",
+      "completed_utc": "2026-12-19T18:15:00+00:00"
     }
   ],
   "synthesis_bridges": [

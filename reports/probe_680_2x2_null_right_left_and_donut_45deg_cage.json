@@ -1,0 +1,20 @@
+{
+  "all_pass": true,
+  "basis_rank": 4,
+  "center_inversion_err": 0.0,
+  "dag_leaf": "L4-LEAF-55",
+  "donut_32tick_return_err": 0.0,
+  "donut_max_energy_drift": 0.0,
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false",
+  "flat_ast_verified": true,
+  "gram_det": 1.0,
+  "l2_err": 0.0,
+  "max_weyl_minkowski_det_err": 1.7763568394002505e-15,
+  "milestone": "F138",
+  "pauli_closure_err": 0.0,
+  "probe_id": "probe_680",
+  "r2_err": 0.0,
+  "reconstruction_err": 0.0,
+  "rng_calls": 0,
+  "sha256": "93c46fa9900768e8bd7ec95c19f652d621bee08f865ad3158103ed7d67aeeda4"
+}
