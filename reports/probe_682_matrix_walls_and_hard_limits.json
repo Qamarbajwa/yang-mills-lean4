@@ -1,0 +1,42 @@
+{
+  "all_pass": true,
+  "dag_leaf": "L4-LEAF-57",
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false",
+  "flat_ast_verified": true,
+  "light_cone_rows": [
+    {
+      "denom_1_minus_eps2": 1.0,
+      "eps": 0.0,
+      "gamma": 1.0
+    },
+    {
+      "denom_1_minus_eps2": 0.75,
+      "eps": 0.5,
+      "gamma": 1.6666666666666667
+    },
+    {
+      "denom_1_minus_eps2": 0.18999999999999995,
+      "eps": 0.9,
+      "gamma": 9.526315789473687
+    },
+    {
+      "denom_1_minus_eps2": 0.01990000000000003,
+      "eps": 0.99,
+      "gamma": 99.50251256281392
+    },
+    {
+      "denom_1_minus_eps2": 0.001998999999999973,
+      "eps": 0.999,
+      "gamma": 999.5002501250759
+    }
+  ],
+  "max_inversion_duality_err": 5.551115123125783e-17,
+  "milestone": "F140",
+  "mobius_2pi_sign": -1,
+  "mobius_4pi_sign": 1,
+  "peak_comm_witness_at_eps_1": 8.0,
+  "probe_id": "probe_682",
+  "rng_calls": 0,
+  "sha256": "63d3c9bda0ee98a0f680131de0c62e62cd4283018c0fce0a52566267118356cc",
+  "single_sphere_isotropy_wall": 0.0
+}
