@@ -847,6 +847,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF136TwistedNSphereCollarAndBlockNFiberLiftBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1530 Core / 7678 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_678_twisted_nsphere_collar_and_block_n_fiber_lift.json (0 RNG, flat-AST, 8-sphere twisted collar lam_min +0.03279 & det 27.7665->28.7453, 9-sphere O(3) cov_err=6.85e-16, N=1..8 block Householder variance err<=1.14e-12 & U(N)^3 gauge err<=3.98e-13, N-channel Cayley err<=1.11e-14, 3N^2->3N Quotient-Schur RG err=3.20e-15, 4Nx4N ADM lapse err=2.92e-16, sha256=d37d01e5647278c3...)",
       "completed_utc": "2026-12-19T14:40:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-54",
+      "layer": 4,
+      "title": "Milestone F137 + 0-RNG Probe 679: 3-Gauge-Sphere Mixed-Boundary -> Flat 4x4 Minkowski Matrix & Updated O(3, 1) Reflection Matrix",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF137ThreeSphereFlat4DMinkowskiAndO31ReflectionBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1535 Core / 7683 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_679_three_sphere_flat_4d_minkowski_and_o31_reflection.json (0 RNG, flat-AST, Euler gap32<=2.22e-15, M_4 Schur err<=1.30e-15, J_4^T eta_4 J_4 err<=1.30e-15, H_{e_4}=Theta_OS3 err=0.0, hyperbolic 1-eps^2 Cayley boost err<=2.72e-16, ||[H_e4, M_4]||^2=8(c-lam_1) err<=1.11e-16, O(3,1) inv err<=1.58e-15, sha256=47717010850f0484...)",
+      "completed_utc": "2026-12-19T14:52:00+00:00"
     }
   ],
   "synthesis_bridges": [

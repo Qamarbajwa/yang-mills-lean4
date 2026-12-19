@@ -1,0 +1,80 @@
+{
+  "all_pass": true,
+  "dag_leaf": "L4-LEAF-54",
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false",
+  "flat_ast_verified": true,
+  "max_euler_gap_32": 2.220446049250313e-15,
+  "max_hyperbolic_cayley_boost_err": 2.7194799110210365e-16,
+  "max_m4_schur_err": 1.3046273894926368e-15,
+  "max_mink_lin_err": 1.3046273894926368e-15,
+  "max_o31_inv_err": 1.4085361772844088e-15,
+  "max_readout_err": 1.1102230246251565e-16,
+  "milestone": "F137",
+  "o31_tilted_mirror_err": 5.27808197209387e-16,
+  "os3_timelike_mirror_err": 0.0,
+  "probe_id": "probe_679",
+  "rng_calls": 0,
+  "rows": [
+    {
+      "comm_m4_sq": 0.0,
+      "gap_32": 0.0,
+      "m4_schur_err": 0.0,
+      "mink_lin_err": 0.0,
+      "o31_inv_err": 8.881784197001252e-16,
+      "obstruction": 0.0,
+      "phi": 0.0,
+      "readout_err": 0.0
+    },
+    {
+      "comm_m4_sq": 0.05467476968397022,
+      "gap_32": 1.3322676295501878e-15,
+      "m4_schur_err": 9.225280505409493e-16,
+      "mink_lin_err": 9.225280505409493e-16,
+      "o31_inv_err": 1.280330264459817e-15,
+      "obstruction": 0.005580220313746284,
+      "phi": 0.6,
+      "readout_err": 6.938893903907228e-18
+    },
+    {
+      "comm_m4_sq": 0.20162606763064866,
+      "gap_32": 8.881784197001252e-16,
+      "m4_schur_err": 2.088199278802464e-16,
+      "mink_lin_err": 2.088199278802464e-16,
+      "o31_inv_err": 1.4085361772844088e-15,
+      "obstruction": 0.020578374355790994,
+      "phi": 1.2,
+      "readout_err": 5.551115123125783e-17
+    },
+    {
+      "comm_m4_sq": 0.3067817820954558,
+      "gap_32": 4.440892098500626e-16,
+      "m4_schur_err": 5.68566039405624e-16,
+      "mink_lin_err": 9.56510857273014e-16,
+      "o31_inv_err": 8.565336598134356e-16,
+      "obstruction": 0.03131078452148139,
+      "phi": 1.5707963267948966,
+      "readout_err": 1.1102230246251565e-16
+    },
+    {
+      "comm_m4_sq": 0.43101852217543524,
+      "gap_32": 4.440892098500626e-16,
+      "m4_schur_err": 6.347689562003271e-16,
+      "mink_lin_err": 6.347689562003271e-16,
+      "o31_inv_err": 4.539928267729731e-16,
+      "obstruction": 0.0439906437090956,
+      "phi": 2.2,
+      "readout_err": 0.0
+    },
+    {
+      "comm_m4_sq": 0.37830912265518885,
+      "gap_32": 2.220446049250313e-15,
+      "m4_schur_err": 1.3046273894926368e-15,
+      "mink_lin_err": 1.3046273894926368e-15,
+      "o31_inv_err": 1.3032438436586548e-15,
+      "obstruction": 0.03861101314771552,
+      "phi": 3.141592653589793,
+      "readout_err": 5.551115123125783e-17
+    }
+  ],
+  "sha256": "47717010850f0484a5e99ba55b8f7d57c1c555e718758c7c2d0374fef97deca4"
+}
