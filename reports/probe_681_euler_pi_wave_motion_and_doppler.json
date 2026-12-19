@@ -1,0 +1,46 @@
+{
+  "all_pass": true,
+  "circle_2pi_err": 7.622052296147861e-16,
+  "dag_leaf": "L4-LEAF-56",
+  "donut_to_circle_ratio": 1.2732395447351628,
+  "doppler_rows": [
+    {
+      "doppler_plus": 1.0,
+      "eps": 0.0,
+      "gamma": 1.0
+    },
+    {
+      "doppler_plus": 1.222222222222222,
+      "eps": 0.1,
+      "gamma": 1.02020202020202
+    },
+    {
+      "doppler_plus": 1.8571428571428572,
+      "eps": 0.3,
+      "gamma": 1.1978021978021978
+    },
+    {
+      "doppler_plus": 3.9999999999999996,
+      "eps": 0.6,
+      "gamma": 2.1249999999999996
+    },
+    {
+      "doppler_plus": 19.000000000000007,
+      "eps": 0.9,
+      "gamma": 9.526315789473687
+    }
+  ],
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false",
+  "euler_pi_err": 3.8110261480739305e-16,
+  "flat_ast_verified": true,
+  "j2_err": 0.0,
+  "max_doppler_err": 3.552713678800501e-15,
+  "max_doppler_inv_err": 2.220446049250313e-16,
+  "max_mass_shell_err": 3.1448626078713324e-16,
+  "milestone": "F139",
+  "probe_id": "probe_681",
+  "rng_calls": 0,
+  "sha256": "44eb793de013b96525f613f8a1c69bfe4fec8b76ebb40f8614f0a6f2386411df",
+  "su2_2pi_err": 1.7319121124709866e-16,
+  "su2_4pi_err": 3.463824224941973e-16
+}
