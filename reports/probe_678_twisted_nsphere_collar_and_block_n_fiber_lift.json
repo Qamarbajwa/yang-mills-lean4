@@ -1,0 +1,74 @@
+{
+  "adm_4n_lorentzian_fiber": {
+    "N_fiber": 4,
+    "schur_lapse_err": 2.9249516106822476e-16,
+    "spacelike_eigs": 12,
+    "timelike_eigs": 4
+  },
+  "all_pass": true,
+  "dag_leaf": "L4-LEAF-53",
+  "each_point_is_n_block_lift": {
+    "max_cayley_err": 1.6275676882533787e-14,
+    "max_comm_err": 1.1102230246251565e-14,
+    "max_un3_gauge_err": 3.979039320256561e-13,
+    "max_var_err": 1.1368683772161603e-12,
+    "rows": [
+      {
+        "N": 1,
+        "cayley_err": 4.3040975035068e-15,
+        "comm_err": 1.9984014443252818e-15,
+        "comm_sq": 0.4847337278106529,
+        "un3_gauge_err": 2.6645352591003757e-15,
+        "var_err": 9.681144774731365e-14
+      },
+      {
+        "N": 2,
+        "cayley_err": 5.033167810055164e-15,
+        "comm_err": 2.7755575615628914e-15,
+        "comm_sq": 0.969467455621299,
+        "un3_gauge_err": 2.842170943040401e-14,
+        "var_err": 1.1013412404281553e-12
+      },
+      {
+        "N": 3,
+        "cayley_err": 5.9130635486853365e-15,
+        "comm_err": 2.6645352591003757e-15,
+        "comm_sq": 1.4542011834319553,
+        "un3_gauge_err": 4.263256414560601e-14,
+        "var_err": 5.684341886080802e-14
+      },
+      {
+        "N": 4,
+        "cayley_err": 1.2519208389402397e-14,
+        "comm_err": 7.993605777301127e-15,
+        "comm_sq": 1.9389349112426115,
+        "un3_gauge_err": 1.2789769243681803e-13,
+        "var_err": 5.968558980384842e-13
+      },
+      {
+        "N": 8,
+        "cayley_err": 1.6275676882533787e-14,
+        "comm_err": 1.1102230246251565e-14,
+        "comm_sq": 3.877869822485196,
+        "un3_gauge_err": 3.979039320256561e-13,
+        "var_err": 1.1368683772161603e-12
+      }
+    ]
+  },
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false",
+  "flat_ast_verified": true,
+  "milestone": "F136",
+  "probe_id": "probe_678",
+  "recursive_quotient_schur_rg_err": 3.1967237196207576e-15,
+  "rng_calls": 0,
+  "sha256": "d37d01e5647278c390bd2f6aebad6e478732255c8851ad6263cbf6dd0364d3fb",
+  "twisted_8sphere_collar": {
+    "det_lift": 0.9787557706020849,
+    "flat_det": 27.76651638793945,
+    "flat_lam_min": 3.028125,
+    "lam_min_lift": 0.03279084449670622,
+    "local_o3_9sphere_cov_err": 6.845204414734265e-16,
+    "twisted_det": 28.745272158541535,
+    "twisted_lam_min": 3.0609158444967064
+  }
+}
