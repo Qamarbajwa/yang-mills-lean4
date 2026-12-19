@@ -1,0 +1,70 @@
+{
+  "all_pass": true,
+  "dag_leaf": "L4-LEAF-59",
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false",
+  "flat_ast_verified": true,
+  "hex_centroid_err": 5.851389114294502e-17,
+  "iris_snap_back_err": 0.0,
+  "iris_z_drop_at_p1": 0.25,
+  "max_det_sl2c_err": 0.0,
+  "max_null_interval_err": 0.0,
+  "max_sky_coord_err": 0.0,
+  "milestone": "F142",
+  "probe_id": "probe_684",
+  "rng_calls": 0,
+  "sha256": "3437a490c3d8b19f4144cd842fa6d23f010171ef56e1036e705926a2a16a472f",
+  "sky_walk_rows": [
+    {
+      "eps": 0.0,
+      "interval": 0.0,
+      "sky_x": 0.0,
+      "t": 0.5,
+      "t_plus_z": 1.0,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.5
+    },
+    {
+      "eps": 0.25,
+      "interval": 0.0,
+      "sky_x": 0.25,
+      "t": 0.53125,
+      "t_plus_z": 1.0,
+      "x": 0.25,
+      "y": 0.0,
+      "z": 0.46875
+    },
+    {
+      "eps": 0.5,
+      "interval": 0.0,
+      "sky_x": 0.5,
+      "t": 0.625,
+      "t_plus_z": 1.0,
+      "x": 0.5,
+      "y": 0.0,
+      "z": 0.375
+    },
+    {
+      "eps": 1.0,
+      "interval": 0.0,
+      "sky_x": 1.0,
+      "t": 1.0,
+      "t_plus_z": 1.0,
+      "x": 1.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "eps": 2.0,
+      "interval": 0.0,
+      "sky_x": 2.0,
+      "t": 2.5,
+      "t_plus_z": 1.0,
+      "x": 2.0,
+      "y": 0.0,
+      "z": -1.5
+    }
+  ],
+  "word_det_err": 2.7755575615628914e-17,
+  "word_roundtrip_err": 0.0
+}

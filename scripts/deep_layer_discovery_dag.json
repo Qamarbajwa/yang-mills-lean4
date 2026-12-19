@@ -887,6 +887,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF141HexIrisVerticalLightDonutHoleBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1555 Core / 7703 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_683_hex_iris_vertical_light_donut_hole.json (0 RNG, flat-AST, centroid_err=5.85e-17, iso_err=7.98e-16, z_drop=0.25000 at p=1, snap_back return=0.0, sha256=b4c5a0235a7abb68...)",
       "completed_utc": "2026-12-19T19:57:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-59",
+      "layer": 4,
+      "title": "Milestone F142 + 0-RNG Probe 684: Single Central Null Point Under Donut Hex-Iris Pressure & SL(2, C) Nilpotent Sky Walk",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF142NullPointIrisPressureAndSL2CSkyWalkBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1560 Core / 7708 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_684_null_point_iris_pressure_and_sl2c_sky_walk.json (0 RNG, flat-AST, det_g_err=0.0, null_err=0.0, z_drop=0.25000, snap_err=0.0, sha256=3437a490c3d8b19f...)",
+      "completed_utc": "2026-12-19T20:15:00+00:00"
     }
   ],
   "synthesis_bridges": [

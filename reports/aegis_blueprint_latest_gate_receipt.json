@@ -1,11 +1,11 @@
 {
-  "timestamp_utc": "2026-12-19T19:56:34Z",
+  "timestamp_utc": "2026-12-19T20:15:34Z",
   "all_pass": true,
   "governance_pytests": {
     "returncode": 0,
     "stdout_tail": [
       "......................................................................   [100%]",
-      "70 passed in 0.97s"
+      "70 passed in 0.81s"
     ]
   },
   "horizon_lock_present": true,
@@ -15,7 +15,7 @@
     "zero_tier_b_drift": true,
     "zero_tier_c_drift": true,
     "audit_lines": [
-      "VerifyNoTraps v2.1 Full-Env Audit: 7703 theorems (0 sorryAx/custom axioms) | Tier A (Native Gauge/Measure/Operator): 1575 [Tier A-Core Pure Gauge: 1555 | Tier A-Bridge Observable Bridges: 20] | Tier B (Matrix/Real Analysis): 688 | Tier C (Scalar/Algebraic/Bool): 5440",
+      "VerifyNoTraps v2.1 Full-Env Audit: 7708 theorems (0 sorryAx/custom axioms) | Tier A (Native Gauge/Measure/Operator): 1580 [Tier A-Core Pure Gauge: 1560 | Tier A-Bridge Observable Bridges: 20] | Tier B (Matrix/Real Analysis): 688 | Tier C (Scalar/Algebraic/Bool): 5440",
       "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF12VerifyNoTrapsV22OS0PrimeWickBoxMarginalAndMenottiOnofriBridge.os0_prime_dim4_c0_nonintegrability_and_r5_derivative_threshold_4d' depends on axioms: [propext,",
       "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF12VerifyNoTrapsV22OS0PrimeWickBoxMarginalAndMenottiOnofriBridge.free_gaussian_wick_square_positive_s4_conn_counterexample_4d' depends on axioms: [propext,",
       "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF12VerifyNoTrapsV22OS0PrimeWickBoxMarginalAndMenottiOnofriBridge.marginal_g2_non_summability_vs_irrelevant_g3_summability_4d' depends on axioms: [propext,",
@@ -23,5 +23,5 @@
       "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF12VerifyNoTrapsV22OS0PrimeWickBoxMarginalAndMenottiOnofriBridge.milestone_f12_verifynotraps_v22_os0prime_wickbox_and_menotti_onofri_capstone_4d' depends on axioms: [propext,"
     ]
   },
-  "receipt_sha256": "266bf65696d75bb2ec36e2c27848dc6f60819241e2d2d8cf233b24961a04d83e"
+  "receipt_sha256": "29ae377ae02a416bfc5ad26d105f9a13b2c10818ef58781e410f0a02427f2be4"
 }
