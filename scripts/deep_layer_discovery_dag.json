@@ -823,6 +823,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF133NModeSchurOS3ReflectionAndU1AcidTestBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1515 Core / 7663 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_675_nmode_schur_os3_reflection_and_u1_acid_test.json (0 RNG, flat-AST, N=4..256 Schur self-energy contraction chain err=1.78e-15, OS3 double-reflection err=3.55e-15, U(1) vs SU(3) +11/3 acid-test, sha256=683180c5af3426f5...)",
       "completed_utc": "2026-12-19T02:55:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-51",
+      "layer": 4,
+      "title": "Milestone F134 + 0-RNG Probe 676: Exact Rational Cayley-Rodrigues Reflection Pair, Principal-Axis Degeneracy & Non-Diagonal Schur Pole Cancellation",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF134ExactCayleyReflectionPairAndSchurPoleBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1520 Core / 7668 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_676_exact_cayley_reflection_pair_and_schur_pole.json (0 RNG, flat-AST, exact rational Cayley err=6.66e-16, commutator err=3.55e-15, non-diagonal b!=0 block Schur pole err=6.22e-14 & Fredholm cancellation err=9.70e-18, sha256=93d6ca0767bb6ac3...)",
+      "completed_utc": "2026-12-19T12:25:00+00:00"
     }
   ],
   "synthesis_bridges": [
