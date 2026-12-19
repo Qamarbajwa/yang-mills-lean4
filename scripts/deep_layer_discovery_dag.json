@@ -915,10 +915,18 @@
     {
       "id": "L4-LEAF-62",
       "layer": 4,
-      "title": "Milestone F145 + 0-RNG Probe 687: 4D Sphere Boundary S^3 ~= SU(2), Wick Rotation w <-> i*t to Minkowski Null Cone & Bloch Purity",
+      "title": "Milestone F145 + 0-RNG Probe 687 (Reclassified Tier A-Bridge): 4D Sphere Boundary S^3 ~= SU(2), Wick Rotation & Bloch Purity",
       "status": "VERIFIED",
-      "evidence": "Native4DMilestoneF145S3SU2BoundaryAndWickNullConeBridge.lean (.olean + VerifyNoTraps v2.1 +5 Tier A-Core -> 1575 Core / 7723 total, 0 sorryAx, Tier B = 688, Tier C = 5440) + reports/probe_687_s3_su2_boundary_and_wick_null_cone.json (0 RNG, flat-AST, su2_err=0.0, wick_err=0.0, purity_err=0.0, bark_purity=1.0, sha256=f657f23edc1c695b...)",
+      "evidence": "Native4DMilestoneF145S3SU2BoundaryAndWickNullConeBridge.lean (Reclassified to Tier A-Bridge in VerifyNoTraps v2.1) + reports/probe_687_s3_su2_boundary_and_wick_null_cone.json (sha256=f657f23edc1c695b...)",
       "completed_utc": "2026-12-19T22:57:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-63",
+      "layer": 4,
+      "title": "Milestone F146 (Tier A-Bridge): Actual Lean 4 Matrix Proofs for Wick Rotation U(it)=iX2, Bloch Tr(rho^2)=1-2det(rho), and Coxeter 3x3/4x4 Gram Pivots",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF146ActualMatrixWickBlochAndCoxeterGramBridge.lean (.olean + VerifyNoTraps v2.1: F143-F146 classified as Tier A-Bridge -> 1560 Core / 40 Bridge / 7728 total, 0 sorryAx)",
+      "completed_utc": "2026-12-19T23:25:00+00:00"
     }
   ],
   "synthesis_bridges": [
