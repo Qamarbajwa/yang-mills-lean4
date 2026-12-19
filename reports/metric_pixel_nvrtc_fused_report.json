@@ -1,0 +1,52 @@
+{
+  "all_pass": true,
+  "benchmarks": [
+    {
+      "elapsed_ms_per_pass": 0.0223,
+      "explicit_min_s3_crack_root": 0.0001,
+      "gb_per_sec_effective": 129.2,
+      "gpix_per_sec": 2.94,
+      "max_g4_inv_err": 3.5762786865234375e-07,
+      "max_null_err": 6.034970283508301e-07,
+      "peak_vram_gb": 0.0063,
+      "pixels": 65536,
+      "resolution": "256x256",
+      "sector_mb_fp16": 2.1
+    },
+    {
+      "elapsed_ms_per_pass": 0.6099,
+      "explicit_min_s3_crack_root": 0.0001,
+      "gb_per_sec_effective": 149.6,
+      "gpix_per_sec": 3.4,
+      "max_g4_inv_err": 3.5762786865234375e-07,
+      "max_null_err": 6.705522537231445e-07,
+      "peak_vram_gb": 0.1998,
+      "pixels": 2073600,
+      "resolution": "1080x1920",
+      "sector_mb_fp16": 66.36
+    },
+    {
+      "elapsed_ms_per_pass": 2.4446,
+      "explicit_min_s3_crack_root": 0.0001,
+      "gb_per_sec_effective": 149.3,
+      "gpix_per_sec": 3.39,
+      "max_g4_inv_err": 3.5762786865234375e-07,
+      "max_null_err": 6.92903995513916e-07,
+      "peak_vram_gb": 0.7972,
+      "pixels": 8294400,
+      "resolution": "2160x3840",
+      "sector_mb_fp16": 265.42
+    }
+  ],
+  "compute_capability": [
+    8,
+    6
+  ],
+  "flat_ast_verified": true,
+  "fmad_enabled": false,
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "kernel": "metric_pixel_nvrtc_fused",
+  "max_vram_cap_gb": 3.5,
+  "rng_calls": 0,
+  "sha256": "0e5a2fc8c3c05c91a310329ead37d6e2948232911f57a867ff655fff6e452ef6"
+}

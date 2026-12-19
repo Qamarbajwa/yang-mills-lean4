@@ -1,76 +1,99 @@
 {
   "all_pass": true,
-  "bytes_per_pixel": 32,
-  "device": "cpu",
-  "elapsed_ms": 23.827299941331148,
-  "flat_ast_verified": true,
-  "gpu_name": "CPU",
-  "kernel": "metric_pixel_ldlt_cuda",
-  "max_det_err": 3.814697265625e-06,
-  "max_g4_inv_err": 3.5762786865234375e-07,
-  "max_null_ray_err": 5.960464477539062e-07,
-  "mipmap_levels": [
+  "benchmarks": [
     {
-      "h": 256,
-      "inv_err": 3.5762786865234375e-07,
-      "min_s3": 1.2001953125,
-      "w": 256
+      "elapsed_ms_per_pass": 21.087,
+      "g4_inv_err": 2.384185791015625e-07,
+      "mpix_per_sec": 3.1,
+      "null_err": 5.364418029785156e-07,
+      "peak_vram_gb": 0.0565,
+      "pixels": 65536,
+      "resolution": "256x256",
+      "sector_mb_fp16": 2.1
     },
     {
-      "h": 128,
-      "inv_err": 2.980232238769531e-07,
-      "min_s3": 1.2001953125,
-      "w": 128
-    },
-    {
-      "h": 64,
-      "inv_err": 2.384185791015625e-07,
-      "min_s3": 1.2001953125,
-      "w": 64
-    },
-    {
-      "h": 32,
-      "inv_err": 2.384185791015625e-07,
-      "min_s3": 1.201171875,
-      "w": 32
-    },
-    {
-      "h": 16,
-      "inv_err": 2.384185791015625e-07,
-      "min_s3": 1.2041015625,
-      "w": 16
-    },
-    {
-      "h": 8,
-      "inv_err": 2.384185791015625e-07,
-      "min_s3": 1.21484375,
-      "w": 8
-    },
-    {
-      "h": 4,
-      "inv_err": 1.7881393432617188e-07,
-      "min_s3": 1.25390625,
-      "w": 4
-    },
-    {
-      "h": 2,
-      "inv_err": 1.1920928955078125e-07,
-      "min_s3": 1.359375,
-      "w": 2
-    },
-    {
-      "h": 1,
-      "inv_err": 1.1920928955078125e-07,
-      "min_s3": 1.4697265625,
-      "w": 1
+      "elapsed_ms_per_pass": 489.66,
+      "g4_inv_err": 3.5762786865234375e-07,
+      "mpix_per_sec": 4.2,
+      "null_err": 6.556510925292969e-07,
+      "peak_vram_gb": 1.5024,
+      "pixels": 2073600,
+      "resolution": "1080x1920",
+      "sector_mb_fp16": 66.36
     }
   ],
-  "packed_dtype": "float16",
-  "peak_vram_gb": 0.0,
-  "resolution": [
-    256,
-    256
-  ],
+  "crack_stress_s3_1e4": {
+    "log_fp16_decoded": 9.99403050221641e-05,
+    "log_fp16_rel_err": 0.000597,
+    "pyramid_trace": [
+      {
+        "max_clash": 0.875,
+        "min_lapse_N": 0.25,
+        "min_s3": 9.999999747378752e-05,
+        "res": "256x256"
+      },
+      {
+        "max_clash": 0.875,
+        "min_lapse_N": 0.25,
+        "min_s3": 0.00039993971586227417,
+        "res": "128x128"
+      },
+      {
+        "max_clash": 0.875,
+        "min_lapse_N": 0.25,
+        "min_s3": 0.0015987008810043335,
+        "res": "64x64"
+      },
+      {
+        "max_clash": 0.875,
+        "min_lapse_N": 0.25,
+        "min_s3": 0.0063777342438697815,
+        "res": "32x32"
+      },
+      {
+        "max_clash": 0.875,
+        "min_lapse_N": 0.25,
+        "min_s3": 0.025237612426280975,
+        "res": "16x16"
+      },
+      {
+        "max_clash": 0.875,
+        "min_lapse_N": 0.25,
+        "min_s3": 0.09658315777778625,
+        "res": "8x8"
+      },
+      {
+        "max_clash": 0.875,
+        "min_lapse_N": 0.25,
+        "min_s3": 0.32084938883781433,
+        "res": "4x4"
+      },
+      {
+        "max_clash": 0.875,
+        "min_lapse_N": 0.25,
+        "min_s3": 0.7429100871086121,
+        "res": "2x2"
+      },
+      {
+        "max_clash": 0.875,
+        "min_lapse_N": 0.25,
+        "min_s3": 1.2004976272583008,
+        "res": "1x1"
+      }
+    ],
+    "raw_fp16_rel_err": 0.000166,
+    "raw_fp16_value": 0.00010001659393310547,
+    "root_max_clash": 0.875,
+    "root_min_lapse_N": 0.25,
+    "root_min_s3": 1.2004976272583008,
+    "s3_target": 0.0001
+  },
+  "device": "cuda",
+  "flat_ast_verified": true,
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "kernel": "metric_pixel_ldlt_cuda_v2_envelope_and_crack",
+  "max_vram_cap_gb": 3.5,
   "rng_calls": 0,
-  "sha256": "24d66b20f7ea4c0d5a4fc02beb9d427f0f527820ddbdd0006737dc830ed8523d"
+  "sha256": "b4e418a777cd623f5b6349de31db326b169d9d237210a83b0f851974686a7574",
+  "torch_version": "2.6.0+cu124"
 }
