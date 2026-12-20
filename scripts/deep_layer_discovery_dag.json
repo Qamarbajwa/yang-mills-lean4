@@ -951,6 +951,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF149KramersWannierDualityAndFloquetPumpBridge.lean (.olean + VerifyNoTraps v2.1: 7743 total | 1560 Core | 55 Bridge | 688 B | 5440 C, 0 sorryAx, 70/70 pytests, receipt_sha256=8e9015b1fc8d9090...) + reports/test_su2_600cell_spin_donut_network.json (sha256=cfed9b0523f6e3c5...)",
       "completed_utc": "2026-12-20T14:25:59+00:00"
+    },
+    {
+      "id": "L4-LEAF-67",
+      "layer": 4,
+      "title": "Milestone F150 (Tier A-Bridge): ADM 4D Volume Determinant, LPS 3-4-5 Norm-5 Non-Collapse, Horosphere Flat Metric & Stereographic Conformal Reversal",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF150ADMVolumeAndLPSNonCollapseBridge.lean (.olean + VerifyNoTraps v2.1: 7748 total | 1560 Core | 60 Bridge | 688 B | 5440 C, 0 sorryAx, 70/70 pytests, receipt_sha256=23364d25ab496545...) + reports/probe_690_3d_volumetric_adm_and_sponge_percolation.json (sha256=c7753d60eda31d55...)",
+      "completed_utc": "2026-12-20T15:48:01+00:00"
     }
   ],
   "synthesis_bridges": [
