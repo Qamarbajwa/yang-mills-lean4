@@ -1,0 +1,155 @@
+{
+  "probe_id": "test_optical_donut_trap_and_thouless_pump",
+  "author": "Qamar Munawer",
+  "date": "2026-12-20",
+  "epistemic_tier": "Tier 1A (finite unitary verification; Tier 2 STRICTLY OPEN)",
+  "rng_calls": 0,
+  "max_unitarity_err": 1.44e-15,
+  "status": "PASS",
+  "kramers_wannier_duality": [
+    {
+      "label": "critical_45_45",
+      "alpha_a_deg": 45.0,
+      "alpha_b_deg": 45.0,
+      "sum_deg": 90.0,
+      "kw_residual": 0.0,
+      "link_eff": 33.8622,
+      "donut_eff": 10.4721,
+      "unitarity_err": 1.44e-15
+    },
+    {
+      "label": "critical_30_60",
+      "alpha_a_deg": 30.0,
+      "alpha_b_deg": 60.0,
+      "sum_deg": 90.0,
+      "kw_residual": 0.0,
+      "link_eff": 36.4403,
+      "donut_eff": 10.7027,
+      "unitarity_err": 1.01e-15
+    },
+    {
+      "label": "critical_15_75",
+      "alpha_a_deg": 15.0,
+      "alpha_b_deg": 75.0,
+      "sum_deg": 90.0,
+      "kw_residual": 0.0,
+      "link_eff": 30.8791,
+      "donut_eff": 10.0384,
+      "unitarity_err": 1.1e-15
+    },
+    {
+      "label": "offcrit_15_30",
+      "alpha_a_deg": 15.0,
+      "alpha_b_deg": 30.0,
+      "sum_deg": 45.0,
+      "kw_residual": 0.707107,
+      "link_eff": 13.0597,
+      "donut_eff": 3.2804,
+      "unitarity_err": 9.89e-16
+    },
+    {
+      "label": "offcrit_10_20",
+      "alpha_a_deg": 10.0,
+      "alpha_b_deg": 20.0,
+      "sum_deg": 30.0,
+      "kw_residual": 0.866025,
+      "link_eff": 7.2845,
+      "donut_eff": 1.8214,
+      "unitarity_err": 1.14e-15
+    }
+  ],
+  "optical_core_trap_64ticks": {
+    "boxed_45core_5wall": {
+      "mean_core_frac": 0.8871,
+      "min_core_frac": 0.7673,
+      "final_core_frac": 0.7686
+    },
+    "boxed_45core_10wall": {
+      "mean_core_frac": 0.7287,
+      "min_core_frac": 0.4958,
+      "final_core_frac": 0.6421
+    },
+    "unboxed_45_control": {
+      "mean_core_frac": 0.2571,
+      "min_core_frac": 0.1013,
+      "final_core_frac": 0.1779
+    }
+  },
+  "floquet_4step_pump": {
+    "alpha_90_ideal": {
+      "alpha_deg": 90.0,
+      "unitarity_err": 1.45e-32,
+      "bulk_1cycle_return_err": 0.0,
+      "bulk_same_link_prob": 1.0,
+      "bulk_same_cell_prob": 1.0,
+      "edge_perim_positions_12cycles": [
+        2,
+        3,
+        5,
+        7,
+        9,
+        10,
+        0,
+        2,
+        3,
+        5,
+        7,
+        9
+      ],
+      "edge_mod12_steps": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "edge_mean_perim_prob": 1.0,
+      "edge_12cycle_return_err": 1.41
+    },
+    "alpha_80_perturbed": {
+      "alpha_deg": 80.0,
+      "unitarity_err": 1.23e-15,
+      "bulk_1cycle_return_err": 0.0,
+      "bulk_same_link_prob": 1.0,
+      "bulk_same_cell_prob": 1.0,
+      "edge_perim_positions_12cycles": [
+        2,
+        3,
+        5,
+        7,
+        9,
+        10,
+        0,
+        2,
+        3,
+        5,
+        7,
+        9
+      ],
+      "edge_mod12_steps": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "edge_mean_perim_prob": 0.965016,
+      "edge_12cycle_return_err": 1.4
+    }
+  },
+  "sha256": "b6bd49534401370bf3e1b9982a9d42102f3bc70d0a22f768a4a226f33aa3e8c0"
+}

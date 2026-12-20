@@ -196,10 +196,12 @@ def evaluate_crack_mask(L: int, regime: str) -> dict:
         schur_leak_rel = 0.0
         schur_offdiag_norm = 0.0
         schur_nonlocal_far_norm = 0.0
+        max_block_schur_leak = 0.0
     elif len(calm_idx) == 0:
         schur_leak_rel = 1.0
         schur_offdiag_norm = 0.0
         schur_nonlocal_far_norm = 0.0
+        max_block_schur_leak = 1.0
     else:
         H_cc = H[np.ix_(calm_idx, calm_idx)]
         H_cs = H[np.ix_(calm_idx, storm_idx)]
@@ -210,12 +212,49 @@ def evaluate_crack_mask(L: int, regime: str) -> dict:
         # Split into bare nearest-neighbor vs. newly-induced non-local (beyond 1 hop) leakage.
         mask_far = np.abs(H_cc) < 1e-12
         np.fill_diagonal(mask_far, False)
-        far_norm = float(np.linalg.norm(Delta * mask_far, ord="fro"))
+        far_mat = Delta * mask_far
+        far_norm = float(np.linalg.norm(far_mat, ord="fro"))
         full_norm = float(np.linalg.norm(Delta, ord="fro"))
         hcc_norm = float(np.linalg.norm(H_cc, ord="fro"))
         schur_offdiag_norm = full_norm
         schur_nonlocal_far_norm = far_norm
         schur_leak_rel = far_norm / hcc_norm if hcc_norm > 0 else 0.0
+
+        # Worst single 2x2 block off-diagonal leak (local O(1) bound unaffected by 1/L RMS averaging).
+        max_blk = 0.0
+        calm_pos = {int(site): idx_c for idx_c, site in enumerate(calm_idx)}
+        for by in range(0, L, 2):
+            for bx in range(0, L, 2):
+                b_sites = [
+                    ((by + dy) % L) * L + ((bx + dx) % L)
+                    for dy in (0, 1) for dx in (0, 1)
+                ]
+                local_c = [calm_pos[s] for s in b_sites if s in calm_pos]
+                if len(local_c) >= 2:
+                    sub = far_mat[np.ix_(local_c, local_c)]
+                    sub_norm = float(np.linalg.norm(sub, ord="fro"))
+                    if sub_norm > max_blk:
+                        max_blk = sub_norm
+                if len(local_c) >= 1:
+                    row_norm = float(np.max(np.linalg.norm(far_mat[local_c, :], axis=1)))
+                    if row_norm > max_blk:
+                        max_blk = row_norm
+        max_block_schur_leak = max_blk
+
+    # Explicit nonzero O(g^2) calm (small-field) 2x2 Schur coupling norm so calm != zero-coupling in real Balaban RG.
+    # For a single calm 2x2 block with diagonal stiffness m_c^2 + 4J and neighbor coupling J,
+    # integrating out one adjacent calm 2x2 block induces a nonzero O(J^2 / m_c^2) next-nearest coupling.
+    m_calm_sq = 1.80
+    calm_H_blk = np.array([
+        [m_calm_sq + 4.0 * J, -J],
+        [-J, m_calm_sq + 4.0 * J],
+    ], dtype=np.float64)
+    calm_H_cpl = np.array([
+        [-J, 0.0],
+        [0.0, -J],
+    ], dtype=np.float64)
+    calm_delta = calm_H_cpl @ np.linalg.solve(calm_H_blk, calm_H_cpl.T)
+    calm_g2_baseline_leak = float(np.linalg.norm(calm_delta, ord="fro"))
 
     # Verify pyramid root matches global reductions exactly.
     assert bool(cur_rup[0, 0]) == bool(np.any(ruptured))
@@ -238,6 +277,8 @@ def evaluate_crack_mask(L: int, regime: str) -> dict:
         "schur_delta_fro_norm": round(schur_offdiag_norm, 6),
         "schur_nonlocal_far_fro_norm": round(schur_nonlocal_far_norm, 6),
         "schur_nonlocal_far_rel_leak": round(schur_leak_rel, 6),
+        "max_block_schur_leak": round(max_block_schur_leak, 6),
+        "calm_g2_baseline_leak": round(calm_g2_baseline_leak, 6),
     }
 
 
@@ -280,13 +321,13 @@ def main():
     out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
     print(f"PASS: probe_689_balaban_finite_crack_mask | sha256={report['sha256'][:16]}...")
-    print(f"{'L':>3}  {'regime':<18}  {'calm%':>7}  {'rup%':>7}  {'maxClust':>8}  {'span':>5}  {'rootMinS3':>10}  {'rootRup':>7}  {'farLeakRel':>10}")
+    print(f"{'L':>3}  {'regime':<18}  {'calm%':>7}  {'rup%':>7}  {'maxClust':>8}  {'span':>5}  {'farLeakRel':>10}  {'maxBlkLeak':>10}  {'calmG2':>8}")
     for r in results:
         print(
             f"{r['L']:>3}  {r['regime']:<18}  {100*r['calm_fraction']:>6.2f}%  "
             f"{100*r['ruptured_fraction']:>6.2f}%  {r['max_4connected_storm_cluster']:>8}  "
-            f"{str(r['cluster_spans_opposite_edges']):>5}  {r['root_1x1_min_s3']:>10.2e}  "
-            f"{str(r['root_1x1_ruptured_flag']):>7}  {r['schur_nonlocal_far_rel_leak']:>10.6f}"
+            f"{str(r['cluster_spans_opposite_edges']):>5}  {r['schur_nonlocal_far_rel_leak']:>10.6f}  "
+            f"{r['max_block_schur_leak']:>10.6f}  {r['calm_g2_baseline_leak']:>8.6f}"
         )
 
 
