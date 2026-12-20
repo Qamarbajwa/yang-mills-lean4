@@ -2,9 +2,9 @@
   "all_pass": true,
   "benchmarks": [
     {
-      "holonomy_eff_bw_gbs": 157.3,
-      "holonomy_smem_ms": 0.8438,
-      "level0_ms": 0.5714,
+      "holonomy_eff_bw_gbs": 157.1,
+      "holonomy_smem_ms": 0.8448,
+      "level0_ms": 0.5663,
       "mipmap_levels": 11,
       "peak_vram_mb": 208.35,
       "pixels": 2073600,
@@ -13,23 +13,27 @@
       "root_max_clash_x3": 0.875,
       "root_max_theta_plaq": 0.6182,
       "root_min_s3_crack": 1e-07,
-      "total_fps": 458.0,
-      "total_pipeline_ms": 2.1832
+      "root_ruptured_flag": true,
+      "ruptured_count_total_iters": 41,
+      "total_fps": 458.9,
+      "total_pipeline_ms": 2.1791
     },
     {
-      "holonomy_eff_bw_gbs": 153.7,
-      "holonomy_smem_ms": 3.454,
-      "level0_ms": 2.2026,
+      "holonomy_eff_bw_gbs": 153.5,
+      "holonomy_smem_ms": 3.458,
+      "level0_ms": 2.1903,
       "mipmap_levels": 12,
       "peak_vram_mb": 805.72,
       "pixels": 8294400,
-      "pyramid_to_1x1_ms": 2.7433,
+      "pyramid_to_1x1_ms": 2.7443,
       "resolution": "2160x3840",
       "root_max_clash_x3": 0.875,
       "root_max_theta_plaq": 0.6182,
       "root_min_s3_crack": 1e-07,
-      "total_fps": 119.0,
-      "total_pipeline_ms": 8.3999
+      "root_ruptured_flag": true,
+      "ruptured_count_total_iters": 41,
+      "total_fps": 119.2,
+      "total_pipeline_ms": 8.3927
     }
   ],
   "compute_capability": [
@@ -67,10 +71,28 @@
     ]
   },
   "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
-  "kernel": "metric_pixel_ldlt_holonomy_nvrtc_option1",
+  "kernel": "metric_pixel_ldlt_holonomy_nvrtc_option2_rupture_bit",
   "max_vram_cap_gb": 3.5,
   "pivot_mode": "log2_fp16",
   "rng_calls": 0,
-  "sha256": "c045b8a281e7d90e186259492f02d173536ee50c807c0109e5d8cd1576e82478",
+  "rupture_flag_checks": {
+    "approaching_collapse": {
+      "coupling_b": 0.0,
+      "input_s3": 0.0001,
+      "root_guard_abs": 0.875,
+      "root_min_s3": 9.991e-05,
+      "root_ruptured_flag": false,
+      "ruptured_count_l0": 0
+    },
+    "snapped_rupture": {
+      "coupling_b": 0.5,
+      "input_s3": 1e-05,
+      "root_guard_abs": 0.875,
+      "root_min_s3": 1e-07,
+      "root_ruptured_flag": true,
+      "ruptured_count_l0": 1
+    }
+  },
+  "sha256": "310623dd8defc8e0ee4e88eafc2a85d72d258ae4d47bc5dc8fd0e4c08227949d",
   "smem_tile_bytes": 10368
 }

@@ -184,6 +184,7 @@ extern "C" __global__ void level0_ldlt_adm_kernel(
 extern "C" __global__ void halo_holonomy_schur_kernel(
     const uint4* __restrict__ frame_in,
     uint4* __restrict__ frame_out,
+    unsigned int* __restrict__ out_ruptured_count,
     const int H,
     const int W,
     const float twist_scale,
@@ -264,17 +265,31 @@ extern "C" __global__ void halo_holonomy_schur_kernel(
     float env_inv = 0.25f * (1.0f/s3_r + 1.0f/s3_l + 1.0f/s3_u + 1.0f/s3_d);
     float drain = coupling_b * coupling_b * screen_factor * (1.0f / (4.0f + 1.0f / fmaxf(env_inv, 1e-6f)));
 
-    // Keep positive floor & refactor directly into log2_fp16
-    float d1_eff = fmaxf(d1 - drain, 1e-7f);
-    float s2_eff = fmaxf(s2 - drain, 1e-7f);
-    float s3_eff = fmaxf(s3 - drain, 1e-7f);
+    // Keep positive floor & refactor directly into log2_fp16.
+    // Encode 1-bit S_3 <= 0 rupture state into the sign bit of RGBA 3.w (norm_x3).
+    float d1_raw = d1 - drain;
+    float s2_raw = s2 - drain;
+    float s3_raw = s3 - drain;
+    float norm_x3 = fabsf(h2f_exact((unsigned short)(v1.w >> 16)));
+    int is_ruptured = (s3_raw <= 0.0f) ? 1 : 0;
+    if (is_ruptured) {
+        atomicAdd(out_ruptured_count, 1u);
+    }
+    float guard_out = is_ruptured ? -fmaxf(norm_x3, 1e-4f) : fmaxf(norm_x3, 0.0f);
+
+    float d1_eff = fmaxf(d1_raw, 1e-7f);
+    float s2_eff = fmaxf(s2_raw, 1e-7f);
+    float s3_eff = fmaxf(s3_raw, 1e-7f);
 
     uint4 out0, out1;
     out0.x = pack_h2(log2f(d1_eff), log2f(s2_eff));
     out0.y = pack_h2(log2f(s3_eff), log2f(N));
     out0.z = v0.z;
     out0.w = pack_h2(l32, theta_plaq + 0.0f * shear_c);
-    out1 = v1;
+    out1.x = v1.x;
+    out1.y = v1.y;
+    out1.z = v1.z;
+    out1.w = (v1.w & 0x0000FFFFu) | ((unsigned int)f2h_exact(guard_out) << 16);
 
     size_t obase = ((size_t)gy * W + gx) * 2;
     frame_out[obase + 0] = out0;
@@ -296,6 +311,7 @@ extern "C" __global__ void harmonic_envelope_mipmap_kernel(
 
     float inv_d1 = 0.0f, inv_s2 = 0.0f, inv_s3 = 0.0f;
     float min_s3 = 1e30f, min_N = 1e30f, max_th = 0.0f, max_x3 = 0.0f;
+    int any_ruptured = 0;
     float max_b_norm = -1.0f, mbx = 0.0f, mby = 0.0f, mbz = 0.0f;
     float l21_m = 0.0f, l31_m = 0.0f, l32_m = 0.0f;
     float t_max = -1e30f, r_m = 0.0f, g_m = 0.0f, b_m = 0.0f;
@@ -334,7 +350,9 @@ extern "C" __global__ void harmonic_envelope_mipmap_kernel(
             r_m += h2f_exact((unsigned short)(v1.z & 0xFFFFu));
             g_m += h2f_exact((unsigned short)(v1.z >> 16));
             b_m += h2f_exact((unsigned short)(v1.w & 0xFFFFu));
-            max_x3 = fmaxf(max_x3, h2f_exact((unsigned short)(v1.w >> 16)));
+            float g_raw = h2f_exact((unsigned short)(v1.w >> 16));
+            if (g_raw < 0.0f) any_ruptured = 1;
+            max_x3 = fmaxf(max_x3, fabsf(g_raw));
             cnt++;
         }
     }
@@ -349,7 +367,8 @@ extern "C" __global__ void harmonic_envelope_mipmap_kernel(
     o1.x = pack_h2(mbx, mby);
     o1.y = pack_h2(mbz, t_max);
     o1.z = pack_h2(r_m / fc, g_m / fc);
-    o1.w = pack_h2(b_m / fc, max_x3);
+    float guard_parent = any_ruptured ? -fmaxf(max_x3, 1e-4f) : max_x3;
+    o1.w = pack_h2(b_m / fc, guard_parent);
 
     size_t obase = ((size_t)oy * W_out + ox) * 2;
     dst_u4[obase + 0] = o0;
@@ -521,6 +540,68 @@ def run_gpu_gauge_and_screening_checks(device: torch.device) -> Dict[str, Any]:
     }
 
 
+def run_rupture_flag_checks(cu: Any, f_hol: Any, f_mip: Any, device: torch.device) -> Dict[str, Any]:
+    """Verify (a) approaching_collapse (ruptured=False) and (b) snapped_rupture (ruptured=True)."""
+    h, w = 256, 256
+    results: Dict[str, Any] = {}
+    cases = [
+        ("approaching_collapse", 1e-4, 0.0),   # low/zero drain -> s3_raw > 0 -> ruptured=False
+        ("snapped_rupture", 1e-5, 0.5),        # high drain -> s3_raw <= 0 -> ruptured=True
+    ]
+    for name, s3_val, coup_b in cases:
+        f_in = build_frame_log2_fp16(h, w, device)
+        f_in[h // 2, w // 2, 2] = torch.tensor(math.log2(s3_val), dtype=torch.float16, device=device)
+        f_in[h // 2, w // 2, 15] = torch.tensor(0.875, dtype=torch.float16, device=device)
+        f_hol_out = torch.empty_like(f_in)
+        rup_cnt = torch.zeros(1, device=device, dtype=torch.int32)
+        c_in = ctypes.c_void_p(f_in.data_ptr())
+        c_out = ctypes.c_void_p(f_hol_out.data_ptr())
+        c_cnt = ctypes.c_void_p(rup_cnt.data_ptr())
+        c_h, c_w = ctypes.c_int(h), ctypes.c_int(w)
+        c_tw, c_cp = ctypes.c_float(0.6), ctypes.c_float(coup_b)
+        args_h = (ctypes.c_void_p * 7)(
+            ctypes.addressof(c_in), ctypes.addressof(c_out), ctypes.addressof(c_cnt),
+            ctypes.addressof(c_h), ctypes.addressof(c_w), ctypes.addressof(c_tw), ctypes.addressof(c_cp),
+        )
+        assert cu.cuLaunchKernel(f_hol, (w + 15) // 16, (h + 15) // 16, 1, 16, 16, 1, 0, None, args_h, None) == 0
+
+        # Reduce down to 1x1 root
+        src = f_hol_out
+        while src.shape[0] > 1 or src.shape[1] > 1:
+            hi, wi = int(src.shape[0]), int(src.shape[1])
+            ho, wo = max(1, (hi + 1) // 2), max(1, (wi + 1) // 2)
+            dst = torch.empty((ho, wo, 16), device=device, dtype=torch.float16)
+            cs, cd = ctypes.c_void_p(src.data_ptr()), ctypes.c_void_p(dst.data_ptr())
+            chi, cwi, cho, cwo = ctypes.c_int(hi), ctypes.c_int(wi), ctypes.c_int(ho), ctypes.c_int(wo)
+            am = (ctypes.c_void_p * 6)(
+                ctypes.addressof(cs), ctypes.addressof(cd),
+                ctypes.addressof(chi), ctypes.addressof(cwi), ctypes.addressof(cho), ctypes.addressof(cwo),
+            )
+            assert cu.cuLaunchKernel(f_mip, (wo + 15) // 16, (ho + 15) // 16, 1, 16, 16, 1, 0, None, am, None) == 0
+            src = dst
+        torch.cuda.synchronize()
+        root = src[0, 0].float()
+        guard_root = float(root[15].item())
+        s3_root = float(2.0 ** root[2].item())
+        cnt_val = int(rup_cnt.item())
+        is_rup = guard_root < 0.0
+        results[name] = {
+            "input_s3": s3_val,
+            "coupling_b": coup_b,
+            "ruptured_count_l0": cnt_val,
+            "root_ruptured_flag": is_rup,
+            "root_min_s3": round(s3_root, 8),
+            "root_guard_abs": round(abs(guard_root), 4),
+        }
+
+    assert results["approaching_collapse"]["root_ruptured_flag"] is False
+    assert results["approaching_collapse"]["ruptured_count_l0"] == 0
+    assert abs(results["approaching_collapse"]["root_min_s3"] - 1e-4) < 1e-6
+    assert results["snapped_rupture"]["root_ruptured_flag"] is True
+    assert results["snapped_rupture"]["ruptured_count_l0"] >= 1
+    return results
+
+
 def benchmark_pipeline(cu: Any, f_l0: Any, f_hol: Any, f_mip: Any, h: int, w: int, device: torch.device) -> Dict[str, Any]:
     torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats()
@@ -534,6 +615,7 @@ def benchmark_pipeline(cu: Any, f_l0: Any, f_hol: Any, f_mip: Any, h: int, w: in
     out_inv = torch.empty(n_pix, device=device, dtype=torch.float32)
     out_null = torch.empty(n_pix, device=device, dtype=torch.float32)
     out_det = torch.empty(n_pix, device=device, dtype=torch.float32)
+    rup_cnt = torch.zeros(1, device=device, dtype=torch.int32)
 
     # Pre-allocate mipmap pyramid buffers down to 1x1
     mip_bufs: List[torch.Tensor] = []
@@ -549,6 +631,7 @@ def benchmark_pipeline(cu: Any, f_l0: Any, f_hol: Any, f_mip: Any, h: int, w: in
     c_inv = ctypes.c_void_p(out_inv.data_ptr())
     c_null = ctypes.c_void_p(out_null.data_ptr())
     c_det = ctypes.c_void_p(out_det.data_ptr())
+    c_rcnt = ctypes.c_void_p(rup_cnt.data_ptr())
     c_n = ctypes.c_int(n_pix)
     c_ux = ctypes.c_float(1.0 / norm)
     c_uy = ctypes.c_float(1.0 / norm)
@@ -563,8 +646,8 @@ def benchmark_pipeline(cu: Any, f_l0: Any, f_hol: Any, f_mip: Any, h: int, w: in
         ctypes.addressof(c_det), ctypes.addressof(c_n),
         ctypes.addressof(c_ux), ctypes.addressof(c_uy), ctypes.addressof(c_uz),
     )
-    args_hol = (ctypes.c_void_p * 6)(
-        ctypes.addressof(c_in), ctypes.addressof(c_hol),
+    args_hol = (ctypes.c_void_p * 7)(
+        ctypes.addressof(c_in), ctypes.addressof(c_hol), ctypes.addressof(c_rcnt),
         ctypes.addressof(c_h), ctypes.addressof(c_w),
         ctypes.addressof(c_tw), ctypes.addressof(c_cp),
     )
@@ -620,8 +703,11 @@ def benchmark_pipeline(cu: Any, f_l0: Any, f_hol: Any, f_mip: Any, h: int, w: in
     root_px = mip_bufs[-1][0, 0].float()
     root_s3 = float(2.0 ** root_px[2].item())
     root_th = float(root_px[7].item())
-    root_x3 = float(root_px[15].item())
+    root_guard = float(root_px[15].item())
+    root_x3 = abs(root_guard)
+    root_rup = root_guard < 0.0
     assert root_s3 < 2e-5, f"Crack lost at 1x1 root: {root_s3}"
+    assert root_rup is True, "Expected snapped rupture flag at 1x1 root"
     assert abs(root_x3 - 0.875) < 1e-3, f"Clash guard lost at root: {root_x3}"
 
     return {
@@ -635,6 +721,8 @@ def benchmark_pipeline(cu: Any, f_l0: Any, f_hol: Any, f_mip: Any, h: int, w: in
         "total_pipeline_ms": round(med_tot, 4),
         "total_fps": round(1000.0 / med_tot, 1),
         "peak_vram_mb": round(vram_mb, 2),
+        "ruptured_count_total_iters": int(rup_cnt.item()),
+        "root_ruptured_flag": root_rup,
         "root_min_s3_crack": round(root_s3, 8),
         "root_max_theta_plaq": round(root_th, 4),
         "root_max_clash_x3": round(root_x3, 4),
@@ -652,10 +740,11 @@ def main() -> None:
 
     cu, f_l0, f_hol, f_mip = compile_module(use_fmad=True)
     gpu_checks = run_gpu_gauge_and_screening_checks(device)
+    rupture_checks = run_rupture_flag_checks(cu, f_hol, f_mip, device)
     rows = [benchmark_pipeline(cu, f_l0, f_hol, f_mip, h, w, device) for h, w in [(1080, 1920), (2160, 3840)]]
 
     payload: Dict[str, Any] = {
-        "kernel": "metric_pixel_ldlt_holonomy_nvrtc_option1",
+        "kernel": "metric_pixel_ldlt_holonomy_nvrtc_option2_rupture_bit",
         "gpu_name": gpu_name,
         "compute_capability": list(torch.cuda.get_device_capability(0)),
         "pivot_mode": "log2_fp16",
@@ -665,6 +754,7 @@ def main() -> None:
         "flat_ast_verified": True,
         "max_vram_cap_gb": MAX_VRAM_GB,
         "gpu_mat016_checks": gpu_checks,
+        "rupture_flag_checks": rupture_checks,
         "benchmarks": rows,
         "all_pass": True,
     }
@@ -679,12 +769,18 @@ def main() -> None:
         f"lam_min {gpu_checks['lam_min_flat']:.5f} -> {gpu_checks['lam_min_pi2']:.5f} "
         f"(lift=+{gpu_checks['holonomy_screening_lift']:.5f})"
     )
+    print(
+        f"  Rupture bit checks: approaching(ruptured={rupture_checks['approaching_collapse']['root_ruptured_flag']}, "
+        f"cnt={rupture_checks['approaching_collapse']['ruptured_count_l0']}, min_S3={rupture_checks['approaching_collapse']['root_min_s3']:.2e}) | "
+        f"snapped(ruptured={rupture_checks['snapped_rupture']['root_ruptured_flag']}, "
+        f"cnt={rupture_checks['snapped_rupture']['ruptured_count_l0']}, min_S3={rupture_checks['snapped_rupture']['root_min_s3']:.2e})"
+    )
     for r in rows:
         print(
             f"  {r['resolution']:>9} | L0={r['level0_ms']:.3f}ms | Hol={r['holonomy_smem_ms']:.3f}ms "
             f"({r['holonomy_eff_bw_gbs']:.1f}GB/s) | Pyr({r['mipmap_levels']}lv)={r['pyramid_to_1x1_ms']:.3f}ms | "
             f"TOT={r['total_pipeline_ms']:.3f}ms ({r['total_fps']:.1f} FPS) | VRAM={r['peak_vram_mb']:.1f}MB | "
-            f"root_crack={r['root_min_s3_crack']:.2e} root_th={r['root_max_theta_plaq']:.4f} root_x3={r['root_max_clash_x3']:.3f}"
+            f"rup={r['root_ruptured_flag']} root_crack={r['root_min_s3_crack']:.2e} root_th={r['root_max_theta_plaq']:.4f} root_x3={r['root_max_clash_x3']:.3f}"
         )
 
 
