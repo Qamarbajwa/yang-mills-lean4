@@ -1,0 +1,122 @@
+{
+  "probe_id": "test_coupled_45deg_donut_4x4_link_ipr",
+  "author": "Qamar Munawer",
+  "date": "2026-12-20",
+  "epistemic_tier": "Tier 1A (finite 64-link unitary operator; Tier 2 STRICTLY OPEN)",
+  "rng_calls": 0,
+  "grid": "4x4 (16 donuts, 64 directed links)",
+  "max_unitarity_err": 1.44e-15,
+  "status": "PASS",
+  "angle_sweep": [
+    {
+      "alpha_deg": 0.0,
+      "link_eff_mean": 4.0,
+      "link_eff_max": 4.0,
+      "donut_eff_mean": 1.0,
+      "donut_eff_max": 1.0,
+      "unitarity_err": 5.76e-16,
+      "eig_unit_err": 1.33e-15
+    },
+    {
+      "alpha_deg": 15.0,
+      "link_eff_mean": 7.4,
+      "link_eff_max": 11.3281,
+      "donut_eff_mean": 1.8505,
+      "donut_eff_max": 2.8332,
+      "unitarity_err": 1.01e-15,
+      "eig_unit_err": 3.77e-15
+    },
+    {
+      "alpha_deg": 30.0,
+      "link_eff_mean": 19.2668,
+      "link_eff_max": 30.2998,
+      "donut_eff_mean": 4.9402,
+      "donut_eff_max": 7.9887,
+      "unitarity_err": 9.71e-16,
+      "eig_unit_err": 4.66e-15
+    },
+    {
+      "alpha_deg": 45.0,
+      "link_eff_mean": 33.8622,
+      "link_eff_max": 41.1879,
+      "donut_eff_mean": 10.4721,
+      "donut_eff_max": 13.2696,
+      "unitarity_err": 1.44e-15,
+      "eig_unit_err": 3.55e-15
+    },
+    {
+      "alpha_deg": 60.0,
+      "link_eff_mean": 24.0839,
+      "link_eff_max": 39.5836,
+      "donut_eff_mean": 10.7582,
+      "donut_eff_max": 14.347,
+      "unitarity_err": 1.03e-15,
+      "eig_unit_err": 3.55e-15
+    },
+    {
+      "alpha_deg": 75.0,
+      "link_eff_mean": 9.729,
+      "link_eff_max": 14.9596,
+      "donut_eff_mean": 6.6439,
+      "donut_eff_max": 10.0162,
+      "unitarity_err": 1.02e-15,
+      "eig_unit_err": 5.11e-15
+    },
+    {
+      "alpha_deg": 90.0,
+      "link_eff_mean": 4.0,
+      "link_eff_max": 4.0,
+      "donut_eff_mean": 4.0,
+      "donut_eff_max": 4.0,
+      "unitarity_err": 5.86e-16,
+      "eig_unit_err": 5.66e-15
+    }
+  ],
+  "duality_symmetry_90_minus_alpha": [
+    {
+      "pair": "0 vs 90",
+      "link_eff_a1": 4.0,
+      "link_eff_a2": 4.0,
+      "abs_diff": 0.0
+    },
+    {
+      "pair": "15 vs 75",
+      "link_eff_a1": 7.4,
+      "link_eff_a2": 9.729,
+      "abs_diff": 2.329
+    },
+    {
+      "pair": "30 vs 60",
+      "link_eff_a1": 19.2668,
+      "link_eff_a2": 24.0839,
+      "abs_diff": 4.8171
+    }
+  ],
+  "optical_cavity_mismatch": [
+    {
+      "case": "matched_45_45",
+      "alpha_a_deg": 45.0,
+      "alpha_b_deg": 45.0,
+      "link_eff_mean": 33.8622,
+      "donut_eff_mean": 10.4721,
+      "unitarity_err": 1.44e-15
+    },
+    {
+      "case": "mismatched_30_60",
+      "alpha_a_deg": 30.0,
+      "alpha_b_deg": 60.0,
+      "link_eff_mean": 36.4403,
+      "donut_eff_mean": 10.7027,
+      "unitarity_err": 1.01e-15
+    },
+    {
+      "case": "mismatched_15_75",
+      "alpha_a_deg": 15.0,
+      "alpha_b_deg": 75.0,
+      "link_eff_mean": 30.8791,
+      "donut_eff_mean": 10.0384,
+      "unitarity_err": 1.1e-15
+    }
+  ],
+  "sha256": "8249fe0ab4e21c2cc444202e5868d42eb5503b5b9cc6676c20cb37417a586bdd"
+}
