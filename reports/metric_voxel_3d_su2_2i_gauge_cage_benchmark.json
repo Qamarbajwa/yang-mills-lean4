@@ -1,0 +1,82 @@
+{
+  "probe_id": "metric_voxel_3d_su2_2i_gauge_cage_benchmark",
+  "author": "Qamar Munawer",
+  "date": "2026-12-20",
+  "epistemic_tier": "Tier 1A (verified-finite 64^3 3D cubic gauge cage; Tier 2 Clay OPEN)",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "grid": "64x64x64 (262,144 cubes, 3 x 64^3 FP32 unit-quaternion links = 12.0 MiB)",
+  "rng_calls": 0,
+  "group_2i_order": 120,
+  "group_2i_min_action_gap": 0.190983,
+  "max_bianchi_err_all_262144_cubes": 2.86e-06,
+  "plaq_bianchi_med_ms": 0.0973,
+  "vram_allocated_mb": 22.13,
+  "beta_sweep": [
+    {
+      "beta": 1.0,
+      "group": "SU2",
+      "mean_action": 9.3e-05,
+      "max_bianchi_err": 2.62e-06,
+      "unique_trace_shells_1e3": 16,
+      "plaq_bianchi_ms": 0.0963
+    },
+    {
+      "beta": 1.0,
+      "group": "2I",
+      "mean_action": 0.012121,
+      "max_bianchi_err": 5.5e-07,
+      "unique_trace_shells_1e3": 4,
+      "plaq_bianchi_ms": 0.0973
+    },
+    {
+      "beta": 2.5,
+      "group": "SU2",
+      "mean_action": 0.003814,
+      "max_bianchi_err": 2.86e-06,
+      "unique_trace_shells_1e3": 58,
+      "plaq_bianchi_ms": 0.0963
+    },
+    {
+      "beta": 2.5,
+      "group": "2I",
+      "mean_action": 0.041327,
+      "max_bianchi_err": 5.06e-07,
+      "unique_trace_shells_1e3": 9,
+      "plaq_bianchi_ms": 0.0973
+    },
+    {
+      "beta": 4.5,
+      "group": "SU2",
+      "mean_action": 0.42954,
+      "max_bianchi_err": 2.27e-06,
+      "unique_trace_shells_1e3": 1937,
+      "plaq_bianchi_ms": 0.0963
+    },
+    {
+      "beta": 4.5,
+      "group": "2I",
+      "mean_action": 0.006029,
+      "max_bianchi_err": 2.78e-07,
+      "unique_trace_shells_1e3": 9,
+      "plaq_bianchi_ms": 0.0973
+    },
+    {
+      "beta": 6.5,
+      "group": "SU2",
+      "mean_action": 1.119496,
+      "max_bianchi_err": 1.92e-06,
+      "unique_trace_shells_1e3": 2001,
+      "plaq_bianchi_ms": 0.0993
+    },
+    {
+      "beta": 6.5,
+      "group": "2I",
+      "mean_action": 0.193221,
+      "max_bianchi_err": 6.26e-07,
+      "unique_trace_shells_1e3": 9,
+      "plaq_bianchi_ms": 0.0973
+    }
+  ],
+  "status": "PASS",
+  "sha256": "ee966380aa993d48686255203f0035462d895c0be264a7ba66a4a5348d42fba7"
+}

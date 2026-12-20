@@ -1,0 +1,81 @@
+{
+  "probe_id": "metric_voxel_3d_stateful_pde_benchmark",
+  "author": "Qamar Munawer",
+  "date": "2026-12-20",
+  "epistemic_tier": "Tier 1A (verified-finite stateful 3+1D PDE on 64^3; Tier 2 Clay OPEN)",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "grid": "64x64x64 (262,144 voxels, RK2 predictor-corrector, periodic)",
+  "rng_calls": 0,
+  "dt": 0.025,
+  "nu": 0.008,
+  "alpha_strain": 0.56,
+  "t0_calm_verified": true,
+  "first_rupture_step": 48,
+  "first_rupture_t": 1.2,
+  "enstrophy_t0": 0.76317,
+  "enstrophy_peak_3d": 2.95249,
+  "max_stretch_3d": 171.51854,
+  "max_stretch_2d_control": 0.0,
+  "final_step_64_ruptured_count": 7336,
+  "final_step_64_root_ruptured": true,
+  "final_step_64_min_vol_rate_theta": -89.6875,
+  "gpu_med_ms": 2.2726,
+  "gpu_p95_ms": 4.269,
+  "vram_step10_mb": 25.14,
+  "vram_step64_mb": 25.14,
+  "vram_leak_mb": 0.004,
+  "history_3d": [
+    {
+      "step": 1,
+      "t": 0.025,
+      "enstrophy": 0.76217,
+      "max_stretch": 0.99837,
+      "peak_strain": 1.4124,
+      "ruptured_count": 0,
+      "root_ruptured": false,
+      "min_theta": -0.5444
+    },
+    {
+      "step": 16,
+      "t": 0.4,
+      "enstrophy": 0.72899,
+      "max_stretch": 0.8029,
+      "peak_strain": 1.76982,
+      "ruptured_count": 0,
+      "root_ruptured": false,
+      "min_theta": -0.4109
+    },
+    {
+      "step": 32,
+      "t": 0.8,
+      "enstrophy": 0.67834,
+      "max_stretch": 0.44922,
+      "peak_strain": 3.83658,
+      "ruptured_count": 0,
+      "root_ruptured": false,
+      "min_theta": -0.3127
+    },
+    {
+      "step": 48,
+      "t": 1.2,
+      "enstrophy": 0.65749,
+      "max_stretch": 1.35311,
+      "peak_strain": 14.63044,
+      "ruptured_count": 336,
+      "root_ruptured": true,
+      "min_theta": -54.5625
+    },
+    {
+      "step": 64,
+      "t": 1.6,
+      "enstrophy": 2.95249,
+      "max_stretch": 171.51854,
+      "peak_strain": 44.11584,
+      "ruptured_count": 7336,
+      "root_ruptured": true,
+      "min_theta": -89.6875
+    }
+  ],
+  "status": "PASS",
+  "sha256": "d05677b665bd21099092818ca416ce94a155de5c6827ad374cbe3d917fe881a3"
+}
