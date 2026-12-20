@@ -1,0 +1,76 @@
+{
+  "all_pass": true,
+  "benchmarks": [
+    {
+      "holonomy_eff_bw_gbs": 157.3,
+      "holonomy_smem_ms": 0.8438,
+      "level0_ms": 0.5714,
+      "mipmap_levels": 11,
+      "peak_vram_mb": 208.35,
+      "pixels": 2073600,
+      "pyramid_to_1x1_ms": 0.768,
+      "resolution": "1080x1920",
+      "root_max_clash_x3": 0.875,
+      "root_max_theta_plaq": 0.6182,
+      "root_min_s3_crack": 1e-07,
+      "total_fps": 458.0,
+      "total_pipeline_ms": 2.1832
+    },
+    {
+      "holonomy_eff_bw_gbs": 153.7,
+      "holonomy_smem_ms": 3.454,
+      "level0_ms": 2.2026,
+      "mipmap_levels": 12,
+      "peak_vram_mb": 805.72,
+      "pixels": 8294400,
+      "pyramid_to_1x1_ms": 2.7433,
+      "resolution": "2160x3840",
+      "root_max_clash_x3": 0.875,
+      "root_max_theta_plaq": 0.6182,
+      "root_min_s3_crack": 1e-07,
+      "total_fps": 119.0,
+      "total_pipeline_ms": 8.3999
+    }
+  ],
+  "compute_capability": [
+    8,
+    6
+  ],
+  "flat_ast_verified": true,
+  "fmad_enabled": true,
+  "gpu_mat016_checks": {
+    "holonomy_screening_lift": 0.469641,
+    "lam_min_flat": 2.186666,
+    "lam_min_pi2": 2.656307,
+    "max_o3_gauge_cov_err": 5.501964892573596e-07,
+    "sweep_rows": [
+      {
+        "lam_min": 2.186666,
+        "twist_rad": 0.0
+      },
+      {
+        "lam_min": 2.234361,
+        "twist_rad": 0.4
+      },
+      {
+        "lam_min": 2.35612,
+        "twist_rad": 0.8
+      },
+      {
+        "lam_min": 2.509403,
+        "twist_rad": 1.2
+      },
+      {
+        "lam_min": 2.656307,
+        "twist_rad": 1.5708
+      }
+    ]
+  },
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "kernel": "metric_pixel_ldlt_holonomy_nvrtc_option1",
+  "max_vram_cap_gb": 3.5,
+  "pivot_mode": "log2_fp16",
+  "rng_calls": 0,
+  "sha256": "c045b8a281e7d90e186259492f02d173536ee50c807c0109e5d8cd1576e82478",
+  "smem_tile_bytes": 10368
+}
