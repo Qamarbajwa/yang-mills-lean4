@@ -1,0 +1,42 @@
+{
+  "probe_id": "metric_voxel_3d_64cube_benchmark",
+  "author": "Qamar Munawer",
+  "date": "2026-12-20",
+  "epistemic_tier": "Tier 1A (verified-finite 64^3 3+1D GPU engine; Tier 2 Clay OPEN)",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "grid": "64x64x64 (262,144 voxels, 32 B/voxel, 7-level octree)",
+  "rng_calls": 0,
+  "benchmark_100_steps": {
+    "gpu_med_ms": 0.5954,
+    "gpu_p95_ms": 0.6241,
+    "vram_start_mb": 33.42,
+    "vram_end_mb": 33.42,
+    "vram_leak_mb": 0.0
+  },
+  "interpenetrating_sponge": {
+    "storm_frac": 0.4183,
+    "calm_frac": 0.5817,
+    "storm_spans_xyz": [
+      true,
+      true,
+      true
+    ],
+    "calm_spans_xyz": [
+      true,
+      true,
+      true
+    ],
+    "both_percolate_3d": true
+  },
+  "weyl_vs_ricci_wave": {
+    "weyl_max_abs_log2_vol4": 0.0,
+    "ricci_065_min_vol_rate_theta": -2.748047,
+    "ricci_105_root_ruptured": true
+  },
+  "su2_3d_flux_tube": {
+    "max_tri_holonomy": 1.4443,
+    "ruptured_frac_3d": 0.0
+  },
+  "status": "PASS",
+  "sha256": "f1287407e4dce59e680b47556e6a3ab33b91e6bcc80be0558d58d00a1254338f"
+}
