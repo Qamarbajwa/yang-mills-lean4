@@ -935,6 +935,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF147NullHingedMirrorAnd2DClosureBridge.lean (.olean + VerifyNoTraps v2.1: Tier A-Bridge -> 1560 Core / 45 Bridge / 7733 total, 0 sorryAx) + reports/probe_688_null_hinged_mirror_and_2d_closure.json (sha256=7cfde1023cd498c7...)",
       "completed_utc": "2026-12-20T12:15:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-65",
+      "layer": 4,
+      "title": "Milestone F148 (Tier A-Bridge): Actual 4x4 Matrix Parabolic Null-Mirror Ladder, Light-Front Invariance & Exact Rational 9-40-41 Thomas-Wigner Decomposition",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF148ParabolicNullMirrorAndRationalThomasWignerBridge.lean (.olean + VerifyNoTraps v2.1: 7738 total | 1560 Core | 50 Bridge | 688 B | 5440 C, 0 sorryAx, 70/70 pytests, receipt_sha256=c62073603b83192a...) + reports/test_unified_kan_unit_hyperboloid_4x4.json (sha256=e9b68b5f7f1826dc...)",
+      "completed_utc": "2026-12-20T13:47:02+00:00"
     }
   ],
   "synthesis_bridges": [
