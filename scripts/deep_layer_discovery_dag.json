@@ -943,6 +943,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF148ParabolicNullMirrorAndRationalThomasWignerBridge.lean (.olean + VerifyNoTraps v2.1: 7738 total | 1560 Core | 50 Bridge | 688 B | 5440 C, 0 sorryAx, 70/70 pytests, receipt_sha256=c62073603b83192a...) + reports/test_unified_kan_unit_hyperboloid_4x4.json (sha256=e9b68b5f7f1826dc...)",
       "completed_utc": "2026-12-20T13:47:02+00:00"
+    },
+    {
+      "id": "L4-LEAF-66",
+      "layer": 4,
+      "title": "Milestone F149 (Tier A-Bridge): Kramers-Wannier 2x2 Self-Duality, 4x4 Quaternion Closure (SU(2)/2I), Floquet 4-Step Bulk Return & Balaban Max-Block Scaling",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF149KramersWannierDualityAndFloquetPumpBridge.lean (.olean + VerifyNoTraps v2.1: 7743 total | 1560 Core | 55 Bridge | 688 B | 5440 C, 0 sorryAx, 70/70 pytests, receipt_sha256=8e9015b1fc8d9090...) + reports/test_su2_600cell_spin_donut_network.json (sha256=cfed9b0523f6e3c5...)",
+      "completed_utc": "2026-12-20T14:25:59+00:00"
     }
   ],
   "synthesis_bridges": [

@@ -1,0 +1,89 @@
+{
+  "probe_id": "test_su2_600cell_spin_donut_network",
+  "author": "Qamar Munawer",
+  "date": "2026-12-20",
+  "epistemic_tier": "Tier 1A (finite 128-state SU(2) vs 2I unitary operator; Tier 2 STRICTLY OPEN)",
+  "rng_calls": 0,
+  "group_2i_order": 120,
+  "group_2i_min_action_gap": 0.1909830056,
+  "max_unitarity_err": 2.4e-15,
+  "holonomy_continuous_su2": {
+    "min_half_tr": -0.445617,
+    "max_half_tr": 0.899072,
+    "mean_half_tr": 0.260218,
+    "unique_values": 16
+  },
+  "holonomy_discrete_2i": {
+    "min_half_tr": -0.809017,
+    "max_half_tr": 0.809017,
+    "mean_half_tr": 0.043186,
+    "unique_values": 5
+  },
+  "angle_sweep": [
+    {
+      "alpha_deg": 0.0,
+      "su2_spinor_eff": 6.0253,
+      "su2_link_eff": 4.0,
+      "su2_u_err": 1.53e-15,
+      "2i_spinor_eff": 5.8808,
+      "2i_link_eff": 4.0,
+      "2i_u_err": 1.22e-16
+    },
+    {
+      "alpha_deg": 15.0,
+      "su2_spinor_eff": 31.1257,
+      "su2_link_eff": 20.7859,
+      "su2_u_err": 1.76e-15,
+      "2i_spinor_eff": 24.1528,
+      "2i_link_eff": 16.4253,
+      "2i_u_err": 1.22e-15
+    },
+    {
+      "alpha_deg": 30.0,
+      "su2_spinor_eff": 53.5568,
+      "su2_link_eff": 35.7728,
+      "su2_u_err": 1.78e-15,
+      "2i_spinor_eff": 50.3326,
+      "2i_link_eff": 34.1963,
+      "2i_u_err": 3.52e-16
+    },
+    {
+      "alpha_deg": 45.0,
+      "su2_spinor_eff": 61.9296,
+      "su2_link_eff": 42.1151,
+      "su2_u_err": 2.23e-15,
+      "2i_spinor_eff": 58.0634,
+      "2i_link_eff": 39.6111,
+      "2i_u_err": 2.4e-15
+    },
+    {
+      "alpha_deg": 60.0,
+      "su2_spinor_eff": 46.3257,
+      "su2_link_eff": 30.3554,
+      "su2_u_err": 1.77e-15,
+      "2i_spinor_eff": 49.7092,
+      "2i_link_eff": 32.2258,
+      "2i_u_err": 6.68e-16
+    },
+    {
+      "alpha_deg": 75.0,
+      "su2_spinor_eff": 21.1504,
+      "su2_link_eff": 13.7548,
+      "su2_u_err": 1.8e-15,
+      "2i_spinor_eff": 24.3233,
+      "2i_link_eff": 15.5554,
+      "2i_u_err": 1.3e-15
+    },
+    {
+      "alpha_deg": 90.0,
+      "su2_spinor_eff": 6.3013,
+      "su2_link_eff": 4.0,
+      "su2_u_err": 1.5e-15,
+      "2i_spinor_eff": 9.758,
+      "2i_link_eff": 6.0638,
+      "2i_u_err": 1.22e-16
+    }
+  ],
+  "status": "PASS",
+  "sha256": "cfed9b0523f6e3c5bb522b8b2353ad87597a51f7dc1604dfa7ea5a8c3d467871"
+}
