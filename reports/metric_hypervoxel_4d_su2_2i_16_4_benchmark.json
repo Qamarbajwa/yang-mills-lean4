@@ -1,0 +1,144 @@
+{
+  "probe_id": "metric_hypervoxel_4d_su2_2i_16_4_benchmark",
+  "author": "Qamar Munawer",
+  "date": "2026-12-20",
+  "epistemic_tier": "Tier 1A (verified-finite 4D 16^4 hypercubic lattice; Tier 2 continuum mass gap untouched)",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "lattice": "16x16x16x16 (65,536 sites, 262,144 FP32 links, 393,216 plaquettes, 262,144 3D cubes, 6 faces/link)",
+  "rng_calls": 0,
+  "cooling_strictly_monotonic": true,
+  "cooling_16_sweeps_action": [
+    0.193802,
+    0.035143,
+    0.0104,
+    0.004151,
+    0.002068,
+    0.001276,
+    0.00095,
+    0.000806,
+    0.000738,
+    0.000704,
+    0.000686,
+    0.000677,
+    0.000671,
+    0.000668,
+    0.000665,
+    0.000664,
+    0.000663
+  ],
+  "max_bianchi_err_all_262144_cubes": 3.22e-06,
+  "plaq_bianchi_med_ms": 0.0717,
+  "vram_allocated_mb": 8.5,
+  "beta_disorder_sweep": [
+    {
+      "beta": 1.0,
+      "amp": 1.0,
+      "group": "SU2",
+      "mean_action": 0.426932,
+      "max_bianchi_err": 3.22e-06,
+      "unique_trace_shells_1e3": 856,
+      "plaq_bianchi_ms": 0.0707
+    },
+    {
+      "beta": 1.0,
+      "amp": 1.0,
+      "group": "2I",
+      "mean_action": 0.578773,
+      "max_bianchi_err": 7.66e-07,
+      "unique_trace_shells_1e3": 8,
+      "plaq_bianchi_ms": 0.0727
+    },
+    {
+      "beta": 2.0,
+      "amp": 0.7071,
+      "group": "SU2",
+      "mean_action": 0.233246,
+      "max_bianchi_err": 2.99e-06,
+      "unique_trace_shells_1e3": 510,
+      "plaq_bianchi_ms": 0.0717
+    },
+    {
+      "beta": 2.0,
+      "amp": 0.7071,
+      "group": "2I",
+      "mean_action": 0.273961,
+      "max_bianchi_err": 6.45e-07,
+      "unique_trace_shells_1e3": 5,
+      "plaq_bianchi_ms": 0.0727
+    },
+    {
+      "beta": 3.0,
+      "amp": 0.5774,
+      "group": "SU2",
+      "mean_action": 0.160178,
+      "max_bianchi_err": 3.22e-06,
+      "unique_trace_shells_1e3": 363,
+      "plaq_bianchi_ms": 0.0707
+    },
+    {
+      "beta": 3.0,
+      "amp": 0.5774,
+      "group": "2I",
+      "mean_action": 0.0,
+      "max_bianchi_err": 0.0,
+      "unique_trace_shells_1e3": 1,
+      "plaq_bianchi_ms": 0.0727
+    },
+    {
+      "beta": 4.5,
+      "amp": 0.4714,
+      "group": "SU2",
+      "mean_action": 0.108927,
+      "max_bianchi_err": 3.1e-06,
+      "unique_trace_shells_1e3": 262,
+      "plaq_bianchi_ms": 0.0707
+    },
+    {
+      "beta": 4.5,
+      "amp": 0.4714,
+      "group": "2I",
+      "mean_action": 0.0,
+      "max_bianchi_err": 0.0,
+      "unique_trace_shells_1e3": 1,
+      "plaq_bianchi_ms": 0.0727
+    },
+    {
+      "beta": 6.0,
+      "amp": 0.4082,
+      "group": "SU2",
+      "mean_action": 0.082479,
+      "max_bianchi_err": 2.74e-06,
+      "unique_trace_shells_1e3": 204,
+      "plaq_bianchi_ms": 0.0707
+    },
+    {
+      "beta": 6.0,
+      "amp": 0.4082,
+      "group": "2I",
+      "mean_action": 0.0,
+      "max_bianchi_err": 0.0,
+      "unique_trace_shells_1e3": 1,
+      "plaq_bianchi_ms": 0.0717
+    },
+    {
+      "beta": 8.0,
+      "amp": 0.3536,
+      "group": "SU2",
+      "mean_action": 0.062309,
+      "max_bianchi_err": 2.86e-06,
+      "unique_trace_shells_1e3": 157,
+      "plaq_bianchi_ms": 0.0707
+    },
+    {
+      "beta": 8.0,
+      "amp": 0.3536,
+      "group": "2I",
+      "mean_action": 0.0,
+      "max_bianchi_err": 0.0,
+      "unique_trace_shells_1e3": 1,
+      "plaq_bianchi_ms": 0.0727
+    }
+  ],
+  "status": "PASS",
+  "sha256": "5045af23c06304f2e988f4f7c39399c929490a9d6bd371f008990972c85da04d"
+}
