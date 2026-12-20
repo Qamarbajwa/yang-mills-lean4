@@ -1,0 +1,63 @@
+{
+  "all_pass": true,
+  "regime_1_isometric_4d_flat": {
+    "clifford_torus_flat_metric_err": 1.6653345369377348e-16,
+    "clifford_torus_roundtrip_err": 1.1102230246251565e-16,
+    "horosphere_flat_metric_err": 1.1461674948391558e-16,
+    "horosphere_n1_n2_comm_err": 0.0,
+    "horosphere_roundtrip_err": 0.0,
+    "horosphere_unit_hyperboloid_err": 1.5543122344752192e-15,
+    "horosphere_unit_hyperboloid_rel_err": 3.0097504059277046e-16,
+    "torus_3d_inner_K": -1.0,
+    "torus_3d_outer_K": 0.3333333333333333
+  },
+  "regime_2_conformal_reversible": {
+    "h3_angle_preservation_err": 1.6653345369377348e-16,
+    "h3_conformal_metric_err": 5.362278889094034e-15,
+    "h3_omega2": 9.323465998484936,
+    "h3_roundtrip_err": 0.0,
+    "s3_conformal_metric_err": 3.9842137865651616e-16,
+    "s3_omega2": 1.2767723195761116,
+    "s3_roundtrip_err": 5.551115123125783e-17
+  },
+  "regime_3_4d_spacetime_wall": {
+    "rindler_flat_reversal_err": 1.8036788870301505e-15,
+    "schwarzschild_weyl_kretschmann_r4": 0.01171875
+  },
+  "sha256": "2bb10a8d95121dc9cd115d6ee1551cefc602a5f9cebb1d91488d0c276cab511b",
+  "sideways_holonomy": [
+    {
+      "err_deg": 0.0,
+      "exact_twist_deg": 0.0,
+      "phi_deg": 90.0,
+      "ring_radius": 1.0,
+      "simulated_twist_deg": -0.0,
+      "theta_deg": 0.0
+    },
+    {
+      "err_deg": 1.7348935443806113e-06,
+      "exact_twist_deg": 44.99999999999999,
+      "phi_deg": 90.0,
+      "ring_radius": 0.8660254037844387,
+      "simulated_twist_deg": 45.00000173489354,
+      "theta_deg": 30.0
+    },
+    {
+      "err_deg": 1.6356776058046307e-06,
+      "exact_twist_deg": 63.63961030678928,
+      "phi_deg": 90.0,
+      "ring_radius": 0.7071067811865476,
+      "simulated_twist_deg": 63.639611942466885,
+      "theta_deg": 45.0
+    },
+    {
+      "err_deg": 0.0,
+      "exact_twist_deg": 90.0,
+      "phi_deg": 90.0,
+      "ring_radius": 6.123233995736766e-17,
+      "simulated_twist_deg": 90.0,
+      "theta_deg": 90.0
+    }
+  ],
+  "tier": "Tier 1A (verified-finite differential geometry; Tier 2 lock untouched)"
+}

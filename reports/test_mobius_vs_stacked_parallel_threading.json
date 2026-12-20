@@ -1,0 +1,116 @@
+{
+  "all_pass": true,
+  "max_depth": 6,
+  "model_1_mobius_z2": {
+    "counts_by_depth": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "period_2_return_err": 0.0,
+    "saturates_at": 2
+  },
+  "model_2_stacked_parallel_euclidean": {
+    "classical_counts_by_depth": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "ever_returns_to_sheet_0": false,
+    "flat_metric_err": 0.0,
+    "quantum_max_unitarity_err": 4.440892098500626e-15,
+    "quantum_parallel_spread": [
+      {
+        "active_parallel_sheets_ipr": 2.000000000000001,
+        "cycle": 1,
+        "sheet_0_prob": 0.0,
+        "thread_entropy_nats": 0.6931471805599454
+      },
+      {
+        "active_parallel_sheets_ipr": 2.666666666666669,
+        "cycle": 2,
+        "sheet_0_prob": 0.4999999999999998,
+        "thread_entropy_nats": 1.0397207708399179
+      },
+      {
+        "active_parallel_sheets_ipr": 3.282051282051287,
+        "cycle": 4,
+        "sheet_0_prob": 0.12499999999999992,
+        "thread_entropy_nats": 1.3421257227487466
+      },
+      {
+        "active_parallel_sheets_ipr": 6.0069660861595064,
+        "cycle": 8,
+        "sheet_0_prob": 0.07031249999999992,
+        "thread_entropy_nats": 1.8908786282589096
+      },
+      {
+        "active_parallel_sheets_ipr": 8.30654867639201,
+        "cycle": 16,
+        "sheet_0_prob": 0.037384033203124896,
+        "thread_entropy_nats": 2.366506681185396
+      },
+      {
+        "active_parallel_sheets_ipr": 12.10903862734663,
+        "cycle": 24,
+        "sheet_0_prob": 0.025444507598876856,
+        "thread_entropy_nats": 2.741721432752077
+      }
+    ]
+  },
+  "model_3_600cell_2i_crystal": {
+    "saturated_so3_order": 60,
+    "saturated_su2_order": 120,
+    "so3_counts_by_depth": [
+      1,
+      5,
+      17,
+      38,
+      54,
+      59,
+      60
+    ],
+    "su2_counts_by_depth": [
+      1,
+      5,
+      17,
+      47,
+      87,
+      114,
+      120
+    ]
+  },
+  "model_4_free_345_nonabelian_braid": {
+    "collisions": 0,
+    "counts_by_depth": [
+      1,
+      5,
+      17,
+      53,
+      161,
+      485,
+      1457
+    ],
+    "divisible_by_5_leaks": 0,
+    "exact_free_f2_formula": [
+      1,
+      5,
+      17,
+      53,
+      161,
+      485,
+      1457
+    ],
+    "so3_345_ortho_err": 7.536443801682121e-17
+  },
+  "sha256": "a8eaee9077f1f9f9d22d16a01f2b4bfef6b73c02910df94a901e4a233cbca28d",
+  "tier": "Tier 1A (verified-finite threading complexity; Tier 2 continuum lock untouched)"
+}

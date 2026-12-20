@@ -1,0 +1,114 @@
+{
+  "probe_id": "probe_690_3d_volumetric_adm_and_sponge_percolation",
+  "author": "Qamar Munawer",
+  "date": "2026-12-20",
+  "epistemic_tier": "Tier 1A (verified-finite 3+1D volumetric geometry; Tier 2 continuum lock untouched)",
+  "rng_calls": 0,
+  "status": "PASS",
+  "part_a_2d_wall_vs_3d_sponge": {
+    "slice_2d_32x32": {
+      "storm_frac": 0.375,
+      "calm_frac": 0.625,
+      "storm_spans_yx": [
+        false,
+        true
+      ],
+      "calm_spans_yx": [
+        false,
+        true
+      ],
+      "mutual_exclusion_wall": true
+    },
+    "volumes_3d": [
+      {
+        "L": 16,
+        "voxels": 4096,
+        "storm_frac": 0.40625,
+        "calm_frac": 0.59375,
+        "storm_spans_xyz": [
+          true,
+          true,
+          true
+        ],
+        "calm_spans_xyz": [
+          true,
+          true,
+          true
+        ],
+        "both_percolate_all_3_axes": true
+      },
+      {
+        "L": 32,
+        "voxels": 32768,
+        "storm_frac": 0.422363,
+        "calm_frac": 0.577637,
+        "storm_spans_xyz": [
+          true,
+          true,
+          true
+        ],
+        "calm_spans_xyz": [
+          true,
+          true,
+          true
+        ],
+        "both_percolate_all_3_axes": true
+      }
+    ]
+  },
+  "part_b_evolving_3d_adm_volume": {
+    "grid_3d": "16x16x16 (4096 voxels, 32 B/voxel = 0.131 MB)",
+    "max_vol_det_err": 2.22e-16,
+    "max_log_pivot_err_f64": 1.54e-16,
+    "max_log_pivot_err_fp16": 7.9e-05,
+    "adm_volume_evolution_fd_err": 1.64e-10,
+    "weyl_pure_shear_det_err": 0.0,
+    "ricci_focusing_d2V_dt2": -0.6,
+    "ricci_focusing_d2V_exact": -0.6,
+    "flat_R3_vs_hyperbolic_H3": [
+      {
+        "R": 1.0,
+        "V_flat_R3": 4.1888,
+        "V_hyp_H3": 5.1109,
+        "ratio_H3_over_R3": 1.2201
+      },
+      {
+        "R": 2.0,
+        "V_flat_R3": 33.5103,
+        "V_hyp_H3": 73.1674,
+        "ratio_H3_over_R3": 2.1834
+      },
+      {
+        "R": 4.0,
+        "V_flat_R3": 268.0826,
+        "V_hyp_H3": 4657.3446,
+        "ratio_H3_over_R3": 17.3728
+      },
+      {
+        "R": 6.0,
+        "V_flat_R3": 904.7787,
+        "V_hyp_H3": 255616.9294,
+        "ratio_H3_over_R3": 282.5187
+      }
+    ]
+  },
+  "part_c_3d_cubic_su2_bianchi_cage": {
+    "edges": 12,
+    "faces": 6,
+    "faces_per_link_2d_vs_3d_vs_4d": [
+      2,
+      4,
+      6
+    ],
+    "face_half_traces": [
+      0.639567,
+      0.661096,
+      0.736606,
+      0.454031,
+      0.881252,
+      0.912513
+    ],
+    "bianchi_product_err": 6.45e-16
+  },
+  "sha256": "c7753d60eda31d55c5dfe4df048f5cf7562a0732d30db5e7e2333f29517fe713"
+}
