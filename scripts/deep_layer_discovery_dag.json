@@ -959,6 +959,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF150ADMVolumeAndLPSNonCollapseBridge.lean (.olean + VerifyNoTraps v2.1: 7748 total | 1560 Core | 60 Bridge | 688 B | 5440 C, 0 sorryAx, 70/70 pytests, receipt_sha256=23364d25ab496545...) + reports/probe_690_3d_volumetric_adm_and_sponge_percolation.json (sha256=c7753d60eda31d55...)",
       "completed_utc": "2026-12-20T15:48:01+00:00"
+    },
+    {
+      "id": "L4-LEAF-68",
+      "layer": 4,
+      "title": "Milestone F151 (Tier A-Bridge): SU(2) Frobenius Norm Identity, 16^4 Theta_z Reflection Involutions, 2I Voronoi f_crit = sqrt(5)-2 Gate & 9-Point Magic-CFL Stencil",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF151ZReflectionFrobeniusAnd2IVoronoiGateBridge.lean (.olean + VerifyNoTraps v2.1: 7753 total | 1560 Core | 65 Bridge | 688 B | 5440 C, 0 sorryAx, 70/70 pytests) + probe_691 (sha256=1eda4e70d854219b...) + probe_692 (sha256=a00067708334864a...) + bicameral_zerotrust_bench (sha256=805978857bf1c764...)",
+      "completed_utc": "2026-12-22T18:30:00+00:00"
     }
   ],
   "synthesis_bridges": [
