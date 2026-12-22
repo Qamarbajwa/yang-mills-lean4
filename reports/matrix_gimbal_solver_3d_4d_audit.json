@@ -1,0 +1,92 @@
+{
+  "probe_id": "matrix_gimbal_solver_3d_4d_audit",
+  "author": "Qamar Munawer",
+  "date": "2026-12-22",
+  "epistemic_tier": "Tier 1A (verified-finite; Tier 2 Clay OPEN)",
+  "rng_calls": 0,
+  "gate_1_3d": {
+    "sv3": [
+      1.41421356,
+      1.0,
+      0.0
+    ],
+    "locked_dls": {
+      "iters": 150,
+      "frob_err": 8.511745838230864e-13,
+      "locks": 4
+    },
+    "auto_unlock": {
+      "iters": 149,
+      "frob_err": 9.941839675168728e-13,
+      "handoff_iter": 1,
+      "shock": 6.032316562652084e-16
+    },
+    "unlocked_s3": {
+      "iters": 149,
+      "frob_err": 9.941839675168728e-13
+    }
+  },
+  "gate_2_4d": {
+    "sv6": [
+      1.54328669,
+      1.28368824,
+      1.0,
+      0.98509426,
+      0.0,
+      0.0
+    ],
+    "locked_givens_dls": {
+      "iters": 167,
+      "frob_err": 9.233371066551752e-13,
+      "locks": 11
+    },
+    "auto_unlock": {
+      "iters": 164,
+      "frob_err": 9.766577226877302e-13,
+      "handoff_iter": 1,
+      "shock": 7.53669511399224e-16
+    },
+    "unlocked_spin4": {
+      "iters": 164,
+      "frob_err": 9.766577226877302e-13
+    }
+  },
+  "gate_3_cayley_klein_o4": {
+    "sigma_1": 1.0,
+    "parity": -1,
+    "det_wref": -1.0000000000000004,
+    "reconstruction_err": 4.815412394636862e-16,
+    "improper_solve_err": 9.766577226877302e-13,
+    "improper_solve_iters": 164
+  },
+  "gate_4_hodge_locks": {
+    "left_isoclinic": {
+      "iters": 157,
+      "frob_err": 9.0018842274024e-13,
+      "qR_drift": 0.0
+    },
+    "right_isoclinic": {
+      "iters": 155,
+      "frob_err": 8.924337651328665e-13,
+      "qL_drift": 0.0
+    },
+    "spatial_3d_slice": {
+      "iters": 161,
+      "frob_err": 9.393693665272515e-13,
+      "qL_minus_qR": 0.0
+    }
+  },
+  "gate_5_coupled_8node_ring": {
+    "torque_at_step_400": 0.000703726539946334,
+    "steps": 2655,
+    "max_torque": 9.914910065182776e-13,
+    "max_orth_err": 9.035205375536804e-16
+  },
+  "gate_6_antipodal_saddle": {
+    "init_torque": 0.0,
+    "iters": 181,
+    "frob_err": 9.290033497931318e-13
+  },
+  "status": "PASS",
+  "sha256": "e4b832caa27d9e77e9b477bfef628fa2ec3e3ab338b31d58a45aac3e759126d0"
+}
