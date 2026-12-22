@@ -1,0 +1,122 @@
+{
+  "probe_id": "probe_691_2i_voronoi_cavity_and_720deg_reach",
+  "author": "Qamar Munawer",
+  "date": "2026-12-22",
+  "epistemic_tier": "Tier 1A (verified-finite; Tier 2 Clay OPEN)",
+  "rng_calls": 0,
+  "f_crit": 0.2360679774997898,
+  "f_crit_algebraic_err": 1.6653345369377348e-16,
+  "sin_pi_10_vs_exact_err": 5.551115123125783e-17,
+  "i2_min_action_gap": 0.19098300562505255,
+  "beta_c_deterministic_voronoi": 2.533029591058445,
+  "unit_norm_err": 0.0,
+  "max_frobenius_4_1_minus_dot_err": 1.7763568394002505e-15,
+  "voronoi_tangent_sweep": [
+    {
+      "label": "0.10",
+      "f": 0.1,
+      "sin_psi_max": 0.1111111111,
+      "psi_max_deg": 6.37937,
+      "inside_id_voronoi": true
+    },
+    {
+      "label": "0.20",
+      "f": 0.2,
+      "sin_psi_max": 0.25,
+      "psi_max_deg": 14.477512,
+      "inside_id_voronoi": true
+    },
+    {
+      "label": "f_crit",
+      "f": 0.2360679775,
+      "sin_psi_max": 0.3090169944,
+      "psi_max_deg": 18.0,
+      "inside_id_voronoi": true
+    },
+    {
+      "label": "0.30",
+      "f": 0.3,
+      "sin_psi_max": 0.4285714286,
+      "psi_max_deg": 25.376934,
+      "inside_id_voronoi": false
+    },
+    {
+      "label": "0.45",
+      "f": 0.45,
+      "sin_psi_max": 0.8181818182,
+      "psi_max_deg": 54.903199,
+      "inside_id_voronoi": false
+    }
+  ],
+  "reach_720deg": {
+    "u_360_minus_I2_err": 9.999199243478977e-17,
+    "u_720_plus_I2_err": 1.9998398486957954e-16,
+    "so3_360_plus_I3_err": 1.414100318299876e-16,
+    "all_9_signed_2i_shells": [
+      -1.0,
+      -0.809016994,
+      -0.5,
+      -0.309016994,
+      0.0,
+      0.309016994,
+      0.5,
+      0.809016994,
+      1.0
+    ],
+    "axis_shell_counts": {
+      "5fold": 6,
+      "3fold": 7,
+      "2fold": 7
+    },
+    "union_orbit_shells_hit": 9
+  },
+  "concave_cavities": {
+    "L_notch_2d": {
+      "n_sites": 27,
+      "n_boundary": 19,
+      "n_interior": 8,
+      "reentrant_sites": 14,
+      "n_edges": 42,
+      "n_plaquettes": 16,
+      "linear_mean_action": 0.02465,
+      "su2_mean_action": 0.041272,
+      "i2_mean_action": 0.0,
+      "su2_min_nonzero_action": 0.000753,
+      "i2_min_nonzero_action": 0.0,
+      "su2_unique_shells": 16,
+      "i2_unique_shells": 1
+    },
+    "U_pocket_2d": {
+      "n_sites": 26,
+      "n_boundary": 24,
+      "n_interior": 2,
+      "reentrant_sites": 18,
+      "n_edges": 37,
+      "n_plaquettes": 12,
+      "linear_mean_action": 0.011853,
+      "su2_mean_action": 0.047432,
+      "i2_mean_action": 0.0,
+      "su2_min_nonzero_action": 0.009212,
+      "i2_min_nonzero_action": 0.0,
+      "su2_unique_shells": 12,
+      "i2_unique_shells": 1
+    },
+    "hollow_3_4_4d": {
+      "n_sites": 80,
+      "n_boundary": 80,
+      "n_interior": 0,
+      "reentrant_sites": 64,
+      "n_edges": 208,
+      "n_plaquettes": 192,
+      "linear_mean_action": 0.021926,
+      "su2_mean_action": 0.044146,
+      "i2_mean_action": 0.0,
+      "su2_min_nonzero_action": 0.00237,
+      "i2_min_nonzero_action": 0.0,
+      "su2_unique_shells": 192,
+      "i2_unique_shells": 1
+    }
+  },
+  "status": "PASS",
+  "sha256": "1eda4e70d854219bd8e70e34f38a80e4e48fcae0b9d7620429fc8462251292fe"
+}

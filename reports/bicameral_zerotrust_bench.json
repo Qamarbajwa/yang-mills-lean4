@@ -1,0 +1,44 @@
+{
+  "probe_id": "bicameral_zerotrust_bench",
+  "author": "Qamar Munawer",
+  "date": "2026-12-22",
+  "epistemic_tier": "Tier 1A (verified-finite; Tier 2 Clay OPEN)",
+  "rng_calls": 0,
+  "magic_cfl_delta9": {
+    "alpha": 0.16666666666666666,
+    "weights": {
+      "center": "4/9",
+      "cardinal": "1/9",
+      "diagonal": "1/36"
+    },
+    "weight_sum_err": 0.0,
+    "lambda_min": 0.1111111111111111,
+    "lambda_max": 1.0,
+    "spec_min_err_vs_1_9": 0.0,
+    "spec_max_err_vs_1": 0.0,
+    "isotropy_err_9pt_k005": 3.6163294581115224e-12,
+    "isotropy_err_5pt_k005": 4.3397352822438506e-08,
+    "isotropy_gain_ratio": 12000.4
+  },
+  "check_1_mass_and_positivity": {
+    "max_mass_rel_err_16_steps": 8.876005547556229e-16,
+    "min_val_seen": 0.3,
+    "pass": true
+  },
+  "check_2_l2_and_checkerboard": {
+    "monotone_l2_contraction": true,
+    "l2_start": 32.099595,
+    "l2_step8": 27.642163,
+    "max_checkerboard_1_9_pow_t_err": 2.168404344971009e-19,
+    "pass": true
+  },
+  "check_3_residual_anomaly_guard": {
+    "uniform_shift_invariance_err": 4.440892098500626e-15,
+    "calm_max_res": 0.00080255,
+    "anomaly_max_res": 0.69404317,
+    "anomaly_to_calm_ratio": 864.8,
+    "pass": true
+  },
+  "status": "PASS",
+  "sha256": "805978857bf1c764ccba149a0170b5c7c8c947594fa25300ce771bbf4c866251"
+}

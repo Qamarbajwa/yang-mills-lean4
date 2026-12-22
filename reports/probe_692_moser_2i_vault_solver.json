@@ -1,0 +1,44 @@
+{
+  "probe_id": "probe_692_moser_2i_vault_solver",
+  "author": "Qamar Munawer",
+  "date": "2026-12-22",
+  "epistemic_tier": "Tier 1A (verified-finite; Tier 2 Clay OPEN)",
+  "rng_calls": 0,
+  "exact_moser_base_err": 3.3306690738754696e-16,
+  "moser_solver_comparison": {
+    "naive_gd": {
+      "solved_lt_1e12": 16,
+      "trials": 16,
+      "median_err": 9.45632461224477e-13,
+      "max_err": 9.9298347322474e-13,
+      "mean_iters": 241.56
+    },
+    "damped_magic_cfl_rem": {
+      "solved_lt_1e12": 0,
+      "trials": 16,
+      "median_err": 7.040662497459493e-11,
+      "max_err": 1.990284825836852e-09,
+      "mean_iters": 300.0
+    },
+    "analytic_circle_closure": {
+      "solved_lt_1e12": 16,
+      "trials": 16,
+      "median_err": 3.3306690738754696e-16,
+      "max_err": 8.881784197001252e-16,
+      "mean_iters": 1.0
+    }
+  },
+  "decagon_2i_vault": {
+    "n_vertices": 10,
+    "step_deg": 36.0,
+    "interior_angle_deg": 108.0,
+    "unit_radius_err": 1.1102230246251565e-16,
+    "cos36_phi_over_2_err": 1.84297022087776e-14,
+    "cos108_neg_inv_2phi_err": 7.6216810640517e-14,
+    "diagonal_phi_ratio_err": 6.52811138479592e-14,
+    "radius_to_side_phi_err": 7.771561172376096e-14,
+    "closure_max_err_vs_ideal": 9.85878045867139e-14
+  },
+  "status": "PASS",
+  "sha256": "a00067708334864ae1da06a0a6b052f9c74812adcf99d899f858219a7e469840"
+}

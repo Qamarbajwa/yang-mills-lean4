@@ -139,6 +139,14 @@
       "plaq_bianchi_ms": 0.0727
     }
   ],
+  "freeze_classification": {
+    "mechanism": "deterministic_voronoi_crystal_snap",
+    "beta_c_deterministic_voronoi": 2.53303,
+    "formula": "beta_c = (5 / pi)^2 from 2I Voronoi half-angle pi/10 (18 deg) under kick_amp = 1/sqrt(beta) and w=0.5 damping (half-angle = 1/(2*sqrt(beta)) < pi/10)",
+    "thermal_mc_rebbi_bhanot_transition_approx": "5.9-6.0",
+    "distinction_note": "Observed 2I freeze between beta=2.0 and beta=3.0 is the exact deterministic Voronoi capture threshold, NOT the thermal Metropolis bulk transition (~5.9-6.0). Continuum Tier 2 remains strictly OPEN."
+  },
   "status": "PASS",
-  "sha256": "5045af23c06304f2e988f4f7c39399c929490a9d6bd371f008990972c85da04d"
+  "original_benchmark_sha256": "5045af23c06304f2e988f4f7c39399c929490a9d6bd371f008990972c85da04d",
+  "sha256": "b1b89f5d84be60c54788c629a62e1f83132df2a1a69a5e987b69d149c5551352"
 }
