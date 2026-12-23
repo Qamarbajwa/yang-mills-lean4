@@ -1,0 +1,52 @@
+{
+  "probe_id": "d4_su2_ibm_qpu_stage0",
+  "author": "Qamar Munawer",
+  "date": "2026-12-23",
+  "epistemic_tier": "Tier 1A (Stage 0 local exact simulator ONLY; 0.0 min IBM QPU spend; Tier 2 Clay OPEN)",
+  "rng_calls": 0,
+  "qpu_minutes_used": 0.0,
+  "su2_1plaquette_ks_sweep": [
+    {
+      "g": 0.8,
+      "E0": -1.429640455278944,
+      "E1": 0.9357583333202386,
+      "gap": 2.3653987885991823
+    },
+    {
+      "g": 1.0,
+      "E0": -0.548670156086162,
+      "E1": 1.6478183546042717,
+      "gap": 2.1964885106904335
+    },
+    {
+      "g": 1.5,
+      "E0": -0.05790871748557,
+      "E1": 3.3977832587763843,
+      "gap": 3.4556919762619542
+    },
+    {
+      "g": 2.0,
+      "E0": -0.010405392124321407,
+      "E1": 6.004155229854741,
+      "gap": 6.014560621979062
+    },
+    {
+      "g": 3.0,
+      "E0": -0.0009144560278227519,
+      "E1": 13.500365758625364,
+      "gap": 13.501280214653187
+    }
+  ],
+  "strong_coupling_rel_err_g3": 9.483071505090168e-05,
+  "qiskit_stage0_check": {
+    "n_qubits": 2,
+    "E0_exact": -1.7804493814764855,
+    "E1_exact": -1.1,
+    "gap_exact": 0.6804493814764854,
+    "trial_circuit_energy": -1.0333099841321167,
+    "unitary_err": 2.220446049250313e-16,
+    "qpu_minutes_used": 0.0
+  },
+  "status": "PASS",
+  "sha256": "62187a1b876c7b37e91e55c0cf604d249cc3675fa6b775e4d725a31196e9dc30"
+}

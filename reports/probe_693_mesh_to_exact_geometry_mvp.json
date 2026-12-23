@@ -1,0 +1,63 @@
+{
+  "probe_id": "probe_693_mesh_to_exact_geometry_mvp",
+  "author": "Qamar Munawer",
+  "date": "2026-12-23",
+  "epistemic_tier": "Tier 1A (verified-finite synthetic CAD solid MVP; arbitrary organic scans remain open)",
+  "rng_calls": 0,
+  "brokerless_self_audit_first": {
+    "worst_implicit_sphere_gap": 8.881784197001252e-16,
+    "worst_implicit_plane_gap": 0.0,
+    "polygon_64gon_chord_sagitta_err": 0.001927270071724152,
+    "seam_orth_err": 0.0,
+    "non_manifold_edges": 0
+  },
+  "cube_topology": {
+    "V": 8,
+    "E": 18,
+    "F": 12,
+    "chi": 2,
+    "non_manifold_edges": 0,
+    "signed_volume": 24.0,
+    "surface_area": 52.0
+  },
+  "ldlt_defect_core_pivots": {
+    "flat_face_s3": 0.0,
+    "corner_s3": 1.0
+  },
+  "blind_mdl_classification": {
+    "plane_clean": {
+      "winner": "plane",
+      "expected": "plane",
+      "rms": 0.0
+    },
+    "sphere_clean": {
+      "winner": "sphere",
+      "expected": "sphere",
+      "rms": 1e-15
+    },
+    "cylinder_clean": {
+      "winner": "cylinder",
+      "expected": "cylinder",
+      "rms": 0.000862610926413
+    },
+    "sphere_noisy_1e3": {
+      "winner": "sphere",
+      "expected": "sphere",
+      "rms": 0.000704651135152
+    },
+    "cylinder_noisy_1e3": {
+      "winner": "cylinder",
+      "expected": "cylinder",
+      "rms": 0.0007441688865
+    }
+  },
+  "exact_circle_radius": 1.6,
+  "cube_corner_gauss_bonnet_deficit_rad": 1.5707963267948966,
+  "infinity_sign_contract": {
+    "lim_1_over_x_at_oo": "0",
+    "1_div_0_is_zoo": true,
+    "oo_is_real_dir": true
+  },
+  "status": "PASS",
+  "sha256": "30113da510b2264e53d52178c251d7d195a770a4e814eee11cca5cf28f95c0f3"
+}

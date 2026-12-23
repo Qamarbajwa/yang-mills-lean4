@@ -967,6 +967,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF151ZReflectionFrobeniusAnd2IVoronoiGateBridge.lean (.olean + VerifyNoTraps v2.1: 7753 total | 1560 Core | 65 Bridge | 688 B | 5440 C, 0 sorryAx, 70/70 pytests) + probe_691 (sha256=1eda4e70d854219b...) + probe_692 (sha256=a00067708334864a...) + bicameral_zerotrust_bench (sha256=805978857bf1c764...)",
       "completed_utc": "2026-12-22T18:30:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-69",
+      "layer": 4,
+      "title": "Milestone F152 (Tier A-Bridge): SO(4) ≅ (S³_L × S³_R)/{±1} Hodge Split, Lie-Algebra Orthogonality & Improper O(4) Parity",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF152SO4HodgeSplitAndCayleyKleinBridge.lean (.olean + VerifyNoTraps v2.1: 7758 total | 1560 Core | 70 Bridge | 688 B | 5440 C, 0 sorryAx, 70/70 pytests) + probe_693 (sha256=30113da510b2264e...) + d4_su2_ibm_qpu stage0 (sha256=62187a1b876c7b37...)",
+      "completed_utc": "2026-12-23T00:35:00+00:00"
     }
   ],
   "synthesis_bridges": [
