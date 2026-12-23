@@ -1,0 +1,86 @@
+{
+  "probe_id": "cad_exact_mvp_v3_audit",
+  "author": "Qamar Munawer",
+  "date": "2026-12-23",
+  "epistemic_tier": "Tier 1A (0-RNG FP64 + SymPy + quad curved-on-curved B-Rep v3; distinct from Viviani)",
+  "rng_calls": 0,
+  "worst_case_seam_residual": 2.220446049250313e-16,
+  "infinity_contract": {
+    "lim_oo": "0",
+    "one_over_zero_is_zoo": true
+  },
+  "regime_a_steinmetz": {
+    "regime": "A_equal_radius_steinmetz_bicylinder",
+    "R": 0.85,
+    "seam_geometry": "2 planar 45-deg ellipses (y = +-z), semi-axes (R, sqrt(2)*R)",
+    "diff_factorized": "(y - z)*(y + z)",
+    "seam_max_residual": 2.220446049250313e-16,
+    "pinch_vertices": [
+      {
+        "vertex": [
+          -0.85,
+          0.0,
+          0.0
+        ],
+        "normal_cross_norm": 0.0,
+        "is_tangent_pinch": true
+      },
+      {
+        "vertex": [
+          0.85,
+          0.0,
+          0.0
+        ],
+        "normal_cross_norm": 0.0,
+        "is_tangent_pinch": true
+      }
+    ],
+    "mid_seam_normal_cross_norm": 1.0,
+    "topology": {
+      "V": 2,
+      "E": 4,
+      "F": 4,
+      "valence": 4,
+      "euler_chi": 2,
+      "non_manifold_edges": 0
+    },
+    "volume_exact": 3.2753333333333328,
+    "volume_quad_check_diff": 4.440892098500626e-16,
+    "volume_mesh_trap32": 3.2745336914062495,
+    "volume_mesh_loss": 0.0007996419270832611
+  },
+  "regime_b_unequal_cylinders": {
+    "regime": "B_unequal_radius_perpendicular_cylinders",
+    "R1": 0.85,
+    "R2": 0.6,
+    "seam_geometry": "2 disjoint non-planar 3D space quartics (R2 cos t, +-sqrt(R1^2 - R2^2 cos^2 t), R2 sin t)",
+    "loop_singular_values": [
+      5.366563,
+      5.366563,
+      1.105684
+    ],
+    "is_non_planar_3d": true,
+    "seam_max_residual": 2.220446049250313e-16,
+    "min_normal_cross_norm": 0.708329092870135,
+    "all_smooth_transverse": true,
+    "topology": {
+      "V": 0,
+      "E_closed_loops": 2,
+      "F": 3,
+      "face_chi": {
+        "cap_y_pos_disk": 1,
+        "cap_y_neg_disk": 1,
+        "tube_annulus": 0
+      },
+      "euler_poincare_generalized": 2,
+      "naive_V_minus_E_plus_F_fails": 1,
+      "non_manifold_edges": 0
+    },
+    "volume_exact_elliptic": 1.7939364589151816,
+    "volume_quad_abs_err": 2.7008587423840713e-14,
+    "volume_mesh_trap64": 1.792939354940116,
+    "volume_mesh_loss": 0.000997103975065583
+  },
+  "status": "PASS",
+  "sha256": "f2c2620b45201b76f9cdcb040aec8e5f7ba9f5f11a4843d96f507feeaa0ca7bf"
+}
