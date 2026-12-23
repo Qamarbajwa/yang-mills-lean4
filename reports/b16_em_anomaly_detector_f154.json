@@ -1,0 +1,48 @@
+{
+  "chiral_EB": [
+    9.0,
+    -9.0,
+    4.5
+  ],
+  "chiral_poynting_mag": [
+    0.0,
+    0.0,
+    7.794228634059948
+  ],
+  "device": "cuda",
+  "device_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "int64_EB_x32": [
+    0,
+    0,
+    288
+  ],
+  "int64_L_max_x8": [
+    0,
+    -200,
+    0
+  ],
+  "int64_U_x8": [
+    400,
+    200,
+    144
+  ],
+  "int64_bog_margin_x16": [
+    800,
+    400,
+    0
+  ],
+  "max_pw_chiral_score": 1.8041124150158794e-16,
+  "max_pw_fault_ratio": 1.7988087085200201e-16,
+  "max_pw_null_score": 3.053113317719181e-16,
+  "module": "scripts/b16_em_anomaly_detector.py",
+  "rng_calls": 0,
+  "sensor_fault_ratio_spike_0p35": 0.07125605248983338,
+  "sha256_payload": "1608b23e678e2f8571912897fa6c6a1f25b5fe54eeebd65c7264f5dcca75eeb4",
+  "standing_wave_L_max": [
+    -4.0,
+    4.0,
+    -1.9999999999999987
+  ],
+  "tests_passed": 6,
+  "utc": "2026-12-23T23:25:02.436609+00:00"
+}
