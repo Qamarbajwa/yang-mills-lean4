@@ -1,0 +1,159 @@
+{
+  "probe_id": "probe_2x2_crossroads_wigner6j_51d",
+  "author": "Qamar Munawer",
+  "date": "2026-12-23",
+  "epistemic_tier": "Tier 1A (0-RNG exact 3xWigner-6j 2x2 crossroads; outer rim capped at s_p in {0, 1/2}; Tier 2 full 3+1D SU(2) continuum limit s_max -> infty, a -> 0, N -> infty strictly OPEN)",
+  "rng_calls": 0,
+  "su2_dim18_j_half": {
+    "dim": 18,
+    "f_orth_err": 4.440892098500626e-16,
+    "herm_err": 1.1102230246251565e-16,
+    "disjoint_comm_02": 0.0,
+    "disjoint_comm_13": 0.0,
+    "vacuum_comm_01": 0.0,
+    "global_max_comm": 0.7500000000000004,
+    "sweep": [
+      {
+        "g": 0.6,
+        "E0": -6.595047,
+        "gap": 4.143358,
+        "gs_comm_residual": 0.388771892826755,
+        "p_j_spoke_1": 0.0,
+        "p_checkerboard_jint_gt_0": 0.035473
+      },
+      {
+        "g": 0.8,
+        "E0": -2.799782,
+        "gap": 3.240801,
+        "gs_comm_residual": 0.35183341894578574,
+        "p_j_spoke_1": 0.0,
+        "p_checkerboard_jint_gt_0": 0.016876
+      },
+      {
+        "g": 1.0,
+        "E0": -1.10134,
+        "gap": 3.534831,
+        "gs_comm_residual": 0.25751242595565915,
+        "p_j_spoke_1": 0.0,
+        "p_checkerboard_jint_gt_0": 0.003401
+      },
+      {
+        "g": 1.2,
+        "E0": -0.422546,
+        "gap": 4.529159,
+        "gs_comm_residual": 0.15493014660949547,
+        "p_j_spoke_1": 0.0,
+        "p_checkerboard_jint_gt_0": 0.000372
+      },
+      {
+        "g": 1.5,
+        "E0": -0.115896,
+        "gap": 6.807836,
+        "gs_comm_residual": 0.0686212951141137,
+        "p_j_spoke_1": 0.0,
+        "p_checkerboard_jint_gt_0": 1.3e-05
+      },
+      {
+        "g": 2.0,
+        "E0": -0.020812,
+        "gap": 12.010404,
+        "gs_comm_residual": 0.02205755168916426,
+        "p_j_spoke_1": 0.0,
+        "p_checkerboard_jint_gt_0": 0.0
+      }
+    ]
+  },
+  "su2_dim51_spokes_j_one": {
+    "dim": 51,
+    "f_orth_err": 4.440892098500626e-16,
+    "herm_err": 1.1102230246251565e-16,
+    "disjoint_comm_02": 0.0,
+    "disjoint_comm_13": 5.551115123125783e-16,
+    "vacuum_comm_01": 1.1102230246251565e-16,
+    "global_max_comm": 5.551115123125783e-16,
+    "sweep": [
+      {
+        "g": 0.6,
+        "E0": -9.169146,
+        "gap": 5.539579,
+        "gs_comm_residual": 4.3171329195238357e-16,
+        "p_j_spoke_1": 0.336472,
+        "p_checkerboard_jint_gt_0": 0.043361
+      },
+      {
+        "g": 0.8,
+        "E0": -3.509871,
+        "gap": 3.496473,
+        "gs_comm_residual": 3.8675858339333055e-16,
+        "p_j_spoke_1": 0.130025,
+        "p_checkerboard_jint_gt_0": 0.02466
+      },
+      {
+        "g": 1.0,
+        "E0": -1.215006,
+        "gap": 3.48202,
+        "gs_comm_residual": 2.6303128881970643e-16,
+        "p_j_spoke_1": 0.01757,
+        "p_checkerboard_jint_gt_0": 0.004468
+      },
+      {
+        "g": 1.2,
+        "E0": -0.436049,
+        "gap": 4.481198,
+        "gs_comm_residual": 1.7044936607197912e-16,
+        "p_j_spoke_1": 0.001464,
+        "p_checkerboard_jint_gt_0": 0.000413
+      },
+      {
+        "g": 1.5,
+        "E0": -0.116577,
+        "gap": 6.791906,
+        "gs_comm_residual": 1.2378738380088408e-16,
+        "p_j_spoke_1": 4.7e-05,
+        "p_checkerboard_jint_gt_0": 1.4e-05
+      },
+      {
+        "g": 2.0,
+        "E0": -0.020825,
+        "gap": 12.007442,
+        "gs_comm_residual": 1.1238200744261157e-16,
+        "p_j_spoke_1": 0.0,
+        "p_checkerboard_jint_gt_0": 0.0
+      }
+    ]
+  },
+  "z2_dim16_reference": [
+    {
+      "g": 0.6,
+      "E0": -9.555449,
+      "gap": 5.320122
+    },
+    {
+      "g": 0.8,
+      "E0": -3.795063,
+      "gap": 2.954596
+    },
+    {
+      "g": 1.0,
+      "E0": -1.272953,
+      "gap": 2.878476
+    },
+    {
+      "g": 1.2,
+      "E0": -0.442423,
+      "gap": 4.164308
+    },
+    {
+      "g": 1.5,
+      "E0": -0.116884,
+      "gap": 6.695148
+    },
+    {
+      "g": 2.0,
+      "E0": -0.02083,
+      "gap": 11.989652
+    }
+  ],
+  "status": "PASS",
+  "sha256": "ed4f2cbff79a77f4569fbf9b1efd3dee8f7182967162fb3264d40df531b93e27"
+}

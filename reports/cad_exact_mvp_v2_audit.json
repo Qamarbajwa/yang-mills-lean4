@@ -1,0 +1,52 @@
+{
+  "probe_id": "cad_exact_mvp_v2_audit",
+  "author": "Qamar Munawer",
+  "date": "2026-12-23",
+  "epistemic_tier": "Tier 1A (0-RNG FP64 + exact SymPy trimmed multi-primitive B-Rep v2)",
+  "rng_calls": 0,
+  "worst_case_raw_boundary_residual": 1.1102230246251565e-16,
+  "worst_case_corner_vertex_residual": 0.0,
+  "raw_vertices_checked": 1222,
+  "topology": {
+    "V": 8,
+    "E": 12,
+    "F": 6,
+    "euler_chi": 2,
+    "non_manifold_edges": 0,
+    "vertex_valences": [
+      3
+    ],
+    "edge_type_counts": {
+      "line_seam": 4,
+      "line_chord": 4,
+      "circle_arc": 4
+    },
+    "seam_y_exact": 0.4821825380496477
+  },
+  "so3_orth_err": 1.1115884259480777e-16,
+  "corner_seam_loop_holonomy_err": 1.1115884259480777e-16,
+  "sympy_trimmed_geometry": {
+    "discriminant_exact_rational": "93/400",
+    "discriminant_float": 0.2325,
+    "seam_x": [
+      -0.7,
+      0.7
+    ],
+    "seam_y": [
+      -0.4821825380496477,
+      0.4821825380496477
+    ],
+    "seam_residual": 0.0,
+    "area_closed_form": 2.07324466438216,
+    "area_sympy_integral": 2.07324466438216,
+    "area_formula_diff": 0.0,
+    "volume_exact": 2.4878935972585916,
+    "volume_full_untrimmed_cyl": 2.723760830662351,
+    "volume_64gon_clipped": 2.4851748389618047,
+    "volume_64gon_sagitta_loss": 0.002718758296786916,
+    "infinity_contract_lim_oo": "0",
+    "infinity_contract_1_over_0_is_zoo": true
+  },
+  "status": "PASS",
+  "sha256": "62990e3dafa3fdd4302f5532da5e10a398e0e3dba4382949db4b2269573f80e4"
+}
