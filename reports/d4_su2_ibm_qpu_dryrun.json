@@ -1,0 +1,36 @@
+{
+  "mode": "dry-run",
+  "auth_source": "file:~/.qiskit/qiskit-ibm.json",
+  "backend_name": "ibm_kingston",
+  "pending_jobs": 1,
+  "g": 1.0,
+  "exact_gap": 2.196854882052034,
+  "n_points": 24,
+  "t_max": 11.5,
+  "shots_per_pub": 2048,
+  "total_pubs": 48,
+  "total_shots": 98304,
+  "max_phys_cz": 3,
+  "max_mirr_cz": 6,
+  "max_phys_2q_depth": 4,
+  "max_mirr_2q_depth": 8,
+  "sample_phys_cz": [
+    0,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "sample_mirr_cz": [
+    0,
+    6,
+    6,
+    6,
+    6,
+    6
+  ],
+  "estimated_qpu_sec": 30.6,
+  "qpu_seconds_spent": 0.0,
+  "sha256": "8533085194e213f29d07d631d8380e7a7abee815719e9ff44f113a29863183c9"
+}

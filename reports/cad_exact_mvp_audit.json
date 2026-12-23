@@ -1,0 +1,111 @@
+{
+  "probe_id": "cad_exact_mvp_audit",
+  "author": "Qamar Munawer",
+  "date": "2026-12-23",
+  "epistemic_tier": "Tier 1A (0-RNG FP64 + exact SymPy multi-primitive CAD MVP)",
+  "rng_calls": 0,
+  "worst_case_raw_mesh_residual": 1.5265566588595902e-16,
+  "per_patch_max_residual": {
+    "top_cap_plane": 0.0,
+    "bottom_cap_plane": 0.0,
+    "cylinder_wall": 1.1102230246251565e-16,
+    "top_fillet_torus": 1.5265566588595902e-16
+  },
+  "euler_char_closed_solid": 2,
+  "non_manifold_edges": 0,
+  "ldlt_pivots": {
+    "interior_plane_rank1": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "crease_edge_rank2": [
+      0.471191,
+      0.010994,
+      0.5
+    ],
+    "corner_vertex_rank3": [
+      0.333333,
+      0.333333,
+      0.333333
+    ]
+  },
+  "blind_mdl_classification": {
+    "top_cap_plane": {
+      "winner": "plane",
+      "mdl_scores": {
+        "plane": -7941.962,
+        "cylinder": -545.451,
+        "torus_fillet": -605.62
+      },
+      "mses": {
+        "plane": 3.993608332681372e-30,
+        "cylinder": 0.05090435101283671,
+        "torus_fillet": 0.03620473628180045
+      },
+      "r_fillet_est": 0.367263
+    },
+    "bottom_cap_plane": {
+      "winner": "plane",
+      "mdl_scores": {
+        "plane": -7941.962,
+        "cylinder": -478.784,
+        "torus_fillet": -1018.699
+      },
+      "mses": {
+        "plane": 3.993608332681372e-30,
+        "cylinder": 0.07203679975444437,
+        "torus_fillet": 0.004211140706427342
+      },
+      "r_fillet_est": 1.14126
+    },
+    "cylinder_wall": {
+      "winner": "cylinder",
+      "mdl_scores": {
+        "plane": -1021.974,
+        "cylinder": -19863.466,
+        "torus_fillet": -1070.204
+      },
+      "mses": {
+        "plane": 0.11444074074074076,
+        "cylinder": 2.2238071091191285e-31,
+        "torus_fillet": 0.0995829758403028
+      },
+      "r_fillet_est": 0.566443
+    },
+    "top_fillet_torus": {
+      "winner": "torus_fillet",
+      "mdl_scores": {
+        "plane": -2473.294,
+        "cylinder": -2461.168,
+        "torus_fillet": -15879.764
+      },
+      "mses": {
+        "plane": 0.001522562643477235,
+        "cylinder": 0.0015234551533747573,
+        "torus_fillet": 3.254019135204267e-33
+      },
+      "r_fillet_est": 0.12
+    }
+  },
+  "so3_orth_err": 2.9486149327106574e-17,
+  "seam_loop_holonomy_err": 2.9486149327106574e-17,
+  "sympy_exact_intersections": {
+    "cyl_cap_seam_identity": "0",
+    "box_x1_cyl_discriminant": "-111/400",
+    "narrow_box_x070_cyl_y_hits": [
+      "-sqrt(93)/20",
+      "sqrt(93)/20"
+    ],
+    "narrow_box_cut_residual": 0.0,
+    "infinity_contract_lim_oo": "0",
+    "infinity_contract_1_over_0_is_zoo": true,
+    "volume_exact_cyl": 2.723760830662351,
+    "volume_exact_fillet_cut": 0.015983760585413866,
+    "volume_exact_filleted": 2.707777070076937,
+    "volume_64gon_approx": 2.703403780717915,
+    "volume_64gon_sagitta_loss": 0.004373289359021815
+  },
+  "status": "PASS",
+  "sha256": "4cf682f084cf0643524cd6881650f5ecbcb01b3f493c44702e377e6b85eeb9c7"
+}
