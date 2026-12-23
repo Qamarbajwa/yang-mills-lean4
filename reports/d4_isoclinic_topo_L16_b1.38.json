@@ -1,0 +1,85 @@
+{
+  "probe_id": "d4_16plane_isoclinic_q_d4_and_0mp",
+  "author": "Qamar Munawer",
+  "date": "2026-12-23",
+  "epistemic_tier": "Tier 1A (BPST deterministic validation) + Lattice MC (Q_D4 heatbath flow; Tier 2 continuum mass gap strictly OPEN)",
+  "L": 16,
+  "gauge_diff": 0.0,
+  "bpst_validation": [
+    {
+      "rho": 2.5,
+      "inner_q_over_cont": 0.81292,
+      "inner_q_over_cont_log": 0.8164,
+      "inner_bog_ratio": 0.994315,
+      "center_bog_ratio": 0.998791,
+      "sd_asd_asym": 0.0
+    },
+    {
+      "rho": 3.5,
+      "inner_q_over_cont": 0.875048,
+      "inner_q_over_cont_log": 0.87652,
+      "inner_bog_ratio": 0.998607,
+      "center_bog_ratio": 0.999866,
+      "sd_asd_asym": 0.0
+    },
+    {
+      "rho": 4.5,
+      "inner_q_over_cont": 0.90777,
+      "inner_q_over_cont_log": 0.908544,
+      "inner_bog_ratio": 0.9996,
+      "center_bog_ratio": 0.999977,
+      "sd_asd_asym": 0.0
+    }
+  ],
+  "topo_mc": {
+    "beta": 1.38,
+    "L": 16,
+    "cfgs": 24,
+    "flow_tmax": 1.6,
+    "flow_dt": 0.04,
+    "elapsed_s": 63.02,
+    "Q_mean": 0.33277,
+    "Q_std": 3.62371,
+    "Q_log_std": 3.67556,
+    "Q_samples": [
+      0.6798,
+      -4.7434,
+      -5.4814,
+      -0.5372,
+      3.7112,
+      -1.5256,
+      1.7298,
+      -3.6155,
+      2.811,
+      -1.4574,
+      2.1674,
+      0.8604
+    ],
+    "Q_log_samples": [
+      0.7274,
+      -4.7772,
+      -5.5923,
+      -0.572,
+      3.7614,
+      -1.5595,
+      1.645,
+      -3.6232,
+      2.8306,
+      -1.4898,
+      2.2648,
+      0.8867
+    ],
+    "chi_top": 0.00020205713357662758,
+    "chi_top_log": 0.00020795276571203988,
+    "E_flow_end_mean": 0.123147,
+    "C_0mp_dt0_4": [
+      0.29291132,
+      0.22691999,
+      0.11707493,
+      0.04759726,
+      0.01081582
+    ],
+    "m_0mp_eff_01": 0.26514
+  },
+  "sha256": "9662d6d5199dba6587131bed48e94f08ee10eb2502bdeb280cc1611a2c2f5cae"
+}

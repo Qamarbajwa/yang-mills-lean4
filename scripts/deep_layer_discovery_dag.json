@@ -975,6 +975,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF152SO4HodgeSplitAndCayleyKleinBridge.lean (.olean + VerifyNoTraps v2.1: 7758 total | 1560 Core | 70 Bridge | 688 B | 5440 C, 0 sorryAx, 70/70 pytests) + probe_693 (sha256=30113da510b2264e...) + d4_su2_ibm_qpu stage0 (sha256=62187a1b876c7b37...)",
       "completed_utc": "2026-12-23T00:35:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-70",
+      "layer": 4,
+      "title": "Milestone F153 (Tier A-Bridge): D4 16-Plane Equilateral Tight Frame (B16^T B16 = 8 I6), 48-Pair Isoclinic Topological Identity & Discrete Bogomol'nyi Bound",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF153D4SixteenPlaneTightFrameAndBogomolnyiBridge.lean (.olean + VerifyNoTraps v2.1: 7763 total | 1560 Core | 75 Bridge | 688 B | 5440 C, 0 sorryAx, 4852 jobs) + D4YangMillsGap.lean (exit 0) + reports/d4_isoclinic_topo_L16_b1.38.json (sha256=9662d6d5199dba65..., BPST center q/s_bog=0.999977, gauge_diff=0.0)",
+      "completed_utc": "2026-12-23T16:30:00+00:00"
     }
   ],
   "synthesis_bridges": [
