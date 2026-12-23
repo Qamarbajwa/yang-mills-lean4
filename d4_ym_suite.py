@@ -207,6 +207,7 @@ def build_d4_geometry(L, device):
 
     return dict(
         L=L, half_L=half_L, N=N, slice_n=N // L, idx_all=idx_all,
+        dirs=D4_DX,
         nb_fwd=nb_fwd, nb_bwd=nb_bwd, spatial_staples=spatial_staples,
         tbl_dev=torch.tensor(tri_tbl, device=device, dtype=torch.int32).contiguous(),
         dx_dev=torch.tensor(D4_DX, device=device, dtype=torch.int32).contiguous(),
@@ -782,6 +783,449 @@ def run_topo_and_bpst(args):
     print(f"Saved report: {rep_path} | sha256={report['sha256'][:16]}...")
 
 
+# ==============================================================================
+# MULTI-STREAM Q_D4 (Z_Q, tau_int, t0/2t0) + 3D SPATIAL-APE NEGATIVE-TAIL 0-+
+# ==============================================================================
+import hashlib as _hashlib
+import numpy as _np
+
+# Exact calibrated c=0.15 anchors verified from d4_fixed_L16_b{1.38,1.42,1.46}_c1000.json (dt=1->2)
+D4_CALIBRATED_ANCHORS = {
+    "1.38": {"t0_15": 0.694027, "s8t0_15": 2.356314, "m0pp_12": 1.355411},
+    "1.42": {"t0_15": 1.364685, "s8t0_15": 3.304161, "m0pp_12": 1.046462},
+    "1.46": {"t0_15": 2.657962, "s8t0_15": 4.611257, "m0pp_12": 0.864445},
+}
+
+
+def build_spatial_fcc_staples(link_dirs, time_axis=0):
+    """Derives the 6 purely spatial D4 links (dt=0) and their 4 purely spatial FCC staples."""
+    dir_map = {}
+    spatial_ids = []
+    for idx, v in enumerate(link_dirs):
+        vt = tuple(int(c) for c in v)
+        dir_map[vt] = (idx, +1)
+        dir_map[tuple(-c for c in vt)] = (idx, -1)
+        if vt[time_axis] == 0:
+            spatial_ids.append(idx)
+    if len(spatial_ids) != 6:
+        raise ValueError(f"Expected 6 spatial links, found {len(spatial_ids)}")
+    staples = {}
+    for d in spatial_ids:
+        vd = tuple(int(c) for c in link_dirs[d])
+        st = []
+        for d1 in spatial_ids:
+            for s1 in (+1, -1):
+                u = tuple(s1 * int(c) for c in link_dirs[d1])
+                w = tuple(vd[k] - u[k] for k in range(4))
+                if w in dir_map and w[time_axis] == 0:
+                    d2, s2 = dir_map[w]
+                    st.append((d1, s1, d2, s2))
+        if len(st) != 4:
+            raise ValueError(f"Expected 4 spatial FCC staples for d={d}, found {len(st)}")
+        staples[d] = st
+    return spatial_ids, staples
+
+
+def ape_smear_spatial_3d_step(U, nb_fwd, nb_bwd, sp_ids, sp_staples, alpha_ape=0.50):
+    """One strictly time-local (dt=0) 3D spatial-only FCC APE step on d=6..11."""
+    U_nxt = U.clone()
+    for d in sp_ids:
+        staple_sum = torch.zeros_like(U[d])
+        for d1, s1, d2, s2 in sp_staples[d]:
+            if s1 == 1:
+                L1 = U[d1]
+                x1 = nb_fwd[d1]
+            else:
+                x1 = nb_bwd[d1]
+                L1 = qconj(U[d1, x1])
+            if s2 == 1:
+                L2 = U[d2, x1]
+            else:
+                L2 = qconj(U[d2, nb_bwd[d2][x1]])
+            staple_sum = staple_sum + qmul(L1, L2)
+        U_nxt[d] = qnorm((1.0 - alpha_ape) * U[d] + (alpha_ape / 4.0) * staple_sum)
+    return U_nxt
+
+
+def tau_int_madras_sokal_multistream(streams, c_win=5.0):
+    """Wolff / Madras-Sokal automatic-windowed tau_int pooled across S independent chains."""
+    arr = _np.asarray(streams, dtype=_np.float64)
+    S, M = arr.shape
+    N_tot = S * M
+    d = arr - float(arr.mean())
+    gamma0 = float(_np.mean(d * d))
+    if gamma0 <= 1e-30 or M < 4:
+        return {"tau_int": 0.5, "tau_int_err": 0.0, "window_W": 0, "lag1_r": 0.0, "n_eff": float(N_tot)}
+    max_lag = M // 2
+    gammas = [gamma0]
+    for lag in range(1, max_lag + 1):
+        gammas.append(float(_np.mean(d[:, :-lag] * d[:, lag:])))
+    tau = 0.5
+    W_sel = max_lag
+    for W in range(1, max_lag + 1):
+        tau += gammas[W] / gamma0
+        if tau < 0.5:
+            tau = 0.5
+        if W >= c_win * tau:
+            W_sel = W
+            break
+    tau_err = tau * math.sqrt(2.0 * (2 * W_sel + 1) / max(1, N_tot))
+    return {
+        "tau_int": float(tau), "tau_int_err": float(tau_err),
+        "window_W": int(W_sel), "lag1_r": float(gammas[1] / gamma0),
+        "n_eff": float(N_tot / (2.0 * tau)),
+    }
+
+
+def fit_zq_optimal(Q_flat, z_min=0.75, z_max=1.05, grid_n=3001):
+    """Minimizes mean (Q/Z - round(Q/Z))^2 to find finite-spacing renormalization Z_Q."""
+    q = _np.asarray(Q_flat, dtype=_np.float64).ravel()
+    zs = _np.linspace(z_min, z_max, grid_n)
+    frac = (q[None, :] / zs[:, None]) - _np.round(q[None, :] / zs[:, None])
+    z_best = float(zs[int(_np.argmin(_np.mean(frac * frac, axis=1)))])
+    q_ren = q / z_best
+    return {
+        "Z_Q": z_best,
+        "mean_abs_frac_raw": float(_np.mean(_np.abs(q - _np.round(q)))),
+        "mean_abs_frac_ren": float(_np.mean(_np.abs(q_ren - _np.round(q_ren)))),
+    }
+
+
+def make_stream_respecting_blocks(streams, blocks_per_stream):
+    """Partitions [S, M, ...] into [B, block_len, ...] without crossing stream boundaries."""
+    S, M = streams.shape[0], streams.shape[1]
+    bps = max(1, min(blocks_per_stream, M))
+    b_len = M // bps
+    return streams[:, : bps * b_len].reshape(S * bps, b_len, *streams.shape[2:])
+
+
+def jackknife_mean_err(jk_vals):
+    v = _np.asarray(jk_vals, dtype=_np.float64)
+    v = v[_np.isfinite(v)]
+    B = len(v)
+    if B < 2:
+        return (float(v[0]) if B == 1 else float("nan")), float("nan")
+    m = float(_np.mean(v))
+    return m, math.sqrt((B - 1.0) / B * float(_np.sum((v - m) ** 2)))
+
+
+def _solve_cosh_meff_neg(y0, y1, dt, T):
+    """Inverts cosh(m*(dt+1-T/2)) / cosh(m*(dt-T/2)) = y1 / y0 via bisection."""
+    if not (y0 > 0.0 and y1 > 0.0 and y1 < y0):
+        return float("nan")
+    target = y1 / y0
+    def f(m):
+        return math.cosh(m * (dt + 1 - 0.5 * T)) / math.cosh(m * (dt - 0.5 * T)) - target
+    lo, hi = 1e-6, 12.0
+    if f(lo) * f(hi) > 0.0:
+        return -math.log(target)
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        if f(lo) * f(mid) <= 0.0:
+            hi = mid
+        else:
+            lo = mid
+    return 0.5 * (lo + hi)
+
+
+def analyze_topological_streams(Q_streams, L, t0_15, m0pp_ref, blocks_per_stream=5):
+    V_z4 = float(L ** 4)
+    Q_flat = Q_streams.ravel()
+    tau_info = tau_int_madras_sokal_multistream(Q_streams)
+    zq_full = fit_zq_optimal(Q_flat)
+    blocks = make_stream_respecting_blocks(Q_streams, blocks_per_stream)
+    B = blocks.shape[0]
+    jk = {k: [] for k in (
+        "zq", "qmean", "chi_raw", "chi_ren", "chi_int",
+        "t02_raw", "t02_ren", "t02_int", "rat_raw", "rat_ren", "rat_int",
+    )}
+    for b_skip in range(B):
+        q_jk = _np.delete(blocks, b_skip, axis=0).ravel()
+        z_j = fit_zq_optimal(q_jk, grid_n=601)["Z_Q"]
+        q_ren = q_jk / z_j
+        q_int = _np.round(q_ren)
+        c_raw = float(_np.mean(q_jk * q_jk)) / V_z4
+        c_ren = float(_np.mean(q_ren * q_ren)) / V_z4
+        c_int = float(_np.mean(q_int * q_int)) / V_z4
+        jk["zq"].append(z_j)
+        jk["qmean"].append(float(_np.mean(q_jk)))
+        for tag, c_val in (("raw", c_raw), ("ren", c_ren), ("int", c_int)):
+            jk[f"chi_{tag}"].append(c_val)
+            jk[f"t02_{tag}"].append((t0_15 ** 2) * c_val)
+            jk[f"rat_{tag}"].append((c_val ** 0.25) / m0pp_ref)
+
+    def pack(key):
+        m, e = jackknife_mean_err(_np.asarray(jk[key]))
+        return {"val": m, "err": e}
+
+    q_int_all = _np.round(Q_flat / zq_full["Z_Q"]).astype(int)
+    vals_h, cnts_h = _np.unique(q_int_all, return_counts=True)
+    return {
+        "n_streams": int(Q_streams.shape[0]), "cfgs_per_stream": int(Q_streams.shape[1]),
+        "total_cfgs": int(Q_streams.size), "n_blocks": int(B), "block_len": int(blocks.shape[1]),
+        "Q_mean": pack("qmean"), "Q_rms": float(_np.sqrt(_np.mean(Q_flat * Q_flat))),
+        "tau_int": tau_info,
+        "Z_Q": {**zq_full, "err": jackknife_mean_err(_np.asarray(jk["zq"]))[1]},
+        "chi_top_raw": pack("chi_raw"), "chi_top_ren": pack("chi_ren"), "chi_top_int": pack("chi_int"),
+        "t02_chi_raw": pack("t02_raw"), "t02_chi_ren": pack("t02_ren"), "t02_chi_int": pack("t02_int"),
+        "chi14_over_m0pp_raw": pack("rat_raw"), "chi14_over_m0pp_ren": pack("rat_ren"), "chi14_over_m0pp_int": pack("rat_int"),
+        "integer_sector_hist": {str(int(k)): int(v) for k, v in zip(vals_h, cnts_h)},
+    }
+
+
+def analyze_pseudoscalar_neg_tail(q_slices_streams, ape_levels, blocks_per_stream=5, max_dt=6, gevp_lock_dt=2):
+    """Extracts reflection-odd negative-tail C_0-+(dt) and m_eff(dt->dt+1) across APE_sp."""
+    S, M, K_ape, T = q_slices_streams.shape
+    C_all = _np.zeros((S, M, K_ape, K_ape, max_dt + 1), dtype=_np.float64)
+    for dt in range(max_dt + 1):
+        rolled = _np.roll(q_slices_streams, shift=-dt, axis=-1)
+        c_fwd = _np.einsum("smit,smjt->smij", q_slices_streams, rolled) / float(T)
+        C_all[..., dt] = 0.5 * (c_fwd + _np.swapaxes(c_fwd, -1, -2))
+    blocks = make_stream_respecting_blocks(C_all, blocks_per_stream)
+    B = blocks.shape[0]
+    block_means = blocks.mean(axis=1)
+    full_sum = block_means.sum(axis=0)
+    per_level = {}
+    for k_i, lv in enumerate(ape_levels):
+        rows = []
+        for dt in range(max_dt + 1):
+            jk_c = _np.array([(full_sum[k_i, k_i, dt] - block_means[b, k_i, k_i, dt]) / (B - 1) for b in range(B)])
+            c_val, c_err = jackknife_mean_err(jk_c)
+            m_val, m_err = float("nan"), float("nan")
+            if dt < max_dt:
+                jk_m = [
+                    _solve_cosh_meff_neg(
+                        -(full_sum[k_i, k_i, dt] - block_means[b, k_i, k_i, dt]) / (B - 1),
+                        -(full_sum[k_i, k_i, dt + 1] - block_means[b, k_i, k_i, dt + 1]) / (B - 1),
+                        dt, T,
+                    )
+                    for b in range(B)
+                ]
+                m_val, m_err = jackknife_mean_err(_np.asarray(jk_m))
+            rows.append({
+                "dt": dt, "C": c_val, "C_err": c_err,
+                "neg_SNR": (-c_val / c_err) if (dt > 0 and _np.isfinite(c_err) and c_err > 1e-12) else 0.0,
+                "m_eff_neg": m_val, "m_eff_neg_err": m_err,
+            })
+        per_level[f"APE_{lv}"] = rows
+
+    jk_proj = _np.full((B, max_dt + 1), _np.nan, dtype=_np.float64)
+    jk_meff_proj = _np.full((B, max_dt), _np.nan, dtype=_np.float64)
+    for b in range(B):
+        C_j = (full_sum - block_means[b]) / (B - 1)
+        C0 = 0.5 * (C_j[:, :, 0] + C_j[:, :, 0].T)
+        evals0, evecs0 = _np.linalg.eigh(C0)
+        if _np.min(evals0) <= 1e-12:
+            continue
+        isq = (evecs0 / _np.sqrt(evals0)) @ evecs0.T
+        M_tmp = isq @ (-C_j[:, :, gevp_lock_dt]) @ isq
+        M_lock = 0.5 * (M_tmp + M_tmp.T)
+        _, uvecs = _np.linalg.eigh(M_lock)
+        v0 = isq @ uvecs[:, -1]
+        norm0 = float(v0 @ C0 @ v0)
+        if norm0 > 0.0:
+            v0 = v0 / math.sqrt(norm0)
+        for dt in range(max_dt + 1):
+            jk_proj[b, dt] = float(-(v0 @ C_j[:, :, dt] @ v0))
+        for dt in range(max_dt):
+            jk_meff_proj[b, dt] = _solve_cosh_meff_neg(jk_proj[b, dt], jk_proj[b, dt + 1], dt, T)
+
+    proj_rows = []
+    for dt in range(max_dt + 1):
+        yv, ye = jackknife_mean_err(jk_proj[:, dt])
+        mv, me = jackknife_mean_err(jk_meff_proj[:, dt]) if dt < max_dt else (float("nan"), float("nan"))
+        proj_rows.append({
+            "dt": dt, "neg_C_proj": yv, "neg_C_proj_err": ye,
+            "neg_SNR": (yv / ye) if (dt > 0 and _np.isfinite(ye) and ye > 1e-12) else 0.0,
+            "m_eff_neg": mv, "m_eff_neg_err": me,
+        })
+    return {
+        "ape_levels": [int(x) for x in ape_levels], "gevp_lock_dt": int(gevp_lock_dt),
+        "per_level": per_level, "fixed_eigvec_neg_proj": proj_rows,
+    }
+
+
+def run_multistream_cli(args):
+    """CLI runner for multi-stream Q_D4 (t0, 2t0) + 3D spatial-only FCC APE negative-tail 0-+."""
+    device = torch.device("cuda")
+    L = args.L
+    beta = args.beta
+    b_key = f"{beta:.2f}"
+    anchor = D4_CALIBRATED_ANCHORS.get(b_key, {"t0_15": 1.364685, "s8t0_15": 3.304161, "m0pp_12": 1.046462})
+    t0_target = float(anchor["t0_15"])
+    step_t0 = max(1, int(round(t0_target / args.flow_dt)))
+    step_2t0 = max(step_t0 + 1, int(round((2.0 * t0_target) / args.flow_dt)))
+
+    nvcuda, fn_st, fn_or = load_nvrtc_kernels(device)
+    g = build_d4_geometry(L, device)
+    plane_tris, _ = build_d4_hexagon_clover(L, device)
+    sp_ids, sp_staples = build_spatial_fcc_staples(g["dirs"], time_axis=0)
+    N = g["N"]
+    grid_x = (N + 255) // 256
+    v_buf = torch.empty((N, 4), device=device, dtype=torch.float32)
+    p_tbl = ctypes.c_void_p(g["tbl_dev"].data_ptr())
+    p_dx = ctypes.c_void_p(g["dx_dev"].data_ptr())
+    c_L, c_hL, c_N = ctypes.c_int(L), ctypes.c_int(g["half_L"]), ctypes.c_int(N)
+
+    def launch_staple(U_field, d):
+        stream = ctypes.c_void_p(torch.cuda.current_stream().cuda_stream)
+        p_u, p_v = ctypes.c_void_p(U_field.data_ptr()), ctypes.c_void_p(v_buf.data_ptr())
+        c_d = ctypes.c_int(d)
+        ak = (ctypes.c_void_p * 8)(*[ctypes.cast(ctypes.byref(x), ctypes.c_void_p) for x in (p_u, p_v, p_tbl, p_dx, c_d, c_L, c_hL, c_N)])
+        assert nvcuda.cuLaunchKernel(fn_st, grid_x, 1, 1, 256, 1, 1, 0, stream, ak, None) == 0
+
+    def heatbath_fused(U, b):
+        for d in range(12):
+            launch_staple(U, d)
+            k = v_buf.square().sum(dim=-1).sqrt()
+            vh = v_buf / k.clamp_min(1e-12).unsqueeze(-1)
+            a0 = sample_a0_exact(b * k)
+            vec = torch.randn((N, 3), device=device)
+            vec = vec / vec.square().sum(dim=-1, keepdim=True).sqrt().clamp_min(1e-12)
+            r = torch.cat([a0.unsqueeze(-1), vec * (1.0 - a0 * a0).clamp_min(0.0).sqrt().unsqueeze(-1)], dim=-1)
+            U[d] = qnorm(qmul(r, vh))
+
+    def overrelax_fused(U):
+        stream = ctypes.c_void_p(torch.cuda.current_stream().cuda_stream)
+        p_u = ctypes.c_void_p(U.data_ptr())
+        for d in range(12):
+            c_d = ctypes.c_int(d)
+            ak = (ctypes.c_void_p * 7)(*[ctypes.cast(ctypes.byref(x), ctypes.c_void_p) for x in (p_u, p_tbl, p_dx, c_d, c_L, c_hL, c_N)])
+            assert nvcuda.cuLaunchKernel(fn_or, grid_x, 1, 1, 256, 1, 1, 0, stream, ak, None) == 0
+
+    def flow_force(W):
+        Z = torch.empty((12, N, 3), device=device, dtype=torch.float32)
+        for d in range(12):
+            launch_staple(W, d)
+            W_tri = qmul(W[d], qconj(v_buf))
+            Z[d] = -1.5 * W_tri[:, 1:]
+        return Z
+
+    def rk3_step(W, dt):
+        Z0 = flow_force(W)
+        W = qexp_mul((0.25 * dt) * Z0, W)
+        Z1 = flow_force(W)
+        W = qexp_mul(((8.0 / 9.0) * dt) * Z1 - ((17.0 / 36.0) * dt) * Z0, W)
+        Z2 = flow_force(W)
+        W = qexp_mul(((3.0 / 4.0) * dt) * Z2 - ((8.0 / 9.0) * dt) * Z1 + ((17.0 / 36.0) * dt) * Z0, W)
+        return W
+
+    ape_sorted = sorted(int(x) for x in args.ape_sp.split(",") if x.strip())
+    S, M = args.streams, args.cfgs_per_stream
+    Q_t0_log = _np.zeros((S, M), dtype=_np.float64)
+    Q_t0_sin = _np.zeros((S, M), dtype=_np.float64)
+    Q_2t0_log = _np.zeros((S, M), dtype=_np.float64)
+    Q_2t0_sin = _np.zeros((S, M), dtype=_np.float64)
+    q_slices_ape = _np.zeros((S, M, len(ape_sorted), L), dtype=_np.float64)
+
+    t_start = time.perf_counter()
+    print(
+        f"=== MULTI-STREAM D4 Q_D4 + 0-+ | beta={b_key} L={L} ({N:,} sites) | "
+        f"{S}x{M}={S*M} cfgs | sep={args.sep} | step_t0={step_t0} ({step_t0*args.flow_dt:.2f}) | "
+        f"step_2t0={step_2t0} ({step_2t0*args.flow_dt:.2f}) | APE_sp={ape_sorted} ===",
+        flush=True,
+    )
+    for s in range(S):
+        torch.manual_seed(args.seed + 1009 * s)
+        U = qnorm(torch.randn((12, N, 4), device=device, dtype=torch.float32)).contiguous()
+        for _ in range(args.therm):
+            heatbath_fused(U, beta)
+            for _ in range(4):
+                overrelax_fused(U)
+        for m in range(M):
+            for _ in range(args.sep):
+                heatbath_fused(U, beta)
+                for _ in range(4):
+                    overrelax_fused(U)
+            # Branch A: Matched Wilson flow to t0 and 2*t0 in one pass
+            W = U.clone().contiguous()
+            for step in range(1, step_2t0 + 1):
+                W = rk3_step(W, args.flow_dt)
+                if step == step_t0:
+                    ql, _ = measure_q_d4_field(W, g, plane_tris, use_log=True)
+                    qs, _ = measure_q_d4_field(W, g, plane_tris, use_log=False)
+                    Q_t0_log[s, m] = float(ql.sum().item())
+                    Q_t0_sin[s, m] = float(qs.sum().item())
+                elif step == step_2t0:
+                    ql, _ = measure_q_d4_field(W, g, plane_tris, use_log=True)
+                    qs, _ = measure_q_d4_field(W, g, plane_tris, use_log=False)
+                    Q_2t0_log[s, m] = float(ql.sum().item())
+                    Q_2t0_sin[s, m] = float(qs.sum().item())
+            # Branch B: Strictly time-local 3D spatial-only FCC APE (use_log=False avoids pi branch cut)
+            U_sp = U.clone()
+            cur_ape = 0
+            for k_i, target_ape in enumerate(ape_sorted):
+                for _ in range(target_ape - cur_ape):
+                    U_sp = ape_smear_spatial_3d_step(U_sp, g["nb_fwd"], g["nb_bwd"], sp_ids, sp_staples, alpha_ape=args.ape_alpha)
+                cur_ape = target_ape
+                qs_sp, _ = measure_q_d4_field(U_sp, g, plane_tris, use_log=False)
+                q_slices_ape[s, m, k_i] = qs_sp.view(L, g["slice_n"]).sum(dim=1).cpu().numpy()
+        print(
+            f"  [Stream {s+1}/{S}] beta={b_key} | Q(2t0) mean={Q_2t0_log[s].mean():+.2f}, "
+            f"rms={_np.sqrt(_np.mean(Q_2t0_log[s]**2)):.2f} | elapsed={time.perf_counter()-t_start:.1f}s",
+            flush=True,
+        )
+    torch.cuda.synchronize()
+    elapsed = time.perf_counter() - t_start
+
+    res_t0 = analyze_topological_streams(Q_t0_log, L, t0_target, anchor["m0pp_12"], args.blocks_per_stream)
+    res_2t0 = analyze_topological_streams(Q_2t0_log, L, t0_target, anchor["m0pp_12"], args.blocks_per_stream)
+    res_0mp = analyze_pseudoscalar_neg_tail(q_slices_ape, ape_sorted, blocks_per_stream=args.blocks_per_stream, max_dt=6, gevp_lock_dt=args.gevp_lock_dt)
+
+    report = {
+        "probe_id": f"d4_multistream_topo_0mp_L{L}_b{b_key}_s{S}x{M}",
+        "author": "Qamar Munawer",
+        "date": "2026-12-23",
+        "epistemic_tier": "Lattice MC (multi-stream D4 SU(2) Q_D4 + 3D spatial-APE 0-+; Tier 2 continuum mass gap strictly OPEN)",
+        "meta": {
+            "beta_tri": beta, "L": L, "N_sites": N, "V_Z4": L ** 4,
+            "n_streams": S, "cfgs_per_stream": M, "total_cfgs": S * M,
+            "therm": args.therm, "sep": args.sep, "or_per_hb": 4, "flow_dt": args.flow_dt,
+            "t_t0": round(step_t0 * args.flow_dt, 4), "t_2t0": round(step_2t0 * args.flow_dt, 4),
+            "anchor_c015": anchor, "ape_sp_levels": ape_sorted, "ape_alpha": args.ape_alpha,
+            "elapsed_sec": round(elapsed, 2), "peak_vram_mb": round(torch.cuda.max_memory_allocated() / 1e6, 2),
+        },
+        "Q_at_t0_log": res_t0,
+        "Q_at_2t0_log": res_2t0,
+        "Q_raw_series": {
+            "t0_log": Q_t0_log.tolist(), "t0_sin": Q_t0_sin.tolist(),
+            "2t0_log": Q_2t0_log.tolist(), "2t0_sin": Q_2t0_sin.tolist(),
+        },
+        "pseudoscalar_0mp_neg_tail": res_0mp,
+    }
+    raw = json.dumps(report, sort_keys=True).encode("utf-8")
+    report["sha256"] = _hashlib.sha256(raw).hexdigest()
+    rep_dir = Path(__file__).resolve().parent / "reports"
+    rep_dir.mkdir(parents=True, exist_ok=True)
+    out_path = rep_dir / f"d4_multistream_topo_0mp_L{L}_b{b_key}_s{S}x{M}.json"
+    out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+
+    print(f"\n=== SUMMARY (beta={b_key}, {S}x{M}={S*M} cfgs, {elapsed:.1f}s, VRAM={report['meta']['peak_vram_mb']:.1f} MB) ===")
+    for lbl, r in ((f"t=t0 ({step_t0*args.flow_dt:.2f})", res_t0), (f"t=2t0 ({step_2t0*args.flow_dt:.2f})", res_2t0)):
+        print(
+            f"  {lbl:<14} | <Q>={r['Q_mean']['val']:+.2f}+/-{r['Q_mean']['err']:.2f} | "
+            f"tau_int={r['tau_int']['tau_int']:.2f}+/-{r['tau_int']['tau_int_err']:.2f} (W={r['tau_int']['window_W']}) | "
+            f"Z_Q={r['Z_Q']['Z_Q']:.4f}+/-{r['Z_Q']['err']:.4f} (frac {r['Z_Q']['mean_abs_frac_raw']:.3f}->{r['Z_Q']['mean_abs_frac_ren']:.3f})"
+        )
+        print(
+            f"    t0^2*chi_top : raw={r['t02_chi_raw']['val']:.3e}+/-{r['t02_chi_raw']['err']:.1e} | "
+            f"ren={r['t02_chi_ren']['val']:.3e}+/-{r['t02_chi_ren']['err']:.1e} | "
+            f"int={r['t02_chi_int']['val']:.3e}+/-{r['t02_chi_int']['err']:.1e}"
+        )
+        print(
+            f"    chi^(1/4)/m  : raw={r['chi14_over_m0pp_raw']['val']:.4f}+/-{r['chi14_over_m0pp_raw']['err']:.4f} | "
+            f"ren={r['chi14_over_m0pp_ren']['val']:.4f}+/-{r['chi14_over_m0pp_ren']['err']:.4f} | "
+            f"int={r['chi14_over_m0pp_int']['val']:.4f}+/-{r['chi14_over_m0pp_int']['err']:.4f}"
+        )
+    print(f"  0-+ Fixed-Eigvec Negative Tail (APE_sp={ape_sorted}, locked dt={args.gevp_lock_dt}):")
+    for row in res_0mp["fixed_eigvec_neg_proj"]:
+        print(
+            f"    dt={row['dt']}: -C_proj={row['neg_C_proj']:+.5f} +/- {row['neg_C_proj_err']:.5f} "
+            f"(SNR={row['neg_SNR']:5.1f}s) | m_0-+={row['m_eff_neg']:.4f} +/- {row['m_eff_neg_err']:.4f}"
+        )
+    print(f"  Saved report -> {out_path} | sha256={report['sha256'][:16]}...\n", flush=True)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description="Fixed-EV NVRTC D4 SU(2) GEVP + Gradient Flow + Q_D4/0-+ Suite")
     p.add_argument("--L", type=int, default=16)
@@ -796,8 +1240,18 @@ if __name__ == "__main__":
     p.add_argument("--bpst-test", action="store_true", help="Run deterministic D4 BPST instanton Q_D4 validation")
     p.add_argument("--topo-flow", action="store_true", help="Run GPU Wilson-flowed Q_D4(t), chi_top & 0-+ correlator")
     p.add_argument("--topo-cfgs", type=int, default=24)
+    p.add_argument("--multistream-topo", action="store_true", help="Run multi-stream Q_D4 (t0, 2t0) + 3D spatial APE 0-+ sweep")
+    p.add_argument("--streams", type=int, default=4, help="Independent Markov streams S")
+    p.add_argument("--cfgs-per-stream", type=int, default=50, help="Saved configs per stream M")
+    p.add_argument("--sep", type=int, default=12, help="HB+OR cycles between saved configs")
+    p.add_argument("--ape-sp", type=str, default="2,4,8", help="Comma-separated 3D spatial-only FCC APE levels")
+    p.add_argument("--ape-alpha", type=float, default=0.50, help="3D spatial APE smearing weight")
+    p.add_argument("--blocks-per-stream", type=int, default=5, help="Jackknife blocks per stream")
+    p.add_argument("--gevp-lock-dt", type=int, default=2, help="Time slice to lock 3x3 negative-tail 0-+ eigenvector")
     args = p.parse_args()
-    if args.bpst_test or args.topo_flow:
+    if args.multistream_topo:
+        run_multistream_cli(args)
+    elif args.bpst_test or args.topo_flow:
         run_topo_and_bpst(args)
     else:
         run_gevp_and_flow(args)
