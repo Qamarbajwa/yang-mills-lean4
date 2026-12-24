@@ -260,6 +260,7 @@ def wls_poly_fit(x: np.ndarray, y: np.ndarray, yerr: np.ndarray, degree: int) ->
         "c0_err": float(errs[0]),
         "params": [float(v) for v in params],
         "errs": [float(v) for v in errs],
+        "cov": cov.tolist(),
         "chi2": chi2,
         "dof": dof,
         "chi2_dof": (chi2 / dof) if dof > 0 else 0.0,
@@ -477,6 +478,128 @@ def print_report(pts: list[CouplingPoint], res: dict[str, Any]) -> None:
             )
 
 
+def eval_fit_band(
+    fit: dict[str, Any],
+    x_grid: np.ndarray,
+    power: int = 1,
+) -> tuple[np.ndarray, np.ndarray]:
+    u = x_grid ** power
+    p = np.asarray(fit["params"], dtype=float)
+    cov = np.asarray(fit["cov"], dtype=float)
+    X = np.vstack([u ** k for k in range(len(p))]).T
+    y_hat = X @ p
+    var = np.einsum("ni,ij,nj->n", X, cov, X)
+    return y_hat, np.sqrt(np.maximum(var, 0.0))
+
+
+def plot_continuum_3panel(
+    pts: list[CouplingPoint],
+    res: dict[str, Any],
+    out_path: Path,
+    window: str = "4-pt (1.38..1.50)",
+    theme: str = "light",
+    demo_mode: bool = False,
+) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    if theme == "dark":
+        pal = {
+            "fig_bg": "#0e1117", "ax_bg": "#151a23", "fg": "#e6edf3", "grid": "#2a3342",
+            "c_a2": "#58a6ff", "c_a4": "#f2a65a", "c_data": "#f0f6fc",
+            "c_excl": "#8b949e", "c_ref": "#3fb950",
+        }
+    else:
+        pal = {
+            "fig_bg": "#ffffff", "ax_bg": "#ffffff", "fg": "#111827", "grid": "#d1d5db",
+            "c_a2": "#1d4ed8", "c_a4": "#c2410c", "c_data": "#111827",
+            "c_excl": "#6b7280", "c_ref": "#15803d",
+        }
+
+    x_all = np.array([p.a2_over_t0 for p in pts], dtype=float)
+    fit_start = 1 if window.startswith("3-pt") else 0
+    x_fit_max = float(x_all[fit_start]) * 1.06
+    x_grid = np.linspace(0.0, x_fit_max, 240)
+    x_plot_max = float(np.max(x_all)) * 1.08
+
+    fig, axes = plt.subplots(3, 1, figsize=(7.6, 9.8), sharex=True, gridspec_kw={"hspace": 0.10})
+    fig.patch.set_facecolor(pal["fig_bg"])
+
+    panels = [
+        (axes[0], "sqrt8t0_chi14", np.array([p.s8_chi14 for p in pts]), np.array([p.s8_chi14_err for p in pts]),
+         r"$\sqrt{8t_0}\,\chi_{\mathrm{ren}}^{1/4}$", False),
+        (axes[1], "sqrt8t0_m0", np.array([p.s8_m0 for p in pts]), np.array([p.s8_m0_err for p in pts]),
+         r"$\sqrt{8t_0}\,m_{0^{++}}$", False),
+        (axes[2], "R_direct", np.array([p.R for p in pts]), np.array([p.R_err for p in pts]),
+         r"$R = \chi_{\mathrm{ren}}^{1/4} / m_{0^{++}}$", True),
+    ]
+
+    for idx, (ax, key, y_all, e_all, ylabel, show_su2_band) in enumerate(panels):
+        ax.set_facecolor(pal["ax_bg"])
+        ax.tick_params(colors=pal["fg"], labelsize=9.5)
+        for spine in ax.spines.values():
+            spine.set_color(pal["grid"])
+        ax.grid(True, linestyle=":", linewidth=0.7, color=pal["grid"], alpha=0.8)
+        ax.axvline(0.0, color=pal["grid"], linewidth=1.0, linestyle="-", zorder=1)
+
+        if show_su2_band:
+            ax.axhspan(SU2_CONT_RATIO - SU2_CONT_RATIO_ERR, SU2_CONT_RATIO + SU2_CONT_RATIO_ERR,
+                       color=pal["c_ref"], alpha=0.16, zorder=1)
+            ax.axhline(SU2_CONT_RATIO, color=pal["c_ref"], linestyle="-.", linewidth=1.3,
+                       label=rf"Continuum $SU(2)$: ${SU2_CONT_RATIO:.4f} \pm {SU2_CONT_RATIO_ERR:.4f}$", zorder=2)
+
+        f_a2 = res[key][window]["O(a^2/t0)"]
+        f_a4 = res[key][window]["O(a^4/t0^2)"]
+        y2, s2 = eval_fit_band(f_a2, x_grid, power=1)
+        y4, s4 = eval_fit_band(f_a4, x_grid, power=2)
+
+        ax.plot(x_grid, y2, color=pal["c_a2"], linewidth=1.8, zorder=3,
+                label=rf"$O(a^2/t_0)$: ${f_a2['c0']:.4f} \pm {f_a2['c0_err']:.4f}$ ($\chi^2$/dof={f_a2['chi2_dof']:.2f})")
+        ax.fill_between(x_grid, y2 - s2, y2 + s2, color=pal["c_a2"], alpha=0.16, zorder=2)
+        ax.plot(x_grid, y4, color=pal["c_a4"], linestyle="--", linewidth=1.8, zorder=3,
+                label=rf"$O(a^4/t_0^2)$: ${f_a4['c0']:.4f} \pm {f_a4['c0_err']:.4f}$ ($\chi^2$/dof={f_a4['chi2_dof']:.2f})")
+        ax.fill_between(x_grid, y4 - s4, y4 + s4, color=pal["c_a4"], alpha=0.13, zorder=2)
+
+        ax.errorbar([-0.018], [f_a2["c0"]], yerr=[f_a2["c0_err"]],
+                    fmt="D", markersize=5.2, color=pal["c_a2"], capsize=3.0, linewidth=1.3, zorder=5)
+        ax.errorbar([+0.018], [f_a4["c0"]], yerr=[f_a4["c0_err"]],
+                    fmt="s", markersize=5.0, color=pal["c_a4"], capsize=3.0, linewidth=1.3, zorder=5)
+
+        if fit_start > 0:
+            ax.errorbar(x_all[:fit_start], y_all[:fit_start], yerr=e_all[:fit_start],
+                        fmt="o", markersize=5.8, color=pal["c_excl"], markerfacecolor=pal["ax_bg"],
+                        markeredgewidth=1.4, capsize=3.0, linewidth=1.2, zorder=4,
+                        label=f"Excluded from {window.split()[0]} fit" if idx == 0 else None)
+        ax.errorbar(x_all[fit_start:], y_all[fit_start:], yerr=e_all[fit_start:],
+                    fmt="o", markersize=6.0, color=pal["c_data"], capsize=3.2, linewidth=1.3, zorder=5,
+                    label=r"4D $D_4$ $SU(2)$ lattice data" if idx == 0 else None)
+
+        if idx == 0:
+            y_span = float(np.max(y_all) - np.min(y_all)) or 0.1
+            for p, xv, yv, ev in zip(pts, x_all, y_all, e_all):
+                ax.text(xv, yv + ev + 0.055 * y_span, rf"$\beta={p.beta:.2f}$" + f"\n(L={p.L})",
+                        ha="center", va="bottom", fontsize=7.8, color=pal["fg"], alpha=0.85)
+            ax.set_ylim(top=float(np.max(y_all + e_all)) + 0.34 * y_span)
+
+        ax.set_ylabel(ylabel, fontsize=11, color=pal["fg"])
+        leg = ax.legend(loc="best", fontsize=8.3, frameon=True,
+                        facecolor=pal["ax_bg"], edgecolor=pal["grid"], labelcolor=pal["fg"])
+        leg.get_frame().set_alpha(0.90)
+
+    axes[-1].set_xlim(-0.07, x_plot_max)
+    axes[-1].set_xlabel(r"Lattice spacing parameter $a^2 / t_0(c=0.15)$", fontsize=11, color=pal["fg"])
+    title = f"4D $D_4$ $SU(2)$ Continuum Extrapolation — Fit Window: {window}"
+    if demo_mode:
+        title += "  [SYNTHETIC DEMO FORECAST — NOT REAL β=1.50 DATA]"
+    fig.suptitle(title, fontsize=11.5, fontweight="bold", color=pal["fg"], y=0.985)
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=220, bbox_inches="tight", facecolor=fig.get_facecolor())
+    plt.close(fig)
+    print(f"Saved 3-panel continuum plot to {out_path}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="4-coupling D4 SU(2) continuum extrapolation (beta = 1.38..1.50).")
     ap.add_argument("--topo-150", type=Path, default=None)
@@ -490,6 +613,9 @@ def main() -> None:
     ap.add_argument("--mass-mode", choices=["1to2", "2to3", "f156_1to3"], default="1to2")
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--demo-forecast", action="store_true")
+    ap.add_argument("--plot-out", type=Path, default=None)
+    ap.add_argument("--plot-window", choices=["3-pt (1.42..1.50)", "4-pt (1.38..1.50)"], default="4-pt (1.38..1.50)")
+    ap.add_argument("--plot-theme", choices=["light", "dark"], default="light")
     args = ap.parse_args()
 
     anchors = default_locked_anchors(mass_mode=args.mass_mode)
@@ -567,6 +693,16 @@ def main() -> None:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
         print(f"\nSaved continuum extrapolation summary to {args.out}")
+
+    if args.plot_out is not None:
+        plot_continuum_3panel(
+            pts=pts,
+            res=res,
+            out_path=args.plot_out,
+            window=args.plot_window,
+            theme=args.plot_theme,
+            demo_mode=bool(args.demo_forecast and args.topo_150 is None),
+        )
 
 
 if __name__ == "__main__":
