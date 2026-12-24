@@ -794,6 +794,7 @@ D4_CALIBRATED_ANCHORS = {
     "1.38": {"t0_15": 0.694027, "s8t0_15": 2.356314, "m0pp_12": 1.355411},
     "1.42": {"t0_15": 1.364685, "s8t0_15": 3.304161, "m0pp_12": 1.046462},
     "1.46": {"t0_15": 2.657962, "s8t0_15": 4.611257, "m0pp_12": 0.864445},
+    "1.50": {"t0_15": 4.703623, "s8t0_15": 6.134247, "m0pp_12": 0.590191},
 }
 
 
@@ -1051,7 +1052,13 @@ def run_multistream_cli(args):
     L = args.L
     beta = args.beta
     b_key = f"{beta:.2f}"
-    anchor = D4_CALIBRATED_ANCHORS.get(b_key, {"t0_15": 1.364685, "s8t0_15": 3.304161, "m0pp_12": 1.046462})
+    if b_key not in D4_CALIBRATED_ANCHORS:
+        raise KeyError(
+            f"No calibrated t0(0.15) anchor for beta={b_key}. "
+            f"Known anchors: {sorted(D4_CALIBRATED_ANCHORS.keys())}. "
+            "Refusing silent fallback to beta=1.42."
+        )
+    anchor = D4_CALIBRATED_ANCHORS[b_key]
     t0_target = float(anchor["t0_15"])
     step_t0 = max(1, int(round(t0_target / args.flow_dt)))
     step_2t0 = max(step_t0 + 1, int(round((2.0 * t0_target) / args.flow_dt)))
