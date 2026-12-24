@@ -141,12 +141,12 @@ def load_topo_chi14(
             t0sq_chi_ren_err = float(err)
         if t0_in is not None:
             t0_ref = float(t0_in)
-
-    chi_ren = t0sq_chi_ren / (t0_ref ** 2)
-    chi_ren_err = t0sq_chi_ren_err / (t0_ref ** 2)
-    chi14 = chi_ren ** 0.25
-    chi14_err = chi14 * 0.25 * (chi_ren_err / chi_ren)
-    return chi_ren, chi_ren_err, chi14, chi14_err
+        chi_ren = t0sq_chi_ren / (t0_ref ** 2)
+        chi_ren_err = t0sq_chi_ren_err / (t0_ref ** 2)
+        chi14 = chi_ren ** 0.25
+        chi14_err = chi14 * 0.25 * (chi_ren_err / chi_ren)
+        return chi_ren, chi_ren_err, chi14, chi14_err
+    return None, None, None, None
 
 
 def compute_meff_table(
@@ -204,10 +204,13 @@ def compute_meff_table(
             sm = s8t0 * m
             dsm = sm * math.hypot(s8t0_err / s8t0, dm / m)
 
-        # Independent ensembles (topo 200-cfg vs 0++ 1200-cfg): relative errors add in quadrature
-        R = chi14 / m
-        dR = R * math.hypot(chi14_err / chi14, dm / m)
-        pull_sigma = (R - SU2_CONT_RATIO) / dR if dR > 0 else float("nan")
+        # Independent ensembles (topo vs 0++): relative errors add in quadrature (None -> N/A)
+        if chi14 is not None and chi14_err is not None:
+            R = chi14 / m
+            dR = R * math.hypot(chi14_err / chi14, dm / m)
+            pull_sigma = (R - SU2_CONT_RATIO) / dR if dR > 0 else float("nan")
+        else:
+            R, dR, pull_sigma = None, None, None
 
         rows.append({
             "span": f"{dt}->{dt + step}",
@@ -304,8 +307,12 @@ def fit_two_exp_jackknife(
 
     m0 = full["m0"]
     dm0 = errs["m0"]
-    R = chi14 / m0
-    dR = R * math.hypot(chi14_err / chi14, dm0 / m0) if dm0 is not None else None
+    if chi14 is not None and chi14_err is not None:
+        R = chi14 / m0
+        dR = R * math.hypot(chi14_err / chi14, dm0 / m0) if dm0 is not None else None
+        pull = (R - SU2_CONT_RATIO) / dR if dR else None
+    else:
+        R, dR, pull = None, None, None
     sm0 = s8t0 * m0
     dsm0 = sm0 * math.hypot(s8t0_err / s8t0, dm0 / m0) if dm0 is not None else None
 
@@ -317,7 +324,7 @@ def fit_two_exp_jackknife(
         "s8t0_m0_err": dsm0,
         "R": R,
         "R_err": dR,
-        "pull_vs_01291": (R - SU2_CONT_RATIO) / dR if dR else None,
+        "pull_vs_01291": pull,
     }
 
 
@@ -327,7 +334,9 @@ def print_two_exp_comparison(
     label_old: str | None = None,
     res_old: dict[str, Any] | None = None,
 ) -> None:
-    def _fmt(val: float, err: float | None, p: int = 4) -> str:
+    def _fmt(val: float | None, err: float | None, p: int = 4) -> str:
+        if val is None:
+            return "N/A"
         return f"{val:.{p}f} +/- {err:.{p}f}" if err is not None else f"{val:.{p}f}"
 
     print("\n=== Correlated 2-Exponential Fit  C(dt) = (1-c1)e^(-m0 dt) + c1 e^(-m1 dt) ===")
@@ -354,12 +363,14 @@ def print_table(title: str, rows: list[dict[str, Any]]) -> None:
     print(f"{'span':<7} {'a*m_eff':>17} {'sqrt(8t0)*m':>17} {'chi^(1/4)/m':>17} {'vs 0.1291':>10}  {'err_mode'}")
     print("-" * 86)
     for r in rows:
+        r_str = f"{r['R']:6.4f} +/- {r['R_err']:<6.4f}" if r["R"] is not None else f"{'N/A':>17}"
+        p_str = f"{r['pull_vs_01291']:+6.2f} sig" if r["pull_vs_01291"] is not None else f"{'N/A':>10}"
         print(
             f"{r['span']:<7} "
             f"{r['m_eff']:7.4f} +/- {r['m_err']:<6.4f}  "
             f"{r['s8t0_m']:6.3f} +/- {r['s8t0_m_err']:<6.3f}  "
-            f"{r['R']:6.4f} +/- {r['R_err']:<6.4f}  "
-            f"{r['pull_vs_01291']:+6.2f} sig  "
+            f"{r_str}  "
+            f"{p_str}  "
             f"{r['err_mode']}"
         )
 
@@ -397,8 +408,11 @@ def main() -> None:
     s8t0_err = s8t0 * 0.5 * (data["t0_err"] / data["t0"])
 
     print(f"t0(0.15)      = {data['t0']:.4f} +/- {data['t0_err']:.4f}  (sqrt(8t0) = {s8t0:.4f} +/- {s8t0_err:.4f})")
-    print(f"chi_ren^(1/4) = {chi14:.5f} +/- {chi14_err:.5f}  (rel {100.0 * chi14_err / chi14:.2f}%)")
-    print(f"t0_L20^2*chi  = {(data['t0'] ** 2) * chi_ren:.4e} +/- {(data['t0'] ** 2) * chi_ren_err:.4e}")
+    if chi14 is not None and chi14_err is not None and chi_ren is not None and chi_ren_err is not None:
+        print(f"chi_ren^(1/4) = {chi14:.5f} +/- {chi14_err:.5f}  (rel {100.0 * chi14_err / chi14:.2f}%)")
+        print(f"t0_L20^2*chi  = {(data['t0'] ** 2) * chi_ren:.4e} +/- {(data['t0'] ** 2) * chi_ren_err:.4e}")
+    else:
+        print("chi_ren^(1/4) = N/A (no matching --topo JSON provided; refusing stale beta fallback)")
 
     step1 = compute_meff_table(
         data["C_mean"], data["C_err"], data["C_blocks"],
