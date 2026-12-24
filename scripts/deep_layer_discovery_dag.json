@@ -999,6 +999,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF155EulerLorentzianDualityRotationBridge.lean (.olean + full YangMillsBlueprint + VerifyNoTraps.lean exit 0, strictly [propext, Classical.choice, Quot.sound], 0 sorryAx)",
       "completed_utc": "2026-12-24T12:20:54+00:00"
+    },
+    {
+      "id": "L4-LEAF-73",
+      "layer": 4,
+      "title": "Milestone F156 (Tier A-Bridge): D4 Zero-Straddling 96=24+36+36 Site-Reflection Positivity (0 Straddling Triangles) & W_L^2 = -64 P6 Duality Operator",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF156D4ZeroStraddlingOSPositivityAndWLDualityBridge.lean (.olean + full YangMillsBlueprint 4855 jobs + VerifyNoTraps.lean exit 0, strictly [propext, Classical.choice, Quot.sound], 0 sorryAx)",
+      "completed_utc": "2026-12-24T12:29:40+00:00"
     }
   ],
   "synthesis_bridges": [
