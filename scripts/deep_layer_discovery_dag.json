@@ -991,6 +991,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF154LorentzianHodgeTimeMirrorAndMaxwellLagrangianBridge.lean (.olean + full YangMillsBlueprint 4853 jobs + VerifyNoTraps.lean exit 0, strictly [propext, Classical.choice, Quot.sound], 0 sorryAx) + scripts/b16_em_anomaly_detector.py (6/6 CUDA tests on RTX A2000) + reports/b16_em_anomaly_detector_f154.json (sha256=1608b23e678e2f85...)",
       "completed_utc": "2026-12-23T23:25:23+00:00"
+    },
+    {
+      "id": "L4-LEAF-72",
+      "layer": 4,
+      "title": "Milestone F155 (Tier A-Bridge): Euler Lorentzian Duality Rotation D(theta) = cos(theta)*I6 + sin(theta)*star_L in SO(6), 2*theta Invariant Rotation, Poynting Flux Invariance & B16 Energy Invariance",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF155EulerLorentzianDualityRotationBridge.lean (.olean + full YangMillsBlueprint + VerifyNoTraps.lean exit 0, strictly [propext, Classical.choice, Quot.sound], 0 sorryAx)",
+      "completed_utc": "2026-12-24T12:20:54+00:00"
     }
   ],
   "synthesis_bridges": [
