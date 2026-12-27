@@ -1,0 +1,178 @@
+{
+  "all_pass": true,
+  "author": "Qamar Munawer (ai is being used as a tool.)",
+  "d4_volume_entropy_transition_table": [
+    {
+      "L8_union_bd_1v": 193896.2088087879,
+      "L8_union_bd_3v": 62861.44026110448,
+      "L_max_naive_union_1v": 0.381,
+      "L_max_naive_union_3v": 0.505,
+      "beta": 1.0,
+      "delta": 0.5,
+      "entropy_obstruction_at_L8_3v": true,
+      "exponent_1v_c1_18": 0.013889,
+      "exponent_3v_c1_6": 0.041667
+    },
+    {
+      "L8_union_bd_1v": 185983.19926282135,
+      "L8_union_bd_3v": 55475.02632243129,
+      "L_max_naive_union_1v": 0.385,
+      "L_max_naive_union_3v": 0.521,
+      "beta": 1.0,
+      "delta": 1.0,
+      "entropy_obstruction_at_L8_3v": true,
+      "exponent_1v_c1_18": 0.055556,
+      "exponent_3v_c1_6": 0.166667
+    },
+    {
+      "L8_union_bd_1v": 166425.07896729387,
+      "L8_union_bd_3v": 39749.59331492715,
+      "L_max_naive_union_1v": 0.396,
+      "L_max_naive_union_3v": 0.567,
+      "beta": 1.0,
+      "delta": 1.732051,
+      "entropy_obstruction_at_L8_3v": true,
+      "exponent_1v_c1_18": 0.166667,
+      "exponent_3v_c1_6": 0.5
+    },
+    {
+      "L8_union_bd_1v": 180888.092271442,
+      "L8_union_bd_3v": 51039.48811936759,
+      "L_max_naive_union_1v": 0.388,
+      "L_max_naive_union_3v": 0.532,
+      "beta": 6.0,
+      "delta": 0.5,
+      "entropy_obstruction_at_L8_3v": true,
+      "exponent_1v_c1_18": 0.083333,
+      "exponent_3v_c1_6": 0.25
+    },
+    {
+      "L8_union_bd_1v": 140875.78790929157,
+      "L8_union_bd_3v": 24109.347056611645,
+      "L_max_naive_union_1v": 0.413,
+      "L_max_naive_union_3v": 0.642,
+      "beta": 6.0,
+      "delta": 1.0,
+      "entropy_obstruction_at_L8_3v": true,
+      "exponent_1v_c1_18": 0.333333,
+      "exponent_3v_c1_6": 1.0
+    },
+    {
+      "L8_union_bd_1v": 72328.04116983495,
+      "L8_union_bd_3v": 3262.845312556333,
+      "L_max_naive_union_1v": 0.488,
+      "L_max_naive_union_3v": 1.059,
+      "beta": 6.0,
+      "delta": 1.732051,
+      "entropy_obstruction_at_L8_3v": true,
+      "exponent_1v_c1_18": 1.0,
+      "exponent_3v_c1_6": 3.0
+    },
+    {
+      "L8_union_bd_1v": 166425.07896729387,
+      "L8_union_bd_3v": 39749.593314927144,
+      "L_max_naive_union_1v": 0.396,
+      "L_max_naive_union_3v": 0.567,
+      "beta": 12.0,
+      "delta": 0.5,
+      "entropy_obstruction_at_L8_3v": true,
+      "exponent_1v_c1_18": 0.166667,
+      "exponent_3v_c1_6": 0.5
+    },
+    {
+      "L8_union_bd_1v": 100941.91293875985,
+      "L8_union_bd_3v": 8869.33312219465,
+      "L_max_naive_union_1v": 0.449,
+      "L_max_naive_union_3v": 0.824,
+      "beta": 12.0,
+      "delta": 1.0,
+      "entropy_obstruction_at_L8_3v": true,
+      "exponent_1v_c1_18": 0.666667,
+      "exponent_3v_c1_6": 2.0
+    },
+    {
+      "L8_union_bd_1v": 26607.99936658396,
+      "L8_union_bd_3v": 162.4475026500066,
+      "L_max_naive_union_1v": 0.626,
+      "L_max_naive_union_3v": 2.241,
+      "beta": 12.0,
+      "delta": 1.732051,
+      "entropy_obstruction_at_L8_3v": true,
+      "exponent_1v_c1_18": 2.0,
+      "exponent_3v_c1_6": 6.0
+    },
+    {
+      "L8_union_bd_1v": 140875.78790929157,
+      "L8_union_bd_3v": 24109.347056611645,
+      "L_max_naive_union_1v": 0.413,
+      "L_max_naive_union_3v": 0.642,
+      "beta": 24.0,
+      "delta": 0.5,
+      "entropy_obstruction_at_L8_3v": true,
+      "exponent_1v_c1_18": 0.333333,
+      "exponent_3v_c1_6": 1.0
+    },
+    {
+      "L8_union_bd_1v": 51825.30613065681,
+      "L8_union_bd_3v": 1200.3337102120831,
+      "L_max_naive_union_1v": 0.53,
+      "L_max_naive_union_3v": 1.359,
+      "beta": 24.0,
+      "delta": 1.0,
+      "entropy_obstruction_at_L8_3v": true,
+      "exponent_1v_c1_18": 1.333333,
+      "exponent_3v_c1_6": 4.0
+    },
+    {
+      "L8_union_bd_1v": 3601.001130636253,
+      "L8_union_bd_3v": 0.4026671007877183,
+      "L_max_naive_union_1v": 1.033,
+      "L_max_naive_union_3v": 10.043,
+      "beta": 24.0,
+      "delta": 1.732051,
+      "entropy_obstruction_at_L8_3v": false,
+      "exponent_1v_c1_18": 4.0,
+      "exponent_3v_c1_6": 12.0
+    }
+  ],
+  "epistemic_tier": "Tier 1A numerical/algebraic diagnostic (Tier 2 & Hypothesis 4.1 STRICTLY OPEN)",
+  "f170_lean_constants": {
+    "d4_oriented_triangles_per_site": 96,
+    "d4_single_vertex_action_excess_factor": "1/18",
+    "d4_unoriented_3vertex_action_excess_factor": "1/6",
+    "d4_unoriented_triangles_per_site": 32,
+    "dropped_complement_tails": 0,
+    "small_field_coarse_gauge_invariant": true,
+    "su3_char_to_frob_sq_factor": "1/6"
+  },
+  "horizon_lock": "WitnessBoundSUN3Tier2HorizonLock true false false (UNTOUCHED)",
+  "probe_id": "probe_697_f170_small_large_field_split_and_hessian_anchor",
+  "rng_used": 0,
+  "scalar_anchored_hull_bregman_audit": {
+    "bias_norm_sq_I3_minus_W": 0.07974991324290749,
+    "decomposition_residual": 0.0,
+    "exact_decomposition": "sum_k w_k ||I_3 - U_k||_F^2 = ||I_3 - W||_F^2 + sum_k w_k ||U_k - W||_F^2",
+    "lhs_weighted_frob_sq": 0.25719598910439206,
+    "non_scalar_pointwise_hessian_assumed": false,
+    "variance_bregman_gap": 0.17744607586148456
+  },
+  "sha256_canonical": "03a9a623f952a4d623c8568639d1718020f041cb87a8931ed78626b1d97b42a4",
+  "su3_frobenius_wilson_audit": {
+    "exact_identity": "1 - sunChar 3 U = (1/6) * ||I_3 - U||_F^2 >= (1/6) * ||I_3 - U||_op^2",
+    "max_frob_sq_observed": 9.000000000000002,
+    "max_frobenius_wilson_residual": 2.220446049250313e-16,
+    "max_op_sq_observed": 4.0,
+    "max_unitary_conjugation_residual": 1.7763568394002505e-15,
+    "min_frob_sq_over_op_sq": 1.5562042635467976,
+    "num_deterministic_samples": 39,
+    "z3_center_frob_norm": 2.9999999999999996,
+    "z3_center_op_norm": 1.7320508075688772,
+    "z3_center_wilson_defect": 1.4999999999999998
+  },
+  "weyl_quadrature_cross_check": {
+    "abs_drift_144_vs_192": 0.0,
+    "exact_haar_E_frob_sq": 6.0,
+    "weyl_144x144": 6.000000000000001,
+    "weyl_192x192": 6.000000000000001
+  }
+}
