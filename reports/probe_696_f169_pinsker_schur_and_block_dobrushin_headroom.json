@@ -1,0 +1,121 @@
+{
+  "probe": "probe_696_f169_pinsker_schur_and_block_dobrushin_headroom",
+  "author": "Qamar Munawer (ai is being used as a tool.)",
+  "epistemic_tier": "Tier 1A (0-RNG deterministic Weyl quadrature + exact SU(3) representation bounds)",
+  "horizon_lock": "WitnessBoundSUN3Tier2HorizonLock true false false (UNTOUCHED)",
+  "weyl_moments_192": {
+    "int_1_144": 1.0,
+    "int_1_192": 0.9999999999999998,
+    "int_sun_192": -1.3877787807814457e-17,
+    "int_sun_sq_192": 0.05555555555555554,
+    "int_sun_cube_192": 0.009259259259259252,
+    "int_sun_4_192": 0.009259259259259254,
+    "int_abs_sun_144": 0.19179649955488365,
+    "int_abs_sun_192": 0.19179605753321557
+  },
+  "weyl_tv_drift_144_vs_192_at_020": 2.8795991986740876e-08,
+  "exact_thresholds": {
+    "F164_raw_1_16": 0.0625,
+    "F167_diam_1_12": 0.08333333333333333,
+    "F168_pinsker_schur_1_7": 0.14285714285714285,
+    "F168_exact_alpha_lt_1": 0.150092703829419,
+    "M_I_taylor_naive_8b4": 0.1747527980455268,
+    "M_B_taylor_L4_CS": 0.20229600817624957,
+    "M_B_taylor_L4_exact_Z3": 0.21707144403039183,
+    "M_B_cs_exp2s_no_r": 0.18854082585423912,
+    "M_G_hellinger_L4_CS": 0.1913080226603962,
+    "M_H_hellinger_L4_exact_Z3": 0.20416602317345411,
+    "TRUE_SU3_ALIGNED_CEILING": 0.3152141086397639
+  },
+  "scan_table": [
+    {
+      "beta": 0.142857,
+      "f168": 0.91964,
+      "taylor_l4_cs": 0.61812,
+      "hellinger_l4_cs": 0.65174,
+      "hellinger_z3": 0.59406,
+      "true_aligned": 0.42251
+    },
+    {
+      "beta": 0.16,
+      "f168": 1.11737,
+      "taylor_l4_cs": 0.71842,
+      "hellinger_l4_cs": 0.76421,
+      "hellinger_z3": 0.69307,
+      "true_aligned": 0.47809
+    },
+    {
+      "beta": 0.166667,
+      "f168": 1.20138,
+      "taylor_l4_cs": 0.75943,
+      "hellinger_l4_cs": 0.81088,
+      "hellinger_z3": 0.7342,
+      "true_aligned": 0.49991
+    },
+    {
+      "beta": 0.18,
+      "f168": 1.38232,
+      "taylor_l4_cs": 0.84507,
+      "hellinger_l4_cs": 0.90974,
+      "hellinger_z3": 0.8215,
+      "true_aligned": 0.54388
+    },
+    {
+      "beta": 0.19,
+      "f168": 1.5301,
+      "taylor_l4_cs": 0.91265,
+      "hellinger_l4_cs": 0.98923,
+      "hellinger_z3": 0.8919,
+      "true_aligned": 0.5771
+    },
+    {
+      "beta": 0.2,
+      "f168": 1.68898,
+      "taylor_l4_cs": 0.98332,
+      "hellinger_l4_cs": 1.07389,
+      "hellinger_z3": 0.96711,
+      "true_aligned": 0.6105
+    },
+    {
+      "beta": 0.21,
+      "f168": 1.8597,
+      "taylor_l4_cs": 1.05726,
+      "hellinger_l4_cs": 1.16432,
+      "hellinger_z3": 1.04773,
+      "true_aligned": 0.64406
+    },
+    {
+      "beta": 0.22,
+      "f168": 2.04303,
+      "taylor_l4_cs": 1.13468,
+      "hellinger_l4_cs": 1.26124,
+      "hellinger_z3": 1.13449,
+      "true_aligned": 0.67776
+    },
+    {
+      "beta": 0.24,
+      "f168": 2.45088,
+      "taylor_l4_cs": 1.30088,
+      "hellinger_l4_cs": 1.4782,
+      "hellinger_z3": 1.32991,
+      "true_aligned": 0.74546
+    },
+    {
+      "beta": 0.25,
+      "f168": 2.67719,
+      "taylor_l4_cs": 1.39014,
+      "hellinger_l4_cs": 1.60052,
+      "hellinger_z3": 1.4408,
+      "true_aligned": 0.77939
+    },
+    {
+      "beta": 0.28,
+      "f168": 3.45767,
+      "taylor_l4_cs": 1.6859,
+      "hellinger_l4_cs": 2.04276,
+      "hellinger_z3": 1.84522,
+      "true_aligned": 0.88124
+    }
+  ],
+  "sha256": "8f83d4f9077a27cb33cf02be6a04e571cf097c453bfb7096714a1e7e1e362d8b"
+}
