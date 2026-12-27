@@ -1,0 +1,200 @@
+{
+  "probe": "probe_694_photonic_architecture_solver_d4_f167_resolvent",
+  "author": "Qamar Munawer (ai is being used as a tool.)",
+  "epistemic_tier": "Tier 1A (0-RNG deterministic finite-lattice verification)",
+  "horizon_lock": "WitnessBoundSUN3Tier2HorizonLock true false false (UNTOUCHED)",
+  "device": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "peak_vram_gb": 0.4455,
+  "vram_limit_gb": 3.5,
+  "test1_d4_site_resolvent_L8_N2048": [
+    {
+      "beta": 0.02,
+      "twelve_beta": 0.24,
+      "window_band": "F164_LEGACY_[0,1/16)",
+      "kappa_exact": 1.6316,
+      "chi_exact": 1.31578947,
+      "chi_err_photonic": 7.993605777301127e-14,
+      "converged": true,
+      "bits_used": 6,
+      "eta_holder_ub": 0.162836,
+      "iters": 10,
+      "err_vs_cusolver_fp64": 3.4363728693078174e-14,
+      "fallback_trace": [
+        {
+          "bits": 6,
+          "eta_holder_ub": 0.162836
+        }
+      ]
+    },
+    {
+      "beta": 0.04,
+      "twelve_beta": 0.48,
+      "window_band": "F164_LEGACY_[0,1/16)",
+      "kappa_exact": 2.8462,
+      "chi_exact": 1.92307692,
+      "chi_err_photonic": 9.769962616701378e-15,
+      "converged": true,
+      "bits_used": 6,
+      "eta_holder_ub": 0.383207,
+      "iters": 13,
+      "err_vs_cusolver_fp64": 3.6930465089131215e-14,
+      "fallback_trace": [
+        {
+          "bits": 6,
+          "eta_holder_ub": 0.383207
+        }
+      ]
+    },
+    {
+      "beta": 0.06,
+      "twelve_beta": 0.72,
+      "window_band": "F164_LEGACY_[0,1/16)",
+      "kappa_exact": 6.1429,
+      "chi_exact": 3.57142857,
+      "chi_err_photonic": 1.184208286986177e-11,
+      "converged": true,
+      "bits_used": 6,
+      "eta_holder_ub": 0.666295,
+      "iters": 28,
+      "err_vs_cusolver_fp64": 2.6168464350533943e-13,
+      "fallback_trace": [
+        {
+          "bits": 6,
+          "eta_holder_ub": 0.666295
+        }
+      ]
+    },
+    {
+      "beta": 0.0625,
+      "twelve_beta": 0.75,
+      "window_band": "F164_WALL_1/16",
+      "kappa_exact": 7.0,
+      "chi_exact": 4.0,
+      "chi_err_photonic": 9.15267861500979e-12,
+      "converged": true,
+      "bits_used": 6,
+      "eta_holder_ub": 0.742676,
+      "iters": 26,
+      "err_vs_cusolver_fp64": 2.022356202087928e-13,
+      "fallback_trace": [
+        {
+          "bits": 6,
+          "eta_holder_ub": 0.742676
+        }
+      ]
+    },
+    {
+      "beta": 0.075,
+      "twelve_beta": 0.9,
+      "window_band": "F167_NEW_GAIN_(1/16,1/12)",
+      "kappa_exact": 19.0,
+      "chi_exact": 10.0,
+      "chi_err_photonic": 3.7475800240827084e-11,
+      "converged": true,
+      "bits_used": 6,
+      "eta_holder_ub": 0.993476,
+      "iters": 87,
+      "err_vs_cusolver_fp64": 8.279069915418187e-13,
+      "fallback_trace": [
+        {
+          "bits": 6,
+          "eta_holder_ub": 0.993476
+        }
+      ]
+    },
+    {
+      "beta": 0.08,
+      "twelve_beta": 0.96,
+      "window_band": "F167_NEW_GAIN_(1/16,1/12)",
+      "kappa_exact": 49.0,
+      "chi_exact": 25.0,
+      "chi_err_photonic": 1.1093703733422444e-10,
+      "converged": true,
+      "bits_used": 6,
+      "eta_holder_ub": 0.910692,
+      "iters": 203,
+      "err_vs_cusolver_fp64": 2.450059799855274e-12,
+      "fallback_trace": [
+        {
+          "bits": 6,
+          "eta_holder_ub": 0.910692
+        }
+      ]
+    },
+    {
+      "beta": 0.0825,
+      "twelve_beta": 0.99,
+      "window_band": "F167_NEW_GAIN_(1/16,1/12)",
+      "kappa_exact": 199.0,
+      "chi_exact": 100.0,
+      "chi_err_photonic": 4.4853720737592084e-10,
+      "converged": true,
+      "bits_used": 6,
+      "eta_holder_ub": 0.977596,
+      "iters": 849,
+      "err_vs_cusolver_fp64": 9.887467852228734e-12,
+      "fallback_trace": [
+        {
+          "bits": 6,
+          "eta_holder_ub": 0.977596
+        }
+      ]
+    }
+  ],
+  "test2_d4_screened_propagator_L8_m1": {
+    "L": 8,
+    "N_sites": 2048,
+    "m_bare": 1.0,
+    "bits_used": 6,
+    "eta_holder_ub": 0.910692,
+    "iters": 221,
+    "err_vs_cusolver_fp64": 9.670382379692517e-15,
+    "slice_correlator_C_t": [
+      0.2162410785,
+      0.1509278351,
+      0.1107692308,
+      0.0890721649,
+      0.08222046,
+      0.0890721649,
+      0.1107692308,
+      0.1509278351
+    ],
+    "slice_max_err_vs_analytic_cosh": 5.458133944813426e-14,
+    "m_slice_exact_acosh_13_12": 0.405465108108,
+    "m_eff_cosh_t1_raw_contact": 0.40546511,
+    "m_eff_cosh_t2_exact": 0.405465108108,
+    "m_eff_cosh_t2_err": 9.758860386455126e-14,
+    "pass": true
+  },
+  "test3_d4_link_adjacency_resolvent_L4_N1536": {
+    "L": 4,
+    "N_links": 1536,
+    "exact_degree": 16,
+    "rows": [
+      {
+        "beta": 0.0625,
+        "twelve_beta": 0.75,
+        "exact_chi": 4.0,
+        "chi_err_photonic": 1.1115552922547067e-12,
+        "bits_used": 6,
+        "eta_holder_ub": 0.57679,
+        "iters": 30,
+        "err_vs_cusolver_fp64": 2.839527715907405e-14,
+        "pass": true
+      },
+      {
+        "beta": 0.075,
+        "twelve_beta": 0.9,
+        "exact_chi": 10.0,
+        "chi_err_photonic": 3.2365221613872563e-12,
+        "bits_used": 6,
+        "eta_holder_ub": 0.721221,
+        "iters": 88,
+        "err_vs_cusolver_fp64": 8.256017126631878e-14,
+        "pass": true
+      }
+    ]
+  },
+  "all_pass": true,
+  "sha256": "62c897d050e27596357bf937443bcfc4405d2bf03fffee958c662eabe8881f09"
+}
