@@ -1,0 +1,196 @@
+{
+  "probe": "probe_705_openai_dec2026_ym_transfer_test",
+  "author": "Qamar Munawer (ai is being used as a tool.)",
+  "rng_used": 0,
+  "epistemic_tier": "Tier 1A diagnostic (Tier 2 & Clay YM STRICTLY OPEN)",
+  "test1_craig_2610_09093_admissible_locality": {
+    "mu2": 2.0,
+    "lattices": {
+      "L4": {
+        "n_sites": 128,
+        "max_dist": 4,
+        "profile": [
+          {
+            "d": 0,
+            "count": 1,
+            "max_abs_G0j": 0.04330375506846102
+          },
+          {
+            "d": 1,
+            "count": 24,
+            "max_abs_G0j": 0.005245734657499368
+          },
+          {
+            "d": 2,
+            "count": 74,
+            "max_abs_G0j": 0.0039431157078215935
+          },
+          {
+            "d": 3,
+            "count": 28,
+            "max_abs_G0j": 0.0028647822765469847
+          },
+          {
+            "d": 4,
+            "count": 1,
+            "max_abs_G0j": 0.0026444144091202926
+          }
+        ],
+        "decay_rates": [
+          0.2854,
+          0.3195,
+          0.08
+        ],
+        "min_decay_rate": 0.08,
+        "photonic_orthomin_v3_check": null
+      },
+      "L6": {
+        "n_sites": 648,
+        "max_dist": 6,
+        "profile": [
+          {
+            "d": 0,
+            "count": 1,
+            "max_abs_G0j": 0.04139730032548216
+          },
+          {
+            "d": 1,
+            "count": 24,
+            "max_abs_G0j": 0.0031804086859389515
+          },
+          {
+            "d": 2,
+            "count": 144,
+            "max_abs_G0j": 0.0013235793387764076
+          },
+          {
+            "d": 3,
+            "count": 286,
+            "max_abs_G0j": 0.0007267360729340906
+          },
+          {
+            "d": 4,
+            "count": 160,
+            "max_abs_G0j": 0.00045604641600316675
+          },
+          {
+            "d": 5,
+            "count": 32,
+            "max_abs_G0j": 0.0003875548453670032
+          },
+          {
+            "d": 6,
+            "count": 1,
+            "max_abs_G0j": 0.00034726538819961734
+          }
+        ],
+        "decay_rates": [
+          0.8767,
+          0.5995,
+          0.466,
+          0.1627,
+          0.1098
+        ],
+        "min_decay_rate": 0.1098,
+        "photonic_orthomin_v3_check": {
+          "converged": true,
+          "iters": 11,
+          "bits_final": 6,
+          "fp64_matvecs": 12,
+          "rel_err_vs_fp64": 9.134498223817196e-15
+        }
+      }
+    },
+    "exponential_locality_pass": false
+  },
+  "test2_dst_2612_30255_schur_hessian": {
+    "L": 4,
+    "n_coarse": 16,
+    "n_fine": 112,
+    "sweep": [
+      {
+        "mu2": 0.05,
+        "lam_min_H_global": 0.05,
+        "lam_min_A_stiff": 3.400889,
+        "lam_min_S_schur": 0.394868,
+        "coercivity_gain_ratio": 7.8974
+      },
+      {
+        "mu2": 0.1,
+        "lam_min_H_global": 0.1,
+        "lam_min_A_stiff": 3.450889,
+        "lam_min_S_schur": 0.77977,
+        "coercivity_gain_ratio": 7.7977
+      },
+      {
+        "mu2": 0.25,
+        "lam_min_H_global": 0.25,
+        "lam_min_A_stiff": 3.600889,
+        "lam_min_S_schur": 1.878829,
+        "coercivity_gain_ratio": 7.5153
+      },
+      {
+        "mu2": 0.5,
+        "lam_min_H_global": 0.5,
+        "lam_min_A_stiff": 3.850889,
+        "lam_min_S_schur": 3.546771,
+        "coercivity_gain_ratio": 7.0935
+      },
+      {
+        "mu2": 1.0,
+        "lam_min_H_global": 1.0,
+        "lam_min_A_stiff": 4.350889,
+        "lam_min_S_schur": 6.395349,
+        "coercivity_gain_ratio": 6.3953
+      }
+    ],
+    "schur_beats_global_all": true
+  },
+  "test3_gpt_ada_continuous_time_su2": {
+    "j_max": 8.0,
+    "sweep": [
+      {
+        "g": 1.0,
+        "E0": 1.45133,
+        "gap_KS": 2.196486,
+        "strong_coupling_pred_1p5_g2": 1.5,
+        "ratio_to_sc": 1.46432,
+        "semigroup_monotone": true
+      },
+      {
+        "g": 1.5,
+        "E0": 0.83098,
+        "gap_KS": 3.455692,
+        "strong_coupling_pred_1p5_g2": 3.375,
+        "ratio_to_sc": 1.02391,
+        "semigroup_monotone": true
+      },
+      {
+        "g": 2.0,
+        "E0": 0.489595,
+        "gap_KS": 6.014561,
+        "strong_coupling_pred_1p5_g2": 6.0,
+        "ratio_to_sc": 1.00243,
+        "semigroup_monotone": true
+      },
+      {
+        "g": 3.0,
+        "E0": 0.221308,
+        "gap_KS": 13.50128,
+        "strong_coupling_pred_1p5_g2": 13.5,
+        "ratio_to_sc": 1.00009,
+        "semigroup_monotone": true
+      },
+      {
+        "g": 5.0,
+        "E0": 0.079957,
+        "gap_KS": 37.50006,
+        "strong_coupling_pred_1p5_g2": 37.5,
+        "ratio_to_sc": 1.0,
+        "semigroup_monotone": true
+      }
+    ],
+    "all_monotone": true
+  },
+  "ALL_PASS": false
+}

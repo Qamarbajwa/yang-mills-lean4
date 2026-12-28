@@ -1,0 +1,327 @@
+{
+  "probe": "probe_701_prism_photonic_unit_conversion_benchmark",
+  "author": "Qamar Munawer (ai is being used as a tool.)",
+  "rng_used": 0,
+  "epistemic_tier": "Tier 1A deterministic emulation & verification (NOT physical optical hardware)",
+  "prism_wdm_banks": [
+    {
+      "W_channels": 8,
+      "angular_spread_deg": 0.951978,
+      "roundtrip_collimation_err_rad": 0.0
+    },
+    {
+      "W_channels": 16,
+      "angular_spread_deg": 0.951978,
+      "roundtrip_collimation_err_rad": 0.0
+    },
+    {
+      "W_channels": 32,
+      "angular_spread_deg": 0.951978,
+      "roundtrip_collimation_err_rad": 2.220446049250313e-16
+    }
+  ],
+  "d4_ym_resolvent_L6_N648_order_sweep": [
+    {
+      "beta": 0.04,
+      "chi_exact": 1.9231,
+      "precond_order": 1,
+      "bits_init": 6,
+      "bits_final": 6,
+      "converged": true,
+      "iterations": 34,
+      "eta_holder": 0.48,
+      "rel_err_vs_fp64": 1.0765304380158438e-12,
+      "chi_err": 2.793809628087729e-11,
+      "enob_est": 6.69
+    },
+    {
+      "beta": 0.04,
+      "chi_exact": 1.9231,
+      "precond_order": 2,
+      "bits_init": 6,
+      "bits_final": 6,
+      "converged": true,
+      "iterations": 20,
+      "eta_holder": 0.2819,
+      "rel_err_vs_fp64": 7.445382021730228e-13,
+      "chi_err": 1.9321877431366374e-11,
+      "enob_est": 6.69
+    },
+    {
+      "beta": 0.04,
+      "chi_exact": 1.9231,
+      "precond_order": 3,
+      "bits_init": 6,
+      "bits_final": 6,
+      "converged": true,
+      "iterations": 19,
+      "eta_holder": 0.27883,
+      "rel_err_vs_fp64": 1.6499893968467992e-12,
+      "chi_err": 4.282085797058244e-11,
+      "enob_est": 6.69
+    },
+    {
+      "beta": 0.06,
+      "chi_exact": 3.5714,
+      "precond_order": 1,
+      "bits_init": 6,
+      "bits_final": 6,
+      "converged": true,
+      "iterations": 75,
+      "eta_holder": 0.72,
+      "rel_err_vs_fp64": 2.642991276979386e-12,
+      "chi_err": 7.124878464992435e-11,
+      "enob_est": 6.69
+    },
+    {
+      "beta": 0.06,
+      "chi_exact": 3.5714,
+      "precond_order": 2,
+      "bits_init": 6,
+      "bits_final": 6,
+      "converged": true,
+      "iterations": 36,
+      "eta_holder": 0.50667,
+      "rel_err_vs_fp64": 3.1057431350527634e-12,
+      "chi_err": 8.372369464382245e-11,
+      "enob_est": 6.69
+    },
+    {
+      "beta": 0.06,
+      "chi_exact": 3.5714,
+      "precond_order": 3,
+      "bits_init": 6,
+      "bits_final": 6,
+      "converged": true,
+      "iterations": 35,
+      "eta_holder": 0.49601,
+      "rel_err_vs_fp64": 2.9130402373605038e-12,
+      "chi_err": 7.852829497778657e-11,
+      "enob_est": 6.69
+    },
+    {
+      "beta": 0.075,
+      "chi_exact": 10.0,
+      "precond_order": 1,
+      "bits_init": 6,
+      "bits_final": 6,
+      "converged": true,
+      "iterations": 232,
+      "eta_holder": 0.9,
+      "rel_err_vs_fp64": 8.128119183785449e-12,
+      "chi_err": 2.4225954575740616e-10,
+      "enob_est": 6.69
+    },
+    {
+      "beta": 0.075,
+      "chi_exact": 10.0,
+      "precond_order": 2,
+      "bits_init": 6,
+      "bits_final": 6,
+      "converged": true,
+      "iterations": 126,
+      "eta_holder": 0.82381,
+      "rel_err_vs_fp64": 8.315916551525095e-12,
+      "chi_err": 2.4785684615835635e-10,
+      "enob_est": 6.69
+    },
+    {
+      "beta": 0.075,
+      "chi_exact": 10.0,
+      "precond_order": 3,
+      "bits_init": 6,
+      "bits_final": 8,
+      "converged": true,
+      "iterations": 75,
+      "eta_holder": 0.7215,
+      "rel_err_vs_fp64": 7.820825674336775e-12,
+      "chi_err": 2.3310064989345847e-10,
+      "enob_est": 8.7
+    },
+    {
+      "beta": 0.08,
+      "chi_exact": 25.0,
+      "precond_order": 1,
+      "bits_init": 6,
+      "bits_final": 6,
+      "converged": false,
+      "iterations": 300,
+      "eta_holder": 0.96,
+      "rel_err_vs_fp64": 3.144852523584652e-06,
+      "chi_err": 0.00012003555941220156,
+      "enob_est": 6.69
+    },
+    {
+      "beta": 0.08,
+      "chi_exact": 25.0,
+      "precond_order": 2,
+      "bits_init": 6,
+      "bits_final": 6,
+      "converged": true,
+      "iterations": 273,
+      "eta_holder": 0.91429,
+      "rel_err_vs_fp64": 1.5545133549137943e-11,
+      "chi_err": 5.934097657700477e-10,
+      "enob_est": 6.69
+    },
+    {
+      "beta": 0.08,
+      "chi_exact": 25.0,
+      "precond_order": 3,
+      "bits_init": 6,
+      "bits_final": 8,
+      "converged": true,
+      "iterations": 199,
+      "eta_holder": 0.88419,
+      "rel_err_vs_fp64": 1.5086853652170794e-11,
+      "chi_err": 5.759233090429916e-10,
+      "enob_est": 8.7
+    }
+  ],
+  "d4_ym_beta_075_bit_sweep": [
+    {
+      "bits": 4,
+      "converged": true,
+      "iterations": 82,
+      "eta_holder": 1.18,
+      "rel_err_vs_fp64": 6.349369273417854e-12,
+      "enob_est": 4.62
+    },
+    {
+      "bits": 6,
+      "converged": true,
+      "iterations": 126,
+      "eta_holder": 0.82381,
+      "rel_err_vs_fp64": 8.315916551525095e-12,
+      "enob_est": 6.69
+    },
+    {
+      "bits": 8,
+      "converged": true,
+      "iterations": 114,
+      "eta_holder": 0.80588,
+      "rel_err_vs_fp64": 6.929385714027422e-12,
+      "enob_est": 8.7
+    },
+    {
+      "bits": 10,
+      "converged": true,
+      "iterations": 117,
+      "eta_holder": 0.81085,
+      "rel_err_vs_fp64": 7.44386402717283e-12,
+      "enob_est": 10.71
+    }
+  ],
+  "optical_4f_convolution": {
+    "N": 256,
+    "parseval_rel_err": 3.543319241585092e-16,
+    "max_abs_err": 0.0
+  },
+  "su3_weyl_dual_rail_moments": [
+    {
+      "moment": "E_chi2",
+      "exact": 0.05555555555555555,
+      "by_bits": {
+        "4": {
+          "dual_rail": 0.0520351356411353,
+          "abs_err": 0.0035204199144202517
+        },
+        "6": {
+          "dual_rail": 0.055369477357293216,
+          "abs_err": 0.00018607819826233635
+        },
+        "8": {
+          "dual_rail": 0.05541221978486564,
+          "abs_err": 0.0001433357706899091
+        },
+        "10": {
+          "dual_rail": 0.0555426836065188,
+          "abs_err": 1.2871949036749597e-05
+        },
+        "12": {
+          "dual_rail": 0.05556184625926021,
+          "abs_err": 6.29070370465612e-06
+        }
+      }
+    },
+    {
+      "moment": "E_chi4",
+      "exact": 0.009259259259259259,
+      "by_bits": {
+        "4": {
+          "dual_rail": 0.006581102143362234,
+          "abs_err": 0.00267815711589702
+        },
+        "6": {
+          "dual_rail": 0.008508923964760422,
+          "abs_err": 0.0007503352944988311
+        },
+        "8": {
+          "dual_rail": 0.009123500129616043,
+          "abs_err": 0.00013575912964321028
+        },
+        "10": {
+          "dual_rail": 0.009243113506801598,
+          "abs_err": 1.6145752457655607e-05
+        },
+        "12": {
+          "dual_rail": 0.00925856043669489,
+          "abs_err": 6.988225643642099e-07
+        }
+      }
+    },
+    {
+      "moment": "E_chi6",
+      "exact": 0.002786351165980796,
+      "by_bits": {
+        "4": {
+          "dual_rail": 0.002081910781303909,
+          "abs_err": 0.0007044403846768834
+        },
+        "6": {
+          "dual_rail": 0.0024609645729995367,
+          "abs_err": 0.00032538659298125567
+        },
+        "8": {
+          "dual_rail": 0.002644447012159266,
+          "abs_err": 0.00014190415382152625
+        },
+        "10": {
+          "dual_rail": 0.002754269477422349,
+          "abs_err": 3.208168855844311e-05
+        },
+        "12": {
+          "dual_rail": 0.0027780502215948378,
+          "abs_err": 8.300944385954568e-06
+        }
+      }
+    },
+    {
+      "moment": "E_d_omega_sq",
+      "exact": 0.16666666666666666,
+      "by_bits": {
+        "4": {
+          "dual_rail": 0.16036393305533725,
+          "abs_err": 0.006302733611329464
+        },
+        "6": {
+          "dual_rail": 0.16532096020439135,
+          "abs_err": 0.001345706462275359
+        },
+        "8": {
+          "dual_rail": 0.16647272422744783,
+          "abs_err": 0.000193942439218886
+        },
+        "10": {
+          "dual_rail": 0.1667390196919541,
+          "abs_err": 7.235302528738052e-05
+        },
+        "12": {
+          "dual_rail": 0.16667366605192074,
+          "abs_err": 6.9993852540306545e-06
+        }
+      }
+    }
+  ],
+  "ALL_PASS": false
+}

@@ -1,0 +1,62 @@
+{
+  "probe": "probe_704_silicon_photonics_thermo_mrr_v4",
+  "author": "Qamar Munawer (ai is being used as a tool.)",
+  "rng_used": 0,
+  "shot_noise_power_ratios": {
+    "6_to_8": 16.0,
+    "8_to_12": 256.0,
+    "8_to_16": 65536.0
+  },
+  "thermo_optic_1550nm": {
+    "mrr_shift_pm_per_K": 72.075,
+    "wg_100um_phase_rad_per_K": 0.0754
+  },
+  "mrr_thermal_sweep_d4_beta_075": [
+    {
+      "delta_t_c": 0.0,
+      "shift_pm": 0.0,
+      "max_weight_err": 0.0,
+      "rms_weight_err": 0.0,
+      "res_after_25_fp": 0.0003203050920469566,
+      "err_after_25_fp": 0.0027357896792943315,
+      "stable_25_fp": true
+    },
+    {
+      "delta_t_c": 0.01,
+      "shift_pm": 0.721,
+      "max_weight_err": 0.00956,
+      "rms_weight_err": 0.009545,
+      "res_after_25_fp": 2.8601618836147572e-09,
+      "err_after_25_fp": 7.516680874138059e-09,
+      "stable_25_fp": true
+    },
+    {
+      "delta_t_c": 0.1,
+      "shift_pm": 7.208,
+      "max_weight_err": 0.0915,
+      "rms_weight_err": 0.091321,
+      "res_after_25_fp": 1.810298046938563e+16,
+      "err_after_25_fp": 1.546211670167299e+17,
+      "stable_25_fp": false
+    },
+    {
+      "delta_t_c": 0.5,
+      "shift_pm": 36.038,
+      "max_weight_err": 0.37341,
+      "rms_weight_err": 0.372643,
+      "res_after_25_fp": 6.0194910181850956e+32,
+      "err_after_25_fp": 5.1413673436399066e+33,
+      "stable_25_fp": false
+    },
+    {
+      "delta_t_c": 1.0,
+      "shift_pm": 72.075,
+      "max_weight_err": 0.58725,
+      "rms_weight_err": 0.586036,
+      "res_after_25_fp": 6.8295981066916e+37,
+      "err_after_25_fp": 5.83329596636162e+38,
+      "stable_25_fp": false
+    }
+  ],
+  "ALL_PASS": true
+}

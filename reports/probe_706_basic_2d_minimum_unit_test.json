@@ -1,0 +1,103 @@
+{
+  "probe": "probe_706_basic_2d_minimum_unit_test",
+  "author": "Qamar Munawer (ai is being used as a tool.)",
+  "rng_used": 0,
+  "test1_1d_vs_2d_su3_curvature": {
+    "chain_1d_max_residual_after_gauge": 1.1102230246251565e-16,
+    "plaquette_2d_curvature_before": 0.10464759524580469,
+    "plaquette_2d_curvature_after": 0.10464759524580491,
+    "plaquette_2d_gauge_inv_err": 2.220446049250313e-16,
+    "pass": true
+  },
+  "test2_tidal_1d_vs_2d_ribbon": {
+    "K": 1.0,
+    "cases": [
+      {
+        "width_w": 0.0,
+        "tidal_accel_s0": -0.0,
+        "xi_at_pi_2": 0.0
+      },
+      {
+        "width_w": 0.01,
+        "tidal_accel_s0": -0.01,
+        "xi_at_pi_2": 0.0
+      },
+      {
+        "width_w": 0.05,
+        "tidal_accel_s0": -0.05,
+        "xi_at_pi_2": 0.0
+      },
+      {
+        "width_w": 0.1,
+        "tidal_accel_s0": -0.1,
+        "xi_at_pi_2": 0.0
+      }
+    ],
+    "pass": true
+  },
+  "test3_finite_thickness_2d_slab": {
+    "sweep": [
+      {
+        "thickness_h": 0.05,
+        "E_inplane": 19.7392,
+        "E_thickness": 3947.8418,
+        "leakage_fraction": 0.004975
+      },
+      {
+        "thickness_h": 0.1,
+        "E_inplane": 19.7392,
+        "E_thickness": 986.9604,
+        "leakage_fraction": 0.019608
+      },
+      {
+        "thickness_h": 0.25,
+        "E_inplane": 19.7392,
+        "E_thickness": 157.9137,
+        "leakage_fraction": 0.111111
+      },
+      {
+        "thickness_h": 0.5,
+        "E_inplane": 19.7392,
+        "E_thickness": 39.4784,
+        "leakage_fraction": 0.333333
+      },
+      {
+        "thickness_h": 1.0,
+        "E_inplane": 19.7392,
+        "E_thickness": 9.8696,
+        "leakage_fraction": 0.666667
+      }
+    ],
+    "pass": false
+  },
+  "test4_area_volume_scaling": {
+    "sweep": [
+      {
+        "L": 4,
+        "area_2d_faces": 96,
+        "volume_3d_cells": 64,
+        "area_over_vol": 1.5
+      },
+      {
+        "L": 8,
+        "area_2d_faces": 384,
+        "volume_3d_cells": 512,
+        "area_over_vol": 0.75
+      },
+      {
+        "L": 16,
+        "area_2d_faces": 1536,
+        "volume_3d_cells": 4096,
+        "area_over_vol": 0.375
+      },
+      {
+        "L": 32,
+        "area_2d_faces": 6144,
+        "volume_3d_cells": 32768,
+        "area_over_vol": 0.1875
+      }
+    ],
+    "pass": true
+  },
+  "ALL_PASS": false
+}

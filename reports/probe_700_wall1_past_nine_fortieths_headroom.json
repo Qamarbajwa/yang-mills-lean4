@@ -1,0 +1,45 @@
+{
+  "probe": "probe_700_wall1_past_nine_fortieths_headroom",
+  "author": "Qamar Munawer (ai is being used as a tool.)",
+  "rng_used": 0,
+  "epistemic_tier": "Tier 1A diagnostic (Tier 2 & Clay YM STRICTLY OPEN)",
+  "quadrature_drift_144_vs_192": 0.0,
+  "exact_moments": {
+    "E_chi2": "1/18",
+    "E_chi4": "1/108",
+    "E_chi6": "65/23328",
+    "E_chi8_weyl192": 0.001158598155768937,
+    "E_chi10_weyl192": 0.0005751314586191125,
+    "s6_sqrt_term": 7.801844013088986,
+    "s8_sqrt_term": 40.2472064419146,
+    "s6_ub_rat": "3901/500",
+    "s8_ub_rat": "5031/125"
+  },
+  "t2_comparison": {
+    "t2_cs_f174": 1.7777777777777777,
+    "t2_aligned_omega_exact": 1.481481481481481,
+    "t2_overhead_ratio": 1.2000000000000004
+  },
+  "ceilings_apples_to_apples": {
+    "f174_phi2_ceiling": 0.22537069531835247,
+    "f175_adj_t4_ceiling": 0.23209734138613378,
+    "f175_adj_t6_naive_tail_ceiling": 0.23185965010380252,
+    "hc_with_aligned_t2_ceiling": 0.23444793339365969,
+    "rate_230_t4": 0.9874381363795093,
+    "rate_231_t4": 0.9934157153455072,
+    "rate_232_t4": 0.9994148764802844
+  },
+  "rat_cert_23_100": {
+    "beta": "23/100",
+    "exp_184_lt_630_100": true,
+    "phi4_ub": 0.06359545092868212,
+    "ef2_ub": 0.015223770272810416,
+    "C_ub_sq": 1.003823747179404,
+    "target_256_255": 1.003921568627451,
+    "passes": true,
+    "gain_vs_f174_pct": 2.2222222222222143,
+    "gain_vs_f169_pct": 14.999999999999991,
+    "gain_vs_f164_pct": 268.0
+  },
+  "ALL_PASS": true
+}
