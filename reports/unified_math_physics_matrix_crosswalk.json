@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0-clean-room-crosswalk",
+  "author": "Qamar Munawer",
+  "methodology": "ai is being used as a tool.",
+  "clean_room_policy": {
+    "external_code_imported": false,
+    "external_identifiers_copied": false,
+    "vendor_leaks": 0,
+    "horizon_lock": "WitnessBoundSUN3Tier2HorizonLock true false false (UNTOUCHED)"
+  },
+  "source_audit_ref": "reports/rh_claude_openai_full_module_mapping.json",
+  "wave_1_modules": [
+    {
+      "id": "Bridge01",
+      "file": "formal/yang_mills_blueprint/YangMillsBlueprint/PhysicalMechanism/Bridge01_LogSumExpPriceAndPressure.lean",
+      "pure_math": "Convex log-sum-exp free-energy duality (Gibbs-Legendre), subadditivity, and thermodynamic pressure upper bounds",
+      "matrix_math": "Log-sum-exp / matrix trace-exp (Golden-Thompson / Jensen) and soft tensor-rank upper bounds",
+      "physics": "Helmholtz free energy F = -ln Z, thermodynamic pressure P = (1/V) ln Z, and closed-budget Boltzmann equilibrium",
+      "projects": ["P02", "P03", "P06"],
+      "anchor_theorems": ["wilsonPartitionD4", "wilsonBoltzmannWeightD4", "wilsonHaarD4"]
+    },
+    {
+      "id": "Bridge02",
+      "file": "formal/yang_mills_blueprint/YangMillsBlueprint/PhysicalMechanism/Bridge02_InvolutionReflectionAndResonancePSD.lean",
+      "pure_math": "Abstract involution reflection positivity (theta^2 = id) and factorized symmetric kernel Gram PSD",
+      "matrix_math": "Symmetric positive-semidefinite Gram matrices G_ij = <theta F_i, F_j> >= 0 and Cauchy-Schwarz / 2x2 determinant bounds",
+      "physics": "Osterwalder-Seiler reflection positivity (F163), time-reversal resonance symmetry (s <-> 1-s), and Hilbert inner products",
+      "projects": ["P02", "P03", "P05"],
+      "anchor_theorems": ["d4_os_reflection_positivity_4d", "d4_two_step_transfer_gram_psd_4d"]
+    },
+    {
+      "id": "Bridge03",
+      "file": "formal/yang_mills_blueprint/YangMillsBlueprint/PhysicalMechanism/Bridge03_ModularClockDigitPackingAndTwist.lean",
+      "pure_math": "Discrete circular phase / DFT orthogonality, base-q digit packing bounds, and Z_3 center-twist 3-cycle closure",
+      "matrix_math": "DFT / Vandermonde / circulant diagonalization and unitary phase-orthogonality matrices",
+      "physics": "Z_3 center twists in SU(3) (omega^3 = 1, char = -1/2), WDM orthogonal wavelength channels, and modular phase clocks",
+      "projects": ["P02", "P06"],
+      "anchor_theorems": ["sunChar 3", "SUNGroup 3"]
+    },
+    {
+      "id": "Bridge04",
+      "file": "formal/yang_mills_blueprint/YangMillsBlueprint/PhysicalMechanism/Bridge04_DyadicScaleBandCompression.lean",
+      "pure_math": "Dyadic scale-band telescoping, geometric decay envelopes, and marginal compression inequalities",
+      "matrix_math": "Block-diagonal / multiscale band-compression operators and telescoping norm bounds",
+      "physics": "D4 block-spin RG shells (L -> L/2, F166), 3D Navier-Stokes dyadic enstrophy shells, and logarithmic prime scale bands",
+      "projects": ["P02", "P03", "P04"],
+      "anchor_theorems": ["effWeightD4", "effActionDefectD4", "wilsonHaarD4"]
+    }
+  ],
+  "wave_2_planned_modules": [
+    {
+      "id": "Bridge05",
+      "title": "ProductFormulaClosedBudget",
+      "pure_math": "Global product-formula closed budget = 1 (archimedean x non-archimedean squeeze)",
+      "matrix_math": "Determinant / norm-product invariants under diagonal scaling",
+      "physics": "Closed unit-budget conservation (E_R + E_L = 1, probability normalization)",
+      "projects": ["P01", "P02", "P03", "P05"]
+    },
+    {
+      "id": "Bridge06",
+      "title": "CommutingHeckeFrobeniusEigenbases",
+      "pure_math": "Commuting self-adjoint operator families (Hecke / Frobenius-type) with joint eigenbases",
+      "matrix_math": "Simultaneously diagonalizable commuting Hermitian / normal matrices",
+      "physics": "Compatible quantum observables & symmetry-sector decomposition",
+      "projects": ["P01", "P03", "P05"]
+    },
+    {
+      "id": "Bridge07",
+      "title": "IntertwiningLiftAndGramSpanning",
+      "pure_math": "Intertwining lifts preserving inner products & full-rank Gram spanning determinants",
+      "matrix_math": "Isometric embeddings, Gram determinants det(G) > 0, and linear independence certificates",
+      "physics": "Transfer-channel mode completeness & basis-independent observables",
+      "projects": ["P01", "P03", "P05", "P06"]
+    },
+    {
+      "id": "Bridge08",
+      "title": "AdditiveComparisonAndPrecisionLift",
+      "pure_math": "Truncated mod-p / Witt-style additive precision lifts & filtered comparison maps",
+      "matrix_math": "Nilpotent-perturbed upper-triangular matrix lifts & filtration preservation",
+      "physics": "Multi-resolution quantization lift & error-bounded discrete-to-continuous dictionaries",
+      "projects": ["P01", "P03", "P05"]
+    }
+  ]
+}
