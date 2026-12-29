@@ -284,15 +284,15 @@ def build_pipeline_stages(audit: dict[str, Any], git_head: str) -> list[dict[str
         {
             "serial": 4,
             "serial_id": "S04",
-            "mechanism": "Scale-2 Block-Spin RG, Symanzik, CT Freeze & Observer-Shift Boundary Echo (`F158`–`F183`)",
+            "mechanism": "Scale-2 Block-Spin RG, CT Freeze, Schur Flux & `SU(3)` Adjoint/Vortex Screening (`F158`–`F184`)",
             "matrix_ids": ["MS-05"],
             "transition_ids": ["T05", "T06"],
             "predecessors": ["S01"],
             "successors": ["S03", "S09"],
-            "status": "ACTIVE · F177–F183 SEALED",
-            "formula": r"$m^2\!\sum g+\Phi_{\partial I}=1,\;E_{\mathrm{Haar}}[\chi_3^2]=\frac{1}{18},\;\alpha^k\le e^{-k(1-\alpha)}$",
-            "result": f"`F177`–`F183` (`{git_head}`): Symanzik, non-fact. filtration, `512` tris/blk, CT freeze `e^-12b`, observer-shift invariance, bulk-to-edge Gauss law vs `m>0`, unfrozen patch tower & `SU(3)` `1/18` (`9x` weaker than `U(1)` `1/2`)",
-            "why": "**Exact Tier 2 Next Target (`S09`):** `m=0` non-absorbing echoes preserve unit Gauss flux; prove finite unfrozen `D_4` patch radius `R*(beta)` crosses `sum_{dB_R} c_B < 1` on `beta in [113/500, beta_max]`.",
+            "status": "ACTIVE · F177–F184 SEALED",
+            "formula": r"$\chi_{\mathrm{adj}}(\omega U)=\chi_{\mathrm{adj}}(U),\;E[\chi_{\mathrm{adj}}]=0,\;m_v=-\ln(1-\frac{3}{2}p_v),\;(I-\tfrac{1}{16}A_{\mathrm{in}})s=\tfrac{1}{16}A_{\partial}\!\Rightarrow\! s=1$",
+            "result": f"`F177`–`F184` (`{git_head}`): Symanzik, filtration, CT freeze `e^-12b`, shift invariance, Gauss vs `m_v>0` flux, `Z_3`-blind `chi_adj`, multi-path RMS `<1`, & scalar unit-row-sum identity",
+            "why": "**Proven No-Free-Lunch Wall (`S09`):** Flat scalar `1/16` in `(I - C_BB)^-1 C_BdB` gives `s = 1` identically; beating `beta = 113/500` requires genuine multi-link non-Abelian `T_{B_2}` cancellation.",
         },
         {
             "serial": 5,
@@ -439,12 +439,12 @@ def build_matrix_systems(audit: dict[str, Any], git_head: str) -> list[dict[str,
             "track": "CORE-LEAN",
             "name": "2x2 Block Schur-Complement Hessian Matrix System",
             "dim_group": "Block H = [[A, B], [B^T, D]], S = D - B^T A^-1 B",
-            "status": "ACTIVE · F177–F183 SEALED",
-            "formula": r"$S = D - B^T A^{-1} B,\;m^2\!\sum g+\Phi_{\partial I}=1,\;E[\chi_3^2]=\frac{1}{18},\;e^{-12\beta}\mathrm{Var}_\mu\le\mathrm{Var}_{\gamma_e}$",
-            "used_where": "`F175`–`F183` (`effWeightD4`, `condExpLinkD4`, unfrozen patch `T_B`)",
-            "solves": "Vacuum norm, Symanzik `(35/79,44/79)`, non-fact. filtration, `512`-tri gulf `[113/500, 12.48]`, CT freeze `e^-12b`, observer-shift invariance, Gauss vs `m>0` Schur flux, unfrozen patch tower & `SU(3)` `1/18` echo.",
-            "verified_result": "`F177`–`F183` sealed (`VERIFY_EXIT=0`, `70/70` gov pytests); `Probe F183` (`0`-RNG): `m=0` flux=`1.0`, `SU(3)/U(1)` `6.4x-8.8x` weaker echo, unfrozen `B_1` cuts DS sum `1.45x-3.61x`.",
-            "stage_ref": "S04 (`F175`–`F183`)",
+            "status": "ACTIVE · F177–F184 SEALED",
+            "formula": r"$S = D - B^T A^{-1} B,\;\chi_{\mathrm{adj}}(\omega U)=\chi_{\mathrm{adj}}(U),\;m_v=-\ln(1-\frac{3}{2}p_v),\;s=1$",
+            "used_where": "`F175`–`F184` (`effWeightD4`, `condExpLinkD4`, `T_B`, `chi_adj`)",
+            "solves": "Vacuum norm, Symanzik, filtration, CT freeze `e^-12b`, shift invariance, vortex flux break `m_v>0`, `Z_3`-blind adjoint scrambling, multi-path RMS `<1`, & scalar unit-row-sum identity.",
+            "verified_result": "`F177`–`F184` sealed (`VERIFY_EXIT=0`, `70/70` gov pytests); `Probe F184` (`0`-RNG): `card(dB_R)=[1,16,104,344]`, `SU(3)` R=3 Z3-TV `2.36e-3` vs `U(1)` `0.234` (`99x`), scalar Schur row sum = `1.000000`.",
+            "stage_ref": "S04 (`F175`–`F184`)",
             "feeds_into": ["MS-06 (T06)"],
         },
         {
@@ -571,11 +571,11 @@ def build_matrix_into_matrix_transitions() -> list[dict[str, Any]]:
             "tid": "T05",
             "from_ms": "MS-01",
             "to_ms": "MS-05",
-            "status": "ACTIVE · F177–F183 SEALED",
+            "status": "ACTIVE · F177–F184 SEALED",
             "kind": "FORMAL-LEAN",
-            "operator": r"Block-spin + Symanzik + non-fact. filtration + CT freeze + observer-shift invariance, Schur flux `m^2\sum g+\Phi_{\partial}=1`, unfrozen patch `T_B` & `SU(3)` `1/18`",
-            "files": "`F166` + `F170` + `F175` + `F177`–`F183`",
-            "output_result": "Sealed (`Check 1A`): `m=0` Gauss law vs `m>0` attenuation, `SU(3)` `9x` weaker than `U(1)`; finite `R*(beta)` DS crossing OPEN.",
+            "operator": r"Block-spin + Symanzik + CT freeze + Schur flux + `Z_3`-blind `chi_adj`, multi-path RMS `<1`, vortex `m_v>0`, scalar unit-sum `s=1`",
+            "files": "`F166` + `F170` + `F175` + `F177`–`F184`",
+            "output_result": "Sealed (`Check 1A`): `Z_3`-blind scrambling separated from vortices; genuine multi-link `T_{B_2}` cancellation past `0.226` OPEN.",
         },
         {
             "serial": 6,
@@ -585,7 +585,7 @@ def build_matrix_into_matrix_transitions() -> list[dict[str, Any]]:
             "status": "OPEN · TIER 2",
             "kind": "OPEN-TIER2",
             "operator": r"Schur complement $S=D-B^T A^{-1}B\succeq c_{\mathrm{eff}}I$ + Combes-Thomas decay bounds `effActionDefectD4` across zoom steps",
-            "files": "`F183+` -> `F158` (`inv_g_next = inv_g - Δ + rem`) -> `Target_FLAG2`",
+            "files": "`F184+` -> `F158` (`inv_g_next = inv_g - Δ + rem`) -> `Target_FLAG2`",
             "output_result": "**OPEN:** Needs uniform small-field + large-field polymer control $\\sum\\delta_k<\\infty$ (`b2 = false`).",
         },
         {
@@ -819,7 +819,7 @@ def render_physics_math_board(ledger: dict[str, Any]) -> str:
     lines.append("        M1[\"S01 [SEALED] F162 (bffe4b3) [MS-01]<br/>SiteD4 (Even L, L>=4), m_tri=1 exact<br/>FLAG1A SU(3) wilsonHaarD4 gauge invariance\"]:::sealed")
     lines.append("        M2[\"S02 [SEALED] F163 (0188db6) + F165 (79d9ba6) [MS-02]<br/>Non-abelian Haar inv-invariance<br/>OS positivity + log-convexity (all beta>=0)\"]:::sealed")
     lines.append(f"        M3[\"S03 [SEALED] F164->F174->F176 (4ac5d53) [MS-03, MS-04]<br/>Cayley-Hamilton adjugate: t1 = 5/24<br/>Check 3A ({a['check_3a_nc']}/{a['total_files']}): beta in [0, 113/500)\"]:::sealed")
-    lines.append(f"        M4[\"S04 [SEALED] F158..F183 ({ledger['git_head']}) [MS-05]<br/>Symanzik + filtration + CT freeze e^-12b<br/>Shift inv, Schur flux & SU(3) 1/18\"]:::sealed")
+    lines.append(f"        M4[\"S04 [SEALED] F158..F184 ({ledger['git_head']}) [MS-05]<br/>Freeze, flux, Z3-blind adj & vortex m_v<br/>Scalar Schur s=1 => need joint T_B2\"]:::sealed")
     lines.append("        M5[\"S05 [NUM RECEIPT] 4-Beta Extrapolation [MS-07]<br/>sqrt(8t0)*m0++ = 3.658 +- 0.164 (chi2/dof=0.05)<br/>Group kept separate: SU(2) GPU vs SU(3) Lean\"]:::num")
     lines.append("        M9[\"S09 [OPEN TIER 2] Target_FLAG2 (b2 = false) [MS-06]<br/>Compact-window uniform gap [113/500, beta_max]<br/>Uniform polymer control of effActionDefectD4\"]:::open")
     lines.append("        M10[\"S10 [OPEN TIER 2] Target_FLAG3 (b3 = false) [MS-06]<br/>F13 TrapFreeContinuumSpec + E-GROUP-GEN<br/>OS0'-OS4 reconstruction & Delta > 0\"]:::open")
@@ -965,7 +965,7 @@ def render_matrix_system_registry(ledger: dict[str, Any]) -> str:
     lines.append("        MS02[\"#02 MS-02 [SEALED]: NxN OS Gram & T_2step >= 0<br/>S02 · F163, F165 | Hilbert Space & Log-Convexity\"]:::sealed")
     lines.append("        MS03[\"#03 MS-03 [SEALED]: 3x3 Cayley-Hamilton Adjugate<br/>S03 · F176 | t1 = 5/24 -> beta < 113/500\"]:::sealed")
     lines.append(f"        MS04[\"#04 MS-04 [RETIRED >0.226]: N_E x N_E Dobrushin Sweep<br/>S03/S06 · F164-F176 | Check 3A ({a['check_3a_nc']}/{a['total_files']})\"]:::retired")
-    lines.append("        MS05[\"#05 MS-05 [SEALED]: 2x2 Block Schur + DS Patch<br/>S04 · F175+F177-F183 | Flux, Freeze & SU(3) 1/18\"]:::sealed")
+    lines.append("        MS05[\"#05 MS-05 [SEALED]: 2x2 Block Schur + Adj/Vortex<br/>S04 · F175+F177-F184 | chi_adj, m_v & s=1\"]:::sealed")
     lines.append("        MS06[\"#06 MS-06 [OPEN TIER 2]: Multi-Scale Polymer Kernel<br/>S09/S10 · Target_FLAG2/3 | STRICTLY OPEN\"]:::open")
     lines.append("        MS01 -- \"T01: Fubini W+W-Wb\" --> MS02")
     lines.append("        MS01 -- \"T02: adj(I-W)(I+W)\" --> MS03")

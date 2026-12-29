@@ -152,7 +152,7 @@ def render_svg(ledger: dict[str, Any], f178_probe: dict[str, Any] | None) -> str
 
   <!-- Header -->
   <text x="800" y="60" text-anchor="middle" class="t-title">4D SU(3) D4 YANG-MILLS VERIFICATION BRIDGE</text>
-  <text x="800" y="84" text-anchor="middle" class="t-sub">Live Blueprint Driven by ACTIVE_PHYSICS_MATH_MATRIX.json  |  HEAD {esc(head)} ({esc(branch)})  |  F162-F183 Verified Finite &amp; Projective Layers  |  Tier 2 STRICTLY OPEN</text>
+  <text x="800" y="84" text-anchor="middle" class="t-sub">Live Blueprint Driven by ACTIVE_PHYSICS_MATH_MATRIX.json  |  HEAD {esc(head)} ({esc(branch)})  |  F162-F184 Verified Finite &amp; Projective Layers  |  Tier 2 STRICTLY OPEN</text>
 
   <!-- Status Lock Pill -->
   <rect x="545" y="98" width="510" height="28" rx="14" fill="{C_OPEN_BG}" stroke="{C_OPEN_BD}" stroke-width="1.4"/>
@@ -239,7 +239,7 @@ def render_svg(ledger: dict[str, Any], f178_probe: dict[str, Any] | None) -> str
   <rect x="530" y="{y_deck+8}" width="350" height="20" rx="4" fill="{C_OPEN_BG}" stroke="{C_OPEN_BD}" stroke-width="0.8"/>
   <text x="705" y="{y_deck+22}" text-anchor="middle" class="t-badge" fill="{C_OPEN}">OPEN: [{esc(beta_ir_frac)}, beta_max]  |  Hyp. 4.1  |  b2 = false</text>
   <rect x="1020" y="{y_deck+8}" width="240" height="20" rx="4" fill="{C_RG_BG}" stroke="{C_RG_BD}" stroke-width="0.8"/>
-  <text x="1140" y="{y_deck+22}" text-anchor="middle" class="t-badge" fill="{C_RG}">SEALED: F177-F183 (RG+DS Echo)</text>
+  <text x="1140" y="{y_deck+22}" text-anchor="middle" class="t-badge" fill="{C_RG}">SEALED: F177-F184 (Adj+Vortex)</text>
   <rect x="1334" y="{y_deck+8}" width="156" height="20" rx="4" fill="{C_OPEN_BG}" stroke="{C_OPEN_BD}" stroke-width="0.8"/>
   <text x="1412" y="{y_deck+22}" text-anchor="middle" class="t-badge" fill="{C_OPEN}">OPEN: a-&gt;0  |  b3 = false</text>
 
@@ -270,11 +270,11 @@ def render_svg(ledger: dict[str, Any], f178_probe: dict[str, Any] | None) -> str
     <rect x="1008" y="176" width="274" height="106" rx="8" fill="{C_RG_BG}" stroke="{C_RG_BD}" stroke-width="1.6"/>
     <rect x="1018" y="185" width="76" height="18" rx="4" fill="{C_RG}"/>
     <text x="1056" y="198" text-anchor="middle" class="t-badge" fill="#fff">SEALED S04</text>
-    <text x="1102" y="198" class="t-card-h" fill="{C_RG}">F177-F183 RG+Echo</text>
-    <text x="1020" y="219" class="t-mono" fill="{C_INK}">Symanzik | Non-fact. filt. | gulf &gt;12</text>
-    <text x="1020" y="236" class="t-mono" fill="{C_INK}">CT freeze e^-12b | Schur flux=1 vs &lt;1</text>
-    <text x="1020" y="253" class="t-body">Unfrozen T_B | SU(3) 1/18 vs U(1) 1/2</text>
-    <text x="1020" y="270" class="t-body">Next: finite R*(beta) DS crossing</text>
+    <text x="1102" y="198" class="t-card-h" fill="{C_RG}">F177-F184 Adj+Vortex</text>
+    <text x="1020" y="219" class="t-mono" fill="{C_INK}">Symanzik | filt. | CT freeze e^-12b</text>
+    <text x="1020" y="236" class="t-mono" fill="{C_INK}">Z3-blind chi_adj | m_v vortex break</text>
+    <text x="1020" y="253" class="t-body">Scalar Schur s=1 (no free R-lift)</text>
+    <text x="1020" y="270" class="t-body">Next: joint 17-link T_B2 cancellation</text>
   </g>
 
   <g class="span-card" data-card="cont">
@@ -375,7 +375,7 @@ def render_html(svg: str, ledger: dict[str, Any]) -> str:
     details = {
         "ir": "Strong-coupling D4 SU(3) uniform-in-L exponential clustering (F164->F174->F176). Single-link Dobrushin is certified strictly on [0, 113/500) and retired above 0.2260.",
         "gap": "Tier 2 OPEN (b2 = false): No unconditional uniform-in-L proof covers beta in [113/500, beta_max] (Hypothesis 4.1). Closing T06 requires uniform-in-(L, V) anharmonic & large-field polymer control of effActionDefectD4.",
-        "rg": "Sealed F177-F183: exact effWeightD4/effWeightSmallD4/effActionDefectD4, Symanzik (35/79, 44/79), non-factorized filtration, 512-tri gulf [0.2260, 12.48], F182 CT single-link freeze & exp(-12*beta) HS floor, and F183 observer-shift invariance, bulk-to-edge Schur flux conservation (m=0 Gauss law vs m>0 attenuation), unfrozen patch tower T_B, and exact SU(3) 1/18 echo variance (9x weaker than U(1) 1/2).",
+        "rg": "Sealed F177-F184: effWeightD4/effWeightSmallD4/effActionDefectD4, Symanzik (35/79, 44/79), non-factorized filtration, 512-tri gulf [0.2260, 12.48], F182 CT freeze & exp(-12*beta) HS floor, F183 shift invariance, Schur flux & SU(3) 1/18 echo, and F184 Z3-blind adjoint character, multi-path RMS < 1, active vortex m_v flux break, and scalar Schur unit-row-sum identity (s = 1).",
         "cont": "Tier 2 OPEN (b3 = false): Continuum limit a(beta) -> 0, OS0'-OS4 Wightman reconstruction on R^4, physical mass gap Delta_phys > 0, and general centerless gauge groups (SO(3), PSU(3), G2).",
         "base": "F162 (FLAG1A gauge invariance on 24-root D4 lattice, Even L >= 4, m_tri = 1) + F163/F165 (0-straddling time mirror, OS positivity & log-convexity for all beta >= 0).",
         "gpu": "MS-07 numerical guidance ONLY (2x2 SU(2) on RTX A2000, L=16..24, beta=1.38..1.50, R = 0.1211 +/- 0.0059, chi^2/dof = 0.75). Strictly separated from Lean 4 SU(3) theorems.",

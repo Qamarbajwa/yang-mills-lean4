@@ -86,7 +86,7 @@
 
   <!-- Header -->
   <text x="800" y="60" text-anchor="middle" class="t-title">4D SU(3) D4 YANG-MILLS VERIFICATION BRIDGE</text>
-  <text x="800" y="84" text-anchor="middle" class="t-sub">Live Blueprint Driven by ACTIVE_PHYSICS_MATH_MATRIX.json  |  HEAD 29612b6 (release/v1.10.0-ym176)  |  F162-F183 Verified Finite &amp; Projective Layers  |  Tier 2 STRICTLY OPEN</text>
+  <text x="800" y="84" text-anchor="middle" class="t-sub">Live Blueprint Driven by ACTIVE_PHYSICS_MATH_MATRIX.json  |  HEAD 5577eaf (release/v1.10.0-ym176)  |  F162-F184 Verified Finite &amp; Projective Layers  |  Tier 2 STRICTLY OPEN</text>
 
   <!-- Status Lock Pill -->
   <rect x="545" y="98" width="510" height="28" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
@@ -305,7 +305,7 @@
   <rect x="530" y="508.0" width="350" height="20" rx="4" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="0.8"/>
   <text x="705" y="522.0" text-anchor="middle" class="t-badge" fill="#6d28d9">OPEN: [113/500, beta_max]  |  Hyp. 4.1  |  b2 = false</text>
   <rect x="1020" y="508.0" width="240" height="20" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="0.8"/>
-  <text x="1140" y="522.0" text-anchor="middle" class="t-badge" fill="#1d4ed8">SEALED: F177-F183 (RG+DS Echo)</text>
+  <text x="1140" y="522.0" text-anchor="middle" class="t-badge" fill="#1d4ed8">SEALED: F177-F184 (Adj+Vortex)</text>
   <rect x="1334" y="508.0" width="156" height="20" rx="4" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="0.8"/>
   <text x="1412" y="522.0" text-anchor="middle" class="t-badge" fill="#6d28d9">OPEN: a-&gt;0  |  b3 = false</text>
 
@@ -318,7 +318,7 @@
     <text x="120" y="219" class="t-mono" fill="#0f172a">F164: beta &lt; 1/16  (0.0625)</text>
     <text x="120" y="236" class="t-mono" fill="#0f172a">F174: beta &lt; 9/40  (0.2250)</text>
     <text x="120" y="253" class="t-mono" fill="#0f766e" font-weight="700">F176: beta &lt; 113/500 (0.2260, t1=5/24)</text>
-    <text x="120" y="270" class="t-body">Check 3A: 10/204 | Single-link retired &gt; 0.226</text>
+    <text x="120" y="270" class="t-body">Check 3A: 10/205 | Single-link retired &gt; 0.226</text>
   </g>
 
   <g class="span-card" data-card="gap">
@@ -336,11 +336,11 @@
     <rect x="1008" y="176" width="274" height="106" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
     <rect x="1018" y="185" width="76" height="18" rx="4" fill="#1d4ed8"/>
     <text x="1056" y="198" text-anchor="middle" class="t-badge" fill="#fff">SEALED S04</text>
-    <text x="1102" y="198" class="t-card-h" fill="#1d4ed8">F177-F183 RG+Echo</text>
-    <text x="1020" y="219" class="t-mono" fill="#0f172a">Symanzik | Non-fact. filt. | gulf &gt;12</text>
-    <text x="1020" y="236" class="t-mono" fill="#0f172a">CT freeze e^-12b | Schur flux=1 vs &lt;1</text>
-    <text x="1020" y="253" class="t-body">Unfrozen T_B | SU(3) 1/18 vs U(1) 1/2</text>
-    <text x="1020" y="270" class="t-body">Next: finite R*(beta) DS crossing</text>
+    <text x="1102" y="198" class="t-card-h" fill="#1d4ed8">F177-F184 Adj+Vortex</text>
+    <text x="1020" y="219" class="t-mono" fill="#0f172a">Symanzik | filt. | CT freeze e^-12b</text>
+    <text x="1020" y="236" class="t-mono" fill="#0f172a">Z3-blind chi_adj | m_v vortex break</text>
+    <text x="1020" y="253" class="t-body">Scalar Schur s=1 (no free R-lift)</text>
+    <text x="1020" y="270" class="t-body">Next: joint 17-link T_B2 cancellation</text>
   </g>
 
   <g class="span-card" data-card="cont">
@@ -427,8 +427,8 @@
   <!-- Live Telemetry Footer Strip -->
   <rect x="48" y="832" width="1506" height="72" rx="8" fill="#0f172a"/>
   <text x="70" y="858" class="t-mono" fill="#34d399" font-weight="700">VERIFY_NO_TRAPS v2.1:</text>
-  <text x="275" y="858" class="t-mono" fill="#f8fafc">8,207 theorems | Tier A: 1,802 (1,606 Core / 196 Bridge) | Tier B: 707 | Tier C: 5,698 | 0 sorryAx</text>
+  <text x="275" y="858" class="t-mono" fill="#f8fafc">8,212 theorems | Tier A: 1,807 (1,611 Core / 196 Bridge) | Tier B: 707 | Tier C: 5,698 | 0 sorryAx</text>
   <text x="70" y="878" class="t-mono" fill="#38bdf8" font-weight="700">ACTION-BRIDGE AUDIT:</text>
-  <text x="275" y="878" class="t-mono" fill="#f8fafc">204 core (excl. 8 Bridge01-08; 212 total) | SUB_RESULT_POS=113 | strict_1a_v1=41 | strict_1a_v2=42 | check_1a_plus=81 | check_3a_nc=10 | bad=0</text>
-  <text x="70" y="896" class="t-mono" fill="#cbd5e1">Generated UTC: 2026-12-29 15:28:42 UTC  |  Source: ACTIVE_PHYSICS_MATH_MATRIX.json  |  Author: Qamar Munawer (ai is being used as a tool.)</text>
+  <text x="275" y="878" class="t-mono" fill="#f8fafc">205 core (excl. 8 Bridge01-08; 213 total) | SUB_RESULT_POS=114 | strict_1a_v1=42 | strict_1a_v2=43 | check_1a_plus=82 | check_3a_nc=10 | bad=0</text>
+  <text x="70" y="896" class="t-mono" fill="#cbd5e1">Generated UTC: 2026-12-29 15:55:35 UTC  |  Source: ACTIVE_PHYSICS_MATH_MATRIX.json  |  Author: Qamar Munawer (ai is being used as a tool.)</text>
 </svg>

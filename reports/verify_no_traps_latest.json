@@ -1,9 +1,9 @@
 {
   "schema": "verify_no_traps_latest_v1",
-  "generated_utc": "2026-12-29 15:28:42 UTC",
+  "generated_utc": "2026-12-29 15:55:25 UTC",
   "verify_exit": 0,
-  "audit_line": "VerifyNoTraps v2.1 Full-Env Audit: 8207 theorems (0 sorryAx/custom axioms) | Tier A (Native Gauge/Measure/Operator): 1802 [Tier A-Core Pure Gauge: 1606 | Tier A-Bridge Observable Bridges: 196] | Tier B (Matrix/Real Analysis): 707 | Tier C (Scalar/Algebraic/Bool): 5698",
-  "f179_f183_axioms": [
+  "audit_line": "VerifyNoTraps v2.1 Full-Env Audit: 8212 theorems (0 sorryAx/custom axioms) | Tier A (Native Gauge/Measure/Operator): 1807 [Tier A-Core Pure Gauge: 1611 | Tier A-Bridge Observable Bridges: 196] | Tier B (Matrix/Real Analysis): 707 | Tier C (Scalar/Algebraic/Bool): 5698",
+  "f179_f184_axioms": [
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.d4_pos_root_tight_frame_and_4_plus_8_continuum_optical_split_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.d4_voronoi_16_coset_triality_shells_and_covariant_staple_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.d4_left_endpoint_31_46_optical_leak_vs_continuum_tree_norm_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -28,8 +28,13 @@
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF183D4ObserverShiftSchurFluxAndUnfrozenBoundaryEchoBridge.d4_unfrozen_patch_joint_marginal_and_boundary_echo_tower_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF183D4ObserverShiftSchurFluxAndUnfrozenBoundaryEchoBridge.d4_observer_shift_translation_gauge_covariant_invariance_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF183D4ObserverShiftSchurFluxAndUnfrozenBoundaryEchoBridge.d4_su3_one_eighteenth_echo_ratio_and_ds_block_decay_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
-    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF183D4ObserverShiftSchurFluxAndUnfrozenBoundaryEchoBridge.milestone_f183_d4_observer_shift_schur_flux_and_ds_block_capstone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF183D4ObserverShiftSchurFluxAndUnfrozenBoundaryEchoBridge.milestone_f183_d4_observer_shift_schur_flux_and_ds_block_capstone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF184D4AdjointScramblingVortexScreeningAndSchurUnitSumBridge.d4_su3_adjoint_char_z3_blind_and_haar_mean_zero_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF184D4AdjointScramblingVortexScreeningAndSchurUnitSumBridge.d4_su3_multipath_adjoint_vs_u1_exact_cancellation_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF184D4AdjointScramblingVortexScreeningAndSchurUnitSumBridge.d4_active_vortex_slip_breaks_gauss_flux_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF184D4AdjointScramblingVortexScreeningAndSchurUnitSumBridge.d4_scalar_dobrushin_schur_unit_row_sum_identity_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF184D4AdjointScramblingVortexScreeningAndSchurUnitSumBridge.milestone_f184_d4_adjoint_scrambling_vortex_and_schur_unit_sum_capstone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]"
   ],
   "lock_verified": "WitnessBoundSUN3Tier2HorizonLock true false false",
-  "sha256": "07b0d4beb0dfc7f3e08b87d076e08d2363f3e9c6d0d121979d80e1b6670d3a79"
+  "sha256": "638323342b4fab845e111b0018b68618ce3064f22a192cd5763cf899fbdafec9"
 }
