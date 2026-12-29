@@ -1,9 +1,9 @@
 {
   "schema": "verify_no_traps_latest_v1",
-  "generated_utc": "2026-12-29 15:55:25 UTC",
+  "generated_utc": "2026-12-29 22:02:35 UTC",
   "verify_exit": 0,
-  "audit_line": "VerifyNoTraps v2.1 Full-Env Audit: 8212 theorems (0 sorryAx/custom axioms) | Tier A (Native Gauge/Measure/Operator): 1807 [Tier A-Core Pure Gauge: 1611 | Tier A-Bridge Observable Bridges: 196] | Tier B (Matrix/Real Analysis): 707 | Tier C (Scalar/Algebraic/Bool): 5698",
-  "f179_f184_axioms": [
+  "audit_line": "VerifyNoTraps v2.1 Full-Env Audit: 8221 theorems (0 sorryAx/custom axioms) | Tier A (Native Gauge/Measure/Operator): 1812 [Tier A-Core Pure Gauge: 1616 | Tier A-Bridge Observable Bridges: 196] | Tier B (Matrix/Real Analysis): 707 | Tier C (Scalar/Algebraic/Bool): 5702",
+  "f179_f185_axioms": [
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.d4_pos_root_tight_frame_and_4_plus_8_continuum_optical_split_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.d4_voronoi_16_coset_triality_shells_and_covariant_staple_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.d4_left_endpoint_31_46_optical_leak_vs_continuum_tree_norm_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -33,8 +33,20 @@
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF184D4AdjointScramblingVortexScreeningAndSchurUnitSumBridge.d4_su3_multipath_adjoint_vs_u1_exact_cancellation_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF184D4AdjointScramblingVortexScreeningAndSchurUnitSumBridge.d4_active_vortex_slip_breaks_gauss_flux_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF184D4AdjointScramblingVortexScreeningAndSchurUnitSumBridge.d4_scalar_dobrushin_schur_unit_row_sum_identity_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
-    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF184D4AdjointScramblingVortexScreeningAndSchurUnitSumBridge.milestone_f184_d4_adjoint_scrambling_vortex_and_schur_unit_sum_capstone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF184D4AdjointScramblingVortexScreeningAndSchurUnitSumBridge.milestone_f184_d4_adjoint_scrambling_vortex_and_schur_unit_sum_capstone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF185D4Unfrozen2LinkJointPatchAndCheck3A23HundredthsBridge.d4_su3_v2_alpha_lt_one_on_23_100_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF185D4Unfrozen2LinkJointPatchAndCheck3A23HundredthsBridge.d4_unfrozen_2link_patch_geometry_and_shared_t0_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF185D4Unfrozen2LinkJointPatchAndCheck3A23HundredthsBridge.d4_su3_unfrozen_t0_shared_edge_marg_tv_bound_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF185D4Unfrozen2LinkJointPatchAndCheck3A23HundredthsBridge.d4_su3_unfrozen_2link_check3a_23_100_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF185D4Unfrozen2LinkJointPatchAndCheck3A23HundredthsBridge.milestone_f185_d4_unfrozen_2link_joint_patch_check3a_23_100_capstone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "f185_axioms": [
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF185D4Unfrozen2LinkJointPatchAndCheck3A23HundredthsBridge.d4_su3_v2_alpha_lt_one_on_23_100_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF185D4Unfrozen2LinkJointPatchAndCheck3A23HundredthsBridge.d4_unfrozen_2link_patch_geometry_and_shared_t0_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF185D4Unfrozen2LinkJointPatchAndCheck3A23HundredthsBridge.d4_su3_unfrozen_t0_shared_edge_marg_tv_bound_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF185D4Unfrozen2LinkJointPatchAndCheck3A23HundredthsBridge.d4_su3_unfrozen_2link_check3a_23_100_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF185D4Unfrozen2LinkJointPatchAndCheck3A23HundredthsBridge.milestone_f185_d4_unfrozen_2link_joint_patch_check3a_23_100_capstone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]"
   ],
   "lock_verified": "WitnessBoundSUN3Tier2HorizonLock true false false",
-  "sha256": "638323342b4fab845e111b0018b68618ce3064f22a192cd5763cf899fbdafec9"
+  "sha256": "5748208da7dd0a6eca78c991e64fa45b93a2d863e1bc8981653597e218b9c963"
 }

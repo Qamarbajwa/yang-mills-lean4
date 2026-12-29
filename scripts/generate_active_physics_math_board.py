@@ -271,15 +271,15 @@ def build_pipeline_stages(audit: dict[str, Any], git_head: str) -> list[dict[str
         {
             "serial": 3,
             "serial_id": "S03",
-            "mechanism": "IR Strong-Coupling Uniform Gap (`F164` → `F174` → `F176`)",
+            "mechanism": "IR Strong-Coupling Uniform Gap (`F164` → `F174` → `F176` → `F185`)",
             "matrix_ids": ["MS-03", "MS-04"],
             "transition_ids": ["T02", "T03", "T04", "T07"],
             "predecessors": ["S01", "S02"],
             "successors": ["S09"],
             "status": "ACTIVE · SEALED",
-            "formula": r"$\operatorname{Tr}(\operatorname{adj}(I_3-W)(I_3+W))=6(1-\chi_3(W))\in[0,9]$; $\alpha(\beta)\le 16\tanh(\beta)<1$",
-            "result": f"Certified uniform-in-$L$ window: **`0.0625` (`F164`) → `0.2250` (`F174`) → `0.2260` (`113/500`, `F176`, `4ac5d53`)** (`+261.60%`); `check_3a_nc = {audit['check_3a_nc']}/{audit['total_files']}`",
-            "why": "Unconditional `Check 3A` IR landing floor with zero `L`-dependence in $m_0$ or $C$.",
+            "formula": r"$\alpha_{V_2}(\beta)=14c_1/(1-c_1)+\tfrac{1}{2}(c_1+c_{e_3}(1+c_1))<1$ ($\forall\beta\in(0,23/100]$)",
+            "result": f"Certified uniform-in-$L$ window: **`0.0625` (`F164`) → `0.2250` (`F174`) → `0.2260` (`113/500`, `F176`) → `0.2300` (`23/100`, `F185`, `{git_head}`)** (`+268.00%`); `check_3a_nc = {audit['check_3a_nc']}/{audit['total_files']}`",
+            "why": "Unconditional `Check 3A` IR landing floor via exact joint 2-link unfrozen `SU(3)` integration on `V_2 = {e_1, e_2}` (`T_0 = {e_1, e_2, e_3}`), zero alignment assumptions, zero `L`-dependence in $m_0$ or $C$.",
         },
         {
             "serial": 4,
@@ -292,7 +292,7 @@ def build_pipeline_stages(audit: dict[str, Any], git_head: str) -> list[dict[str
             "status": "ACTIVE · F177–F184 SEALED",
             "formula": r"$\chi_{\mathrm{adj}}(\omega U)=\chi_{\mathrm{adj}}(U),\;E[\chi_{\mathrm{adj}}]=0,\;m_v=-\ln(1-\frac{3}{2}p_v),\;(I-\tfrac{1}{16}A_{\mathrm{in}})s=\tfrac{1}{16}A_{\partial}\!\Rightarrow\! s=1$",
             "result": f"`F177`–`F184` (`{git_head}`): Symanzik, filtration, CT freeze `e^-12b`, shift invariance, Gauss vs `m_v>0` flux, `Z_3`-blind `chi_adj`, multi-path RMS `<1`, & scalar unit-row-sum identity",
-            "why": "**Proven No-Free-Lunch Wall (`S09`):** Flat scalar `1/16` in `(I - C_BB)^-1 C_BdB` gives `s = 1` identically; beating `beta = 113/500` requires genuine multi-link non-Abelian `T_{B_2}` cancellation.",
+            "why": "**Proven No-Free-Lunch Wall (`S09`):** Flat scalar `1/16` in `(I - C_BB)^-1 C_BdB` gives `s = 1` identically; `F185` broke past `113/500` to `23/100` via genuine joint 2-link non-Abelian `T_{V_2}` cancellation.",
         },
         {
             "serial": 5,
@@ -356,7 +356,7 @@ def build_pipeline_stages(audit: dict[str, Any], git_head: str) -> list[dict[str
             "successors": ["S10"],
             "status": "OPEN · TIER 2",
             "formula": r"$\forall\beta_{\max}\ge 0,\exists m_0>0,L_0,\forall\beta\in[0,\beta_{\max}],\forall L\ge L_0$",
-            "result": "**`b2 = false`** locked; `0` unconditional uniform-in-$L$ proofs above $\\beta=113/500$",
+            "result": "**`b2 = false`** locked; `0` unconditional uniform-in-$L$ proofs above $\\beta=23/100$",
             "why": "Large-field non-perturbative fluctuations and bulk-transition absence remain strictly OPEN.",
         },
         {
@@ -456,7 +456,7 @@ def build_matrix_systems(audit: dict[str, Any], git_head: str) -> list[dict[str,
             "status": "OPEN · TIER 2",
             "formula": r"$\sum_{\gamma'\not\sim\gamma}\lvert z(\gamma')\rvert e^{a(\gamma')}\le a(\gamma),\;\sum_{k=0}^\infty \delta_k < \infty$",
             "used_where": "`Target_FLAG2` (`b2 = false`), `effActionDefectD4` (`F166` / `F177` / `F178` / `F158` / `Hyp. 4.1`), `Target_FLAG3` (`b3 = false`)",
-            "solves": "Controlling non-perturbative large-field polymers across $\\beta\\in[113/500,\\beta_{\\max}]$ and infinitely many RG steps to reach continuum `FLAG3`.",
+            "solves": "Controlling non-perturbative large-field polymers across $\\beta\\in(23/100,\\beta_{\\max}]$ and infinitely many RG steps to reach continuum `FLAG3`.",
             "verified_result": f"**STRICTLY OPEN** (`b2=false`, `b3=false`, `0` uniform crossover proofs at `HEAD = {git_head}`).",
             "stage_ref": "S09 & S10 (`OPEN`)",
             "feeds_into": [],
@@ -725,6 +725,7 @@ def build_ledger(
             {"serial": 1, "milestone": "F164", "commit": "69622d3", "beta_num": 1, "beta_den": 16, "beta_dec": 0.0625, "method": "Single-link Dobrushin + Lyapunov sweep", "lines": 2748},
             {"serial": 2, "milestone": "F174", "commit": "prior", "beta_num": 9, "beta_den": 40, "beta_dec": 0.2250, "method": "SU(3) Hellinger-cosh tilt bound", "lines": None},
             {"serial": 3, "milestone": "F176", "commit": "4ac5d53", "beta_num": 113, "beta_den": 500, "beta_dec": 0.2260, "method": "Cayley-Hamilton shared adjugate (t1: 2/9 -> 5/24)", "lines": 4230},
+            {"serial": 4, "milestone": "F185", "commit": head, "beta_num": 23, "beta_den": 100, "beta_dec": 0.2300, "method": "Joint 2-link unfrozen T_{V2} + Weingarten (3,0) + Lagrange cofactor", "lines": 5822},
         ],
         "gpu_su2_d4_runs": [
             {"serial": 1, "beta": 1.38, "L": 16, "L_over_sqrt8t0": 6.79, "a2_over_t0": 1.4409, "topo_scale": "0.3267 +/- 0.0084", "m0pp": "3.194 +/- 0.283", "R": "0.1023 +/- 0.0094", "sigma_vs_01291": "-2.85 sigma"},
@@ -818,10 +819,10 @@ def render_physics_math_board(ledger: dict[str, Any]) -> str:
     lines.append("        direction TB")
     lines.append("        M1[\"S01 [SEALED] F162 (bffe4b3) [MS-01]<br/>SiteD4 (Even L, L>=4), m_tri=1 exact<br/>FLAG1A SU(3) wilsonHaarD4 gauge invariance\"]:::sealed")
     lines.append("        M2[\"S02 [SEALED] F163 (0188db6) + F165 (79d9ba6) [MS-02]<br/>Non-abelian Haar inv-invariance<br/>OS positivity + log-convexity (all beta>=0)\"]:::sealed")
-    lines.append(f"        M3[\"S03 [SEALED] F164->F174->F176 (4ac5d53) [MS-03, MS-04]<br/>Cayley-Hamilton adjugate: t1 = 5/24<br/>Check 3A ({a['check_3a_nc']}/{a['total_files']}): beta in [0, 113/500)\"]:::sealed")
-    lines.append(f"        M4[\"S04 [SEALED] F158..F184 ({ledger['git_head']}) [MS-05]<br/>Freeze, flux, Z3-blind adj & vortex m_v<br/>Scalar Schur s=1 => need joint T_B2\"]:::sealed")
+    lines.append(f"        M3[\"S03 [SEALED] F164->F174->F176->F185 ({ledger['git_head']}) [MS-03, MS-04]<br/>Joint 2-link V2 + Weingarten (3,0)<br/>Check 3A ({a['check_3a_nc']}/{a['total_files']}): beta in [0, 23/100]\"]:::sealed")
+    lines.append(f"        M4[\"S04 [SEALED] F158..F184 ({ledger['git_head']}) [MS-05]<br/>Freeze, flux, Z3-blind adj & vortex m_v<br/>Scalar Schur s=1 => F185 joint V2\"]:::sealed")
     lines.append("        M5[\"S05 [NUM RECEIPT] 4-Beta Extrapolation [MS-07]<br/>sqrt(8t0)*m0++ = 3.658 +- 0.164 (chi2/dof=0.05)<br/>Group kept separate: SU(2) GPU vs SU(3) Lean\"]:::num")
-    lines.append("        M9[\"S09 [OPEN TIER 2] Target_FLAG2 (b2 = false) [MS-06]<br/>Compact-window uniform gap [113/500, beta_max]<br/>Uniform polymer control of effActionDefectD4\"]:::open")
+    lines.append("        M9[\"S09 [OPEN TIER 2] Target_FLAG2 (b2 = false) [MS-06]<br/>Compact-window uniform gap (23/100, beta_max]<br/>Uniform polymer control of effActionDefectD4\"]:::open")
     lines.append("        M10[\"S10 [OPEN TIER 2] Target_FLAG3 (b3 = false) [MS-06]<br/>F13 TrapFreeContinuumSpec + E-GROUP-GEN<br/>OS0'-OS4 reconstruction & Delta > 0\"]:::open")
     lines.append("        M1 -- \"[T01]\" --> M2")
     lines.append("        M1 -- \"[T02->T03]\" --> M3")
