@@ -1,0 +1,21 @@
+{
+  "schema": "probe_f186_exact_c1_and_v9_headroom_v1",
+  "rng_calls": 0,
+  "d4_z4_conversion": {
+    "n_tris_at_origin": 96,
+    "n_unoriented_tris_per_site": 32.0,
+    "sum_B01_sq_per_site_div3": 4.0,
+    "D4_cell_volume": 2.0,
+    "sum_B01_sq_per_unit_volume": 2.0,
+    "beta_Z4_equiv_per_beta_D4": 2.0,
+    "beta_D4_023_equiv_beta_W_Z4": 0.46
+  },
+  "hc_summary": {
+    "ed2_mm_S_I": 0.2962962962962963,
+    "ed2x_mm_S_I": -2.7755575615628914e-17,
+    "ed2x2_mm_S_I": 1.2098765432098761,
+    "ed2x3_om_S_I": 2.778935185185185,
+    "hc_mm_026": 0.07265687489614459
+  },
+  "sha256": "0c2f2fcaae61c39e62b2a30929ef056dec8862235cbc43c9baccdab77b5fc2be"
+}

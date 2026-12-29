@@ -206,11 +206,13 @@ def render_svg(ledger: dict[str, Any], f178_probe: dict[str, Any] | None) -> str
     # Pull latest RG milestone label from pipeline stage S04 when present
     s04 = next((s for s in ledger.get("pipeline_stages", []) if s.get("serial_id") == "S04"), None)
     rg_status_tag = s04["status"] if s04 else "ACTIVE"
-    rg_summary_short = "F175-F184 SEALED" if "F184" in rg_status_tag else esc(rg_status_tag)
+    rg_summary_short = "F175-F186 SEALED" if ("F186" in rg_status_tag or "F184" in rg_status_tag) else esc(rg_status_tag)
     if "F185" in ir_ms or any("F185" in r["milestone"] for r in sc):
         ir_card_note = f"{ir_ms}: 2-link V2={beta_ir_frac} ({beta_ir_dec})"
         ir_deck_note = f"SEALED: beta in [0, {beta_ir_frac}]"
-        ir_gap_note = f"OPEN: ({beta_ir_frac}, beta_max]  |  Hyp. 4.1  |  b2 = false"
+        uv_list = ledger.get("uv_peierls_progression", [])
+        uv_best = f"{uv_list[-1]['beta_d4']:.2f}" if uv_list else "2.87"
+        ir_gap_note = f"OPEN: ({beta_ir_frac}, {uv_best}]  |  Hyp. 4.1  |  b2 = false"
     else:
         ir_card_note = f"{ir_ms}: beta < {beta_ir_frac} ({beta_ir_dec})"
         ir_deck_note = f"SEALED: beta in [0, {beta_ir_frac})"
@@ -477,7 +479,7 @@ def render_svg(ledger: dict[str, Any], f178_probe: dict[str, Any] | None) -> str
     <text x="1014" y="199" class="t-mono" fill="{C_INK}">F175/F177/F178: effWeightD4 Schur</text>
     <text x="1014" y="216" class="t-mono" fill="{C_INK}">F179-F182: Symanzik + CT e^-12b</text>
     <text x="1014" y="233" class="t-body">F183-F184: Z3-blind adj, m_v vortex, s=1</text>
-    <text x="1014" y="250" class="t-body">Unfrozen patch T0 unlocks joint decay</text>
+    <text x="1014" y="250" class="t-body">F186: Z3 DFS 2.87 | KP 3.52 | 32t: 3.47</text>
   </g>
 
   <g class="span-card" data-card="cont">
@@ -512,11 +514,11 @@ def render_svg(ledger: dict[str, Any], f178_probe: dict[str, Any] | None) -> str
 
   <g class="span-card" data-card="gpu">
     <rect x="626" y="638" width="300" height="106" rx="7" fill="{C_NUM_BG}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3"/>
-    <text x="640" y="659" class="t-card-h" fill="{C_NUM}">MS-07: Separate SU(2) GPU Track</text>
-    <text x="640" y="679" class="t-body">RTX A2000 D4 MC: L=16..24, beta=1.38..1.50</text>
-    <text x="640" y="696" class="t-body">Latest L={gpu_latest['L']}, beta={gpu_latest['beta']:.2f}: n_eff={gpu_latest.get('n_eff', 160)}, tau={esc(gpu_latest.get('tau_int', '0.50'))}</text>
-    <text x="640" y="713" class="t-mono" fill="{C_INK}">R = 0.1211 +/- 0.0059 (chi2/dof = 0.75)</text>
-    <text x="640" y="730" class="t-badge" fill="{C_RET}">NUMERICAL ONLY — NOT IN LEAN SU(3)</text>
+    <text x="640" y="659" class="t-card-h" fill="{C_NUM}">MS-07: SU(2) MC + SU(3) 0-RNG GPU</text>
+    <text x="640" y="679" class="t-body">SU(2) L=16..24, R=0.1211+/-0.0059 (num)</text>
+    <text x="640" y="696" class="t-body">SU(3) L=8 0-RNG A2000 (149.6MB): S_Z3=12</text>
+    <text x="640" y="713" class="t-mono" fill="{C_INK}">g_err=6.39e-14 | flow 40.99-&gt;0.69 mono</text>
+    <text x="640" y="730" class="t-badge" fill="{C_RET}">NUMERICAL ONLY — SEPARATE FROM LEAN</text>
   </g>
 
   <g class="span-card" data-card="f178">
@@ -546,7 +548,7 @@ def render_svg(ledger: dict[str, Any], f178_probe: dict[str, Any] | None) -> str
   <line x1="704" y1="782" x2="704" y2="798" stroke="{C_NUM}" stroke-width="2" stroke-dasharray="3 2"/>
   <text x="704" y="774" text-anchor="middle" class="t-axis" fill="{C_NUM}">1.38-1.50 (SU2 num)</text>
   <line x1="964" y1="780" x2="964" y2="800" stroke="{C_RG}" stroke-width="3"/>
-  <text x="964" y="773" text-anchor="middle" class="t-axis" fill="{C_RG}">beta_max (RG)</text>
+  <text x="964" y="773" text-anchor="middle" class="t-axis" fill="{C_RG}">2.87 (F186 Z3)</text>
   <line x1="1296" y1="780" x2="1296" y2="800" stroke="{C_OPEN}" stroke-width="2.5"/>
   <text x="1296" y="773" text-anchor="middle" class="t-axis" fill="{C_OPEN}">a(beta)-&gt;0</text>
   <text x="1584" y="774" text-anchor="middle" class="t-axis">inf</text>

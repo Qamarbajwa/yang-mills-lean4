@@ -19,5 +19,8 @@ Thumbs.db
 _staging_gov_v403/
 
 # Keep recorded scientific evidence and checkpoints tracked.
+# External third-party Lean downloads (clean-room quarantined, 0 tracked files):
+external_math/
+literature/external_downloads/
 
 .env

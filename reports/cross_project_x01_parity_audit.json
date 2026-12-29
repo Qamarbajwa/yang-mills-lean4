@@ -1,0 +1,524 @@
+{
+  "schema": "cross_project_x01_parity_audit_v1",
+  "generated_utc": "2026-12-29 23:40:09 UTC",
+  "author": "Qamar Munawer (ai is being used as a tool.)",
+  "projects": [
+    {
+      "pid": "P01",
+      "slug": "01_Hodge_Conjecture",
+      "exists": true,
+      "git_head": "249bf3d",
+      "dirty_count": 1,
+      "lean_files": 175,
+      "theorem_decls": 1018,
+      "verify_no_traps_files": [
+        "mathlib_bridge\\VerifyNoTraps.lean"
+      ],
+      "lock_token": "HODGE-MILLENNIUM-001",
+      "lock_token_files": 27,
+      "forbidden_proof_hits_count": 0,
+      "forbidden_proof_hits_sample": [],
+      "tactic_warn_hits_count": 28,
+      "tactic_warn_hits_sample": [
+        {
+          "file": "UnifiedHodgeVerificationBundle.lean",
+          "tokens": [
+            "lemma",
+            "omega"
+          ]
+        },
+        {
+          "file": "dist\\dual_repo_staging\\hodge-cy4-spin8-lean4\\HodgeBSDOpenPositivityConeStabilityCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "dist\\dual_repo_staging\\hodge-cy4-spin8-lean4\\HodgeDerivedNonAbelianExponentialAndCalibratedSieveCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "dist\\dual_repo_staging\\hodge-cy4-spin8-lean4\\dist\\mathlib4_micro_ladder\\step1_finset_filter_sub\\patch.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "dist\\dual_repo_staging\\hodge-cy4-spin8-lean4\\dist\\mathlib4_micro_ladder\\step2_finset_double_partition\\patch.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "dist\\mathlib4_micro_ladder\\step1_finset_filter_sub\\patch.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "dist\\mathlib4_micro_ladder\\step2_finset_double_partition\\patch.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "dist\\zenodo_verified_deposit_v1.0\\HodgeClayConditionsStage1to3Cert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "examples\\math_gov\\LeanMillenniumExt\\HodgeCurrentRectificationSingularAbsorptionCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "examples\\math_gov\\LeanMillenniumExt\\HodgeNoetherLefschetzCoverageCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        }
+      ],
+      "vendor_leaks_count": 0,
+      "vendor_leaks_sample": []
+    },
+    {
+      "pid": "P02",
+      "slug": "02_Yang_Mills_4D",
+      "exists": true,
+      "git_head": "48a2769",
+      "dirty_count": 120,
+      "lean_files": 1221,
+      "theorem_decls": 5146,
+      "verify_no_traps_files": [
+        "formal\\yang_mills_blueprint\\YangMillsBlueprint\\VerifyNoTraps.lean"
+      ],
+      "lock_token": "WitnessBoundSUN3Tier2HorizonLock",
+      "lock_token_files": 216,
+      "forbidden_proof_hits_count": 0,
+      "forbidden_proof_hits_sample": [],
+      "tactic_warn_hits_count": 244,
+      "tactic_warn_hits_sample": [
+        {
+          "file": "D4YangMillsGap.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "UnifiedYangMillsVerificationBundle.lean",
+          "tokens": [
+            "lemma"
+          ]
+        },
+        {
+          "file": "formal\\CrossSlice4D3DFluxAndMeasureJacobianCert.lean",
+          "tokens": [
+            "field_simp",
+            "lemma"
+          ]
+        },
+        {
+          "file": "formal\\DynamicalContinuumSelfSelectionAndMarkovCert.lean",
+          "tokens": [
+            "field_simp"
+          ]
+        },
+        {
+          "file": "formal\\FoldedMobiusBlaschkeDipoleCert.lean",
+          "tokens": [
+            "field_simp"
+          ]
+        },
+        {
+          "file": "formal\\GrandUnifiedSphericalContinuumCert.lean",
+          "tokens": [
+            "field_simp",
+            "lemma"
+          ]
+        },
+        {
+          "file": "formal\\MasterContinuumBridgePremiseACert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\MasterUnconditionalBedrockCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\NonAbelianCommutatorSchurGapCert.lean",
+          "tokens": [
+            "field_simp"
+          ]
+        },
+        {
+          "file": "formal\\RiemannCentralSphereAndHolonomyBridgeCert.lean",
+          "tokens": [
+            "field_simp",
+            "lemma"
+          ]
+        }
+      ],
+      "vendor_leaks_count": 0,
+      "vendor_leaks_sample": []
+    },
+    {
+      "pid": "P03",
+      "slug": "03_Riemann_Hypothesis",
+      "exists": true,
+      "git_head": "5a5dc7b",
+      "dirty_count": 34,
+      "lean_files": 654,
+      "theorem_decls": 5177,
+      "verify_no_traps_files": [
+        "research\\interactive_lab\\monograph_additive_multiplicative\\GITHUB_PAPERS_AND_BENCHMARKS_REPO\\02_classical_theorems_lean4\\paper_a_littlewood_tauberian\\VerifyNoTraps.lean",
+        "research\\interactive_lab\\monograph_additive_multiplicative\\GITHUB_PAPERS_AND_BENCHMARKS_REPO\\02_classical_theorems_lean4\\paper_c_zero_free_region\\VerifyNoTraps.lean",
+        "research\\interactive_lab\\monograph_additive_multiplicative\\GITHUB_PAPERS_AND_BENCHMARKS_REPO\\02_classical_theorems_lean4\\paper_d_hardy_critical_line_zeros\\VerifyNoTraps.lean",
+        "research\\interactive_lab\\monograph_additive_multiplicative\\GITHUB_PAPERS_AND_BENCHMARKS_REPO\\03_nyman_beurling_baez_duarte_wavelets\\paper_b_titchmarsh_vasyunin_criterion\\VerifyNoTraps.lean",
+        "research\\interactive_lab\\monograph_additive_multiplicative\\GITHUB_PAPERS_AND_BENCHMARKS_REPO\\04_spectral_diagnostics_and_audits\\paper_i_prime_composite_partition\\VerifyNoTraps.lean",
+        "research\\interactive_lab\\monograph_additive_multiplicative\\PAPER_I_SUBMISSION_PACKAGE\\VerifyNoTraps.lean",
+        "RiemannBlueprint\\VerifyNoTraps.lean",
+        "RiemannBlueprint\\VerifyNoTrapsV21.lean"
+      ],
+      "lock_token": "NO_RH_PROOF",
+      "lock_token_files": 26,
+      "forbidden_proof_hits_count": 0,
+      "forbidden_proof_hits_sample": [],
+      "tactic_warn_hits_count": 476,
+      "tactic_warn_hits_sample": [
+        {
+          "file": "ConditionedSuccessionDecayCert.lean",
+          "tokens": [
+            "field_simp"
+          ]
+        },
+        {
+          "file": "FourTierPrimeGueCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "GuinandWeilAndHighShellCert.lean",
+          "tokens": [
+            "field_simp"
+          ]
+        },
+        {
+          "file": "HodgeBsdYmGapResolutionCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "HodgeBsdYmStrategyLadderCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "IteratedAndUniformLimitCert.lean",
+          "tokens": [
+            "field_simp"
+          ]
+        },
+        {
+          "file": "MasterContinuumBridgePremiseACert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "MasterUnconditionalBedrockCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "RiemannNsStrategyLadderCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "ScaleDependentCyclicCert.lean",
+          "tokens": [
+            "field_simp"
+          ]
+        }
+      ],
+      "vendor_leaks_count": 0,
+      "vendor_leaks_sample": []
+    },
+    {
+      "pid": "P04",
+      "slug": "04_Navier_Stokes_3D",
+      "exists": true,
+      "git_head": "cc8bf40",
+      "dirty_count": 6,
+      "lean_files": 195,
+      "theorem_decls": 1533,
+      "verify_no_traps_files": [
+        "formal\\VerifyNoTraps.lean",
+        "mathlib_bridge\\VerifyNoTraps.lean"
+      ],
+      "lock_token": "NS_GLOBAL_REGULARITY_OPEN",
+      "lock_token_files": 25,
+      "forbidden_proof_hits_count": 0,
+      "forbidden_proof_hits_sample": [],
+      "tactic_warn_hits_count": 95,
+      "tactic_warn_hits_sample": [
+        {
+          "file": "UnifiedNavierStokesAndComputeBundle.lean",
+          "tokens": [
+            "lemma",
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\AlpogeClaudeThetaSeesawAndBostSlopeBridgeCert.lean",
+          "tokens": [
+            "field_simp"
+          ]
+        },
+        {
+          "file": "formal\\BSDContinuumCasselsTatePfaffianFinitenessCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\CMIAuditBridge.lean",
+          "tokens": [
+            "field_simp",
+            "lemma",
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\ConstructiveFinsetPrimeTailAndCosineBasisCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\ContinuumSelbergMollifierEnergyDecay.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\CrossSlice4D3DFluxAndMeasureJacobianCert.lean",
+          "tokens": [
+            "field_simp",
+            "lemma"
+          ]
+        },
+        {
+          "file": "formal\\DynamicalContinuumSelfSelectionAndMarkovCert.lean",
+          "tokens": [
+            "field_simp"
+          ]
+        },
+        {
+          "file": "formal\\EnstrophyDissipationAndSobolevExponentGapCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\EuclidOppositeSideExclusion.lean",
+          "tokens": [
+            "field_simp"
+          ]
+        }
+      ],
+      "vendor_leaks_count": 0,
+      "vendor_leaks_sample": []
+    },
+    {
+      "pid": "P05",
+      "slug": "05_Birch_Swinnerton_Dyer",
+      "exists": true,
+      "git_head": "a450f51",
+      "dirty_count": 6,
+      "lean_files": 35,
+      "theorem_decls": 232,
+      "verify_no_traps_files": [
+        "formal\\VerifyNoTrapsCore.lean",
+        "mathlib_bridge\\VerifyNoTraps.lean"
+      ],
+      "lock_token": "HorizonLock",
+      "lock_token_files": 16,
+      "forbidden_proof_hits_count": 0,
+      "forbidden_proof_hits_sample": [],
+      "tactic_warn_hits_count": 20,
+      "tactic_warn_hits_sample": [
+        {
+          "file": "MasterContinuumBridgePremiseACert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "MasterUnconditionalBedrockCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "UnconditionalRoadmapExecutionPlanCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "UnifiedBSDVerificationBundle.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\BSD4DSubspaceFoliationAndPfaffianCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\BSDContinuumCasselsTatePfaffianFinitenessCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\CrossSlice4D3DFluxAndMeasureJacobianCert.lean",
+          "tokens": [
+            "field_simp",
+            "lemma"
+          ]
+        },
+        {
+          "file": "formal\\DynamicalContinuumSelfSelectionAndMarkovCert.lean",
+          "tokens": [
+            "field_simp"
+          ]
+        },
+        {
+          "file": "formal\\FoldedMobiusBlaschkeDipoleCert.lean",
+          "tokens": [
+            "field_simp"
+          ]
+        },
+        {
+          "file": "formal\\GrandUnifiedSphericalContinuumCert.lean",
+          "tokens": [
+            "field_simp",
+            "lemma"
+          ]
+        }
+      ],
+      "vendor_leaks_count": 0,
+      "vendor_leaks_sample": []
+    },
+    {
+      "pid": "P06",
+      "slug": "06_Unit_Distance_Complexity",
+      "exists": true,
+      "git_head": "15614d2",
+      "dirty_count": 8,
+      "lean_files": 177,
+      "theorem_decls": 631,
+      "verify_no_traps_files": [
+        "formal\\VerifyNoTrapsCore.lean",
+        "mathlib_bridge\\VerifyNoTraps.lean"
+      ],
+      "lock_token": "HorizonLock",
+      "lock_token_files": 5,
+      "forbidden_proof_hits_count": 0,
+      "forbidden_proof_hits_sample": [],
+      "tactic_warn_hits_count": 131,
+      "tactic_warn_hits_sample": [
+        {
+          "file": "formal\\ClayObligationReductionAndHierarchicalSchurCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\DiagonalPersistenceGershgorinSchmidtAndWB4Cert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\EulerCrossingLemmaAndUnitDistanceSkeletonCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\FullCycleGravitySachsTwistAndRicciCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\GravitationalEnergyHarnessingCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\HopfFibrationAndWindowEnvelopeCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\K23FreeIncidenceAndMetricRigidityCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\KerrAntiverseCTCTorusKMSHalfShiftAndEREPRCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\NullConeTauberianGaugeThresholdAndTraceGapCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        },
+        {
+          "file": "formal\\ParticleCollisionSpinorAndMandelstamCert.lean",
+          "tokens": [
+            "omega"
+          ]
+        }
+      ],
+      "vendor_leaks_count": 0,
+      "vendor_leaks_sample": []
+    }
+  ],
+  "summary": {
+    "total_projects": 6,
+    "all_exist": true,
+    "all_have_verify_no_traps": true,
+    "all_have_horizon_lock": true,
+    "total_lean_files": 2457,
+    "total_theorem_decls": 13737,
+    "total_forbidden_proof_hits": 0,
+    "total_vendor_leaks_p02": 0
+  },
+  "sha256": "fbba99c4c1d7e87071a146977ff8c74cde00139f8fbd4b3914f36d2a2833e039"
+}

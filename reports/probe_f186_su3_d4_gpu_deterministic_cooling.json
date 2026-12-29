@@ -1,0 +1,48 @@
+{
+  "schema": "probe_f186_su3_d4_gpu_deterministic_cooling_v1",
+  "generated_utc": "2026-12-29 23:41:04 UTC",
+  "author": "Qamar Munawer (ai is being used as a tool.)",
+  "rng_calls": 0,
+  "backend": "cupy-gpu",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "vram_allocated_mb": 149.563,
+  "vram_cap_gb": 3.5,
+  "lattice": {
+    "L": 8,
+    "sites": 2048,
+    "su3_links": 24576,
+    "unoriented_triangles": 65536
+  },
+  "checks": {
+    "S_vacuum_exact_0": 0.0,
+    "S_single_link_Z3_exact_12": 12.0,
+    "S_single_link_Z3_err": 0.0,
+    "chi3_min_at_Z3_omega": -0.5,
+    "S_single_vertex_pure_gauge_err": 6.394884621840902e-14,
+    "unitarity_err_gauge": 6.661917745025844e-16,
+    "det_err_gauge": 8.89242823810745e-16,
+    "unitarity_err_flowed": 8.881784197001363e-16,
+    "det_err_flowed": 1.1102230305183853e-15,
+    "flow_monotone_decreasing": true,
+    "flow_action_init": 40.985933246991024,
+    "flow_action_final": 0.6845850279441242,
+    "flow_drop_ratio": 0.016702926436215355
+  },
+  "flow_trace": [
+    40.985933,
+    21.802719,
+    13.749945,
+    9.553708,
+    6.944159,
+    5.144112,
+    3.840126,
+    2.875674,
+    2.156304,
+    1.617896,
+    1.214347,
+    0.911677,
+    0.684585
+  ],
+  "elapsed_sec": 8.849,
+  "sha256": "d995d94e858352dd3dd58a5150db3a9d70ecacffff67962ff4a3c04fd379024b"
+}

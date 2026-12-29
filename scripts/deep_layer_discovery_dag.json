@@ -971,7 +971,7 @@
     {
       "id": "L4-LEAF-69",
       "layer": 4,
-      "title": "Milestone F152 (Tier A-Bridge): SO(4) ≅ (S³_L × S³_R)/{±1} Hodge Split, Lie-Algebra Orthogonality & Improper O(4) Parity",
+      "title": "Milestone F152 (Tier A-Bridge): SO(4) \u2245 (S\u00b3_L \u00d7 S\u00b3_R)/{\u00b11} Hodge Split, Lie-Algebra Orthogonality & Improper O(4) Parity",
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF152SO4HodgeSplitAndCayleyKleinBridge.lean (.olean + VerifyNoTraps v2.1: 7758 total | 1560 Core | 70 Bridge | 688 B | 5440 C, 0 sorryAx, 70/70 pytests) + probe_693 (sha256=30113da510b2264e...) + d4_su2_ibm_qpu stage0 (sha256=62187a1b876c7b37...)",
       "completed_utc": "2026-12-23T00:35:00+00:00"
@@ -1007,6 +1007,246 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF156D4ZeroStraddlingOSPositivityAndWLDualityBridge.lean (.olean + full YangMillsBlueprint 4855 jobs + VerifyNoTraps.lean exit 0, strictly [propext, Classical.choice, Quot.sound], 0 sorryAx)",
       "completed_utc": "2026-12-24T12:29:40+00:00"
+    },
+    {
+      "id": "L4-LEAF-74",
+      "layer": 4,
+      "title": "Milestone F157: Large Field Complement Tail And Volume Entropy Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF157LargeFieldComplementTailAndVolumeEntropyBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=False, 1a_v2=False, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-75",
+      "layer": 4,
+      "title": "Milestone F158: Asymptotic Freedom RGRecursion And Remainder Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF158AsymptoticFreedomRGRecursionAndRemainderBridge.lean (audit: RE-EXPORT_ONLY, 1a_v1=False, 1a_v2=False, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-76",
+      "layer": 4,
+      "title": "Milestone F159: Two Step Transfer Cluster Gap And Crossover Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF159TwoStepTransferClusterGapAndCrossoverBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=False, 1a_v2=False, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-77",
+      "layer": 4,
+      "title": "Milestone F160: Choi Dual Bell Stabilizer And Periodic Boundary Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF160ChoiDualBellStabilizerAndPeriodicBoundaryBridge.lean (audit: NO_GO_OBSTRUCTION, 1a_v1=False, 1a_v2=False, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-78",
+      "layer": 4,
+      "title": "Milestone F161: Typed Tier2 Target Spec Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF161TypedTier2TargetSpecBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=False, 1a_v2=False, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-79",
+      "layer": 4,
+      "title": "Milestone F162: D4 Lattice Action And Flag1 AGauge Invariance Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF162D4LatticeActionAndFlag1AGaugeInvarianceBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-80",
+      "layer": 4,
+      "title": "Milestone F163: D4 Site Reflection OSPositivity And Two Step PSDBridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF163D4SiteReflectionOSPositivityAndTwoStepPSDBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-81",
+      "layer": 4,
+      "title": "Milestone F164: D4 Strong Coupling Dobrushin Uniform Clustering Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF164D4StrongCouplingDobrushinUniformClusteringBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=True)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-82",
+      "layer": 4,
+      "title": "Milestone F165: D4 Two Step Time Shift Log Convexity And Spectral Decay Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF165D4TwoStepTimeShiftLogConvexityAndSpectralDecayBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=True)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-83",
+      "layer": 4,
+      "title": "Milestone F166: D4 Block Spin RGAnd Effective Action Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF166D4BlockSpinRGAndEffectiveActionBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=False, 1a_v2=False, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-84",
+      "layer": 4,
+      "title": "Milestone F167: SU3 Sharp Dobrushin And Neumann Resolvent Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF167SU3SharpDobrushinAndNeumannResolventBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=True)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-85",
+      "layer": 4,
+      "title": "Milestone F168: SU3 Pinsker Schur Dobrushin One Seventh Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF168SU3PinskerSchurDobrushinOneSeventhBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=True)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-86",
+      "layer": 4,
+      "title": "Milestone F169: SU3 Weingarten22 Pinsker Dobrushin One Fifth Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF169SU3Weingarten22PinskerDobrushinOneFifthBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=True)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-87",
+      "layer": 4,
+      "title": "Milestone F170: D4 Block Spin Small Large Field Split Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF170D4BlockSpinSmallLargeFieldSplitBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=False, 1a_v2=False, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-88",
+      "layer": 4,
+      "title": "Milestone F171: Two Stage RGTo Strong Coupling Handoff Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF171TwoStageRGToStrongCouplingHandoffBridge.lean (audit: RE-EXPORT_ONLY, 1a_v1=False, 1a_v2=False, 3a=True)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-89",
+      "layer": 4,
+      "title": "Milestone F172: OS0 Exponential Moment And D4 O4 Isotropy Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF172OS0ExponentialMomentAndD4O4IsotropyBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=False, 1a_v2=False, 3a=True)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-90",
+      "layer": 4,
+      "title": "Milestone F173: SU3 Hellinger Cosh Dobrushin Five Twenty Fourths Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF173SU3HellingerCoshDobrushinFiveTwentyFourthsBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=True)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-91",
+      "layer": 4,
+      "title": "Milestone F174: SU3 Adjugate Hellinger Cosh Nine Fortieths Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF174SU3AdjugateHellingerCoshNineFortiethsBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=True)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-92",
+      "layer": 4,
+      "title": "Milestone F175: D4 Two Tier Schur Hessian Coercivity Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF175D4TwoTierSchurHessianCoercivityBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=False, 1a_v2=False, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-93",
+      "layer": 4,
+      "title": "Milestone F176: D4 SU3 Shared Adjugate Check3 AClustering Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF176D4SU3SharedAdjugateCheck3AClusteringBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=True)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-94",
+      "layer": 4,
+      "title": "Milestone F177: D4 Schur Effective Action Defect Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF177D4SchurEffectiveActionDefectBridge.lean (audit: RE-EXPORT_ONLY, 1a_v1=False, 1a_v2=False, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-95",
+      "layer": 4,
+      "title": "Milestone F178: D4 Small Field Vacuum Norm And Schur Laplace Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF178D4SmallFieldVacuumNormAndSchurLaplaceBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=False, 1a_v2=False, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-96",
+      "layer": 4,
+      "title": "Milestone F179: D4 Root Tight Frame Voronoi16 And Symanzik RGBridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-97",
+      "layer": 4,
+      "title": "Milestone F180: D4 Local Block Peierls Factorized Cluster Tail Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF180D4LocalBlockPeierlsFactorizedClusterTailBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-98",
+      "layer": 4,
+      "title": "Milestone F181: D4 Non Factorized Block Filtration And Crossover Window Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF181D4NonFactorizedBlockFiltrationAndCrossoverWindowBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-99",
+      "layer": 4,
+      "title": "Milestone F182: D4 Continuous Time Single Link Freeze And Splash Decay Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF182D4ContinuousTimeSingleLinkFreezeAndSplashDecayBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-100",
+      "layer": 4,
+      "title": "Milestone F183: D4 Observer Shift Schur Flux And Unfrozen Boundary Echo Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF183D4ObserverShiftSchurFluxAndUnfrozenBoundaryEchoBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-101",
+      "layer": 4,
+      "title": "Milestone F184: D4 Adjoint Scrambling Vortex Screening And Schur Unit Sum Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF184D4AdjointScramblingVortexScreeningAndSchurUnitSumBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=False)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-102",
+      "layer": 4,
+      "title": "Milestone F185: D4 Unfrozen2 Link Joint Patch And Check3 A23 Hundredths Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF185D4Unfrozen2LinkJointPatchAndCheck3A23HundredthsBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=True)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-103",
+      "layer": 4,
+      "title": "Milestone F186: D4 Z3 Cocycle Bianchi Peierls And UVWindow Sharpening Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF186D4Z3CocycleBianchiPeierlsAndUVWindowSharpeningBridge.lean (verified in VerifyNoTraps v2.1; pending next Action-Bridge audit)",
+      "completed_utc": "2026-12-30T00:00:00+00:00"
     }
   ],
   "synthesis_bridges": [

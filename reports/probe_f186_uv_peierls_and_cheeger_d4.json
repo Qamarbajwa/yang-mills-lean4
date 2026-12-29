@@ -1,0 +1,130 @@
+{
+  "schema": "probe_f186_uv_peierls_and_cheeger_d4_v1",
+  "author": "Qamar Munawer (ai is being used as a tool.)",
+  "rng_calls": 0,
+  "link_isoperimetry": {
+    "1_link": {
+      "n_links": 1,
+      "hit1_tris": 8,
+      "hit2_tris": 0,
+      "hit3_tris": 0,
+      "total_tris": 8,
+      "hit1_per_link": 8.0
+    },
+    "2_links_shared_tri": {
+      "n_links": 2,
+      "hit1_tris": 14,
+      "hit2_tris": 1,
+      "hit3_tris": 0,
+      "total_tris": 15,
+      "hit1_per_link": 7.0
+    },
+    "3_links_closed_tri": {
+      "n_links": 3,
+      "hit1_tris": 21,
+      "hit2_tris": 0,
+      "hit3_tris": 1,
+      "total_tris": 22,
+      "hit1_per_link": 7.0
+    },
+    "6_links_tetrahedron": {
+      "n_links": 6,
+      "hit1_tris": 36,
+      "hit2_tris": 0,
+      "hit3_tris": 4,
+      "total_tris": 40,
+      "hit1_per_link": 6.0
+    },
+    "12_links_pos_star_half_gauge": {
+      "n_links": 12,
+      "hit1_tris": 32,
+      "hit2_tris": 32,
+      "hit3_tris": 0,
+      "total_tris": 64,
+      "hit1_per_link": 2.6666666666666665
+    },
+    "24_links_full_star_pure_gauge": {
+      "n_links": 24,
+      "hit1_tris": 0,
+      "hit2_tris": 96,
+      "hit3_tris": 0,
+      "total_tris": 96,
+      "hit1_per_link": 0.0
+    }
+  },
+  "z3_cocycle": {
+    "tets_per_triangle_D4": 3,
+    "cocycle_neighbor_tris_per_tri": 9,
+    "beta_Z3_strict_kp_on_D4": 2.593581171930776,
+    "beta_Z3_1link_on_D4": 0.2648378191956621,
+    "beta_Z3_strict_equiv_Z4": 5.187162343861552
+  },
+  "thresholds": [
+    {
+      "name": "F181_512_tri_block_d2_3",
+      "beta_D4": 12.476649250079015,
+      "beta_W_Z4": 24.95329850015803
+    },
+    {
+      "name": "F181_512_tri_block_d2_6",
+      "beta_D4": 6.238324625039508,
+      "beta_W_Z4": 12.476649250079015
+    },
+    {
+      "name": "F181_512_tri_block_d2_9_Z3",
+      "beta_D4": 4.158883083359672,
+      "beta_W_Z4": 8.317766166719345
+    },
+    {
+      "name": "PerSite_32_tri_d2_3",
+      "beta_D4": 6.931471805599453,
+      "beta_W_Z4": 13.862943611198906
+    },
+    {
+      "name": "PerSite_32_tri_d2_6",
+      "beta_D4": 3.4657359027997265,
+      "beta_W_Z4": 6.931471805599453
+    },
+    {
+      "name": "PerSite_32_tri_d2_9_Z3",
+      "beta_D4": 2.3104906018664844,
+      "beta_W_Z4": 4.620981203732969
+    },
+    {
+      "name": "D4_Z3_cocycle_KP_strict",
+      "beta_D4": 2.593581171930776,
+      "beta_W_Z4": 5.187162343861552
+    },
+    {
+      "name": "F186_1link_8tri_12dir_d2_3",
+      "beta_D4": 0.6212266624470001,
+      "beta_W_Z4": 1.2424533248940002
+    },
+    {
+      "name": "F186_1link_8tri_165blk_d2_3",
+      "beta_D4": 1.276486368475145,
+      "beta_W_Z4": 2.55297273695029
+    },
+    {
+      "name": "F186_1link_8tri_165blk_d_eff1",
+      "beta_D4": 3.8294591054254354,
+      "beta_W_Z4": 7.658918210850871
+    },
+    {
+      "name": "F186_1link_8tri_165blk_d_eff0.5",
+      "beta_D4": 15.317836421701742,
+      "beta_W_Z4": 30.635672843403484
+    },
+    {
+      "name": "F186_21tri_block_Z3_cocycle",
+      "beta_D4": 2.593581171930776,
+      "beta_W_Z4": 5.187162343861552
+    },
+    {
+      "name": "F186_24cell_or_Z4_crossover_est",
+      "beta_D4": 2.75,
+      "beta_W_Z4": 5.5
+    }
+  ],
+  "sha256": "eadcdf16801458f16cab30b838495e17057aa15ce2f7f79b796ee7ea4dbb5416"
+}
