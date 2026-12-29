@@ -1,0 +1,258 @@
+{
+  "schema": "probe_f182_continuous_time_single_link_freeze_and_octahedral_drum_v1",
+  "rng_calls": 0,
+  "d4_worldtubes": {
+    "geom_tris_touching_origin": 96,
+    "geom_tris_per_site": 32,
+    "spatial_tris_touching_origin": 24,
+    "spatial_tris_per_site": 8,
+    "temporal_hinge_tris_touching_origin": 72,
+    "temporal_hinge_tris_per_site": 24,
+    "geom_tris_per_link": 8,
+    "raw_tri96_hits_per_link": 24,
+    "dead_tetra_apices_t1": 1,
+    "propagating_octahedral_drums_from_T0": 1,
+    "all_nh6_t1_triangles_from_T0": 7,
+    "total_2slice_closed_shapes_from_T0": 8,
+    "side_face_histogram": {
+      "3": 1,
+      "5": 3,
+      "6": 4
+    },
+    "t1_vertex_histogram": {
+      "1": 1,
+      "2": 3,
+      "3": 4
+    },
+    "octahedron_euler_char": 2,
+    "drum_t0_cands_per_edge": [
+      2,
+      2,
+      2
+    ]
+  },
+  "octahedral_drum_amplitude": {
+    "n_pure_octahedral_drums": 1,
+    "n_all_nh6_t1_tris": 7,
+    "target_u3_threshold_nh6": 0.7230200263994838,
+    "beta_nh6_cross_1": 14.06872608569121,
+    "max_weyl_drift_144_192": 4.440892098500626e-16,
+    "table": [
+      {
+        "beta": 0.0,
+        "u3_beta": 2.672759133356858e-17,
+        "weyl_drift_144_192": 2.672759133356858e-17,
+        "pure_drum_u3_pow6": 3.6455153711416563e-100,
+        "all_nh6_bound_7_u3_pow6": 2.5518607597991593e-99,
+        "nh6_lt_one": true
+      },
+      {
+        "beta": 0.226,
+        "u3_beta": 0.012791875603252277,
+        "weyl_drift_144_192": 3.642919299551295e-17,
+        "pure_drum_u3_pow6": 4.381323937278059e-12,
+        "all_nh6_bound_7_u3_pow6": 3.066926756094641e-11,
+        "nh6_lt_one": true
+      },
+      {
+        "beta": 0.5,
+        "u3_beta": 0.028931672799122916,
+        "weyl_drift_144_192": 3.8163916471489756e-17,
+        "pure_drum_u3_pow6": 5.864638795375609e-10,
+        "all_nh6_bound_7_u3_pow6": 4.1052471567629265e-09,
+        "nh6_lt_one": true
+      },
+      {
+        "beta": 1.0,
+        "u3_beta": 0.060126554833564765,
+        "weyl_drift_144_192": 1.3877787807814457e-17,
+        "pure_drum_u3_pow6": 4.724957653650442e-08,
+        "all_nh6_bound_7_u3_pow6": 3.3074703575553095e-07,
+        "nh6_lt_one": true
+      },
+      {
+        "beta": 1.5,
+        "u3_beta": 0.09344221472710547,
+        "weyl_drift_144_192": 4.163336342344337e-17,
+        "pure_drum_u3_pow6": 6.656696248193973e-07,
+        "all_nh6_bound_7_u3_pow6": 4.659687373735781e-06,
+        "nh6_lt_one": true
+      },
+      {
+        "beta": 3.0,
+        "u3_beta": 0.20307505003021895,
+        "weyl_drift_144_192": 8.326672684688674e-17,
+        "pure_drum_u3_pow6": 7.013574481670539e-05,
+        "all_nh6_bound_7_u3_pow6": 0.0004909502137169377,
+        "nh6_lt_one": true
+      },
+      {
+        "beta": 6.0,
+        "u3_beta": 0.4225317396499835,
+        "weyl_drift_144_192": 0.0,
+        "pure_drum_u3_pow6": 0.005690573361230149,
+        "all_nh6_bound_7_u3_pow6": 0.039834013528611045,
+        "nh6_lt_one": true
+      },
+      {
+        "beta": 9.0,
+        "u3_beta": 0.5803755664728748,
+        "weyl_drift_144_192": 0.0,
+        "pure_drum_u3_pow6": 0.03821683553766184,
+        "all_nh6_bound_7_u3_pow6": 0.2675178487636329,
+        "nh6_lt_one": true
+      },
+      {
+        "beta": 9.46,
+        "u3_beta": 0.5985431115686195,
+        "weyl_drift_144_192": 1.1102230246251565e-16,
+        "pure_drum_u3_pow6": 0.04598038698557174,
+        "all_nh6_bound_7_u3_pow6": 0.3218627088990022,
+        "nh6_lt_one": true
+      },
+      {
+        "beta": 9.5,
+        "u3_beta": 0.6000582494119445,
+        "weyl_drift_144_192": 0.0,
+        "pure_drum_u3_pow6": 0.04668318344247102,
+        "all_nh6_bound_7_u3_pow6": 0.32678228409729715,
+        "nh6_lt_one": true
+      },
+      {
+        "beta": 12.0,
+        "u3_beta": 0.6776720373751356,
+        "weyl_drift_144_192": 1.1102230246251565e-16,
+        "pure_drum_u3_pow6": 0.09685396285197,
+        "all_nh6_bound_7_u3_pow6": 0.67797773996379,
+        "nh6_lt_one": true
+      },
+      {
+        "beta": 14.0,
+        "u3_beta": 0.7217138333316429,
+        "weyl_drift_144_192": 1.1102230246251565e-16,
+        "pure_drum_u3_pow6": 0.14131562313113458,
+        "all_nh6_bound_7_u3_pow6": 0.9892093619179421,
+        "nh6_lt_one": true
+      },
+      {
+        "beta": 15.0,
+        "u3_beta": 0.7396055706969673,
+        "weyl_drift_144_192": 4.440892098500626e-16,
+        "pure_drum_u3_pow6": 0.1636820447090781,
+        "all_nh6_bound_7_u3_pow6": 1.1457743129635467,
+        "nh6_lt_one": false
+      }
+    ],
+    "z3_exact_character_check": {
+      "exact_z3_checks": [
+        {
+          "beta": 0.226,
+          "norm_drum_corr": 2.778135498001285e-06,
+          "u_z3_pow6": 2.7781354975365264e-06,
+          "abs_err": 4.647585078289621e-16
+        },
+        {
+          "beta": 1.5,
+          "norm_drum_corr": 0.1626838664712103,
+          "u_z3_pow6": 0.16268386647120894,
+          "abs_err": 1.3600232051658168e-15
+        }
+      ]
+    },
+    "caveat": "1-tick octahedral drum amplitude u3(beta)^6 < 1 (and 7*u3(beta)^6 < 1 for beta < 14.07) is a single-tick worldtube bound; summing arbitrary self-avoiding surfaces/sheets across multiple ticks still requires controlling sequential relay / echo memory (Tier 2 remains strictly OPEN)."
+  },
+  "continuous_time_single_unit_freeze": {
+    "n_units": 4,
+    "n_states": 81,
+    "beta": 1.5,
+    "spectral_gap_neg_L": 0.001648538522755625,
+    "pairwise_commutator_norm_sum": 10.547406739855472,
+    "dt_sweep": [
+      {
+        "dt": 0.1,
+        "p_poisson_splash_ge2": 0.06155193555010491,
+        "p_splash_over_dt2": 6.15519355501049,
+        "avg_hamming_ge2_prob": 0.016565176699831975,
+        "hamming_ge2_over_dt2": 1.6565176699831972,
+        "lie_trotter_err_op2": 0.01638244549214969,
+        "lie_trotter_err_over_dt2": 1.6382445492149689,
+        "total_splash_T1": 0.6155193555010491,
+        "total_trotter_err_T1": 0.16382445492149691
+      },
+      {
+        "dt": 0.01,
+        "p_poisson_splash_ge2": 0.0007789832815838921,
+        "p_splash_over_dt2": 7.7898328158389205,
+        "avg_hamming_ge2_prob": 0.00019577845438303057,
+        "hamming_ge2_over_dt2": 1.9577845438303056,
+        "lie_trotter_err_op2": 0.00020328134660955362,
+        "lie_trotter_err_over_dt2": 2.032813466095536,
+        "total_splash_T1": 0.07789832815838921,
+        "total_trotter_err_T1": 0.02032813466095536
+      },
+      {
+        "dt": 0.001,
+        "p_poisson_splash_ge2": 7.97869863254988e-06,
+        "p_splash_over_dt2": 7.9786986325498805,
+        "avg_hamming_ge2_prob": 1.9914627202949875e-06,
+        "hamming_ge2_over_dt2": 1.9914627202949875,
+        "lie_trotter_err_op2": 2.077829609840985e-06,
+        "lie_trotter_err_over_dt2": 2.077829609840985,
+        "total_splash_T1": 0.00797869863254988,
+        "total_trotter_err_T1": 0.0020778296098409852
+      },
+      {
+        "dt": 0.0001,
+        "p_poisson_splash_ge2": 7.997866984378425e-08,
+        "p_splash_over_dt2": 7.997866984378425,
+        "avg_hamming_ge2_prob": 1.9948691830784473e-08,
+        "hamming_ge2_over_dt2": 1.9948691830784473,
+        "lie_trotter_err_op2": 2.0823924614785815e-08,
+        "lie_trotter_err_over_dt2": 2.0823924614785816,
+        "total_splash_T1": 0.0007997866984378425,
+        "total_trotter_err_T1": 0.00020823924614785816
+      }
+    ],
+    "single_link_holley_stroock_all_beta": [
+      {
+        "beta": 0.226,
+        "max_action_swing_12b": 2.712,
+        "hs_var_floor_exp_neg12b": 0.06640386608652883,
+        "strictly_pos": true
+      },
+      {
+        "beta": 0.5,
+        "max_action_swing_12b": 6.0,
+        "hs_var_floor_exp_neg12b": 0.0024787521766663585,
+        "strictly_pos": true
+      },
+      {
+        "beta": 1.0,
+        "max_action_swing_12b": 12.0,
+        "hs_var_floor_exp_neg12b": 6.14421235332821e-06,
+        "strictly_pos": true
+      },
+      {
+        "beta": 1.5,
+        "max_action_swing_12b": 18.0,
+        "hs_var_floor_exp_neg12b": 1.522997974471263e-08,
+        "strictly_pos": true
+      },
+      {
+        "beta": 3.0,
+        "max_action_swing_12b": 36.0,
+        "hs_var_floor_exp_neg12b": 2.3195228302435696e-16,
+        "strictly_pos": true
+      },
+      {
+        "beta": 6.0,
+        "max_action_swing_12b": 72.0,
+        "hs_var_floor_exp_neg12b": 5.380186160021138e-32,
+        "strictly_pos": true
+      }
+    ],
+    "expected_poisson_splash_coeff": 8.0
+  },
+  "epistemic_tier": "Tier 1A (deterministic finite/numerical check; Tier 2 Hypothesis 4.1 & [0.226, beta_max] remain strictly OPEN)",
+  "sha256": "9c149586b3604d61d14210e24f04f608139d857256989195c313daade2e559fd"
+}

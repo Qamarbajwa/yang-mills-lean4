@@ -284,15 +284,15 @@ def build_pipeline_stages(audit: dict[str, Any], git_head: str) -> list[dict[str
         {
             "serial": 4,
             "serial_id": "S04",
-            "mechanism": "Scale-2 Block-Spin RG, Symanzik & Non-Factorized Filtration (`F158`–`F181`)",
+            "mechanism": "Scale-2 Block-Spin RG, Symanzik, Non-Factorized Filtration & CT Single-Link Freeze (`F158`–`F182`)",
             "matrix_ids": ["MS-05"],
             "transition_ids": ["T05", "T06"],
             "predecessors": ["S01"],
             "successors": ["S03", "S09"],
-            "status": "ACTIVE · F177–F181 SEALED",
-            "formula": r"$12=4+8,\;\frac{35}{79}(1-\frac{11}{48}k_c^2)+\frac{44}{79}(1+\frac{35}{192}k_c^2)=1,\;\ln\frac{W_0}{W_N}\le N_c\varepsilon_{\mathrm{blk}},\;\frac{113}{500}<12<\frac{6\ln 512}{\delta^2}$",
-            "result": f"`F177`–`F181` (`{git_head}`): `12=4+8` tight frame, `(35/79, 44/79)` Symanzik, non-factorized filtration `ln(W_eff/W_sm) <= N_c*eps_blk`, `512` unoriented tris/blk, crossover window `[0.2260, 12.48]`",
-            "why": "**Irreducible Tier 2 Gulf (`S09`):** Inside `β ∈ [113/500, 6 ln 512 / δ²]`, single-block Peierls `512 e^{-βδ²/6} ≥ 1` (percolating large-field droplets; strictly OPEN).",
+            "status": "ACTIVE · F177–F182 SEALED",
+            "formula": r"$12=4+8,\;\ln\frac{W_0}{W_N}\le N_c\varepsilon_{\mathrm{blk}},\;e^{-12\beta}\mathrm{Var}_\mu\le\mathrm{Var}_{\gamma_e},\;p_{\ge 2}(dt)\le\frac{(Mdt)^2}{2}$",
+            "result": f"`F177`–`F182` (`{git_head}`): `12=4+8` Symanzik, non-factorized filtration `<= N_c*eps_blk`, `512` tris/blk, crossover gulf `[0.2260, 12.48]`, CT freeze `O(dt^2)->0` & all-`beta` Holley–Stroock `exp(-12*beta)` floor",
+            "why": "**Next Physical Wall (`S09`):** Even with all-`beta` single-link stiffness & `0` simultaneous splash, **sequential relay / echo memory** across ordered instants `t_1<...<t_k` inside `beta in [113/500, 6 ln 512 / delta^2]` remains strictly OPEN.",
         },
         {
             "serial": 5,
@@ -439,12 +439,12 @@ def build_matrix_systems(audit: dict[str, Any], git_head: str) -> list[dict[str,
             "track": "CORE-LEAN",
             "name": "2x2 Block Schur-Complement Hessian Matrix System",
             "dim_group": "Block H = [[A, B], [B^T, D]], S = D - B^T A^-1 B",
-            "status": "ACTIVE · F177–F181 SEALED",
-            "formula": r"$S = D - B^T A^{-1} B \succeq c_{\mathrm{eff}} I,\;E^TE=6I_4,\;\ln(W_0/W_N)\le N_c\varepsilon_{\mathrm{blk}},\;512\,e^{-\beta\delta^2/6}$",
-            "used_where": "`F175` (`cc2477a`), `F177` (`7965046`), `F178` (`80eb2c4`), `F179`, `F180`, `F181` (`effWeightD4` / `effWeightSmallD4`)",
-            "solves": "Vacuum-normalized fiber free energy, `12=4+8` Symanzik `(35/79, 44/79)` tree cancellation, non-factorized block filtration `<= N_c*eps_blk`, and `512`-tri/block crossover separation `[113/500, 12.48]`.",
-            "verified_result": "`F177`–`F181` sealed (`VERIFY_EXIT=0`, `70/70` gov pytests); `Probe F181` (`0`-RNG): `+101.8%` coupled non-indep filtration `err=1.11e-16`, `512*e^{-beta d^2/6} >= 1` on `[0.2260, 12.48]`.",
-            "stage_ref": "S04 (`F175`–`F181`)",
+            "status": "ACTIVE · F177–F182 SEALED",
+            "formula": r"$S = D - B^T A^{-1} B \succeq c_{\mathrm{eff}} I,\;E^TE=6I_4,\;\ln(W_0/W_N)\le N_c\varepsilon_{\mathrm{blk}},\;e^{-12\beta}\mathrm{Var}_\mu\le\mathrm{Var}_{\gamma_e}$",
+            "used_where": "`F175` (`cc2477a`), `F177` (`7965046`), `F178` (`80eb2c4`), `F179`–`F181`, `F182` (`condExpLinkD4`)",
+            "solves": "Vacuum-normalized fiber free energy, `12=4+8` Symanzik `(35/79, 44/79)`, non-factorized filtration `<= N_c*eps_blk`, `512`-tri/blk separation `[113/500, 12.48]`, CT single-link freeze `O(dt^2)->0` & all-`beta` Holley–Stroock floor `exp(-12*beta)`.",
+            "verified_result": "`F177`–`F182` sealed (`VERIFY_EXIT=0`, `70/70` gov pytests); `Probe F182` (`0`-RNG): `1` pure octahedral drum (`7` `nh=6`, `7*u3^6<1` to `beta=14.07`, Z3 err `1.36e-15`), `81`-state CT freeze `trotter_err=2.08e-8` at `dt=1e-4`.",
+            "stage_ref": "S04 (`F175`–`F182`)",
             "feeds_into": ["MS-06 (T06)"],
         },
         {
@@ -571,11 +571,11 @@ def build_matrix_into_matrix_transitions() -> list[dict[str, Any]]:
             "tid": "T05",
             "from_ms": "MS-01",
             "to_ms": "MS-05",
-            "status": "ACTIVE · F177–F181 SEALED",
+            "status": "ACTIVE · F177–F182 SEALED",
             "kind": "FORMAL-LEAN",
-            "operator": r"Scale-2 `D_4` block-spin + `12=4+8` Symanzik `(35/79, 44/79)` + non-factorized filtration $\ln(W_0/W_N)\le N_c\varepsilon_{\mathrm{blk}}$ + `512`-tri/block sharpening",
-            "files": "`F166` + `F170` + `F175` + `F177` + `F178` + `F179` + `F180` + `F181`",
-            "output_result": "Sealed (`Check 1A`): vac offset canceled, `O(k_c²)` tree dispersion canceled, product assumption eliminated, crossover gulf `[0.2260, 12.48]` isolated.",
+            "operator": r"Scale-2 `D_4` block-spin + Symanzik `(35/79,44/79)` + non-fact. filtration + CT single-link freeze `O(dt^2)->0` & all-`beta` Holley–Stroock `e^{-12\beta}`",
+            "files": "`F166` + `F170` + `F175` + `F177`–`F182`",
+            "output_result": "Sealed (`Check 1A`): vac offset/tree dispersion canceled, non-factorized filtration, simultaneous splash vanished; sequential relay/echo OPEN.",
         },
         {
             "serial": 6,
@@ -585,7 +585,7 @@ def build_matrix_into_matrix_transitions() -> list[dict[str, Any]]:
             "status": "OPEN · TIER 2",
             "kind": "OPEN-TIER2",
             "operator": r"Schur complement $S=D-B^T A^{-1}B\succeq c_{\mathrm{eff}}I$ + Combes-Thomas decay bounds `effActionDefectD4` across zoom steps",
-            "files": "`F181+` -> `F158` (`inv_g_next = inv_g - Δ + rem`) -> `Target_FLAG2`",
+            "files": "`F182+` -> `F158` (`inv_g_next = inv_g - Δ + rem`) -> `Target_FLAG2`",
             "output_result": "**OPEN:** Needs uniform small-field + large-field polymer control $\\sum\\delta_k<\\infty$ (`b2 = false`).",
         },
         {
@@ -819,7 +819,7 @@ def render_physics_math_board(ledger: dict[str, Any]) -> str:
     lines.append("        M1[\"S01 [SEALED] F162 (bffe4b3) [MS-01]<br/>SiteD4 (Even L, L>=4), m_tri=1 exact<br/>FLAG1A SU(3) wilsonHaarD4 gauge invariance\"]:::sealed")
     lines.append("        M2[\"S02 [SEALED] F163 (0188db6) + F165 (79d9ba6) [MS-02]<br/>Non-abelian Haar inv-invariance<br/>OS positivity + log-convexity (all beta>=0)\"]:::sealed")
     lines.append(f"        M3[\"S03 [SEALED] F164->F174->F176 (4ac5d53) [MS-03, MS-04]<br/>Cayley-Hamilton adjugate: t1 = 5/24<br/>Check 3A ({a['check_3a_nc']}/{a['total_files']}): beta in [0, 113/500)\"]:::sealed")
-    lines.append(f"        M4[\"S04 [SEALED] F158..F181 ({ledger['git_head']}) [MS-05]<br/>12=4+8 Symanzik (35/79,44/79) + vac norm<br/>Non-fact. filtration & 512-tri gulf >12\"]:::sealed")
+    lines.append(f"        M4[\"S04 [SEALED] F158..F182 ({ledger['git_head']}) [MS-05]<br/>Symanzik + non-fact. + 512 KP gulf >12<br/>CT single-link freeze & e^-12b HS floor\"]:::sealed")
     lines.append("        M5[\"S05 [NUM RECEIPT] 4-Beta Extrapolation [MS-07]<br/>sqrt(8t0)*m0++ = 3.658 +- 0.164 (chi2/dof=0.05)<br/>Group kept separate: SU(2) GPU vs SU(3) Lean\"]:::num")
     lines.append("        M9[\"S09 [OPEN TIER 2] Target_FLAG2 (b2 = false) [MS-06]<br/>Compact-window uniform gap [113/500, beta_max]<br/>Uniform polymer control of effActionDefectD4\"]:::open")
     lines.append("        M10[\"S10 [OPEN TIER 2] Target_FLAG3 (b3 = false) [MS-06]<br/>F13 TrapFreeContinuumSpec + E-GROUP-GEN<br/>OS0'-OS4 reconstruction & Delta > 0\"]:::open")
@@ -965,7 +965,7 @@ def render_matrix_system_registry(ledger: dict[str, Any]) -> str:
     lines.append("        MS02[\"#02 MS-02 [SEALED]: NxN OS Gram & T_2step >= 0<br/>S02 · F163, F165 | Hilbert Space & Log-Convexity\"]:::sealed")
     lines.append("        MS03[\"#03 MS-03 [SEALED]: 3x3 Cayley-Hamilton Adjugate<br/>S03 · F176 | t1 = 5/24 -> beta < 113/500\"]:::sealed")
     lines.append(f"        MS04[\"#04 MS-04 [RETIRED >0.226]: N_E x N_E Dobrushin Sweep<br/>S03/S06 · F164-F176 | Check 3A ({a['check_3a_nc']}/{a['total_files']})\"]:::retired")
-    lines.append("        MS05[\"#05 MS-05 [SEALED]: 2x2 Block Schur + Symanzik<br/>S04 · F175+F177-F181 | Non-fact. & 512 KP\"]:::sealed")
+    lines.append("        MS05[\"#05 MS-05 [SEALED]: 2x2 Block Schur + CT Freeze<br/>S04 · F175+F177-F182 | Symanzik, KP & HS e^-12b\"]:::sealed")
     lines.append("        MS06[\"#06 MS-06 [OPEN TIER 2]: Multi-Scale Polymer Kernel<br/>S09/S10 · Target_FLAG2/3 | STRICTLY OPEN\"]:::open")
     lines.append("        MS01 -- \"T01: Fubini W+W-Wb\" --> MS02")
     lines.append("        MS01 -- \"T02: adj(I-W)(I+W)\" --> MS03")

@@ -1,9 +1,9 @@
 {
   "schema": "verify_no_traps_latest_v1",
-  "generated_utc": "2026-12-29 12:03:40 UTC",
+  "generated_utc": "2026-12-29 14:53:38 UTC",
   "verify_exit": 0,
-  "audit_line": "VerifyNoTraps v2.1 Full-Env Audit: 8192 theorems (0 sorryAx/custom axioms) | Tier A (Native Gauge/Measure/Operator): 1792 [Tier A-Core Pure Gauge: 1596 | Tier A-Bridge Observable Bridges: 196] | Tier B (Matrix/Real Analysis): 707 | Tier C (Scalar/Algebraic/Bool): 5693",
-  "f179_f181_axioms": [
+  "audit_line": "VerifyNoTraps v2.1 Full-Env Audit: 8200 theorems (0 sorryAx/custom axioms) | Tier A (Native Gauge/Measure/Operator): 1797 [Tier A-Core Pure Gauge: 1601 | Tier A-Bridge Observable Bridges: 196] | Tier B (Matrix/Real Analysis): 707 | Tier C (Scalar/Algebraic/Bool): 5696",
+  "f179_f182_axioms": [
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.d4_pos_root_tight_frame_and_4_plus_8_continuum_optical_split_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.d4_voronoi_16_coset_triality_shells_and_covariant_staple_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.d4_left_endpoint_31_46_optical_leak_vs_continuum_tree_norm_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -18,8 +18,13 @@
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF181D4NonFactorizedBlockFiltrationAndCrossoverWindowBridge.d4_nonfactorized_block_filtration_telescoping_log_bound_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF181D4NonFactorizedBlockFiltrationAndCrossoverWindowBridge.d4_unoriented_512_block_triangle_sharpening_and_peierls_rate_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF181D4NonFactorizedBlockFiltrationAndCrossoverWindowBridge.d4_vacuum_tared_lipschitz_cluster_cancellation_and_crossover_window_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
-    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF181D4NonFactorizedBlockFiltrationAndCrossoverWindowBridge.milestone_f181_d4_nonfactorized_filtration_and_crossover_window_capstone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF181D4NonFactorizedBlockFiltrationAndCrossoverWindowBridge.milestone_f181_d4_nonfactorized_filtration_and_crossover_window_capstone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF182D4ContinuousTimeSingleLinkFreezeAndSplashDecayBridge.d4_single_link_frozen_env_boltzmann_ratio_pos_all_beta_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF182D4ContinuousTimeSingleLinkFreezeAndSplashDecayBridge.d4_frozen_env_cond_exp_idempotent_and_holley_stroock_variance_floor_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF182D4ContinuousTimeSingleLinkFreezeAndSplashDecayBridge.d4_continuous_time_asynchronous_single_unit_splash_vanishes_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF182D4ContinuousTimeSingleLinkFreezeAndSplashDecayBridge.d4_continuous_time_dirichlet_freeze_semigroup_decay_reduction_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF182D4ContinuousTimeSingleLinkFreezeAndSplashDecayBridge.milestone_f182_d4_continuous_time_single_link_freeze_capstone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]"
   ],
   "lock_verified": "WitnessBoundSUN3Tier2HorizonLock true false false",
-  "sha256": "b7a7e40a6e29105676d77ff36c157b0dc52de2a07fc945d0215208958265a32a"
+  "sha256": "af98df4cc249538a9757e388cceb29be9e7c55d1341aef336b5f1e5b5f967f05"
 }

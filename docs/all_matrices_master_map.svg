@@ -95,7 +95,7 @@
   </g>
   <rect x="16" y="16" width="1808" height="1228" rx="12" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="920.0" y="54" text-anchor="middle" class="t-title">MASTER ALL-MATRICES ARCHITECTURE MAP — WHERE WE ARE USING WHAT</text>
-  <text x="920.0" y="77" text-anchor="middle" class="t-sub">35 Formal Project Matrix Systems (P01-P06)  +  8 Clean-Room Bridges  +  4 Hardware/EM/Silicon/Materials Matrices  =  47 Mapped Components  |  HEAD d867c13</text>
+  <text x="920.0" y="77" text-anchor="middle" class="t-sub">35 Formal Project Matrix Systems (P01-P06)  +  8 Clean-Room Bridges  +  4 Hardware/EM/Silicon/Materials Matrices  =  47 Mapped Components  |  HEAD 8de9bce</text>
   <rect x="302" y="91" width="220" height="22" rx="11" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
   <text x="412.0" y="106" text-anchor="middle" class="t-badge" fill="#065f46">SEALED (Lean 4 / Verified)</text>
   <rect x="532" y="91" width="210" height="22" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
@@ -111,7 +111,7 @@
   <rect x="34" y="130" width="1772" height="236" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
   <rect x="34" y="130" width="1772" height="28" rx="10" fill="#0f766e"/>
   <rect x="34" y="146" width="1772" height="12" fill="#0f766e"/>
-  <text x="52" y="149" class="t-band" fill="#ffffff">ROW 1  |  P02: 4D SU(3) D4 YANG-MILLS CORE LEAN 4 MATRIX PIPELINE  (MS-01 to MS-06  |  Couplings T01-T08  |  F162-F181  |  b1=true, b2=false, b3=false)</text>
+  <text x="52" y="149" class="t-band" fill="#ffffff">ROW 1  |  P02: 4D SU(3) D4 YANG-MILLS CORE LEAN 4 MATRIX PIPELINE  (MS-01 to MS-06  |  Couplings T01-T08  |  F162-F182  |  b1=true, b2=false, b3=false)</text>
   <g class="m-card" data-key="P02-MS-01">
   <rect x="56" y="178" width="250" height="118" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
   <rect x="64" y="186" width="54" height="17" rx="4" fill="#059669"/>
@@ -149,18 +149,18 @@
   <text x="1198" y="198" text-anchor="end" class="t-tiny" fill="#991b1b" font-weight="700">RETIRED &gt; 0.226</text>
   <text x="966" y="222" class="t-card-h" fill="#0f172a">N_E x N_E Dobrushin Sweep</text>
   <text x="966" y="242" class="t-mono" fill="#991b1b">F164-F176: 16 nbrs/row</text>
-  <text x="966" y="261" class="t-body">Check 3A 10/202 | RETIRED &gt;0.226</text>
+  <text x="966" y="261" class="t-body">Check 3A 10/203 | RETIRED &gt;0.226</text>
   <text x="966" y="282" class="t-tiny" fill="#475569">S03 &amp; S06</text>
   </g>
   <g class="m-card" data-key="P02-MS-05">
   <rect x="1256" y="178" width="250" height="118" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
   <rect x="1264" y="186" width="54" height="17" rx="4" fill="#059669"/>
   <text x="1291" y="198" text-anchor="middle" class="t-badge" fill="#fff">MS-05</text>
-  <text x="1498" y="198" text-anchor="end" class="t-tiny" fill="#065f46" font-weight="700">F177-F181 SEALED</text>
-  <text x="1266" y="222" class="t-card-h" fill="#0f172a">2x2 Block Schur + Symanzik</text>
-  <text x="1266" y="242" class="t-mono" fill="#065f46">F175 + F177..F181 SEALED</text>
-  <text x="1266" y="261" class="t-body">12=4+8, 35/79+44/79, 512 KP</text>
-  <text x="1266" y="282" class="t-tiny" fill="#475569">S04 (F175-F181)</text>
+  <text x="1498" y="198" text-anchor="end" class="t-tiny" fill="#065f46" font-weight="700">F177-F182 SEALED</text>
+  <text x="1266" y="222" class="t-card-h" fill="#0f172a">2x2 Block Schur + CT Freeze</text>
+  <text x="1266" y="242" class="t-mono" fill="#065f46">F175 + F177..F182 SEALED</text>
+  <text x="1266" y="261" class="t-body">Symanzik, KP, HS exp(-12b), O(dt^2)</text>
+  <text x="1266" y="282" class="t-tiny" fill="#475569">S04 (F175-F182)</text>
   </g>
   <g class="m-card" data-key="P02-MS-06">
   <rect x="1536" y="178" width="250" height="118" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="6 3"/>
@@ -190,7 +190,7 @@
   <path d="M 1055 296 L 1055 328 L 495 328 L 495 298" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#arr-ok)"/>
   <rect x="704" y="320" width="154" height="14" rx="3" fill="#ecfdf5"/><text x="781" y="331" text-anchor="middle" class="t-tiny" fill="#065f46" font-weight="700">T04: Lyapunov -> OS Gram</text>
   <path d="M 210 296 L 210 346 L 1380 346 L 1380 298" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-bl)"/>
-  <rect x="572" y="338" width="246" height="14" rx="3" fill="#eff6ff"/><text x="695" y="349" text-anchor="middle" class="t-tiny" fill="#1e40af" font-weight="700">T05: Block-spin F177-F181 -> Schur H</text>
+  <rect x="572" y="338" width="246" height="14" rx="3" fill="#eff6ff"/><text x="695" y="349" text-anchor="middle" class="t-tiny" fill="#1e40af" font-weight="700">T05: Block-spin F177-F182 -> Schur H</text>
   <path d="M 1110 296 L 1110 326 L 1605 326 L 1605 298" fill="none" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#arr-op)"/>
   <rect x="1222" y="318" width="102" height="14" rx="3" fill="#f5f3ff"/><text x="1273" y="329" text-anchor="middle" class="t-tiny" fill="#5b21b6" font-weight="700">T07: IR floor</text>
   <path d="M 455 296 L 455 358 L 1675 358 L 1675 298" fill="none" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#arr-op)"/>
@@ -549,8 +549,8 @@
   <line x1="930" y1="1078" x2="910" y2="1078" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-rd)"/>
   <rect x="34" y="1158" width="1772" height="72" rx="8" fill="#0f172a"/>
   <text x="56" y="1183" class="t-mono" fill="#34d399" font-weight="700">TOTAL VERIFIED (P02 VERIFY_NO_TRAPS v2.1):</text>
-  <text x="415" y="1183" class="t-mono" fill="#f8fafc">8,192 theorems (Tier A: 1,792 [1,596 Core / 196 Bridge] | B: 707 | C: 5,693 | 0 sorryAx)  |  LOCK: b1=true b2=false b3=false</text>
+  <text x="415" y="1183" class="t-mono" fill="#f8fafc">8,200 theorems (Tier A: 1,797 [1,601 Core / 196 Bridge] | B: 707 | C: 5,696 | 0 sorryAx)  |  LOCK: b1=true b2=false b3=false</text>
   <text x="56" y="1203" class="t-mono" fill="#38bdf8" font-weight="700">ACTION-BRIDGE &amp; 6-PROJECT HUB:</text>
-  <text x="415" y="1203" class="t-mono" fill="#f8fafc">202 core (excl. 8 Bridge01-08; 210 tot) | check_3a_nc=10/202 | bad=0  |  All 6 Repos: 2,383 .lean files / 15,614 thms</text>
-  <text x="56" y="1221" class="t-mono" fill="#cbd5e1">Generated UTC: 2026-12-29 12:04:05 UTC  |  Sources: ACTIVE_6_PROJECTS_MASTER_HUB.json + ACTIVE_PHYSICS_MATH_MATRIX.json + 5 *_MATRIX_REGISTRY.md  |  Author: Qamar Munawer (ai is being used as a tool.)</text>
+  <text x="415" y="1203" class="t-mono" fill="#f8fafc">203 core (excl. 8 Bridge01-08; 211 tot) | check_3a_nc=10/203 | bad=0  |  All 6 Repos: 2,383 .lean files / 15,614 thms</text>
+  <text x="56" y="1221" class="t-mono" fill="#cbd5e1">Generated UTC: 2026-12-29 14:53:47 UTC  |  Sources: ACTIVE_6_PROJECTS_MASTER_HUB.json + ACTIVE_PHYSICS_MATH_MATRIX.json + 5 *_MATRIX_REGISTRY.md  |  Author: Qamar Munawer (ai is being used as a tool.)</text>
 </svg>

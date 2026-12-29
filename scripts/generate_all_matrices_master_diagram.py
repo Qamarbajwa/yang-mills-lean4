@@ -148,7 +148,7 @@ def render_svg(hub: dict[str, Any], ym: dict[str, Any], siblings: dict[str, list
     parts.append(f'<rect x="34" y="130" width="1772" height="236" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>')
     parts.append('<rect x="34" y="130" width="1772" height="28" rx="10" fill="#0f766e"/>')
     parts.append('<rect x="34" y="146" width="1772" height="12" fill="#0f766e"/>')
-    parts.append('<text x="52" y="149" class="t-band" fill="#ffffff">ROW 1  |  P02: 4D SU(3) D4 YANG-MILLS CORE LEAN 4 MATRIX PIPELINE  (MS-01 to MS-06  |  Couplings T01-T08  |  F162-F181  |  b1=true, b2=false, b3=false)</text>')
+    parts.append('<text x="52" y="149" class="t-band" fill="#ffffff">ROW 1  |  P02: 4D SU(3) D4 YANG-MILLS CORE LEAN 4 MATRIX PIPELINE  (MS-01 to MS-06  |  Couplings T01-T08  |  F162-F182  |  b1=true, b2=false, b3=false)</text>')
 
     ym_core_pos = {
         "MS-01": (56, 178, 250, 118),
@@ -164,7 +164,7 @@ def render_svg(hub: dict[str, Any], ym: dict[str, Any], siblings: dict[str, list
         "MS-02": ("NxN OS Gram & T_2step >= 0", "F163 + F165: 0-straddling", "Log-convexity forall beta >= 0"),
         "MS-03": ("3x3 Cayley-Hamilton Adjugate", "F176: adj(I3 - W)(I3 + W)", "t1: 2/9 -> 5/24 -> beta < 113/500"),
         "MS-04": ("N_E x N_E Dobrushin Sweep", "F164-F176: 16 nbrs/row", f"Check 3A {aud['check_3a_nc']}/{aud['total_files']} | RETIRED >0.226"),
-        "MS-05": ("2x2 Block Schur + Symanzik", "F175 + F177..F181 SEALED", "12=4+8, 35/79+44/79, 512 KP"),
+        "MS-05": ("2x2 Block Schur + CT Freeze", "F175 + F177..F182 SEALED", "Symanzik, KP, HS exp(-12b), O(dt^2)"),
         "MS-06": ("Multi-Scale Polymer / KP", "Target_FLAG2/3 | Hyp. 4.1", "STRICTLY OPEN (b2=false, b3=false)"),
     }
     for mid, (x, y, w, h) in ym_core_pos.items():
@@ -184,6 +184,7 @@ def render_svg(hub: dict[str, Any], ym: dict[str, Any], siblings: dict[str, list
             .replace("ACTIVE · F177+F178 SEALED", "F177+F178 SEALED")
             .replace("ACTIVE · F177–F180 SEALED", "F177-F180 SEALED")
             .replace("ACTIVE · F177–F181 SEALED", "F177-F181 SEALED")
+            .replace("ACTIVE · F177–F182 SEALED", "F177-F182 SEALED")
         )
         st_ref = clean_tex_label(m["stage_ref"])
         parts.append(f'<text x="{x+w-8}" y="{y+20}" text-anchor="end" class="t-tiny" fill="{fg}" font-weight="700">{esc(st_badge)}</text>')
@@ -219,7 +220,7 @@ def render_svg(hub: dict[str, Any], ym: dict[str, Any], siblings: dict[str, list
     parts.append('<rect x="704" y="320" width="154" height="14" rx="3" fill="#ecfdf5"/><text x="781" y="331" text-anchor="middle" class="t-tiny" fill="#065f46" font-weight="700">T04: Lyapunov -> OS Gram</text>')
     # T05: MS-01 -> MS-05 (y=346)
     parts.append('<path d="M 210 296 L 210 346 L 1380 346 L 1380 298" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-bl)"/>')
-    parts.append('<rect x="572" y="338" width="246" height="14" rx="3" fill="#eff6ff"/><text x="695" y="349" text-anchor="middle" class="t-tiny" fill="#1e40af" font-weight="700">T05: Block-spin F177-F181 -> Schur H</text>')
+    parts.append('<rect x="572" y="338" width="246" height="14" rx="3" fill="#eff6ff"/><text x="695" y="349" text-anchor="middle" class="t-tiny" fill="#1e40af" font-weight="700">T05: Block-spin F177-F182 -> Schur H</text>')
     # T07 & T08: dashed open tracks to MS-06
     parts.append('<path d="M 1110 296 L 1110 326 L 1605 326 L 1605 298" fill="none" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#arr-op)"/>')
     parts.append('<rect x="1222" y="318" width="102" height="14" rx="3" fill="#f5f3ff"/><text x="1273" y="329" text-anchor="middle" class="t-tiny" fill="#5b21b6" font-weight="700">T07: IR floor</text>')
