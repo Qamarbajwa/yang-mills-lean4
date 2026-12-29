@@ -1,0 +1,15 @@
+{
+  "schema": "verify_no_traps_latest_v1",
+  "generated_utc": "2026-12-29 00:18:00 UTC",
+  "verify_exit": 0,
+  "audit_line": "VerifyNoTraps v2.1 Full-Env Audit: 8170 theorems (0 sorryAx/custom axioms) | Tier A (Native Gauge/Measure/Operator): 1778 [Tier A-Core Pure Gauge: 1592 | Tier A-Bridge Observable Bridges: 186] | Tier B (Matrix/Real Analysis): 706 | Tier C (Scalar/Algebraic/Bool): 5686",
+  "f178_axioms": [
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF178D4SmallFieldVacuumNormAndSchurLaplaceBridge.d4_eff_weight_vacuum_norm_expectation_invariance_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF178D4SmallFieldVacuumNormAndSchurLaplaceBridge.d4_scale2_fluct_dof_and_noncoarse_gauge_invariance_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF178D4SmallFieldVacuumNormAndSchurLaplaceBridge.d4_small_field_jensen_saddle_bracket_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF178D4SmallFieldVacuumNormAndSchurLaplaceBridge.d4_gaussian_schur_normalized_log_ratio_and_1loop_shift_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF178D4SmallFieldVacuumNormAndSchurLaplaceBridge.milestone_f178_d4_vacuum_norm_and_schur_laplace_capstone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "lock_verified": "WitnessBoundSUN3Tier2HorizonLock true false false",
+  "sha256": "48508d93a1e22861904bc58454a613b96f75f628a3d548712dcb7721642a3c3d"
+}
