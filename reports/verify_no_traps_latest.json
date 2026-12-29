@@ -1,15 +1,20 @@
 {
   "schema": "verify_no_traps_latest_v1",
-  "generated_utc": "2026-12-29 00:18:00 UTC",
+  "generated_utc": "2026-12-29 11:00:20 UTC",
   "verify_exit": 0,
-  "audit_line": "VerifyNoTraps v2.1 Full-Env Audit: 8170 theorems (0 sorryAx/custom axioms) | Tier A (Native Gauge/Measure/Operator): 1778 [Tier A-Core Pure Gauge: 1592 | Tier A-Bridge Observable Bridges: 186] | Tier B (Matrix/Real Analysis): 706 | Tier C (Scalar/Algebraic/Bool): 5686",
-  "f178_axioms": [
-    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF178D4SmallFieldVacuumNormAndSchurLaplaceBridge.d4_eff_weight_vacuum_norm_expectation_invariance_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
-    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF178D4SmallFieldVacuumNormAndSchurLaplaceBridge.d4_scale2_fluct_dof_and_noncoarse_gauge_invariance_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
-    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF178D4SmallFieldVacuumNormAndSchurLaplaceBridge.d4_small_field_jensen_saddle_bracket_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
-    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF178D4SmallFieldVacuumNormAndSchurLaplaceBridge.d4_gaussian_schur_normalized_log_ratio_and_1loop_shift_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
-    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF178D4SmallFieldVacuumNormAndSchurLaplaceBridge.milestone_f178_d4_vacuum_norm_and_schur_laplace_capstone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  "audit_line": "VerifyNoTraps v2.1 Full-Env Audit: 8187 theorems (0 sorryAx/custom axioms) | Tier A (Native Gauge/Measure/Operator): 1788 [Tier A-Core Pure Gauge: 1592 | Tier A-Bridge Observable Bridges: 196] | Tier B (Matrix/Real Analysis): 706 | Tier C (Scalar/Algebraic/Bool): 5693",
+  "f179_f180_axioms": [
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.d4_pos_root_tight_frame_and_4_plus_8_continuum_optical_split_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.d4_voronoi_16_coset_triality_shells_and_covariant_staple_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.d4_left_endpoint_31_46_optical_leak_vs_continuum_tree_norm_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.d4_symanzik_35_79_44_79_tree_dispersion_cancellation_and_f158_step_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.milestone_f179_d4_tight_frame_voronoi16_and_symanzik_rg_capstone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF180D4LocalBlockPeierlsFactorizedClusterTailBridge.d4_block_triangle_budget_1536_and_global_denom_growth_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF180D4LocalBlockPeierlsFactorizedClusterTailBridge.d4_factorized_block_peierls_log_defect_intensive_bound_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF180D4LocalBlockPeierlsFactorizedClusterTailBridge.d4_kotecky_preiss_pinned_cluster_geometric_summability_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF180D4LocalBlockPeierlsFactorizedClusterTailBridge.d4_full_eff_weight_vacuum_norm_and_f158_cluster_step_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF180D4LocalBlockPeierlsFactorizedClusterTailBridge.milestone_f180_d4_local_block_peierls_cluster_tail_capstone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]"
   ],
   "lock_verified": "WitnessBoundSUN3Tier2HorizonLock true false false",
-  "sha256": "48508d93a1e22861904bc58454a613b96f75f628a3d548712dcb7721642a3c3d"
+  "sha256": "e9aca593b0c5dfffb5bbd2943d991f7c76c02cb5fcf8318e98f3d010339e8a5e"
 }

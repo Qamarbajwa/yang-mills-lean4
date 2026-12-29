@@ -1,0 +1,167 @@
+{
+  "probe": "probe_f179_d4_continuum_optical_split_and_symanzik_rg",
+  "rng_count": 0,
+  "tier": "Tier 1A deterministic Bloch/tight-frame/cluster diagnostic",
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false (crossover/polymer uniformity STRICTLY OPEN)",
+  "tight_frame_12_eq_4_plus_8": {
+    "ETE_diag": 6.0,
+    "ETE_max_err": 0.0,
+    "rank_continuum_projector": 4,
+    "rank_optical_projector": 8,
+    "projector_idempotency_orthogonality_err": 1.1102230246251565e-16
+  },
+  "voronoi_d4_mod_2d4_shells": {
+    "total_cosets": 16,
+    "norm2_0_origin": 1,
+    "norm2_2_root_pairs": 12,
+    "norm2_4_spin8_triality_holes": 3
+  },
+  "symanzik_tree_dispersion_all_6_planes": {
+    "c2_thinline_exact": "-11/48",
+    "c2_cov16_exact": "35/192",
+    "symanzik_weight_thinline": "35/79",
+    "symanzik_weight_cov16": "44/79",
+    "max_isotropy_spread_thin": 1.1102230246251565e-10,
+    "max_isotropy_spread_cov16": 1.5543122344752192e-09,
+    "max_symanzik_blend_err_at_kc_1e3": 3.952393967665557e-14,
+    "planes": [
+      {
+        "plane": "(0,1)",
+        "c2_thinline": -0.2291666002518511,
+        "c2_thinline_exact": "-11/48",
+        "c2_cov16": 0.18229168396999285,
+        "c2_cov16_exact": "35/192",
+        "symanzik_blend_abs_err": 3.907985046680551e-14
+      },
+      {
+        "plane": "(0,2)",
+        "c2_thinline": -0.2291666002518511,
+        "c2_thinline_exact": "-11/48",
+        "c2_cov16": 0.18229168463612666,
+        "c2_cov16_exact": "35/192",
+        "symanzik_blend_abs_err": 3.952393967665557e-14
+      },
+      {
+        "plane": "(0,3)",
+        "c2_thinline": -0.2291666002518511,
+        "c2_thinline_exact": "-11/48",
+        "c2_cov16": 0.18229168308181443,
+        "c2_cov16_exact": "35/192",
+        "symanzik_blend_abs_err": 3.863576125695545e-14
+      },
+      {
+        "plane": "(1,2)",
+        "c2_thinline": -0.2291666002518511,
+        "c2_thinline_exact": "-11/48",
+        "c2_cov16": 0.18229168419203745,
+        "c2_cov16_exact": "35/192",
+        "symanzik_blend_abs_err": 3.907985046680551e-14
+      },
+      {
+        "plane": "(1,3)",
+        "c2_thinline": -0.2291666002518511,
+        "c2_thinline_exact": "-11/48",
+        "c2_cov16": 0.18229168419203745,
+        "c2_cov16_exact": "35/192",
+        "symanzik_blend_abs_err": 3.907985046680551e-14
+      },
+      {
+        "plane": "(2,3)",
+        "c2_thinline": -0.2291666001408288,
+        "c2_thinline_exact": "-11/48",
+        "c2_cov16": 0.18229168441408206,
+        "c2_cov16_exact": "35/192",
+        "symanzik_blend_abs_err": 3.930189507173054e-14
+      }
+    ]
+  },
+  "momentum_sweep": [
+    {
+      "k_coarse": 1.5707963267948966,
+      "left_endpoint_thinline_ratio": 0.5171566299780912,
+      "continuum_1form_thinline_ratio": 0.6744504756090163,
+      "continuum_1form_cov16_ratio": 1.5769563258156627,
+      "symanzik_35_79_44_79_blend_ratio": 1.1771119618000598,
+      "noncoarse_gauge_err_thinline": 0.0,
+      "noncoarse_gauge_err_cov16": 1.8974099611361452e-16,
+      "noncoarse_gauge_err_raw16_broken": 0.08838834764831845
+    },
+    {
+      "k_coarse": 1.0471975511965976,
+      "left_endpoint_thinline_ratio": 0.5815504673466482,
+      "continuum_1form_thinline_ratio": 0.8102694106968782,
+      "continuum_1form_cov16_ratio": 1.2228856862451145,
+      "symanzik_35_79_44_79_blend_ratio": 1.0400810072047566,
+      "noncoarse_gauge_err_thinline": 0.0,
+      "noncoarse_gauge_err_cov16": 7.922949088544793e-17,
+      "noncoarse_gauge_err_raw16_broken": 0.0625
+    },
+    {
+      "k_coarse": 0.7853981633974483,
+      "left_endpoint_thinline_ratio": 0.6154910940756011,
+      "continuum_1form_thinline_ratio": 0.8804044928067449,
+      "continuum_1form_cov16_ratio": 1.119494650847556,
+      "symanzik_35_79_44_79_blend_ratio": 1.0135686314623866,
+      "noncoarse_gauge_err_thinline": 0.0,
+      "noncoarse_gauge_err_cov16": 6.032231446238824e-17,
+      "noncoarse_gauge_err_raw16_broken": 0.04783542904563623
+    },
+    {
+      "k_coarse": 0.1,
+      "left_endpoint_thinline_ratio": 0.6727922384114837,
+      "continuum_1form_thinline_ratio": 0.9977150486912728,
+      "continuum_1form_cov16_ratio": 1.0018246975562843,
+      "symanzik_35_79_44_79_blend_ratio": 1.000003967046469,
+      "noncoarse_gauge_err_thinline": 0.0,
+      "noncoarse_gauge_err_cov16": 2.466796475494726e-17,
+      "noncoarse_gauge_err_raw16_broken": 0.0062473961588347905
+    },
+    {
+      "k_coarse": 0.01,
+      "left_endpoint_thinline_ratio": 0.6739018020863273,
+      "continuum_1form_thinline_ratio": 0.9999770840067803,
+      "continuum_1form_cov16_ratio": 1.000018229344643,
+      "symanzik_35_79_44_79_blend_ratio": 1.0000000003974885,
+      "noncoarse_gauge_err_thinline": 0.0,
+      "noncoarse_gauge_err_cov16": 6.805468511654414e-17,
+      "noncoarse_gauge_err_raw16_broken": 0.0006249973958365885
+    },
+    {
+      "k_coarse": 0.0001,
+      "left_endpoint_thinline_ratio": 0.6739130423540878,
+      "continuum_1form_thinline_ratio": 0.9999999977083326,
+      "continuum_1form_cov16_ratio": 1.0000000018229183,
+      "symanzik_35_79_44_79_blend_ratio": 1.0000000000000004,
+      "noncoarse_gauge_err_thinline": 0.0,
+      "noncoarse_gauge_err_cov16": 1.734723473682673e-17,
+      "noncoarse_gauge_err_raw16_broken": 6.249999997395833e-06
+    }
+  ],
+  "f180_local_vs_global_cluster_scaling": [
+    {
+      "L_fine": 8,
+      "n_coarse_sites": 128,
+      "f177_global_tail_ratio_log10": 3.8228437257315093,
+      "f180_local_block_activity_L_indep": 0.011102953146720154
+    },
+    {
+      "L_fine": 16,
+      "n_coarse_sites": 2048,
+      "f177_global_tail_ratio_log10": 139.33850635428948,
+      "f180_local_block_activity_L_indep": 0.011102953146720154
+    },
+    {
+      "L_fine": 32,
+      "n_coarse_sites": 32768,
+      "f177_global_tail_ratio_log10": 2307.589108411217,
+      "f180_local_block_activity_L_indep": 0.011102953146720154
+    },
+    {
+      "L_fine": 64,
+      "n_coarse_sites": 524288,
+      "f177_global_tail_ratio_log10": 36999.59874132206,
+      "f180_local_block_activity_L_indep": 0.011102953146720154
+    }
+  ],
+  "sha256_payload": "31ad2ea78cc1114b17dcecc492acbee339bf6c52d8ad1fc11be0a545737a6f00"
+}

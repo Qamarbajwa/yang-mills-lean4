@@ -284,15 +284,15 @@ def build_pipeline_stages(audit: dict[str, Any], git_head: str) -> list[dict[str
         {
             "serial": 4,
             "serial_id": "S04",
-            "mechanism": "Scale-2 Block-Spin RG, Vacuum Norm & Schur–Laplace (`F158`, `F166`, `F175`, `F177`, `F178`)",
+            "mechanism": "Scale-2 Block-Spin RG, Tight-Frame Symanzik & Local Peierls (`F158`–`F180`)",
             "matrix_ids": ["MS-05"],
             "transition_ids": ["T05", "T06"],
             "predecessors": ["S01"],
             "successors": ["S03", "S09"],
-            "status": "ACTIVE · F177+F178 SEALED",
-            "formula": r"$\widetilde{d}_{\mathrm{sm}}(V)=-\ln\frac{W_{\mathrm{sm}}(V)}{W_{\mathrm{sm}}(1)}-(\beta-\Delta)S_1(V)$; $-\ln\frac{W_{\mathrm{g}}(V)}{W_{\mathrm{g}}(1)}=\beta\langle v,S_{\mathrm{Schur}}v\rangle+\frac{1}{2}\ln\det(A(1)^{-1}A(V))$",
-            "result": f"`4 ∣ L ∧ 8 ≤ L`, `165` phys links / `1,320` real `su(3)` DOFs per coarse site; `F177` (`7965046`) + `F178` (`{git_head}`) bind `effWeightD4` / `effWeightSmallD4` / `effActionDefectD4` (`0` dropped tails, vac offset canceled)",
-            "why": "**Next Target (`F179+`):** Uniform-in-`(L, V)` anharmonic & large-field polymer control of `effActionDefectD4` above `β = 113/500` (`T06`, strictly OPEN).",
+            "status": "ACTIVE · F177–F180 SEALED",
+            "formula": r"$12=4+8,\;16=1+12+3$; $\frac{35}{79}(1-\frac{11}{48}k_c^2)+\frac{44}{79}(1+\frac{35}{192}k_c^2)=1$; $\ln\prod(w_s+w_l)-\ln\prod w_s\le N_c\frac{1536 e^{-\beta\delta^2/18}}{w_0}$",
+            "result": f"`F177` (`7965046`), `F178` (`80eb2c4`), `F179` (`12=4+8` tight frame, Voronoi-16, `35/79+44/79` Symanzik, `31/46` optical leak), `F180` (`1536` tris/blk, local KP shell tail, full `effWeightD4` vac norm) @ `{git_head}`",
+            "why": "**Next Target (`F181+`):** Unconditional non-factorized polymer decoupling of `effWeightD4` above `β = 113/500` & crossover belt (`T06`, strictly OPEN).",
         },
         {
             "serial": 5,
@@ -439,12 +439,12 @@ def build_matrix_systems(audit: dict[str, Any], git_head: str) -> list[dict[str,
             "track": "CORE-LEAN",
             "name": "2x2 Block Schur-Complement Hessian Matrix System",
             "dim_group": "Block H = [[A, B], [B^T, D]], S = D - B^T A^-1 B",
-            "status": "ACTIVE · F177+F178 SEALED",
-            "formula": r"$S = D - B^T A^{-1} B \succeq c_{\mathrm{eff}} I,\;-\ln(W_{\mathrm{g}}(V)/W_{\mathrm{g}}(1))=\beta q_V + \frac{1}{2}\ln\det(A(1)^{-1}A(V))$",
-            "used_where": "`F175` (`cc2477a`), `F177` (`7965046`), `F178` (`effWeightD4`, `effWeightSmallD4`, `effActionDefectD4`)",
-            "solves": "Vacuum-normalized small-field fiber free energy (`165` phys links / coarse site), Jensen/saddle entropy cancellation, and exact tree + 1-loop Schur–Laplace shift into `F158`.",
-            "verified_result": "`F177` (`7965046`) + `F178` sealed (`5` thms each, `VERIFY_EXIT=0`); `Probe F178` (`0`-RNG): `S1_cl_min/S1_c = 0.5173`, `ΔF_1loop = -0.6734`, canceled vac offset `-117,114..+34,254`.",
-            "stage_ref": "S04 (`F175`–`F178`)",
+            "status": "ACTIVE · F177–F180 SEALED",
+            "formula": r"$S = D - B^T A^{-1} B \succeq c_{\mathrm{eff}} I,\;E^TE=6I_4,\;\frac{35}{79}c_{\mathrm{thin}}+\frac{44}{79}c_{\mathrm{cov16}}=0,\;1536\,e^{-\beta\delta^2/18}/w_0$",
+            "used_where": "`F175` (`cc2477a`), `F177` (`7965046`), `F178` (`80eb2c4`), `F179`, `F180` (`effWeightD4` / `effWeightSmallD4` / `effWeightLargeD4`)",
+            "solves": "Vacuum-normalized fiber free energy (`165` phys links), `12=4+8` tight frame + Symanzik `(35/79, 44/79)` `O(k_c^2)` tree cancellation, and `1536`-tri/block localized Peierls rate eliminating `w_0^{-N_c}` blowup.",
+            "verified_result": "`F177`–`F180` sealed (`5` thms each, `VERIFY_EXIT=0`); `Probe F179` (`0`-RNG): `31/46` optical vs `1+0*k_c^2` Symanzik (`3.9e-14` across 6 planes), `c2_thin=-11/48`, `c2_cov16=+35/192`.",
+            "stage_ref": "S04 (`F175`–`F180`)",
             "feeds_into": ["MS-06 (T06)"],
         },
         {
@@ -571,11 +571,11 @@ def build_matrix_into_matrix_transitions() -> list[dict[str, Any]]:
             "tid": "T05",
             "from_ms": "MS-01",
             "to_ms": "MS-05",
-            "status": "ACTIVE · F177+F178 SEALED",
+            "status": "ACTIVE · F177–F180 SEALED",
             "kind": "FORMAL-LEAN",
-            "operator": r"Scale-2 $1/8$-disjoint block-spin $V=U_1 U_2$ $\implies$ `effWeightD4`, `effWeightSmallD4`, `effActionDefectD4`, vacuum norm & Schur–Laplace $H=[[A,B],[B^T,D]]$",
-            "files": "`F166` + `F170` + `F175` + `F177` (`7965046`) + `F178`",
-            "output_result": "Sealed (`Check 1A`): `165` phys links/coarse site, `O(L⁴ log β)` vac offset canceled, exact tree + 1-loop log-det shift.",
+            "operator": r"Scale-2 `D_4` block-spin $V=U_1U_2$ + `12=4+8` tight frame + Voronoi-`16` Symanzik `(35/79, 44/79)` + `1536`-tri/block Peierls rate $\implies$ vacuum-normalized `effWeightD4`",
+            "files": "`F166` + `F170` + `F175` + `F177` (`7965046`) + `F178` (`80eb2c4`) + `F179` + `F180`",
+            "output_result": "Sealed (`Check 1A`): `165` phys links, `O(L⁴ log β)` vac offset canceled, `O(k_c²)` tree dispersion canceled (`-11/48` + `35/192`), `L`-indep local rate `1536 e^{-βδ²/18}/w₀`.",
         },
         {
             "serial": 6,
@@ -585,7 +585,7 @@ def build_matrix_into_matrix_transitions() -> list[dict[str, Any]]:
             "status": "OPEN · TIER 2",
             "kind": "OPEN-TIER2",
             "operator": r"Schur complement $S=D-B^T A^{-1}B\succeq c_{\mathrm{eff}}I$ + Combes-Thomas decay bounds `effActionDefectD4` across zoom steps",
-            "files": "`F178+` -> `F158` (`inv_g_next = inv_g - Δ + rem`) -> `Target_FLAG2`",
+            "files": "`F180+` -> `F158` (`inv_g_next = inv_g - Δ + rem`) -> `Target_FLAG2`",
             "output_result": "**OPEN:** Needs uniform small-field + large-field polymer control $\\sum\\delta_k<\\infty$ (`b2 = false`).",
         },
         {
@@ -819,7 +819,7 @@ def render_physics_math_board(ledger: dict[str, Any]) -> str:
     lines.append("        M1[\"S01 [SEALED] F162 (bffe4b3) [MS-01]<br/>SiteD4 (Even L, L>=4), m_tri=1 exact<br/>FLAG1A SU(3) wilsonHaarD4 gauge invariance\"]:::sealed")
     lines.append("        M2[\"S02 [SEALED] F163 (0188db6) + F165 (79d9ba6) [MS-02]<br/>Non-abelian Haar inv-invariance<br/>OS positivity + log-convexity (all beta>=0)\"]:::sealed")
     lines.append(f"        M3[\"S03 [SEALED] F164->F174->F176 (4ac5d53) [MS-03, MS-04]<br/>Cayley-Hamilton adjugate: t1 = 5/24<br/>Check 3A ({a['check_3a_nc']}/{a['total_files']}): beta in [0, 113/500)\"]:::sealed")
-    lines.append(f"        M4[\"S04 [SEALED] F158+F166+F175+F177+F178 ({ledger['git_head']}) [MS-05]<br/>effWeightD4 / effActionDefectD4 + vac norm<br/>165 phys links, tree+1loop Schur-Laplace\"]:::sealed")
+    lines.append(f"        M4[\"S04 [SEALED] F158..F180 ({ledger['git_head']}) [MS-05]<br/>effWeightD4 + 12=4+8 Symanzik (35/79,44/79)<br/>1536 tris/blk local KP + vac norm\"]:::sealed")
     lines.append("        M5[\"S05 [NUM RECEIPT] 4-Beta Extrapolation [MS-07]<br/>sqrt(8t0)*m0++ = 3.658 +- 0.164 (chi2/dof=0.05)<br/>Group kept separate: SU(2) GPU vs SU(3) Lean\"]:::num")
     lines.append("        M9[\"S09 [OPEN TIER 2] Target_FLAG2 (b2 = false) [MS-06]<br/>Compact-window uniform gap [113/500, beta_max]<br/>Uniform polymer control of effActionDefectD4\"]:::open")
     lines.append("        M10[\"S10 [OPEN TIER 2] Target_FLAG3 (b3 = false) [MS-06]<br/>F13 TrapFreeContinuumSpec + E-GROUP-GEN<br/>OS0'-OS4 reconstruction & Delta > 0\"]:::open")
@@ -906,7 +906,7 @@ def render_physics_math_board(ledger: dict[str, Any]) -> str:
     lines.append("")
     lines.append("## 4. Serialized Next Execution Queue")
     lines.append("")
-    lines.append("1. **`Q01 → F179+` (`S04 → S09` · `T06` · `MS-05 → MS-06`):** `F177` (`7965046`) + `F178` sealed vacuum-normalized `effWeightD4` / `effWeightSmallD4` / `effActionDefectD4`. Next: uniform-in-`(L, V)` anharmonic & large-field polymer control above `β = 113/500` (keeping `b2 = false`, `b3 = false`).")
+    lines.append("1. **`Q01 → F181+` (`S04 → S09` · `T06` · `MS-05 → MS-06`):** `F177`–`F180` sealed vacuum-normalized `effWeightD4`, `12=4+8` Symanzik `(35/79, 44/79)` tree cancellation, and `1536`-tri/block local Peierls rate. Next: unconditional non-factorized polymer decoupling of `effWeightD4` above `β = 113/500` (keeping `b2 = false`, `b3 = false`).")
     lines.append("2. **`Q02 → Hygiene` (`S04` · `S06`):** Confirm `F175` is registered in `VerifyNoTraps.lean`, and keep `F176` (`4ac5d53`) as the retired upper marker for single-link Dobrushin (`MS-04`).")
     lines.append("3. **`Q03 → GPU Tier 1A` (`S05` · `T09` · `MS-07`):** Optional `+2×80` streams at `L = 24, β = 1.50` (`n_eff ≈ 320`) to test whether the `0.8σ` dip at `L/√(8t₀) = 3.91` is statistical noise or early finite-volume squeezing.")
     lines.append("")
@@ -965,7 +965,7 @@ def render_matrix_system_registry(ledger: dict[str, Any]) -> str:
     lines.append("        MS02[\"#02 MS-02 [SEALED]: NxN OS Gram & T_2step >= 0<br/>S02 · F163, F165 | Hilbert Space & Log-Convexity\"]:::sealed")
     lines.append("        MS03[\"#03 MS-03 [SEALED]: 3x3 Cayley-Hamilton Adjugate<br/>S03 · F176 | t1 = 5/24 -> beta < 113/500\"]:::sealed")
     lines.append(f"        MS04[\"#04 MS-04 [RETIRED >0.226]: N_E x N_E Dobrushin Sweep<br/>S03/S06 · F164-F176 | Check 3A ({a['check_3a_nc']}/{a['total_files']})\"]:::retired")
-    lines.append("        MS05[\"#05 MS-05 [SEALED]: 2x2 Block Schur Hessian<br/>S04 · F175+F177+F178 | Vac Norm & 1-Loop Shift\"]:::sealed")
+    lines.append("        MS05[\"#05 MS-05 [SEALED]: 2x2 Block Schur + Symanzik<br/>S04 · F175+F177-F180 | 35/79+44/79 & 1536 KP\"]:::sealed")
     lines.append("        MS06[\"#06 MS-06 [OPEN TIER 2]: Multi-Scale Polymer Kernel<br/>S09/S10 · Target_FLAG2/3 | STRICTLY OPEN\"]:::open")
     lines.append("        MS01 -- \"T01: Fubini W+W-Wb\" --> MS02")
     lines.append("        MS01 -- \"T02: adj(I-W)(I+W)\" --> MS03")
