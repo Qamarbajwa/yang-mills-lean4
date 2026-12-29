@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>4D SU(3) D4 Yang-Mills Verification Bridge (80eb2c4)</title>
+<style>
+  body { margin: 0; padding: 20px; background: #0f172a; color: #e2e8f0; font-family: "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 1620px; margin: 0 auto; }
+  .bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; flex-wrap: wrap; }
+  .bar h1 { font-size: 16px; margin: 0; font-weight: 700; color: #f8fafc; }
+  .hint { font-size: 12px; color: #94a3b8; }
+  .svg-box { background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+  .svg-box svg { display: block; width: 100%; height: auto; }
+  #detail { margin-top: 12px; padding: 12px 16px; border-radius: 8px; background: #1e293b; border-left: 4px solid #38bdf8; font-size: 13px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <h1>4D SU(3) D4 Yang-Mills Verification Bridge — Interactive Blueprint (HEAD 80eb2c4)</h1>
+    <div class="hint">Click any card inside the bridge diagram to inspect its exact scope and epistemic lock.</div>
+  </div>
+  <div class="svg-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" role="img" aria-label="4D SU(3) D4 Yang-Mills Verification Bridge">
+  <style>
+    .t-title { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 27px; font-weight: 800; fill: #0f172a; letter-spacing: 0.4px; }
+    .t-sub { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 500; fill: #475569; }
+    .t-span { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; font-weight: 800; letter-spacing: 0.7px; }
+    .t-card-h { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 12px; font-weight: 700; }
+    .t-body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 10.8px; fill: #1e293b; }
+    .t-mono { font-family: "Consolas", "Cascadia Code", "Courier New", monospace; font-size: 10.6px; }
+    .t-badge { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 0.5px; }
+    .t-axis { font-family: "Consolas", "Cascadia Code", "Courier New", monospace; font-size: 11px; fill: #0f172a; font-weight: 600; }
+    .span-card { cursor: pointer; transition: opacity 0.15s ease; }
+  </style>
+
+  <!-- Background & Engineering Grid -->
+  <rect x="0" y="0" width="1600" height="940" fill="#f8fafc"/>
+  <g opacity="0.65">
+  <line x1="0" y1="0" x2="0" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="40" y1="0" x2="40" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="80" y1="0" x2="80" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="120" y1="0" x2="120" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="160" y1="0" x2="160" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="200" y1="0" x2="200" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="240" y1="0" x2="240" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="280" y1="0" x2="280" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="320" y1="0" x2="320" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="360" y1="0" x2="360" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="400" y1="0" x2="400" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="440" y1="0" x2="440" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="480" y1="0" x2="480" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="520" y1="0" x2="520" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="560" y1="0" x2="560" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="600" y1="0" x2="600" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="640" y1="0" x2="640" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="680" y1="0" x2="680" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="720" y1="0" x2="720" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="760" y1="0" x2="760" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="800" y1="0" x2="800" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="840" y1="0" x2="840" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="880" y1="0" x2="880" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="920" y1="0" x2="920" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="960" y1="0" x2="960" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="1000" y1="0" x2="1000" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="1040" y1="0" x2="1040" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="1080" y1="0" x2="1080" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="1120" y1="0" x2="1120" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="1160" y1="0" x2="1160" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="1200" y1="0" x2="1200" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="1240" y1="0" x2="1240" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="1280" y1="0" x2="1280" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="1320" y1="0" x2="1320" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="1360" y1="0" x2="1360" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="1400" y1="0" x2="1400" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="1440" y1="0" x2="1440" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="1480" y1="0" x2="1480" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="1520" y1="0" x2="1520" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="1560" y1="0" x2="1560" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="1600" y1="0" x2="1600" y2="940" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="0" x2="1600" y2="0" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="40" x2="1600" y2="40" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="80" x2="1600" y2="80" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="120" x2="1600" y2="120" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="160" x2="1600" y2="160" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="200" x2="1600" y2="200" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="240" x2="1600" y2="240" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="280" x2="1600" y2="280" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="320" x2="1600" y2="320" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="360" x2="1600" y2="360" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="400" x2="1600" y2="400" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="440" x2="1600" y2="440" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="480" x2="1600" y2="480" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="520" x2="1600" y2="520" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="560" x2="1600" y2="560" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="600" x2="1600" y2="600" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="640" x2="1600" y2="640" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="680" x2="1600" y2="680" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="720" x2="1600" y2="720" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="760" x2="1600" y2="760" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="800" x2="1600" y2="800" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="840" x2="1600" y2="840" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="880" x2="1600" y2="880" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="0" y1="920" x2="1600" y2="920" stroke="#e2e8f0" stroke-width="0.6"/>
+  </g>
+
+  <!-- Outer Frame -->
+  <rect x="18" y="18" width="1564" height="904" rx="12" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="800" y="60" text-anchor="middle" class="t-title">4D SU(3) D4 YANG-MILLS VERIFICATION BRIDGE</text>
+  <text x="800" y="84" text-anchor="middle" class="t-sub">Live Blueprint Driven by ACTIVE_PHYSICS_MATH_MATRIX.json  |  HEAD 80eb2c4 (release/v1.10.0-ym176)  |  F162-F178 Verified Finite &amp; Projective Layers  |  Tier 2 STRICTLY OPEN</text>
+
+  <!-- Status Lock Pill -->
+  <rect x="545" y="98" width="510" height="28" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+  <text x="800" y="116" text-anchor="middle" class="t-badge" fill="#6d28d9">WitnessBoundSUN3Tier2HorizonLock  |  LOCKED: b1=true | b2=false | b3=false (on-disk verified)</text>
+
+  <!-- Section Brackets Across Top -->
+  <g>
+    <line x1="65" y1="148" x2="430" y2="148" stroke="#0f766e" stroke-width="2"/>
+    <line x1="65" y1="142" x2="65" y2="154" stroke="#0f766e" stroke-width="2"/>
+    <line x1="430" y1="142" x2="430" y2="154" stroke="#0f766e" stroke-width="2"/>
+    <text x="247" y="142" text-anchor="middle" class="t-span" fill="#0f766e">IR STRONG COUPLING (SEALED)</text>
+
+    <line x1="448" y1="148" x2="962" y2="148" stroke="#6d28d9" stroke-width="2" stroke-dasharray="6 4"/>
+    <line x1="448" y1="142" x2="448" y2="154" stroke="#6d28d9" stroke-width="2"/>
+    <line x1="962" y1="142" x2="962" y2="154" stroke="#6d28d9" stroke-width="2"/>
+    <text x="705" y="142" text-anchor="middle" class="t-span" fill="#6d28d9">GAP b2=false: NON-PERTURBATIVE CROSSOVER (OPEN)</text>
+
+    <line x1="980" y1="148" x2="1295" y2="148" stroke="#1d4ed8" stroke-width="2"/>
+    <line x1="980" y1="142" x2="980" y2="154" stroke="#1d4ed8" stroke-width="2"/>
+    <line x1="1295" y1="142" x2="1295" y2="154" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="1137" y="142" text-anchor="middle" class="t-span" fill="#1d4ed8">SCALE-2 RG &amp; SCHUR-LAPLACE (SEALED)</text>
+
+    <line x1="1312" y1="148" x2="1540" y2="148" stroke="#6d28d9" stroke-width="2" stroke-dasharray="6 4"/>
+    <line x1="1312" y1="142" x2="1312" y2="154" stroke="#6d28d9" stroke-width="2"/>
+    <line x1="1540" y1="142" x2="1540" y2="154" stroke="#6d28d9" stroke-width="2"/>
+    <text x="1426" y="142" text-anchor="middle" class="t-span" fill="#6d28d9">GAP b3=false (OPEN)</text>
+  </g>
+
+  <!-- Suspension Cables & Hangers -->
+  <g id="cables">
+  <path d="M 110.0 390.0 Q 265.0 535.0 420.0 290.0" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+  <line x1="144.4" y1="417.4" x2="144.4" y2="500.0" stroke="#0f766e" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="178.9" y1="435.2" x2="178.9" y2="500.0" stroke="#0f766e" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="213.3" y1="443.3" x2="213.3" y2="500.0" stroke="#0f766e" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="247.8" y1="441.9" x2="247.8" y2="500.0" stroke="#0f766e" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="282.2" y1="430.7" x2="282.2" y2="500.0" stroke="#0f766e" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="316.7" y1="410.0" x2="316.7" y2="500.0" stroke="#0f766e" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="351.1" y1="379.6" x2="351.1" y2="500.0" stroke="#0f766e" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="385.6" y1="339.6" x2="385.6" y2="500.0" stroke="#0f766e" stroke-opacity="0.45" stroke-width="1.2"/>
+  <path d="M 448.0 290.0 Q 705.0 460.0 962.0 290.0" fill="none" stroke="#6d28d9" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+  <line x1="484.7" y1="312.6" x2="484.7" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <line x1="521.4" y1="331.6" x2="521.4" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <line x1="558.1" y1="347.2" x2="558.1" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <line x1="594.9" y1="359.4" x2="594.9" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <line x1="631.6" y1="368.1" x2="631.6" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <line x1="668.3" y1="373.3" x2="668.3" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <line x1="705.0" y1="375.0" x2="705.0" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <line x1="741.7" y1="373.3" x2="741.7" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <line x1="778.4" y1="368.1" x2="778.4" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <line x1="815.1" y1="359.4" x2="815.1" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <line x1="851.9" y1="347.2" x2="851.9" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <line x1="888.6" y1="331.6" x2="888.6" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <line x1="925.3" y1="312.6" x2="925.3" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <path d="M 990.0 290.0 Q 1140.0 485.0 1290.0 355.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="1027.5" y1="333.7" x2="1027.5" y2="500.0" stroke="#1d4ed8" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="1065.0" y1="367.2" x2="1065.0" y2="500.0" stroke="#1d4ed8" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="1102.5" y1="390.5" x2="1102.5" y2="500.0" stroke="#1d4ed8" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="1140.0" y1="403.8" x2="1140.0" y2="500.0" stroke="#1d4ed8" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="1177.5" y1="406.8" x2="1177.5" y2="500.0" stroke="#1d4ed8" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="1215.0" y1="399.7" x2="1215.0" y2="500.0" stroke="#1d4ed8" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="1252.5" y1="382.4" x2="1252.5" y2="500.0" stroke="#1d4ed8" stroke-opacity="0.45" stroke-width="1.2"/>
+  <path d="M 1312.0 355.0 Q 1413.5 500.0 1515.0 420.0" fill="none" stroke="#6d28d9" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+  <line x1="1345.8" y1="397.1" x2="1345.8" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <line x1="1379.7" y1="426.7" x2="1379.7" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <line x1="1413.5" y1="443.8" x2="1413.5" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <line x1="1447.3" y1="448.3" x2="1447.3" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <line x1="1481.2" y1="440.4" x2="1481.2" y2="500.0" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="7 5"/>
+  </g>
+
+  <!-- Far-Left Abutment (beta = 0) -->
+  <path d="M 48 538 L 48 440 L 116 390 L 116 538 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+  <rect x="48" y="538" width="68" height="90" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+  <text x="82" y="585" text-anchor="middle" class="t-badge" fill="#ffffff">beta=0</text>
+  <text x="82" y="601" text-anchor="middle" class="t-badge" fill="#e2e8f0">HAAR</text>
+
+  <!-- Tower 1 (F162 + F163 + F165 Pier) -->
+  <g id="tower-1">
+    <rect x="418" y="280" width="32" height="330" rx="3" fill="#e2e8f0" stroke="#0f766e" stroke-width="2.4"/>
+    <rect x="424" y="305" width="20" height="70" fill="#f8fafc" stroke="#0f766e" stroke-width="1.2"/>
+    <rect x="424" y="400" width="20" height="80" fill="#f8fafc" stroke="#0f766e" stroke-width="1.2"/>
+    <rect x="408" y="610" width="52" height="20" rx="2" fill="#94a3b8" stroke="#0f766e" stroke-width="2"/>
+    <circle cx="434" cy="280" r="6" fill="#0f766e"/>
+  </g>
+
+  <!-- Tower 2 (F158 + F166 + F170 + F175 + F177 + F178 Pier) -->
+  <g id="tower-2">
+    <rect x="960" y="280" width="32" height="330" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.4"/>
+    <rect x="966" y="305" width="20" height="70" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="966" y="400" width="20" height="80" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="950" y="610" width="52" height="20" rx="2" fill="#94a3b8" stroke="#1d4ed8" stroke-width="2"/>
+    <circle cx="976" cy="280" r="6" fill="#1d4ed8"/>
+  </g>
+
+  <!-- Tower 3 (Boundary Pier before b3=false) -->
+  <g id="tower-3">
+    <rect x="1288" y="348" width="26" height="262" rx="3" fill="#f3e8ff" stroke="#6d28d9" stroke-width="2" stroke-dasharray="5 3"/>
+    <rect x="1280" y="610" width="42" height="20" rx="2" fill="#cbd5e1" stroke="#6d28d9" stroke-width="1.8"/>
+    <circle cx="1301" cy="348" r="5" fill="#6d28d9"/>
+  </g>
+
+  <!-- Far-Right Abutment (Continuum / R^4) -->
+  <path d="M 1510 538 L 1510 420 L 1554 420 L 1554 628 L 1510 628 Z" fill="#ede9fe" stroke="#6d28d9" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="1532" y="575" text-anchor="middle" class="t-badge" fill="#6d28d9" transform="rotate(-90 1532 575)">CONTINUUM R^4</text>
+
+  <!-- Bridge Deck & Truss -->
+  <rect x="110" y="500.0" width="320" height="36" fill="#ecfdf5" stroke="#0f766e" stroke-width="2.2"/>
+  <rect x="448" y="500.0" width="514" height="36" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.2" stroke-dasharray="8 5"/>
+  <rect x="990" y="500.0" width="300" height="36" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>
+  <rect x="1312" y="500.0" width="200" height="36" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.2" stroke-dasharray="8 5"/>
+  <g id="truss">
+  <line x1="110" y1="512.0" x2="138" y2="532.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="110" y1="532.0" x2="138" y2="512.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="138" y1="512.0" x2="166" y2="532.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="138" y1="532.0" x2="166" y2="512.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="166" y1="512.0" x2="194" y2="532.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="166" y1="532.0" x2="194" y2="512.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="194" y1="512.0" x2="222" y2="532.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="194" y1="532.0" x2="222" y2="512.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="222" y1="512.0" x2="250" y2="532.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="222" y1="532.0" x2="250" y2="512.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="250" y1="512.0" x2="278" y2="532.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="250" y1="532.0" x2="278" y2="512.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="278" y1="512.0" x2="306" y2="532.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="278" y1="532.0" x2="306" y2="512.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="306" y1="512.0" x2="334" y2="532.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="306" y1="532.0" x2="334" y2="512.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="334" y1="512.0" x2="362" y2="532.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="334" y1="532.0" x2="362" y2="512.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="362" y1="512.0" x2="390" y2="532.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="362" y1="532.0" x2="390" y2="512.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="390" y1="512.0" x2="418" y2="532.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="390" y1="532.0" x2="418" y2="512.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="418" y1="512.0" x2="446" y2="532.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="418" y1="532.0" x2="446" y2="512.0" stroke="#0f766e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="446" y1="512.0" x2="474" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="446" y1="532.0" x2="474" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="474" y1="512.0" x2="502" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="474" y1="532.0" x2="502" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="502" y1="512.0" x2="530" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="502" y1="532.0" x2="530" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="530" y1="512.0" x2="558" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="530" y1="532.0" x2="558" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="558" y1="512.0" x2="586" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="558" y1="532.0" x2="586" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="586" y1="512.0" x2="614" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="586" y1="532.0" x2="614" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="614" y1="512.0" x2="642" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="614" y1="532.0" x2="642" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="642" y1="512.0" x2="670" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="642" y1="532.0" x2="670" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="670" y1="512.0" x2="698" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="670" y1="532.0" x2="698" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="698" y1="512.0" x2="726" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="698" y1="532.0" x2="726" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="726" y1="512.0" x2="754" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="726" y1="532.0" x2="754" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="754" y1="512.0" x2="782" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="754" y1="532.0" x2="782" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="782" y1="512.0" x2="810" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="782" y1="532.0" x2="810" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="810" y1="512.0" x2="838" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="810" y1="532.0" x2="838" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="838" y1="512.0" x2="866" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="838" y1="532.0" x2="866" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="866" y1="512.0" x2="894" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="866" y1="532.0" x2="894" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="894" y1="512.0" x2="922" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="894" y1="532.0" x2="922" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="922" y1="512.0" x2="950" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="922" y1="532.0" x2="950" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="950" y1="512.0" x2="978" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="950" y1="532.0" x2="978" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="978" y1="512.0" x2="1006" y2="532.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="978" y1="532.0" x2="1006" y2="512.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1006" y1="512.0" x2="1034" y2="532.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1006" y1="532.0" x2="1034" y2="512.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1034" y1="512.0" x2="1062" y2="532.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1034" y1="532.0" x2="1062" y2="512.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1062" y1="512.0" x2="1090" y2="532.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1062" y1="532.0" x2="1090" y2="512.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1090" y1="512.0" x2="1118" y2="532.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1090" y1="532.0" x2="1118" y2="512.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1118" y1="512.0" x2="1146" y2="532.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1118" y1="532.0" x2="1146" y2="512.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1146" y1="512.0" x2="1174" y2="532.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1146" y1="532.0" x2="1174" y2="512.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1174" y1="512.0" x2="1202" y2="532.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1174" y1="532.0" x2="1202" y2="512.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1202" y1="512.0" x2="1230" y2="532.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1202" y1="532.0" x2="1230" y2="512.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1230" y1="512.0" x2="1258" y2="532.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1230" y1="532.0" x2="1258" y2="512.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1258" y1="512.0" x2="1286" y2="532.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1258" y1="532.0" x2="1286" y2="512.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1286" y1="512.0" x2="1314" y2="532.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1286" y1="532.0" x2="1314" y2="512.0" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <line x1="1314" y1="512.0" x2="1342" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="1314" y1="532.0" x2="1342" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="1342" y1="512.0" x2="1370" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="1342" y1="532.0" x2="1370" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="1370" y1="512.0" x2="1398" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="1370" y1="532.0" x2="1398" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="1398" y1="512.0" x2="1426" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="1398" y1="532.0" x2="1426" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="1426" y1="512.0" x2="1454" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="1426" y1="532.0" x2="1454" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="1454" y1="512.0" x2="1482" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="1454" y1="532.0" x2="1482" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="1482" y1="512.0" x2="1510" y2="532.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  <line x1="1482" y1="532.0" x2="1510" y2="512.0" stroke="#6d28d9" stroke-opacity="0.30" stroke-width="1.3"/>
+  </g>
+
+  <!-- Deck Status Labels with Clean Opaque Pills -->
+  <rect x="166" y="508.0" width="208" height="20" rx="4" fill="#ecfdf5" stroke="#10b981" stroke-width="0.8"/>
+  <text x="270" y="522.0" text-anchor="middle" class="t-badge" fill="#0f766e">SEALED: beta in [0, 113/500)</text>
+  <rect x="530" y="508.0" width="350" height="20" rx="4" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="0.8"/>
+  <text x="705" y="522.0" text-anchor="middle" class="t-badge" fill="#6d28d9">OPEN: [113/500, beta_max]  |  Hyp. 4.1  |  b2 = false</text>
+  <rect x="1020" y="508.0" width="240" height="20" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="0.8"/>
+  <text x="1140" y="522.0" text-anchor="middle" class="t-badge" fill="#1d4ed8">SEALED: F177 + F178 (effWeightD4)</text>
+  <rect x="1334" y="508.0" width="156" height="20" rx="4" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="0.8"/>
+  <text x="1412" y="522.0" text-anchor="middle" class="t-badge" fill="#6d28d9">OPEN: a-&gt;0  |  b3 = false</text>
+
+  <!-- Top Info Cards -->
+  <g class="span-card" data-card="ir">
+    <rect x="108" y="176" width="292" height="106" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+    <rect x="118" y="185" width="70" height="18" rx="4" fill="#0f766e"/>
+    <text x="153" y="198" text-anchor="middle" class="t-badge" fill="#fff">SEALED S03</text>
+    <text x="196" y="198" class="t-card-h" fill="#0f766e">Check 3A Uniform Decay</text>
+    <text x="120" y="219" class="t-mono" fill="#0f172a">F164: beta &lt; 1/16  (0.0625)</text>
+    <text x="120" y="236" class="t-mono" fill="#0f172a">F174: beta &lt; 9/40  (0.2250)</text>
+    <text x="120" y="253" class="t-mono" fill="#0f766e" font-weight="700">F176: beta &lt; 113/500 (0.2260, t1=5/24)</text>
+    <text x="120" y="270" class="t-body">Check 3A: 10/199 | Single-link retired &gt; 0.226</text>
+  </g>
+
+  <g class="span-card" data-card="gap">
+    <rect x="502" y="176" width="406" height="106" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8" stroke-dasharray="6 3"/>
+    <rect x="514" y="185" width="84" height="18" rx="4" fill="#6d28d9"/>
+    <text x="556" y="198" text-anchor="middle" class="t-badge" fill="#fff">OPEN TIER 2</text>
+    <text x="606" y="198" class="t-card-h" fill="#6d28d9">S09: Target_FLAG2 / Hypothesis 4.1</text>
+    <text x="514" y="220" class="t-body">Gap window: beta in [113/500, beta_max] (no bulk transition proof)</text>
+    <text x="514" y="238" class="t-body">Needs uniform-in-(L, V) anharmonic &amp; large-field polymer control</text>
+    <text x="514" y="255" class="t-body">on effActionDefectD4 across all RG steps (T06 / MS-06).</text>
+    <text x="514" y="272" class="t-mono" fill="#6d28d9" font-weight="700">0 unconditional uniform proofs above beta = 113/500</text>
+  </g>
+
+  <g class="span-card" data-card="rg">
+    <rect x="1008" y="176" width="274" height="106" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+    <rect x="1018" y="185" width="76" height="18" rx="4" fill="#1d4ed8"/>
+    <text x="1056" y="198" text-anchor="middle" class="t-badge" fill="#fff">SEALED S04</text>
+    <text x="1102" y="198" class="t-card-h" fill="#1d4ed8">F177 + F178 Schur-RG</text>
+    <text x="1020" y="219" class="t-mono" fill="#0f172a">effWeightD4 / effWeightSmallD4</text>
+    <text x="1020" y="236" class="t-mono" fill="#0f172a">effActionDefectD4 (0 dropped tail)</text>
+    <text x="1020" y="253" class="t-body">165 phys links / 1,320 su(3) DOFs</text>
+    <text x="1020" y="270" class="t-body">Vac norm cancels O(L^4 log beta)</text>
+  </g>
+
+  <g class="span-card" data-card="cont">
+    <rect x="1322" y="176" width="234" height="106" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.6" stroke-dasharray="6 3"/>
+    <rect x="1332" y="185" width="84" height="18" rx="4" fill="#6d28d9"/>
+    <text x="1374" y="198" text-anchor="middle" class="t-badge" fill="#fff">OPEN TIER 2</text>
+    <text x="1422" y="198" class="t-card-h" fill="#6d28d9">S10: FLAG3</text>
+    <text x="1334" y="220" class="t-body">Continuum a(beta)-&gt;0, xi_lat-&gt;inf</text>
+    <text x="1334" y="238" class="t-body">OS0'-OS4 Wightman QFT on R^4</text>
+    <text x="1334" y="255" class="t-body">Physical gap Delta_phys &gt; 0</text>
+    <text x="1334" y="272" class="t-mono" fill="#6d28d9" font-weight="700">E-GROUP-GEN: SO(3), PSU(3), G2</text>
+  </g>
+
+  <!-- Below-Deck Detail Cards (Foundations, Separate GPU Benchmark, Probe F178, Retired) -->
+  <g class="span-card" data-card="base">
+    <rect x="292" y="642" width="286" height="108" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="306" y="663" class="t-card-h" fill="#0f766e">Pier 1 Foundation (S01 + S02, MS-01 / MS-02)</text>
+    <text x="306" y="683" class="t-body">F162 (bffe4b3): 24-root D4, 32 tris/site, m_tri=1,</text>
+    <text x="306" y="699" class="t-body">  O(a^2) isotropic (-2/3), FLAG1A on Even L &gt;= 4</text>
+    <text x="306" y="717" class="t-body">F163+F165: 0-straddling (96=24+24+12+24+12)</text>
+    <text x="306" y="733" class="t-body">OS Gram PSD &amp; log-convexity for all beta &gt;= 0</text>
+  </g>
+
+  <g class="span-card" data-card="gpu">
+    <rect x="598" y="642" width="276" height="108" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="612" y="663" class="t-card-h" fill="#475569">MS-07: Separate SU(2) GPU Track (Tier 1A Num)</text>
+    <text x="612" y="683" class="t-body">RTX A2000 D4 MC: L=16..24, beta=1.38..1.50</text>
+    <text x="612" y="699" class="t-body">Latest L=24, beta=1.50: n_eff=160, tau=0.50 +/- 0.15</text>
+    <text x="612" y="717" class="t-mono" fill="#0f172a">R = 0.1211 +/- 0.0059  (chi2/dof = 0.75)</text>
+    <text x="612" y="733" class="t-badge" fill="#b91c1c">EXCLUDED FROM LEAN SU(3) PROOFS (B01)</text>
+  </g>
+
+  <g class="span-card" data-card="f178">
+    <rect x="894" y="642" width="320" height="108" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="908" y="663" class="t-card-h" fill="#1d4ed8">Pier 2 Receipt: Probe F178 (0 RNG, L=8-&gt;4 Exact)</text>
+    <text x="908" y="683" class="t-body">168,960 real su(3) DOFs | grad = 1.91e-14 | gf_err = 7.28e-12</text>
+    <text x="908" y="700" class="t-mono" fill="#0f172a">S1_cl_min / S1_coarse = 0.5173  |  Delta_F_1loop = -0.6734</text>
+    <text x="908" y="717" class="t-body">Canceled vac offset: -117,114 to +34,254 (beta=0.25..1.50)</text>
+    <text x="908" y="734" class="t-body">Schur-Laplace shift: beta - Delta_tree - Delta_1loop</text>
+  </g>
+
+  <g class="span-card" data-card="ret">
+    <rect x="48" y="642" width="224" height="108" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+    <text x="62" y="663" class="t-card-h" fill="#b91c1c">Retired / Quarantined</text>
+    <text x="62" y="683" class="t-body">S06: Single-link Dobrushin &gt; 0.226</text>
+    <text x="62" y="699" class="t-body">  (4,230 lines for +0.444% gain)</text>
+    <text x="62" y="717" class="t-body">S07: Bad tori (odd L, L=2, L=10)</text>
+    <text x="62" y="733" class="t-body">S08: MS-08..10 barred from 1A</text>
+  </g>
+
+  <g class="span-card" data-card="bridge">
+    <rect x="1234" y="642" width="320" height="108" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+    <text x="1248" y="663" class="t-card-h" fill="#0f172a">Clean-Room Bridges (Kept Outside Check 1A)</text>
+    <text x="1248" y="683" class="t-body">Bridge01-04: LogSumExp, Involution PSD,</text>
+    <text x="1248" y="699" class="t-body">  Modular Clock, Dyadic Scale Compression</text>
+    <text x="1248" y="717" class="t-body">Bridge05-08: Closed Budget, Commuting Ops,</text>
+    <text x="1248" y="733" class="t-body">  Isometric Gram Lift, Additive Precision</text>
+  </g>
+
+  <!-- Coupling Axis (Real D4 beta Scale — Non-Linear Schematic Ticks) -->
+  <line x1="65" y1="786" x2="1520" y2="786" stroke="#0f172a" stroke-width="2.2"/>
+  <polygon points="1520,780 1538,786 1520,792" fill="#0f172a"/>
+  <text x="800" y="814" text-anchor="middle" class="t-span" fill="#0f172a">D4 SU(3) WILSON COUPLING AXIS  beta_D4  (NOT TO LINEAR SCALE)</text>
+
+  <!-- Exact Verified Ticks -->
+  <g>
+    <line x1="82" y1="778" x2="82" y2="794" stroke="#0f766e" stroke-width="2.5"/>
+    <text x="82" y="772" text-anchor="middle" class="t-axis">0</text>
+    <line x1="205" y1="778" x2="205" y2="794" stroke="#0f766e" stroke-width="2"/>
+    <text x="205" y="772" text-anchor="middle" class="t-axis">1/16 (F164)</text>
+    <line x1="330" y1="778" x2="330" y2="794" stroke="#0f766e" stroke-width="2"/>
+    <text x="330" y="772" text-anchor="middle" class="t-axis">9/40 (F174)</text>
+    <line x1="434" y1="775" x2="434" y2="797" stroke="#0f766e" stroke-width="3"/>
+    <text x="434" y="770" text-anchor="middle" class="t-axis" fill="#0f766e">113/500 (0.2260)</text>
+    <line x1="736" y1="778" x2="736" y2="794" stroke="#475569" stroke-width="2" stroke-dasharray="3 2"/>
+    <text x="736" y="772" text-anchor="middle" class="t-axis" fill="#475569">1.38-1.50 (SU(2) num)</text>
+    <line x1="976" y1="775" x2="976" y2="797" stroke="#1d4ed8" stroke-width="3"/>
+    <text x="976" y="770" text-anchor="middle" class="t-axis" fill="#1d4ed8">beta_max (Scale-2 RG)</text>
+    <line x1="1301" y1="775" x2="1301" y2="797" stroke="#6d28d9" stroke-width="2.5"/>
+    <text x="1301" y="770" text-anchor="middle" class="t-axis" fill="#6d28d9">a(beta)-&gt;0</text>
+    <text x="1505" y="772" text-anchor="middle" class="t-axis">inf</text>
+  </g>
+
+  <!-- Live Telemetry Footer Strip -->
+  <rect x="48" y="832" width="1506" height="72" rx="8" fill="#0f172a"/>
+  <text x="70" y="858" class="t-mono" fill="#34d399" font-weight="700">VERIFY_NO_TRAPS v2.1:</text>
+  <text x="275" y="858" class="t-mono" fill="#f8fafc">8,170 theorems | Tier A: 1,778 (1,592 Core / 186 Bridge) | Tier B: 706 | Tier C: 5,686 | 0 sorryAx</text>
+  <text x="70" y="878" class="t-mono" fill="#38bdf8" font-weight="700">ACTION-BRIDGE AUDIT:</text>
+  <text x="275" y="878" class="t-mono" fill="#f8fafc">199 core (excl. 8 Bridge01-08; 207 total) | SUB_RESULT_POS=108 | strict_1a_v1=36 | strict_1a_v2=37 | check_1a_plus=76 | check_3a_nc=10 | bad=0</text>
+  <text x="70" y="896" class="t-mono" fill="#cbd5e1">Generated UTC: 2026-12-29 00:19:29 UTC  |  Source: ACTIVE_PHYSICS_MATH_MATRIX.json  |  Author: Qamar Munawer (ai is being used as a tool.)</text>
+</svg>
+</div>
+  <div id="detail">Selected: Click any sealed, open, numerical, or retired card above. All data rendered deterministically from <code>ACTIVE_PHYSICS_MATH_MATRIX.json</code>.</div>
+</div>
+<script>
+const DETAILS = {"ir": "Strong-coupling D4 SU(3) uniform-in-L exponential clustering (F164->F174->F176). Single-link Dobrushin is certified strictly on [0, 113/500) and retired above 0.2260.", "gap": "Tier 2 OPEN (b2 = false): No unconditional uniform-in-L proof covers beta in [113/500, beta_max] (Hypothesis 4.1). Closing T06 requires uniform-in-(L, V) anharmonic & large-field polymer control of effActionDefectD4.", "rg": "Sealed F177 (7965046) + F178: exact effWeightD4 / effWeightSmallD4 / effActionDefectD4 with 0 dropped tails, 165 gauge-fixed physical fluctuation links per coarse site (1,320 real su(3) DOFs), O(L^4 log beta) vacuum offset canceled, exact Jensen/saddle entropy cancellation, and Schur-Laplace tree + 1-loop log-det shift.", "cont": "Tier 2 OPEN (b3 = false): Continuum limit a(beta) -> 0, OS0'-OS4 Wightman reconstruction on R^4, physical mass gap Delta_phys > 0, and general centerless gauge groups (SO(3), PSU(3), G2).", "base": "F162 (FLAG1A gauge invariance on 24-root D4 lattice, Even L >= 4, m_tri = 1) + F163/F165 (0-straddling time mirror, OS positivity & log-convexity for all beta >= 0).", "gpu": "MS-07 numerical guidance ONLY (2x2 SU(2) on RTX A2000, L=16..24, beta=1.38..1.50, R = 0.1211 +/- 0.0059, chi^2/dof = 0.75). Strictly separated from Lean 4 SU(3) theorems.", "f178": "Deterministic 0-RNG L=8->4 D4 SU(3) probe on exact 168,960 real su(3) DOFs via Jacobi-PCG saddle + 32-momentum Bloch slogdets. Strictly Tier 1A Gaussian/saddle diagnostic.", "ret": "Single-link Dobrushin > 0.226 retired after F176 (+0.444% gain / 4,230 lines). Bad tori (odd L, L=2, L=10) and external/1+1D sandboxes (MS-08..10) remain quarantined outside Check 1A.", "bridge": "Clean-room Bridge01..08 modules stay outside Check 1A apples-to-apples core totals (197 -> 199 Native/Core files; 207 total including Bridge01..08)."};
+document.querySelectorAll('.span-card').forEach(el => {
+  el.addEventListener('click', () => {
+    const k = el.getAttribute('data-card');
+    if (DETAILS[k]) {
+      document.getElementById('detail').textContent = DETAILS[k];
+    }
+  });
+});
+</script>
+</body>
+</html>
