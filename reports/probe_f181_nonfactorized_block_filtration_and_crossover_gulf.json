@@ -1,0 +1,67 @@
+{
+  "probe": "probe_f181_nonfactorized_block_filtration_and_crossover_gulf",
+  "rng_count": 0,
+  "tier": "Tier 1A deterministic non-factorized filtration & crossover-gulf diagnostic",
+  "epistemic_lock": "WitnessBoundSUN3Tier2HorizonLock true false false (crossover gulf STRICTLY OPEN)",
+  "nonfactorized_coupled_gibbs_check": {
+    "N_blocks": 10,
+    "inter_block_coupling_J": 0.18,
+    "pair_correlation_excess_over_indep": 1.0182784087115055,
+    "non_factorization_gap": 0.0006981224737908631,
+    "telescoping_identity_err": 1.1102230246251565e-16,
+    "max_step_conditional_ratio": 0.008642606994629697,
+    "analytic_cond_sup_bound_eps_blk": 0.03583313739495153,
+    "exact_log_W0_minus_log_WN": 0.08529416404371215,
+    "extensive_upper_bound_N_eps_blk": 0.3583313739495153,
+    "intensive_rate_per_block": 0.008529416404371215
+  },
+  "crossover_gulf_anatomy": {
+    "beta_ir_certified_f176": 0.226,
+    "beta_single_link_dobrushin_ceiling_approx": 0.395,
+    "unoriented_triangles_per_2pow4_block": 512,
+    "oriented_triangles_per_2pow4_block": 1536,
+    "collars": [
+      {
+        "collar_label": "tight_collar_0p5",
+        "delta": 0.5,
+        "beta_ir_certified_f176": 0.226,
+        "beta_uv_peierls_oriented_1536_c18": 528.2594577869485,
+        "beta_uv_peierls_unoriented_512_c6": 149.7197910009482,
+        "unbridged_gulf_width_unoriented": 149.4937910009482,
+        "peierls_factor_512_at_beta_1p5": 480.9794881604996,
+        "peierls_factor_512_at_beta_6p0": 398.7460009325593
+      },
+      {
+        "collar_label": "unit_collar_1p0",
+        "delta": 1.0,
+        "beta_ir_certified_f176": 0.226,
+        "beta_uv_peierls_oriented_1536_c18": 132.06486444673712,
+        "beta_uv_peierls_unoriented_512_c6": 37.42994775023705,
+        "unbridged_gulf_width_unoriented": 37.20394775023705,
+        "peierls_factor_512_at_beta_1p5": 398.7460009325593,
+        "peierls_factor_512_at_beta_6p0": 188.35427387977848
+      },
+      {
+        "collar_label": "sqrt2_collar",
+        "delta": 1.4142135623730951,
+        "beta_ir_certified_f176": 0.226,
+        "beta_uv_peierls_oriented_1536_c18": 66.03243222336855,
+        "beta_uv_peierls_unoriented_512_c6": 18.71497387511852,
+        "unbridged_gulf_width_unoriented": 18.48897387511852,
+        "peierls_factor_512_at_beta_1p5": 310.54369777286826,
+        "peierls_factor_512_at_beta_6p0": 69.29166501714566
+      },
+      {
+        "collar_label": "gribov_horizon_sqrt3",
+        "delta": 1.7320508075688772,
+        "beta_ir_certified_f176": 0.226,
+        "beta_uv_peierls_oriented_1536_c18": 44.02162148224571,
+        "beta_uv_peierls_unoriented_512_c6": 12.476649250079017,
+        "unbridged_gulf_width_unoriented": 12.250649250079016,
+        "peierls_factor_512_at_beta_1p5": 241.85167500339955,
+        "peierls_factor_512_at_beta_6p0": 25.49097900434635
+      }
+    ]
+  },
+  "sha256_payload": "4236d597dc04236d7c0bdb6550591bd77b08eb22a79a77a95d9880b5926e1ffe"
+}

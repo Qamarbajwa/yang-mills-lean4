@@ -152,7 +152,7 @@ def render_svg(ledger: dict[str, Any], f178_probe: dict[str, Any] | None) -> str
 
   <!-- Header -->
   <text x="800" y="60" text-anchor="middle" class="t-title">4D SU(3) D4 YANG-MILLS VERIFICATION BRIDGE</text>
-  <text x="800" y="84" text-anchor="middle" class="t-sub">Live Blueprint Driven by ACTIVE_PHYSICS_MATH_MATRIX.json  |  HEAD {esc(head)} ({esc(branch)})  |  F162-F178 Verified Finite &amp; Projective Layers  |  Tier 2 STRICTLY OPEN</text>
+  <text x="800" y="84" text-anchor="middle" class="t-sub">Live Blueprint Driven by ACTIVE_PHYSICS_MATH_MATRIX.json  |  HEAD {esc(head)} ({esc(branch)})  |  F162-F181 Verified Finite &amp; Projective Layers  |  Tier 2 STRICTLY OPEN</text>
 
   <!-- Status Lock Pill -->
   <rect x="545" y="98" width="510" height="28" rx="14" fill="{C_OPEN_BG}" stroke="{C_OPEN_BD}" stroke-width="1.4"/>
@@ -239,7 +239,7 @@ def render_svg(ledger: dict[str, Any], f178_probe: dict[str, Any] | None) -> str
   <rect x="530" y="{y_deck+8}" width="350" height="20" rx="4" fill="{C_OPEN_BG}" stroke="{C_OPEN_BD}" stroke-width="0.8"/>
   <text x="705" y="{y_deck+22}" text-anchor="middle" class="t-badge" fill="{C_OPEN}">OPEN: [{esc(beta_ir_frac)}, beta_max]  |  Hyp. 4.1  |  b2 = false</text>
   <rect x="1020" y="{y_deck+8}" width="240" height="20" rx="4" fill="{C_RG_BG}" stroke="{C_RG_BD}" stroke-width="0.8"/>
-  <text x="1140" y="{y_deck+22}" text-anchor="middle" class="t-badge" fill="{C_RG}">SEALED: F177 + F178 (effWeightD4)</text>
+  <text x="1140" y="{y_deck+22}" text-anchor="middle" class="t-badge" fill="{C_RG}">SEALED: F177-F181 (Symanzik+KP)</text>
   <rect x="1334" y="{y_deck+8}" width="156" height="20" rx="4" fill="{C_OPEN_BG}" stroke="{C_OPEN_BD}" stroke-width="0.8"/>
   <text x="1412" y="{y_deck+22}" text-anchor="middle" class="t-badge" fill="{C_OPEN}">OPEN: a-&gt;0  |  b3 = false</text>
 
@@ -270,11 +270,11 @@ def render_svg(ledger: dict[str, Any], f178_probe: dict[str, Any] | None) -> str
     <rect x="1008" y="176" width="274" height="106" rx="8" fill="{C_RG_BG}" stroke="{C_RG_BD}" stroke-width="1.6"/>
     <rect x="1018" y="185" width="76" height="18" rx="4" fill="{C_RG}"/>
     <text x="1056" y="198" text-anchor="middle" class="t-badge" fill="#fff">SEALED S04</text>
-    <text x="1102" y="198" class="t-card-h" fill="{C_RG}">F177 + F178 Schur-RG</text>
-    <text x="1020" y="219" class="t-mono" fill="{C_INK}">effWeightD4 / effWeightSmallD4</text>
-    <text x="1020" y="236" class="t-mono" fill="{C_INK}">effActionDefectD4 (0 dropped tail)</text>
-    <text x="1020" y="253" class="t-body">165 phys links / 1,320 su(3) DOFs</text>
-    <text x="1020" y="270" class="t-body">Vac norm cancels O(L^4 log beta)</text>
+    <text x="1102" y="198" class="t-card-h" fill="{C_RG}">F177-F181 Symanzik+KP</text>
+    <text x="1020" y="219" class="t-mono" fill="{C_INK}">12=4+8 frame | 35/79+44/79 Symanzik</text>
+    <text x="1020" y="236" class="t-mono" fill="{C_INK}">Non-fact. filtration &lt;= N_c * eps_blk</text>
+    <text x="1020" y="253" class="t-body">512 unoriented tris/blk | full vac norm</text>
+    <text x="1020" y="270" class="t-body">Isolates gulf [{esc(beta_ir_frac)}, 6 ln 512 / d^2]</text>
   </g>
 
   <g class="span-card" data-card="cont">

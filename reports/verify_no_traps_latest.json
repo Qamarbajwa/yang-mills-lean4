@@ -1,9 +1,9 @@
 {
   "schema": "verify_no_traps_latest_v1",
-  "generated_utc": "2026-12-29 11:00:20 UTC",
+  "generated_utc": "2026-12-29 12:03:40 UTC",
   "verify_exit": 0,
-  "audit_line": "VerifyNoTraps v2.1 Full-Env Audit: 8187 theorems (0 sorryAx/custom axioms) | Tier A (Native Gauge/Measure/Operator): 1788 [Tier A-Core Pure Gauge: 1592 | Tier A-Bridge Observable Bridges: 196] | Tier B (Matrix/Real Analysis): 706 | Tier C (Scalar/Algebraic/Bool): 5693",
-  "f179_f180_axioms": [
+  "audit_line": "VerifyNoTraps v2.1 Full-Env Audit: 8192 theorems (0 sorryAx/custom axioms) | Tier A (Native Gauge/Measure/Operator): 1792 [Tier A-Core Pure Gauge: 1596 | Tier A-Bridge Observable Bridges: 196] | Tier B (Matrix/Real Analysis): 707 | Tier C (Scalar/Algebraic/Bool): 5693",
+  "f179_f181_axioms": [
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.d4_pos_root_tight_frame_and_4_plus_8_continuum_optical_split_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.d4_voronoi_16_coset_triality_shells_and_covariant_staple_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF179D4RootTightFrameVoronoi16AndSymanzikRGBridge.d4_left_endpoint_31_46_optical_leak_vs_continuum_tree_norm_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -13,8 +13,13 @@
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF180D4LocalBlockPeierlsFactorizedClusterTailBridge.d4_factorized_block_peierls_log_defect_intensive_bound_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF180D4LocalBlockPeierlsFactorizedClusterTailBridge.d4_kotecky_preiss_pinned_cluster_geometric_summability_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF180D4LocalBlockPeierlsFactorizedClusterTailBridge.d4_full_eff_weight_vacuum_norm_and_f158_cluster_step_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
-    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF180D4LocalBlockPeierlsFactorizedClusterTailBridge.milestone_f180_d4_local_block_peierls_cluster_tail_capstone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF180D4LocalBlockPeierlsFactorizedClusterTailBridge.milestone_f180_d4_local_block_peierls_cluster_tail_capstone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF181D4NonFactorizedBlockFiltrationAndCrossoverWindowBridge.d4_bochner_conditional_fiber_sup_ratio_monotone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF181D4NonFactorizedBlockFiltrationAndCrossoverWindowBridge.d4_nonfactorized_block_filtration_telescoping_log_bound_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF181D4NonFactorizedBlockFiltrationAndCrossoverWindowBridge.d4_unoriented_512_block_triangle_sharpening_and_peierls_rate_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF181D4NonFactorizedBlockFiltrationAndCrossoverWindowBridge.d4_vacuum_tared_lipschitz_cluster_cancellation_and_crossover_window_4d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YangMillsBlueprint.PhysicalMechanism.Native4DMilestoneF181D4NonFactorizedBlockFiltrationAndCrossoverWindowBridge.milestone_f181_d4_nonfactorized_filtration_and_crossover_window_capstone_4d' depends on axioms: [propext, Classical.choice, Quot.sound]"
   ],
   "lock_verified": "WitnessBoundSUN3Tier2HorizonLock true false false",
-  "sha256": "e9aca593b0c5dfffb5bbd2943d991f7c76c02cb5fcf8318e98f3d010339e8a5e"
+  "sha256": "b7a7e40a6e29105676d77ff36c157b0dc52de2a07fc945d0215208958265a32a"
 }
