@@ -1,9 +1,9 @@
 {
   "schema": "verify_no_traps_latest_v1",
-  "generated_utc": "2026-12-30 08:10:28 UTC",
+  "generated_utc": "2026-12-30 08:18:27 UTC",
   "verify_exit": 0,
-  "audit_line": "VerifyNoTraps v2.1 Full-Env Audit: 8247 theorems (0 sorryAx/custom axioms) | Tier A (Native Gauge/Measure/Operator): 1824 [Tier A-Core Pure Gauge: 1628 | Tier A-Bridge Observable Bridges: 196] | Tier B (Matrix/Real Analysis): 711 | Tier C (Scalar/Algebraic/Bool): 5712",
+  "audit_line": "VerifyNoTraps v2.1 Full-Env Audit: 8252 theorems (0 sorryAx/custom axioms) | Tier A (Native Gauge/Measure/Operator): 1829 [Tier A-Core Pure Gauge: 1633 | Tier A-Bridge Observable Bridges: 196] | Tier B (Matrix/Real Analysis): 711 | Tier C (Scalar/Algebraic/Bool): 5712",
   "lock_verified": "WitnessBoundSUN3Tier2HorizonLock true false false",
-  "milestone": "F187",
-  "sha256": "bc89194d7e58ee9b0964b323cc0eedc4b3555c7f5106a72143b0112039dfe585"
+  "milestone": "F188",
+  "sha256": "b315275ae9886712e887e49b7285fc3846b5914d78ce1c3784fe0b94fd4af8c2"
 }
