@@ -1,0 +1,67 @@
+{
+  "schema": "probe_f189_su3_cubic_commutator_and_quartic_bound_v1",
+  "generated_utc": "2026-12-30 15:42:24 UTC",
+  "author": "Qamar Munawer (ai is being used as a tool.)",
+  "rng_calls": 0,
+  "exact_s3_formula": "S_3(A1, A2, A3) = (1/6) * Re(i * Tr(A3 * [A1, A2]))",
+  "sig123_s3_check": -0.6666666666666666,
+  "max_s3_fd_extract_err_t1e4": 0.00010911003486741011,
+  "max_s3_odd_inversion_err": 0.0,
+  "max_s2_even_inversion_err": 0.0,
+  "max_cc_full_action_err": 0.0,
+  "max_cc_s3_even_err": 0.0,
+  "gauss_paired_mean_s3": 0.0,
+  "gauss_paired_var_s3": 2.2694373377998392e-07,
+  "exact_rational_bound": {
+    "r4_coeff": "5/108",
+    "poly_deg4_to_12": {
+      "4": "61/18",
+      "5": "73/36",
+      "6": "71/72",
+      "7": "85/216",
+      "8": "251/1944",
+      "9": "133/3888",
+      "10": "55/7776",
+      "11": "25/23328",
+      "12": "125/1259712"
+    },
+    "C_mat_exact": "1518185825/322486272",
+    "C_mat_float": 4.707753342753145,
+    "C4_exact": "303637165/107495424",
+    "C4_float": 2.824652005651887,
+    "C4_clean_upper_rational": "13/2",
+    "C4_clean_upper_float": 6.5,
+    "holds_le_13_2": true
+  },
+  "delta_sweep": [
+    {
+      "delta": 0.05,
+      "worst_abs_err": 9.29536705956361e-07,
+      "ratio_err_over_delta4": 0.14872587295301773,
+      "lean_C4_bound_13_2": 4.0625000000000005e-05,
+      "ratio_margin": 43.70456781284679
+    },
+    {
+      "delta": 0.1,
+      "worst_abs_err": 1.5150787417229743e-05,
+      "ratio_err_over_delta4": 0.15150787417229739,
+      "lean_C4_bound_13_2": 0.0006500000000000001,
+      "ratio_margin": 42.90206060582757
+    },
+    {
+      "delta": 0.2,
+      "worst_abs_err": 0.00025075678528550804,
+      "ratio_err_over_delta4": 0.15672299080344249,
+      "lean_C4_bound_13_2": 0.010400000000000001,
+      "ratio_margin": 41.474450983085916
+    },
+    {
+      "delta": 0.5,
+      "worst_abs_err": 0.010582503624897932,
+      "ratio_err_over_delta4": 0.1693200579983669,
+      "lean_C4_bound_13_2": 0.40625,
+      "ratio_margin": 38.388836366112585
+    }
+  ],
+  "sha256": "a7425e331f1fd701490d348112c545f8355b540fbd7b88cc117346b246b62132"
+}

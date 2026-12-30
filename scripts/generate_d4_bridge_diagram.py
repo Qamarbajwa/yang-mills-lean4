@@ -479,7 +479,7 @@ def render_svg(ledger: dict[str, Any], f178_probe: dict[str, Any] | None) -> str
     <text x="1014" y="199" class="t-mono" fill="{C_INK}">F175/F177/F178: effWeightD4 Schur</text>
     <text x="1014" y="216" class="t-mono" fill="{C_INK}">F179-F182: Symanzik + CT e^-12b</text>
     <text x="1014" y="233" class="t-body">F183-F184: Z3-blind adj, m_v vortex, s=1</text>
-    <text x="1014" y="250" class="t-body">F186: 2.87 | F187-188: effW b_UV+p-ser</text>
+    <text x="1014" y="250" class="t-body">F186: 2.87 | F187-189: S3=0 C4=3 p-ser</text>
   </g>
 
   <g class="span-card" data-card="cont">

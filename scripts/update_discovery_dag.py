@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(r"d:\Comfy UI\yang mills and the mass gap")
 DAG_PATH = ROOT / "scripts" / "deep_layer_discovery_dag.json"
 PM_DIR = ROOT / "formal" / "yang_mills_blueprint" / "YangMillsBlueprint" / "PhysicalMechanism"
-AUDIT_PATH = Path(r"C:\Users\arqam\.gemini\antigravity\brain\dad623c7-511e-41a5-ba65-2c66bf80d423\scratch\action_bridge_audit_217.json")
+AUDIT_PATH = Path(r"C:\Users\arqam\.gemini\antigravity\brain\dad623c7-511e-41a5-ba65-2c66bf80d423\scratch\action_bridge_audit_218.json")
 
 
 def main() -> None:
@@ -34,7 +34,7 @@ def main() -> None:
         m = re.match(r"Native4DMilestoneF(\d+)(.+)\.lean$", f.name)
         if m:
             num = int(m.group(1))
-            if 157 <= num <= 188:
+            if 157 <= num <= 189:
                 f_files.append((num, f))
     f_files.sort()
 
