@@ -1,0 +1,326 @@
+{
+  "schema": "probe_712_mobius_spinor_720_higgs_vs_su3_self_trap_v1",
+  "generated_utc": "2026-12-30 15:34:50 UTC",
+  "author": "Qamar Munawer (ai is being used as a tool.)",
+  "rng_calls": 0,
+  "scope": "Quarantined Tier 1A algebraic/physical diagnostic (does not alter YangMillsBlueprint or Tier 2 lock).",
+  "test_1_4d_mobius_chirality": {
+    "clifford_err": 0.0,
+    "gamma5_sq_err": 0.0,
+    "gamma5_anticomm_err": 0.0,
+    "projector_err": 0.0,
+    "mobius_1loop_gamma5_sign_flip_err": 0.0,
+    "mobius_1loop_PL_to_PR_err": 0.0,
+    "mobius_2loop_PL_restore_err": 0.0,
+    "weak_coupling_weight_before": 1.0,
+    "weak_coupling_weight_after_1loop_L": 0.0,
+    "weak_coupling_weight_after_1loop_R": 1.0,
+    "weak_coupling_weight_after_2loop_L": 1.0,
+    "det_4d_mobius": -1.0,
+    "ym_action_density_before": -0.5399999999999996,
+    "ym_action_density_after_mobius": -0.5399999999999996,
+    "ym_action_parity_even_err": 0.0,
+    "top_charge_density_before": -0.6399999999999999,
+    "top_charge_density_after_mobius": 0.6399999999999999,
+    "top_charge_parity_odd_err": 0.0,
+    "dirac_R_2pi_plus_I4_err": 1.2246467991473532e-16,
+    "dirac_R_4pi_minus_I4_err": 2.4492935982947064e-16,
+    "weak_coupling_weight_after_360deg_L": 1.0,
+    "spinor_overlap_360deg": -1.0,
+    "spinor_overlap_720deg": 1.0
+  },
+  "test_2_spinor_720_vs_so3_and_su3_z3": {
+    "su2_so3_rotation_table": [
+      {
+        "angle_deg": 0,
+        "SU2_half_trace_Re": 1.0,
+        "SO3_trace": 3.0,
+        "SO3_dist_from_I3": 0.0,
+        "SU2_dist_from_I2": 0.0,
+        "interferometer_I_cos2_th_over_4": 1.0,
+        "chi_adj_spin1_cos_th": 1.0
+      },
+      {
+        "angle_deg": 90,
+        "SU2_half_trace_Re": 0.7071067811865476,
+        "SO3_trace": 1.0000000000000002,
+        "SO3_dist_from_I3": 2.0,
+        "SU2_dist_from_I2": 1.082392200292394,
+        "interferometer_I_cos2_th_over_4": 0.8535533905932737,
+        "chi_adj_spin1_cos_th": 1.1102230246251565e-16
+      },
+      {
+        "angle_deg": 180,
+        "SU2_half_trace_Re": 6.123233995736766e-17,
+        "SO3_trace": -1.0,
+        "SO3_dist_from_I3": 2.8284271247461903,
+        "SU2_dist_from_I2": 1.9999999999999998,
+        "interferometer_I_cos2_th_over_4": 0.5000000000000001,
+        "chi_adj_spin1_cos_th": -1.0
+      },
+      {
+        "angle_deg": 270,
+        "SU2_half_trace_Re": -0.7071067811865475,
+        "SO3_trace": 0.9999999999999996,
+        "SO3_dist_from_I3": 2.0,
+        "SU2_dist_from_I2": 2.613125929752753,
+        "interferometer_I_cos2_th_over_4": 0.1464466094067263,
+        "chi_adj_spin1_cos_th": -2.220446049250313e-16
+      },
+      {
+        "angle_deg": 360,
+        "SU2_half_trace_Re": -1.0,
+        "SO3_trace": 3.0,
+        "SO3_dist_from_I3": 3.463824224941973e-16,
+        "SU2_dist_from_I2": 2.8284271247461903,
+        "interferometer_I_cos2_th_over_4": 3.749399456654644e-33,
+        "chi_adj_spin1_cos_th": 1.0
+      },
+      {
+        "angle_deg": 540,
+        "SU2_half_trace_Re": -1.8369701987210297e-16,
+        "SO3_trace": -1.0,
+        "SO3_dist_from_I3": 2.8284271247461903,
+        "SU2_dist_from_I2": 2.0,
+        "interferometer_I_cos2_th_over_4": 0.4999999999999999,
+        "chi_adj_spin1_cos_th": -1.0
+      },
+      {
+        "angle_deg": 720,
+        "SU2_half_trace_Re": 1.0,
+        "SO3_trace": 3.0,
+        "SO3_dist_from_I3": 6.927648449883946e-16,
+        "SU2_dist_from_I2": 3.463824224941973e-16,
+        "interferometer_I_cos2_th_over_4": 1.0,
+        "chi_adj_spin1_cos_th": 1.0
+      }
+    ],
+    "su3_psu3_z3_center_table": [
+      {
+        "step_k": 0,
+        "phase_deg": 0,
+        "chi_3_Re": 1.0,
+        "chi_3_Im": 0.0,
+        "adj_PSU3_trace": 8.0,
+        "adj_dist_from_I8": 2.220446049250313e-16,
+        "det_Re": 1.0
+      },
+      {
+        "step_k": 1,
+        "phase_deg": 120,
+        "chi_3_Re": -0.4999999999999998,
+        "chi_3_Im": 0.8660254037844387,
+        "adj_PSU3_trace": 8.0,
+        "adj_dist_from_I8": 2.9373740229761033e-16,
+        "det_Re": 0.9999999999999997
+      },
+      {
+        "step_k": 2,
+        "phase_deg": 240,
+        "chi_3_Re": -0.5000000000000003,
+        "chi_3_Im": -0.8660254037844384,
+        "adj_PSU3_trace": 8.0,
+        "adj_dist_from_I8": 2.9373740229761033e-16,
+        "det_Re": 0.9999999999999999
+      },
+      {
+        "step_k": 3,
+        "phase_deg": 360,
+        "chi_3_Re": 0.9999999999999997,
+        "chi_3_Im": -6.106226635438361e-16,
+        "adj_PSU3_trace": 7.9999999999999964,
+        "adj_dist_from_I8": 1.1749496091904413e-15,
+        "det_Re": 0.9999999999999993
+      }
+    ],
+    "pi1_SO3": "Z_2 (2 turns = 720 deg)",
+    "center_SU3": "Z_3 (3 steps = 360 deg)"
+  },
+  "test_3_electroweak_mixing_and_light_blindness": {
+    "M2_ew_eigenvalues_GeV2": [
+      0.0,
+      8315.178393760001
+    ],
+    "M2_ew_photon_zero_err": 0.0,
+    "M2_ew_det": 0.0,
+    "mZ_recovered_GeV": 91.1876,
+    "theta_W_onshell_PDG_deg": 28.193014092816394,
+    "sin2_theta_W_onshell_PDG": 0.22320267795009482,
+    "theta_W_rounded_804_912_deg": 28.166578596828042,
+    "theta_W_MSbar_MZ_deg": 28.740474790576716,
+    "sin2_theta_W_MSbar_MZ": 0.23121,
+    "e_unification_err": 0.0,
+    "comm_Q_Tp_minus_Tp_err": 0.0,
+    "comm_Q_Tm_plus_Tm_err": 0.0,
+    "comm_Q_Z_err": 0.0,
+    "max_comm_Q_em_gluon_err": 0.0,
+    "range_W_m": 2.4552562424411345e-18,
+    "range_Z_m": 2.1639672499331055e-18,
+    "lifetime_W_s": 3.1568918796163067e-25,
+    "lifetime_Z_s": 2.6375954994990983e-25
+  },
+  "test_4_higgs_meissner_vs_su3_self_trap": {
+    "beta0_vs_Nf": [
+      {
+        "N_f": 0,
+        "beta0": 11.0,
+        "asymptotic_freedom": true
+      },
+      {
+        "N_f": 2,
+        "beta0": 9.666666666666666,
+        "asymptotic_freedom": true
+      },
+      {
+        "N_f": 3,
+        "beta0": 9.0,
+        "asymptotic_freedom": true
+      },
+      {
+        "N_f": 4,
+        "beta0": 8.333333333333334,
+        "asymptotic_freedom": true
+      },
+      {
+        "N_f": 5,
+        "beta0": 7.666666666666667,
+        "asymptotic_freedom": true
+      },
+      {
+        "N_f": 6,
+        "beta0": 7.0,
+        "asymptotic_freedom": true
+      },
+      {
+        "N_f": 12,
+        "beta0": 3.0,
+        "asymptotic_freedom": true
+      },
+      {
+        "N_f": 16,
+        "beta0": 0.3333333333333339,
+        "asymptotic_freedom": true
+      },
+      {
+        "N_f": 17,
+        "beta0": -0.33333333333333215,
+        "asymptotic_freedom": false
+      }
+    ],
+    "critical_Nf_flip": 16.5,
+    "static_potentials_GeV": [
+      {
+        "r_fm": 0.0025,
+        "V_EM_GeV": -0.5759858139467001,
+        "V_Weak_Yukawa_GeV": -0.9665304199191138,
+        "Weak_log10_suppression": -0.44220891733835416,
+        "V_QCD_Cornell_GeV": -31.56986401832767,
+        "QCD_string_energy_GeV": 0.002452781672328842
+      },
+      {
+        "r_fm": 0.01,
+        "V_EM_GeV": -0.14399645348667503,
+        "V_Weak_Yukawa_GeV": -0.011390132702537099,
+        "Weak_log10_suppression": -1.7688356693534166,
+        "V_QCD_Cornell_GeV": -7.883268073310685,
+        "QCD_string_energy_GeV": 0.009811126689315369
+      },
+      {
+        "r_fm": 0.1,
+        "V_EM_GeV": -0.014399645348667504,
+        "V_Weak_Yukawa_GeV": -1.3709062605742238e-19,
+        "Weak_log10_suppression": -17.688356693534164,
+        "V_QCD_Cornell_GeV": -0.6911966531068463,
+        "QCD_string_energy_GeV": 0.09811126689315369
+      },
+      {
+        "r_fm": 0.5,
+        "V_EM_GeV": -0.002879929069733501,
+        "V_Weak_Yukawa_GeV": -4.8373886498674534e-91,
+        "Weak_log10_suppression": -88.44178346767083,
+        "V_QCD_Cornell_GeV": 0.3326947504657684,
+        "QCD_string_energy_GeV": 0.4905563344657684
+      },
+      {
+        "r_fm": 1.0,
+        "V_EM_GeV": -0.0014399645348667505,
+        "V_Weak_Yukawa_GeV": -8.745759247177709e-180,
+        "Weak_log10_suppression": -176.88356693534166,
+        "V_QCD_Cornell_GeV": 0.9021818769315368,
+        "QCD_string_energy_GeV": 0.9811126689315368
+      },
+      {
+        "r_fm": 1.5,
+        "V_EM_GeV": -0.0009599763565778336,
+        "V_Weak_Yukawa_GeV": -2.108253311744755e-268,
+        "Weak_log10_suppression": -265.32535040301246,
+        "V_QCD_Cornell_GeV": 1.4190484753973052,
+        "QCD_string_energy_GeV": 1.4716690033973052
+      },
+      {
+        "r_fm": 2.0,
+        "V_EM_GeV": -0.0007199822674333752,
+        "V_Weak_Yukawa_GeV": 0.0,
+        "Weak_log10_suppression": -353.7671338706833,
+        "V_QCD_Cornell_GeV": 1.9227599418630736,
+        "QCD_string_energy_GeV": 1.9622253378630736
+      }
+    ],
+    "sigma_GeV_per_fm": 0.9811126689315368,
+    "proton_uud_current_mass_MeV": 8.99,
+    "proton_total_mass_MeV": 938.272,
+    "proton_qcd_dynamical_fraction": 0.9904185566658709,
+    "higgs_kappa_vs_pure_ym_Z3": [
+      {
+        "kappa_Higgs": 0.0,
+        "Z3_action_asymmetry_max": 0.0,
+        "Z3_preserved": true,
+        "expect_Re_chi3": 3.469446951953614e-18,
+        "chi3_var": 0.05555555555555555,
+        "exp_chi3_Z3_averaged_pure_YM": 0.0
+      },
+      {
+        "kappa_Higgs": 0.25,
+        "Z3_action_asymmetry_max": 0.37494050676997737,
+        "Z3_preserved": false,
+        "expect_Re_chi3": 0.0141780262536531,
+        "chi3_var": 0.057866918125873926,
+        "exp_chi3_Z3_averaged_pure_YM": 0.0
+      },
+      {
+        "kappa_Higgs": 0.5,
+        "Z3_action_asymmetry_max": 0.7498810135399547,
+        "Z3_preserved": false,
+        "expect_Re_chi3": 0.028931672799122888,
+        "chi3_var": 0.06015676898812765,
+        "exp_chi3_Z3_averaged_pure_YM": 0.0
+      },
+      {
+        "kappa_Higgs": 1.0,
+        "Z3_action_asymmetry_max": 1.4997620270799095,
+        "Z3_preserved": false,
+        "expect_Re_chi3": 0.060126554833564765,
+        "chi3_var": 0.06457566634491978,
+        "exp_chi3_Z3_averaged_pure_YM": 0.0
+      },
+      {
+        "kappa_Higgs": 2.0,
+        "Z3_action_asymmetry_max": 2.999524054159819,
+        "Z3_preserved": false,
+        "expect_Re_chi3": 0.1286277853220834,
+        "chi3_var": 0.07201862225202144,
+        "exp_chi3_Z3_averaged_pure_YM": 0.0
+      },
+      {
+        "kappa_Higgs": 5.0,
+        "Z3_action_asymmetry_max": 7.498810135399547,
+        "Z3_preserved": false,
+        "expect_Re_chi3": 0.35395443670527055,
+        "chi3_var": 0.07193447302851991,
+        "exp_chi3_Z3_averaged_pure_YM": 0.0
+      }
+    ],
+    "exact_Z3_center_sum_err": 4.577566798522237e-16
+  },
+  "sha256": "b904f772983a2d04b381f25095f59fad12b5a655d5c97f744ab3d02a0c5d6e3a"
+}
