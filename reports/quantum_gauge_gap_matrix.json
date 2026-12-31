@@ -1,0 +1,228 @@
+{
+  "audit": {
+    "all_files": 221,
+    "check_1a_plus": 90,
+    "check_3a_nc": [
+      [
+        "Native4DMilestoneF164D4StrongCouplingDobrushinUniformClusteringBridge.lean",
+        [
+          "d4_dobrushin_check3a_uniform_in_L_4d"
+        ]
+      ],
+      [
+        "Native4DMilestoneF165D4TwoStepTimeShiftLogConvexityAndSpectralDecayBridge.lean",
+        [
+          "d4_spatial_correlator_check3a_prefactor3_4d"
+        ]
+      ],
+      [
+        "Native4DMilestoneF167SU3SharpDobrushinAndNeumannResolventBridge.lean",
+        [
+          "d4_su3_sharp_dobrushin_check3a_one_twelfth_4d"
+        ]
+      ],
+      [
+        "Native4DMilestoneF168SU3PinskerSchurDobrushinOneSeventhBridge.lean",
+        [
+          "d4_su3_pinsker_dobrushin_check3a_one_seventh_4d"
+        ]
+      ],
+      [
+        "Native4DMilestoneF169SU3Weingarten22PinskerDobrushinOneFifthBridge.lean",
+        [
+          "d4_su3_weingarten22_dobrushin_check3a_one_fifth_4d"
+        ]
+      ],
+      [
+        "Native4DMilestoneF171TwoStageRGToStrongCouplingHandoffBridge.lean",
+        [
+          "d4_handoff_one_fifth_to_os_spectral_decay_4d",
+          "d4_two_stage_rg_handoff_conditional_4d"
+        ]
+      ],
+      [
+        "Native4DMilestoneF172OS0ExponentialMomentAndD4O4IsotropyBridge.lean",
+        [
+          "d4_f172_os0_combined_with_f169_and_tri96_4d"
+        ]
+      ],
+      [
+        "Native4DMilestoneF173SU3HellingerCoshDobrushinFiveTwentyFourthsBridge.lean",
+        [
+          "d4_su3_hellinger_cosh_check3a_five_twenty_fourths_4d"
+        ]
+      ],
+      [
+        "Native4DMilestoneF174SU3AdjugateHellingerCoshNineFortiethsBridge.lean",
+        [
+          "d4_su3_adjugate_hellinger_cosh_check3a_nine_fortieths_4d"
+        ]
+      ],
+      [
+        "Native4DMilestoneF176D4SU3SharedAdjugateCheck3AClusteringBridge.lean",
+        [
+          "d4_su3_shared_adjugate_check3a_113_500_4d"
+        ]
+      ],
+      [
+        "Native4DMilestoneF185D4Unfrozen2LinkJointPatchAndCheck3A23HundredthsBridge.lean",
+        [
+          "d4_su3_unfrozen_2link_check3a_23_100_4d"
+        ]
+      ]
+    ],
+    "core_files": 0,
+    "file": "action_bridge_audit_221.json",
+    "hygiene_bad": [],
+    "strict_1a_v1": 48,
+    "strict_1a_v2": 49,
+    "sub_result_positive": 0
+  },
+  "generated_utc": "2026-12-31T21:19:42.632182+00:00",
+  "git_head": "c4aaf37",
+  "horizon_lock": {
+    "b1_flag1a_bound": true,
+    "b2_locked_false": true,
+    "b3_locked_false": true,
+    "verified": true
+  },
+  "layers": [
+    {
+      "layer": "L01",
+      "missing_math": "`O(a\u2074)` rotational anisotropy (`20.5%` residual on D\u2084 Symanzik tensor) and continuum Euclidean `O(4)` restoration.",
+      "name": "Lattice & D\u2084 Gauge Symmetry",
+      "next_target": "Symanzik `O(a\u2074)` improved triangle+plaquette action bound or `O(4)` continuum check (post-`F192`).",
+      "physical_meaning": "4D root-lattice discretization (24 roots, 32 triangles/site), exact SU(3) gauge invariance, OS reflection positivity, and O(a\u00b2) rotational isotropy.",
+      "sealed": "`F162`\u2013`F163`, `F165`, `F179`: `wilsonHaarD4`, `FLAG1A` exact \u2200\u03b2\u22650, `Even L\u22654`; `O(a\u00b2)` rotational isotropy exact.",
+      "status": "SEALED \u00b7 O(a\u2074) PARTIAL"
+    },
+    {
+      "layer": "L02",
+      "missing_math": "Joint multi-link / multi-plaquette Dobrushin or exact closed-surface SU(3) character expansion bypassing `D\u2084` edge-incidence `8` past `\u03b2 = 0.23`.",
+      "name": "IR Strong Coupling",
+      "next_target": "Higher-order joint unfrozen patch (`R=2` 3-link/tetrahedron `SU(3)` integration) or exact heat-kernel positivity.",
+      "physical_meaning": "Unconditional uniform-in-L mass gap and exponential clustering when strong fluctuations kill long-range echoes.",
+      "sealed": "`F164` \u2192 `F174` \u2192 `F176` \u2192 `F185`: `\u03b2 \u2208 [0, 23/100]` (`+268%` from `0.0625`), `check_3a_nc = [['Native4DMilestoneF164D4StrongCouplingDobrushinUniformClusteringBridge.lean', ['d4_dobrushin_check3a_uniform_in_L_4d']], ['Native4DMilestoneF165D4TwoStepTimeShiftLogConvexityAndSpectralDecayBridge.lean', ['d4_spatial_correlator_check3a_prefactor3_4d']], ['Native4DMilestoneF167SU3SharpDobrushinAndNeumannResolventBridge.lean', ['d4_su3_sharp_dobrushin_check3a_one_twelfth_4d']], ['Native4DMilestoneF168SU3PinskerSchurDobrushinOneSeventhBridge.lean', ['d4_su3_pinsker_dobrushin_check3a_one_seventh_4d']], ['Native4DMilestoneF169SU3Weingarten22PinskerDobrushinOneFifthBridge.lean', ['d4_su3_weingarten22_dobrushin_check3a_one_fifth_4d']], ['Native4DMilestoneF171TwoStageRGToStrongCouplingHandoffBridge.lean', ['d4_handoff_one_fifth_to_os_spectral_decay_4d', 'd4_two_stage_rg_handoff_conditional_4d']], ['Native4DMilestoneF172OS0ExponentialMomentAndD4O4IsotropyBridge.lean', ['d4_f172_os0_combined_with_f169_and_tri96_4d']], ['Native4DMilestoneF173SU3HellingerCoshDobrushinFiveTwentyFourthsBridge.lean', ['d4_su3_hellinger_cosh_check3a_five_twenty_fourths_4d']], ['Native4DMilestoneF174SU3AdjugateHellingerCoshNineFortiethsBridge.lean', ['d4_su3_adjugate_hellinger_cosh_check3a_nine_fortieths_4d']], ['Native4DMilestoneF176D4SU3SharedAdjugateCheck3AClusteringBridge.lean', ['d4_su3_shared_adjugate_check3a_113_500_4d']], ['Native4DMilestoneF185D4Unfrozen2LinkJointPatchAndCheck3A23HundredthsBridge.lean', ['d4_su3_unfrozen_2link_check3a_23_100_4d']]]/0`. `Probe 710` (`8aff2914c2b1`): single-irrep KP `0.30/0.45`; `Probe 711` (`4567da67d34a`): multi-irrep CG foam NO-GO (`0.01\u20130.07`).",
+      "status": "SEALED \u2264 0.23 \u00b7 PARTIAL"
+    },
+    {
+      "layer": "L03",
+      "missing_math": "Continuous `PSU(3) = SU(3)/\u2124\u2083` non-Abelian vortices, monopole/instanton saddle suppression, and lowering `2.87` toward the crossover.",
+      "name": "Discrete UV Center Vortices",
+      "next_target": "Continuous `PSU(3)` large-field defect metric & gauge-covariant Peierls contour counting (`L07` link).",
+      "physical_meaning": "Suppressing discrete 120\u00b0 `\u2124\u2083` center-twist defects that wrap closed D\u2084 triangles via Bianchi cocycle identities.",
+      "sealed": "`F186`: `\u03b2_D4 > 2.87` (`287/100`) discrete `\u2124\u2083` cocycle Bianchi-Peierls suppression (`\u03b2_W = 2 \u03b2_D4`).",
+      "status": "PARTIAL (\u2124\u2083 > 2.87)"
+    },
+    {
+      "layer": "L04",
+      "missing_math": "Uniform-in-`(L, V, k)` lower spectral gap on the full gauge-fixed Hessian `A(V)` inside non-zero coarse backgrounds `V` across all scales `k`.",
+      "name": "Single-Scale Linear / Quadratic UV Pushback",
+      "next_target": "`F193`: gauge-invariant `A(V) \u2265 c_0 I` coercivity bound under small-field coarse plaquette threshold `\u03b4_k`.",
+      "physical_meaning": "Gauge-fixing the `165` physical fine links (`1,320` real `su(3)` DOFs) per coarse site, Schur Hessian relaxation, and Combes\u2013Thomas locality.",
+      "sealed": "`F175`, `F177`\u2013`F181`: `effWeightD4`, vacuum norm `W_small(V)/W_small(1)`, `6.40\u00d7\u20137.90\u00d7` Schur gain, `24/(\u03bc\u00b2+24)` CT contraction, `e^{-12\u03b2}` freeze bound.",
+      "status": "SEALED (1-SCALE)"
+    },
+    {
+      "layer": "L05",
+      "missing_math": "Discharging the **non-perturbative small-field cluster expansion** to prove `E_{F_V}[r] - E_{F\u2081}[r]` is bounded by `G_V - G\u2081` uniformly in `(L, V, k)` without assuming `hdiff_loc`.",
+      "name": "Single-Scale Continuous Nonlinear Bending",
+      "next_target": "`F193`\u2013`F194`: Mayer / Brydges\u2013Kennedy tree-graph cluster expansion on the gauge-fixed small-field Gaussian measure.",
+      "physical_meaning": "Controlling cubic `S\u2083` and quartic `S\u2084` anharmonic gluon self-interactions around the Gaussian saddle without `O(L\u2074)` volume blowup.",
+      "sealed": "`F187`\u2013`F190`: `C\u2083 = 9/2`, exact `S\u2083 = (1/6) Re(i Tr(A\u2083[A\u2081,A\u2082]))`, `\u222bC\u2083 = 0` (inversion, CC guardrail), `C\u2084 = 3`, 1st/2nd-order resolvent diff, cubic Wick `a\u00b3-b\u00b3` collapse (`C_loc S_coarse \u03b4\u2074`, zero `N_c`). `Probe 713`: `max_ct_viol=0.0`.",
+      "status": "PARTIAL (HYPOTHESIS OPEN)"
+    },
+    {
+      "layer": "L06",
+      "missing_math": "Proving the dynamic `SU(3)` `effWeightD4` 2-loop/3-loop matching `(1/2)\u03b2\u00b2 Var_loc[S\u2083] - \u03b2 E_loc[S\u2084] = -\u0394\u2081/\u03b2 + O((ln \u03b2)^{6p}/\u03b2\u00b2)` unconditionally in `(L, V, k)`.",
+      "name": "2-Loop Running Clock & Tail Summability",
+      "next_target": "Compute/verify explicit `D\u2084` lattice 2-loop `\u0394\u2081` coefficient (`18 b\u2081 ln 2` vs. scheme constant) via `0`-RNG lattice perturbation probe.",
+      "physical_meaning": "Exact asymptotic-freedom running of `\u03b2_k = 3/g_k\u00b2` (`b\u2081/(2 b\u2080\u00b2) = 51/121`) so `O(1/\u03b2_k)` cancels and only summable `O((ln \u03b2_k)^{6p}/\u03b2_k\u00b2)` remains.",
+      "sealed": "`F191` (`4bd2f1d`) + `F192`: `\u0394\u2081(D\u2084)=0.051034`, `\u0394\u2081(\u2124\u2074)=0.204136 (4\u00d7)`, `2^{-\u03a6(\u03b2)}=\u03b2^{51/121}e^{-\u03b2/(6b\u2080)}`, `K=91` drift `-0.051406` (bound `\u2264 0.051829`, `max_ratio=0.9985`), `(12p/e)^{6p}` (`p=1`: `657.84`, `403.4\u00d7` tighter).",
+      "status": "SEALED (ALGEBRA/TAIL) \u00b7 MATCHING OPEN"
+    },
+    {
+      "layer": "L07",
+      "missing_math": "Connected-component polymer activity bound `abs(z(\u03b3)) \u2264 e^{-c \u03b2 \u03b4\u00b2 abs(\u03b3)}` and KP Banach norm contraction on `D\u2084` **with** continuous small/large-field boundary coupling (non-factorized).",
+      "name": "Large-Field Polymer Decoupling",
+      "next_target": "Formalize connected `D\u2084` large-field cluster entropy (`\u2264 K_D4^{abs(\u03b3)}`) + Balaban `W_large` / `W_small` ratio bound (`F194`).",
+      "physical_meaning": "Preventing rare large-field spikes (`W_large`) from corrupting the small-field effective action via a convergent Koteck\u00fd\u2013Preiss polymer gas.",
+      "sealed": "`F170`, `F180`, `F188`: exact `effWeightD4 = effWeightSmallD4 + effWeightLargeD4`, single-triangle tail `exp(-\u03b2 \u03b4\u00b2 / 18)`, factorized conditional tail.",
+      "status": "OPEN \u00b7 TIER 2"
+    },
+    {
+      "layer": "L08",
+      "missing_math": "Uniform-in-`k` Banach-space RG contraction (Balaban inductive hypothesis) coupling `L04` + `L05` + `L06` + `L07` simultaneously with `\u2211_k \u03b4_k < \u221e`.",
+      "name": "Multiscale Inductive Closure (`k \u2192 \u221e`)",
+      "next_target": "Typed single-step inductive hypothesis structure wiring `L04`\u2013`L07` into `F192` telescoping.",
+      "physical_meaning": "Inductively iterating the blocking map `a \u2192 2a \u2192 4a \u2192 \u2026` while dimension-6 irrelevant operators contract by `1/4` and marginal/relevant errors sum to `< \u221e`.",
+      "sealed": "`F158`, `F179`, `F188`\u2013`F192`: single-step drift envelopes and conditional `p`-series / `(ln \u03b2_k)^{6p}/\u03b2_k\u00b2` summability.",
+      "status": "OPEN \u00b7 TIER 2"
+    },
+    {
+      "layer": "L09",
+      "missing_math": "Zero unconditional uniform-in-`L` mass-gap proofs anywhere inside `(23/100, \u03b2_UV]`; requires Hypothesis 4.1 / multi-scale polymer closure (`L07`+`L08`).",
+      "name": "Non-Perturbative Crossover `(23/100, \u03b2_UV]`",
+      "next_target": "Follow `L05 \u2192 L07 \u2192 L08` to shrink `\u03b2_UV` and expand `\u03b2_IR` simultaneously.",
+      "physical_meaning": "Connecting the UV asymptotic-freedom trajectory (`\u03b2_UV \u2265 2.87` / running `\u03b2_k`) cleanly into the IR mass-gapped strong-coupling regime (`\u03b2 \u2264 0.23`) without a phase transition.",
+      "sealed": "IR anchor `\u03b2 \u2264 0.23` (`F185`) and discrete UV anchor `\u03b2 > 2.87` (`F186`); `SU(2)` GPU benchmark `R = 0.1211 \u00b1 0.0059` (`\u03c7\u00b2/dof = 0.75`, Tier 1A num only).",
+      "status": "LOCKED OPEN (`b2 = false`)"
+    },
+    {
+      "layer": "L10",
+      "missing_math": "Tightness of continuum measures (`FLAG1B`), `OS0'` analyticity / Schwinger distribution bounds, `O(4)` restoration, and non-trivial interacting limit with `\u0394_phys > 0`.",
+      "name": "Continuum Limit & `OS0'\u2013OS4` Reconstruction",
+      "next_target": "Blocked on `L08` + `L09` (`Target_FLAG2`).",
+      "physical_meaning": "Taking `a(\u03b2) \u2192 0` with `\u03be_lat \u2192 \u221e`, verifying Osterwalder\u2013Schrader axioms (`OS0'\u2013OS4`) on `\u211d\u2074`, Euclidean `O(4)` symmetry, and positive physical mass gap `\u0394_phys > 0`.",
+      "sealed": "Lattice `OS` positivity on `D\u2084` (`F163`, `F165`) and finite-lattice `FLAG1A` (`b1 = true`).",
+      "status": "LOCKED OPEN (`b3 = false`)"
+    },
+    {
+      "layer": "L11",
+      "missing_math": "Centerless-group mechanisms without `\u2124_N` center vortices (cannot rely on `F186` `\u2124\u2083` Peierls!) + uniform `G`-dependent Balaban UV & IR mass-gap proof.",
+      "name": "General Compact Simple Gauge Groups (`E-GROUP-GEN`)",
+      "next_target": "Blocked on `L09` + `L10` (`SU(3)` first, then unified compact-simple Lie algebra route).",
+      "physical_meaning": "Extending the 4D Yang\u2013Mills existence & mass gap theorem from `SU(3)` to every compact simple Lie group `G` (including centerless `SO(3), PSU(3), G\u2082, F\u2084, E\u2086, E\u2087, E\u2088`).",
+      "sealed": "Finite-group/character diagnostics (`SU(2)`, `SU(3)`, `SO(3)`, `PSU(3)`, `G\u2082` structural notes).",
+      "status": "LOCKED OPEN (`b3 = false`)"
+    }
+  ],
+  "next_leverage_ranking": [
+    {
+      "rank": "1",
+      "target": "L05 \u2014 Tree-Graph / Mayer Small-Field Cluster Discharge (`F193`)",
+      "why": "Replaces `F190`'s conditional `hdiff_loc` hypothesis with an actual unconditional small-field bound `abs(E_{F_V}[r] - E_{F\u2081}[r]) \u2264 C_loc S_coarse(V) \u03b4\u2074` using Brydges\u2013Kennedy forest positivity."
+    },
+    {
+      "rank": "2",
+      "target": "L07 \u2014 Connected `D\u2084` Large-Field Polymer Entropy + `W_large` / `W_small` Ratio (`F194`)",
+      "why": "Closes the non-factorized large-field tail (`effWeightLargeD4`) needed to make `F188`\u2013`F192` unconditional in `L` and `V`."
+    },
+    {
+      "rank": "3",
+      "target": "L04 \u2014 Gauge-Fixed Hessian `A(V) \u2265 c\u2080 I` Uniform in `(L, V, k)`",
+      "why": "Feeds both `L05` (uniform `\u03bc\u00b2` in `F190` resolvent) and `L08` (Balaban inductive hypothesis) directly."
+    },
+    {
+      "rank": "4",
+      "target": "L06 \u2014 Explicit `D\u2084` Lattice 2-Loop `\u0394\u2081` Perturbative Matching Probe",
+      "why": "Connects the exact continuum `18 b\u2081 ln 2` in `F191`\u2013`F192` to the actual `D\u2084` triangle-action Feynman diagrams (zero scheme mismatch)."
+    },
+    {
+      "rank": "5",
+      "target": "L02 \u2014 Higher-Order Multi-Link `SU(3)` IR Expansion (past `\u03b2 = 0.23`)",
+      "why": "Shrinks the `(0.23, \u03b2_UV]` crossover from the IR side without repeating `Probe 711`'s refuted naive KP norm."
+    }
+  ],
+  "schema": "quantum_gauge_gap_matrix_v1",
+  "sha256": "7076b9b23638ffdf0d3597774b44b99a445ceb18e3304efbe2db030200c809a1",
+  "vendor_leaks": 0,
+  "verify_no_traps": {
+    "tier_a": 1853,
+    "tier_a_bridge": 196,
+    "tier_a_core": 1657,
+    "tier_b": 726,
+    "tier_c": 5716,
+    "total_theorems": 8295
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "constants": {
+    "Delta_0_D4": 0.28970078268731686,
+    "Delta_0_Z4": 0.5794015653746337,
+    "Delta_1_D4": 0.05103389101375642,
+    "Delta_1_Z4": 0.20413556405502567,
+    "b0": 0.06965831375410722,
+    "b1": 0.00409035230460079,
+    "ln2_Delta1_over_Delta0_sq": 0.42148760330578516,
+    "ratio_Delta1_Z4_over_D4": 4.0
+  },
+  "descent_beta0_30_K91": {
+    "K": 91,
+    "beta_0": 30.0,
+    "beta_K_2loop": 3.26120274,
+    "beta_K_naive_1loop": 3.63722878,
+    "cum_sharp_step_bound": 0.05182920221230318,
+    "drift_1loop_naive": -1.2830297282624343,
+    "drift_2loop": -0.051406129909750575,
+    "max_2_pow_minus_phi_rel_err": 6.068131916037045e-15,
+    "max_err_over_sharp_bound": 0.9985145494242829,
+    "step_bound_violations": 0
+  },
+  "generated_utc": "2026-12-31T21:11:16.168752+00:00",
+  "log_power_series_1_to_50000": {
+    "p=1": {
+      "f191_prefactor_12p_pow_6p": 2985984.0,
+      "max_term_over_tight_bound": 0.9694034958965647,
+      "partial_sum_1_to_50000": 657.84271621,
+      "q": 6,
+      "sum_k_minus_3_2_1_to_50000": 2.60343112,
+      "tight_prefactor_12p_over_e_pow_6p": 7401.514339490921,
+      "tightening_factor_e_pow_6p": 403.4288
+    },
+    "p=2": {
+      "f191_prefactor_12p_pow_6p": 3.652034743605658e+16,
+      "max_term_over_tight_bound": 0.05130199066494258,
+      "partial_sum_1_to_50000": 139750632.69130024,
+      "q": 12,
+      "sum_k_minus_3_2_1_to_50000": 2.60343112,
+      "tight_prefactor_12p_over_e_pow_6p": 224388769864.45712,
+      "tightening_factor_e_pow_6p": 162754.7914
+    }
+  },
+  "probe": "probe_715_d4_two_loop_rg_51_121_and_log_summability",
+  "rng_calls": 0,
+  "sha256_payload": "3adeb6e5df0fc863a4655afd0fe0f8a157c96d8db386078fd05e830e58bafcfc",
+  "tier": "Tier 1A deterministic 0-RNG numerical diagnostic (quarantined outside YangMillsBlueprint/)"
+}
