@@ -1,0 +1,103 @@
+{
+  "constants": {
+    "Delta_0_D4": 0.28970078268731686,
+    "Delta_0_Z4": 0.5794015653746337,
+    "Delta_1_D4": 0.05103389101375642,
+    "Delta_1_Z4": 0.20413556405502567,
+    "b0": 0.06965831375410722,
+    "b1": 0.00409035230460079,
+    "b1_over_2b0_sq_diff": 5.551115123125783e-17,
+    "b1_over_2b0_sq_exact": "51/121",
+    "b1_over_2b0_sq_float": 0.42148760330578516,
+    "kappa_D4": 0.17616069428724634,
+    "nc": 3,
+    "ratio_Delta0_Z4_over_D4": 2.0,
+    "ratio_Delta1_Z4_over_D4": 4.0,
+    "univ_check_D4": 0.42148760330578516,
+    "univ_check_Z4": 0.42148760330578516
+  },
+  "generated_utc": "2026-12-31T20:56:52.852607+00:00",
+  "max_log_bound_ratio_over_2q_q_sqrt_x": 0.36407067001059007,
+  "one_step_checks": [
+    {
+      "b_next_2loop": 4.7000924391,
+      "beta": 5.0,
+      "err_2loop_times_beta": 0.003680264938345501,
+      "err_2loop_times_beta2": 0.018401324691727505,
+      "err_ratio_1_over_2": 32.981,
+      "phi_err_1loop": 0.02427579174266714,
+      "phi_err_2loop": 0.0007360529876691002
+    },
+    {
+      "b_next_2loop": 9.7051958282,
+      "beta": 10.0,
+      "err_2loop_times_beta": 0.0018036192976988996,
+      "err_2loop_times_beta2": 0.018036192976988996,
+      "err_ratio_1_over_2": 67.4935,
+      "phi_err_1loop": 0.012173262775567184,
+      "phi_err_2loop": 0.00018036192976988996
+    },
+    {
+      "b_next_2loop": 19.7077475228,
+      "beta": 20.0,
+      "err_2loop_times_beta": 0.0008929837010973607,
+      "err_2loop_times_beta2": 0.017859674021947214,
+      "err_ratio_1_over_2": 136.5272,
+      "phi_err_1loop": 0.006095827736464332,
+      "phi_err_2loop": 4.4649185054868035e-05
+    },
+    {
+      "b_next_2loop": 49.7092785395,
+      "beta": 50.0,
+      "err_2loop_times_beta": 0.00035511232487350775,
+      "err_2loop_times_beta2": 0.017755616243675387,
+      "err_ratio_1_over_2": 343.6355,
+      "phi_err_1loop": 0.0024405842861464633,
+      "phi_err_2loop": 7.102246497470155e-06
+    },
+    {
+      "b_next_2loop": 99.7097888784,
+      "beta": 100.0,
+      "err_2loop_times_beta": 0.00017721232817846655,
+      "err_2loop_times_beta2": 0.017721232817846655,
+      "err_ratio_1_over_2": 688.8186,
+      "phi_err_1loop": 0.0012206715432209192,
+      "phi_err_2loop": 1.7721232817846655e-06
+    }
+  ],
+  "probe": "probe_714_d4_two_loop_rg_51_121_and_log_series",
+  "rng_calls": 0,
+  "sha256_payload": "e534c5779738f01d4a958e63377b0a1a0f7972852110e9916e3d7dde7b522ccc",
+  "tier": "Tier 1A deterministic 0-RNG numerical diagnostic (quarantined outside YangMillsBlueprint/)",
+  "trajectory_partial_sums": {
+    "K=100": {
+      "beta_K": 38.970078,
+      "sum_1_over_bk2": 0.26132535,
+      "sum_log2_over_bk2": 2.1179775,
+      "sum_log6_over_bk2": 171.8173381,
+      "unabsorbed_sum_d1_over_bk": 0.24152379
+    },
+    "K=1000": {
+      "beta_K": 299.700783,
+      "sum_1_over_bk2": 0.33870884,
+      "sum_log2_over_bk2": 3.60762652,
+      "sum_log6_over_bk2": 837.26546982,
+      "unabsorbed_sum_d1_over_bk": 0.60146036
+    },
+    "K=10000": {
+      "beta_K": 2907.007827,
+      "sum_1_over_bk2": 0.34904454,
+      "sum_log2_over_bk2": 4.03994469,
+      "sum_log6_over_bk2": 1676.16500709,
+      "unabsorbed_sum_d1_over_bk": 1.00179057
+    }
+  },
+  "uv_to_f186_descent_from_100": {
+    "beta_end": 2.92555396,
+    "beta_start": 100.0,
+    "beta_uv_floor": 2.87,
+    "cum_phi_err": 0.01930525600267019,
+    "expected_steps_1loop_only": 335,
+    "steps": 333
+  }
+}
