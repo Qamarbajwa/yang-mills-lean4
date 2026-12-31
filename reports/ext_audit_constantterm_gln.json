@@ -1,0 +1,529 @@
+{
+  "challenge_static_audit": {
+    "anchors": {
+      "Abc": 0,
+      "AbelianVariety": 43,
+      "AlgebraicGeometry.Scheme": 153,
+      "AnabelianReciprocity": 137,
+      "ArthurParameters": 18,
+      "BirchSwinnertonDyer": 0,
+      "DirichletCharacter": 38,
+      "EllipticCurve": 0,
+      "GaussianFoundations": 551,
+      "GrothendieckKatz": 16,
+      "Hodge": 10,
+      "IsProper": 21,
+      "LSeries": 5,
+      "Langlands": 60,
+      "NumberField": 1371,
+      "PCurvature": 0,
+      "PadicAlgCl": 874,
+      "RiemannHypothesis": 3,
+      "SectionConjecture": 2,
+      "Sha": 0,
+      "SmoothOfRelativeDimension": 16,
+      "WeierstrassCurve": 1,
+      "YangMills": 0,
+      "_root_.RiemannHypothesis": 1,
+      "riemannZeta": 0
+    },
+    "counts": {
+      "abbrev_decl": 373,
+      "admit": 0,
+      "axiom": 0,
+      "class_decl": 44,
+      "def_decl": 3352,
+      "elab": 1,
+      "extern": 0,
+      "implemented_by": 0,
+      "inductive_decl": 6,
+      "instance_decl": 292,
+      "macro": 1,
+      "new_file": 643,
+      "opaque": 0,
+      "open_private": 2,
+      "partial_def": 0,
+      "prop_def_or_abbrev": 1768,
+      "set_option_autoImplicit_true": 115,
+      "set_option_linter_false": 1,
+      "set_option_maxHeartbeats": 3,
+      "sorry": 516,
+      "structure_decl": 686,
+      "theorem_decl": 329,
+      "unsafe": 0
+    },
+    "custom_elab": [
+      {
+        "line": 14,
+        "text": "elab \"new_file\" m:(ppSpace ident)? : command => do"
+      }
+    ],
+    "open_private": [
+      {
+        "line": 11,
+        "text": "open private Match.matcherExt from Lean.Meta.Match.Match"
+      },
+      {
+        "line": 12,
+        "text": "open private sparseCasesOnCacheExt from Lean.Meta.Constructions.SparseCasesOn"
+      }
+    ],
+    "results_theorems": [
+      {
+        "line": 37621,
+        "name": "Results.words"
+      },
+      {
+        "line": 37627,
+        "name": "Results.cusp_forms_are_covers"
+      },
+      {
+        "line": 37630,
+        "name": "Results.ramanujan_selberg"
+      },
+      {
+        "line": 37634,
+        "name": "Results.riemann_hypothesis_standard_and_pairs"
+      },
+      {
+        "line": 37639,
+        "name": "Results.base_change_induction_strong_artin"
+      },
+      {
+        "line": 37643,
+        "name": "Results.purity_and_riemann_hypothesis"
+      },
+      {
+        "line": 37647,
+        "name": "Results.eigenvalue_one_quarter_implies_artin"
+      },
+      {
+        "line": 37650,
+        "name": "Results.cusp_forms_equiv_irreducible_representations"
+      },
+      {
+        "line": 37658,
+        "name": "Results.functoriality_all_representations"
+      },
+      {
+        "line": 37661,
+        "name": "Results.galois_to_automorphic"
+      },
+      {
+        "line": 37664,
+        "name": "Results.riemann_hypothesis_automorphic_and_sato_tate"
+      },
+      {
+        "line": 37672,
+        "name": "Results.automorphic_to_galois"
+      },
+      {
+        "line": 37677,
+        "name": "Results.arithmetic_representations_de_rham"
+      },
+      {
+        "line": 37681,
+        "name": "Results.weight_monodromy_theorem"
+      },
+      {
+        "line": 37684,
+        "name": "Results.artin_type_implies_artin"
+      },
+      {
+        "line": 37686,
+        "name": "Results.weights_zero_one_iff_abelian_varieties"
+      },
+      {
+        "line": 37692,
+        "name": "Results.hasse_weil_smooth_proper"
+      },
+      {
+        "line": 37699,
+        "name": "Results.section_conjecture_theorem"
+      },
+      {
+        "line": 37725,
+        "name": "Results.p_curvature_theorem"
+      },
+      {
+        "line": 37730,
+        "name": "Results.ramanujan"
+      },
+      {
+        "line": 37732,
+        "name": "Results.riemannForMotives"
+      },
+      {
+        "line": 37734,
+        "name": "Results.automorphyOfMotives"
+      },
+      {
+        "line": 37736,
+        "name": "Results.grandRiemann"
+      },
+      {
+        "line": 37738,
+        "name": "Results.eigenvalueOneQuarter"
+      },
+      {
+        "line": 37753,
+        "name": "Results.points_are_zeros_definition"
+      },
+      {
+        "line": 37755,
+        "name": "Results.shtukas_definition"
+      },
+      {
+        "line": 37757,
+        "name": "Results.periodRings"
+      },
+      {
+        "line": 37770,
+        "name": "Results.arthurForm"
+      },
+      {
+        "line": 37775,
+        "name": "Results.genericTempered"
+      }
+    ],
+    "sorry_before_results": 487,
+    "sorry_in_results": 29,
+    "trivial_prop_defs": 0
+  },
+  "comparator_audit": {
+    "challenge_module": "Challenge",
+    "enable_nanoda": false,
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "results_headline_count": 29,
+    "results_matching_substring_count": 29,
+    "solution_module": "Results.All",
+    "theorem_names_count": 3858
+  },
+  "core_autocrlf": "true",
+  "cross_project_crosswalk": {
+    "P01_Hodge": {
+      "class": "FORMAL-EXTERNAL-UNAUDITED",
+      "local_lock": "STRICTLY OPEN",
+      "note": "Partial thematic overlap via PadicHodgeTheory (160 files), Motives (1,235), PCurvature (659), weight_monodromy_theorem; general rational (p,p) Hodge Conjecture remains OPEN."
+    },
+    "P02_Yang_Mills": {
+      "class": "NO-OVERLAP / ANALOGY-ONLY",
+      "local_lock": "WitnessBoundSUN3Tier2HorizonLock true false false",
+      "note": "0 hits for YangMills/SU(3)/MassGap. GaussianModel tensor-subobject packing & GatesAndCharges are strictly ANALOGY-ONLY."
+    },
+    "P03_Riemann": {
+      "class": "FORMAL-EXTERNAL-UNAUDITED",
+      "local_lock": "LOCAL OPEN (L181/L182)",
+      "note": "Targets verbatim _root_.RiemannHypothesis via GaussianFoundations.Main.riemann -> Join.weilBound Q -> Theta.weilBound plus separate GL(n) GrandRiemann path. Distinct from Nov 2026 Alpoge-Claude tarball."
+    },
+    "P04_Navier_Stokes": {
+      "class": "NO-OVERLAP",
+      "local_lock": "STRICTLY OPEN",
+      "note": "0 hits for NavierStokes/Euler/fluid PDEs."
+    },
+    "P05_BSD": {
+      "class": "FORMAL-EXTERNAL-UNAUDITED (PARTIAL-L-FUNCTION)",
+      "local_lock": "LOCAL OPEN (rank>=2 & Sha)",
+      "note": "hasse_weil_smooth_proper + automorphyOfMotives + grandRiemann cover smooth PROJECTIVE variety L-functions (incl. elliptic curves). Full BSD rank>=2 & #Sha(E/Q)<inf remain strictly OPEN (0 hits on Birch/BSD/Sha)."
+    },
+    "P06_UDC": {
+      "class": "ANALOGY-ONLY",
+      "local_lock": "OPEN RESEARCH",
+      "note": "PlanarCrossing/SortingNetworks/Packing inside GaussianModel/Foundations/ is purely conceptual analogy only; zero formal incidence-graph overlap."
+    }
+  },
+  "definition_fidelity_flags": [
+    {
+      "note": "Verbatim Mathlib statement (1 hit, Challenge.lean:37634) proved via GaussianFoundations.Main.riemann := (Join.weilBound Q).zeta.",
+      "symbol": "_root_.RiemannHypothesis",
+      "verdict": "CLEAN-STANDARD"
+    },
+    {
+      "note": "Smooth, Gamma0 N automorphic with chi, bounded, cuspidal, exact -(z.im)^2 * Delta f = f / 4, standard Hecke operator maassHecke, IsAlgebraic Q (a n).",
+      "symbol": "Quarter.IsMaassForm / EigenvaluesAreAlgebraic",
+      "verdict": "CLEAN-STANDARD"
+    },
+    {
+      "note": "Requires closed immersion into Proj (MvPolynomial.homogeneousSubmodule (Fin (n+1)) R) \u2014 smooth PROJECTIVE varieties, narrower than general smooth proper schemes.",
+      "symbol": "ReciprocityAllWeights.EtaleCohomologyOfVarieties.IsVariety",
+      "verdict": "FLAG-NARROWER-DOMAIN"
+    },
+    {
+      "note": "Only 1 hit (Challenge.lean:18729): hardcoded congruent-number curve y^2 = x^3 - x. Zero hits for EllipticCurve, Birch/BSD, Sha/TateShaf.",
+      "symbol": "WeierstrassCurve",
+      "verdict": "FLAG-SINGLE-CURVE"
+    },
+    {
+      "note": "5,183 + 939 internal files imported by AbelianVarieties/AnabelianGeometry, zero standalone Abc headline theorem in Challenge.lean.",
+      "symbol": "AbcConjecture/ & ZilberPink/",
+      "verdict": "FLAG-NOT-IN-CHALLENGE"
+    },
+    {
+      "note": "comparator.json sets enable_nanoda = False (single-kernel in config). Reported note: MIT's isolated audit ran nanoda separately on the export and passed it; still NOT locally replayed on this machine.",
+      "symbol": "comparator.json enable_nanoda",
+      "verdict": "FLAG-CONFIG-NOTE"
+    },
+    {
+      "note": "GaussianModel/FiniteCovers/Algebraicity/TameNumbers/OrderedField.lean:141 (opaque numbers : I.Numbers) and Noise/LocalReductions.lean:257 (opaque Ground.reduced). Sound if Nonempty, hides body for compile speed.",
+      "symbol": "opaque (2 repo files)",
+      "verdict": "FLAG-OPACITY-BODY-HIDDEN"
+    },
+    {
+      "note": "643 calls reset auxLemmasExt, Match.matcherExt, and sparseCasesOnCacheExt between concatenated sections; no axiom injection.",
+      "symbol": "elab \"new_file\" (Challenge.lean:14-18)",
+      "verdict": "FLAG-META-BENIGN"
+    },
+    {
+      "note": "Stripped instance/helper proof bodies replaced in Results.All under comparator; 29 headline Results.* sorrys.",
+      "symbol": "Challenge.lean 487 pre-Results sorrys",
+      "verdict": "EXPECTED-CHALLENGE-SPEC"
+    },
+    {
+      "note": "lake build deliberately NOT run on 129,496 files / 18.16M lines; unverified locally pending external nanoda / lean4checker replay.",
+      "symbol": "Local Compilation Status",
+      "verdict": "FORMAL-EXTERNAL-UNAUDITED"
+    }
+  ],
+  "generated_utc": "2026-12-31T15:25:23.321820+00:00",
+  "git_head": "9924a353b78b2920c20fdf585ae0e302d6206451",
+  "hashes": {
+    "Challenge.lean": {
+      "lf_bytes": 1927468,
+      "lines": 37779,
+      "mit_prefix_match": true,
+      "raw_crlf_bytes": 1965247,
+      "sha256_lf_git_blob": "7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d",
+      "sha256_raw_crlf": "1d692827e28982d295e28f8ed0dcea3244c16f9a2957070d1ebfb65175b6050f"
+    },
+    "comparator.json": {
+      "lf_bytes": 227659,
+      "lines": 3870,
+      "mit_prefix_match": true,
+      "raw_crlf_bytes": 231529,
+      "sha256_lf_git_blob": "ed38cb3f4b485b1110c11b77529d609d00f75b31283bc1e75ced2452e8e7b18e",
+      "sha256_raw_crlf": "a71a5785dee873a6bf7a30e02201a46cf609e32b2397adf4c1503b6bd75f86c1"
+    }
+  },
+  "lake_build_executed": false,
+  "lean_imports_into_owned_repos": 0,
+  "local_quarantine_path": "external_math/constantterm_gln",
+  "raw_scan_ref": "reports/ext_audit_constantterm_gln_scan.json",
+  "raw_scan_sha256": "6b64418aa8faad59429376e4651424ddf71e9fc2a8ac72aba50a4258738ed4e6",
+  "repo_totals": {
+    "dir_bytes": 1253995591,
+    "dir_lean_files": 129496,
+    "dir_lines": 18164368,
+    "directories": {
+      "AbcConjecture": {
+        "bytes": 39773918,
+        "imports_top_dirs": {
+          "AbelianVarieties": 2,
+          "ForMathlib": 1,
+          "GaussianModel": 2
+        },
+        "lean_files": 5183,
+        "lines": 689004,
+        "trap_file_hits": {}
+      },
+      "AbelianVarieties": {
+        "bytes": 25807927,
+        "imports_top_dirs": {
+          "AbcConjecture": 97,
+          "ForMathlib": 6,
+          "ZilberPink": 75
+        },
+        "lean_files": 2470,
+        "lines": 380710,
+        "trap_file_hits": {}
+      },
+      "AlgebraicGeometry": {
+        "bytes": 77528191,
+        "imports_top_dirs": {
+          "ForMathlib": 98
+        },
+        "lean_files": 2747,
+        "lines": 1018298,
+        "trap_file_hits": {}
+      },
+      "AnabelianGeometry": {
+        "bytes": 286913251,
+        "imports_top_dirs": {
+          "AbcConjecture": 19,
+          "AbelianVarieties": 160,
+          "AlgebraicGeometry": 51,
+          "ForMathlib": 1110,
+          "Functoriality": 1,
+          "Motives": 14,
+          "Results": 47,
+          "ZilberPink": 13
+        },
+        "lean_files": 42847,
+        "lines": 4203762,
+        "trap_file_hits": {}
+      },
+      "ArtinConjecture": {
+        "bytes": 192862419,
+        "imports_top_dirs": {
+          "AlgebraicGeometry": 28,
+          "ForMathlib": 1020,
+          "Functoriality": 2369,
+          "Reciprocity": 616
+        },
+        "lean_files": 24666,
+        "lines": 2794446,
+        "trap_file_hits": {}
+      },
+      "AutomorphicForms": {
+        "bytes": 48002438,
+        "imports_top_dirs": {
+          "ForMathlib": 4,
+          "Functoriality": 7,
+          "GaussianModel": 374,
+          "Reciprocity": 14
+        },
+        "lean_files": 7839,
+        "lines": 666753,
+        "trap_file_hits": {}
+      },
+      "ForMathlib": {
+        "bytes": 5990477,
+        "imports_top_dirs": {},
+        "lean_files": 767,
+        "lines": 104878,
+        "trap_file_hits": {}
+      },
+      "Functoriality": {
+        "bytes": 172458008,
+        "imports_top_dirs": {
+          "AlgebraicGeometry": 592,
+          "ArtinConjecture": 2,
+          "AutomorphicForms": 1,
+          "ForMathlib": 418,
+          "Reciprocity": 80
+        },
+        "lean_files": 6318,
+        "lines": 2548482,
+        "trap_file_hits": {}
+      },
+      "GaussianModel": {
+        "bytes": 256730226,
+        "imports_top_dirs": {
+          "AbcConjecture": 1,
+          "AutomorphicForms": 4,
+          "ForMathlib": 306,
+          "Functoriality": 3,
+          "Reciprocity": 26,
+          "Results": 7
+        },
+        "lean_files": 26908,
+        "lines": 3434429,
+        "trap_file_hits": {
+          "opaque": 2
+        }
+      },
+      "Motives": {
+        "bytes": 11291925,
+        "imports_top_dirs": {
+          "AbcConjecture": 2,
+          "AbelianVarieties": 3,
+          "AlgebraicGeometry": 240,
+          "ArtinConjecture": 1,
+          "ForMathlib": 7,
+          "Functoriality": 2,
+          "GaussianModel": 99,
+          "Reciprocity": 6,
+          "Results": 202,
+          "ZilberPink": 9
+        },
+        "lean_files": 1235,
+        "lines": 175871,
+        "trap_file_hits": {}
+      },
+      "PCurvature": {
+        "bytes": 4502484,
+        "imports_top_dirs": {
+          "GaussianModel": 52
+        },
+        "lean_files": 659,
+        "lines": 71056,
+        "trap_file_hits": {}
+      },
+      "PadicHodgeTheory": {
+        "bytes": 2104521,
+        "imports_top_dirs": {
+          "ForMathlib": 7,
+          "Reciprocity": 18
+        },
+        "lean_files": 160,
+        "lines": 35241,
+        "trap_file_hits": {}
+      },
+      "Reciprocity": {
+        "bytes": 106111790,
+        "imports_top_dirs": {
+          "AbcConjecture": 2,
+          "AbelianVarieties": 8,
+          "AlgebraicGeometry": 52,
+          "ArtinConjecture": 6,
+          "AutomorphicForms": 49,
+          "ForMathlib": 357,
+          "Functoriality": 4906,
+          "GaussianModel": 55,
+          "Motives": 5,
+          "PadicHodgeTheory": 35,
+          "Results": 7
+        },
+        "lean_files": 5016,
+        "lines": 1675239,
+        "trap_file_hits": {}
+      },
+      "Results": {
+        "bytes": 13454918,
+        "imports_top_dirs": {
+          "AlgebraicGeometry": 126,
+          "AnabelianGeometry": 59,
+          "AutomorphicForms": 103,
+          "ForMathlib": 2,
+          "Functoriality": 331,
+          "GaussianModel": 90,
+          "Motives": 14,
+          "PCurvature": 8,
+          "PadicHodgeTheory": 6,
+          "Reciprocity": 444
+        },
+        "lean_files": 1742,
+        "lines": 194511,
+        "trap_file_hits": {}
+      },
+      "ZilberPink": {
+        "bytes": 10463098,
+        "imports_top_dirs": {
+          "AbcConjecture": 22,
+          "AbelianVarieties": 85
+        },
+        "lean_files": 939,
+        "lines": 171688,
+        "trap_file_hits": {}
+      }
+    },
+    "total_lean_files_incl_challenge": 129497,
+    "trap_file_hits_total": {
+      "opaque": 2
+    },
+    "trap_file_samples": {
+      "opaque": [
+        "GaussianModel/FiniteCovers/Algebraicity/TameNumbers/OrderedField.lean",
+        "GaussianModel/FiniteCovers/Algebraicity/Noise/LocalReductions.lean"
+      ]
+    }
+  },
+  "schema": "ext_audit_constantterm_gln_v1",
+  "sha256_audit": "a7603dabac29c2b774aa0a2b1e651c43139e5204814f3ef2c150bf06a121efc1",
+  "source_repo": "https://github.com/constantterm/gln.git",
+  "status": "FORMAL-EXTERNAL-UNAUDITED",
+  "vendor_leaks": 0
+}
