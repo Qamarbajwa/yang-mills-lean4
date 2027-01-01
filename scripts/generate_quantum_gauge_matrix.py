@@ -137,6 +137,11 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
     p714 = probes.get("probe_714") or {}
     p715 = probes.get("probe_715") or {}
     p716 = probes.get("probe_716") or {}
+    p717 = probes.get("probe_717") or {}
+    p717_sha = (p717.get("sha256_payload") or "")[:12] or "933240793536"
+    p717_ent = (p717.get("fuss_catalan_entropy") or {}).get("binomial_base_24e", 65.2388)
+    p717_kl = (p717.get("fuss_catalan_entropy") or {}).get("klarner_base_24_24_over_23_23", 63.8748)
+    p717_z1 = (p717.get("kp_25_neighbor_radius") or {}).get("z1_crit_exact", 2.1688e-4)
     p716_sha = (p716.get("sha256_payload") or "")[:12] or "0ba733c0cda5"
     p716_uv = (p716.get("cayley_kp_radius") or {}).get("uv_beta_bk_thresholds") or {}
     b_bk_c3_m1 = p716_uv.get("mu=1.0_c_lam=3 (C4)_p=0.5", 248)
@@ -213,10 +218,10 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
             "layer": "L07",
             "name": "Large-Field Polymer Decoupling",
             "physical_meaning": "Preventing rare large-field spikes (`W_large`) from corrupting the small-field effective action via a convergent Kotecký–Preiss polymer gas.",
-            "sealed": "`F170`, `F180`, `F188`: exact `effWeightD4 = effWeightSmallD4 + effWeightLargeD4`, single-triangle tail `exp(-β δ² / 18)`, factorized conditional tail.",
-            "missing_math": "Connected-component polymer activity bound `abs(z(γ)) ≤ e^{-c β δ² abs(γ)}` and KP Banach norm contraction on `D₄` **with** continuous small/large-field boundary coupling (non-factorized).",
-            "next_target": "Formalize connected `D₄` large-field cluster entropy (`≤ K_D4^{abs(γ)}`) + Balaban `W_large` / `W_small` ratio bound (`F194`).",
-            "status": "OPEN · TIER 2",
+            "sealed": f"`F170`, `F180`, `F188`, `F194`: exact `effWeightD4 = effWeightSmallD4 + effWeightLargeD4`, `C(24k,k) ≤ (24e)^k` (`{p717_ent:.2f}` vs. Klarner `{p717_kl:.2f}`), `25`-neighbor KP `z₁ ≤ 1/(624e²) ≈ {p717_z1:.3e}`, exact `∏(χ_s+χ_l)=1` partition & `effWeightD4` volume-free ratio bridge (`Probe 717`: `{p717_sha}`).",
+            "missing_math": "Deriving the non-factorized multi-block polymer factorization `effWeightD4 / effWeightSmallD4 = Z_poly` and Ursell bound directly from the raw non-Abelian `SU(3)` Haar integral on `effWeightD4` across `(23/100, β_L07]`.",
+            "next_target": "Non-factorized `SU(3)` multi-block polymer decoupling + `L04` uniform `A(V) ≥ c₀ I` (`F195`).",
+            "status": "PARTIAL (RATIO BRIDGE SEALED)",
         },
         {
             "layer": "L08",
@@ -259,8 +264,8 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
 
 def build_leverage_ranking() -> list[dict[str, str]]:
     return [
-        {"rank": "1", "target": "L07 — Connected `D₄` Large-Field Polymer Entropy + `W_large` / `W_small` Ratio (`F194`)", "why": "Closes the non-factorized large-field tail (`effWeightLargeD4`) needed to make `F188`–`F193` unconditional in `L` and `V`."},
-        {"rank": "2", "target": "L04 — Gauge-Fixed Hessian `A(V) ≥ c₀ I` Uniform in `(L, V, k)`", "why": "Feeds both `L05` (uniform `μ²` in `F190`/`F193` resolvent & `β_BK`) and `L08` (Balaban inductive hypothesis) directly."},
+        {"rank": "1", "target": "L04 — Gauge-Fixed Hessian `A(V) ≥ c₀ I` Uniform in `(L, V, k)` (`F195`)", "why": "Feeds both `L05` (uniform `μ²` in `F190`/`F193` resolvent & `β_BK`) and `L08` (Balaban inductive hypothesis) directly."},
+        {"rank": "2", "target": "L07 — Raw Non-Abelian `SU(3)` Multi-Block `W_full/W_small = Z_poly` Derivation", "why": "Upgrades `F194`'s sealed entropy + KP radius + ratio bridge into an unconditional Haar-integral polymer factorization."},
         {"rank": "3", "target": "L05 — Raw Non-Abelian `SU(3)` Small-Field BKF Envelope Derivation", "why": "Upgrades `F193`'s discharged tree-graph envelope from conditional BKF hypothesis to raw `SU(3)` Gaussian-IBP theorem across `β > β_BK`."},
         {"rank": "4", "target": "L06 — Explicit `D₄` Lattice 2-Loop `Δ₁` Perturbative Matching Probe", "why": "Connects the exact continuum `18 b₁ ln 2` in `F191`–`F192` to the actual `D₄` triangle-action Feynman diagrams (zero scheme mismatch)."},
         {"rank": "5", "target": "L02 — Higher-Order Multi-Link `SU(3)` IR Expansion (past `β = 0.23`)", "why": "Shrinks the `(0.23, β_UV]` crossover from the IR side without repeating `Probe 711`'s refuted naive KP norm."},
@@ -300,7 +305,7 @@ def render_md(data: dict[str, Any]) -> str:
         '    L01 --> L04["L04: 1-Scale Linear/Quad UV [SEALED 1-SCALE]"]',
         '    L04 --> L05["L05: Nonlinear Bending & BKF [F187-190, F193]"]',
         '    L05 --> L06["L06: 2-Loop Clock 51/121 & Tail [F191-192]"]',
-        '    L03 --> L07["L07: Large-Field Polymer Gas [OPEN]"]',
+        '    L03 --> L07["L07: Large-Field Polymer Gas [F194 PARTIAL]"]',
         '    L05 --> L08["L08: Multiscale Induction k->inf [OPEN]"]',
         '    L06 --> L08',
         '    L07 --> L08',
@@ -343,7 +348,7 @@ def render_md(data: dict[str, Any]) -> str:
         f"- **This Matrix JSON:** `reports/quantum_gauge_gap_matrix.json`",
         f"- **VerifyNoTraps Ledger:** `reports/verify_no_traps_latest.json` (`{vnt['total_theorems']}` theorems, `0 sorryAx/custom axioms`)",
         f"- **Latest Action-Bridge Audit:** `{aud['file']}` (`hygiene_bad={aud['hygiene_bad']}/{aud['core_files']}`)",
-        "- **Quarantined Probes:** `Probe 710` / `711` (IR KP ceiling), `Probe 713` (resolvent locality), `Probe 714` / `715` (`2`-loop `51/121` + `K=91` + `50k` log-power sums), `Probe 716` (BKF ultrametric PSD, `n=2..4` exact cumulants, volume-free `m=3` chain/star diffs, Cayley–KP `β_BK`).",
+        "- **Quarantined Probes:** `Probe 710` / `711` (IR KP ceiling), `Probe 713` (resolvent locality), `Probe 714` / `715` (`2`-loop `51/121` + `K=91` + `50k` log-power sums), `Probe 716` (BKF ultrametric PSD, `n=2..4` cumulants, `β_BK`), `Probe 717` (`D₄` Fuss–Catalan `24e` entropy, `25`-neighbor KP `1/(624e²)`, `W_full/W_small` ratio locality).",
         "",
     ])
     return "\n".join(lines)
@@ -383,6 +388,7 @@ def main() -> int:
         "probe_714": load_probe(repo, "probe_714_d4_two_loop_rg_51_121_and_log_series.json"),
         "probe_715": load_probe(repo, "probe_715_d4_two_loop_rg_51_121_and_log_summability.json"),
         "probe_716": load_probe(repo, "probe_716_d4_brydges_kennedy_tree_graph_cluster.json"),
+        "probe_717": load_probe(repo, "probe_717_d4_large_field_polymer_entropy_kp.json"),
     }
 
     data: dict[str, Any] = {

@@ -1,17 +1,17 @@
 {
   "audit": {
-    "all_files": 222,
-    "check_1a_plus": 91,
+    "all_files": 223,
+    "check_1a_plus": 92,
     "check_3a_nc": 11,
-    "core_files": 214,
-    "file": "action_bridge_audit_222.json",
+    "core_files": 215,
+    "file": "action_bridge_audit_223.json",
     "hygiene_bad": 0,
-    "strict_1a_v1": 49,
-    "strict_1a_v2": 50,
-    "sub_result_positive": 123
+    "strict_1a_v1": 50,
+    "strict_1a_v2": 51,
+    "sub_result_positive": 124
   },
-  "generated_utc": "2027-01-01T02:12:30.478343+00:00",
-  "git_head": "ed3feb1",
+  "generated_utc": "2027-01-01T03:25:29.062717+00:00",
+  "git_head": "75ceb42",
   "horizon_lock": {
     "b1_flag1a_bound": true,
     "b2_locked_false": true,
@@ -34,7 +34,7 @@
       "name": "IR Strong Coupling",
       "next_target": "Higher-order joint unfrozen patch (`R=2` 3-link/tetrahedron `SU(3)` integration) or exact heat-kernel positivity.",
       "physical_meaning": "Unconditional uniform-in-L mass gap and exponential clustering when strong fluctuations kill long-range echoes.",
-      "sealed": "`F164` \u2192 `F174` \u2192 `F176` \u2192 `F185`: `\u03b2 \u2208 [0, 23/100]` (`+268%` from `0.0625`), `check_3a_nc = 11/214`. `Probe 710` (`8aff2914c2b1`): single-irrep KP `0.30/0.45`; `Probe 711` (`4567da67d34a`): multi-irrep CG foam NO-GO (`0.01\u20130.07`).",
+      "sealed": "`F164` \u2192 `F174` \u2192 `F176` \u2192 `F185`: `\u03b2 \u2208 [0, 23/100]` (`+268%` from `0.0625`), `check_3a_nc = 11/215`. `Probe 710` (`8aff2914c2b1`): single-irrep KP `0.30/0.45`; `Probe 711` (`4567da67d34a`): multi-irrep CG foam NO-GO (`0.01\u20130.07`).",
       "status": "SEALED \u2264 0.23 \u00b7 PARTIAL"
     },
     {
@@ -75,12 +75,12 @@
     },
     {
       "layer": "L07",
-      "missing_math": "Connected-component polymer activity bound `abs(z(\u03b3)) \u2264 e^{-c \u03b2 \u03b4\u00b2 abs(\u03b3)}` and KP Banach norm contraction on `D\u2084` **with** continuous small/large-field boundary coupling (non-factorized).",
+      "missing_math": "Deriving the non-factorized multi-block polymer factorization `effWeightD4 / effWeightSmallD4 = Z_poly` and Ursell bound directly from the raw non-Abelian `SU(3)` Haar integral on `effWeightD4` across `(23/100, \u03b2_L07]`.",
       "name": "Large-Field Polymer Decoupling",
-      "next_target": "Formalize connected `D\u2084` large-field cluster entropy (`\u2264 K_D4^{abs(\u03b3)}`) + Balaban `W_large` / `W_small` ratio bound (`F194`).",
+      "next_target": "Non-factorized `SU(3)` multi-block polymer decoupling + `L04` uniform `A(V) \u2265 c\u2080 I` (`F195`).",
       "physical_meaning": "Preventing rare large-field spikes (`W_large`) from corrupting the small-field effective action via a convergent Koteck\u00fd\u2013Preiss polymer gas.",
-      "sealed": "`F170`, `F180`, `F188`: exact `effWeightD4 = effWeightSmallD4 + effWeightLargeD4`, single-triangle tail `exp(-\u03b2 \u03b4\u00b2 / 18)`, factorized conditional tail.",
-      "status": "OPEN \u00b7 TIER 2"
+      "sealed": "`F170`, `F180`, `F188`, `F194`: exact `effWeightD4 = effWeightSmallD4 + effWeightLargeD4`, `C(24k,k) \u2264 (24e)^k` (`65.24` vs. Klarner `63.87`), `25`-neighbor KP `z\u2081 \u2264 1/(624e\u00b2) \u2248 2.169e-04`, exact `\u220f(\u03c7_s+\u03c7_l)=1` partition & `effWeightD4` volume-free ratio bridge (`Probe 717`: `933240793536`).",
+      "status": "PARTIAL (RATIO BRIDGE SEALED)"
     },
     {
       "layer": "L08",
@@ -122,13 +122,13 @@
   "next_leverage_ranking": [
     {
       "rank": "1",
-      "target": "L07 \u2014 Connected `D\u2084` Large-Field Polymer Entropy + `W_large` / `W_small` Ratio (`F194`)",
-      "why": "Closes the non-factorized large-field tail (`effWeightLargeD4`) needed to make `F188`\u2013`F193` unconditional in `L` and `V`."
+      "target": "L04 \u2014 Gauge-Fixed Hessian `A(V) \u2265 c\u2080 I` Uniform in `(L, V, k)` (`F195`)",
+      "why": "Feeds both `L05` (uniform `\u03bc\u00b2` in `F190`/`F193` resolvent & `\u03b2_BK`) and `L08` (Balaban inductive hypothesis) directly."
     },
     {
       "rank": "2",
-      "target": "L04 \u2014 Gauge-Fixed Hessian `A(V) \u2265 c\u2080 I` Uniform in `(L, V, k)`",
-      "why": "Feeds both `L05` (uniform `\u03bc\u00b2` in `F190`/`F193` resolvent & `\u03b2_BK`) and `L08` (Balaban inductive hypothesis) directly."
+      "target": "L07 \u2014 Raw Non-Abelian `SU(3)` Multi-Block `W_full/W_small = Z_poly` Derivation",
+      "why": "Upgrades `F194`'s sealed entropy + KP radius + ratio bridge into an unconditional Haar-integral polymer factorization."
     },
     {
       "rank": "3",
@@ -147,14 +147,14 @@
     }
   ],
   "schema": "quantum_gauge_gap_matrix_v1",
-  "sha256": "00da58889bfe99c238a1c4c24b07656c101cfa9eb43b27b3ff5a8557398952ee",
+  "sha256": "75d790cbfc657b750567afba2063e559cfdda47e1e7c3d109ca1992efda56d3a",
   "vendor_leaks": 0,
   "verify_no_traps": {
-    "tier_a": 1858,
+    "tier_a": 1863,
     "tier_a_bridge": 196,
-    "tier_a_core": 1662,
+    "tier_a_core": 1667,
     "tier_b": 726,
     "tier_c": 5716,
-    "total_theorems": 8300
+    "total_theorems": 8305
   }
 }
