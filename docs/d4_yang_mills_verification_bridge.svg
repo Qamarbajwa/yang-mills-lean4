@@ -143,7 +143,7 @@
 
   <!-- Title Block -->
   <text x="840" y="57" text-anchor="middle" class="t-title">4D SU(3) D&#x2084; YANG&#x2013;MILLS MASS GAP VERIFICATION BRIDGE</text>
-  <text x="840" y="78" text-anchor="middle" class="t-sub">Deterministic Pure-Vector Blueprint from ACTIVE_PHYSICS_MATH_MATRIX.json  &#x00b7;  HEAD 394f38d (release/v1.10.0-ym176)  &#x00b7;  F164 → F174 → F176 → F185  &#x00b7;  Tier 2 STRICTLY OPEN</text>
+  <text x="840" y="78" text-anchor="middle" class="t-sub">Deterministic Pure-Vector Blueprint from ACTIVE_PHYSICS_MATH_MATRIX.json  &#x00b7;  HEAD 191a2dd (release/v1.10.0-ym176)  &#x00b7;  F164 → F174 → F176 → F185  &#x00b7;  Tier 2 STRICTLY OPEN</text>
 
   <!-- Horizon Lock Pill -->
   <rect x="548" y="90" width="584" height="24" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
@@ -560,7 +560,7 @@
   <text x="699" y="518.5" text-anchor="middle" class="t-badge" fill="#6d28d9">OPEN (b2=false): (23/100, β_UV] · Hyp. 4.1</text>
 
   <rect x="1002" y="505.0" width="260" height="20" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.1"/>
-  <text x="1132" y="518.5" text-anchor="middle" class="t-badge" fill="#1d4ed8">F175&#x2013;F197 &#x00b7; 1-SCALE TOOLS</text>
+  <text x="1132" y="518.5" text-anchor="middle" class="t-badge" fill="#1d4ed8">F175&#x2013;F198 &#x00b7; 1-SCALE TOOLS</text>
 
   <rect x="1330" y="505.0" width="160" height="20" rx="4" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.1"/>
   <text x="1410" y="518.5" text-anchor="middle" class="t-badge" fill="#6d28d9">OPEN: a&#x2192;0 | b3=false</text>
@@ -574,7 +574,7 @@
     <text x="72" y="190" class="t-mono" fill="#0f172a">Chain: F164 → F174 → F176 → F185</text>
     <text x="72" y="206" class="t-mono" fill="#0f766e" font-weight="700">F185: 2-link V₂=23/100 (0.2300)</text>
     <text x="72" y="222" class="t-body">0 RNG, 0 numeric quadrature, unaligned staples S&#x2081;, S&#x2082;</text>
-    <text x="72" y="237" class="t-mono" fill="#0f172a">check_3a_nc = 11/218  |  hygiene_bad = 0</text>
+    <text x="72" y="237" class="t-mono" fill="#0f172a">check_3a_nc = 11/219  |  hygiene_bad = 0</text>
   </g>
 
   <g class="span-card" data-card="gap" filter="url(#cardShadow)">
@@ -584,7 +584,7 @@
     <text x="596" y="170.5" class="t-card-h" fill="#6d28d9">S09: Target_FLAG2 / Hypothesis 4.1</text>
     <text x="504" y="190" class="t-body">Unproven crossover window (23/100, &#x03B2;_UV] (b2 = false).</text>
     <text x="504" y="206" class="t-body">2.87 is F186 discrete &#x2124;&#x2083; Peierls only &#x2014; NOT PSU(3) UV closure.</text>
-    <text x="504" y="222" class="t-body">Needs uniform-in-(L, V, k) curved-Haar BKF &amp; signed Mayer bulk cancel.</text>
+    <text x="504" y="222" class="t-body">Needs uniform-in-(L, V, k) curved-Haar BKF &amp; z_V(&#x03B3;) from Haar.</text>
     <text x="504" y="237" class="t-mono" fill="#6d28d9" font-weight="700">0 unconditional uniform proofs inside (23/100, &#x03B2;_UV]</text>
   </g>
 
@@ -592,11 +592,11 @@
     <rect x="996" y="149" width="298" height="96" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
     <rect x="1008" y="158" width="76" height="17" rx="4" fill="#1d4ed8"/>
     <text x="1046" y="170" text-anchor="middle" class="t-badge" fill="#fff">SEALED S04</text>
-    <text x="1092" y="170.5" class="t-card-h" fill="#1d4ed8">Scale-2 RG, Screening &amp; F197</text>
+    <text x="1092" y="170.5" class="t-card-h" fill="#1d4ed8">Scale-2 RG, Duhamel &amp; F198</text>
     <text x="1008" y="190" class="t-mono" fill="#0f172a">F175&#x2013;185: Schur, CT e^-12&#x03B2;, m_v, s=1</text>
     <text x="1008" y="206" class="t-mono" fill="#0f172a">F186: 2.87 (&#x2124;&#x2083; disc.) | F191&#x2013;92: 51/121</text>
-    <text x="1008" y="222" class="t-body">F193&#x2013;96: BKF, 24e, c&#x2080;/2 floor, Jensen D=25</text>
-    <text x="1008" y="237" class="t-mono" fill="#1d4ed8" font-weight="700">F197: 3&#x1D50; Duhamel, 9^(n-1) hub, quartic</text>
+    <text x="1008" y="222" class="t-body">F193&#x2013;97: BKF, c&#x2080;/2, D=25, 9^(n-1) hub</text>
+    <text x="1008" y="237" class="t-mono" fill="#1d4ed8" font-weight="700">F198: signed FTC, z&#x2081;=1.97e-4</text>
   </g>
 
   <g class="span-card" data-card="cont" filter="url(#cardShadow)">
@@ -683,10 +683,10 @@
   <rect x="46" y="846" width="1588" height="76" rx="8" fill="#0f172a"/>
   <rect x="1136" y="852" width="490" height="64" rx="6" fill="#f8fafc"/>
   <text x="68" y="871" class="t-mono" fill="#34d399" font-weight="700">VERIFY_NO_TRAPS v2.1:</text>
-  <text x="278" y="871" class="t-mono" fill="#f8fafc">8,320 theorems | Tier A: 1,878 (1,682 Core / 196 Bridge) | B: 726 | C: 5,716 | 0 sorryAx</text>
+  <text x="278" y="871" class="t-mono" fill="#f8fafc">8,332 theorems | Tier A: 1,883 (1,687 Core / 196 Bridge) | B: 727 | C: 5,722 | 0 sorryAx</text>
   <text x="68" y="891" class="t-mono" fill="#38bdf8" font-weight="700">ACTION-BRIDGE AUDIT:</text>
-  <text x="278" y="891" class="t-mono" fill="#f8fafc">218 core (226 incl. 8 Bridge01-08) | SUB_POS=127 | 1a_v1=53 | 1a_v2=54 | 1a+=95 | 3a_nc=11 | bad=0</text>
-  <text x="68" y="910" class="t-mono" fill="#cbd5e1">UTC: 2027-01-01 04:52:44 UTC  |  Source: ACTIVE_PHYSICS_MATH_MATRIX.json  |  Author: Qamar Munawer (ai is being used as a tool.)</text>
+  <text x="278" y="891" class="t-mono" fill="#f8fafc">219 core (227 incl. 8 Bridge01-08) | SUB_POS=128 | 1a_v1=54 | 1a_v2=55 | 1a+=96 | 3a_nc=11 | bad=0</text>
+  <text x="68" y="910" class="t-mono" fill="#cbd5e1">UTC: 2027-01-01 05:52:43 UTC  |  Source: ACTIVE_PHYSICS_MATH_MATRIX.json  |  Author: Qamar Munawer (ai is being used as a tool.)</text>
   <!-- Mini Vector Geometry Legend (Bottom Right) -->
   <g transform="translate(1152, 856)">
     <g transform="translate(0, 0)">
