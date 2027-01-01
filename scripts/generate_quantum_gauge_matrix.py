@@ -139,6 +139,10 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
     p716 = probes.get("probe_716") or {}
     p717 = probes.get("probe_717") or {}
     p718 = probes.get("probe_718") or {}
+    p719 = probes.get("probe_719") or {}
+    p719_sha = (p719.get("sha256_payload") or "")[:12] or "b2b8c1d589db"
+    p719_D = ((p719.get("d4_block_incidence_L8_to_Lc4") or {}).get("coset_16_exact") or {}).get("D_block_max", 25)
+    p719_kp = ((p719.get("d4_block_incidence_L8_to_Lc4") or {}).get("coset_16_exact") or {}).get("kp_z1_crit_at_D_block", 2.082e-4)
     p718_sha = (p718.get("sha256_payload") or "")[:12] or "baf81a614bf7"
     p718_x3 = p718.get("x3_d4_isotropy") or {}
     p718_x5 = p718.get("x5_su3_crossover") or {}
@@ -225,10 +229,10 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
             "layer": "L07",
             "name": "Large-Field Polymer Decoupling",
             "physical_meaning": "Preventing rare large-field spikes (`W_large`) from corrupting the small-field effective action via a convergent Kotecký–Preiss polymer gas.",
-            "sealed": f"`F170`, `F180`, `F188`, `F194`: exact `effWeightD4 = effWeightSmallD4 + effWeightLargeD4`, `C(24k,k) ≤ (24e)^k` (`{p717_ent:.2f}` vs. Klarner `{p717_kl:.2f}`), `25`-neighbor KP `z₁ ≤ 1/(624e²) ≈ {p717_z1:.3e}`, exact `∏(χ_s+χ_l)=1` partition & `effWeightD4` volume-free ratio bridge (`Probe 717`: `{p717_sha}`).",
-            "missing_math": "Deriving the non-factorized multi-block polymer factorization `effWeightD4 / effWeightSmallD4 = Z_poly` and Ursell bound directly from the raw non-Abelian `SU(3)` Haar integral on `effWeightD4` across `(23/100, β_L07]`.",
-            "next_target": "Non-factorized `SU(3)` multi-block polymer decoupling + `L04` uniform `A(V) ≥ c₀ I` (`F195`).",
-            "status": "PARTIAL (RATIO BRIDGE SEALED)",
+            "sealed": f"`F170`, `F180`, `F188`, `F194`, `F196`: `C(24k,k) ≤ (24e)^k`, `25`-nbhd KP `z₁ ≤ 1/(624e²)`, `∏(χ_s+χ_l)=1`, `0 ≤ 1 - sunChar 3 U`, Jensen seam decoupling (`exp(-β E_seam) ≤ ∫ e^{{-β S_seam}}`), exact `Z_s(Xᶜ)` cancellation, `β_F196` KP crossing (`p > 1/2`), and `effWeightD4/effWeightSmallD4 ≤ ∑ z₁^{{m_comp(X)}}` (`Probe 719`: `{p719_sha}`, `D_block={p719_D}`, `kp_z1={p719_kp:.3e}`).",
+            "missing_math": "Upgrading upper polymer domination `W_full/W_small ≤ Z_poly` into a two-sided signed Mayer/BKF expansion canceling the `O(N_c)` vacuum bulk in `log(W_full(V)/W_full(1))` across `(23/100, β_F196]`.",
+            "next_target": "Two-sided signed Mayer/BKF `log(W_full(V)/W_full(1))` bulk cancellation or `L05` raw `SU(3)` BKF envelope (`F197`).",
+            "status": "PARTIAL (JENSEN DOM. SEALED)",
         },
         {
             "layer": "L08",
@@ -271,10 +275,10 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
 
 def build_leverage_ranking() -> list[dict[str, str]]:
     return [
-        {"rank": "1", "target": "L07 — Raw Non-Abelian `SU(3)` Multi-Block `W_full/W_small = Z_poly` Derivation", "why": "Upgrades `F194`'s sealed entropy + KP radius + ratio bridge into an unconditional Haar-integral polymer factorization."},
-        {"rank": "2", "target": "L05 — Raw Non-Abelian `SU(3)` Small-Field BKF Envelope Derivation", "why": "Upgrades `F193`'s discharged tree-graph envelope from conditional BKF hypothesis to raw `SU(3)` Gaussian-IBP theorem across `β > β_BK`."},
+        {"rank": "1", "target": "L05 — Raw Non-Abelian `SU(3)` Small-Field BKF Envelope Derivation (`F197`)", "why": "Upgrades `F193`'s discharged tree-graph envelope from conditional BKF hypothesis to raw `SU(3)` Gaussian-IBP theorem across `β > β_BK`."},
+        {"rank": "2", "target": "L07 — Two-Sided Signed Mayer/BKF `log(W_full(V)/W_full(1))` Bulk Cancellation", "why": "Upgrades `F196`'s Jensen upper domination `W_full/W_small ≤ Z_poly` to exact `O(N_c)`-free two-sided polymer log-ratios."},
         {"rank": "3", "target": "L06 — Explicit `D₄` Lattice 2-Loop `Δ₁` Perturbative Matching Probe", "why": "Connects the exact continuum `18 b₁ ln 2` in `F191`–`F192` to the actual `D₄` triangle-action Feynman diagrams (zero scheme mismatch)."},
-        {"rank": "4", "target": "L08 — Typed Multi-Scale Balaban Inductive Hypothesis (`k → ∞`)", "why": "Combines `F195` (`L04`), `F193` (`L05`), `F192` (`L06`), and `F194` (`L07`) into one unified Banach contraction envelope."},
+        {"rank": "4", "target": "L08 — Typed Multi-Scale Balaban Inductive Hypothesis (`k → ∞`)", "why": "Combines `F195` (`L04`), `F193` (`L05`), `F192` (`L06`), and `F194`–`F196` (`L07`) into one unified Banach contraction envelope."},
         {"rank": "5", "target": "L02 — Higher-Order Multi-Link `SU(3)` IR Expansion (past `β = 0.23`)", "why": "Shrinks the `(0.23, β_UV]` crossover from the IR side without repeating `Probe 711`'s refuted naive KP norm."},
     ]
 
@@ -312,7 +316,7 @@ def render_md(data: dict[str, Any]) -> str:
         '    L01 --> L04["L04: 1-Scale Linear/Quad UV [F195 UNIFORM L,V]"]',
         '    L04 --> L05["L05: Nonlinear Bending & BKF [F187-190, F193]"]',
         '    L05 --> L06["L06: 2-Loop Clock 51/121 & Tail [F191-192]"]',
-        '    L03 --> L07["L07: Large-Field Polymer Gas [F194 PARTIAL]"]',
+        '    L03 --> L07["L07: Large-Field Polymer Gas [F194/F196 PARTIAL]"]',
         '    L05 --> L08["L08: Multiscale Induction k->inf [OPEN]"]',
         '    L06 --> L08',
         '    L07 --> L08',
@@ -355,7 +359,7 @@ def render_md(data: dict[str, Any]) -> str:
         f"- **This Matrix JSON:** `reports/quantum_gauge_gap_matrix.json`",
         f"- **VerifyNoTraps Ledger:** `reports/verify_no_traps_latest.json` (`{vnt['total_theorems']}` theorems, `0 sorryAx/custom axioms`)",
         f"- **Latest Action-Bridge Audit:** `{aud['file']}` (`hygiene_bad={aud['hygiene_bad']}/{aud['core_files']}`)",
-        "- **Quarantined Probes:** `Probe 710` / `711` (IR KP ceiling), `Probe 713` (resolvent locality), `Probe 714` / `715` (`2`-loop `51/121` + `K=91` + `50k` log-power sums), `Probe 716` (BKF ultrametric PSD, `n=2..4` cumulants, `β_BK`), `Probe 717` (`D₄` Fuss–Catalan `24e` entropy, `25`-nbhd KP `1/(624e²)`, `W_full/W_small` ratio), `Probe 718` (`x₃` `20%` vs `75%`, `x₅` `44.38×` MK-4D jump, `L04` uniform curved Hessian floor).",
+        "- **Quarantined Probes:** `Probe 710`–`711` (IR KP ceiling), `Probe 713` (resolvent locality), `Probe 714`–`715` (`2`-loop `51/121` + `50k` sums), `Probe 716` (BKF PSD + `β_BK`), `Probe 717` (`24e` entropy, `1/(624e²)`), `Probe 718` (`x₃`/`x₅`/`L04` floor), `Probe 719` (`D_block=25`, `O(1)` Jensen seam decoupling, `β_F196`).",
         "",
     ])
     return "\n".join(lines)
@@ -397,6 +401,7 @@ def main() -> int:
         "probe_716": load_probe(repo, "probe_716_d4_brydges_kennedy_tree_graph_cluster.json"),
         "probe_717": load_probe(repo, "probe_717_d4_large_field_polymer_entropy_kp.json"),
         "probe_718": load_probe(repo, "probe_718_d4_x3_x5_and_l04_hessian_coercivity.json"),
+        "probe_719": load_probe(repo, "probe_719_d4_jensen_seam_decoupling_su3.json"),
     }
 
     data: dict[str, Any] = {

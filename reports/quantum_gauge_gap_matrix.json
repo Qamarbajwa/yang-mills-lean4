@@ -1,17 +1,17 @@
 {
   "audit": {
-    "all_files": 224,
-    "check_1a_plus": 93,
+    "all_files": 225,
+    "check_1a_plus": 94,
     "check_3a_nc": 11,
-    "core_files": 216,
-    "file": "action_bridge_audit_224.json",
+    "core_files": 217,
+    "file": "action_bridge_audit_225.json",
     "hygiene_bad": 0,
-    "strict_1a_v1": 51,
-    "strict_1a_v2": 52,
-    "sub_result_positive": 125
+    "strict_1a_v1": 52,
+    "strict_1a_v2": 53,
+    "sub_result_positive": 126
   },
-  "generated_utc": "2027-01-01T03:46:39.156575+00:00",
-  "git_head": "e8c207d",
+  "generated_utc": "2027-01-01T04:10:41.248126+00:00",
+  "git_head": "68cb9c2",
   "horizon_lock": {
     "b1_flag1a_bound": true,
     "b2_locked_false": true,
@@ -34,7 +34,7 @@
       "name": "IR Strong Coupling",
       "next_target": "Higher-order joint unfrozen patch (`R=2` 3-link/tetrahedron `SU(3)` integration) or exact heat-kernel positivity.",
       "physical_meaning": "Unconditional uniform-in-L mass gap and exponential clustering when strong fluctuations kill long-range echoes.",
-      "sealed": "`F164` \u2192 `F174` \u2192 `F176` \u2192 `F185`: `\u03b2 \u2208 [0, 23/100]` (`+268%` from `0.0625`), `check_3a_nc = 11/216`. `Probe 710` (`8aff2914c2b1`): single-irrep KP `0.30/0.45`; `Probe 711` (`4567da67d34a`): multi-irrep CG foam NO-GO (`0.01\u20130.07`).",
+      "sealed": "`F164` \u2192 `F174` \u2192 `F176` \u2192 `F185`: `\u03b2 \u2208 [0, 23/100]` (`+268%` from `0.0625`), `check_3a_nc = 11/217`. `Probe 710` (`8aff2914c2b1`): single-irrep KP `0.30/0.45`; `Probe 711` (`4567da67d34a`): multi-irrep CG foam NO-GO (`0.01\u20130.07`).",
       "status": "SEALED \u2264 0.23 \u00b7 PARTIAL"
     },
     {
@@ -75,12 +75,12 @@
     },
     {
       "layer": "L07",
-      "missing_math": "Deriving the non-factorized multi-block polymer factorization `effWeightD4 / effWeightSmallD4 = Z_poly` and Ursell bound directly from the raw non-Abelian `SU(3)` Haar integral on `effWeightD4` across `(23/100, \u03b2_L07]`.",
+      "missing_math": "Upgrading upper polymer domination `W_full/W_small \u2264 Z_poly` into a two-sided signed Mayer/BKF expansion canceling the `O(N_c)` vacuum bulk in `log(W_full(V)/W_full(1))` across `(23/100, \u03b2_F196]`.",
       "name": "Large-Field Polymer Decoupling",
-      "next_target": "Non-factorized `SU(3)` multi-block polymer decoupling + `L04` uniform `A(V) \u2265 c\u2080 I` (`F195`).",
+      "next_target": "Two-sided signed Mayer/BKF `log(W_full(V)/W_full(1))` bulk cancellation or `L05` raw `SU(3)` BKF envelope (`F197`).",
       "physical_meaning": "Preventing rare large-field spikes (`W_large`) from corrupting the small-field effective action via a convergent Koteck\u00fd\u2013Preiss polymer gas.",
-      "sealed": "`F170`, `F180`, `F188`, `F194`: exact `effWeightD4 = effWeightSmallD4 + effWeightLargeD4`, `C(24k,k) \u2264 (24e)^k` (`65.24` vs. Klarner `63.87`), `25`-neighbor KP `z\u2081 \u2264 1/(624e\u00b2) \u2248 2.169e-04`, exact `\u220f(\u03c7_s+\u03c7_l)=1` partition & `effWeightD4` volume-free ratio bridge (`Probe 717`: `933240793536`).",
-      "status": "PARTIAL (RATIO BRIDGE SEALED)"
+      "sealed": "`F170`, `F180`, `F188`, `F194`, `F196`: `C(24k,k) \u2264 (24e)^k`, `25`-nbhd KP `z\u2081 \u2264 1/(624e\u00b2)`, `\u220f(\u03c7_s+\u03c7_l)=1`, `0 \u2264 1 - sunChar 3 U`, Jensen seam decoupling (`exp(-\u03b2 E_seam) \u2264 \u222b e^{-\u03b2 S_seam}`), exact `Z_s(X\u1d9c)` cancellation, `\u03b2_F196` KP crossing (`p > 1/2`), and `effWeightD4/effWeightSmallD4 \u2264 \u2211 z\u2081^{m_comp(X)}` (`Probe 719`: `b2b8c1d589db`, `D_block=25`, `kp_z1=2.082e-04`).",
+      "status": "PARTIAL (JENSEN DOM. SEALED)"
     },
     {
       "layer": "L08",
@@ -122,13 +122,13 @@
   "next_leverage_ranking": [
     {
       "rank": "1",
-      "target": "L07 \u2014 Raw Non-Abelian `SU(3)` Multi-Block `W_full/W_small = Z_poly` Derivation",
-      "why": "Upgrades `F194`'s sealed entropy + KP radius + ratio bridge into an unconditional Haar-integral polymer factorization."
+      "target": "L05 \u2014 Raw Non-Abelian `SU(3)` Small-Field BKF Envelope Derivation (`F197`)",
+      "why": "Upgrades `F193`'s discharged tree-graph envelope from conditional BKF hypothesis to raw `SU(3)` Gaussian-IBP theorem across `\u03b2 > \u03b2_BK`."
     },
     {
       "rank": "2",
-      "target": "L05 \u2014 Raw Non-Abelian `SU(3)` Small-Field BKF Envelope Derivation",
-      "why": "Upgrades `F193`'s discharged tree-graph envelope from conditional BKF hypothesis to raw `SU(3)` Gaussian-IBP theorem across `\u03b2 > \u03b2_BK`."
+      "target": "L07 \u2014 Two-Sided Signed Mayer/BKF `log(W_full(V)/W_full(1))` Bulk Cancellation",
+      "why": "Upgrades `F196`'s Jensen upper domination `W_full/W_small \u2264 Z_poly` to exact `O(N_c)`-free two-sided polymer log-ratios."
     },
     {
       "rank": "3",
@@ -138,7 +138,7 @@
     {
       "rank": "4",
       "target": "L08 \u2014 Typed Multi-Scale Balaban Inductive Hypothesis (`k \u2192 \u221e`)",
-      "why": "Combines `F195` (`L04`), `F193` (`L05`), `F192` (`L06`), and `F194` (`L07`) into one unified Banach contraction envelope."
+      "why": "Combines `F195` (`L04`), `F193` (`L05`), `F192` (`L06`), and `F194`\u2013`F196` (`L07`) into one unified Banach contraction envelope."
     },
     {
       "rank": "5",
@@ -147,14 +147,14 @@
     }
   ],
   "schema": "quantum_gauge_gap_matrix_v1",
-  "sha256": "5ad396675b0cb0eba13e3d018605e4faf82e80f52c30254d3755ba5633e0b597",
+  "sha256": "46ca76a8e8de29cde0f865722e803584c07f64920e4c9e71fe824e1905a2ac10",
   "vendor_leaks": 0,
   "verify_no_traps": {
-    "tier_a": 1868,
+    "tier_a": 1873,
     "tier_a_bridge": 196,
-    "tier_a_core": 1672,
+    "tier_a_core": 1677,
     "tier_b": 726,
     "tier_c": 5716,
-    "total_theorems": 8310
+    "total_theorems": 8315
   }
 }
