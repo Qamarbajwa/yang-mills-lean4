@@ -206,17 +206,15 @@ def render_svg(ledger: dict[str, Any], f178_probe: dict[str, Any] | None) -> str
     # Pull latest RG milestone label from pipeline stage S04 when present
     s04 = next((s for s in ledger.get("pipeline_stages", []) if s.get("serial_id") == "S04"), None)
     rg_status_tag = s04["status"] if s04 else "ACTIVE"
-    rg_summary_short = "F175-F186 SEALED" if ("F186" in rg_status_tag or "F184" in rg_status_tag) else esc(rg_status_tag)
+    rg_summary_short = esc(rg_status_tag)
     if "F185" in ir_ms or any("F185" in r["milestone"] for r in sc):
         ir_card_note = f"{ir_ms}: 2-link V2={beta_ir_frac} ({beta_ir_dec})"
         ir_deck_note = f"SEALED: beta in [0, {beta_ir_frac}]"
-        uv_list = ledger.get("uv_peierls_progression", [])
-        uv_best = f"{uv_list[-1]['beta_d4']:.2f}" if uv_list else "2.87"
-        ir_gap_note = f"OPEN: ({beta_ir_frac}, {uv_best}]  |  Hyp. 4.1  |  b2 = false"
+        ir_gap_note = f"OPEN: ({beta_ir_frac}, beta_UV]  |  Hyp. 4.1  |  b2 = false"
     else:
         ir_card_note = f"{ir_ms}: beta < {beta_ir_frac} ({beta_ir_dec})"
         ir_deck_note = f"SEALED: beta in [0, {beta_ir_frac})"
-        ir_gap_note = f"OPEN: [{beta_ir_frac}, beta_max]  |  Hyp. 4.1  |  b2 = false"
+        ir_gap_note = f"OPEN: [{beta_ir_frac}, beta_UV]  |  Hyp. 4.1  |  b2 = false"
 
     if f178_probe:
         cl_ratio = f"{f178_probe['background']['cl_action_ratio_S1min_over_S1coarse']:.4f}"
@@ -465,9 +463,9 @@ def render_svg(ledger: dict[str, Any], f178_probe: dict[str, Any] | None) -> str
     <rect x="504" y="165" width="84" height="18" rx="4" fill="{C_OPEN}"/>
     <text x="546" y="177.5" text-anchor="middle" class="t-badge" fill="#fff">OPEN TIER 2</text>
     <text x="596" y="178" class="t-card-h" fill="{C_OPEN}">S09: Target_FLAG2 / Hypothesis 4.1</text>
-    <text x="504" y="199" class="t-body">Unproven crossover window above beta = {esc(beta_ir_frac)} up to beta_max</text>
-    <text x="504" y="216" class="t-body">Needs uniform-in-(L, V) anharmonic &amp; large-field polymer control</text>
-    <text x="504" y="233" class="t-body">on effActionDefectD4 across infinitely many RG steps (T06 / MS-06).</text>
+    <text x="504" y="199" class="t-body">Unproven crossover window ({esc(beta_ir_frac)}, beta_UV] (Hyp. 4.1)</text>
+    <text x="504" y="216" class="t-body">2.87 is F186 discrete Z3 Peierls only, NOT PSU(3) UV closure.</text>
+    <text x="504" y="233" class="t-body">Needs uniform-in-(L, V, k) anharmonic &amp; polymer control</text>
     <text x="504" y="250" class="t-mono" fill="{C_OPEN}" font-weight="700">0 unconditional uniform proofs above beta = {esc(beta_ir_frac)}</text>
   </g>
 
@@ -479,7 +477,7 @@ def render_svg(ledger: dict[str, Any], f178_probe: dict[str, Any] | None) -> str
     <text x="1014" y="199" class="t-mono" fill="{C_INK}">F175/F177/F178: effWeightD4 Schur</text>
     <text x="1014" y="216" class="t-mono" fill="{C_INK}">F179-F182: Symanzik + CT e^-12b</text>
     <text x="1014" y="233" class="t-body">F183-F184: Z3-blind adj, m_v vortex, s=1</text>
-    <text x="1014" y="250" class="t-body">F186: 2.87 | F187-192: 2L 51/121 Phi</text>
+    <text x="1014" y="250" class="t-body">F186 Z3: 2.87 (disc.) | F187-197: 2L+BKF+9^(n-1)</text>
   </g>
 
   <g class="span-card" data-card="cont">
@@ -548,7 +546,9 @@ def render_svg(ledger: dict[str, Any], f178_probe: dict[str, Any] | None) -> str
   <line x1="704" y1="782" x2="704" y2="798" stroke="{C_NUM}" stroke-width="2" stroke-dasharray="3 2"/>
   <text x="704" y="774" text-anchor="middle" class="t-axis" fill="{C_NUM}">1.38-1.50 (SU2 num)</text>
   <line x1="964" y1="780" x2="964" y2="800" stroke="{C_RG}" stroke-width="3"/>
-  <text x="964" y="773" text-anchor="middle" class="t-axis" fill="{C_RG}">2.87 (F186 Z3)</text>
+  <text x="964" y="773" text-anchor="middle" class="t-axis" fill="{C_RG}">2.87 (F186 Z3 disc. only)</text>
+  <line x1="1126" y1="780" x2="1126" y2="800" stroke="{C_OPEN}" stroke-width="2" stroke-dasharray="3 2"/>
+  <text x="1126" y="812" text-anchor="middle" class="t-axis" fill="{C_OPEN}">beta_UV (PSU(3) open)</text>
   <line x1="1296" y1="780" x2="1296" y2="800" stroke="{C_OPEN}" stroke-width="2.5"/>
   <text x="1296" y="773" text-anchor="middle" class="t-axis" fill="{C_OPEN}">a(beta)-&gt;0</text>
   <text x="1584" y="774" text-anchor="middle" class="t-axis">inf</text>
@@ -576,8 +576,8 @@ def render_html(svg: str, ledger: dict[str, Any]) -> str:
     sc_chain = " -> ".join(r["milestone"] for r in ledger["strong_coupling_progression"])
     details = {
         "ir": f"Unconditional D4 SU(3) Check 3A uniform-in-L exponential clustering ({sc_chain}). Latest sealed milestone {ir_ms} reaches beta = {ir_frac} ({sc_last['beta_dec']:.4f}) with 0 RNG and 0 numeric quadrature.",
-        "gap": f"Tier 2 OPEN (b2 = false): No unconditional uniform-in-L proof covers the non-perturbative crossover above beta = {ir_frac} up to beta_max (Hypothesis 4.1). Requires uniform-in-(L, V) anharmonic & large-field polymer control of effActionDefectD4.",
-        "rg": "Sealed F175-F184: effWeightD4/effWeightSmallD4/effActionDefectD4, Symanzik (35/79, 44/79), non-factorized filtration, CT freeze exp(-12*beta) HS floor, shift invariance, Z3-blind adjoint scrambling, active vortex m_v flux break, and scalar Schur unit row sum (s = 1).",
+        "gap": f"Tier 2 OPEN (b2 = false): No unconditional uniform-in-L proof covers the non-perturbative crossover ({ir_frac}, beta_UV] (Hypothesis 4.1). Note: 2.87 is F186 discrete Z3 Peierls only, NOT continuous PSU(3) UV closure. Requires uniform-in-(L, V, k) anharmonic & large-field polymer control of effActionDefectD4.",
+        "rg": "Sealed F175-F197: effWeightD4/effWeightSmallD4/effActionDefectD4, Symanzik (35/79, 44/79), CT freeze exp(-12*beta), F186 discrete Z3 Peierls (2.87), 2-loop 51/121 Phi, F193 BKF, F194/F196 Jensen polymer dom., F195 uniform-in-(L,V) Hessian floor, and F197 raw SU(3) Duhamel 3^m / 9^(n-1) hub + quartic restabilization.",
         "cont": "Tier 2 OPEN (b3 = false): Continuum limit a(beta) -> 0, OS0'-OS4 Wightman reconstruction on R^4, physical mass gap Delta_phys > 0, and general centerless gauge groups (SO(3), PSU(3), G2).",
         "base": "F162 (FLAG1A gauge invariance on 24-root D4 lattice, Even L >= 4, m_tri = 1) + F163/F165 (0-straddling reflection plane, OS positivity & log-convexity for all beta >= 0).",
         "gpu": "MS-07 numerical guidance ONLY (2x2 SU(2) on RTX A2000, L=16..24, beta=1.38..1.50, R = 0.1211 +/- 0.0059, chi^2/dof = 0.75). Strictly separated from Lean 4 SU(3) proofs.",

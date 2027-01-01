@@ -140,6 +140,14 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
     p717 = probes.get("probe_717") or {}
     p718 = probes.get("probe_718") or {}
     p719 = probes.get("probe_719") or {}
+    p720 = probes.get("probe_720") or {}
+    p720_sha = (p720.get("sha256") or "")[:12] or "28b3fe42f808"
+    p720_p1 = p720.get("part1_duhamel") or {}
+    p720_max_d = p720_p1.get("max_duhamel_op_norm", 0.995848)
+    p720_tri = p720_p1.get("max_tri_mixed_abs", 0.312889)
+    p720_b_list = ((p720.get("part2_vanh_and_bkf_hub") or {}).get("beta_F197_thresholds")) or []
+    p720_b1 = next((r["beta_F197"] for r in p720_b_list if r.get("c_su3") == 1.0 and r.get("p") == 0.5 and r.get("mu") == 1.0), 1241.69)
+    p720_b32 = next((r["beta_F197"] for r in p720_b_list if r.get("c_su3") == 32.0 and r.get("p") == 0.5 and r.get("mu") == 1.0), 104574.68)
     p719_sha = (p719.get("sha256_payload") or "")[:12] or "b2b8c1d589db"
     p719_D = ((p719.get("d4_block_incidence_L8_to_Lc4") or {}).get("coset_16_exact") or {}).get("D_block_max", 25)
     p719_kp = ((p719.get("d4_block_incidence_L8_to_Lc4") or {}).get("coset_16_exact") or {}).get("kp_z1_crit_at_D_block", 2.082e-4)
@@ -211,10 +219,10 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
             "layer": "L05",
             "name": "Single-Scale Continuous Nonlinear Bending",
             "physical_meaning": "Controlling cubic `S₃` and quartic `S₄` anharmonic gluon self-interactions around the Gaussian saddle without `O(L⁴)` volume blowup.",
-            "sealed": f"`F187`–`F190` + `F193`: `C₃ = 9/2`, exact `S₃`, `∫C₃ = 0`, `C₄ = 3`, 1st/2nd-order resolvent diff, cubic Wick `a³-b³`, BKF ultrametric Hadamard PSD, arbitrary-`m` chain/star diffs (0 `N_c`), Cayley–KP `n^{{n-2}}/(n-2)! ≤ e^n` discharging `F190` `hdiff_loc` into `C_BK S_coarse δ⁴`. `Probe 713`: `max_ct_viol={d_p713}`; `Probe 716` (`{p716_sha}`): `β_BK={b_bk_c3_m1}` (`μ=1,c=3`), `{b_bk_c96_m4}` (`μ=4,c=96`).",
-            "missing_math": "Proving the raw non-Abelian `SU(3)` small-field expectation `E_{{F_V}}[r] - E_{{F₁}}[r]` satisfies the BKF tree-graph envelope uniformly in `(L, V, k)` across `(23/100, β_BK]`.",
-            "next_target": "Non-Abelian `SU(3)` Gaussian-IBP / BKF derivation on gauge-fixed `F175` Hessian (`L04` + `L05`).",
-            "status": "PARTIAL (BKF ENVELOPE OPEN)",
+            "sealed": f"`F187`–`F190`, `F193`, `F197`: `C₃ = 9/2`, `∫C₃ = 0`, `C₄ = 3`, 2nd-order resolvent diff, cubic Wick `a³-b³`, BKF ultrametric PSD, Cayley–KP, **plus `F197` factorial-free Duhamel (`m!·1/m!=1`, `3^m` Leibniz), `∏3^{{d_v}}=9^{{n-1}}` hub (`lam=9·lam_SU3`), `V_anh` commuting Taylor (`9/2δ³, 9/2δ², 3δ`), `ad(T₃)(T₊)=T₊`, and quartic restabilization `V''(φ*)=2(δ_V-c₀)>0` wired to `effWeightD4`/`effWeightSmallD4`** (`Probe 720`: `{p720_sha}`, `max_op={p720_max_d:.4f}`, `tri={p720_tri:.4f}`, `β_F197={p720_b1:.0f}/{p720_b32:.0f}`).",
+            "missing_math": "Deriving the raw functional derivative chain on the exact curved `SU(3)` Haar measure (converting abstract `hbkf_env` into a proved non-Abelian cluster expansion) uniformly in `(L, V, k)` across `(23/100, β_UV]`.",
+            "next_target": "Raw curved-Haar functional derivative chain (`hbkf_env` discharge) or `L07` two-sided signed Mayer/BKF bulk cancellation.",
+            "status": "PARTIAL (DUHAMEL/HUB SEALED)",
         },
         {
             "layer": "L06",
@@ -246,10 +254,10 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
         {
             "layer": "L09",
             "name": "Non-Perturbative Crossover `(23/100, β_UV]`",
-            "physical_meaning": "Connecting the UV asymptotic-freedom trajectory (`β_UV ≥ 2.87` / running `β_k`) cleanly into the IR mass-gapped strong-coupling regime (`β ≤ 0.23`) without a phase transition.",
-            "sealed": "IR anchor `β ≤ 0.23` (`F185`) and discrete UV anchor `β > 2.87` (`F186`); `SU(2)` GPU benchmark `R = 0.1211 ± 0.0059` (`χ²/dof = 0.75`, Tier 1A num only).",
-            "missing_math": "Zero unconditional uniform-in-`L` mass-gap proofs anywhere inside `(23/100, β_UV]`; requires Hypothesis 4.1 / multi-scale polymer closure (`L07`+`L08`).",
-            "next_target": "Follow `L05 → L07 → L08` to shrink `β_UV` and expand `β_IR` simultaneously.",
+            "physical_meaning": "Connecting the continuous UV asymptotic-freedom trajectory (`β ≥ β_UV`) cleanly into the IR mass-gapped strong-coupling regime (`β ≤ 0.23`) without a phase transition.",
+            "sealed": "IR anchor `β ≤ 0.23` (`F185`) and discrete `ℤ₃` Peierls anchor `β > 2.87` (`F186` discrete `ℤ₃` only, NOT continuous `PSU(3)` UV closure); `SU(2)` GPU benchmark `R = 0.1211 ± 0.0059` (`χ²/dof = 0.75`, Tier 1A num only).",
+            "missing_math": "Zero unconditional uniform-in-`L` mass-gap proofs anywhere inside `(23/100, β_UV]`; requires Hypothesis 4.1 / continuous `PSU(3)` UV closure + multi-scale polymer closure (`L07`+`L08`).",
+            "next_target": "Follow `L07 → L05 → L06 → L08` to shrink `β_UV` and expand `β_IR` simultaneously.",
             "status": "LOCKED OPEN (`b2 = false`)",
         },
         {
@@ -275,10 +283,10 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
 
 def build_leverage_ranking() -> list[dict[str, str]]:
     return [
-        {"rank": "1", "target": "L05 — Raw Non-Abelian `SU(3)` Small-Field BKF Envelope Derivation (`F197`)", "why": "Upgrades `F193`'s discharged tree-graph envelope from conditional BKF hypothesis to raw `SU(3)` Gaussian-IBP theorem across `β > β_BK`."},
-        {"rank": "2", "target": "L07 — Two-Sided Signed Mayer/BKF `log(W_full(V)/W_full(1))` Bulk Cancellation", "why": "Upgrades `F196`'s Jensen upper domination `W_full/W_small ≤ Z_poly` to exact `O(N_c)`-free two-sided polymer log-ratios."},
+        {"rank": "1", "target": "L07 — Two-Sided Signed Mayer/BKF `log(W_full(V)/W_full(1))` Bulk Cancellation (`F198`)", "why": "Upgrades `F196`'s Jensen upper domination `W_full/W_small ≤ Z_poly` to exact `O(N_c)`-free two-sided polymer log-ratios."},
+        {"rank": "2", "target": "L05 — Curved-Haar Functional Derivative Chain (`hbkf_env` Discharge)", "why": "Upgrades `F197`'s Duhamel `3^m` / `9^{n-1}` envelope wiring from conditional `hbkf_env` to raw curved-Haar cluster derivatives."},
         {"rank": "3", "target": "L06 — Explicit `D₄` Lattice 2-Loop `Δ₁` Perturbative Matching Probe", "why": "Connects the exact continuum `18 b₁ ln 2` in `F191`–`F192` to the actual `D₄` triangle-action Feynman diagrams (zero scheme mismatch)."},
-        {"rank": "4", "target": "L08 — Typed Multi-Scale Balaban Inductive Hypothesis (`k → ∞`)", "why": "Combines `F195` (`L04`), `F193` (`L05`), `F192` (`L06`), and `F194`–`F196` (`L07`) into one unified Banach contraction envelope."},
+        {"rank": "4", "target": "L08 — Typed Multi-Scale Balaban Inductive Hypothesis (`k → ∞`)", "why": "Combines `F195` (`L04`), `F193`+`F197` (`L05`), `F192` (`L06`), and `F194`–`F196` (`L07`) into one unified Banach contraction envelope."},
         {"rank": "5", "target": "L02 — Higher-Order Multi-Link `SU(3)` IR Expansion (past `β = 0.23`)", "why": "Shrinks the `(0.23, β_UV]` crossover from the IR side without repeating `Probe 711`'s refuted naive KP norm."},
     ]
 
@@ -312,9 +320,9 @@ def render_md(data: dict[str, Any]) -> str:
         "```mermaid",
         "flowchart TD",
         '    L01["L01: D4 Gauge Sym & OS [SEALED / O(a^4) open]"] --> L02["L02: IR Strong Coupling [SEALED <= 0.23]"]',
-        '    L01 --> L03["L03: Discrete Z3 Vortices [PARTIAL > 2.87]"]',
+        '    L01 --> L03["L03: Discrete Z3 Vortices [2.87 disc. only]"]',
         '    L01 --> L04["L04: 1-Scale Linear/Quad UV [F195 UNIFORM L,V]"]',
-        '    L04 --> L05["L05: Nonlinear Bending & BKF [F187-190, F193]"]',
+        '    L04 --> L05["L05: Duhamel/BKF Hub [F187-190, F193, F197]"]',
         '    L05 --> L06["L06: 2-Loop Clock 51/121 & Tail [F191-192]"]',
         '    L03 --> L07["L07: Large-Field Polymer Gas [F194/F196 PARTIAL]"]',
         '    L05 --> L08["L08: Multiscale Induction k->inf [OPEN]"]',
@@ -359,7 +367,7 @@ def render_md(data: dict[str, Any]) -> str:
         f"- **This Matrix JSON:** `reports/quantum_gauge_gap_matrix.json`",
         f"- **VerifyNoTraps Ledger:** `reports/verify_no_traps_latest.json` (`{vnt['total_theorems']}` theorems, `0 sorryAx/custom axioms`)",
         f"- **Latest Action-Bridge Audit:** `{aud['file']}` (`hygiene_bad={aud['hygiene_bad']}/{aud['core_files']}`)",
-        "- **Quarantined Probes:** `Probe 710`–`711` (IR KP ceiling), `Probe 713` (resolvent locality), `Probe 714`–`715` (`2`-loop `51/121` + `50k` sums), `Probe 716` (BKF PSD + `β_BK`), `Probe 717` (`24e` entropy, `1/(624e²)`), `Probe 718` (`x₃`/`x₅`/`L04` floor), `Probe 719` (`D_block=25`, `O(1)` Jensen seam decoupling, `β_F196`).",
+        "- **Quarantined Probes:** `Probe 710`–`711` (IR KP ceiling), `Probe 713` (resolvent locality), `Probe 714`–`715` (`2`-loop `51/121` + `50k` sums), `Probe 716` (BKF PSD + `β_BK`), `Probe 717` (`24e` entropy, `1/(624e²)`), `Probe 718` (`x₃`/`x₅`/`L04` floor), `Probe 719` (`D_block=25`, `O(1)` Jensen seam decoupling, `β_F196`), `Probe 720` (Duhamel `m=1..4 ≤ 1`, `9^{n-1}` hub, `β_F197`, paramagnetic quartic restabilization).",
         "",
     ])
     return "\n".join(lines)
@@ -402,6 +410,7 @@ def main() -> int:
         "probe_717": load_probe(repo, "probe_717_d4_large_field_polymer_entropy_kp.json"),
         "probe_718": load_probe(repo, "probe_718_d4_x3_x5_and_l04_hessian_coercivity.json"),
         "probe_719": load_probe(repo, "probe_719_d4_jensen_seam_decoupling_su3.json"),
+        "probe_720": load_probe(repo, "probe_720_d4_su3_duhamel_bkf_and_paramag_balance.json"),
     }
 
     data: dict[str, Any] = {

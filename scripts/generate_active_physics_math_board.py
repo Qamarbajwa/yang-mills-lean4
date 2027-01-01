@@ -284,15 +284,15 @@ def build_pipeline_stages(audit: dict[str, Any], git_head: str) -> list[dict[str
         {
             "serial": 4,
             "serial_id": "S04",
-            "mechanism": "Scale-2 RG, Screening, `ℤ₃` Peierls, Even-Loop, `2`-Loop `51/121`, BKF, `L04` Uniform Hessian & `L07` Jensen Seam Domination (`F158`–`F196`)",
+            "mechanism": "Scale-2 RG, Screening, `ℤ₃` Peierls (disc.), Even-Loop, `2`-Loop `51/121`, BKF, `L04` Hessian, `L07` Jensen & `F197` Duhamel Hub (`F158`–`F197`)",
             "matrix_ids": ["MS-05"],
             "transition_ids": ["T05", "T06"],
             "predecessors": ["S01"],
             "successors": ["S03", "S09"],
-            "status": "ACTIVE · F177–F196 SEALED",
-            "formula": r"$W_{\mathrm{full}}/W_{\mathrm{small}}\le\sum_X\prod_i\bar z_V(P_i),\;e^{-\beta\mathbb E[S_{\mathrm{seam}}]}\le\mathbb E[e^{-\beta S_{\mathrm{seam}}}],\;A(V)\ge(c_0/2)I$",
-            "result": f"`F177`–`F196` (`{git_head}`): `F196` seals `0 ≤ 1 - sunChar 3 U`, Jensen seam decoupling (`Probe 719`: `D_block=25`, `β E_seam = O(1)`), `Z_s(Xᶜ)` cancellation & `β_F196` KP crossing (`p > 1/2`); see [[QUANTUM_GAUGE_GAP_MATRIX]]",
-            "why": "**Proven IR/UV Bracket (`S09`):** `F185` seals IR `β ≤ 23/100`; `F186`–`F196` seal UV `ℤ₃` `2.87`, `2`-loop `51/121`, BKF, `L04` uniform floor & `L07` Jensen polymer domination; signed Mayer bulk cancellation & `(23/100, β_UV]` stay OPEN.",
+            "status": "ACTIVE · F177–F197 SEALED",
+            "formula": r"$W_{\mathrm{full}}/W_{\mathrm{small}}\le\sum_X\prod_i\bar z_V(P_i),\;\prod_v 3^{d_v}=9^{n-1},\;V''(\varphi_*)=2(\delta_V-c_0)>0$",
+            "result": f"`F177`–`F197` (`{git_head}`): `F197` seals factorial-free Duhamel (`m!·1/m!=1`, `3^m`), `∏3^{{d_v}}=9^{{n-1}}` BKF hub, `ad(T₃)(T₊)=T₊`, quartic `V''(φ*)=2(δ_V-c₀)>0` & `effWeightD4`/`effWeightSmallD4` wiring (`Probe 720`); see [[QUANTUM_GAUGE_GAP_MATRIX]]",
+            "why": "**Proven IR/UV Bracket (`S09`):** `F185` seals IR `β ≤ 23/100`; `F186` seals discrete `ℤ₃` `2.87` ONLY (not `PSU(3)` UV closure); `F187`–`F197` seal `2`-loop `51/121`, BKF, `L04` floor, `L07` Jensen & Duhamel `9^{n-1}` hub; `(23/100, β_UV]` stays OPEN.",
         },
         {
             "serial": 5,
@@ -437,14 +437,14 @@ def build_matrix_systems(audit: dict[str, Any], git_head: str) -> list[dict[str,
             "serial": 5,
             "id": "MS-05",
             "track": "CORE-LEAN",
-            "name": "2x2 Block Schur-Complement Hessian, `ℤ₃` UV Peierls & Even-Loop `S₃/S₄` Matrix",
+            "name": "2x2 Block Schur-Complement Hessian, `ℤ₃` (disc.) / Duhamel Hub & Even-Loop `S₃/S₄` Matrix",
             "dim_group": "Block H = [[A, B], [B^T, D]], S = D - B^T A^-1 B",
-            "status": "ACTIVE · F177–F196 SEALED",
-            "formula": r"$S = D - B^T A^{-1} B,\;A(V)\ge(c_0/2)I,\;W_{\mathrm{full}}/W_{\mathrm{small}}\le\sum_X\prod_i\bar z_V(P_i)$",
-            "used_where": "`F175`–`F196` (`effWeightD4`, `effWeightSmallD4`, `condExpLinkD4`, `T_B`, `chi_adj`, `effWeightLargeD4`)",
-            "solves": "Vacuum norm, Symanzik, CT freeze, `ℤ₃`-blind `chi_adj`, `ℤ₃` UV Peierls (`2.87`), `C₄=3`, resolvent diff, `2`-loop `51/121`, BKF, `L07` entropy/Jensen seam domination & uniform-in-`(L,V)` `L04` curved Hessian floor.",
-            "verified_result": f"`F177`–`F196` sealed (`HEAD = {git_head}`, `VERIFY_EXIT=0`, `strict_1a_v1={audit['strict_1a_v1']}/{audit['total_files']}`); `Probe 712`–`719` quarantined; [[QUANTUM_GAUGE_GAP_MATRIX]] live.",
-            "stage_ref": "S04 (`F175`–`F196`)",
+            "status": "ACTIVE · F177–F197 SEALED",
+            "formula": r"$S = D - B^T A^{-1} B,\;A(V)\ge(c_0/2)I,\;\prod_v 3^{d_v}=9^{n-1}$",
+            "used_where": "`F175`–`F197` (`effWeightD4`, `effWeightSmallD4`, `condExpLinkD4`, `T_B`, `chi_adj`, `effWeightLargeD4`)",
+            "solves": "Vacuum norm, Symanzik, CT freeze, `ℤ₃`-blind `chi_adj`, discrete `ℤ₃` UV Peierls (`2.87` disc. only), `C₄=3`, resolvent diff, `2`-loop `51/121`, BKF, `L07` entropy/Jensen, `L04` `c₀/2` floor & `F197` Duhamel `3^m` / `9^{n-1}` hub + quartic restabilization.",
+            "verified_result": f"`F177`–`F197` sealed (`HEAD = {git_head}`, `VERIFY_EXIT=0`, `strict_1a_v1={audit['strict_1a_v1']}/{audit['total_files']}`); `Probe 712`–`720` quarantined; [[QUANTUM_GAUGE_GAP_MATRIX]] live.",
+            "stage_ref": "S04 (`F175`–`F197`)",
             "feeds_into": ["MS-06 (T06)"],
         },
         {
@@ -571,11 +571,11 @@ def build_matrix_into_matrix_transitions(audit: dict[str, Any]) -> list[dict[str
             "tid": "T05",
             "from_ms": "MS-01",
             "to_ms": "MS-05",
-            "status": "ACTIVE · F177–F196 SEALED",
+            "status": "ACTIVE · F177–F197 SEALED",
             "kind": "FORMAL-LEAN",
-            "operator": r"Block-spin, Symanzik, CT freeze, `ℤ₃` (`2.87`), `C₄=3`, resolvent diff, `2`-loop `2^{-Φ(β)}`, BKF, `L04` uniform `A(V) ≥ (c₀/2)I` & `L07` Jensen seam decoupling / polymer domination",
-            "files": "`F166` + `F170` + `F175` + `F177`–`F196`",
-            "output_result": "Sealed: `F185` IR `β ≤ 23/100`; `F186` UV `2.87`; `F187`–`F196` BKF, `2`-loop `(12p/e)^{6p}`, `24e` entropy, `L04` `c₀/2` floor & `L07` Jensen seam decoupling (`D_block=25`, `β_F196` KP crossing).",
+            "operator": r"Block-spin, Symanzik, CT freeze, discrete `ℤ₃` (`2.87`), `C₄=3`, resolvent diff, `2`-loop `2^{-Φ(β)}`, BKF, `L04` `c₀/2` floor, `L07` Jensen & `F197` Duhamel `3^m` / `9^{n-1}` hub + quartic restabilization",
+            "files": "`F166` + `F170` + `F175` + `F177`–`F197`",
+            "output_result": "Sealed: `F185` IR `β ≤ 23/100`; `F186` discrete `ℤ₃` `2.87` (not `PSU(3)` closure); `F187`–`F197` BKF, `2`-loop `(12p/e)^{6p}`, `24e` entropy, `L04` `c₀/2` floor, `L07` Jensen (`D_block=25`) & `F197` Duhamel `9^{n-1}` hub + `V''(φ*)=2(δ_V-c₀)>0`.",
         },
         {
             "serial": 6,
@@ -807,9 +807,9 @@ def render_physics_math_board(ledger: dict[str, Any]) -> str:
     lines.append("        P1[\"S01 [SEALED] D4 Gauge Geometry [MS-01]<br/>24 roots, 32 tris/site, O(a^2) isotropic (-2/3)<br/>O(a^4) spread = 20.5% remains\"]:::sealed")
     lines.append("        P2[\"S02 [SEALED] Clean Time-Slice Mirror [MS-02]<br/>96 = 24+24+12+24+12 (0 straddling)<br/>Positive probabilities & monotone echoes\"]:::sealed")
     lines.append(f"        P3[\"S03 [SEALED] IR Strong-Coupling Floor [MS-03, MS-04]<br/>Uniform-in-L exponential decay (Even L >= 4)<br/>Certified window: beta in [0, 0.2300]\"]:::sealed")
-    lines.append("        P4[\"S04 [ACTIVE SEAM] Moving Zoom-Frame RG & Z3 UV [MS-05]<br/>2^4 blocking + k_tet=3 Z3 cocycle (UV: 2.87)<br/>Small-field Gaussian Hessian stays coercive\"]:::seam")
+    lines.append("        P4[\"S04 [ACTIVE SEAM] Moving Zoom-Frame RG & Z3/Duhamel UV [MS-05]<br/>2^4 blocking + Z3 disc. 2.87 + F197 9^(n-1) hub<br/>Small-field Gaussian Hessian stays coercive\"]:::seam")
     lines.append("        P5[\"S05 [TIER 1A NUM] SU(2) MC + SU(3) 0-RNG GPU [MS-07]<br/>SU(2) L=24, beta=1.50: R=0.1211 +- 0.0059<br/>SU(3) L=8 0-RNG cooling: S_Z3=12.000000000000\"]:::num")
-    lines.append("        P9[\"S09 [OPEN TIER 2] Non-Perturbative Crossover [MS-06]<br/>beta in (0.2300, 2.87]: no bulk transition?<br/>Large-field drift sum(delta_k) < inf\"]:::open")
+    lines.append("        P9[\"S09 [OPEN TIER 2] Non-Perturbative Crossover [MS-06]<br/>beta in (23/100, beta_UV]: PSU(3) UV open!<br/>Large-field drift sum(delta_k) < inf\"]:::open")
     lines.append("        P10[\"S10 [OPEN TIER 2] Dimensional Transmutation [MS-06]<br/>a(beta)->0, xi_lat->inf => Delta_phys > 0<br/>Full O(4)/Wightman QFT on R^4\"]:::open")
     lines.append("        P1 -- \"[T01]\" --> P2")
     lines.append("        P1 -- \"[T02->T03]\" --> P3")
@@ -827,9 +827,9 @@ def render_physics_math_board(ledger: dict[str, Any]) -> str:
     lines.append("        M1[\"S01 [SEALED] F162 (bffe4b3) [MS-01]<br/>SiteD4 (Even L, L>=4), m_tri=1 exact<br/>FLAG1A SU(3) wilsonHaarD4 gauge invariance\"]:::sealed")
     lines.append("        M2[\"S02 [SEALED] F163 (0188db6) + F165 (79d9ba6) [MS-02]<br/>Non-abelian Haar inv-invariance<br/>OS positivity + log-convexity (all beta>=0)\"]:::sealed")
     lines.append(f"        M3[\"S03 [SEALED] F164->F174->F176->F185 (48a2769) [MS-03, MS-04]<br/>Joint 2-link V2 + Weingarten (3,0)<br/>Check 3A ({a['check_3a_nc']}/{a['total_files']}): beta in [0, 23/100]\"]:::sealed")
-    lines.append(f"        M4[\"S04 [SEALED] F158..F186 ({ledger['git_head']}) [MS-05]<br/>Schur, vortex m_v, s=1 & Z3 cocycle UV<br/>32t: 6.94/3.47 | Z3 DFS: 2.87 | KP: 3.52\"]:::sealed")
+    lines.append(f"        M4[\"S04 [SEALED] F158..F197 ({ledger['git_head']}) [MS-05]<br/>Schur, Z3 disc. 2.87, 2L 51/121, L04/L07<br/>F197: Duhamel 3^m, 9^(n-1) hub, quartic min\"]:::sealed")
     lines.append("        M5[\"S05 [NUM RECEIPT] 4-Beta Extrapolation [MS-07]<br/>sqrt(8t0)*m0++ = 3.658 +- 0.164 (chi2/dof=0.05)<br/>Group kept separate: SU(2) MC vs SU(3) Lean/0-RNG\"]:::num")
-    lines.append("        M9[\"S09 [OPEN TIER 2] Target_FLAG2 (b2 = false) [MS-06]<br/>Compact-window uniform gap (23/100, 287/100]<br/>Uniform polymer control of effActionDefectD4\"]:::open")
+    lines.append("        M9[\"S09 [OPEN TIER 2] Target_FLAG2 (b2 = false) [MS-06]<br/>Compact-window uniform gap (23/100, beta_UV]<br/>Uniform polymer control of effActionDefectD4\"]:::open")
     lines.append("        M10[\"S10 [OPEN TIER 2] Target_FLAG3 (b3 = false) [MS-06]<br/>F13 TrapFreeContinuumSpec + E-GROUP-GEN<br/>OS0'-OS4 reconstruction & Delta > 0\"]:::open")
     lines.append("        M1 -- \"[T01]\" --> M2")
     lines.append("        M1 -- \"[T02->T03]\" --> M3")
@@ -914,8 +914,8 @@ def render_physics_math_board(ledger: dict[str, Any]) -> str:
     lines.append("")
     lines.append("## 4. Serialized Next Execution Queue")
     lines.append("")
-    lines.append("1. **`Q01 → Irreducible Tier 2 Physics Wall` (`S04 → S09` · `T06` · `MS-05 → MS-06`):** `F185` sealed IR `β ≤ 23/100` (`β_W ≤ 0.46`) and `F186` cut UV Peierls from `12.48` down to `6.94 (δ²=3) / 3.47 (δ²=6) / 2.87 (Z₃ DFS)` (`KP 3.52`). Closing `(23/100, 287/100]` requires genuine non-Abelian polymer / large-field control on `effActionDefectD4` (`b2 = false`, `b3 = false`).")
-    lines.append("2. **`Q02 → Hygiene & X01 Parity` (`S04` · `S06`):** `F175`–`F186` all registered in `VerifyNoTraps.lean`; `X01` parity verified across all `6` repos (`2,457` owned `.lean` files, `0` `sorry`/`admit`/`axiom`, `vendor_leaks = 0`).")
+    lines.append("1. **`Q01 → Irreducible Tier 2 Physics Wall` (`S04 → S09` · `T06` · `MS-05 → MS-06`):** `F185` sealed IR `β ≤ 23/100` (`β_W ≤ 0.46`) and `F186` sealed discrete `ℤ₃` Peierls at `2.87` ONLY (NOT continuous `PSU(3)` UV closure). Closing `(23/100, β_UV]` requires genuine non-Abelian curved-Haar polymer / large-field control on `effActionDefectD4` (`b2 = false`, `b3 = false`).")
+    lines.append("2. **`Q02 → Hygiene & X01 Parity` (`S04` · `S06`):** `F175`–`F197` all registered in `VerifyNoTraps.lean`; `X01` parity verified across all `6` repos (`0` `sorry`/`admit`/`axiom`, `vendor_leaks = 0`).")
     lines.append("3. **`Q03 → GPU Tier 1A` (`S05` · `T09` · `MS-07`):** `0`-RNG `SU(3)` `D₄` cooling benchmark added (`probe_f186_su3_d4_gpu_deterministic_cooling.json`, RTX A2000 `149.6 MB`, `S_Z3=12.000000000000`, `g_err=6.39e-14`); optional `SU(2)` `+2×80` streams at `L = 24, β = 1.50` remain available separately.")
     lines.append("")
     return "\n".join(lines)
@@ -973,7 +973,7 @@ def render_matrix_system_registry(ledger: dict[str, Any]) -> str:
     lines.append("        MS02[\"#02 MS-02 [SEALED]: NxN OS Gram & T_2step >= 0<br/>S02 · F163, F165 | Hilbert Space & Log-Convexity\"]:::sealed")
     lines.append("        MS03[\"#03 MS-03 [SEALED]: 3x3 Cayley-Hamilton Adjugate<br/>S03 · F176 | t1 = 5/24 -> beta < 113/500\"]:::sealed")
     lines.append(f"        MS04[\"#04 MS-04 [RETIRED >0.226]: N_E x N_E Dobrushin Sweep<br/>S03/S06 · F164-F176 | Check 3A ({a['check_3a_nc']}/{a['total_files']})\"]:::retired")
-    lines.append(f"        MS05[\"#05 MS-05 [SEALED]: 2x2 Block Schur + Z3 UV Peierls<br/>S04 · F175-F186 | chi_adj, m_v, s=1 & Z3 DFS 2.87\"]:::sealed")
+    lines.append(f"        MS05[\"#05 MS-05 [SEALED]: 2x2 Block Schur + Duhamel Hub<br/>S04 · F175-F197 | Z3 disc. 2.87, 9^(n-1), c0/2\"]:::sealed")
     lines.append("        MS06[\"#06 MS-06 [OPEN TIER 2]: Multi-Scale Polymer Kernel<br/>S09/S10 · Target_FLAG2/3 | STRICTLY OPEN\"]:::open")
     lines.append("        MS01 -- \"T01: Fubini W+W-Wb\" --> MS02")
     lines.append("        MS01 -- \"T02: adj(I-W)(I+W)\" --> MS03")
@@ -1055,7 +1055,7 @@ def render_matrix_system_registry(ledger: dict[str, Any]) -> str:
     lines.append("")
     lines.append("1. **`B01` (No Cross-Group Blending — `MS-07 ↛ MS-01`):** Lean 4 proofs live on `3x3` `SU(3)` (`MS-01`), whereas GPU continuum runs (`beta = 1.38..1.50`) sample `2x2` `SU(2)` (`MS-07`). Cell `(MS-07, MS-01) = X`.")
     lines.append("2. **`B02` (No External-Physics Contamination — `MS-08/09/10 ↛ MS-01..06`):** `SO(3)` Wigner loops (`MS-08`), `SO+(3,1)` Palatini gravity (`MS-09`), and `2x2` Pauli chiral optics (`MS-10`) stay quarantined outside `PhysicalMechanism/` (`Check 2`).")
-    lines.append("3. **`B03` (Retire Exhausted Matrix Engines — `MS-04` $\\to$ `MS-05`):** Single-link Dobrushin (`MS-04`) is marked `RET` past `113/500`. `F185` reached `23/100` via joint 2-link `T_{V_2}`, and `F186` cut UV Peierls from `12.48` down to `2.87` (`Z₃` DFS) / `3.52` (`KP`). Remaining Tier 2 work targets `T06` across `(23/100, 287/100]`.")
+    lines.append("3. **`B03` (Retire Exhausted Matrix Engines — `MS-04` $\\to$ `MS-05`):** Single-link Dobrushin (`MS-04`) is marked `RET` past `113/500`. `F185` reached `23/100` via joint 2-link `T_{V_2}`, and `F186` sealed discrete `ℤ₃` Peierls at `2.87` ONLY (not continuous `PSU(3)` UV closure). Remaining Tier 2 work targets `T06` across `(23/100, β_UV]`.")
     lines.append("4. **`B04` (Horizon Lock Invariant — `MS-06`):** `WitnessBoundSUN3Tier2HorizonLock true false false` stays locked until `T06`, `T07`, and `T08` close `MS-06` unconditionally.")
     lines.append("")
     return "\n".join(lines)
