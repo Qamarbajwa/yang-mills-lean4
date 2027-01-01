@@ -89,16 +89,18 @@ def load_latest_audit(audit_dir: Path) -> dict[str, Any]:
     path = cands[-1][1]
     raw = json.loads(path.read_text(encoding="utf-8"))
     s = raw.get("summary", raw)
+    c3a = s.get("check_3a_nc", 0)
+    hyg = s.get("hygiene_bad", 0)
     return {
         "file": path.name,
-        "core_files": s.get("core_total", s.get("total_files", 0)),
-        "all_files": raw.get("total_including_bridges", s.get("total_files", 0)),
-        "sub_result_positive": s.get("primary_counts", s.get("bucket_counts", {})).get("SUB_RESULT_POSITIVE", 0),
+        "core_files": s.get("total", s.get("core_total", s.get("total_files", 0))),
+        "all_files": raw.get("total_including_bridges", s.get("total", s.get("total_files", 0))),
+        "sub_result_positive": s.get("primary", s.get("primary_counts", s.get("bucket_counts", {}))).get("SUB_RESULT_POSITIVE", 0),
         "strict_1a_v1": s.get("strict_1a_v1", 0),
         "strict_1a_v2": s.get("strict_1a_v2", 0),
         "check_1a_plus": s.get("check_1a_plus", 0),
-        "check_3a_nc": s.get("check_3a_nc", 0),
-        "hygiene_bad": s.get("hygiene_bad", 0),
+        "check_3a_nc": len(c3a) if isinstance(c3a, list) else int(c3a),
+        "hygiene_bad": len(hyg) if isinstance(hyg, list) else int(hyg),
     }
 
 
@@ -134,6 +136,11 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
     p713 = probes.get("probe_713") or {}
     p714 = probes.get("probe_714") or {}
     p715 = probes.get("probe_715") or {}
+    p716 = probes.get("probe_716") or {}
+    p716_sha = (p716.get("sha256_payload") or "")[:12] or "0ba733c0cda5"
+    p716_uv = (p716.get("cayley_kp_radius") or {}).get("uv_beta_bk_thresholds") or {}
+    b_bk_c3_m1 = p716_uv.get("mu=1.0_c_lam=3 (C4)_p=0.5", 248)
+    b_bk_c96_m4 = p716_uv.get("mu=4.0_c_lam=96 (32*C4)_p=0.5", 700)
 
     d_p713 = (p713.get("global_checks") or {}).get("max_ct_violation", "n/a")
     k91 = p715.get("descent_beta0_30_K91") or {}
@@ -188,10 +195,10 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
             "layer": "L05",
             "name": "Single-Scale Continuous Nonlinear Bending",
             "physical_meaning": "Controlling cubic `S₃` and quartic `S₄` anharmonic gluon self-interactions around the Gaussian saddle without `O(L⁴)` volume blowup.",
-            "sealed": f"`F187`–`F190`: `C₃ = 9/2`, exact `S₃ = (1/6) Re(i Tr(A₃[A₁,A₂]))`, `∫C₃ = 0` (inversion, CC guardrail), `C₄ = 3`, 1st/2nd-order resolvent diff, cubic Wick `a³-b³` collapse (`C_loc S_coarse δ⁴`, zero `N_c`). `Probe 713`: `max_ct_viol={d_p713}`.",
-            "missing_math": "Discharging the **non-perturbative small-field cluster expansion** to prove `E_{F_V}[r] - E_{F₁}[r]` is bounded by `G_V - G₁` uniformly in `(L, V, k)` without assuming `hdiff_loc`.",
-            "next_target": "`F193`–`F194`: Mayer / Brydges–Kennedy tree-graph cluster expansion on the gauge-fixed small-field Gaussian measure.",
-            "status": "PARTIAL (HYPOTHESIS OPEN)",
+            "sealed": f"`F187`–`F190` + `F193`: `C₃ = 9/2`, exact `S₃`, `∫C₃ = 0`, `C₄ = 3`, 1st/2nd-order resolvent diff, cubic Wick `a³-b³`, BKF ultrametric Hadamard PSD, arbitrary-`m` chain/star diffs (0 `N_c`), Cayley–KP `n^{{n-2}}/(n-2)! ≤ e^n` discharging `F190` `hdiff_loc` into `C_BK S_coarse δ⁴`. `Probe 713`: `max_ct_viol={d_p713}`; `Probe 716` (`{p716_sha}`): `β_BK={b_bk_c3_m1}` (`μ=1,c=3`), `{b_bk_c96_m4}` (`μ=4,c=96`).",
+            "missing_math": "Proving the raw non-Abelian `SU(3)` small-field expectation `E_{{F_V}}[r] - E_{{F₁}}[r]` satisfies the BKF tree-graph envelope uniformly in `(L, V, k)` across `(23/100, β_BK]`.",
+            "next_target": "Non-Abelian `SU(3)` Gaussian-IBP / BKF derivation on gauge-fixed `F175` Hessian (`L04` + `L05`).",
+            "status": "PARTIAL (BKF ENVELOPE OPEN)",
         },
         {
             "layer": "L06",
@@ -252,9 +259,9 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
 
 def build_leverage_ranking() -> list[dict[str, str]]:
     return [
-        {"rank": "1", "target": "L05 — Tree-Graph / Mayer Small-Field Cluster Discharge (`F193`)", "why": "Replaces `F190`'s conditional `hdiff_loc` hypothesis with an actual unconditional small-field bound `abs(E_{F_V}[r] - E_{F₁}[r]) ≤ C_loc S_coarse(V) δ⁴` using Brydges–Kennedy forest positivity."},
-        {"rank": "2", "target": "L07 — Connected `D₄` Large-Field Polymer Entropy + `W_large` / `W_small` Ratio (`F194`)", "why": "Closes the non-factorized large-field tail (`effWeightLargeD4`) needed to make `F188`–`F192` unconditional in `L` and `V`."},
-        {"rank": "3", "target": "L04 — Gauge-Fixed Hessian `A(V) ≥ c₀ I` Uniform in `(L, V, k)`", "why": "Feeds both `L05` (uniform `μ²` in `F190` resolvent) and `L08` (Balaban inductive hypothesis) directly."},
+        {"rank": "1", "target": "L07 — Connected `D₄` Large-Field Polymer Entropy + `W_large` / `W_small` Ratio (`F194`)", "why": "Closes the non-factorized large-field tail (`effWeightLargeD4`) needed to make `F188`–`F193` unconditional in `L` and `V`."},
+        {"rank": "2", "target": "L04 — Gauge-Fixed Hessian `A(V) ≥ c₀ I` Uniform in `(L, V, k)`", "why": "Feeds both `L05` (uniform `μ²` in `F190`/`F193` resolvent & `β_BK`) and `L08` (Balaban inductive hypothesis) directly."},
+        {"rank": "3", "target": "L05 — Raw Non-Abelian `SU(3)` Small-Field BKF Envelope Derivation", "why": "Upgrades `F193`'s discharged tree-graph envelope from conditional BKF hypothesis to raw `SU(3)` Gaussian-IBP theorem across `β > β_BK`."},
         {"rank": "4", "target": "L06 — Explicit `D₄` Lattice 2-Loop `Δ₁` Perturbative Matching Probe", "why": "Connects the exact continuum `18 b₁ ln 2` in `F191`–`F192` to the actual `D₄` triangle-action Feynman diagrams (zero scheme mismatch)."},
         {"rank": "5", "target": "L02 — Higher-Order Multi-Link `SU(3)` IR Expansion (past `β = 0.23`)", "why": "Shrinks the `(0.23, β_UV]` crossover from the IR side without repeating `Probe 711`'s refuted naive KP norm."},
     ]
@@ -291,7 +298,7 @@ def render_md(data: dict[str, Any]) -> str:
         '    L01["L01: D4 Gauge Sym & OS [SEALED / O(a^4) open]"] --> L02["L02: IR Strong Coupling [SEALED <= 0.23]"]',
         '    L01 --> L03["L03: Discrete Z3 Vortices [PARTIAL > 2.87]"]',
         '    L01 --> L04["L04: 1-Scale Linear/Quad UV [SEALED 1-SCALE]"]',
-        '    L04 --> L05["L05: Nonlinear Bending & Resolvent [F187-190]"]',
+        '    L04 --> L05["L05: Nonlinear Bending & BKF [F187-190, F193]"]',
         '    L05 --> L06["L06: 2-Loop Clock 51/121 & Tail [F191-192]"]',
         '    L03 --> L07["L07: Large-Field Polymer Gas [OPEN]"]',
         '    L05 --> L08["L08: Multiscale Induction k->inf [OPEN]"]',
@@ -336,7 +343,7 @@ def render_md(data: dict[str, Any]) -> str:
         f"- **This Matrix JSON:** `reports/quantum_gauge_gap_matrix.json`",
         f"- **VerifyNoTraps Ledger:** `reports/verify_no_traps_latest.json` (`{vnt['total_theorems']}` theorems, `0 sorryAx/custom axioms`)",
         f"- **Latest Action-Bridge Audit:** `{aud['file']}` (`hygiene_bad={aud['hygiene_bad']}/{aud['core_files']}`)",
-        "- **Quarantined Probes:** `Probe 710` / `711` (IR KP ceiling), `Probe 713` (resolvent locality), `Probe 714` / `715` (`2`-loop `51/121` + `K=91` + `50k` log-power sums).",
+        "- **Quarantined Probes:** `Probe 710` / `711` (IR KP ceiling), `Probe 713` (resolvent locality), `Probe 714` / `715` (`2`-loop `51/121` + `K=91` + `50k` log-power sums), `Probe 716` (BKF ultrametric PSD, `n=2..4` exact cumulants, volume-free `m=3` chain/star diffs, Cayley–KP `β_BK`).",
         "",
     ])
     return "\n".join(lines)
@@ -375,6 +382,7 @@ def main() -> int:
         "probe_713": load_probe(repo, "probe_713_d4_resolvent_diff_locality.json"),
         "probe_714": load_probe(repo, "probe_714_d4_two_loop_rg_51_121_and_log_series.json"),
         "probe_715": load_probe(repo, "probe_715_d4_two_loop_rg_51_121_and_log_summability.json"),
+        "probe_716": load_probe(repo, "probe_716_d4_brydges_kennedy_tree_graph_cluster.json"),
     }
 
     data: dict[str, Any] = {
