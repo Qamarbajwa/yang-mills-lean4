@@ -1,17 +1,17 @@
 {
   "audit": {
-    "all_files": 223,
-    "check_1a_plus": 92,
+    "all_files": 224,
+    "check_1a_plus": 93,
     "check_3a_nc": 11,
-    "core_files": 215,
-    "file": "action_bridge_audit_223.json",
+    "core_files": 216,
+    "file": "action_bridge_audit_224.json",
     "hygiene_bad": 0,
-    "strict_1a_v1": 50,
-    "strict_1a_v2": 51,
-    "sub_result_positive": 124
+    "strict_1a_v1": 51,
+    "strict_1a_v2": 52,
+    "sub_result_positive": 125
   },
-  "generated_utc": "2027-01-01T03:25:29.062717+00:00",
-  "git_head": "75ceb42",
+  "generated_utc": "2027-01-01T03:46:39.156575+00:00",
+  "git_head": "e8c207d",
   "horizon_lock": {
     "b1_flag1a_bound": true,
     "b2_locked_false": true,
@@ -21,7 +21,7 @@
   "layers": [
     {
       "layer": "L01",
-      "missing_math": "`O(a\u2074)` rotational anisotropy (`20.5%` residual on D\u2084 Symanzik tensor) and continuum Euclidean `O(4)` restoration.",
+      "missing_math": "`O(a\u2074)` gauge rotational anisotropy (`20.00%` on `D\u2084` vs. `75.00%` on `\u2124\u2074`, `Probe 718`: `baf81a614bf7`, shrinking `4\u00d7` per halving) and continuum Euclidean `O(4)` restoration.",
       "name": "Lattice & D\u2084 Gauge Symmetry",
       "next_target": "Symanzik `O(a\u2074)` improved triangle+plaquette action bound or `O(4)` continuum check (post-`F192`).",
       "physical_meaning": "4D root-lattice discretization (24 roots, 32 triangles/site), exact SU(3) gauge invariance, OS reflection positivity, and O(a\u00b2) rotational isotropy.",
@@ -34,7 +34,7 @@
       "name": "IR Strong Coupling",
       "next_target": "Higher-order joint unfrozen patch (`R=2` 3-link/tetrahedron `SU(3)` integration) or exact heat-kernel positivity.",
       "physical_meaning": "Unconditional uniform-in-L mass gap and exponential clustering when strong fluctuations kill long-range echoes.",
-      "sealed": "`F164` \u2192 `F174` \u2192 `F176` \u2192 `F185`: `\u03b2 \u2208 [0, 23/100]` (`+268%` from `0.0625`), `check_3a_nc = 11/215`. `Probe 710` (`8aff2914c2b1`): single-irrep KP `0.30/0.45`; `Probe 711` (`4567da67d34a`): multi-irrep CG foam NO-GO (`0.01\u20130.07`).",
+      "sealed": "`F164` \u2192 `F174` \u2192 `F176` \u2192 `F185`: `\u03b2 \u2208 [0, 23/100]` (`+268%` from `0.0625`), `check_3a_nc = 11/216`. `Probe 710` (`8aff2914c2b1`): single-irrep KP `0.30/0.45`; `Probe 711` (`4567da67d34a`): multi-irrep CG foam NO-GO (`0.01\u20130.07`).",
       "status": "SEALED \u2264 0.23 \u00b7 PARTIAL"
     },
     {
@@ -48,12 +48,12 @@
     },
     {
       "layer": "L04",
-      "missing_math": "Uniform-in-`(L, V, k)` lower spectral gap on the full gauge-fixed Hessian `A(V)` inside non-zero coarse backgrounds `V` across all scales `k`.",
+      "missing_math": "Propagating the uniform lower spectral gap `A(V) \u2265 c\u2080 I` across infinitely many RG scales `k \u2192 \u221e` (`L08`) and across the non-perturbative Gribov / crossover horizon `(23/100, \u03b2_UV]`.",
       "name": "Single-Scale Linear / Quadratic UV Pushback",
-      "next_target": "`F193`: gauge-invariant `A(V) \u2265 c_0 I` coercivity bound under small-field coarse plaquette threshold `\u03b4_k`.",
+      "next_target": "`L06` explicit `D\u2084` lattice 2-loop `\u0394\u2081` matching probe (`F196`) or non-Abelian `SU(3)` multi-block `L07`/`L05` discharge.",
       "physical_meaning": "Gauge-fixing the `165` physical fine links (`1,320` real `su(3)` DOFs) per coarse site, Schur Hessian relaxation, and Combes\u2013Thomas locality.",
-      "sealed": "`F175`, `F177`\u2013`F181`: `effWeightD4`, vacuum norm `W_small(V)/W_small(1)`, `6.40\u00d7\u20137.90\u00d7` Schur gain, `24/(\u03bc\u00b2+24)` CT contraction, `e^{-12\u03b2}` freeze bound.",
-      "status": "SEALED (1-SCALE)"
+      "sealed": "`F175`, `F177`\u2013`F181`, `F195`: `effWeightD4`, vacuum norm, `6.40\u00d7\u20137.90\u00d7` Schur gain, `24/(\u03bc\u00b2+24)` CT contraction, `e^{-12\u03b2}` freeze, AND uniform-in-`(L, V)` curved-background `A(V) \u2265 (c\u2080/2) I`, `\u2016A_V\u207b\u00b9\u2016_op \u2264 2/c\u2080`, zero Gribov modes, Schur/1-loop det stability wired into `F194` (`Probe 718`: `baf81a614bf7`, `\u03b4_crit=1/24`, `x\u2085` MK-4D jump `44.38\u00d7`).",
+      "status": "SEALED (1-SCALE, UNIFORM L,V)"
     },
     {
       "layer": "L05",
@@ -122,23 +122,23 @@
   "next_leverage_ranking": [
     {
       "rank": "1",
-      "target": "L04 \u2014 Gauge-Fixed Hessian `A(V) \u2265 c\u2080 I` Uniform in `(L, V, k)` (`F195`)",
-      "why": "Feeds both `L05` (uniform `\u03bc\u00b2` in `F190`/`F193` resolvent & `\u03b2_BK`) and `L08` (Balaban inductive hypothesis) directly."
-    },
-    {
-      "rank": "2",
       "target": "L07 \u2014 Raw Non-Abelian `SU(3)` Multi-Block `W_full/W_small = Z_poly` Derivation",
       "why": "Upgrades `F194`'s sealed entropy + KP radius + ratio bridge into an unconditional Haar-integral polymer factorization."
     },
     {
-      "rank": "3",
+      "rank": "2",
       "target": "L05 \u2014 Raw Non-Abelian `SU(3)` Small-Field BKF Envelope Derivation",
       "why": "Upgrades `F193`'s discharged tree-graph envelope from conditional BKF hypothesis to raw `SU(3)` Gaussian-IBP theorem across `\u03b2 > \u03b2_BK`."
     },
     {
-      "rank": "4",
+      "rank": "3",
       "target": "L06 \u2014 Explicit `D\u2084` Lattice 2-Loop `\u0394\u2081` Perturbative Matching Probe",
       "why": "Connects the exact continuum `18 b\u2081 ln 2` in `F191`\u2013`F192` to the actual `D\u2084` triangle-action Feynman diagrams (zero scheme mismatch)."
+    },
+    {
+      "rank": "4",
+      "target": "L08 \u2014 Typed Multi-Scale Balaban Inductive Hypothesis (`k \u2192 \u221e`)",
+      "why": "Combines `F195` (`L04`), `F193` (`L05`), `F192` (`L06`), and `F194` (`L07`) into one unified Banach contraction envelope."
     },
     {
       "rank": "5",
@@ -147,14 +147,14 @@
     }
   ],
   "schema": "quantum_gauge_gap_matrix_v1",
-  "sha256": "75d790cbfc657b750567afba2063e559cfdda47e1e7c3d109ca1992efda56d3a",
+  "sha256": "5ad396675b0cb0eba13e3d018605e4faf82e80f52c30254d3755ba5633e0b597",
   "vendor_leaks": 0,
   "verify_no_traps": {
-    "tier_a": 1863,
+    "tier_a": 1868,
     "tier_a_bridge": 196,
-    "tier_a_core": 1667,
+    "tier_a_core": 1672,
     "tier_b": 726,
     "tier_c": 5716,
-    "total_theorems": 8305
+    "total_theorems": 8310
   }
 }

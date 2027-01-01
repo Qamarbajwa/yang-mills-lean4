@@ -138,6 +138,13 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
     p715 = probes.get("probe_715") or {}
     p716 = probes.get("probe_716") or {}
     p717 = probes.get("probe_717") or {}
+    p718 = probes.get("probe_718") or {}
+    p718_sha = (p718.get("sha256_payload") or "")[:12] or "baf81a614bf7"
+    p718_x3 = p718.get("x3_d4_isotropy") or {}
+    p718_x5 = p718.get("x5_su3_crossover") or {}
+    p718_d4_sp = p718_x3.get("d4_r4_spread_pct", 20.0)
+    p718_z4_sp = p718_x3.get("z4_r4_spread_pct", 75.0)
+    p718_mk = p718_x5.get("mk4d_jump_1p0_to_3p5", 44.38)
     p717_sha = (p717.get("sha256_payload") or "")[:12] or "933240793536"
     p717_ent = (p717.get("fuss_catalan_entropy") or {}).get("binomial_base_24e", 65.2388)
     p717_kl = (p717.get("fuss_catalan_entropy") or {}).get("klarner_base_24_24_over_23_23", 63.8748)
@@ -165,7 +172,7 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
             "name": "Lattice & D₄ Gauge Symmetry",
             "physical_meaning": "4D root-lattice discretization (24 roots, 32 triangles/site), exact SU(3) gauge invariance, OS reflection positivity, and O(a²) rotational isotropy.",
             "sealed": "`F162`–`F163`, `F165`, `F179`: `wilsonHaarD4`, `FLAG1A` exact ∀β≥0, `Even L≥4`; `O(a²)` rotational isotropy exact.",
-            "missing_math": "`O(a⁴)` rotational anisotropy (`20.5%` residual on D₄ Symanzik tensor) and continuum Euclidean `O(4)` restoration.",
+            "missing_math": f"`O(a⁴)` gauge rotational anisotropy (`{p718_d4_sp:.2f}%` on `D₄` vs. `{p718_z4_sp:.2f}%` on `ℤ⁴`, `Probe 718`: `{p718_sha}`, shrinking `4×` per halving) and continuum Euclidean `O(4)` restoration.",
             "next_target": "Symanzik `O(a⁴)` improved triangle+plaquette action bound or `O(4)` continuum check (post-`F192`).",
             "status": "SEALED · O(a⁴) PARTIAL",
         },
@@ -191,10 +198,10 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
             "layer": "L04",
             "name": "Single-Scale Linear / Quadratic UV Pushback",
             "physical_meaning": "Gauge-fixing the `165` physical fine links (`1,320` real `su(3)` DOFs) per coarse site, Schur Hessian relaxation, and Combes–Thomas locality.",
-            "sealed": "`F175`, `F177`–`F181`: `effWeightD4`, vacuum norm `W_small(V)/W_small(1)`, `6.40×–7.90×` Schur gain, `24/(μ²+24)` CT contraction, `e^{-12β}` freeze bound.",
-            "missing_math": "Uniform-in-`(L, V, k)` lower spectral gap on the full gauge-fixed Hessian `A(V)` inside non-zero coarse backgrounds `V` across all scales `k`.",
-            "next_target": "`F193`: gauge-invariant `A(V) ≥ c_0 I` coercivity bound under small-field coarse plaquette threshold `δ_k`.",
-            "status": "SEALED (1-SCALE)",
+            "sealed": f"`F175`, `F177`–`F181`, `F195`: `effWeightD4`, vacuum norm, `6.40×–7.90×` Schur gain, `24/(μ²+24)` CT contraction, `e^{{-12β}}` freeze, AND uniform-in-`(L, V)` curved-background `A(V) ≥ (c₀/2) I`, `‖A_V⁻¹‖_op ≤ 2/c₀`, zero Gribov modes, Schur/1-loop det stability wired into `F194` (`Probe 718`: `{p718_sha}`, `δ_crit=1/24`, `x₅` MK-4D jump `{p718_mk:.2f}×`).",
+            "missing_math": "Propagating the uniform lower spectral gap `A(V) ≥ c₀ I` across infinitely many RG scales `k → ∞` (`L08`) and across the non-perturbative Gribov / crossover horizon `(23/100, β_UV]`.",
+            "next_target": "`L06` explicit `D₄` lattice 2-loop `Δ₁` matching probe (`F196`) or non-Abelian `SU(3)` multi-block `L07`/`L05` discharge.",
+            "status": "SEALED (1-SCALE, UNIFORM L,V)",
         },
         {
             "layer": "L05",
@@ -264,10 +271,10 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
 
 def build_leverage_ranking() -> list[dict[str, str]]:
     return [
-        {"rank": "1", "target": "L04 — Gauge-Fixed Hessian `A(V) ≥ c₀ I` Uniform in `(L, V, k)` (`F195`)", "why": "Feeds both `L05` (uniform `μ²` in `F190`/`F193` resolvent & `β_BK`) and `L08` (Balaban inductive hypothesis) directly."},
-        {"rank": "2", "target": "L07 — Raw Non-Abelian `SU(3)` Multi-Block `W_full/W_small = Z_poly` Derivation", "why": "Upgrades `F194`'s sealed entropy + KP radius + ratio bridge into an unconditional Haar-integral polymer factorization."},
-        {"rank": "3", "target": "L05 — Raw Non-Abelian `SU(3)` Small-Field BKF Envelope Derivation", "why": "Upgrades `F193`'s discharged tree-graph envelope from conditional BKF hypothesis to raw `SU(3)` Gaussian-IBP theorem across `β > β_BK`."},
-        {"rank": "4", "target": "L06 — Explicit `D₄` Lattice 2-Loop `Δ₁` Perturbative Matching Probe", "why": "Connects the exact continuum `18 b₁ ln 2` in `F191`–`F192` to the actual `D₄` triangle-action Feynman diagrams (zero scheme mismatch)."},
+        {"rank": "1", "target": "L07 — Raw Non-Abelian `SU(3)` Multi-Block `W_full/W_small = Z_poly` Derivation", "why": "Upgrades `F194`'s sealed entropy + KP radius + ratio bridge into an unconditional Haar-integral polymer factorization."},
+        {"rank": "2", "target": "L05 — Raw Non-Abelian `SU(3)` Small-Field BKF Envelope Derivation", "why": "Upgrades `F193`'s discharged tree-graph envelope from conditional BKF hypothesis to raw `SU(3)` Gaussian-IBP theorem across `β > β_BK`."},
+        {"rank": "3", "target": "L06 — Explicit `D₄` Lattice 2-Loop `Δ₁` Perturbative Matching Probe", "why": "Connects the exact continuum `18 b₁ ln 2` in `F191`–`F192` to the actual `D₄` triangle-action Feynman diagrams (zero scheme mismatch)."},
+        {"rank": "4", "target": "L08 — Typed Multi-Scale Balaban Inductive Hypothesis (`k → ∞`)", "why": "Combines `F195` (`L04`), `F193` (`L05`), `F192` (`L06`), and `F194` (`L07`) into one unified Banach contraction envelope."},
         {"rank": "5", "target": "L02 — Higher-Order Multi-Link `SU(3)` IR Expansion (past `β = 0.23`)", "why": "Shrinks the `(0.23, β_UV]` crossover from the IR side without repeating `Probe 711`'s refuted naive KP norm."},
     ]
 
@@ -302,7 +309,7 @@ def render_md(data: dict[str, Any]) -> str:
         "flowchart TD",
         '    L01["L01: D4 Gauge Sym & OS [SEALED / O(a^4) open]"] --> L02["L02: IR Strong Coupling [SEALED <= 0.23]"]',
         '    L01 --> L03["L03: Discrete Z3 Vortices [PARTIAL > 2.87]"]',
-        '    L01 --> L04["L04: 1-Scale Linear/Quad UV [SEALED 1-SCALE]"]',
+        '    L01 --> L04["L04: 1-Scale Linear/Quad UV [F195 UNIFORM L,V]"]',
         '    L04 --> L05["L05: Nonlinear Bending & BKF [F187-190, F193]"]',
         '    L05 --> L06["L06: 2-Loop Clock 51/121 & Tail [F191-192]"]',
         '    L03 --> L07["L07: Large-Field Polymer Gas [F194 PARTIAL]"]',
@@ -348,7 +355,7 @@ def render_md(data: dict[str, Any]) -> str:
         f"- **This Matrix JSON:** `reports/quantum_gauge_gap_matrix.json`",
         f"- **VerifyNoTraps Ledger:** `reports/verify_no_traps_latest.json` (`{vnt['total_theorems']}` theorems, `0 sorryAx/custom axioms`)",
         f"- **Latest Action-Bridge Audit:** `{aud['file']}` (`hygiene_bad={aud['hygiene_bad']}/{aud['core_files']}`)",
-        "- **Quarantined Probes:** `Probe 710` / `711` (IR KP ceiling), `Probe 713` (resolvent locality), `Probe 714` / `715` (`2`-loop `51/121` + `K=91` + `50k` log-power sums), `Probe 716` (BKF ultrametric PSD, `n=2..4` cumulants, `β_BK`), `Probe 717` (`D₄` Fuss–Catalan `24e` entropy, `25`-neighbor KP `1/(624e²)`, `W_full/W_small` ratio locality).",
+        "- **Quarantined Probes:** `Probe 710` / `711` (IR KP ceiling), `Probe 713` (resolvent locality), `Probe 714` / `715` (`2`-loop `51/121` + `K=91` + `50k` log-power sums), `Probe 716` (BKF ultrametric PSD, `n=2..4` cumulants, `β_BK`), `Probe 717` (`D₄` Fuss–Catalan `24e` entropy, `25`-nbhd KP `1/(624e²)`, `W_full/W_small` ratio), `Probe 718` (`x₃` `20%` vs `75%`, `x₅` `44.38×` MK-4D jump, `L04` uniform curved Hessian floor).",
         "",
     ])
     return "\n".join(lines)
@@ -389,6 +396,7 @@ def main() -> int:
         "probe_715": load_probe(repo, "probe_715_d4_two_loop_rg_51_121_and_log_summability.json"),
         "probe_716": load_probe(repo, "probe_716_d4_brydges_kennedy_tree_graph_cluster.json"),
         "probe_717": load_probe(repo, "probe_717_d4_large_field_polymer_entropy_kp.json"),
+        "probe_718": load_probe(repo, "probe_718_d4_x3_x5_and_l04_hessian_coercivity.json"),
     }
 
     data: dict[str, Any] = {
