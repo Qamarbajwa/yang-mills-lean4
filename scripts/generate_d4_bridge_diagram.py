@@ -535,7 +535,7 @@ def render_svg(
   <text x="699" y="{y_deck + 20.5}" text-anchor="middle" class="t-badge" fill="{C_OPEN}">{esc(ir_gap_note)}</text>
 
   <rect x="1002" y="{y_deck + 7}" width="260" height="20" rx="4" fill="{C_RG_BG}" stroke="{C_RG_BD}" stroke-width="1.1"/>
-  <text x="1132" y="{y_deck + 20.5}" text-anchor="middle" class="t-badge" fill="{C_RG}">F175&#x2013;F199 &#x00b7; 1-SCALE TOOLS</text>
+  <text x="1132" y="{y_deck + 20.5}" text-anchor="middle" class="t-badge" fill="{C_RG}">F175&#x2013;F200 &#x00b7; 1-SCALE TOOLS</text>
 
   <rect x="1330" y="{y_deck + 7}" width="160" height="20" rx="4" fill="{C_OPEN_BG}" stroke="{C_OPEN_BD}" stroke-width="1.1"/>
   <text x="1410" y="{y_deck + 20.5}" text-anchor="middle" class="t-badge" fill="{C_OPEN}">OPEN: a&#x2192;0 | b3=false</text>
@@ -567,11 +567,11 @@ def render_svg(
     <rect x="996" y="149" width="298" height="96" rx="7" fill="{C_RG_BG}" stroke="{C_RG_BD}" stroke-width="1.6"/>
     <rect x="1008" y="158" width="76" height="17" rx="4" fill="{C_RG}"/>
     <text x="1046" y="170" text-anchor="middle" class="t-badge" fill="#fff">SEALED S04</text>
-    <text x="1092" y="170.5" class="t-card-h" fill="{C_RG}">Scale-2 RG, FTC &amp; F199</text>
+    <text x="1092" y="170.5" class="t-card-h" fill="{C_RG}">Scale-2 RG, BKF &amp; F200</text>
     <text x="1008" y="190" class="t-mono" fill="{C_INK}">F175&#x2013;185: Schur, CT e^-12&#x03B2;, m_v, s=1</text>
     <text x="1008" y="206" class="t-mono" fill="{C_INK}">F186: 2.87 (&#x2124;&#x2083; disc.) | F191&#x2013;92: 51/121</text>
-    <text x="1008" y="222" class="t-body">F193&#x2013;98: BKF, c&#x2080;/2, D=25, FTC 1.97e-4</text>
-    <text x="1008" y="237" class="t-mono" fill="{C_RG}" font-weight="700">F199: Haar-Pr&#x00fc;fer 36&#x03BB;/&#x03BC;&#x00b2;&lt;1</text>
+    <text x="1008" y="222" class="t-body">F193&#x2013;99: BKF, c&#x2080;/2, FTC, Pr&#x00fc;fer 36&#x03BB;/&#x03BC;&#x00b2;</text>
+    <text x="1008" y="237" class="t-mono" fill="{C_RG}" font-weight="700">F200: &#x03B2;=3/g&#x00b2; &#x00b7; &#x0394;&#x2081;=18b&#x2081;ln2 scheme inv.</text>
   </g>
 
   <g class="span-card" data-card="cont" filter="url(#cardShadow)">
@@ -674,7 +674,7 @@ def render_html(svg: str, ledger: dict[str, Any]) -> str:
     details = {
         "ir": f"Unconditional D4 SU(3) Check 3A uniform-in-L exponential clustering ({sc_chain}). Latest sealed milestone {ir_ms} reaches beta = {ir_frac} ({sc_last['beta_dec']:.4f}) with 0 RNG and 0 numeric quadrature.",
         "gap": f"Tier 2 OPEN (b2 = false): No unconditional uniform-in-L proof covers the non-perturbative crossover ({ir_frac}, beta_UV] (Hypothesis 4.1). Note: 2.87 is F186 discrete Z3 Peierls only — NOT continuous PSU(3) UV closure. Needs uniform curved-Haar BKF (L05) + signed Mayer bulk cancellation (L07).",
-        "rg": "Sealed 1-scale tools F175-F199: effWeightD4/effWeightSmallD4/effActionDefectD4, Symanzik (35/79, 44/79), CT freeze exp(-12*beta), F186 discrete Z3 Peierls (2.87 only), 2-loop 51/121 Phi, F193 BKF, F194/F196 Jensen polymer dom. (D_block=25), F195 uniform-in-(L,V) Hessian floor c0/2, F197 raw SU(3) Duhamel 3^m / 9^(n-1) hub + quartic restabilization, F198 signed Mayer FTC bulk cancellation (a0=1/26, z1<=1.968e-4), and F199 curved-Haar V_Haar + Prufer-Cayley (d_v-1)! cancellation (36*lam/mu^2<1).",
+        "rg": "Sealed 1-scale tools F175-F200: effWeightD4/effWeightSmallD4/effActionDefectD4, Symanzik (35/79, 44/79), CT freeze exp(-12*beta), F186 discrete Z3 Peierls (2.87 only), 2-loop 51/121 Phi, F193 BKF, F194/F196 Jensen polymer dom. (D_block=25), F195 uniform-in-(L,V) Hessian floor c0/2, F197 raw SU(3) Duhamel 3^m / 9^(n-1) hub + quartic restabilization, F198 signed Mayer FTC bulk cancellation (a0=1/26, z1<=1.968e-4), F199 curved-Haar V_Haar + Prufer-Cayley (d_v-1)! cancellation (36*lam/mu^2<1), and F200 D4 beta=3/g^2 flux isotropy + exact 2-loop scheme invariance + 24-root propagator identity.",
         "cont": "Tier 2 OPEN (b3 = false): Continuum limit a(beta) -> 0, OS0'-OS4 Wightman reconstruction on R^4, physical mass gap Delta_phys > 0, and general centerless gauge groups (SO(3), PSU(3), G2).",
         "base": "F162 (FLAG1A gauge invariance on 24-root D4 lattice, Even L >= 4, m_tri = 1) + F163/F165 (0-straddling reflection plane, OS positivity & log-convexity for all beta >= 0).",
         "gpu": "MS-07 numerical guidance ONLY (2x2 SU(2) on RTX A2000, L=16..24, beta=1.38..1.50, R = 0.1211 +/- 0.0059, chi^2/dof = 0.75; plus SU(3) L=8 0-RNG cooling S_Z3=12). Strictly separated from Lean 4 SU(3) proofs.",

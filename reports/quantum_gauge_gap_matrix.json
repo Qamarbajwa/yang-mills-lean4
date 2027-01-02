@@ -1,17 +1,17 @@
 {
   "audit": {
-    "all_files": 228,
-    "check_1a_plus": 97,
+    "all_files": 229,
+    "check_1a_plus": 98,
     "check_3a_nc": 11,
-    "core_files": 220,
-    "file": "action_bridge_audit_228.json",
+    "core_files": 221,
+    "file": "action_bridge_audit_229.json",
     "hygiene_bad": 0,
-    "strict_1a_v1": 55,
-    "strict_1a_v2": 56,
-    "sub_result_positive": 129
+    "strict_1a_v1": 56,
+    "strict_1a_v2": 57,
+    "sub_result_positive": 130
   },
-  "generated_utc": "2027-01-02T01:11:32.708456+00:00",
-  "git_head": "6d09af7",
+  "generated_utc": "2027-01-02T10:39:26.417092+00:00",
+  "git_head": "f39c84f",
   "horizon_lock": {
     "b1_flag1a_bound": true,
     "b2_locked_false": true,
@@ -34,7 +34,7 @@
       "name": "IR Strong Coupling",
       "next_target": "Higher-order joint unfrozen patch (`R=2` 3-link/tetrahedron `SU(3)` integration) or exact heat-kernel positivity.",
       "physical_meaning": "Unconditional uniform-in-L mass gap and exponential clustering when strong fluctuations kill long-range echoes.",
-      "sealed": "`F164` \u2192 `F174` \u2192 `F176` \u2192 `F185`: `\u03b2 \u2208 [0, 23/100]` (`+268%` from `0.0625`), `check_3a_nc = 11/220`. `Probe 710` (`8aff2914c2b1`): single-irrep KP `0.30/0.45`; `Probe 711` (`4567da67d34a`): multi-irrep CG foam NO-GO (`0.01\u20130.07`).",
+      "sealed": "`F164` \u2192 `F174` \u2192 `F176` \u2192 `F185`: `\u03b2 \u2208 [0, 23/100]` (`+268%` from `0.0625`), `check_3a_nc = 11/221`. `Probe 710` (`8aff2914c2b1`): single-irrep KP `0.30/0.45`; `Probe 711` (`4567da67d34a`): multi-irrep CG foam NO-GO (`0.01\u20130.07`).",
       "status": "SEALED \u2264 0.23 \u00b7 PARTIAL"
     },
     {
@@ -66,12 +66,12 @@
     },
     {
       "layer": "L06",
-      "missing_math": "Proving the dynamic `SU(3)` `effWeightD4` 2-loop/3-loop matching `(1/2)\u03b2\u00b2 Var_loc[S\u2083] - \u03b2 E_loc[S\u2084] = -\u0394\u2081/\u03b2 + O((ln \u03b2)^{6p}/\u03b2\u00b2)` unconditionally in `(L, V, k)`.",
+      "missing_math": "Evaluating raw non-Abelian `D\u2084` 1-loop/2-loop Feynman diagrams directly from `wilsonHaarD4` for `(c\u2081(D\u2084), c\u2082(D\u2084))` and proving `(1/2)\u03b2\u00b2 Var_loc[S\u2083] - \u03b2 E_loc[S\u2084] = -\u0394\u2081/\u03b2 + O((ln \u03b2)^{6p}/\u03b2\u00b2)` unconditionally in `(L, V, k)`.",
       "name": "2-Loop Running Clock & Tail Summability",
-      "next_target": "Compute/verify explicit `D\u2084` lattice 2-loop `\u0394\u2081` coefficient (`18 b\u2081 ln 2` vs. scheme constant) via `0`-RNG lattice perturbation probe.",
+      "next_target": "`L07` raw `SU(3)` Haar derivation of signed Mayer `z_V(\u03b3)` or `L05` curved-manifold iterated pushforward + covariant Wick IBP.",
       "physical_meaning": "Exact asymptotic-freedom running of `\u03b2_k = 3/g_k\u00b2` (`b\u2081/(2 b\u2080\u00b2) = 51/121`) so `O(1/\u03b2_k)` cancels and only summable `O((ln \u03b2_k)^{6p}/\u03b2_k\u00b2)` remains.",
-      "sealed": "`F191` (`4bd2f1d`) + `F192`: `\u0394\u2081(D\u2084)=0.051034`, `\u0394\u2081(\u2124\u2074)=0.204136 (4\u00d7)`, `2^{-\u03a6(\u03b2)}=\u03b2^{51/121}e^{-\u03b2/(6b\u2080)}`, `K=91` drift `-0.051406` (bound `\u2264 0.051829`, `max_ratio=0.9985`), `(12p/e)^{6p}` (`p=1`: `657.84`, `403.4\u00d7` tighter).",
-      "status": "SEALED (ALGEBRA/TAIL) \u00b7 MATCHING OPEN"
+      "sealed": "`F191` (`4bd2f1d`) + `F192` + **`F200`**: `D\u2084` `96`/`32`-triangle flux isotropy (`\u03b2_D4=3/g\u00b2`, err `5.33e-15`), `\u0394\u2081(D\u2084)=0.051034`, `\u0394\u2081(\u2124\u2074)=0.204136 (4\u00d7)`, `2^{-\u03a6(\u03b2)}=\u03b2^{51/121}e^{-\u03b2/(6b\u2080)}`, **exact 2-loop scheme invariance `(c\u2081,c\u2082)` cancellation with `C_3loop/\u03b2\u00b2` bound, `24`-root propagator `0\u22644-(2/3)\u2211c_i c_j\u226416/3` (`G_RW=1.105844`, `P\u2080a\u00b2=0.276461`), and `effWeightD4`/`F199` wiring** (`Probe 725`: `47617cb7bd02`).",
+      "status": "PARTIAL (SCHEME/NORM SEALED)"
     },
     {
       "layer": "L07",
@@ -122,23 +122,23 @@
   "next_leverage_ranking": [
     {
       "rank": "1",
-      "target": "L06 \u2014 Explicit `D\u2084` Lattice 2-Loop `\u0394\u2081` Perturbative Matching Probe (`F200`)",
-      "why": "Connects the exact continuum `18 b\u2081 ln 2` in `F191`\u2013`F192` to the actual `D\u2084` triangle-action Feynman diagrams (zero scheme mismatch)."
-    },
-    {
-      "rank": "2",
       "target": "L07 \u2014 Raw `SU(3)` Haar-Integral Derivation of Signed Mayer Activities `z_V(\u03b3)`",
       "why": "Discharges `F198`'s `hrep_V`/`hrep_1` representation hypothesis directly from `effWeightD4` via `F196` seam splitting."
     },
     {
-      "rank": "3",
+      "rank": "2",
       "target": "L05 \u2014 Curved-Manifold Iterated Pushforward & Covariant Wick IBP",
       "why": "Discharges `F199`'s abstract `hbkf_env` hypothesis directly on the curved `SU(3)` fiber across scales `k`."
     },
     {
+      "rank": "3",
+      "target": "L06 \u2014 Raw Non-Abelian `D\u2084` 1-Loop/2-Loop Diagram Evaluation of `(c\u2081(D\u2084), c\u2082(D\u2084))`",
+      "why": "Computes the exact scheme-matching constants `(c\u2081, c\u2082)` directly from `wilsonHaarD4` now that `F200` proved exact scheme invariance at `O(1)` and `O(1/\u03b2)`."
+    },
+    {
       "rank": "4",
       "target": "L08 \u2014 Typed Multi-Scale Balaban Inductive Hypothesis (`k \u2192 \u221e`)",
-      "why": "Combines `F195` (`L04`), `F193`/`F197`/`F199` (`L05`), `F192` (`L06`), and `F194`/`F196`/`F198` (`L07`) into one unified Banach contraction envelope."
+      "why": "Combines `F195` (`L04`), `F193`/`F197`/`F199` (`L05`), `F192`/`F200` (`L06`), and `F194`/`F196`/`F198` (`L07`) into one unified Banach contraction envelope."
     },
     {
       "rank": "5",
@@ -147,14 +147,14 @@
     }
   ],
   "schema": "quantum_gauge_gap_matrix_v1",
-  "sha256": "dcdfd5ea71aea0beb10bdb217881bda9ef67bf3bfe4e03782fd7ceb34622ca7b",
+  "sha256": "22a355ea09e69b494a8a19bcb2c129432ef7b79b0237dca2b02b3b444cb1d640",
   "vendor_leaks": 0,
   "verify_no_traps": {
-    "tier_a": 1888,
+    "tier_a": 1893,
     "tier_a_bridge": 196,
-    "tier_a_core": 1692,
+    "tier_a_core": 1697,
     "tier_b": 727,
-    "tier_c": 5722,
-    "total_theorems": 8337
+    "tier_c": 5723,
+    "total_theorems": 8343
   }
 }

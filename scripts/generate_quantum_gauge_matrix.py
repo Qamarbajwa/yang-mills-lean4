@@ -149,6 +149,13 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
     p723_bl = ((p723.get("part3_beta_f199_thresholds") or {}).get("rows")) or []
     p723_b1 = next((r["beta_F199"] for r in p723_bl if r.get("c_comb") == 1.0 and r.get("p") == 0.5 and r.get("mu") == 1.0), 2109.00)
     p723_b32 = next((r["beta_F199"] for r in p723_bl if r.get("c_comb") == 32.0 and r.get("p") == 0.5 and r.get("mu") == 1.0), 166521.12)
+    p725 = probes.get("probe_725") or {}
+    p725_sha = (p725.get("sha256_payload") or "")[:12] or "47617cb7bd02"
+    p725_fi = p725.get("flux_isotropy") or {}
+    p725_err = p725_fi.get("max_flux_isotropy_err", 5.329e-15)
+    p725_pw = p725.get("propagator_and_walks") or {}
+    p725_grw = p725_pw.get("d4_G_RW_richardson_L48_L64", 1.1058438)
+    p725_p0 = p725_pw.get("d4_P0_a2_richardson_L48_L64", 0.27646095)
     p721_sha = (p721.get("sha256") or "")[:12] or "8a5fb3c6117d"
     p721_p2 = p721.get("part2_d4_signed_kp") or {}
     p721_z1 = p721_p2.get("z1_signed_crit", 1.968284e-4)
@@ -241,10 +248,10 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
             "layer": "L06",
             "name": "2-Loop Running Clock & Tail Summability",
             "physical_meaning": "Exact asymptotic-freedom running of `β_k = 3/g_k²` (`b₁/(2 b₀²) = 51/121`) so `O(1/β_k)` cancels and only summable `O((ln β_k)^{6p}/β_k²)` remains.",
-            "sealed": f"`F191` (`4bd2f1d`) + `F192`: `Δ₁(D₄)={d1_d4:.6f}`, `Δ₁(ℤ⁴)={d1_z4:.6f} (4×)`, `2^{{-Φ(β)}}=β^{{51/121}}e^{{-β/(6b₀)}}`, `K=91` drift `{drift_2l:.6f}` (bound `≤ {cum_bd:.6f}`, `max_ratio={max_r:.4f}`), `(12p/e)^{{6p}}` (`p=1`: `{p1_sum:.2f}`, `{p1_gain:.1f}×` tighter).",
-            "missing_math": "Proving the dynamic `SU(3)` `effWeightD4` 2-loop/3-loop matching `(1/2)β² Var_loc[S₃] - β E_loc[S₄] = -Δ₁/β + O((ln β)^{6p}/β²)` unconditionally in `(L, V, k)`.",
-            "next_target": "Compute/verify explicit `D₄` lattice 2-loop `Δ₁` coefficient (`18 b₁ ln 2` vs. scheme constant) via `0`-RNG lattice perturbation probe.",
-            "status": "SEALED (ALGEBRA/TAIL) · MATCHING OPEN",
+            "sealed": f"`F191` (`4bd2f1d`) + `F192` + **`F200`**: `D₄` `96`/`32`-triangle flux isotropy (`β_D4=3/g²`, err `{p725_err:.2e}`), `Δ₁(D₄)={d1_d4:.6f}`, `Δ₁(ℤ⁴)={d1_z4:.6f} (4×)`, `2^{{-Φ(β)}}=β^{{51/121}}e^{{-β/(6b₀)}}`, **exact 2-loop scheme invariance `(c₁,c₂)` cancellation with `C_3loop/β²` bound, `24`-root propagator `0≤4-(2/3)∑c_i c_j≤16/3` (`G_RW={p725_grw:.6f}`, `P₀a²={p725_p0:.6f}`), and `effWeightD4`/`F199` wiring** (`Probe 725`: `{p725_sha}`).",
+            "missing_math": "Evaluating raw non-Abelian `D₄` 1-loop/2-loop Feynman diagrams directly from `wilsonHaarD4` for `(c₁(D₄), c₂(D₄))` and proving `(1/2)β² Var_loc[S₃] - β E_loc[S₄] = -Δ₁/β + O((ln β)^{6p}/β²)` unconditionally in `(L, V, k)`.",
+            "next_target": "`L07` raw `SU(3)` Haar derivation of signed Mayer `z_V(γ)` or `L05` curved-manifold iterated pushforward + covariant Wick IBP.",
+            "status": "PARTIAL (SCHEME/NORM SEALED)",
         },
         {
             "layer": "L07",
@@ -296,10 +303,10 @@ def build_layers(audit: dict[str, Any], vnt: dict[str, Any], probes: dict[str, A
 
 def build_leverage_ranking() -> list[dict[str, str]]:
     return [
-        {"rank": "1", "target": "L06 — Explicit `D₄` Lattice 2-Loop `Δ₁` Perturbative Matching Probe (`F200`)", "why": "Connects the exact continuum `18 b₁ ln 2` in `F191`–`F192` to the actual `D₄` triangle-action Feynman diagrams (zero scheme mismatch)."},
-        {"rank": "2", "target": "L07 — Raw `SU(3)` Haar-Integral Derivation of Signed Mayer Activities `z_V(γ)`", "why": "Discharges `F198`'s `hrep_V`/`hrep_1` representation hypothesis directly from `effWeightD4` via `F196` seam splitting."},
-        {"rank": "3", "target": "L05 — Curved-Manifold Iterated Pushforward & Covariant Wick IBP", "why": "Discharges `F199`'s abstract `hbkf_env` hypothesis directly on the curved `SU(3)` fiber across scales `k`."},
-        {"rank": "4", "target": "L08 — Typed Multi-Scale Balaban Inductive Hypothesis (`k → ∞`)", "why": "Combines `F195` (`L04`), `F193`/`F197`/`F199` (`L05`), `F192` (`L06`), and `F194`/`F196`/`F198` (`L07`) into one unified Banach contraction envelope."},
+        {"rank": "1", "target": "L07 — Raw `SU(3)` Haar-Integral Derivation of Signed Mayer Activities `z_V(γ)`", "why": "Discharges `F198`'s `hrep_V`/`hrep_1` representation hypothesis directly from `effWeightD4` via `F196` seam splitting."},
+        {"rank": "2", "target": "L05 — Curved-Manifold Iterated Pushforward & Covariant Wick IBP", "why": "Discharges `F199`'s abstract `hbkf_env` hypothesis directly on the curved `SU(3)` fiber across scales `k`."},
+        {"rank": "3", "target": "L06 — Raw Non-Abelian `D₄` 1-Loop/2-Loop Diagram Evaluation of `(c₁(D₄), c₂(D₄))`", "why": "Computes the exact scheme-matching constants `(c₁, c₂)` directly from `wilsonHaarD4` now that `F200` proved exact scheme invariance at `O(1)` and `O(1/β)`."},
+        {"rank": "4", "target": "L08 — Typed Multi-Scale Balaban Inductive Hypothesis (`k → ∞`)", "why": "Combines `F195` (`L04`), `F193`/`F197`/`F199` (`L05`), `F192`/`F200` (`L06`), and `F194`/`F196`/`F198` (`L07`) into one unified Banach contraction envelope."},
         {"rank": "5", "target": "L02 — Higher-Order Multi-Link `SU(3)` IR Expansion (past `β = 0.23`)", "why": "Shrinks the `(0.23, β_UV]` crossover from the IR side without repeating `Probe 711`'s refuted naive KP norm."},
     ]
 
@@ -336,7 +343,7 @@ def render_md(data: dict[str, Any]) -> str:
         '    L01 --> L03["L03: Discrete Z3 Vortices [2.87 disc. only]"]',
         '    L01 --> L04["L04: 1-Scale Linear/Quad UV [F195 UNIFORM L,V]"]',
         '    L04 --> L05["L05: Haar/Prufer BKF [F187-190, F193, F197, F199]"]',
-        '    L05 --> L06["L06: 2-Loop Clock 51/121 & Tail [F191-192]"]',
+        '    L05 --> L06["L06: 2-Loop 51/121 & Scheme [F191-192, F200]"]',
         '    L03 --> L07["L07: Signed Mayer Gas [F194/F196/F198 PARTIAL]"]',
         '    L05 --> L08["L08: Multiscale Induction k->inf [OPEN]"]',
         '    L06 --> L08',
@@ -380,7 +387,7 @@ def render_md(data: dict[str, Any]) -> str:
         f"- **This Matrix JSON:** `reports/quantum_gauge_gap_matrix.json`",
         f"- **VerifyNoTraps Ledger:** `reports/verify_no_traps_latest.json` (`{vnt['total_theorems']}` theorems, `0 sorryAx/custom axioms`)",
         f"- **Latest Action-Bridge Audit:** `{aud['file']}` (`hygiene_bad={aud['hygiene_bad']}/{aud['core_files']}`)",
-        "- **Quarantined Probes:** `Probe 710`–`711` (IR KP ceiling), `Probe 713` (resolvent locality), `Probe 714`–`715` (`2`-loop `51/121` + `50k` sums), `Probe 716` (BKF PSD + `β_BK`), `Probe 717` (`24e` entropy, `1/(624e²)`), `Probe 718` (`x₃`/`x₅`/`L04` floor), `Probe 719` (`D_block=25`, `O(1)` Jensen seam decoupling, `β_F196`), `Probe 720` (Duhamel `m=1..4 ≤ 1`, `9^{n-1}` hub, `β_F197`), `Probe 721` (signed `C₆`/`C₈`/`Q₃` FTC bulk cancel, `z₁=1.968e-4`, `β_F198`), `Probe 722` (`D₄` 4-carrier benchmark), `Probe 723` (curved-Haar `V_Haar` + Prüfer–Cayley `1..55440`, `β_F199`).",
+        "- **Quarantined Probes:** `Probe 710`–`711` (IR KP ceiling), `Probe 713` (resolvent locality), `Probe 714`–`715` (`2`-loop `51/121` + `50k` sums), `Probe 716` (BKF PSD + `β_BK`), `Probe 717` (`24e` entropy, `1/(624e²)`), `Probe 718` (`x₃`/`x₅`/`L04` floor), `Probe 719` (`D_block=25`, `O(1)` Jensen seam decoupling, `β_F196`), `Probe 720` (Duhamel `m=1..4 ≤ 1`, `9^{n-1}` hub, `β_F197`), `Probe 721` (signed `C₆`/`C₈`/`Q₃` FTC bulk cancel, `z₁=1.968e-4`, `β_F198`), `Probe 722` (`D₄` 4-carrier benchmark), `Probe 723` (curved-Haar `V_Haar` + Prüfer–Cayley `1..55440`, `β_F199`), `Probe 724` (exact `K₄` Peter–Weyl), **`Probe 725`** (`D₄` `β=3/g²`, 2-loop scheme invariance, `24`-root walks/tadpole).",
         "",
     ])
     return "\n".join(lines)
@@ -426,6 +433,7 @@ def main() -> int:
         "probe_720": load_probe(repo, "probe_720_d4_su3_duhamel_bkf_and_paramag_balance.json"),
         "probe_721": load_probe(repo, "probe_721_d4_signed_mayer_kp_ratio_cancellation.json"),
         "probe_723": load_probe(repo, "probe_723_d4_curved_haar_prufer_bkf_chain.json"),
+        "probe_725": load_probe(repo, "probe_725_d4_two_loop_delta1_matching.json"),
     }
 
     data: dict[str, Any] = {
