@@ -1,17 +1,17 @@
 {
   "audit": {
-    "all_files": 227,
-    "check_1a_plus": 96,
+    "all_files": 228,
+    "check_1a_plus": 97,
     "check_3a_nc": 11,
-    "core_files": 219,
-    "file": "action_bridge_audit_227.json",
+    "core_files": 220,
+    "file": "action_bridge_audit_228.json",
     "hygiene_bad": 0,
-    "strict_1a_v1": 54,
-    "strict_1a_v2": 55,
-    "sub_result_positive": 128
+    "strict_1a_v1": 55,
+    "strict_1a_v2": 56,
+    "sub_result_positive": 129
   },
-  "generated_utc": "2027-01-01T05:52:43.321886+00:00",
-  "git_head": "191a2dd",
+  "generated_utc": "2027-01-02T01:11:32.708456+00:00",
+  "git_head": "6d09af7",
   "horizon_lock": {
     "b1_flag1a_bound": true,
     "b2_locked_false": true,
@@ -34,7 +34,7 @@
       "name": "IR Strong Coupling",
       "next_target": "Higher-order joint unfrozen patch (`R=2` 3-link/tetrahedron `SU(3)` integration) or exact heat-kernel positivity.",
       "physical_meaning": "Unconditional uniform-in-L mass gap and exponential clustering when strong fluctuations kill long-range echoes.",
-      "sealed": "`F164` \u2192 `F174` \u2192 `F176` \u2192 `F185`: `\u03b2 \u2208 [0, 23/100]` (`+268%` from `0.0625`), `check_3a_nc = 11/219`. `Probe 710` (`8aff2914c2b1`): single-irrep KP `0.30/0.45`; `Probe 711` (`4567da67d34a`): multi-irrep CG foam NO-GO (`0.01\u20130.07`).",
+      "sealed": "`F164` \u2192 `F174` \u2192 `F176` \u2192 `F185`: `\u03b2 \u2208 [0, 23/100]` (`+268%` from `0.0625`), `check_3a_nc = 11/220`. `Probe 710` (`8aff2914c2b1`): single-irrep KP `0.30/0.45`; `Probe 711` (`4567da67d34a`): multi-irrep CG foam NO-GO (`0.01\u20130.07`).",
       "status": "SEALED \u2264 0.23 \u00b7 PARTIAL"
     },
     {
@@ -57,12 +57,12 @@
     },
     {
       "layer": "L05",
-      "missing_math": "Deriving the raw functional derivative chain on the exact curved `SU(3)` Haar measure (converting abstract `hbkf_env` into a proved non-Abelian cluster expansion) uniformly in `(L, V, k)` across `(23/100, \u03b2_UV]`.",
+      "missing_math": "Full curved-manifold iterated pushforward + covariant Wick IBP across scales `k \u2192 \u221e` (discharging abstract `hbkf_env` unconditionally inside `(23/100, \u03b2_UV]`).",
       "name": "Single-Scale Continuous Nonlinear Bending",
-      "next_target": "Raw curved-Haar functional derivative chain (`hbkf_env` discharge) or `L07` two-sided signed Mayer/BKF bulk cancellation.",
+      "next_target": "`L06` explicit `D\u2084` lattice 2-loop `\u0394\u2081` perturbative matching probe (`F200`) or `L07` raw Haar `z_V(\u03b3)` derivation.",
       "physical_meaning": "Controlling cubic `S\u2083` and quartic `S\u2084` anharmonic gluon self-interactions around the Gaussian saddle without `O(L\u2074)` volume blowup.",
-      "sealed": "`F187`\u2013`F190`, `F193`, `F197`: `C\u2083 = 9/2`, `\u222bC\u2083 = 0`, `C\u2084 = 3`, 2nd-order resolvent diff, cubic Wick `a\u00b3-b\u00b3`, BKF ultrametric PSD, Cayley\u2013KP, **plus `F197` factorial-free Duhamel (`m!\u00b71/m!=1`, `3^m` Leibniz), `\u220f3^{d_v}=9^{n-1}` hub (`lam=9\u00b7lam_SU3`), `V_anh` commuting Taylor (`9/2\u03b4\u00b3, 9/2\u03b4\u00b2, 3\u03b4`), `ad(T\u2083)(T\u208a)=T\u208a`, and quartic restabilization `V''(\u03c6*)=2(\u03b4_V-c\u2080)>0` wired to `effWeightD4`/`effWeightSmallD4`** (`Probe 720`: `28b3fe42f808`, `max_op=0.9958`, `tri=0.3129`, `\u03b2_F197=1242/104575`).",
-      "status": "PARTIAL (DUHAMEL/HUB SEALED)"
+      "sealed": "`F187`\u2013`F190`, `F193`, `F197`, **`F199`**: Duhamel `3^m` / `9^(n-1)` hub, quartic restabilization, **plus `F199` curved-Haar `V_Haar` (`(\u03bb\u2081-\u03bb\u2082)\u00b2+(\u03bb\u2082-\u03bb\u2083)\u00b2+(\u03bb\u2083-\u03bb\u2081)\u00b2=3\u2211\u03bb_i\u00b2`, `0 \u2264 -2 log(sin x/x) \u2264 (x\u00b2/3)/(1-x\u00b2/6)`), Euler `C_H=2\u03c0\u00b2/3`, `1/(\u03c0-1)=0.4669 < 3`, exact Pr\u00fcfer\u2013Cayley `(d_v-1)!` cancellation (`36 \u03bb_comb / \u03bc\u00b2 < 1`), and `effWeightD4` wiring** (`Probe 723`: `83955806a59e`, `\u03b2_F199=2109/166521`).",
+      "status": "PARTIAL (PR\u00dcFER/HAAR SEALED)"
     },
     {
       "layer": "L06",
@@ -122,23 +122,23 @@
   "next_leverage_ranking": [
     {
       "rank": "1",
-      "target": "L05 \u2014 Curved-Haar Functional Derivative Chain (`hbkf_env` Discharge, `F199`)",
-      "why": "Upgrades `F197`'s Duhamel `3^m` / `9^{n-1}` envelope wiring from conditional `hbkf_env` to raw curved-Haar cluster derivatives."
-    },
-    {
-      "rank": "2",
-      "target": "L06 \u2014 Explicit `D\u2084` Lattice 2-Loop `\u0394\u2081` Perturbative Matching Probe",
+      "target": "L06 \u2014 Explicit `D\u2084` Lattice 2-Loop `\u0394\u2081` Perturbative Matching Probe (`F200`)",
       "why": "Connects the exact continuum `18 b\u2081 ln 2` in `F191`\u2013`F192` to the actual `D\u2084` triangle-action Feynman diagrams (zero scheme mismatch)."
     },
     {
-      "rank": "3",
+      "rank": "2",
       "target": "L07 \u2014 Raw `SU(3)` Haar-Integral Derivation of Signed Mayer Activities `z_V(\u03b3)`",
       "why": "Discharges `F198`'s `hrep_V`/`hrep_1` representation hypothesis directly from `effWeightD4` via `F196` seam splitting."
     },
     {
+      "rank": "3",
+      "target": "L05 \u2014 Curved-Manifold Iterated Pushforward & Covariant Wick IBP",
+      "why": "Discharges `F199`'s abstract `hbkf_env` hypothesis directly on the curved `SU(3)` fiber across scales `k`."
+    },
+    {
       "rank": "4",
       "target": "L08 \u2014 Typed Multi-Scale Balaban Inductive Hypothesis (`k \u2192 \u221e`)",
-      "why": "Combines `F195` (`L04`), `F193`+`F197` (`L05`), `F192` (`L06`), and `F194`/`F196`/`F198` (`L07`) into one unified Banach contraction envelope."
+      "why": "Combines `F195` (`L04`), `F193`/`F197`/`F199` (`L05`), `F192` (`L06`), and `F194`/`F196`/`F198` (`L07`) into one unified Banach contraction envelope."
     },
     {
       "rank": "5",
@@ -147,14 +147,14 @@
     }
   ],
   "schema": "quantum_gauge_gap_matrix_v1",
-  "sha256": "54d47617a5dfa13889b158f723dfaa007feb5972000f9eea5ddc3a4c9ab1ebf0",
+  "sha256": "dcdfd5ea71aea0beb10bdb217881bda9ef67bf3bfe4e03782fd7ceb34622ca7b",
   "vendor_leaks": 0,
   "verify_no_traps": {
-    "tier_a": 1883,
+    "tier_a": 1888,
     "tier_a_bridge": 196,
-    "tier_a_core": 1687,
+    "tier_a_core": 1692,
     "tier_b": 727,
     "tier_c": 5722,
-    "total_theorems": 8332
+    "total_theorems": 8337
   }
 }

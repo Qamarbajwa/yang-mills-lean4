@@ -1343,6 +1343,14 @@
       "status": "VERIFIED",
       "evidence": "Native4DMilestoneF198D4SignedMayerPolymerLogRatioCancellationBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=False)",
       "completed_utc": "2027-01-01T00:00:00+00:00"
+    },
+    {
+      "id": "L4-LEAF-116",
+      "layer": 4,
+      "title": "Milestone F199: D4 Curved-Haar Jacobian Envelope and Prufer-Cayley BKF Derivative Chain Bridge",
+      "status": "VERIFIED",
+      "evidence": "Native4DMilestoneF199D4CurvedHaarPruferBKFDerivativeChainBridge.lean (audit: SUB_RESULT_POSITIVE, 1a_v1=True, 1a_v2=True, 3a=False)",
+      "completed_utc": "2027-01-02T00:00:00+00:00"
     }
   ],
   "synthesis_bridges": [
