@@ -10,8 +10,8 @@
     "strict_1a_v2": 57,
     "sub_result_positive": 130
   },
-  "generated_utc": "2027-01-02T10:39:26.417092+00:00",
-  "git_head": "f39c84f",
+  "generated_utc": "2027-01-02T10:41:53.975466+00:00",
+  "git_head": "e78e599",
   "horizon_lock": {
     "b1_flag1a_bound": true,
     "b2_locked_false": true,
@@ -147,7 +147,7 @@
     }
   ],
   "schema": "quantum_gauge_gap_matrix_v1",
-  "sha256": "22a355ea09e69b494a8a19bcb2c129432ef7b79b0237dca2b02b3b444cb1d640",
+  "sha256": "c44ef2203a123be7034c90f4784801f01f7154c02b1d03f08f83deae62bc6c5a",
   "vendor_leaks": 0,
   "verify_no_traps": {
     "tier_a": 1893,
